@@ -145,7 +145,7 @@ struct TargetsView: View {
                 Note(T.targetsDefinedByPercentSuggested(Fmt.shortDate(last.changedAt),
                                                         T.goalsDefaultNameReach("\(Fmt.num(FoodWeight.shown(goalKg), 1)) \(FoodWeight.unit)")))
             } else if TargetsView.showsLastChange(isSelf: s.isSelf, dependent: s.dependent), let last {
-                Note(T.targetsLastChange(Fmt.shortDate(last.changedAt), s.who(last.changedBy, you: T.diaryYouLower)))
+                Note(targetsLastChangeText(Fmt.shortDate(last.changedAt), who: s.who(last.changedBy, you: T.diaryYouLower)))
             }
         }
     }
@@ -335,6 +335,12 @@ struct TargetsEditView: View {
             }
         }
     }
+}
+
+/// "Última alteração: 8 dez · Marina", or only the date when who changed it left the family (DIV-2121).
+func targetsLastChangeText(_ date: String, who: String?) -> String {
+    let text = T.targetsLastChange(date, who ?? "")
+    return who == nil && text.hasSuffix(" · ") ? String(text.dropLast(3)) : text
 }
 
 /// RF-ALI-MACRO-008.

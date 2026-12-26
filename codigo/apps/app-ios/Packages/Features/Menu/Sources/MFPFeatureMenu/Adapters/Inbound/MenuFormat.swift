@@ -162,11 +162,13 @@ struct WarningView: Equatable, Identifiable {
 }
 
 /// The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
-/// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out. A target changed after
+/// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out, and so are
+/// the ones about someone who left the family, whose name is no longer known (DIV-2121). A target changed after
 /// the draft was generated asks for a new one; a dependent sees only the notice of their own target (RN-ALI-MACRO-009).
 func warningViews(_ codes: [String], context: MenuContext) -> [WarningView] {
     let warnings = codes.compactMap { code in MenuRules.parseWarning(code).map { (code: code, warning: $0) } }
         .filter { context.canEdit || $0.warning == .targetsChanged(memberId: context.memberId) }
+        .filter { w in w.warning.memberId.map { id in context.members.contains { $0.memberId == id } } ?? true }
     var out: [WarningView] = []
     let noTargets = warnings.filter { $0.warning == .noTargets }
     if !noTargets.isEmpty {

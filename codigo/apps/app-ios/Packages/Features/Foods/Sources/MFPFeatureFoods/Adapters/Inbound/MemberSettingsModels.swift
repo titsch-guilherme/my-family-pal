@@ -17,8 +17,8 @@ public struct MemberData<Value: Equatable & Sendable>: Equatable, Sendable {
     public var memberName: String { member?.displayName ?? context.memberNames[memberId] ?? "" }
     public var dependent: Bool { member?.dependent == true }
 
-    /// "você" for the user, else the member's name (history and "Última alteração").
-    public func who(_ id: String, you: String) -> String { id == context.memberId ? you : context.memberNames[id] ?? id }
+    /// "você" for the user, else the member's name (history and "Última alteração"); none when they left the family (DIV-2121).
+    public func who(_ id: String, you: String) -> String? { id == context.memberId ? you : context.authorName(id) }
 }
 
 /// Loads one member's data and reloads it when another screen changes it.

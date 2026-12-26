@@ -87,6 +87,9 @@ public struct FoodsContext: Equatable, Sendable {
     public init(familyId: String, memberId: String, canEdit: Bool, memberNames: [String: String], members: [FamilyMember] = []) {
         self.familyId = familyId; self.memberId = memberId; self.canEdit = canEdit; self.memberNames = memberNames; self.members = members
     }
+
+    /// Name of who recorded something; none once they left the family, when only their id is known (DIV-2121).
+    public func authorName(_ id: String) -> String? { memberNames[id].flatMap { $0.isEmpty ? nil : $0 } }
 }
 
 public struct NewMeasure: Equatable, Sendable {
