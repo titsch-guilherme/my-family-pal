@@ -18,8 +18,9 @@ import { t } from '../texts.ts';
 /**
  * Entry flows without app navigation (Login, Termos, Criar sua família, Aceitar convite): the person has no
  * family yet, so the destinations would lead nowhere (RN-APP-NAV-006 a). Each page lays itself out with `EntryScreen`.
+ * "Trocar senha" uses the same layout, without navigation too (TrocarSenha prototype).
  */
-const BARE_PREFIXES = ['/account/start', '/account/terms', '/family/create', '/invite/'];
+const BARE_PREFIXES = ['/account/start', '/account/terms', '/account/change-password', '/family/create', '/invite/'];
 export const isBarePath = (pathname: string): boolean => BARE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`));
 
 const MORE_ID = 'more';

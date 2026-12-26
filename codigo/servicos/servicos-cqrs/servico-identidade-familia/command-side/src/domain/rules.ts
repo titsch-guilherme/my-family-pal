@@ -169,7 +169,7 @@ export const deleteUserAccount = (d: Draft, userId: string, authTime: number | u
   const user = d.requireUser(userId);
   const nowSeconds = Math.floor(d.ctx.now.getTime() / 1000);
   if (authTime === undefined || nowSeconds - authTime > REAUTHENTICATION_WINDOW_SECONDS) {
-    throw new ForbiddenError('Sign in with Google again to delete the account.', 'reauthentication-required');
+    throw new ForbiddenError('Sign in again to delete the account.', 'reauthentication-required');
   }
   return eraseAccount(d, user);
 };

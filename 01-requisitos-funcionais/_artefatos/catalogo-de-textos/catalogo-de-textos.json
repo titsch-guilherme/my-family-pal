@@ -1482,8 +1482,7 @@
       "pt-BR": "E-mail",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1492,8 +1491,7 @@
       "pt-BR": "Senha",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1502,8 +1500,7 @@
       "pt-BR": "Entrar com e-mail",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1512,8 +1509,7 @@
       "pt-BR": "E-mail ou senha incorretos.",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1522,8 +1518,7 @@
       "pt-BR": "Só para contas de teste neste ambiente.",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1764,6 +1759,52 @@
         "web:account"
       ]
     },
+    "terms.newHello": {
+      "en-US": "Hi again, {name}",
+      "pt-BR": "Olá de novo, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newTitle": {
+      "en-US": "The terms have changed",
+      "pt-BR": "Os termos mudaram",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newLead": {
+      "en-US": "We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.",
+      "pt-BR": "Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newVersion": {
+      "en-US": "Version 2 · what changed is at the top",
+      "pt-BR": "Versão 2 · o que mudou está no início",
+      "destinos": [
+        "web:account"
+      ],
+      "nota": "Muda junto com terms.version a cada versão nova publicada dos documentos."
+    },
+    "terms.newAccept": {
+      "en-US": "Accept and continue",
+      "pt-BR": "Aceitar e continuar",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newRefuse": {
+      "en-US": "Not now (sign out)",
+      "pt-BR": "Agora não (sair da conta)",
+      "destinos": [
+        "web:account"
+      ]
+    },
     "profile.title": {
       "en-US": "Your profile",
       "pt-BR": "Seu perfil",
@@ -1922,6 +1963,34 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.reauthPasswordBody": {
+      "en-US": "To delete your account, enter your current password.",
+      "pt-BR": "Para excluir a conta, digite a sua senha atual.",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "profile.reauthWithGoogle": {
+      "en-US": "Confirm with Google",
+      "pt-BR": "Confirmar com o Google",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "profile.reauthDeleting": {
+      "en-US": "Deleting…",
+      "pt-BR": "Excluindo…",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "profile.reauthRefused": {
+      "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
+      "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
+      "destinos": [
         "web:account"
       ]
     },
@@ -3420,6 +3489,34 @@
       "destinos": [
         "android:family",
         "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.reauthPasswordBody": {
+      "en-US": "To delete your account, enter your current password.",
+      "pt-BR": "Para excluir a conta, digite a sua senha atual.",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "adult.reauthWithGoogle": {
+      "en-US": "Confirm with Google",
+      "pt-BR": "Confirmar com o Google",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "adult.reauthDeleting": {
+      "en-US": "Deleting…",
+      "pt-BR": "Excluindo…",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "adult.reauthRefused": {
+      "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
+      "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
+      "destinos": [
         "web:family"
       ]
     },
@@ -6150,7 +6247,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.quickCalories": {
@@ -6477,7 +6575,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scanHint": {
@@ -6504,7 +6603,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scannerLabel": {
@@ -6522,7 +6622,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.search": {
@@ -6532,6 +6633,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "web:recipes",
         "web:tasks",
         "web:calendar"
       ]
@@ -6545,7 +6647,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.codeNotFoundBody": {
@@ -6554,7 +6657,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.createWithCode": {
@@ -6563,7 +6667,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.searchByName": {
@@ -6572,7 +6677,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.productFound": {
@@ -9557,7 +9663,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -15640,6 +15747,8 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "web:foods",
+        "web:recipes",
         "ios:menu"
       ]
     },
@@ -23432,9 +23541,22 @@
       ],
       "destinos": [
         "android:family",
-        "ios:family",
-        "web:family"
+        "ios:family"
       ]
+    },
+    "about.faqAccountAnswersWithPassword": {
+      "en-US": [
+        "The adults in your family can see and edit each other's information. Dependents' data stays with their guardians. No one outside your family sees your data.",
+        "On your profile, in the Family screen, tap Delete account and confirm with your password or by signing in with Google again. Your account and your data in the family are deleted."
+      ],
+      "pt-BR": [
+        "Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.",
+        "No seu perfil, na tela Família, toque em Excluir conta e confirme com a sua senha ou entrando de novo com Google. A conta e os seus dados na família são excluídos."
+      ],
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "O mesmo FAQ, para o app que já confirma \"Excluir conta\" com a senha atual (RF-IDF-AUTH-010, DIV-2194). Android e iPhone passam para este texto no PR que levar a senha a eles, e o último tira about.faqAccountAnswers (RN-IDF-SOBRE-007)."
     },
     "about.faqMore": {
       "en-US": "Didn't find what you were looking for?",
@@ -23527,7 +23649,8 @@
         "android:account",
         "ios:account",
         "web:shell",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.hidePassword": {
@@ -23537,7 +23660,8 @@
         "android:account",
         "ios:account",
         "web:shell",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.forgot": {
@@ -23546,7 +23670,9 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:shell"
+        "web:shell",
+        "web:account",
+        "web:family"
       ]
     },
     "password.signIn": {
@@ -23713,7 +23839,8 @@
         "android:account",
         "ios:account",
         "web:shell",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.confirmTitle": {
@@ -23927,7 +24054,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.currentWrong": {
@@ -23936,7 +24064,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.save": {
@@ -23954,7 +24083,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:shell"
       ]
     },
     "password.changed": {
@@ -23963,7 +24093,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.profileItem": {
@@ -23972,7 +24103,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.nameRequired": {
@@ -24007,6 +24139,7 @@
       "pt-BR": "E-mail e senha",
       "destinos": [
         "android:account",
+        "web:account",
         "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
@@ -24052,6 +24185,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },
@@ -24064,6 +24198,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },

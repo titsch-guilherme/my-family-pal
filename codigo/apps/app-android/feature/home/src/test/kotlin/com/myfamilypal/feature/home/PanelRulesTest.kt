@@ -208,7 +208,18 @@ class PanelRulesTest {
         // Nothing open, a free workout, another workout, one already done, a day off and no plan: today stays as it was.
         assertEquals(mine(today, null), mine(today, OpenWorkout("S-HERE", null)))
         assertEquals(mine(today, null), mine(today, OpenWorkout("S-HERE", "OTHER")))
-        for (other in listOf(Training(WorkoutState.Done), Training(WorkoutState.Rest), Training())) assertEquals(mine(other, null), mine(other, OpenWorkout("S-HERE", "W")))
+        for (other in listOf(Training(WorkoutState.Done, workout = "Treino A"), Training(WorkoutState.Rest), Training())) assertEquals(mine(other, null), mine(other, OpenWorkout("S-HERE", "W")))
+        assertEquals(0, mine(Training(WorkoutState.Rest), OpenWorkout("S-HERE", null))!!.rows.count { it.state == WorkoutState.InProgress })
+    }
+
+    @Test fun `RF-INI-PAINEL-004 C05 o próximo treino do ciclo, adiantado neste aparelho num dia de folga, aparece em andamento`() {
+        val rest = health("guilherme" to Training(WorkoutState.Rest, workout = "Treino B"))
+        fun mine(workoutId: String) = todayWorkouts(family, rest.withOpenWorkouts(mapOf("guilherme" to OpenWorkout("S-HERE", workoutId))), "guilherme")!!
+        val ahead = mine("W")
+        assertEquals(TodayWorkouts.OpenSession("W", "S-HERE", here = true), ahead.inProgress)
+        assertEquals(0 to 1, ahead.done to ahead.total)
+        // Another workout, on the same day off, is not the one of the plan.
+        assertEquals(todayWorkouts(family, rest, "guilherme"), mine("OTHER"))
     }
 
     @Test fun `RF-INI-PAINEL-004 C03 ninguém tem plano`() {
