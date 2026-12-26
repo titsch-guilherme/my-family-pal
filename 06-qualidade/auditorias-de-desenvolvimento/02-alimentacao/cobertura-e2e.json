@@ -403,7 +403,8 @@
       "cenario": "C03",
       "titulo": "Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "23-deslizar-o-dia-e-a-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-008",
@@ -1498,7 +1499,8 @@
       "cenario": "C02",
       "titulo": "Unidade imperial",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "24-porcao-em-oncas"
     },
     {
       "rf": "RF-ALI-ALIMENTO-011",
@@ -3047,7 +3049,8 @@
       "cenario": "C06",
       "titulo": "Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "23-deslizar-o-dia-e-a-semana"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
