@@ -12,6 +12,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import kotlinx.coroutines.CompletableDeferred
 import kotlin.test.assertIs
 
 /** The family of the prototypes (Guilherme, Marina and Theo) in memory, with the use cases over it. */
@@ -23,7 +24,9 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     var createUnavailable = false
     /** Nothing can be read, as when the gateway refuses the reads (429). */
     var readsFail = false
-    private val members = HealthMembers { refresh -> if (readsFail) MfpResult.Failure(MfpError.Network()) else store.healthMembers.viewer(refresh) }
+    /** While set, the reads wait for it. */
+    var slowRead: CompletableDeferred<Unit>? = null
+    private val members = HealthMembers { refresh -> slowRead?.await(); if (readsFail) MfpResult.Failure(MfpError.Network()) else store.healthMembers.viewer(refresh) }
     val exercises = ExerciseUseCases(
         object : ExerciseRepository by store.exercises {
             override suspend fun workoutsUsing(exerciseId: String): MfpResult<Int> =

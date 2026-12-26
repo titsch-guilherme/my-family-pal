@@ -190,6 +190,9 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** Moves on when the days on the service stop being the ones a queued move was dragged over. */
     private var daysChanged = 0
 
+    /** [daysChanged] when the days on screen were read: behind it, the screen still shows days the service does not have. */
+    private var daysShown = 0
+
     private suspend fun <T> inTurn(block: suspend () -> T): T {
         sending++
         try {
@@ -230,11 +233,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun refresh(keepView: Boolean = true) {
         val before = ui
         val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
+        val days = daysChanged
         val r = workouts.overview(memberId)
-        if (keepView && waitsForAnother()) return
+        // A read started before the one on screen, and answered after it, would bring old days back.
+        if (days < daysShown || keepView && waitsForAnother()) return
         behind = false
         when (r) {
             is MfpResult.Success -> {
+                daysShown = days
                 // A read can take seconds while the projection catches up with a command (ADR-0078). What the person
                 // opened meanwhile (a workout, a day) stays: the E2E journey Android 03/06 against dev lost that tap.
                 val previous = ui?.takeIf { (keepView || it !== before) && it.overview.member.id == r.value.member.id }
@@ -255,11 +261,15 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         edit { it.copy(overview = it.overview.reordered(updated.id, updated.exercises)) }
         for (wait in SETTLE_WAITS) {
             delay(wait)
+            val days = daysChanged
             val r = workouts.overview(memberId)
             if (waitsForAnother()) return
-            if (r is MfpResult.Success && r.value.workouts.firstOrNull { it.id == updated.id }?.exercises == updated.exercises) {
+            if (days >= daysShown && r is MfpResult.Success && r.value.workouts.firstOrNull { it.id == updated.id }?.exercises == updated.exercises) {
                 val previous = ui?.takeIf { it.overview.member.id == r.value.member.id }
-                if (previous != null) _state.value = Load.Ready(previous.with(r.value))
+                if (previous != null) {
+                    daysShown = days
+                    _state.value = Load.Ready(previous.with(r.value))
+                }
                 return
             }
         }
@@ -637,7 +647,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             // The day the person had chosen goes with its workout.
             if (moved.followsNext) moved else moved.copy(dayPosition = moved.overview.days.firstOrNull { it.workout?.id == shown }?.position ?: moved.dayPosition)
         }
-        val over = daysChanged
+        val over = daysShown
         saveOrder {
             // The days have no id: over an order that was not saved, or days that changed, these places are of other days.
             val r = if (over == daysChanged) workouts.movePlanDay(s.overview.member.id, from, to) else MfpResult.Failure(MfpError.Conflict())

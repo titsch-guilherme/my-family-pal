@@ -35,11 +35,18 @@ class PlanWritesInOrderTest {
     /** The first save waits for its answer, which is a refusal when it completes with false; the others are answered at once. */
     private val first = CompletableDeferred<Boolean>()
     private var sent = 0
+
+    /** While set, the reads of the plan wait for it. */
+    private var slowRead: CompletableDeferred<Unit>? = null
     private val service = object : WorkoutRepository by world.store.workoutRepository {
         private suspend fun <T> answer(save: suspend () -> MfpResult<T>): MfpResult<T> =
             if (++sent == 1 && !first.await()) MfpResult.Failure(MfpError.Network()) else save()
         override suspend fun save(workout: Workout) = answer { world.store.workoutRepository.save(workout) }
         override suspend fun savePlan(plan: WorkoutPlan) = answer { world.store.workoutRepository.savePlan(plan) }
+        override suspend fun activePlan(memberId: String): MfpResult<WorkoutPlan?> {
+            slowRead?.await()
+            return world.store.workoutRepository.activePlan(memberId)
+        }
     }
     private val vm = WorkoutsPlanViewModel(
         WorkoutUseCases(service, world.store.exercises, world.store.healthMembers, world.store.sessionProbe, world.store.clock) { "id" },
@@ -120,6 +127,26 @@ class PlanWritesInOrderTest {
         advanceUntilIdle()
         assertEquals(1, sent, "the second is not sent")
         assertEquals(cycle to cycle, world.store.plans.getValue(GUILHERME).cycle to days())
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-010) C07 Um dia arrastado depois da recusa, com a tela ainda na ordem recusada, nao move outro dia`() = runTest(main.dispatcher) {
+        opened()
+        val cycle = world.store.plans.getValue(GUILHERME).cycle
+        vm.moveDay(0, 1)
+        advanceUntilIdle()
+        val read = CompletableDeferred<Unit>().also { slowRead = it }
+        first.complete(false)
+        advanceUntilIdle()
+        // The refused order is still on screen: the read that takes it back has not arrived.
+        vm.moveDay(1, 2)
+        read.complete(Unit)
+        advanceUntilIdle()
+        assertEquals(cycle to cycle, world.store.plans.getValue(GUILHERME).cycle to days())
+        // With the days read again, dragging works.
+        vm.moveDay(0, 1)
+        advanceUntilIdle()
+        assertEquals(Plans.moveDay(world.store.plans.getValue(GUILHERME).copy(cycle = cycle), 0, 1).cycle, world.store.plans.getValue(GUILHERME).cycle)
     }
 
     @Test

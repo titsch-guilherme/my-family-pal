@@ -776,6 +776,7 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
     ) {
         if (v == null) {
             if (f.failed) LoadFailed { viewModel.load(route.name, route.copyOf, route.workoutId) }
+            else MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
             return@HealthFrame
         }
         MfpField(
