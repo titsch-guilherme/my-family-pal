@@ -26,7 +26,9 @@ public struct MfpStrokeIcon: View {
 /// `mfp-chip`: pílula de 40 pt (alvo de 48), borda 1.5 `border-strong`, 14 pt 500; marcada em `action-secondary` com
 /// borda `action-primary` e o check de 16 pt (ou o conteúdo à esquerda, como o avatar do membro). `check: false` marca só
 /// pelo preenchimento, como os filtros de Alimentação (`.mfp-nutri-chips .mfp-chip__check { display: none }`).
+/// Desabilitada (`.disabled`): texto `text-disabled` em `bg-subtle` com a borda tracejada.
 public struct MfpChip<Leading: View>: View {
+    @Environment(\.isEnabled) private var isEnabled
     let label: String
     let selected: Bool
     let check: Bool
@@ -42,21 +44,28 @@ public struct MfpChip<Leading: View>: View {
                 leading
                 Text(label).font(MfpFont.sans(14, .subheadline, selected ? .bold : .medium)).lineLimit(1)
             }
-            .foregroundStyle(selected ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
+            .foregroundStyle(!isEnabled ? MfpColor.textDisabled : selected ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
             // Na CSS a borda de 1.5 soma à largura (padding 16 + borda); aqui a borda é interna, então entra no padding.
             .padding(.horizontal, MfpSpace.s4 + 1.5)
             .frame(minHeight: 40)
             .background {
                 // Pílula desenhada como retângulo de cantos circulares (o `Capsule` com borda sai com traços retos nas
                 // pontas na renderização das capturas).
-                RoundedRectangle(cornerRadius: 999, style: .circular).fill(selected ? MfpColor.actionSecondaryBg : MfpColor.bgSurface)
-                    .overlay { RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(selected ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) }
+                RoundedRectangle(cornerRadius: 999, style: .circular).fill(!isEnabled ? MfpColor.bgSubtle : selected ? MfpColor.actionSecondaryBg : MfpColor.bgSurface)
+                    .overlay { RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(selected && isEnabled ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: isEnabled ? [] : [4.5, 3])) }
             }
             .fixedSize()
             .contentShape(.capsule)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(MfpChipButtonStyle())
         .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
+    }
+}
+
+/// Como o `.plain`, sem o esmaecimento que ele soma às cores de desabilitado do componente.
+private struct MfpChipButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.75 : 1)
     }
 }
 
@@ -260,13 +269,14 @@ public struct MfpSetRow: View {
     let reps: String
     let hint: String?
     let recordLabel: String?
-    let checkLabel: String
+    /// `nil`: nothing to log in this row, as in a workout not started yet (RF-SAU-EXECUCAO-001 C05).
+    let checkLabel: String?
     let loadLabel: String
     let repsLabel: String
     let onCheck: () -> Void
     let editor: Editor?
     public init(index: Int, state: State, load: String?, reps: String, hint: String? = nil, recordLabel: String? = nil,
-                checkLabel: String, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, onCheck: @escaping () -> Void) {
+                checkLabel: String?, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, onCheck: @escaping () -> Void) {
         self.index = index; self.state = state; self.load = load; self.reps = reps; self.hint = hint; self.recordLabel = recordLabel
         self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck; self.editor = editor
     }
@@ -276,16 +286,20 @@ public struct MfpSetRow: View {
             Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
             if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
             cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
-            Button(action: onCheck) {
-                MfpStrokeIcon(MfpGlyph.check, size: 22)
-                    .foregroundStyle(state == .done ? MfpColor.successFg : state == .current ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
-                    .frame(width: 44, height: 44)
-                    .background(state == .done ? MfpColor.successBg : .clear, in: .circle)
-                    .overlay { if state != .done { Circle().strokeBorder(state == .current ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) } }
+            if let checkLabel {
+                Button(action: onCheck) {
+                    MfpStrokeIcon(MfpGlyph.check, size: 22)
+                        .foregroundStyle(state == .done ? MfpColor.successFg : state == .current ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
+                        .frame(width: 44, height: 44)
+                        .background(state == .done ? MfpColor.successBg : .clear, in: .circle)
+                        .overlay { if state != .done { Circle().strokeBorder(state == .current ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) } }
+                }
+                .buttonStyle(.plain)
+                .frame(width: 48)
+                .accessibilityLabel(checkLabel)
+            } else {
+                Color.clear.frame(width: 48, height: 1).accessibilityHidden(true)
             }
-            .buttonStyle(.plain)
-            .frame(width: 48)
-            .accessibilityLabel(checkLabel)
         }
         .padding(.horizontal, MfpSpace.s4)
         .frame(minHeight: 56)
