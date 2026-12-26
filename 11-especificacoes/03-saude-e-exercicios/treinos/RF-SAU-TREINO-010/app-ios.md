@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: aa71e9bbe9a310d8
-atualizado: 2026-12-24
+base: 5525fd5e5be92a76
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-TREINO-010 · app-ios — Plano de treino por estrutura (ciclo com folgas)
@@ -196,6 +196,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-2040** (2026-12-26): **O PR 797 (`DIV-1617`, treinos da conta anterior no iPhone) entra com exceção do portão de código**, só para este PR. Ficam para depois as pendências do `RF-SAU-TREINO-001` no iOS: registro a revalidar (contrato `ListWorkouts`, tela `TreinosPlano`, `ActionDock`), casos C01 a C03 sem teste mockado e as capturas `tre…
+- **DEC-2047** (2026-12-26): **O PR 812 entra sem o resultado da suíte `app-ios/e2e` e sem a captura iOS `meta-nutricional-dia-a-dia` no portão.** A correção do achado 1 da revisão muda o `UnbalancedSplit` em `MemberSettingsViews.swift`, e por isso o portão passa a contar RF-ALI-MACRO-009 como tocado e a cobrar a capacidade 02/macros-por-membro… _(vigente, a revisar pelo Guilherme)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -254,7 +256,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` |
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `47967893383123f2` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `0e14380ce99876bb` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -305,3 +307,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
+| 2026-12-26 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (47967893→0e14380c) |
