@@ -71,7 +71,8 @@ export function GoalsPage() {
   const household = useHousehold();
   const proto = useProtoState();
   const [params] = useSearchParams();
-  const [paramMember, to] = useMemberParam(household.data);
+  const [paramMember, familyRead] = useMemberParam(household, 'viewer');
+  const to = (memberId: string) => `?member=${encodeURIComponent(memberId)}`;
   const member = (params.get('member') ? undefined : protoMember(household.data, proto)) ?? paramMember;
   const all = useGoals(member?.memberId, undefined);
   const status: GoalStatus = (params.get('status') as GoalStatus | null) ?? TAB_OF[proto ?? ''] ?? 'active';
@@ -110,7 +111,7 @@ export function GoalsPage() {
     }
   }, [proto, all.data, snackbar]);
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const shown = goals.filter((g) => g.status === status);

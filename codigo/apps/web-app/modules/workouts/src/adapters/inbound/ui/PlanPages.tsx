@@ -113,7 +113,8 @@ export function PlanPage() {
   const snackbar = useSnackbar();
   const onScreen = useOnScreen();
   const protoMember = proto === 'dependente' && hh ? hh.members.find((m) => m.kind === 'dependent') : undefined;
-  const member = useMember(hh, params.get('member') ? undefined : protoMember);
+  const [asked, familyRead] = useMember(household, 'viewer');
+  const member = (params.get('member') ? undefined : protoMember) ?? asked;
   const memberId = member?.memberId ?? '';
   const overview = useQuery({ retry: retryLateMember, queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
@@ -238,7 +239,7 @@ export function PlanPage() {
     );
   }, [askNew, data, setParams]);
 
-  if (!hh || !member) return <LoadState of={[household]} />;
+  if (!hh || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(hh, member);
   const here = (p: Record<string, string>) => withParams(ROOT, { ...keep, ...p });
   const libraryHref = (p: Record<string, string> = {}) => withParams(`${ROOT}/exercises`, { ...keep, ...p });
@@ -1212,7 +1213,7 @@ export function WorkoutEditPage() {
   const navigate = useNavigate();
   const household = useHousehold();
   const hh = household.data;
-  const member = useMember(hh);
+  const [member, familyRead] = useMember(household);
   const editing = useQuery({ queryKey: keys.workout(workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(workoutId!, { signal }), enabled: !!workoutId });
   const chosenIds = useMemo(() => (params.get('ex') ?? '').split(',').filter(Boolean), [params]);
   const chosen = useQuery({ queryKey: keys.search({ ids: chosenIds }), queryFn: ({ signal }) => Promise.all(chosenIds.map((id) => uc.getExercise(id, { signal }))), enabled: !workoutId && chosenIds.length > 0 });
@@ -1273,7 +1274,7 @@ export function WorkoutEditPage() {
   }, [member, workoutId]);
 
   if (hh && member && !workoutId && !params.has('name') && chosenIds.length === 0) return <Navigate replace to={withParams(ROOT, { ...memberParam(hh, member), new: '1' })} />;
-  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen, defaults]} />;
+  if (!hh || !member || exercises === null) return <LoadState of={[familyRead, editing, chosen, defaults]} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };
