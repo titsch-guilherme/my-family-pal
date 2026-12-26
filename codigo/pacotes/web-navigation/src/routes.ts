@@ -28,6 +28,8 @@ export const routes = {
     start: () => '/account/start',
     terms: () => '/account/terms',
     profile: () => '/account/profile',
+    /** RF-IDF-SENHA-007: only for an account with a password. */
+    changePassword: () => '/account/change-password',
   },
   family: {
     root: () => '/family',

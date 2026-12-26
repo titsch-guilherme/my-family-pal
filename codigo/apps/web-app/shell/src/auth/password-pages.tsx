@@ -1,6 +1,6 @@
 // "Criar conta", "Confirme seu e-mail", "Esqueci minha senha" and "Criar nova senha" (RF-IDF-SENHA-001, -002 and -004).
 import { Banner, Button, Checkbox, Field } from '@mfp/ui';
-import { AuthError } from '@mfp/web-auth';
+import { AuthError, isEmail } from '@mfp/web-auth';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { usePasswordSignInEnabled } from '@mfp/web-runtime/react';
@@ -10,7 +10,6 @@ import { t } from '../texts.ts';
 import { usePasswordFlow, usePasswordGateway } from './password-flow.tsx';
 import { passwordProblem, type PasswordProblem } from './password-gateway.ts';
 import { CodeField, codeMessage, isCode, LockIcon, MailIcon, NewPasswordField, PasswordFrame, passwordMessage, ProblemBanner, refusedPassword, ResendButton, submitProps } from './password-parts.tsx';
-import { isEmail } from './password-rules.ts';
 import { safeReturnTo } from './return-to.ts';
 
 const useReturnTo = () => useSearchParams()[0].get('returnTo') ?? undefined;
@@ -89,7 +88,7 @@ export function CreateAccountPage() {
       onSubmit={() => void submit()}
       actions={
         <>
-          <Button {...submitProps} busy={busy} disabled={busy || !accepted}>
+          <Button {...submitProps} busy={busy} disabled={!accepted}>
             {busy ? t.password.creating : t.password.createAccount}
           </Button>
           <p className="mfp-text-body-sm mfp-text-secondary mfp-entry__hint">
@@ -112,7 +111,7 @@ export function CreateAccountPage() {
           setName(event.target.value);
           setMissingName(false);
         }}
-        disabled={busy}
+        readOnly={busy}
         error={missingName ? t.password.nameRequired : undefined}
       />
       <Field
@@ -127,7 +126,7 @@ export function CreateAccountPage() {
           setEmail(event.target.value);
           setEmailError(undefined);
         }}
-        disabled={busy}
+        readOnly={busy}
         error={emailError}
       />
       <NewPasswordField
@@ -138,7 +137,7 @@ export function CreateAccountPage() {
           setPassword(event.target.value);
           setProblem(null);
         }}
-        disabled={busy}
+        readOnly={busy}
         error={passwordMessage(problem)}
       />
       <Checkbox
@@ -244,7 +243,7 @@ export function ConfirmEmailPage() {
       onSubmit={() => void submit()}
       actions={
         <>
-          <Button {...submitProps} busy={busy} disabled={busy}>
+          <Button {...submitProps} busy={busy}>
             {busy ? t.password.confirming : t.password.confirm}
           </Button>
           <ResendButton sentAt={flow.codeSentAt} disabled={busy || resending} onResend={() => void resend()} />
@@ -258,7 +257,7 @@ export function ConfirmEmailPage() {
           setCode(value);
           setProblem(null);
         }}
-        disabled={busy}
+        readOnly={busy}
         error={codeMessage(problem)}
       />
     </PasswordFrame>
@@ -297,7 +296,7 @@ export function ForgotPasswordPage() {
       intro={t.password.forgotIntro}
       onSubmit={() => void submit()}
       actions={
-        <Button {...submitProps} busy={busy} disabled={busy}>
+        <Button {...submitProps} busy={busy}>
           {busy ? t.password.sending : t.password.sendCode}
         </Button>
       }
@@ -320,7 +319,7 @@ export function ForgotPasswordPage() {
           setEmail(event.target.value);
           setProblem(null);
         }}
-        disabled={busy}
+        readOnly={busy}
         error={problem === 'email-invalid' ? t.password.emailInvalid : undefined}
       />
     </PasswordFrame>
@@ -372,7 +371,7 @@ export function NewPasswordPage() {
       onSubmit={() => void submit()}
       actions={
         <>
-          <Button {...submitProps} busy={busy} disabled={busy}>
+          <Button {...submitProps} busy={busy}>
             {busy ? t.password.saving : t.password.saveNewPassword}
           </Button>
           <ResendButton sentAt={flow.codeSentAt} disabled={busy || resending} onResend={() => void resend()} />
@@ -386,7 +385,7 @@ export function NewPasswordPage() {
           setCode(value);
           setProblem(null);
         }}
-        disabled={busy}
+        readOnly={busy}
         error={codeMessage(problem)}
       />
       <NewPasswordField
@@ -397,7 +396,7 @@ export function NewPasswordPage() {
           setPassword(event.target.value);
           setProblem(null);
         }}
-        disabled={busy}
+        readOnly={busy}
         error={passwordMessage(problem)}
       />
     </PasswordFrame>

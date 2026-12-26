@@ -23934,7 +23934,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.profileItem": {
@@ -23943,7 +23944,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.nameRequired": {
@@ -23978,6 +23980,7 @@
       "pt-BR": "E-mail e senha",
       "destinos": [
         "android:account",
+        "web:account",
         "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."

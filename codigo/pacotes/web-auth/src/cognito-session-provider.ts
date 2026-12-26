@@ -508,11 +508,16 @@ function userFromIdToken(idToken: string) {
   const name = str('name');
   const email = str('email');
   const pictureUrl = str('picture');
+  // Cognito names an account created by a Google sign-in `Google_<id>`. Any other name is an account with a password,
+  // which keeps its name when Google is linked to it (RF-IDF-SENHA-008).
+  const username = str('cognito:username');
+  const hasPassword = username !== undefined && !/^google_/i.test(username);
   return {
     subject: str('sub') ?? 'unknown',
     ...(name ? { name } : {}),
     ...(email ? { email } : {}),
     ...(pictureUrl ? { pictureUrl } : {}),
+    ...(hasPassword ? { hasPassword } : {}),
   };
 }
 

@@ -1,11 +1,11 @@
 // Pieces shared by the e-mail and password screens, as the approved prototypes draw them (LoginComSenha, CriarConta,
 // CodigoEmail, EsqueciSenha).
-import { Banner, BannerIcon, Button, EntryScreen, Field, iconButtonClass, PasswordField, type PasswordFieldProps } from '@mfp/ui';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Banner, BannerIcon, Button, EntryForm, Field, iconButtonClass, PasswordField, type PasswordFieldProps } from '@mfp/ui';
+import { checkPassword, PASSWORD_MAX, PASSWORD_MIN, passwordLength } from '@mfp/web-auth';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { t } from '../texts.ts';
 import type { PasswordProblem } from './password-gateway.ts';
-import { checkPassword, PASSWORD_MAX, PASSWORD_MIN, passwordLength } from './password-rules.ts';
 
 export const LockIcon = () => <BannerIcon circle={false} path="M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3" />;
 export const MailIcon = () => <BannerIcon circle={false} path="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6" />;
@@ -26,36 +26,22 @@ export function PasswordFrame(props: {
 }) {
   return (
     <main className="mfp-app mfp-entry-host" id="conteudo">
-      <EntryScreen
-        top={
-          <>
-            <div className="mfp-entry__head">
-              <Link className={iconButtonClass('outline')} to={props.back} aria-label={t.common.back}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M15 6l-6 6 6 6" />
-                </svg>
-              </Link>
-              <div>
-                <h1 className="mfp-text-h1">{props.title}</h1>
-                <p className="mfp-text-body mfp-text-secondary">{props.intro}</p>
-              </div>
-            </div>
-            <form
-              id={FORM_ID}
-              className="mfp-stack mfp-entry__form"
-              aria-label={props.title}
-              noValidate
-              onSubmit={(event: FormEvent) => {
-                event.preventDefault();
-                props.onSubmit();
-              }}
-            >
-              {props.children}
-            </form>
-          </>
+      <EntryForm
+        back={
+          <Link className={iconButtonClass('outline')} to={props.back} aria-label={t.common.back}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </Link>
         }
-        bottom={props.actions}
-      />
+        title={props.title}
+        intro={props.intro}
+        id={FORM_ID}
+        onSubmit={props.onSubmit}
+        actions={props.actions}
+      >
+        {props.children}
+      </EntryForm>
     </main>
   );
 }
@@ -121,7 +107,7 @@ export const NewPasswordField = (props: SecretProps & { readonly value: string }
   <PasswordField autoComplete="new-password" revealLabels={revealLabels()} help={sizeHint(props.value)} {...props} />
 );
 
-export function CodeField({ value, onValue, error, disabled }: { readonly value: string; readonly onValue: (code: string) => void; readonly error: string | undefined; readonly disabled: boolean }) {
+export function CodeField({ value, onValue, error, readOnly }: { readonly value: string; readonly onValue: (code: string) => void; readonly error: string | undefined; readonly readOnly: boolean }) {
   return (
     <Field
       label={t.password.code}
@@ -130,7 +116,7 @@ export function CodeField({ value, onValue, error, disabled }: { readonly value:
       inputMode="numeric"
       value={value}
       onChange={(event) => onValue(event.target.value.replace(/\D/g, '').slice(0, 6))}
-      disabled={disabled}
+      readOnly={readOnly}
       help={t.password.codeHelp}
       error={error}
     />

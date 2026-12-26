@@ -1,3 +1,4 @@
+// Shared by every screen that asks for a new password (shell and account module).
 // Rules of RF-IDF-SENHA-005 checked before sending (RN-IDF-SENHA-004). The service checks them again, and only it knows
 // the list of common passwords.
 

@@ -38,5 +38,9 @@ export function createFakeAccountGateway(state: FakeAccountState = createFakeAcc
       if (state.signedInSecondsAgo > 300) fail(401, 'reauthentication-required');
       state.account = null;
     },
+    async changePassword(_currentPassword, newPassword) {
+      await wait();
+      if (newPassword === 'common password') fail(400, 'password-common');
+    },
   };
 }

@@ -48,6 +48,7 @@ export const PT_BR = {
     email: 'E-mail',
     family: 'Família',
     googleAccount: 'Conta Google',
+    passwordAccount: 'E-mail e senha',
   },
   start: {
     retry: 'Tentar de novo',
@@ -134,6 +135,7 @@ export const EN_US: Texts = {
     email: 'Email',
     family: 'Family',
     googleAccount: 'Google account',
+    passwordAccount: 'E-mail and password',
   },
   start: {
     retry: 'Try again',

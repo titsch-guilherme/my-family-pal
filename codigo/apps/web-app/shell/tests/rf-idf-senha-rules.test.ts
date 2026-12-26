@@ -1,8 +1,8 @@
 // RF-IDF-SENHA-005 (rules checked before sending) and the answers of the service, as the screens read them.
+import { checkPassword, isEmail } from '@mfp/web-auth';
 import { HttpError, type HttpClient, type HttpRequest } from '@mfp/web-networking';
 import { describe, expect, it } from 'vitest';
 import { createHttpPasswordGateway, passwordProblem } from '../src/auth/password-gateway.ts';
-import { checkPassword, isEmail } from '../src/auth/password-rules.ts';
 
 const EMAIL = 'Ana.Lima@exemplo.com';
 

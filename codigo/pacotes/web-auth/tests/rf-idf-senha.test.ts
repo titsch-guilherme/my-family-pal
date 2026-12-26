@@ -1,7 +1,7 @@
 // E-mail and password in the Cognito adapter (ADR-0071): sign-in through the token handler (DEC-355) and the code that
 // confirms the e-mail.
 import { describe, expect, it, vi } from 'vitest';
-import { createCognitoSessionProvider } from '../src/index.ts';
+import { base64UrlEncode, createCognitoSessionProvider } from '../src/index.ts';
 
 const HANDLER = 'https://dev.my-family-pal.com/api/auth/v1';
 const API = 'https://cognito-idp.us-east-1.amazonaws.com/';
@@ -113,5 +113,17 @@ describe('[RF-IDF-SENHA-002] confirmar o e-mail com código', () => {
 
   it('is not offered without the region of the user pool', () => {
     expect(provider(() => Response.json({}), { domain: 'https://auth.example.test' }).session.confirmSignUp).toBeUndefined();
+  });
+});
+
+describe('[RF-IDF-SENHA-007] se a conta tem senha', () => {
+  const idToken = (claims: object) => `h.${base64UrlEncode(new TextEncoder().encode(JSON.stringify(claims)))}.s`;
+  it.each([
+    ['C01 conta de senha, também com o Google ligado a ela (RF-IDF-SENHA-008)', '9c1d7a52-0000-4000-8000-000000000001', true],
+    ['C02 conta só com Google', 'Google_1234567890', undefined],
+  ])('[RF-IDF-SENHA-007] %s', async (_case, username, hasPassword) => {
+    const { session } = provider(() => Response.json({ accessToken: 'at', expiresIn: 900, idToken: idToken({ sub: 's-1', email: 'ana@exemplo.com', 'cognito:username': username }) }));
+    await session.signInWithPassword?.('ana@exemplo.com', 'uma frase boa');
+    expect(session.getSnapshot().session?.user.hasPassword).toBe(hasPassword);
   });
 });

@@ -98,7 +98,7 @@ export function PasswordSignInForm(props: { readonly returnTo: string | undefine
         <Link className="mfp-link" style={{ alignSelf: 'flex-start' }} to={routes.auth.forgotPassword(props.returnTo)} onClick={carryEmail}>
           {t.password.forgot}
         </Link>
-        <Button type="submit" variant="outline" size="lg" block busy={busy} disabled={busy || !email.trim() || !password}>
+        <Button type="submit" variant="outline" size="lg" block busy={busy} disabled={!email.trim() || !password}>
           {busy ? t.password.signingIn : t.password.signInWithEmail}
         </Button>
       </form>

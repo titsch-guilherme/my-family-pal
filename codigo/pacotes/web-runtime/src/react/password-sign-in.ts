@@ -1,3 +1,4 @@
+import { useOptionalSession } from '@mfp/web-auth/react';
 import { useQuery } from '@tanstack/react-query';
 import { localPasswordSignIn } from '../dev-session.local.ts';
 import { useWebRuntime } from './index.tsx';
@@ -25,4 +26,11 @@ export function usePasswordSignInEnabled(): boolean | undefined {
   if (!possible) return false;
   if (local) return true;
   return flags.isPending ? undefined : flags.data?.flags?.[FLAG_PASSWORD_SIGN_IN] === true;
+}
+
+/** "Trocar senha" (RF-IDF-SENHA-007): only for an account with a password, while that sign-in is on. */
+export function useCanChangePassword(): boolean | undefined {
+  const enabled = usePasswordSignInEnabled();
+  const hasPassword = useOptionalSession().session?.user.hasPassword === true;
+  return hasPassword ? enabled : false;
 }

@@ -104,6 +104,7 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
         registered = true;
       },
       deleteUserAccount: async () => undefined,
+      changePassword: async () => undefined,
     };
     const waits: number[] = [];
     const next = await createAccountUseCases(gateway, async (ms) => void waits.push(ms)).acceptTerms();

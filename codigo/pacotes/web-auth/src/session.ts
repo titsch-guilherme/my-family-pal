@@ -6,6 +6,8 @@ export interface SessionUser {
   readonly name?: string;
   readonly email?: string;
   readonly pictureUrl?: string;
+  /** The account has a password of its own, even when this session came from Google linked to it (RF-IDF-SENHA-007). */
+  readonly hasPassword?: boolean;
 }
 
 export interface Session {

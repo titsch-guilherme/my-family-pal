@@ -13,8 +13,11 @@ const REFUSED: Readonly<Record<string, PasswordProblem>> = {
   '111111': 'code-expired',
 };
 
+/** `mfp.dev-session.slow` in the sessionStorage, as in the simulated session: 20 s, to look at the button that waits. */
+const delay = () => (sessionStorage.getItem('mfp.dev-session.slow') === null ? 150 : 20_000);
+
 const answer = async (...values: readonly string[]): Promise<void> => {
-  await new Promise((resolve) => setTimeout(resolve, 150));
+  await new Promise((resolve) => setTimeout(resolve, delay()));
   for (const value of values) {
     const problem = REFUSED[value];
     if (problem) throw new PasswordGatewayError(problem);
