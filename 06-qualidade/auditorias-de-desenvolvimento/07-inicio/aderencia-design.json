@@ -529,8 +529,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:53"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:04"
     },
     {
       "arquivo": "and-painel-guia-alimentacao-compact-nativo.png",
@@ -552,8 +552,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:54"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:06"
     },
     {
       "arquivo": "and-painel-guia-saude-compact-escuro-nativo.png",
@@ -575,8 +575,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:56"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:07"
     },
     {
       "arquivo": "and-painel-guia-saude-compact-nativo.png",
@@ -598,8 +598,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:57"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:08"
     },
     {
       "arquivo": "and-painel-sem-conexao-compact-escuro-nativo.png",
@@ -759,8 +759,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:07"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:09"
     },
     {
       "arquivo": "and-painel-vazio-compact-nativo.png",
@@ -782,8 +782,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:09"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:10"
     },
     {
       "arquivo": "and-painel-vazio-expanded-escuro-nativo.png",
@@ -805,8 +805,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:10"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:12"
     },
     {
       "arquivo": "and-painel-vazio-expanded-nativo.png",
@@ -828,8 +828,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:12"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:13"
     },
     {
       "arquivo": "and-painel-vazio-medium-escuro-nativo.png",
@@ -851,8 +851,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:13"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:14"
     },
     {
       "arquivo": "and-painel-vazio-medium-nativo.png",
@@ -874,8 +874,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:15"
+      "sha": "7ef7356644",
+      "comparado_em": "2026-12-26T09:32:16"
     },
     {
       "arquivo": "and-personalizar-atalhos-compact-nativo.png",
