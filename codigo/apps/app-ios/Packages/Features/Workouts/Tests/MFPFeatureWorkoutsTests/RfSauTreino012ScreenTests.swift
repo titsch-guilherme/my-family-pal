@@ -41,6 +41,35 @@ import ViewInspector
         #expect(after[2] == before[1])
     }
 
+    /// The card of the plan with another author ("montado por …"), as on the web (PR 801).
+    private func planCard(member: String, author: String?) async throws -> String {
+        let w = await World()
+        var plan = try #require(await w.gateway.planOf(member))
+        plan.createdBy = author
+        try await w.gateway.savePlan(plan)
+        let model = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: member))
+        await model.refresh()
+        model.tab = .overview
+        let all = try texts(TrainingView(model: model, sectionNav: AnyView(EmptyView())))
+        return try #require(all.first { $0.hasPrefix(T.workoutsWorkoutPlanByStructure) || $0.hasPrefix(T.workoutsPlanByWeekday) })
+    }
+
+    @Test("[RF-SAU-TREINO-010] C01 quem montou o plano por estrutura, na tela")
+    func whoBuiltTheCycle() async throws {
+        #expect(try await planCard(member: World.t, author: World.g).contains("montado por Guilherme"))
+        #expect(try await planCard(member: World.g, author: WorkoutPlan.teamAuthor).contains("montado por Equipe My Family Pal"))
+        // The member's own plan, and an author who left the family: no author, and never an id.
+        #expect(try await !planCard(member: World.g, author: World.g).contains("montado por"))
+        let left = try await planCard(member: World.t, author: "m-saiu")
+        #expect(!left.contains("montado por") && !left.contains("m-saiu"))
+    }
+
+    @Test("[RF-SAU-TREINO-006] C05 quem montou o plano semanal, na tela")
+    func whoBuiltTheWeek() async throws {
+        #expect(try await planCard(member: World.m, author: WorkoutPlan.teamAuthor).contains("montado por Equipe My Family Pal"))
+        #expect(try await !planCard(member: World.m, author: World.m).contains("montado por"))
+    }
+
     @Test("[RF-SAU-TREINO-015] C01 Descanso padrão na tela")
     func defaultRestOnScreen() async throws {
         let w = await World()

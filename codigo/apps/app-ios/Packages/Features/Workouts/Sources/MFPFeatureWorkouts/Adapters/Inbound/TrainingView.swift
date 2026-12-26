@@ -334,19 +334,18 @@ public struct TrainingView: View {
     private func planMeta(_ plan: WorkoutPlan, _ d: TrainingOverview) -> String {
         if case .weekly = plan.model {
             var parts = [T.workoutsPlanByWeekday, Fmt.workouts(PlanRules.weeklyWorkoutIds(plan).count)]
+            if let author = d.planAuthor { parts.append(T.workoutsBuiltBy(author)) }
             if let next = d.next { parts.append(T.workoutsNextRef(when(next))) }
             return parts.joined(separator: " · ")
         }
         let c = PlanRules.counts(plan.cycle)
         var parts = [T.workoutsWorkoutPlanByStructure]
-        if own {
+        if own, d.planAuthor == nil {
             parts.append(T.workoutsCycleSummary(c.days, Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
             if let next = d.next, let w = next.workout { parts.append(T.workoutsNextRef(T.workoutsDayWithName(next.position + 1, w.name))) }
         } else {
             parts.append(T.workoutsWorkoutsAndRests(Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
-            if let by = plan.createdBy, let author = d.members.first(where: { $0.id == by }) {
-                parts.append(T.workoutsBuiltBy(author.name))
-            }
+            if let author = d.planAuthor { parts.append(T.workoutsBuiltBy(author)) }
             if let next = d.next, let w = next.workout { parts.append(T.workoutsNextRef(T.workoutsDayWithName(next.position + 1, w.name))) }
         }
         return parts.joined(separator: " · ")

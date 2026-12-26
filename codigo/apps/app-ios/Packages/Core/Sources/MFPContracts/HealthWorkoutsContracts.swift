@@ -292,6 +292,8 @@ public struct ActivePlanDTO: Codable, Equatable, Sendable {
     public let model: String
     public let days: [PlanDayDTO]?
     public let cycle: [PlanCycleSlotDTO]?
+    /// Who built the plan: a member id, or "Equipe My Family Pal". Missing from a service older than PR 801.
+    public let createdBy: String?
 }
 
 public struct PlanNextDTO: Codable, Equatable, Sendable {

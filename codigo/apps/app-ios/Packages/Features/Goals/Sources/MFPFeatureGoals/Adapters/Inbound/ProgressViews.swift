@@ -373,12 +373,12 @@ public struct ProgressDetailView: View {
         }
     }
 
-    private func entryMeta(_ e: ProgressEntry, _ d: MemberHealth) -> String {
+    func entryMeta(_ e: ProgressEntry, _ d: MemberHealth) -> String {
         var parts = [e.date == d.today ? T.progressToday(GFmt.day(e.date)) : GFmt.day(e.date)]
         if e.isGoalInitial {
             parts.append(model.history.count > 1 ? T.progressGoalStart : T.progressStartValueLower)
-        } else if e.createdBy != d.member.memberId {
-            parts.append(e.createdBy == d.viewer.memberId ? T.progressRecordedByYou : T.progressRecordedBy(d.name(of: e.createdBy) ?? ""))
+        } else if e.createdBy != d.member.memberId, let author = d.authorName(e.createdBy) {
+            parts.append(e.createdBy == d.viewer.memberId ? T.progressRecordedByYou : T.progressRecordedBy(author))
         }
         if let n = e.note, !n.isEmpty { parts.append(T.healthNoteRef(n)) }
         return parts.joined(separator: " · ")
@@ -409,8 +409,8 @@ public struct ProgressDetailView: View {
                             Text(T.progressStartEntryBody(model.goal?.title ?? "")).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                                 .mfpLineHeight(1.5, size: 14)  // mfp-text-body-sm: 14/1.5
                                 .fixedSize(horizontal: false, vertical: true)
-                        } else {
-                            Text(T.progressEntryMeta(e.createdBy == data?.viewer.memberId ? T.healthYouLower : (data?.name(of: e.createdBy) ?? ""),
+                        } else if let data, let author = data.authorName(e.createdBy) {
+                            Text(T.progressEntryMeta(e.createdBy == data.viewer.memberId ? T.healthYouLower : author,
                                                      GFmt.day(e.date), GFmt.time(e.createdAt)))
                                 .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                         }

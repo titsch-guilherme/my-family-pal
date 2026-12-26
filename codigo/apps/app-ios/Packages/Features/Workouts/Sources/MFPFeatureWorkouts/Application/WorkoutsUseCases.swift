@@ -31,6 +31,12 @@ public struct TrainingOverview: Sendable, Equatable {
     public let next: PlanDay?
     public let ongoing: WorkoutSession?
     public var isEmpty: Bool { workouts.isEmpty && plan == nil }
+    /// "montado por …": the team or another member. Nil when the member built it, or when the author left the family and
+    /// only the id is known.
+    public var planAuthor: String? {
+        guard let by = plan?.createdBy, by != member.id else { return nil }
+        return by == WorkoutPlan.teamAuthor ? by : members.first { $0.id == by }?.name
+    }
     /// Os treinos fora do plano como dias soltos, numerados depois dos dias do plano (DEC-192).
     public var looseDays: [PlanDay] {
         others.enumerated().map { i, w in PlanDay(position: days.count + i, workout: w, isNext: false, isSuggestedRest: false, isLast: false, loose: true) }
