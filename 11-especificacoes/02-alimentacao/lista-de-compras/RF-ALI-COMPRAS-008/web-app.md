@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-COMPRAS-008-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-COMPRAS-008
@@ -547,3 +547,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-26 | criada | gerada a partir do RF aprovado |
+| 2026-12-26 | status a fazer → implementada |  |

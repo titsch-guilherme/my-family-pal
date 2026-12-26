@@ -1,0 +1,112 @@
+---
+id: VAL-RF-ALI-COMPRAS-008
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario]
+afeta: [web-app]
+rf: RF-ALI-COMPRAS-008
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-26
+---
+
+# Validação — RF-ALI-COMPRAS-008 Abrir a lista de qualquer seção da Alimentação
+
+Requisito: [RF-ALI-COMPRAS-008](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario/README.md#rf-ali-compras-008--abrir-a-lista-de-qualquer-seção-da-alimentação) · capacidade `lista-de-compras` · matriz: [RF-ALI-COMPRAS-008](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-COMPRAS-008` | `0a97786360c29fcd` | E1 |
+| Cenário | `Ícone nas quatro seções` | `999262b0c571b0fe` | E1 |
+| Cenário | `Abrir a lista pelo Diário` | `f3dac5ce1f24d92b` | E1 |
+| Cenário | `Voltar para a seção de origem` | `88cc5a8482eb4383` | E1 |
+| Cenário | `Tela interna não mostra o ícone` | `9fb046cfc008bc1a` | E1 |
+| RN | `RN-ALI-COMPRAS-017` | `95efd74e06e5a164` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | E1 |
+| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E1 |
+| Tela | `alimentacao/Cardapio` | `9e32d06fb86a3b6a` | E1 |
+| Tela | `alimentacao/Diario` | `bb82bdd42311bb7b` | E1 |
+| Tela | `alimentacao/ListaDeCompras` | `1b6838ef344da547` | E1 |
+| Tela | `alimentacao/Receitas` | `6a711ca85ccc4005` | E1 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummary` | `78a26a322201cfa5` | E1 |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
+| Componente | `MealLog` | `576660c6f405db86` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-COMPRAS-008` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Ícone nas quatro seções | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Ícone nas quatro seções | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Ícone nas quatro seções | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Ícone nas quatro seções | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C02 Abrir a lista pelo Diário | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Abrir a lista pelo Diário | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Voltar para a seção de origem | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Tela interna não mostra o ícone | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Tela interna não mostra o ícone | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-26 | `df32c9c32` | Local (Vitest, Chromium) | passou | PR da branch `claude/project-thread-628hi2`; web-app: `foods` 301 de 301, `recipes` 80 de 80, `menu` 132 de 132 e `web-navigation` 84 de 84; capturas de Diário, Cardápio, Receitas e Alimentos em 4 tamanhos, de 98,1% a 99,8% |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-26 | validação inicial | C01, C02, C03, C04 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Falta a jornada E2E do web (C01, C02 e C03), que roda contra dev depois do merge (DEC-673). Android e iPhone vêm em PRs próprios (DEC-730).
