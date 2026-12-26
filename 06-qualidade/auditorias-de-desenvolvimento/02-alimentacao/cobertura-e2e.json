@@ -1198,7 +1198,8 @@
       "cenario": "C03",
       "titulo": "Porção inválida",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
@@ -5075,7 +5076,8 @@
       "cenario": "C01",
       "titulo": "Meta por calorias",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-009",
