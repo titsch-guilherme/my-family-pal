@@ -281,7 +281,7 @@
     {
       "rf": "RF-LND-LEGAL-004",
       "cenario": "C05",
-      "titulo": "Sem acesso à conta Google",
+      "titulo": "Sem acesso à conta",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "01-visitar-a-landing"
