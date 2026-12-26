@@ -13,6 +13,7 @@ func flashText(_ e: GoalsFlashEvent) -> String {
     case .entryUpdated: T.progressRecordedNoGoal
     case .entryDeleted: T.progressRecordedNoGoal
     case .assessmentDeleted: T.progressRecordedNoGoal
+    case .failed: T.commonNetwork
     }
 }
 
@@ -29,9 +30,6 @@ public struct GoalsListView: View {
     public init(model: GoalsListModel, sectionNav: AnyView, onOpen: @escaping (Goal) -> Void = { _ in }, onCreate: @escaping () -> Void = {},
                 onEdit: @escaping (Goal) -> Void = { _ in }) {
         self.model = model; self.sectionNav = sectionNav; self.onOpen = onOpen; self.onCreate = onCreate; self.onEdit = onEdit
-        let center = MfpSnackbarCenter()
-        if let f = model.session.flash { center.show(MfpSnackbarMessage(flashText(f))); model.session.flash = nil }
-        _snackbar = State(initialValue: center)
     }
 
     private var data: MemberHealth? { model.data }
@@ -61,17 +59,10 @@ public struct GoalsListView: View {
         .mfpSheet(item: model.actionsFor) { g in actionsSheet(g) }
         .overlay { if sizeClass != .regular { Color.clear.mfpSnackbar(snackbar) } }
         .task { if model.state == .loading || model.showsAnotherMember { await model.refresh() } }
-        .onChange(of: model.session.flash) { _, f in show(f) }
-        .onAppear { show(model.session.flash) }
+        .goalsNotice(model.session, on: snackbar)
         .mfpDialog(item: $model.reachedPrompt) { g in reachedDialog(g) }
         .mfpDialog(item: $model.deleting) { g in goalDeleteDialog(g, model: model) }
         .mfpDialog(isPresented: $model.healthNotice) { healthNoticeDialog }
-    }
-
-    private func show(_ f: GoalsFlashEvent?) {
-        guard let f else { return }
-        snackbar.show(MfpSnackbarMessage(flashText(f)))
-        model.session.flash = nil
     }
 
     private func create() {

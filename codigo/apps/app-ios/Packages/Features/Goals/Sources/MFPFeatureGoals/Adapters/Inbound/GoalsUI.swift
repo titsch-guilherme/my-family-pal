@@ -225,6 +225,18 @@ struct HealthPage<Content: View, Dock: View>: View {
 }
 
 /// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
+extension View {
+    /// Shows the quick notice of the last action, on arriving or while the screen is open, once (DIV-2186).
+    func goalsNotice(_ session: GoalsSession, on snackbar: MfpSnackbarCenter) -> some View {
+        func show(_ e: GoalsFlashEvent?) {
+            guard let e else { return }
+            snackbar.show(MfpSnackbarMessage(flashText(e), error: e == .failed))
+            session.flash = nil
+        }
+        return onChange(of: session.flash) { _, e in show(e) }.onAppear { show(session.flash) }
+    }
+}
+
 /// The place of the content while nothing was read: the loading, or the error with "Tentar de novo" (RN-APP-DADOS-007, DIV-2163).
 struct GoalsNotRead: View {
     let model: GoalsActionModel

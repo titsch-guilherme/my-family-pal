@@ -982,7 +982,8 @@
         "android:workouts",
         "web:tasks",
         "web:calendar",
-        "ios:workouts"
+        "ios:workouts",
+        "ios:goals"
       ]
     },
     "common.loading": {

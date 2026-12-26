@@ -26,6 +26,8 @@ public enum GoalsFlashEvent: Equatable, Sendable {
     case entryUpdated
     case entryDeleted
     case assessmentDeleted
+    /// The service refused the command or did not answer: nothing was saved (DIV-2186).
+    case failed
 }
 
 /// Estado compartilhado entre as telas do módulo: o membro escolhido e o aviso rápido.
@@ -174,9 +176,13 @@ public class GoalsActionModel {
             return value
         } catch {
             actionError = asGoalsError(error)
+            if !tellsFailureInPlace { session.flash = .failed }
             return nil
         }
     }
+
+    /// An open sheet says itself that the command failed, next to what was typed; elsewhere it is the quick notice (DIV-2186).
+    var tellsFailureInPlace: Bool { false }
 }
 
 // MARK: - Objetivos
@@ -474,14 +480,17 @@ public final class ProgressModel: GoalsActionModel {
     public var suggestsGoal: Bool { goal == nil && !history.isEmpty && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
 
     override func closeOpen() { form = nil; actionsFor = nil; reachedPrompt = nil; deleting = nil }
+    override var tellsFailureInPlace: Bool { form != nil }
 
     public func openNew() {
         guard let d = data else { return }
+        actionError = nil
         form = EntryForm(entry: nil, valueText: "", date: d.today, note: "")
     }
 
     public func openEdit(_ e: ProgressEntry) {
         guard data?.canEditEntries == true else { return }
+        actionError = nil
         form = EntryForm(entry: e, valueText: GoalsFormat.number(GoalsFormat.shown(e.value, e.unit, e.measure), minDecimals: e.measure.measureId == nil ? 0 : 1), date: e.date, note: e.note ?? "")
     }
 
