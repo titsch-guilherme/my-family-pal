@@ -142,6 +142,13 @@ class MfpNavigationRulesTest {
         assertEquals(listOf(MfpRoute.Diary(), MfpRoute.Menu, MfpRoute.Recipes()), nav.stackOf(Nutrition))
     }
 
+    @Test
+    fun `(RF-INI-PASSOS-004) C04 criar um objetivo pelo Início abre em Saúde, na seção Objetivos`() {
+        assertEquals(Health, MfpDestination.of(MfpRoute.GoalCreate))
+        assertEquals(MfpRoute.Goals, MfpDestination.sectionOf(MfpRoute.GoalCreate))
+        assertTrue(MfpDestination.isRoot(MfpRoute.GoalCreate))
+    }
+
     /** DIV-1628: "Ver diário" opens the diary of whom the food was logged for, on that day, in the place of "Adicionar". */
     @Test
     fun `RF-APP-NAV-007 C05 the diary of another member or day is still the Diario section`() {

@@ -128,6 +128,20 @@ body,
 .mfp-entry__wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
 .mfp-entry__hint { margin: 0; text-align: center; }
 @media (min-width: 840px) { .mfp-entry__lockup { gap: var(--mfp-space-4); } .mfp-entry__wordmark { font-size: 56px; } }
+/* E-mail and password (LoginComSenha, CriarConta, CodigoEmail, EsqueciSenha): the "ou" between two lines, the head with the
+   back button and the fields under it. */
+.mfp-entry__or { margin: 0; display: flex; align-items: center; gap: var(--mfp-space-3); color: var(--mfp-text-secondary); }
+.mfp-entry__or::before, .mfp-entry__or::after { content: ""; flex: 1; height: 1px; background: var(--mfp-border-default); }
+.mfp-entry__fields { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.mfp-entry__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mfp-space-4); }
+.mfp-entry__head h1 { margin: 0; }
+.mfp-entry__head p { margin: 10px 0 0; }
+.mfp-entry__form { --mfp-stack-gap: var(--mfp-space-4); margin-top: var(--mfp-space-5); }
+/* Eye of a password: drawn where the prototype has the trailing icon (14 px from the edge), with a 44 px target. */
+.mfp-field__reveal { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); color: var(--mfp-text-secondary); }
+.mfp-field__control:has(> .mfp-field__reveal) > .mfp-field__input { padding-right: 48px; }
+/* The checkbox covers its whole label; a link in the label stays on top of it. */
+.mfp-checkbox__label .mfp-link { position: relative; }
 
 /* Sheet with an illustration (a question to the person, e.g. the notice permission of ExecucaoTreino): the
    illustration and the title are centered, as the prototype draws it; the close button stays at the top corner. */

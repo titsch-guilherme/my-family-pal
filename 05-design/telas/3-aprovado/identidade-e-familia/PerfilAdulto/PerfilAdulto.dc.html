@@ -58,6 +58,14 @@
         </dl>
       </section>
 
+      <sc-if value="{{hasPasswordChanged}}">
+        <!-- De volta de "Trocar senha" (RF-IDF-SENHA-007 C03, FL-IDF-SENHA-04) -->
+        <div class="mfp-banner mfp-banner--success" role="status">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Senha trocada. Saímos da sua conta nos outros aparelhos.</p></div>
+        </div>
+      </sc-if>
+
       <sc-if value="{{hasNote}}">
         <div class="mfp-banner mfp-banner--info">
           <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg>
@@ -185,6 +193,7 @@ class Component extends DCLogic {
       ['proprioMembro', 'Próprio perfil · Membro (Marina)'],
       ['semFamilia', 'Próprio perfil · ainda sem família'],
       ['proprioComSenha', 'Próprio perfil · conta com senha (item "Trocar senha", RF-IDF-SENHA-007)'],
+      ['senhaTrocada', 'Próprio perfil · senha trocada (RF-IDF-SENHA-007 C03)'],
       ['confirmarPromover', 'Confirmar: tornar administrador'],
       ['confirmarRebaixar', 'Confirmar: remover papel de administrador'],
       ['confirmarRemover', 'Confirmar: remover Marina da família'],
@@ -217,7 +226,7 @@ class Component extends DCLogic {
       semFamilia: { who: gui, own: true, noFamily: true, actions: () => [B('mfp-button--outline', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../CriarFamilia/CriarFamilia.dc.html', tbc: ''},
       proprioComSenha: { who: gui, own: true, role: 'Administrador', password: true, actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--outline', 'Remover meu papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], tbc: ''}
     };
-    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin', idioma: 'proprioAdmin', unidades: 'proprioAdmin', unidadesGranular: 'proprioAdmin' };
+    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin', idioma: 'proprioAdmin', unidades: 'proprioAdmin', unidadesGranular: 'proprioAdmin', senhaTrocada: 'proprioComSenha' };
     const baseState = P[state] ? state : (st.base && P[st.base] ? st.base : baseFor[state]);
     const p = P[baseState];
     const who = p.who;
@@ -281,6 +290,7 @@ class Component extends DCLogic {
       preferencesMeta: p.noFamily ? 'Idioma e unidades' : 'Idioma, unidades e navegação',
       hasDanger: danger.length > 0, danger,
       hasPasswordItem: !!p.password,
+      hasPasswordChanged: state === 'senhaTrocada',
       changePasswordHref: keep('../TrocarSenha/TrocarSenha.dc.html'),
       privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.',
       hasDialog: !!d,
