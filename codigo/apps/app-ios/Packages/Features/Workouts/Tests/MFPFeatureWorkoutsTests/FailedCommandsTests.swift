@@ -141,4 +141,20 @@ import ViewInspector
         await m.archive(active)
         #expect(!m.notSaved && training.data?.plan == nil && training.flow.flash == .archived(plan: active.name))
     }
+
+    @Test("[RF-SAU-TREINO-010] C08 O segundo toque em Por estrutura não grava o plano outra vez")
+    func structureTwice() async throws {
+        let w = await World()
+        let m = await online(w)
+        m.openWeek()
+        await m.saveWeek()
+        #expect(await w.gateway.planOf(World.g)?.isCycle == false)
+        await m.useStructure()
+        let made = await w.gateway.planOf(World.g)
+        // With a write that would fail, the second tap has nothing to say: it asks for nothing.
+        await w.gateway.loseNextWriteAnswer()
+        await m.useStructure()
+        #expect(m.flow.flash == nil)
+        #expect(await w.gateway.planOf(World.g) == made && made?.isCycle == true)
+    }
 }

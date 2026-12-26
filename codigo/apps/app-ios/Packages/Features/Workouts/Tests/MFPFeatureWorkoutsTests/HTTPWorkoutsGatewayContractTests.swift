@@ -192,6 +192,21 @@ import Testing
         #expect(same.count == 2 && same[0] != nil && same[0] == same[1])
     }
 
+    @Test("[RF-SAU-TREINO-017] C02 Tirar outro treino posto no mesmo dia da semana, depois de uma resposta perdida, é outro pedido (DIV-2184)")
+    func weekdayWithAnotherWorkout() async throws {
+        let t = LosingTransport("RemoveWorkoutFromPlan")
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()]))
+        func plan(_ monday: String) -> WorkoutPlan {
+            WorkoutPlan(id: "p-1", memberId: "m-guilherme", name: "P",
+                        model: .weekly([.mon: WeeklySlot(workoutId: monday), .wed: WeeklySlot(workoutId: "w-3")]), createdBy: nil)
+        }
+        await #expect(throws: WorkoutsError.self) { try await gw.removeFromPlan(plan("w-1"), position: 0) }
+        // Put there on another device: this one kept the key of the first removal.
+        try await gw.removeFromPlan(plan("w-2"), position: 0)
+        let keys = t.keys("RemoveWorkoutFromPlan")
+        #expect(keys.count == 2 && keys[0] != nil && keys[0] != keys[1])
+    }
+
     @Test("[RF-SAU-TREINO-018] C04 Escolher de novo o plano de outra pessoa depois de uma resposta perdida leva a mesma chave (DIV-2184)")
     func choiceKeepsItsKey() async throws {
         let t = LosingTransport("ChooseWorkoutPlan")

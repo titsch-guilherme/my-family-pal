@@ -119,8 +119,8 @@ import Testing
         let w = await World()
         let m = await training(w)
         let push2 = try #require(m.data?.days.firstIndex { $0.workout?.name == "Empurrar 2" })
-        await overlapping(w, [{ await m.useStructure() }, { await m.moveDay(from: push2, to: 0) }, { await m.removeFromPlan(position: 0) }])
-        #expect(names(m) == ["Empurrar 1", "Puxar 1", "Pernas 1", "Folga", "Puxar 2", "Pernas 2", "Folga"])
+        await overlapping(w, [{ await m.addRest() }, { await m.moveDay(from: push2, to: 0) }, { await m.removeFromPlan(position: 0) }])
+        #expect(names(m) == ["Empurrar 1", "Puxar 1", "Pernas 1", "Folga", "Puxar 2", "Pernas 2", "Folga", "Folga"])
     }
 
     @Test("[RF-SAU-TREINO-010] C07 Duas mudanças sem conexão voltam à última ordem guardada (DIV-2151)")

@@ -670,7 +670,8 @@ public final class TrainingModel {
     /// "Por estrutura", from a weekly plan.
     public func useStructure() async {
         await changePlan { d in
-            guard let plan = d.plan else { return }
+            // A second tap, or asked again after a lost answer: the plan is already as asked.
+            guard let plan = d.plan, !plan.isCycle else { return }
             try await useCases.savePlan(PlanRules.byStructure(plan), member: d.member, viewer: d.viewer)
         }
     }
