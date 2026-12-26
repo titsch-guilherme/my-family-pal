@@ -602,7 +602,10 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun reauthenticate() {
         _needsReauth.value = false
-        viewModelScope.launch { session.signIn() }
+        viewModelScope.launch {
+            // FL-IDF-AUTH-05 E1: also when the sign-in was with another account (DIV-2140).
+            if (session.reauthenticate() == SignInOutcome.Failed) _actionError.value = MfpError.Unknown()
+        }
     }
 
     fun dismissReauth() {
