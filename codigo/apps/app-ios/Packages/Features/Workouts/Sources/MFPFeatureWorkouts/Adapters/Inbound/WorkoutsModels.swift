@@ -654,6 +654,8 @@ public final class ExerciseModel {
         public let history: [ExerciseHistoryEntry]
         public let records: [PersonalRecord]
         public let viewer: Viewer
+        /// Whose history it is.
+        public let member: HealthMember?
         /// The card "Vídeo da família" (RF-SAU-EXERCICIO-007); nil leaves it out.
         public var video: FamilyVideo?
     }
@@ -686,8 +688,18 @@ public final class ExerciseModel {
             if let member { history = try await useCases.history(of: member, exerciseId: exerciseId, viewer: viewer) }
             let video = await reading
             state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer,
-                                   video: video.read ? FamilyVideo(video.value, members: members, viewer: viewer) : nil))
-        } catch { state = .failed(asWorkoutsError(error)) }
+                                   member: member, video: video.read ? FamilyVideo(video.value, members: members, viewer: viewer) : nil))
+        } catch {
+            // What was already read of this same person stays on the screen; otherwise it says that it could not load.
+            if let shown = state.value, shown.member?.id == (flow.memberId ?? shown.viewer.memberId) { return }
+            state = .failed(asWorkoutsError(error))
+        }
+    }
+
+    /// "Tentar de novo": the skeleton again, then the reading.
+    public func retry() async {
+        state = .loading
+        await refresh()
     }
 
     private func readVideo() async -> (read: Bool, value: ExerciseVideo?) {

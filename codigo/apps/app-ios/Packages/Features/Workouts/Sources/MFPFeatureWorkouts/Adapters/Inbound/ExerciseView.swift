@@ -40,7 +40,7 @@ public struct ExerciseView: View {
                         if !history, let addLabel { MfpActionDock { MfpButton(addLabel, large: true, action: onAdd) } }
                     }
                 } else {
-                    Spacer()
+                    notRead
                 }
             }
             .background(MfpColor.bgApp)
@@ -51,7 +51,27 @@ public struct ExerciseView: View {
     }
 
     private func owner(_ c: ExerciseModel.Content) -> String {
-        model.flow.memberId == nil || model.flow.memberId == c.viewer.memberId ? T.healthYouLower : (model.flow.memberId ?? "")
+        c.member.map { $0.id == c.viewer.memberId ? T.healthYouLower : $0.name } ?? T.healthYouLower
+    }
+
+    /// Without the exercise yet: the way back stays, with the skeleton while it loads or the error and "Tentar de novo".
+    @ViewBuilder private var notRead: some View {
+        MfpTopBar(T.exercisesTitle, overline: T.healthOverlineWorkouts, large: true, backLabel: T.commonBack, onBack: onBack)
+            .healthPageTop(sizeClass)
+        Group {
+            if case .failed(let error) = model.state {
+                HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) {
+                    // Who may not see this history would get the same answer again.
+                    if error.kind != .forbidden {
+                        MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } }
+                    }
+                }
+            } else {
+                MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
+            }
+        }
+        .padding(.horizontal, HealthPage.margin(sizeClass))
+        Spacer()
     }
 
     // MARK: Detalhe

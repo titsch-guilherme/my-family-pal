@@ -369,6 +369,19 @@ import UIKit
         try await Captura.gravar("biblioteca-exercicios-historico") { ExerciseView(model: m, history: true, onBack: {}) }
     }
 
+    @Test("[RF-SAU-EXERCICIO-005] C03 biblioteca-exercicios-historico-membro")
+    func bibliotecaHistoricoMembro() async throws {
+        let w = await World()
+        // The two sessions of Marina in the prototype.
+        await w.gateway.setHistory(memberId: World.m, exerciseId: "back-squat", [
+            ExerciseHistoryEntry(sessionId: "m-1", date: at(11, 26), workoutName: "Treino livre", sets: [LoggedSet(loadKg: 55, reps: 8)]),
+            ExerciseHistoryEntry(sessionId: "m-2", date: at(12, 4), workoutName: "Treino livre", sets: [LoggedSet(loadKg: 60, reps: 8)]),
+        ])
+        let m = ExerciseModel(exerciseId: "back-squat", useCases: w.uc, flow: flow(w, member: World.m))
+        await m.refresh()
+        try await Captura.gravar("biblioteca-exercicios-historico-membro") { ExerciseView(model: m, history: true, onBack: {}) }
+    }
+
     // MARK: ExecucaoTreino
 
     @Test("[RF-SAU-EXECUCAO-002] execucao-treino-serie")
@@ -391,6 +404,14 @@ import UIKit
     func execucaoDescanso() async throws {
         let w = await World()
         try await gravarSessao("execucao-treino-descanso", w, try await sessaoPullover(w, logFirst: true))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-006] C03 execucao-treino-primeira-vez")
+    func execucaoPrimeiraVez() async throws {
+        let w = await World()
+        // Nobody did the exercise before: no "Recorde", no last 1RM and no note of the last time.
+        await w.gateway.setHistory(memberId: World.g, exerciseId: "dumbbell-pullover", [])
+        try await gravarSessao("execucao-treino-primeira-vez", w, try await sessaoPullover(w, logFirst: true))
     }
 
     @Test("[RF-SAU-EXECUCAO-004] execucao-treino-descanso-fim")

@@ -7813,8 +7813,8 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7836,8 +7836,8 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7859,8 +7859,8 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7882,8 +7882,8 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7905,8 +7905,8 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7928,8 +7928,8 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7951,8 +7951,8 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7974,8 +7974,176 @@
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
       "dados": "app com adaptadores simulados",
-      "sha": "f1c49a740f",
-      "capturado_em": "2026-12-26T04:40:03",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-historico-membro-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Histórico de outro membro",
+      "roteiro": "biblioteca-exercicios-historico-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10904,6 +11072,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "7d518844d",
       "capturado_em": "2026-12-25T22:06:13",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-primeira-vez-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "roteiro": "execucao-treino-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "5112de9786",
+      "capturado_em": "2026-12-26T06:03:24",
       "origem": "swift-snapshot-testing"
     },
     {
