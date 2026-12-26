@@ -113,10 +113,7 @@ struct TargetsSuggestView: View {
             Panel {
                 if let e = estimate(result?.explanation, suggested) { Note(e) }
                 Note(T.targetsSuggested)
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(suggested.kcal ?? 0)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text(T.targetsKcalPerDay).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
-                }
+                BigCalories(value: DiaryFmt.kcal(suggested.kcal ?? 0), unit: T.targetsKcalPerDay)
                 TargetsSplit(t: suggested)
                 if result?.explanation?.floorApplied == true { Note(T.targetsFloorApplied(DiaryFmt.kcal(suggested.kcal ?? 0))) }
                 MfpButton(T.targetsAdjust, variant: .text) { model.adjust(); onNavigate(.targetsEdit) }
