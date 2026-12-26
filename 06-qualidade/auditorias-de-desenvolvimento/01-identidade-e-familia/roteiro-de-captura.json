@@ -87,6 +87,12 @@
             "pausa": 800
           },
           {
+            "clicar": "Mais"
+          },
+          {
+            "pausa": 400
+          },
+          {
             "clicar": {
               "texto": "Família",
               "exato": false
@@ -2767,9 +2773,7 @@
       "criterios": [],
       "descricao": "Convite ainda carregando",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000",
@@ -2800,9 +2804,7 @@
       "criterios": [],
       "descricao": "Quem abre o convite já é membro de outra família (Casa Silva)",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000?persona=outrafamilia",
@@ -2823,9 +2825,7 @@
       "criterios": [],
       "descricao": "Confirmação de sair da família atual e aceitar",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000?persona=outrafamilia",
@@ -2853,9 +2853,7 @@
       "criterios": [],
       "descricao": "Confirmação para o único adulto da outra família: ela é excluída",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000?persona=unicoadulto",
@@ -2883,9 +2881,7 @@
       "criterios": [],
       "descricao": "O único administrador da outra família precisa escolher outro antes de sair",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000?persona=unicoadmin",
@@ -2906,9 +2902,7 @@
       "criterios": [],
       "descricao": "Convite de vínculo do dependente, sem sessão",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/profile",
@@ -2952,9 +2946,7 @@
       "criterios": [],
       "descricao": "Convite de vínculo aberto com uma conta que já está em uma família",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "invite/token-lia-00000000000000000?persona=outrafamilia",
@@ -2975,9 +2967,7 @@
       "criterios": [],
       "descricao": "Sem conexão ao carregar o convite",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000",
@@ -3097,9 +3087,7 @@
       "criterios": [],
       "descricao": "Adicionar membro com o nome de um adulto preenchido",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/add",
@@ -3130,9 +3118,7 @@
       "criterios": [],
       "descricao": "Criando o convite: botão ocupado",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/add",
@@ -3171,9 +3157,7 @@
       "criterios": [],
       "descricao": "Falha de rede ao criar o convite",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/add",
@@ -3212,9 +3196,7 @@
       "criterios": [],
       "descricao": "Falha de rede ao adicionar o dependente",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/add",
@@ -3256,9 +3238,7 @@
       "criterios": [],
       "descricao": "Membro sem papel de administrador: só adiciona dependente",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/add?persona=membro",
@@ -3289,9 +3269,7 @@
       "criterios": [],
       "descricao": "Nome apagado: botão desativado",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/create?persona=nova",
@@ -3323,9 +3301,7 @@
       "criterios": [],
       "descricao": "Criando a família: botão ocupado",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/create?persona=nova",
@@ -3359,9 +3335,7 @@
       "criterios": [],
       "descricao": "Falha de rede ao criar a família",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/create?persona=nova",
@@ -3396,9 +3370,7 @@
       "criterios": [],
       "descricao": "Quem foi removido da família anterior vê o aviso",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/create?persona=removida",
@@ -3419,9 +3391,7 @@
       "criterios": [],
       "descricao": "Confirmação de sair da conta, sem família",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/create?persona=nova",
@@ -3449,9 +3419,7 @@
       "criterios": [],
       "descricao": "Perfil da dependente recém-adicionada, com a Snackbar",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/add",
@@ -3488,9 +3456,7 @@
       "criterios": [],
       "descricao": "Convite de vínculo em aberto",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-lia1?persona=vinculopendente",
@@ -3510,9 +3476,7 @@
       "criterios": [],
       "descricao": "Conta Google vinculada: desvincular e converter",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-lia1?persona=vinculada",
@@ -3532,9 +3496,7 @@
       "criterios": [],
       "descricao": "Confirmação de cancelar o convite de vínculo",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-lia1?persona=vinculopendente",
@@ -3562,9 +3524,7 @@
       "criterios": [],
       "descricao": "Confirmação de desvincular a conta",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-lia1?persona=vinculada",
@@ -3592,9 +3552,7 @@
       "criterios": [],
       "descricao": "Confirmação de converter em perfil adulto",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-lia1?persona=vinculada",
@@ -3622,9 +3580,7 @@
       "criterios": [],
       "descricao": "Confirmação de remover a dependente e excluir o perfil",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-lia1",
@@ -3655,9 +3611,7 @@
       "criterios": [],
       "descricao": "Diálogo de editar o nome da dependente",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-lia1",
@@ -3691,9 +3645,7 @@
       "criterios": [],
       "descricao": "Lista da família vista por quem não é administrador",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family?persona=membro",
@@ -3713,9 +3665,7 @@
       "criterios": [],
       "descricao": "Volta do compartilhamento: Pedro pendente e a Snackbar",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/add",
@@ -3755,9 +3705,7 @@
       "criterios": [],
       "descricao": "Lista-detalhe com o próprio perfil aberto",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-guilherme",
@@ -3788,9 +3736,7 @@
       "criterios": [],
       "descricao": "Tela média: o perfil da Marina ocupa o painel inteiro (`marina` + `pane=detail`)",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -3816,9 +3762,7 @@
       "criterios": [],
       "descricao": "Login de quem já tem família: a mesma tela, que leva ao Início",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/profile",
@@ -3861,9 +3805,7 @@
       "criterios": [],
       "descricao": "Entrando: o botão espera o Google",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/profile",
@@ -3915,9 +3857,7 @@
       "criterios": [],
       "descricao": "Falha de login: a mensagem e o botão para tentar de novo",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/profile",
@@ -3961,9 +3901,7 @@
       "criterios": [],
       "descricao": "A sessão terminou: aviso informativo",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/profile",
@@ -4007,9 +3945,7 @@
       "criterios": [],
       "descricao": "Conta não convidada para o ambiente de desenvolvimento",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/profile",
@@ -4053,9 +3989,7 @@
       "criterios": [],
       "descricao": "Administrador vê outro administrador",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -4092,9 +4026,7 @@
       "criterios": [],
       "descricao": "Próprio perfil de administrador, com outro na família",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -4140,9 +4072,7 @@
       "criterios": [],
       "descricao": "Próprio perfil do único adulto da família",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -4185,9 +4115,7 @@
       "criterios": [],
       "descricao": "Próprio perfil de quem não é administrador",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1?persona=membro",
@@ -4207,9 +4135,7 @@
       "criterios": [],
       "descricao": "Confirmação de remover o papel de administrador",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -4252,9 +4178,7 @@
       "criterios": [],
       "descricao": "Confirmação de sair da família",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1?persona=membro",
@@ -4282,9 +4206,7 @@
       "criterios": [],
       "descricao": "O único administrador precisa escolher outro antes de sair",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-guilherme",
@@ -4312,9 +4234,7 @@
       "criterios": [],
       "descricao": "Confirmação de sair para o único adulto: a família é excluída",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -4363,9 +4283,7 @@
       "criterios": [],
       "descricao": "Confirmação de excluir a conta do único adulto: a família deixa de existir",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -4414,9 +4332,7 @@
       "criterios": [],
       "descricao": "Diálogo de editar o próprio nome",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -4468,9 +4384,7 @@
       "criterios": [],
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/terms?terms=old",
@@ -4491,9 +4405,7 @@
       "criterios": [],
       "descricao": "Não aceitou: a conta não é criada",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "account/terms",
