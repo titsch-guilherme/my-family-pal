@@ -8865,6 +8865,12 @@
         "em": "2026-12-25T19:00:35",
         "confirmado_por": "Guilherme, thread Levar os produtos de marca a prod, 2026-12-25 18:53 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-26-r36",
+      "gerada_em": "2026-12-26T05:22:12",
+      "itens": 249,
+      "registrada_em": null
     }
   ],
   "auditorias": [
