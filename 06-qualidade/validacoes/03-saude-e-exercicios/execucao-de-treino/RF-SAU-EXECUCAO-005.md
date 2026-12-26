@@ -168,7 +168,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E30 | 2026-12-26 | `ab510aaa96` | Local (Vitest) | passou | código da `main` com o PR 808 (campo opcional `replacesExerciseId` no contrato), rodado na revisão do PR 815: servico-saude 304 e 181, web-app workouts 418, api-agente `workout.test.ts` |
 | E31 | 2026-12-26 | `dfdbfaac21` | Local (Vitest) | passou | https://github.com/titsch-guilherme/my-family-pal/pull/842 |
 | E32 | 2026-12-26 | `53f761217a` | Local (Vitest, nuvem) | passou | revisão do PR titsch-guilherme/my-family-pal#842, com a correção da volta ao exercício trocado (C11, C12): workouts 446 |
-| E33 | 2026-12-26 | `19ecfb5755` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | a troca com séries feitas no iPhone (r38 e r39), sobre os PRs 645 e 844; app-ios: Core 131, Workouts 291, Goals 105, capturas do 03 92 e Core no simulador 32. A jornada `40-trocar-com-series-feitas-ios.yaml` (C09 e C11) ainda não rodou contra dev |
+| E33 | 2026-12-26 | `9fd3b5748` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 857](https://github.com/titsch-guilherme/my-family-pal/pull/857): a troca com séries feitas no iPhone (r38 e r39), sobre os PRs 645 e 844; app-ios: Core 131, Workouts 292, Goals 105, capturas do 03 92 e Core no simulador 32. A jornada `40-trocar-com-series-feitas-ios.yaml` (C09 e C11) ainda não rodou contra dev |
 
 ## 3. RNF verificados junto
 
