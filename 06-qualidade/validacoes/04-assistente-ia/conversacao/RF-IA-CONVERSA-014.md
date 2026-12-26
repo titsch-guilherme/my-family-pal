@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-014
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IA-CONVERSA-014 Foto na conversa
@@ -93,6 +93,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C10 Histórico | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C10 Histórico | ali, and, ios |  |  |  |  |  |
 | C10 Histórico | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
+| C11 Dependente com conta manda uma foto | agente, and, ios, web |  |  |  |  |  |
+| C12 Foto do dependente ainda não liberada no ambiente | agente, and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -129,3 +131,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 - O serviço está pronto; a parte das telas entra com os PRs do web e dos apps nativos. O teste com o modelo real espera a liberação da conta na AWS.
 - C05: o teste do serviço prova a busca do alimento pelo nome lido e, no Android e no iPhone, o botão que abre o leitor (`RN-IA-CONVERSA-019` c). Se o modelo de fato chama as duas ferramentas para uma embalagem, só o uso com o modelo real mostra.
 - A E4 achou um defeito que os testes não viam: o cliente do web lia a resposta do command por fora do envelope (`result`), e a foto não subia. Corrigido no `6337adb24`, com o envelope real nos testes. O filtro de imagem e a leitura da foto seguem sem prova até o modelo ser liberado.
+- C11 e C12 entraram com a rodada r22 (`DEC-2200`, 2026-12-26) e esperam o PR de código. Hoje o serviço recusa a foto do dependente em todos os ambientes.
