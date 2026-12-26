@@ -449,10 +449,17 @@ public final class LibraryModel {
     public var regions: Set<MuscleRegion> = []
     public var equipment: Set<Equipment> = []
     public private(set) var results: [Exercise] = []
+    /// The last load answered: only then an empty list means that nothing was found.
+    private var answered = false
+    /// Nothing found by the text or by the filters alone, which has its own message and "Criar exercício da família".
+    public var nothingFound: Bool { results.isEmpty && picked.isEmpty && (!query.isEmpty || answered && activeFilters > 0) }
     public private(set) var recent: [String] = []
     /// Escolhidos (na ordem do toque).
     public var selected: [String] = []
     public var creating = false
+    /// The "Filtros" sheet is open; each choice in it applies at once (RF-SAU-EXERCICIO-001 C07).
+    public var filtersOpen = false
+    public var activeFilters: Int { regions.count + equipment.count }
     public var actionError: WorkoutsError?
     private var initialized = false
     /// Number of the last load: typing or tapping two filters quickly leaves loads in flight, and an older one that
@@ -496,12 +503,14 @@ public final class LibraryModel {
                 (regions.isEmpty || e.primary.contains { regions.contains($0.region) } || e.secondary.contains { g in regions.contains { $0.groups.contains(g) } })
                     && (equipment.isEmpty || equipment.contains(e.equipment.filterFamily))
             }.prefix(Self.swapShown))
+            answered = true
             return
         }
-        let found = (try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
-                                                memberId: member)) ?? []
+        let found = try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
+                                               memberId: member)
         guard load == loads else { return }
-        results = found
+        results = found ?? []
+        answered = found != nil
     }
 
     public func toggle(_ id: String) {
@@ -520,6 +529,12 @@ public final class LibraryModel {
 
     public func toggle(equipment e: Equipment) async {
         if equipment.contains(e) { equipment.remove(e) } else { equipment.insert(e) }
+        await refresh()
+    }
+
+    /// "Limpar": takes every filter off and keeps the sheet open.
+    public func clearFilters() async {
+        regions = []; equipment = []
         await refresh()
     }
 
@@ -573,10 +588,44 @@ public final class LibraryModel {
         } catch { actionError = asWorkoutsError(error); return false }
     }
 
-    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?) async -> Exercise? {
+    /// The family exercise being created (RF-SAU-EXERCICIO-003): up to 3 main muscles. Nothing comes chosen, as on the web:
+    /// what the prototype shows filled in is its example.
+    struct Draft {
+        var name = ""
+        var primary: [MuscleGroup] = []
+        var equipment: Equipment = .other
+        var log: LogChoice?
+        /// "Mais…" was tapped: every muscle instead of the first four.
+        var allMuscles = false
+        /// "Salvar" was tapped with something missing: the fields say what (C02).
+        var checked = false
+
+        var nameError: String? { checked && !(1...ExerciseRules.nameMax).contains(trimmed.count) ? T.exercisesNameInvalid : nil }
+        var logError: String? { checked && log == nil ? T.exercisesLogTypeRequired : nil }
+        private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    }
+
+    var draft = Draft()
+    private var saving = false
+    enum SaveResult: Equatable { case saved, incomplete, busy, failed }
+
+    /// "Salvar e adicionar": with something missing the fields say so (C02), and a failure keeps what was typed.
+    func saveDraft() async -> SaveResult {
+        draft.checked = true
+        guard draft.nameError == nil, let log = draft.log else { return .incomplete }
+        guard !saving else { return .busy }
+        saving = true
+        defer { saving = false }
+        let created = await create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
+                                   logType: log.logType, stopwatch: log.usesStopwatch)
+        return created == nil ? .failed : .saved
+    }
+
+    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()
-            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType, createdBy: viewer.memberId)
+            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
+                                                               stopwatch: stopwatch, createdBy: viewer.memberId)
             selected.append(e.id)
             creating = false
             await refresh()

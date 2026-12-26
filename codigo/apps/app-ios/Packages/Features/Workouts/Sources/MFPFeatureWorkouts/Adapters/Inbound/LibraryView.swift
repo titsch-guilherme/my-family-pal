@@ -9,20 +9,16 @@ public struct LibraryView: View {
     let onBack: () -> Void
     let onOpen: (String) -> Void
     let onDone: () -> Void
-    @State private var draft = Draft()
     /// Na troca (r09): a escolha marcada no rádio; sem toque, a primeira sugestão. "Trocar" no dock confirma.
     @State private var swapChoice: String?
     @State private var snackbar = MfpSnackbarCenter()
+    /// Where the reader goes when an active filter is taken off.
+    @AccessibilityFocusState private var onFilters: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
 
-    /// Rascunho do personalizado: até 3 músculos principais (RF-SAU-EXERCICIO-003); começa com Glúteos e Quadríceps, como
-    /// o protótipo (r11), e com Carga e repetições.
-    struct Draft { var name = ""; var primary: [MuscleGroup] = [.glutes, .quadriceps]; var equipment: Equipment = .other; var logType: LogType = .weightReps }
-
     public init(model: LibraryModel, training: TrainingModel?, onBack: @escaping () -> Void, onOpen: @escaping (String) -> Void,
-                onDone: @escaping () -> Void, draftName: String? = nil, swapChoice: String? = nil) {
+                onDone: @escaping () -> Void, swapChoice: String? = nil) {
         self.model = model; self.training = training; self.onBack = onBack; self.onOpen = onOpen; self.onDone = onDone
-        _draft = State(initialValue: Draft(name: draftName ?? model.query))
         _swapChoice = State(initialValue: swapChoice)
     }
 
@@ -66,6 +62,7 @@ public struct LibraryView: View {
         }
         .background(MfpColor.bgApp)
         .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88).allowsHitTesting(snackbar.current != nil) }
+        .mfpSheet(isPresented: model.filtersOpen) { filtersSheet }
         .task { await model.refresh() }
     }
 
@@ -74,35 +71,109 @@ public struct LibraryView: View {
     @ViewBuilder private var list: some View {
         MfpSearchField(T.exercisesSearchLabel, text: $model.query, placeholder: T.exercisesSearchPlaceholder)
             .onChange(of: model.query) { Task { await model.refresh() } }
-        chips(label: T.exercisesFilterMuscleLabel) {
-            MfpChip(T.exercisesFilterAll, selected: model.regions.isEmpty) { Task { await model.toggle(region: nil) } }
-            ForEach(MuscleRegion.libraryFilters, id: \.self) { r in
-                MfpChip(Fmt.region(r), selected: model.regions.contains(r)) { Task { await model.toggle(region: r) } }
-            }
-        }
-        chips(label: T.exercisesFilterEquipmentLabel) {
-            ForEach(Equipment.libraryFilters, id: \.self) { e in
-                MfpChip(e == .dumbbellPair ? T.exercisesFilterDumbbells : MuscleNames.name(e), selected: model.equipment.contains(e)) {
-                    Task { await model.toggle(equipment: e) }
-                }
-            }
-        }
+        tools
         if let item = swapItem, model.query.isEmpty {
             overlineText(T.exercisesSameMuscles(Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })))
         } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty && !rows.isEmpty {
             overlineText(T.exercisesRecent)
         }
-        if rows.isEmpty && !model.query.isEmpty {
-            HealthEmptyState(T.exercisesEmptyTitle, message: T.exercisesEmptyBody(model.query), glyph: HealthGlyph.search) {
-                MfpButton(T.exercisesCreateFamily) { draft = Draft(name: model.query); model.creating = true }
+        if model.nothingFound {
+            HealthEmptyState(T.exercisesEmptyTitle, message: model.query.isEmpty ? nil : T.exercisesEmptyBody(model.query), glyph: HealthGlyph.search) {
+                MfpButton(T.exercisesCreateFamily) { create() }
             }
         } else {
-            VStack(spacing: 0) {
+            // Only the rows on screen are built: the library has over a thousand exercises.
+            LazyVStack(spacing: 0) {
                 ForEach(Array(rows.enumerated()), id: \.element.id) { i, e in row(e, divided: i < rows.count - 1) }
             }
             .mfpDividedList()
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.exercisesTitle)
+        }
+    }
+
+    private func create() { model.draft = .init(name: model.query); model.creating = true }
+
+    // MARK: Filtros
+
+    private func name(_ e: Equipment) -> String { e == .dumbbellPair ? T.exercisesFilterDumbbells : MuscleNames.name(e) }
+
+    /// .bl-tools: "Filtros" with how many are active, the shortcut that creates a family exercise (RF-SAU-EXERCICIO-003 C04)
+    /// with its hint and, below, only the filters chosen, each one a chip that takes it off (RF-SAU-EXERCICIO-001 C07).
+    @ViewBuilder private var tools: some View {
+        let count = model.activeFilters
+        // The empty search has its own button, and a swap only chooses among the exercises that exist.
+        let offersCreate = swapping == nil && !rows.isEmpty
+        VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            ChipFlow(spacing: MfpSpace.s2) {
+                MfpButton(T.exercisesFilters, variant: .outline, size: .small, glyph: HealthGlyph.filters, fullWidth: false,
+                          count: count == 0 ? nil : ("\(count)", .saude)) { model.filtersOpen = true }
+                    .accessibilityLabel(count == 0 ? T.exercisesFilters : count == 1 ? T.exercisesFiltersActiveOne(count) : T.exercisesFiltersActive(count))
+                    .accessibilityFocused($onFilters)
+                if offersCreate {
+                    MfpButton(T.exercisesCreateFamily, variant: .text, size: .small, glyph: HealthGlyph.plus, fullWidth: false) { create() }
+                }
+            }
+            if offersCreate {
+                Text(T.exercisesCreateHint).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.4, size: 13).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        if count > 0 {
+            chips(label: T.exercisesActiveFilters) {
+                ForEach(MuscleRegion.allCases.filter(model.regions.contains), id: \.self) { r in
+                    MfpRemovableChip(Fmt.region(r), removeLabel: T.exercisesRemoveFilter(Fmt.region(r))) {
+                        onFilters = true
+                        Task { await model.toggle(region: r) }
+                    }
+                }
+                ForEach(Equipment.libraryFilters.filter(model.equipment.contains), id: \.self) { e in
+                    MfpRemovableChip(name(e), removeLabel: T.exercisesRemoveFilter(name(e))) {
+                        onFilters = true
+                        Task { await model.toggle(equipment: e) }
+                    }
+                }
+            }
+        }
+    }
+
+    /// BibliotecaExercicios · filtros: the muscle groups and the equipment, applied as they are touched.
+    private var filtersSheet: some View {
+        MfpContainedSheet(T.exercisesFilters, closeLabel: T.commonClose, unsaved: false, onDismiss: { model.filtersOpen = false }) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                filterGroup(T.exercisesFilterMuscle, label: T.exercisesFilterMuscleLabel) {
+                    MfpChip(T.exercisesFilterAll, selected: model.regions.isEmpty) { Task { await model.toggle(region: nil) } }
+                    ForEach(MuscleRegion.libraryFilters, id: \.self) { r in
+                        MfpChip(Fmt.region(r), selected: model.regions.contains(r)) { Task { await model.toggle(region: r) } }
+                    }
+                }
+                filterGroup(T.exercisesEquipment, label: T.exercisesFilterEquipmentLabel) {
+                    ForEach(Equipment.libraryFilters, id: \.self) { e in
+                        MfpChip(name(e), selected: model.equipment.contains(e)) { Task { await model.toggle(equipment: e) } }
+                    }
+                }
+            }
+            .padding(.top, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s5)
+        } actions: {
+            HStack(spacing: MfpSpace.s2) {
+                MfpButton(rows.count == 1 ? T.exercisesShowCountOne(rows.count) : T.exercisesShowCount(rows.count), large: true) { model.filtersOpen = false }
+                MfpButton(T.exercisesClearFilters, variant: .text, fullWidth: false) { Task { await model.clearFilters() } }
+            }
+            .padding(.top, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5)
+            .padding(.bottom, MfpSpace.s2)
+        }
+    }
+
+    private func filterGroup<Chips: View>(_ title: String, label: String, @ViewBuilder chips: () -> Chips) -> some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            Text(title).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+            ChipFlow(spacing: MfpSpace.s2) { chips() }.padding(.bottom, 2)
+                // The 1.5 border makes each chip up to 1 pt wider than in the prototype: four of them would not fit in a row.
+                .padding(.trailing, -MfpSpace.s1)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(label)
         }
     }
 
@@ -230,7 +301,7 @@ public struct LibraryView: View {
 
     private var createForm: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s4) {
-            MfpField(T.commonName, text: $draft.name)
+            MfpField(T.commonName, text: $model.draft.name, error: model.draft.nameError)
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 Text(T.exercisesPrimaryMuscle).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 // .bl-chips: rolam na horizontal no celular e quebram linha a partir de 600 pt.
@@ -243,15 +314,15 @@ public struct LibraryView: View {
                     .scrollClipDisabled(false)
                 }
             }
-            selectField(T.exercisesEquipment, value: MuscleNames.name(draft.equipment)) {
-                ForEach([Equipment.other, .dumbbellPair, .dumbbellSingle, .barbell, .machine, .bodyweight], id: \.self) { e in
-                    Button(MuscleNames.name(e)) { draft.equipment = e }
+            selectField(T.exercisesEquipment, value: MuscleNames.name(model.draft.equipment)) {
+                ForEach([Equipment.other, .dumbbellPair, .dumbbellSingle, .barbell, .machine, .bodyweight, .cable, .kettlebell, .band], id: \.self) { e in
+                    Button(MuscleNames.name(e)) { model.draft.equipment = e }
                 }
             }
             // "Como registrar" é um campo de escolha, como o Equipamento (r11).
-            selectField(T.exercisesHowToLog, value: MuscleNames.name(draft.logType)) {
-                ForEach([LogType.weightReps, .reps, .duration, .distanceDuration], id: \.self) { t in
-                    Button(MuscleNames.name(t)) { draft.logType = t }
+            selectField(T.exercisesHowToLog, value: model.draft.log?.name ?? "", help: model.draft.log?.hint, error: model.draft.logError) {
+                ForEach(LogChoice.allCases, id: \.self) { c in
+                    Button(c.name) { model.draft.log = c }
                 }
             }
             MfpParagraph(T.exercisesCreateHelp, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary)
@@ -262,17 +333,18 @@ public struct LibraryView: View {
     }
 
     @ViewBuilder private var muscleChips: some View {
-        ForEach([MuscleGroup.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
-            let on = draft.primary.contains(g)
+        ForEach(model.draft.allMuscles ? MuscleGroup.allCases.filter { $0 != .fullBody } : [.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
+            let on = model.draft.primary.contains(g)
             MfpChip(MuscleNames.name(g), selected: on) {
-                if on { draft.primary.removeAll { $0 == g } } else if draft.primary.count < 3 { draft.primary.append(g) }
+                if on { model.draft.primary.removeAll { $0 == g } } else if model.draft.primary.count < 3 { model.draft.primary.append(g) }
             } leading: { EmptyView().frame(width: 0) }
         }
-        MfpChip(T.exercisesMoreMuscles) {}
+        if !model.draft.allMuscles { MfpChip(T.exercisesMoreMuscles) { model.draft.allMuscles = true } }
     }
 
     /// Campo de escolha (`select.mfp-field__input`): rótulo em cima e o valor no campo; o menu lista as opções.
-    private func selectField<Options: View>(_ label: String, value: String, @ViewBuilder options: () -> Options) -> some View {
+    private func selectField<Options: View>(_ label: String, value: String, help: String? = nil, error: String? = nil,
+                                            @ViewBuilder options: () -> Options) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
             Menu { options() } label: {
@@ -283,10 +355,12 @@ public struct LibraryView: View {
                 .padding(.horizontal, 14)
                 .frame(minHeight: 48)
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
-                .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1))
+                .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1))
             }
             .accessibilityLabel(label)
             .accessibilityValue(value)
+            .accessibilityHint(error ?? help ?? "")
+            if let error { MfpFieldMessage(error, error: true) } else if let help { MfpFieldMessage(help) }
         }
     }
 
@@ -298,15 +372,14 @@ public struct LibraryView: View {
         Task { if await add(training) { onDone() } else { snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true)) } }
     }
 
+    private func save() {
+        Task { if await model.saveDraft() == .failed { snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true)) } }
+    }
+
     @ViewBuilder private var dock: some View {
         if model.creating {
             MfpActionDock {
-                MfpButton(T.exercisesSaveAndAdd, large: true) {
-                    Task {
-                        _ = await model.create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
-                                               logType: draft.logType)
-                    }
-                }
+                MfpButton(T.exercisesSaveAndAdd, large: true) { save() }
             }
         } else if case .addToDay(let position) = model.purpose, !model.selected.isEmpty {
             MfpActionDock {

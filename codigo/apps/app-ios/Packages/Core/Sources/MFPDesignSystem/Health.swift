@@ -66,6 +66,37 @@ public extension MfpChip where Leading == EmptyView {
     }
 }
 
+/// `mfp-chip--removable`: a filter already chosen, shown outside the filters panel. The whole chip is one button that takes
+/// the filter off, read as `removeLabel` ("Tirar o filtro Costas"); the × is decorative.
+public struct MfpRemovableChip: View {
+    let label: String
+    let removeLabel: String
+    let action: () -> Void
+    public init(_ label: String, removeLabel: String, action: @escaping () -> Void) {
+        self.label = label; self.removeLabel = removeLabel; self.action = action
+    }
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Text(label).font(MfpFont.sans(14, .subheadline, .bold)).lineLimit(1)
+                MfpStrokeIcon("M7 7l10 10M17 7 7 17", size: 16, lineWidth: 2.5).frame(width: 24, height: 24)
+            }
+            .foregroundStyle(MfpColor.actionSecondaryFg)
+            // 16 before the label and 8 after the ×, inside the 1.5 border.
+            .padding(.leading, 17.5).padding(.trailing, 9.5)
+            .frame(minHeight: 40)
+            .background {
+                RoundedRectangle(cornerRadius: 999, style: .circular).fill(MfpColor.actionSecondaryBg)
+                    .overlay { RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.actionPrimaryBg, lineWidth: 1.5) }
+            }
+            .fixedSize()
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(removeLabel)
+    }
+}
+
 /// Avatar de 22 pt dentro do chip de membro (tom do `MfpAvatar`).
 public struct MfpMiniAvatar: View {
     let name: String

@@ -64,6 +64,13 @@ onFlowComplete:
     timeout: 10000
 - assertVisible: "Subida no caixote"
 - tapOn: "Quadríceps"
+# No iPhone nada vem escolhido em "Como registrar"; no Android vem "Carga e repetições".
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Como registrar"
+      - tapOn: "Carga e repetições"
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
     visible: "Adicionar 1"

@@ -128,14 +128,16 @@ public struct MfpButton: View {
     /// Stroke glyph of the prototype (`MfpGlyph`), 20 pt; preferred over `systemImage`.
     let glyph: String?
     let fullWidth: Bool
+    /// After the label: how many, in the module's colors, as in "Filtros 2". Decorative: the caller's label says it.
+    let count: (text: String, module: MfpModule)?
     let action: () -> Void
     @Environment(\.mfpInlineButtons) private var inline
 
     public init(_ title: String, variant: MfpButtonVariant = .primary, busy: Bool = false, large: Bool = false,
                 size: MfpButtonSize? = nil, systemImage: String? = nil, glyph: String? = nil, fullWidth: Bool = true,
-                action: @escaping () -> Void) {
+                count: (text: String, module: MfpModule)? = nil, action: @escaping () -> Void) {
         self.title = title; self.variant = variant; self.busy = busy; self.size = size ?? (large ? .large : .medium)
-        self.systemImage = systemImage; self.glyph = glyph; self.fullWidth = fullWidth; self.action = action
+        self.systemImage = systemImage; self.glyph = glyph; self.fullWidth = fullWidth; self.count = count; self.action = action
     }
 
     public var body: some View {
@@ -146,6 +148,7 @@ public struct MfpButton: View {
                 else if let glyph { StrokeGlyph(glyph, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true) }
                 else if let systemImage { Image(systemName: systemImage).font(.system(size: 18, weight: .semibold)) }
                 Text(title)
+                if let count { MfpBadge(count.text, module: count.module).accessibilityHidden(true) }
             }
         }
         .buttonStyle(MfpButtonStyle(variant, size: size, fullWidth: fullWidth && !inline))
