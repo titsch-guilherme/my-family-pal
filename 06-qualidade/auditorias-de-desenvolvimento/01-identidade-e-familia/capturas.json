@@ -9231,8 +9231,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "7d518844d",
-      "capturado_em": "2026-12-25T21:57:26",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9252,8 +9252,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "7d518844d",
-      "capturado_em": "2026-12-25T21:57:26",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9294,8 +9294,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "7d518844d",
-      "capturado_em": "2026-12-25T21:57:26",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9315,8 +9315,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "7d518844d",
-      "capturado_em": "2026-12-25T21:57:26",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9336,8 +9336,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "7d518844d",
-      "capturado_em": "2026-12-25T21:57:26",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9357,8 +9357,236 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "7d518844d",
-      "capturado_em": "2026-12-25T21:57:26",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-nova-versao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-nova-versao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-nova-versao-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-nova-versao-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-nova-versao-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-nova-versao-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-recusou-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-recusou-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-recusou-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-recusou-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-recusou-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-recusou-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "eebf82a22f",
+      "capturado_em": "2026-12-26T12:51:36",
       "origem": "swift-snapshot-testing"
     },
     {

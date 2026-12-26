@@ -90,7 +90,7 @@ struct TermsView: View {
             if model.refused {
                 MfpEntryScreen {
                     MfpBrandLogo(A.brand)
-                    MfpBanner(A.termsRefusedBody, title: A.termsRefusedTitle, tone: .warning, glyph: MfpGlyph.none)
+                    MfpBanner(A.termsRefusedBody, title: A.termsRefusedTitle, tone: .warning)
                 } bottom: {
                     MfpButton(A.termsBackToStart, large: true) { Task { await model.backToStart() } }
                 }
