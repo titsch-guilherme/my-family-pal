@@ -4,7 +4,7 @@ import { SessionContextProvider, useSession, useSessionProvider } from '@mfp/web
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
 import { forgettingOnSignOut } from '../auth/device-data.ts';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
@@ -30,40 +30,40 @@ export function AppRoutes() {
   return (
     // The shell's own screens need a host that outlives them: "Ordem da navegação salva" shows on the screen the person goes back to.
     <SnackbarProvider>
-      <PasswordFlowProvider>
-        <Routes>
-          <Route path="auth/callback" element={<AuthCallbackPage />} />
+      <Routes>
+        <Route path="auth/callback" element={<AuthCallbackPage />} />
+        <Route element={<PasswordFlowProvider><Outlet /></PasswordFlowProvider>}>
           <Route path="auth/sign-in" element={<SignInPage />} />
           <Route path="auth/create-account" element={<PasswordRoute><CreateAccountPage /></PasswordRoute>} />
           <Route path="auth/confirm-email" element={<PasswordRoute><ConfirmEmailPage /></PasswordRoute>} />
           <Route path="auth/forgot-password" element={<PasswordRoute><ForgotPasswordPage /></PasswordRoute>} />
           <Route path="auth/new-password" element={<PasswordRoute><NewPasswordPage /></PasswordRoute>} />
-          <Route element={<AppLayout />}>
-            {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
-            <Route index element={<Navigate to={routes.account.start()} replace />} />
-            {/* RF-APP-NAV-010: Customize navigation, a shell screen (lives in Family, next to the profile preferences). */}
-            <Route
-              path="settings/navigation"
-              element={
-                <RequireSession>
-                  <CustomizeNavigationPage />
-                </RequireSession>
-              }
-            />
-            {MOUNTS.map(({ moduleId, mount }) => {
-              const remote = <RemoteRoutes moduleId={moduleId} mount={mount} />;
-              return (
-                <Route
-                  key={mount}
-                  path={`${mount}/*`}
-                  element={PUBLIC_MOUNTS.includes(mount) ? remote : <RequireSession>{remote}</RequireSession>}
-                />
-              );
-            })}
-            <Route path="*" element={<EmptyState title={t.shell.notFoundTitle} body={t.shell.notFoundBody} />} />
-          </Route>
-        </Routes>
-      </PasswordFlowProvider>
+        </Route>
+        <Route element={<AppLayout />}>
+          {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
+          <Route index element={<Navigate to={routes.account.start()} replace />} />
+          {/* RF-APP-NAV-010: Customize navigation, a shell screen (lives in Family, next to the profile preferences). */}
+          <Route
+            path="settings/navigation"
+            element={
+              <RequireSession>
+                <CustomizeNavigationPage />
+              </RequireSession>
+            }
+          />
+          {MOUNTS.map(({ moduleId, mount }) => {
+            const remote = <RemoteRoutes moduleId={moduleId} mount={mount} />;
+            return (
+              <Route
+                key={mount}
+                path={`${mount}/*`}
+                element={PUBLIC_MOUNTS.includes(mount) ? remote : <RequireSession>{remote}</RequireSession>}
+              />
+            );
+          })}
+          <Route path="*" element={<EmptyState title={t.shell.notFoundTitle} body={t.shell.notFoundBody} />} />
+        </Route>
+      </Routes>
     </SnackbarProvider>
   );
 }
