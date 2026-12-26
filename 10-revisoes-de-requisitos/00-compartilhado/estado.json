@@ -1249,6 +1249,49 @@
           "hash": "80f0209a67f93ed1",
           "hash_anterior": "716e1995c2e382ca",
           "feedback": "correção mecânica (DEC-526 (2): o Diário é a primeira aba da Alimentação); DIV-335"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o RF-SAU-EXECUCAO-014 (r29 do 03) e o protótipo Preferencias (r31 do 01), aprovados, já decidem",
+          "divergencias": [
+            "DIV-524"
+          ],
+          "hash": "8f563b472ca7464f",
+          "hash_anterior": "80f0209a67f93ed1",
+          "feedback": "correção mecânica (DEC-054: o RF-SAU-EXECUCAO-014 (r29 do 03) e o protótipo Preferencias (r31 do 01), aprovados, já decidem); DIV-524"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1021: a lista de Preferências tem cinco itens, como no protótipo Preferencias",
+          "divergencias": [
+            "DIV-526"
+          ],
+          "hash": "3ecc97b18d3ccc42",
+          "hash_anterior": "8f563b472ca7464f",
+          "feedback": "correção mecânica (DEC-1021: a lista de Preferências tem cinco itens, como no protótipo Preferencias); DIV-526"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1021: Preferências tem cinco itens, nesta ordem",
+          "divergencias": [
+            "DIV-524",
+            "DIV-526"
+          ],
+          "hash": "277dd7c82ff9c878",
+          "hash_anterior": "3ecc97b18d3ccc42",
+          "feedback": "correção mecânica (DEC-1021: Preferências tem cinco itens, nesta ordem); DIV-524, DIV-526"
         }
       ],
       "decisao": "aprovado",
@@ -1256,7 +1299,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "80f0209a67f93ed1",
+      "hash": "277dd7c82ff9c878",
       "rfs_hash": {
         "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",

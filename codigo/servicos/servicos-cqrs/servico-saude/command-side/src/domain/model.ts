@@ -181,6 +181,8 @@ export interface SessionExercise {
   readonly supersetGroup: number | null;
   readonly note?: string;
   readonly skipped?: boolean;
+  /** Exercise of the workout this one was done in place of today; null when it was added today; absent when the client did not say (DIV-166). */
+  readonly replacesExerciseId?: string | null;
 }
 
 /**
