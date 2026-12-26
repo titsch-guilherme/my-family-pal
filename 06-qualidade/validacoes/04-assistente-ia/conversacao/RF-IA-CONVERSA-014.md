@@ -110,7 +110,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `cac314cb` | Local Linux (nuvem): Vitest (api-agente 392) | passou | PR titsch-guilherme/my-family-pal#539; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E3 | 2026-12-24 | `1a3142d5` | Local Linux (nuvem): Vitest (assistant 122, ui-web 121) e capturas no Chromium (48, 44 comparadas) | passou | PR titsch-guilherme/my-family-pal#522; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E4 | 2026-12-24 | `6337adb24` | dev (deploy `17eed2c7`), pela sonda `sonda-foto.mjs` e pelo cliente do web, num Chromium | passou, sem a resposta do modelo | envio assinado ao S3 200; leitura sem assinatura e tamanho diferente do declarado 403; 11 MB e PDF 400; a mesma foto pela segunda vez dá `assistant.photo.unreadable`; o pedido com foto termina em `assistant.unavailable.title`, porque o Bedrock está bloqueado na conta |
-| E5 | 2026-12-26 | `504b93a7` | Local Linux (nuvem): Vitest (api-agente 673, assistant 229, infra 238) e capturas no Chromium | passou | PR do código da `DEC-2200`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E5 | 2026-12-26 | `06e937e9` | Local Linux (nuvem): Vitest (api-agente 673, assistant 229, infra 238) e capturas no Chromium | passou | PR do código da `DEC-2200`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
