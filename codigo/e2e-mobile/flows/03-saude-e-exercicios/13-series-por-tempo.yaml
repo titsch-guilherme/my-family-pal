@@ -1,0 +1,253 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-016][RF-SAU-EXERCICIO-003] 13 séries por tempo no iPhone"
+tags:
+  - 03-saude-e-exercicios
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 13 — Séries por tempo (módulo 03, iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria um
+# exercício da família com contagem regressiva, monta um treino com ele, "Prancha", "Prancha lateral" e "Corrida" e faz as
+# séries com o relógio da série. O relógio é o de verdade: as contagens usam o alvo padrão de 1 minuto. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-016 · C01 Iniciar a contagem regressiva; C02 Contagem chega ao fim; C03 Parar antes do fim;
+#                         C04 Um lado de cada vez; C05 Registrar com o cronômetro; C07 Pausar o relógio da série;
+#                         C08 Cancelar sem registrar; C09 Digitar o tempo; C12 App fechado durante a contagem
+#   RF-SAU-EXERCICIO-003 · C05 Exercício por tempo
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Iris Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+
+# Um exercício da família que conta para baixo (EXERCICIO-003 C05). "Cadeirinha na parede" já existe na biblioteca.
+- tapOn: "Buscar por nome"
+- inputText: "cadeirinha da varanda"
+- hideKeyboard
+- tapOn: "Criar exercício da família"
+- extendedWaitUntil:
+    visible: "Como registrar"
+    timeout: 10000
+- tapOn: "Como registrar"
+- tapOn: "Tempo com contagem regressiva"
+- assertVisible: "O tempo é a meta: conta para baixo e avisa no fim, como a prancha."
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Escolher cadeirinha da varanda"
+    timeout: 20000
+
+# O treino, na ordem em que a pessoa escolhe.
+- tapOn: "cadeirinha da varanda"
+- eraseText: 30
+- inputText: "prancha"
+- hideKeyboard
+- tapOn: "Escolher Prancha"
+- tapOn: "prancha"
+- eraseText: 30
+- inputText: "prancha lateral"
+- hideKeyboard
+- tapOn: "Escolher Prancha lateral"
+- tapOn: "prancha lateral"
+- eraseText: 30
+- inputText: "corrida"
+- hideKeyboard
+- tapOn: "Escolher Corrida"
+- tapOn: "corrida"
+- eraseText: 30
+- inputText: "cadeirinha da varanda"
+- hideKeyboard
+- runFlow:
+    when:
+      visible: "Adicionar 3"
+    commands:
+      - tapOn: "Escolher cadeirinha da varanda"
+- tapOn: "Adicionar 4"
+- extendedWaitUntil:
+    visible: ".*4 exercícios.*"
+    timeout: 30000
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".*4 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 4( · .*)?"
+    timeout: 30000
+
+# O exercício criado agora pode ter entrado primeiro ou por último: vai à Prancha pelo segmento dela.
+- tapOn: "Exercício [1-4] de 4: Prancha( \\(atual\\))?"
+- extendedWaitUntil:
+    visible: "Iniciar contagem"
+    timeout: 10000
+- assertVisible: "Tempo"
+
+# "Prepare-se" e a contagem no alvo; cancelar volta ao alvo sem registrar (C01 e C08).
+- tapOn: "Iniciar contagem"
+- assertVisible: "Prancha, Prepare-se, [1-5]"
+- extendedWaitUntil:
+    visible: "Prancha, Série 1 de 3, (1:00|0:5[0-9])"
+    timeout: 10000
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    visible: "Iniciar contagem"
+    timeout: 5000
+- assertVisible: "Registrar série 1"
+- assertVisible: "Tempo da série 1"
+
+# Pausar segura a contagem, e retomar segue dela (C07).
+- tapOn: "Iniciar contagem"
+- tapOn: "Começar agora"
+- extendedWaitUntil:
+    visible: "Prancha, Série 1 de 3, 0:5[0-9]"
+    timeout: 10000
+- tapOn: "Pausar"
+- extendedWaitUntil:
+    visible: "Prancha, Série em pausa, 0:[0-9]{2}"
+    timeout: 5000
+- copyTextFrom: "Prancha, Série em pausa, 0:[0-9]{2}"
+- evalScript: ${output.pausada = maestro.copiedText}
+# Três segundos parados antes de comparar.
+- extendedWaitUntil:
+    visible: "Descanso acabou"
+    timeout: 3000
+    optional: true
+- copyTextFrom: "Prancha, Série em pausa, 0:[0-9]{2}"
+- assertTrue: ${maestro.copiedText == output.pausada}
+- tapOn: "Retomar"
+
+# A contagem chega a zero: a série fica feita sem nenhum toque e o descanso começa (C02).
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "Agora não"
+    commands:
+      - tapOn: "Agora não"
+- assertVisible: "Registrar série 2|Série 2"
+- assertVisible:
+    text: "1:00"
+    above: "Tempo da série 2"
+- tapOn: "Pular descanso"
+
+# Parar antes do fim registra o tempo feito (C03).
+- tapOn: "Iniciar contagem"
+- tapOn: "Começar agora"
+- extendedWaitUntil:
+    visible: "Prancha, Série 2 de 3, 0:5[0-5]"
+    timeout: 15000
+- tapOn: "Parar e registrar"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 5000
+- assertVisible:
+    text: "[0-9]{1,2} s"
+    above: "Tempo da série 3"
+- tapOn: "Pular descanso"
+
+# Digitar o tempo, sem o relógio (C09): um tempo que não existe não registra.
+- tapOn: "Tempo da série 3"
+- eraseText: 6
+- inputText: "1:75"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Use de 1 segundo a 6 horas."
+    timeout: 5000
+- tapOn: "Tempo da série 3"
+- eraseText: 6
+- inputText: "50"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 5000
+- tapOn: "Pular descanso"
+
+# Um lado de cada vez: a série só é registrada no fim do segundo (C04).
+- tapOn: "Exercício [1-4] de 4: Prancha lateral( \\(atual\\))?"
+- extendedWaitUntil:
+    visible: "Tempo por lado"
+    timeout: 10000
+- tapOn: "Iniciar contagem"
+- tapOn: "Começar agora"
+- assertVisible: "Trocar de lado"
+- extendedWaitUntil:
+    visible: "Prancha lateral, Troque de lado, [1-5]"
+    timeout: 80000
+- extendedWaitUntil:
+    visible: "Parar e registrar"
+    timeout: 10000
+- assertNotVisible: "Registrar série 2"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 80000
+- assertVisible: "Registrar série 2"
+- tapOn: "Pular descanso"
+
+# Com o cronômetro correndo o app fecha; reaberto, o tempo não parou (C12), e concluir registra (C05).
+- tapOn: "Exercício [1-4] de 4: Corrida( \\(atual\\))?"
+- extendedWaitUntil:
+    visible: "Iniciar cronômetro"
+    timeout: 10000
+- tapOn: "Iniciar cronômetro"
+- extendedWaitUntil:
+    visible: "Corrida, Série 1 de 1, 0:0[3-9]"
+    timeout: 10000
+- copyTextFrom: "Corrida, Série 1 de 1, [0-9]+:[0-9]{2}"
+- evalScript: ${output.antes = maestro.copiedText; output.fechado = Date.now()}
+- stopApp
+- launchApp:
+    appId: ${APP_ID}
+    clearState: false
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Continuar treino|Continuar"
+    timeout: 30000
+- tapOn: "Continuar treino|Continuar"
+- extendedWaitUntil:
+    visible: "Corrida, Série 1 de 1, [0-9]+:[0-9]{2}"
+    timeout: 10000
+- copyTextFrom: "Corrida, Série 1 de 1, [0-9]+:[0-9]{2}"
+- evalScript: ${output.segundos = function (t) { var p = t.split(', ')[2].split(':'); return Number(p[0]) * 60 + Number(p[1]) }}
+- evalScript: ${output.fora = Math.floor((Date.now() - output.fechado) / 1000)}
+- assertTrue: ${output.segundos(maestro.copiedText) - output.segundos(output.antes) >= output.fora - 4}
+- tapOn: "Concluir série"
+- extendedWaitUntil:
+    notVisible: "Corrida, Série 1 de 1, .*"
+    timeout: 5000
