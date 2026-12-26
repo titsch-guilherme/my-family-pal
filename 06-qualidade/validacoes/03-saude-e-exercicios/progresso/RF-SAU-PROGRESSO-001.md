@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-PROGRESSO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-18
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo
@@ -58,24 +58,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Registro válido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Registro válido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C01 Registro válido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C01 Registro válido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 Data futura | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Data futura | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C02 Data futura | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C02 Data futura | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Valor inválido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Valor inválido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C03 Valor inválido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C03 Valor inválido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 Registro em data anterior | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Registro em data anterior | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C04 Registro em data anterior | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C04 Registro em data anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E14 | passou |
 | C05 Alvo atingido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C05 Alvo atingido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Registro válido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Data futura | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Valor inválido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C04 Registro em data anterior | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C05 Alvo atingido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C05 Alvo atingido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Registro válido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Data futura | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Valor inválido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C04 Registro em data anterior | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C05 Alvo atingido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C05 Alvo atingido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Registro válido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso001Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Data futura | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso001Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -103,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
+| E15 | 2026-12-26 | `0a349a9f32` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#829: app-android unit-jvm 832 (03); a tela não mostra nem grava os dados de quem usa o app no lugar da pessoa pedida (DIV-2095, `MembroPedidoTest`) |
 
 ## 3. RNF verificados junto
 
