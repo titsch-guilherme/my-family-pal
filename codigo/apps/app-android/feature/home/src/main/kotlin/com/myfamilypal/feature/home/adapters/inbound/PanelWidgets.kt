@@ -506,6 +506,7 @@ fun TrainingWeekWidget(week: TrainingWeek, today: LocalDate, navigate: (MfpRoute
         onClick = { navigate(MfpRoute.Workouts) },
         module = MfpModule.Saude,
         empty = week.total == 0,
+        art = false,
         foot = { MfpWidgetWeek(week.days.map { d -> MfpWidgetWeekDay(dayInitial(d.date, locale), d.members.map(::colorOf), d.date == today) }) },
     ) {
         MfpWidgetHead(title, icon = BarsIcon)

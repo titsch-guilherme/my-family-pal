@@ -1,8 +1,10 @@
 package com.myfamilypal.feature.home
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -25,6 +27,7 @@ import com.myfamilypal.feature.home.adapters.inbound.PanelTags
 import com.myfamilypal.feature.home.adapters.inbound.PanelUiState
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -112,6 +115,18 @@ class HomePanelTest {
     @Test fun `RF-INI-PAINEL-004 C01 o treino do dia por membro`() {
         show(panelOf("andamento"))
         says(PanelTags.WORKOUT_TODAY, "1 de 2 feitos", "Guilherme 18:00", "Marina feito", "Lia folga")
+    }
+
+    /** The rose circle of the brand art is drawn in the widget. */
+    private fun hasArt(tag: String): Boolean {
+        val image = compose.onNodeWithTag(tag).captureToImage().toPixelMap()
+        return (0 until image.width).any { x -> (0 until image.height).any { y -> image[x, y].let { it.red > 0.86f && it.red - it.blue > 0.13f && it.red - it.green > 0.1f } } }
+    }
+
+    @Test fun `RF-INI-PAINEL-005 C03 a semana sem treinos não tem a arte da marca sobre os dias, como no protótipo`() {
+        show(panelOf("vazio"))
+        assertTrue("o cardápio da semana vazio tem a arte", hasArt(PanelTags.MENU_WEEK))
+        assertFalse("a arte cobre os dias da semana", hasArt(PanelTags.WORKOUT_WEEK))
     }
 
     @Test fun `RF-INI-PAINEL-005 C01 os treinos da semana`() {

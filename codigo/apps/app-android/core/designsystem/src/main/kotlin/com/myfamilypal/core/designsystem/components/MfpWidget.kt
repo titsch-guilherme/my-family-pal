@@ -205,6 +205,8 @@ fun MfpWidget(
     onClick: (() -> Unit)? = null,
     module: MfpModule? = null,
     empty: Boolean = false,
+    /** The brand art of the empty state, in the corner; off where the foot reaches it (the row of days of the week). */
+    art: Boolean = empty,
     done: Boolean = false,
     progress: Float = 0f,
     streak: MfpWidgetStreak? = null,
@@ -229,7 +231,7 @@ fun MfpWidget(
             .background(if (empty) c.bgApp else c.bgSurface)
             .border(1.dp, if (done) c.successFg.copy(alpha = c.successFg.alpha * 0.55f) else c.borderDefault, shape)
     }
-    val art = if (empty && !circle) {
+    val corner = if (art && !circle) {
         val alpha = if (c === darkTokens) 0.35f else 0.9f
         Modifier.drawBehind {
             val side = minOf(size.width * 0.34f, 112.dp.toPx())
@@ -238,7 +240,7 @@ fun MfpWidget(
     } else {
         Modifier
     }
-    Box(modifier.mfpWidgetSlot(format).clip(shape).then(face).then(art).then(whole).then(spoken)) {
+    Box(modifier.mfpWidgetSlot(format).clip(shape).then(face).then(corner).then(whole).then(spoken)) {
         // The sentence of the whole widget replaces what its pieces would say one by one.
         val pieces = if (label != null) Modifier.clearAndSetSemantics {} else Modifier
         CompositionLocalProvider(LocalWidgetLook provides WidgetLook(circle, empty, module, streak)) {
