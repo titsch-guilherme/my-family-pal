@@ -695,6 +695,15 @@
       "sha": "850f6453d0",
       "de": "edbc5cd7fc3ff262",
       "para": "309af70fabded2ef"
+    },
+    {
+      "item": "TEXTO:common.nameInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T08:25:42",
+      "sha": "1d54b10aee",
+      "de": "7ab8635c8f51ad6f",
+      "para": "a0a3af6f5369e27d"
     }
   ]
 }
