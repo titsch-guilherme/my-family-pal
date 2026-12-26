@@ -246,4 +246,31 @@ extension RfSauExecucao007ScreenTests {
         m.editSet(id, 1)
         #expect(m.edit == nil)
     }
+
+    @Test("[RF-SAU-EXECUCAO-007] C06 Salvo sem rede, os campos da correção saem da tela")
+    @MainActor func editClosesOnSave() async throws {
+        let (w, _, m, id) = try await open()
+        m.editSet(id, 0)
+        await w.gateway.setOffline(true)
+        #expect(!(await m.save()))
+        #expect(m.savedOffline && m.edit == nil && !m.canCorrect)
+        m.editSet(id, 0)
+        #expect(m.edit == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] C05 A nota escrita no resumo fica ao voltar a um exercício")
+    @MainActor func noteKept() async throws {
+        let (w, f, m, _) = try await open()
+        m.note = "Ombro incomodou"
+        m.backToExercise(1)
+        #expect(f.screen == .session && f.session?.note == "Ombro incomodou")
+        // O resumo é refeito ao voltar a ele, e "Voltar ao treino" também guarda a nota.
+        f.push(.summary)
+        let again = SummaryModel(useCases: w.uc, flow: f)
+        #expect(again.note == "Ombro incomodou")
+        again.note = "Ombro melhor"
+        again.backToWorkout()
+        try await f.close {}
+        #expect(await w.store.load(memberId: World.g)?.note == "Ombro melhor")
+    }
 }

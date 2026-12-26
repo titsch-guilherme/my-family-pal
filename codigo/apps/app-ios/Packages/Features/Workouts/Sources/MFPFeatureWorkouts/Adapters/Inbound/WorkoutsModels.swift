@@ -1098,7 +1098,18 @@ public final class SummaryModel {
 
     public func backToWorkout() {
         dialog = nil
+        keepNote()
         flow.pop()
+    }
+
+    /// A nota escrita aqui fica com a sessão ao voltar a um exercício (RF-SAU-EXECUCAO-007 C05, "sem perder nada"): o
+    /// resumo é refeito quando a pessoa volta a ele.
+    private func keepNote() {
+        guard canCorrect, var s = flow.session, s.note != note else { return }
+        SessionRules.setSessionNote(&s, note)
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
     }
 
     /// Toque num segmento da barra de passos: volta à sessão nesse exercício, sem perder nada.
@@ -1120,6 +1131,8 @@ public final class SummaryModel {
     public func save() async -> Bool {
         guard var s = flow.session, !busy else { return false }
         busy = true; actionError = nil
+        // Salvo no aparelho, o treino já não muda: os campos da correção não ficam na tela sem efeito.
+        edit = nil
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
         let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
