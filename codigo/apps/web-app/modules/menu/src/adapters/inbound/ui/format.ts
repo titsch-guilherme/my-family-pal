@@ -57,6 +57,21 @@ export const servingText = (servings: number) => num(servings);
 // The language decides where the plural starts: 2 in pt-BR ("1,5 porção"; DIV-215), anything but 1 in en-US.
 export const servingUnit = (servings: number) => (new Intl.PluralRules(uiLocale()).select(servings) === 'one' ? t.nutrition.serving : t.nutrition.servings);
 
+/**
+ * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
+ * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
+ */
+const wholeWord = (name: string) => (lang() === 'en-US' ? /^\p{L}{4,}$/u : /^\p{L}{3,}[aeiouáéíóúrzl]$/iu).test(name);
+
+/** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
+function measureText(quantity: number, measureName: string): string {
+  const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
+  const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
+  const known = measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
+  const many = new Intl.PluralRules(lang()).select(quantity) !== 'one';
+  return `${num(quantity)} ${many && (known || wholeWord(name)) ? plural(name) : name}`;
+}
+
 /** One serving of a food of the menu: "1 xícara", "2 fatias", or "100 g" ("3,5 oz") in the units of the preferences. */
 export function foodPortion({ quantity, measureName }: FoodServing): string {
   const base = measureName === 'gram' ? 'g' : measureName === 'milliliter' ? 'mL' : null;
@@ -65,12 +80,7 @@ export function foodPortion({ quantity, measureName }: FoodServing): string {
     const unit = food === 'us' ? (base === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : base;
     return `${num(shownFood(quantity, food, base), food === 'us' ? 1 : 2)} ${unit}`;
   }
-  // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
-  // A name the family made up stays as written; the rest takes the plural, as in the diary (DIV-2034).
-  const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
-  const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
-  const many = new Intl.PluralRules(lang()).select(quantity) !== 'one' && measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
-  return `${num(quantity)} ${many ? plural(name) : name}`;
+  return measureText(quantity, measureName);
 }
 
 const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang()).food;
@@ -122,12 +132,7 @@ const upTo = (value: number, step: number) => Math.ceil(value / step - 1e-6) * s
  * units of the preferences.
  */
 export function shoppingAmount({ value, unit, measure }: ShoppingAmount): string {
-  if (measure) {
-    const quantity = upTo(measure.quantity, 1);
-    const kind = MEASURE_KINDS.some((m) => m.id === measure.measureName);
-    const name = kind ? nameIn(MEASURE_KINDS, measure.measureName).toLocaleLowerCase(lang()) : measure.measureName;
-    return `${num(quantity)} ${quantity === 1 ? name : plural(name)}`;
-  }
+  if (measure) return measureText(upTo(measure.quantity, 1), measure.measureName);
   const { food } = effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang());
   if (food === 'us') return `${num(upTo(fromSi(value, unit === 'mL' ? 'fl oz' : 'oz'), 0.1), 1)} ${unit === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz}`;
   const rounded = upTo(value, 5);

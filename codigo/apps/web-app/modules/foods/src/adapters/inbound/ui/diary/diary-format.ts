@@ -57,6 +57,12 @@ function plural(name: string): string {
   return `${name}s`;
 }
 
+/**
+ * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
+ * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
+ */
+const wholeWord = (name: string) => (lang() === 'en-US' ? /^\p{L}{4,}$/u : /^\p{L}{3,}[aeiouáéíóúrzl]$/iu).test(name);
+
 /** Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara"). */
 export function measureLabel(measureName: string | undefined, quantity: number | undefined): string {
   if (!measureName) return '';
@@ -75,7 +81,7 @@ export function measureLabel(measureName: string | undefined, quantity: number |
   if (universal) return many ? plural(lower(universal[lang()])) : lower(universal[lang()]);
   // A food names its own measures; one written as a known measure ("colher de chá") takes the plural as it does (DIV-2032).
   const known = [...UNIVERSAL_MEASURES, ...MEASURE_KINDS].some((m) => lower(m[lang()]) === lower(measureName));
-  return many && known ? plural(measureName) : measureName;
+  return many && (known || wholeWord(measureName)) ? plural(measureName) : measureName;
 }
 
 /** "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories. */
