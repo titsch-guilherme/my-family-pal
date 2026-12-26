@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "medir em gramas o ingrediente escolhido e voltar ao formulário"
+---
+# env: GRAMAS e LINHA (a linha do ingrediente no formulário, em regex).
+- runFlow: escolher-gramas.yaml
+- runFlow:
+    file: trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: ${GRAMAS}
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Nova receita|Cadastrar alimento"
+    timeout: 15000
+- scrollUntilVisible:
+    element: ${LINHA}
+    direction: DOWN

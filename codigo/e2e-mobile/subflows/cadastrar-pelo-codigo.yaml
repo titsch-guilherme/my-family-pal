@@ -1,0 +1,52 @@
+appId: ${APP_ID}
+name: "cadastrar pelo rótulo o produto que o código não achou"
+---
+# De "Não encontramos o código" a "Quanto?": o cadastro abre na porção do rótulo, já com o código.
+# env: CODIGO, NOME, KCAL, CARBOIDRATO, PROTEINA e GORDURA (de uma porção de 50 g).
+- tapOn: "Cadastrar com este código"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: ${NOME}
+- runFlow: fechar-teclado.yaml
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Porção do rótulo, g"
+      VALOR: "50"
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: ${KCAL}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: ${CARBOIDRATO}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: ${PROTEINA}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: ${GORDURA}
+- runFlow: fechar-teclado.yaml
+- scrollUntilVisible:
+    element: ".*${CODIGO}.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 30000
+- assertVisible: ${NOME}

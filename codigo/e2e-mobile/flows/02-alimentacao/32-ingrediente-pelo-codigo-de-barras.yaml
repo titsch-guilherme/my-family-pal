@@ -1,0 +1,296 @@
+appId: ${APP_ID}
+name: "[RF-ALI-RECEITA-013][RF-ALI-ALIMENTO-022] 32 ingrediente pelo código de barras"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 32 — O ingrediente pelo código de barras (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia escreve receitas e monta um alimento composto e escolhe os ingredientes digitando o código, de produtos que
+# ninguém tem e dos que ela acabou de cadastrar. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-ALIMENTO-022 · C02 Código digitado; C03 Código não encontrado; C04 Desistir do código
+#   RF-ALI-RECEITA-013 · C02 Código digitado; C03 Código não encontrado; C05 Desistir do código
+# Os códigos começam com 2, a faixa das etiquetas das lojas: nenhum catálogo os tem. A leitura pela câmera (C01) fica com
+# os testes da JVM.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Nenhuma receita ainda"
+    timeout: 30000
+
+# Desistir do código e do cadastro volta à escolha do ingrediente, e a receita fica como estava (RECEITA-013 C05).
+- tapOn: "Criar receita"
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Tigela da manhã"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "2999990000013"
+- extendedWaitUntil:
+    visible: "Não encontramos o código 2999990000013"
+    timeout: 20000
+- tapOn: "Buscar pelo nome"
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "2999990000013"
+- extendedWaitUntil:
+    visible: "Não encontramos o código 2999990000013"
+    timeout: 20000
+- tapOn: "Cadastrar com este código"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Tigela da manhã"
+    direction: UP
+
+# O produto que ninguém tem é cadastrado pelo rótulo e volta para ser medido (RECEITA-013 C03).
+- runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "2999990000013"
+- extendedWaitUntil:
+    visible: "Não encontramos o código 2999990000013"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/cadastrar-pelo-codigo.yaml
+    env:
+      CODIGO: "2999990000013"
+      NOME: "Granola de pote"
+      KCAL: "100"
+      CARBOIDRATO: "20"
+      PROTEINA: "3"
+      GORDURA: "1"
+- runFlow:
+    file: ../../subflows/medir-ingrediente.yaml
+    env:
+      GRAMAS: "80"
+      LINHA: "160 kcal"
+- takeScreenshot: ${PLAT}-e2e-02-32-receita
+- scrollUntilVisible:
+    element: "Tigela da manhã"
+    direction: UP
+- tapOn: "Café da manhã"
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
+- inputText: "2"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Salvar receita"
+    direction: DOWN
+- tapOn: "Salvar receita"
+- extendedWaitUntil:
+    visible: "2 porções.*"
+    timeout: 20000
+- assertVisible: "Granola de pote"
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Buscar receita"
+    timeout: 15000
+
+# No alimento composto, desistir também não perde nada (ALIMENTO-022 C04).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Alimentos"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 30000
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Iogurte com granola"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Pelos ingredientes"
+    direction: DOWN
+- tapOn: "Pelos ingredientes"
+- runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "2999990000020"
+- extendedWaitUntil:
+    visible: "Não encontramos o código 2999990000020"
+    timeout: 20000
+- tapOn: "Cadastrar com este código"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Iogurte com granola"
+    direction: UP
+
+# O produto novo é cadastrado sem sair do alimento composto (ALIMENTO-022 C03).
+- runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "2999990000020"
+- extendedWaitUntil:
+    visible: "Não encontramos o código 2999990000020"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/cadastrar-pelo-codigo.yaml
+    env:
+      CODIGO: "2999990000020"
+      NOME: "Iogurte de pote"
+      KCAL: "75"
+      CARBOIDRATO: "8"
+      PROTEINA: "5"
+      GORDURA: "2"
+- runFlow:
+    file: ../../subflows/medir-ingrediente.yaml
+    env:
+      GRAMAS: "100"
+      LINHA: "100 g · 150 kcal"
+- scrollUntilVisible:
+    element: "Iogurte com granola"
+    direction: UP
+
+# O código do produto cadastrado na receita abre a quantidade (ALIMENTO-022 C02).
+- runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "2999990000013"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 20000
+- assertVisible: "Granola de pote"
+- runFlow:
+    file: ../../subflows/medir-ingrediente.yaml
+    env:
+      GRAMAS: "50"
+      LINHA: "50 g · 100 kcal"
+- takeScreenshot: ${PLAT}-e2e-02-32-composto
+- scrollUntilVisible:
+    element: "Nome da porção"
+    direction: DOWN
+    centerElement: true
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção"
+- inputText: "1 tigela"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: ".*1 tigela \\(150 g\\).*"
+    direction: DOWN
+- assertVisible: "(.*\\D)?250(\\D.*)?"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+
+# Numa receita nova, o código do produto cadastrado no composto abre a quantidade e a receita é salva (RECEITA-013 C02).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Receitas"
+- extendedWaitUntil:
+    visible: "Buscar receita"
+    timeout: 30000
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Iogurte batido"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Café da manhã"
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
+- inputText: "2"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "2999990000020"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 20000
+- assertVisible: "Iogurte de pote"
+- runFlow:
+    file: ../../subflows/medir-ingrediente.yaml
+    env:
+      GRAMAS: "200"
+      LINHA: "300 kcal"
+- scrollUntilVisible:
+    element: "Salvar receita"
+    direction: DOWN
+- tapOn: "Salvar receita"
+- extendedWaitUntil:
+    visible: "2 porções.*"
+    timeout: 20000
+- assertVisible: "Iogurte batido"
+- assertVisible: "Iogurte de pote"
