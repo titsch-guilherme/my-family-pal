@@ -75,6 +75,20 @@ describe('Creations sent again after a lost answer (DIV-2084)', () => {
     expect(new Set(keysOf('RemoveWorkoutFromPlan')).size).toBe(2);
   });
 
+  it('[RF-SAU-TREINO-017] C02 the same weekday with another workout is another removal (DIV-2180)', async () => {
+    const { gateway, lose, keysOf } = service();
+    const week = (workoutId: string) => [{ weekday: 'mon', workoutId: 'a' }, { weekday: 'wed', workoutId }];
+    lose.add('RemoveWorkoutFromPlan');
+    await expect(gateway.removeWorkoutFromPlan('p-1', { weekday: 'wed' }, week('b'))).rejects.toThrow();
+    await expect(gateway.removeWorkoutFromPlan('p-1', { weekday: 'wed' }, week('b'))).rejects.toThrow();
+    lose.clear();
+    await gateway.createWorkout('m-1', workout, { planId: 'p-1', weekday: 'wed' } as never);
+    await gateway.removeWorkoutFromPlan('p-1', { weekday: 'wed' }, week('c'));
+    const [lost, again, another] = keysOf('RemoveWorkoutFromPlan');
+    expect(again).toBe(lost);
+    expect(another).not.toBe(lost);
+  });
+
   it.each([
     ['DeleteWorkout', 'workout-not-found', (g) => g.deleteWorkout('w-9')],
     ['DeleteCustomExercise', 'exercise-not-found', (g) => g.deleteCustomExercise('x-1')],

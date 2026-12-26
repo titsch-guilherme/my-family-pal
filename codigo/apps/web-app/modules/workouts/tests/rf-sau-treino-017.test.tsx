@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // RF-SAU-TREINO-017 — Tirar um treino do plano de treino.
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GUILHERME, MARINA, NOW } from '../src/adapters/outbound/fake-household.ts';
 import { recordFakeSession } from '../src/adapters/outbound/fake-library-gateway.ts';
 import { button, renderWorkouts } from './harness.tsx';
@@ -51,11 +51,15 @@ describe('RF-SAU-TREINO-017', () => {
 
   it('[RF-SAU-TREINO-017] C02 Tirar do plano semanal', async () => {
     const fake = await renderWorkouts(`/workouts?member=${MARINA}&workout=w-marina-b`, { protoStates: false });
+    const remove = vi.spyOn(fake.library, 'removeWorkoutFromPlan');
+    const week = structuredClone(fake.state.library.plans.find((p) => p.planId === 'p-marina')!.days);
     const d = await takeOut(/Tirar “B/ as unknown as string);
     expect(d.getByText('Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.')).toBeTruthy();
     fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
     await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-marina')!.days!.find((x) => x.weekday === 'wed')!.workoutId).toBeNull());
     expect(fake.state.library.workouts.has('w-marina-b')).toBe(true);
+    // The week on screen goes along: another workout put on that day later is another removal (DIV-2180).
+    expect(remove).toHaveBeenCalledWith('p-marina', { weekday: 'wed' }, week);
   });
 
   it('[RF-SAU-TREINO-017] C03 Último treino do ciclo', async () => {
