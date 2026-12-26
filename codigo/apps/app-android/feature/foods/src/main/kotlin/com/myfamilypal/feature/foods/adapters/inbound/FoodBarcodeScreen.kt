@@ -141,7 +141,7 @@ fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel(), ingredientFor: 
         overline = stringResource(R.string.nav_nutrition),
         snackbar = snackbar,
         onBack = back,
-        dock = if (scan is Scan.Typing) ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), busy = busy) } }) else null,
+        dock = if (scan is Scan.Typing) ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), large = true, busy = busy) } }) else null,
     ) {
         when (val st = state) {
             Load.Loading -> FoodsLoading()

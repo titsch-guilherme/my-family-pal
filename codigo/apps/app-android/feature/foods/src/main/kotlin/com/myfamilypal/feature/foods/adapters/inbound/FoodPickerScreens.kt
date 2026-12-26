@@ -120,7 +120,7 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
         onBack = picker::back,
         gap = 12.dp,
         dock = {
-            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
+            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }, nutri = true) {
                 MfpButton(stringResource(R.string.nutrition_add), {
                     tried = true
                     if (ingredient != null && !duplicate) onDone(ingredient)
