@@ -1841,8 +1841,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1862,8 +1862,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1883,8 +1883,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1904,8 +1904,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1925,8 +1925,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1946,8 +1946,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1967,8 +1967,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1988,8 +1988,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2010,8 +2010,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2032,8 +2032,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2054,8 +2054,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2076,8 +2076,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2098,8 +2098,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2120,8 +2120,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2142,8 +2142,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2164,8 +2164,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2185,8 +2185,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2206,8 +2206,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2227,8 +2227,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2248,8 +2248,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2269,8 +2269,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2290,8 +2290,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2311,8 +2311,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2332,8 +2332,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2353,8 +2353,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:29",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2374,8 +2374,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2395,8 +2395,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2416,8 +2416,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2437,8 +2437,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2458,8 +2458,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2479,8 +2479,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2500,8 +2500,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2537,8 +2537,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2574,8 +2574,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2595,8 +2595,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2616,8 +2616,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2637,8 +2637,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2658,8 +2658,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2679,8 +2679,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2700,8 +2700,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2721,8 +2721,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2742,8 +2742,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2779,8 +2779,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2816,8 +2816,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2845,8 +2845,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2874,8 +2874,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2903,8 +2903,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2932,8 +2932,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2961,8 +2961,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -2990,8 +2990,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3019,8 +3019,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3048,8 +3048,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3071,8 +3071,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3094,8 +3094,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3117,8 +3117,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3140,8 +3140,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3163,8 +3163,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3186,8 +3186,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3209,8 +3209,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3232,8 +3232,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3269,8 +3269,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3306,8 +3306,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3343,8 +3343,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3380,8 +3380,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3407,8 +3407,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3434,8 +3434,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3461,8 +3461,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3488,8 +3488,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3515,8 +3515,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3542,8 +3542,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3569,8 +3569,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:30",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3596,8 +3596,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3617,8 +3617,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3638,8 +3638,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3659,8 +3659,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3680,8 +3680,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3701,8 +3701,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3722,8 +3722,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3743,8 +3743,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3764,8 +3764,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3786,8 +3786,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3808,8 +3808,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3830,8 +3830,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3852,8 +3852,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3874,8 +3874,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3896,8 +3896,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3918,8 +3918,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3940,8 +3940,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b90174b65",
-      "capturado_em": "2026-12-26T00:20:31",
+      "sha": "b89cc36a47",
+      "capturado_em": "2026-12-26T18:38:10",
       "origem": "swift-snapshot-testing"
     },
     {
