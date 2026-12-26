@@ -3,6 +3,8 @@ package com.myfamilypal.feature.workouts.adapters.inbound
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -87,7 +89,7 @@ private fun Plans(ui: PlansUi, vm: WorkoutPlansViewModel) {
     val shelf = ui.shelf
     shelf.active?.let { p ->
         Block(stringResource(R.string.workouts_active_plan_title)) {
-            PlanCard(p.name, summaryText(p)) { MfpButton(stringResource(R.string.workouts_archive), vm::askArchive, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small) }
+            PlanCard(p.name, summaryText(p)) { MfpButton(stringResource(R.string.workouts_archive), vm::askArchive, Modifier.heightIn(max = 48.dp), style = MfpButtonStyle.Outline, size = MfpButtonSize.Small) }
         }
     }
     if (shelf.saved.isNotEmpty()) {
@@ -126,7 +128,7 @@ internal fun FreeWorkoutsBlock(workouts: List<FreeWorkout>, today: LocalDate, on
                 exerciseCount(w.exerciseCount), stringResource(R.string.workouts_about_duration, duration(w.minutes)),
                 w.lastSessionOn?.let { daysAgo(it, today) } ?: stringResource(R.string.workouts_not_done_yet),
             ).joinToString(DOT)
-            MfpListItem(w.name, meta = meta, leading = { MfpListItemIcon(MfpHealthGlyphs.Dumbbell) }, onClick = { onOpen(w.id) })
+            MfpListItem(w.name, meta = meta, leading = { MfpListItemIcon(MfpHealthGlyphs.Barbell) }, onClick = { onOpen(w.id) })
         }
         action?.invoke()
     }
@@ -183,8 +185,9 @@ private fun ChooseSheet(p: PlanSummary, ui: PlansUi, vm: WorkoutPlansViewModel) 
                 )
             }
         }
-        HelpText(if (own) stringResource(R.string.workouts_choose_own_help) else stringResource(R.string.workouts_choose_other_help, ui.owner(p)?.name.orEmpty()))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SheetHelp(if (own) stringResource(R.string.workouts_choose_own_help) else stringResource(R.string.workouts_choose_other_help, ui.owner(p)?.name.orEmpty()))
+        // tp-sheet-actions: 8 above; tp-form: 8 below.
+        Column(Modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MfpButton(stringResource(if (own) R.string.workouts_use_this_plan else R.string.workouts_use_a_copy), vm::choose, large = true, modifier = Modifier.fillMaxWidth())
             if (own) MfpButton(stringResource(R.string.workouts_delete_plan), vm::askDelete, style = MfpButtonStyle.DangerText, modifier = Modifier.fillMaxWidth())
         }

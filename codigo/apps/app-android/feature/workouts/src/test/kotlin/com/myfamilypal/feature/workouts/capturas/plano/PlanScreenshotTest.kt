@@ -48,6 +48,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.STRENGTH_PLAN
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.WHOLE_BODY_PLAN
+import com.myfamilypal.feature.workouts.application.PlanReturn
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import java.time.LocalDate
@@ -227,7 +228,10 @@ class PlanScreenshotTest(private val v: PlanVariant) {
         }
 
         /** Guilherme without an active plan: Empurrar 1 and the others are free (semPlano). */
-        private fun archived(w: HealthWorld) = w.store.archive(GUILHERME)
+        private fun archived(w: HealthWorld) {
+            w.store.archive(GUILHERME)
+            w.workouts.returnToPlan(PlanReturn.Archived(GUILHERME, "Empurrar, puxar e pernas"))
+        }
 
         private fun plans(act: WorkoutPlansViewModel.(PlansUi) -> Unit = {}): (HealthWorld) -> PlanScreen = { w ->
             val vm = WorkoutPlansViewModel(w.workouts)
@@ -325,7 +329,7 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             // TreinosPlano: new workout, out of the plan and the plans of the family (RF-SAU-TREINO-003, -017, -018).
             PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino", plan { openNewWorkout("Treino") }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino-semanal", plan(MARINA) { openNewWorkout("Treino") }, destination = true),
-            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino-sem-plano", plan { openNewWorkout("Treino") }, destination = true, prepare = ::archived),
+            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino-sem-plano", plan { openNewWorkout("Treino") }, destination = true, prepare = ::emptyPlan),
             PlanCase(listOf("RF-SAU-TREINO-017"), "treinos-plano-tirar-do-plano", plan { openDay(2); askRemoveFromPlan() }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-018", "RF-SAU-TREINO-016"), "treinos-plano-acoes-plano", plan { openPlanMenu() }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-sem-plano", plan(), destination = true, prepare = ::archived),

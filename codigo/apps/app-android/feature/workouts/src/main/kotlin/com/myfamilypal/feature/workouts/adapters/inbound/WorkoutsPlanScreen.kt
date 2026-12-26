@@ -245,7 +245,10 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
             }
         }
     }
-    if (wide) {
+    if (o.plan == null && !ui.dayTab) {
+        // semPlano: nothing to choose between, only the overview.
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Overview(o, ui, vm) }
+    } else if (wide) {
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(Modifier.width(380.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { Overview(o, ui, vm) }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { DayDetail(ui, vm) }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,10 +33,14 @@ import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Plans
 import java.time.DayOfWeek
 
-/** mfp-field__help: 13/1.4 secondary, under a field or a choice. */
+/** tp-block__hint: 13/1.4 secondary, under a title or a choice. */
 @Composable
 internal fun HelpText(text: String, modifier: Modifier = Modifier) =
     Text(text, modifier, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = MfpTheme.colors.textSecondary)
+
+/** mfp-field__help inside a sheet: the caption, 12/1.45. */
+@Composable
+internal fun SheetHelp(text: String) = Text(text, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 17.4.sp), color = MfpTheme.colors.textSecondary)
 
 /** TreinosPlano · novoTreino, novoTreinoSemanal and novoTreinoSemPlano (RF-SAU-TREINO-003 C05 to C09). */
 @OptIn(ExperimentalLayoutApi::class)
@@ -77,16 +82,16 @@ internal fun NewWorkoutSheet(o: PlanOverlay.NewWorkout, overview: WorkoutsOvervi
                         )
                     }
                 }
-                HelpText(stringResource(R.string.workouts_new_workout_day_help))
+                SheetHelp(stringResource(R.string.workouts_new_workout_day_help))
             }
         }
         if (o.model == PlanModel.Cycle && !o.free) {
-            HelpText(
+            SheetHelp(
                 if (o.full) stringResource(R.string.workouts_new_workout_plan_full, Plans.CYCLE_MAX)
                 else stringResource(R.string.workouts_new_workout_at_end, stringResource(R.string.workouts_day_n, o.cycleDays + 1)),
             )
         }
-        if (o.model == null) HelpText(stringResource(R.string.workouts_new_workout_no_plan))
+        if (o.model == null) SheetHelp(stringResource(R.string.workouts_new_workout_no_plan))
         // The first workout of a plan being created cannot stay out of it.
         if (o.model != null && !o.full && o.newPlan == null) {
             MfpCheckboxCard(
@@ -96,7 +101,10 @@ internal fun NewWorkoutSheet(o: PlanOverlay.NewWorkout, overview: WorkoutsOvervi
                 description = stringResource(R.string.workouts_free_workout_choice_hint),
             )
         }
-        MfpButton(stringResource(R.string.workouts_choose_exercises), vm::chooseExercises, large = true, modifier = Modifier.fillMaxWidth())
-        if (o.existing) MfpButton(stringResource(R.string.workouts_use_existing_workout), vm::useExisting, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())
+        // tp-form: 8 more below the last action.
+        Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            MfpButton(stringResource(R.string.workouts_choose_exercises), vm::chooseExercises, large = true, modifier = Modifier.fillMaxWidth())
+            if (o.existing) MfpButton(stringResource(R.string.workouts_use_existing_workout), vm::useExisting, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())
+        }
     }
 }
