@@ -59,6 +59,14 @@ onFlowComplete:
     visible: "Novo exercício da família"
     timeout: 20000
 - tapOn: "Quadríceps"
+# Nada vem escolhido em "Como registrar": salvar assim mostra o aviso e fica na tela (EXERCICIO-003 C02, DIV-2149).
+- tapOn: "Salvar e adicionar"
+- extendedWaitUntil:
+    visible: "Escolha como registrar."
+    timeout: 10000
+- tapOn: "Como registrar"
+- tapOn: "Carga e repetições"
+- assertNotVisible: "Escolha como registrar."
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
     visible: "Adicionar 1"

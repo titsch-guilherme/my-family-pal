@@ -53,16 +53,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
-| C01 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E17 | passou |
+| C01 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E19 | passou |
 | C01 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E16 | passou |
 | C02 Sem objetivos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
-| C02 Sem objetivos | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E17 | passou |
+| C02 Sem objetivos | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E19 | passou |
 | C02 Sem objetivos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E16 | passou |
 | C03 Outro adulto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
-| C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E17 | passou |
-| C01 Lista | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C02 Sem objetivos | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C03 Outro adulto | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E19 | passou |
+| C01 Lista | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
+| C02 Sem objetivos | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
+| C03 Outro adulto | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
 | C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E16 | passou |
 | C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E18 | passou |
 | C02 Sem objetivos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E18 | passou |
@@ -93,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-26 | `ccfc001d75` | Local Linux (nuvem): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#838: serviço de saúde 304 (comandos) e 182 (consultas), web-app goals 152; as telas do web recapturadas e comparadas com o protótipo atual; a pessoa pedida nunca vira quem usa o app (DIV-2144, `membro-do-endereco.test.tsx`) |
 | E17 | 2026-12-26 | `ccfc001d75` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#838: `:feature:goals` 253 testes, 0 falhas, sem mudança no app Android; a DIV-2095 (pessoa pedida, no Android) é do PR 829 |
 | E18 | 2026-12-26 | `d42ec084b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#794: pacote Goals do iPhone, 105 testes; desde esse commit não mudaram o requisito, os contratos, a tela, os componentes usados nem o pacote Goals; as capturas do iPhone são do PR 821 |
+| E19 | 2026-12-26 | `9ad8b0d25a` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#829: app-android unit-jvm 835 (03) e 1344 (00); a tela não mostra nem grava os dados de quem usa o app no lugar da pessoa pedida, e a criação de um objetivo fecha quando ela saiu da família (DIV-2095, `MembroPedidoTest`) |
 
 ## 3. RNF verificados junto
 

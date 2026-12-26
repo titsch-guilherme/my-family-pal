@@ -43,6 +43,7 @@ import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
 import com.myfamilypal.core.designsystem.components.MfpDateField
 import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
@@ -102,6 +103,16 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
     }
 }
 
+/** What could not be read: the person tries again from here, never a dead end (RN-APP-DADOS-007, DIV-2098). */
+@Composable
+internal fun LoadFailed(onRetry: () -> Unit) {
+    MfpEmptyState(
+        stringResource(R.string.goals_error),
+        tone = MfpTone.Danger,
+        actions = { MfpButton(stringResource(R.string.common_retry), onRetry, modifier = Modifier.fillMaxWidth()) },
+    )
+}
+
 /** Objetivos (RF-SAU-OBJETIVO-001..007): list by status, create in 3 steps, edit, actions sheet and dialogs. */
 @Composable
 fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel()) {
@@ -114,7 +125,7 @@ fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel()) {
         // The section selector stays while the screen loads and when it fails: the way to the other sections is never lost.
         is Load.Failed -> HealthFrame(stringResource(R.string.goals_title), snackbar, overline = stringResource(R.string.nav_health)) {
             SectionTabs(HealthSection.Goals, null, null)
-            MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+            LoadFailed(viewModel::retry)
         }
         // First load with nothing stored: the skeleton of the list after 300 ms (RN-APP-DADOS-007).
         Load.Loading -> HealthFrame(stringResource(R.string.goals_title), snackbar, overline = stringResource(R.string.nav_health)) {
@@ -587,7 +598,7 @@ internal fun GoalDialogs(dialog: GoalDialog?, s: HealthSnapshot, vm: HealthViewM
             )
         }
         is GoalDialog.Delete -> s.goal(dialog.goalId)?.let { goal ->
-            val count = vm.deleteCount(goal)
+            val count = goal.entryCount
             if (GoalRules.deleteConfirmation(count) == GoalRules.DeleteConfirmation.Simple) {
                 MfpDialog(
                     title = stringResource(R.string.goals_delete_title, goal.title),

@@ -45,6 +45,9 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
 
     private var started = false
 
+    override val asked: String? get() = _memberId.value
+    override val hasSelector: Boolean get() = true
+
     fun start(memberId: String?) {
         // Back on the screen (from an assessment, a goal or another section): read again, what changed there shows here.
         if (started) return refresh()
@@ -66,6 +69,12 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         // Without closed goals the status control is gone: a closed tab left selected would show an empty list with no
         // way back (DIV-226).
         val s = ready()
+        // Who was chosen left the family: the goal being created was theirs, and must not become the viewer's (DIV-2095).
+        if (s != null && !has(s)) {
+            _create.value = null
+            _dialog.value = null
+            GoalFromMeasure.take()
+        }
         if (s != null && _tab.value != GoalStatus.Active && s.goalsOf(selectedMember(s).id).none { it.status != GoalStatus.Active }) _tab.value = GoalStatus.Active
         val measureId = GoalFromMeasure.take() ?: return
         val form = if (measureId == WEIGHT) GoalForm(type = GoalType.BodyWeight) else GoalForm(type = GoalType.BodyMeasure, measureId = measureId)
@@ -88,6 +97,7 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         _tab.value = GoalStatus.Active
         _create.value = null
         _edit.value = null
+        readAgainIfUnknown()
     }
 
     fun selectTab(status: GoalStatus) {

@@ -1,0 +1,215 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-016] 36 série por tempo"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 36 — Série por tempo (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia monta um
+# treino com "Prancha" e "Corrida", cancela uma contagem, sai do app com outra correndo, pausa, para antes do fim e usa o
+# cronômetro com o app fechado no meio. O relógio é o de verdade: a primeira contagem dura o minuto inteiro do alvo.
+#
+# Cobre (requisito · caso):
+#   RF-SAU-EXECUCAO-016 · C01 Iniciar a contagem regressiva, C02 Contagem chega ao fim, C03 Parar antes do fim,
+#                         C05 Registrar com o cronômetro, C07 Pausar o relógio da série, C08 Cancelar sem registrar,
+#                         C11 Fora do app, C12 App fechado durante a contagem
+# Fora desta lista: C04 Um lado de cada vez e C09 Digitar o tempo, que ficam nos testes de tela por enquanto.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Iris Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Treino com um exercício de contagem regressiva (3 séries de 60 s) e um de cronômetro.
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "prancha"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Prancha"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Prancha"
+- tapOn: "prancha"
+- eraseText: 20
+- inputText: "corrida"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Corrida"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Corrida"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".*2 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 30000
+
+# O primeiro relógio explica os avisos; aceitos, vem o preparo de 5 s e a contagem começa em 1:00 (C01).
+- tapOn: "Iniciar contagem"
+- extendedWaitUntil:
+    visible: "Quer um aviso quando o descanso acabar?"
+    timeout: 10000
+- tapOn: "Continuar"
+- repeat:
+    times: 2
+    while:
+      visible: "Permitir|Allow"
+    commands:
+      - tapOn: "Permitir|Allow"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Prancha, Série 1 de 3, (1:00|0:5[0-9])"
+    timeout: 20000
+
+# Cancelar não registra nada e volta ao alvo (C08).
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    visible: "Iniciar contagem"
+    timeout: 10000
+- assertNotVisible: "Feita"
+- assertNotVisible: "Pular descanso"
+
+# Fora do app, a notificação fixa mostra a série e, no fim, o aviso diz que ela foi registrada (C11 e C02).
+- tapOn: "Iniciar contagem"
+- extendedWaitUntil:
+    visible: "Começar agora"
+    timeout: 5000
+- tapOn: "Começar agora"
+- extendedWaitUntil:
+    visible: "Prancha, Série 1 de 3, (1:00|0:5[0-9])"
+    timeout: 10000
+- pressKey: Home
+- swipe:
+    start: 50%, 0%
+    end: 50%, 70%
+- extendedWaitUntil:
+    visible: "Prancha · Série 1 de 3"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-03-36-fora-do-app
+- extendedWaitUntil:
+    visible: "Tempo! Série 1 de Prancha registrada\\."
+    timeout: 90000
+- pressKey: Back
+- pressKey: Back
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Feita"
+    timeout: 20000
+
+# Pausada, a contagem para; retomada, segue; parar antes do fim registra e o descanso começa (C07 e C03).
+- runFlow:
+    when:
+      visible: "Pular descanso"
+    commands:
+      - tapOn: "Pular descanso"
+- extendedWaitUntil:
+    visible: "Iniciar contagem"
+    timeout: 10000
+- tapOn: "Iniciar contagem"
+- extendedWaitUntil:
+    visible: "Começar agora"
+    timeout: 5000
+- tapOn: "Começar agora"
+- extendedWaitUntil:
+    visible: "Prancha, Série 2 de 3, 0:5[0-9]"
+    timeout: 10000
+- tapOn: "Pausar"
+- extendedWaitUntil:
+    visible: "Prancha, Série em pausa, 0:[0-9]{2}"
+    timeout: 5000
+- copyTextFrom:
+    text: "Prancha, Série em pausa, 0:[0-9]{2}"
+- evalScript: ${output.pausada = maestro.copiedText}
+# Três segundos parados antes de comparar.
+- extendedWaitUntil:
+    visible: "Descanso acabou"
+    timeout: 3000
+    optional: true
+- copyTextFrom:
+    text: "Prancha, Série em pausa, 0:[0-9]{2}"
+- assertTrue: ${maestro.copiedText == output.pausada}
+- tapOn: "Retomar"
+- extendedWaitUntil:
+    visible: "Prancha, Série 2 de 3, 0:[0-9]{2}"
+    timeout: 5000
+- tapOn: "Parar e registrar"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- assertVisible: "[0-9]+ s"
+- tapOn: "Pular descanso"
+
+# O cronômetro segue com o app fechado, e "Concluir série" registra o tempo (C12 e C05).
+- tapOn: "Próximo exercício"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2"
+    timeout: 10000
+- tapOn: "Iniciar cronômetro"
+- extendedWaitUntil:
+    visible: "Corrida, Série 1 de [0-9]+, 0:0[0-9]"
+    timeout: 10000
+- stopApp: ${APP_ID}
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Treino em andamento"
+    timeout: 30000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Corrida, Série 1 de [0-9]+, (0:[1-5][0-9]|[1-9]:[0-9]{2})"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-03-36-cronometro
+- tapOn: "Concluir série"
+- extendedWaitUntil:
+    notVisible: "Corrida, Série 1 de [0-9]+, .*"
+    timeout: 10000
+- assertNotVisible: "Iniciar cronômetro"
