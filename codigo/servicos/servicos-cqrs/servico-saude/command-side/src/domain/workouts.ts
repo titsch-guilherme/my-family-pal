@@ -283,6 +283,39 @@ const planContents = (work: Work, memberId: string, input: PlanInput) => {
   return { name, days: null, cycle: cycle.map((p) => ({ workoutId: p.workoutId })) };
 };
 
+type Cycle = NonNullable<Plan['cycle']>;
+
+/**
+ * Where the last position done goes when the cycle changes: it follows the workout it pointed to (RN-SAU-TREINO-010,
+ * -018), so the next workout is the one after it in the new order. A workout that repeats keeps its turn (first, second…).
+ * A position whose workout was swapped for another in place stays; one whose workout left passes to the previous workout.
+ */
+const followedPosition = (before: Cycle, last: number | null, after: Cycle): number | null => {
+  if (last === null || last >= before.length) return null;
+  const same = (i: number, j: number): boolean => before[i]?.workoutId === after[j]?.workoutId;
+  // The part before the change keeps its numbers, and the part after it moves along with the size of the cycle.
+  const shift = after.length - before.length;
+  const until = Math.min(before.length, after.length);
+  let head = 0;
+  while (head < until && same(head, head)) head += 1;
+  if (last < head) return last;
+  let tail = 0;
+  while (tail < until - head && same(before.length - 1 - tail, after.length - 1 - tail)) tail += 1;
+  if (last >= before.length - tail) return last + shift;
+
+  const turnsOf = (workoutId: string): number[] => after.flatMap((p, i) => (p.workoutId === workoutId ? [i] : []));
+  for (let step = 0; step < before.length; step += 1) {
+    const at = (last - step + before.length) % before.length;
+    const workoutId = before[at]?.workoutId;
+    if (!workoutId) continue;
+    const turns = turnsOf(workoutId);
+    const turn = before.slice(0, at).filter((p) => p.workoutId === workoutId).length;
+    if (turns.length > 0) return turns[Math.min(turn, turns.length - 1)] ?? null;
+    if (step === 0 && shift === 0) return last;
+  }
+  return null;
+};
+
 /**
  * CMD-SetWorkoutPlan (RF-SAU-TREINO-006, -010): creates, changes or reactivates a plan; it becomes the only active one.
  * No reminder is scheduled in this phase (SAU-P-03): the only effect besides the state is `WorkoutPlanSet`.
@@ -301,8 +334,6 @@ export const setWorkoutPlan = (
   if (planId && (!existing || existing.memberId !== memberId)) throw new NotFoundError('Plano não encontrado.', 'plan-not-found');
   const previous = work.all('PLAN', memberId).find((p) => p.active && p.id !== planId);
   if (previous) work.put({ ...previous, active: false, updatedAt: work.now });
-  const positions = contents.cycle?.length ?? 0;
-  const lastPosition = existing?.lastPosition ?? null;
   const plan: Plan = {
     kind: 'PLAN',
     id: existing?.id ?? work.ctx.newId(),
@@ -312,8 +343,7 @@ export const setWorkoutPlan = (
     ...contents,
     model: input.model,
     active: true,
-    // Reordering the cycle does not touch the history; a position beyond a shorter cycle starts over.
-    lastPosition: input.model === 'cycle' && lastPosition !== null && lastPosition < positions ? lastPosition : null,
+    lastPosition: contents.cycle && existing?.cycle ? followedPosition(existing.cycle, existing.lastPosition, contents.cycle) : null,
     createdBy: existing?.createdBy ?? actor.memberId,
     createdAt: existing?.createdAt ?? work.now,
     updatedAt: work.now,
