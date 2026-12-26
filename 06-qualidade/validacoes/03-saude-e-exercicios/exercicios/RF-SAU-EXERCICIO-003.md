@@ -79,7 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Exercício por tempo (proposta, 2026-12-24) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | and | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Exercício por tempo (proposta, 2026-12-24) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C01 Criar | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C02 Campos mínimos | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C03 Sem grupo muscular | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
@@ -109,6 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 | E14 | 2026-12-26 | `b0c2dabaf` | Local (swift test, macOS) | passou | branch `local/saude-ios`, PR a abrir; atalho ao lado de "Filtros", com a dica, e a criação sem músculo escolhido: Workouts 273. Capturas ainda por refazer no simulador |
 | E15 | 2026-12-26 | `97f08e208` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max em `141cd3779`) | passou | branch `local/saude-ios`, PR a abrir; Workouts 291. Capturas da biblioteca comparadas com o protótipo da DIV-2070; a criação agora é provada na tela |
+| E16 | 2026-12-26 | `28269a592` | Local (swift test, macOS) | passou | branch `local/relogio-ios`, PR a abrir; o tempo com contagem ou cronômetro na criação (C05), e a série que conta para baixo no treino (RF-SAU-EXECUCAO-016): Workouts 304. Captura `biblioteca-exercicios-criar-tempo` ainda por rodar no simulador |
 
 ## 3. RNF verificados junto
 
