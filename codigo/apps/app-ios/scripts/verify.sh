@@ -36,11 +36,18 @@ fi
 [ "$fail" -eq 0 ] || exit 1
 echo "OK"
 
+# Every package is tested before the script fails, so one run shows all that is broken.
+failed=""
 for pkg in Packages/Core Packages/Features/*; do
   # A feature that has only generated sources so far is not a package yet.
   if [ ! -f "$pkg/Package.swift" ]; then echo "== $pkg: skipped, no Package.swift =="; continue; fi
   echo "== $pkg: build =="
   swift build --package-path "$pkg" 2>&1 | tail -3
   echo "== $pkg: test =="
-  swift test --package-path "$pkg" 2>&1 | grep -E "Test run|error:|failed" || true
+  set +e
+  swift test --package-path "$pkg" 2>&1 | grep -E "Test run|error:|failed"
+  status=${PIPESTATUS[0]}
+  set -e
+  if [ "$status" -ne 0 ]; then echo "ERROR: tests of $pkg failed"; failed="$failed $pkg"; fi
 done
+if [ -n "$failed" ]; then echo "ERROR: failed tests in:$failed"; exit 1; fi
