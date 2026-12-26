@@ -3,7 +3,7 @@ id: CAP-ALI-COMPRAS
 status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # lista-de-compras
@@ -27,6 +27,7 @@ Todos os membros da família com conta, inclusive o dependente (decidido em 2026
 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | pedido do responsável (2026-12-24, nota de lista do Google Keep) | aprovado |
 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | pedido do responsável (2026-12-24, nota de lista do Google Keep) | aprovado |
 | RF-ALI-COMPRAS-007 | Limpar os comprados | derivado: a nota de exemplo tinha 221 itens concluídos | aprovado |
+| RF-ALI-COMPRAS-008 | Abrir a lista de qualquer seção da Alimentação | pedido do responsável (2026-12-26) | proposto |
 
 ## Fora desta capacidade
 
@@ -49,7 +50,7 @@ De propósito, para a lista continuar simples: mais de uma lista, seções ou t�
 
 ## Relações
 
-- Tela: `ListaDeCompras` (alimentação); entrada e aviso de aprovação na tela `Cardapio`.
+- Tela: `ListaDeCompras` (alimentação); entrada pelo ícone no topo de `Diario`, `Cardapio`, `Receitas` e `Alimentos`; aviso de aprovação na tela `Cardapio`.
 - Depende de: `cardapio-semanal` (cardápio aprovado, porções e ingredientes flexíveis), `catalogo-de-receitas` (ingredientes), `catalogo-de-alimentos` (medidas e categorias).
 - Dados e conexão: `RN-APP-DADOS-001` a `-008` do módulo 00.
 - **Privacidade:** a lista não mostra metas, porções por pessoa nem restrições, só o total da família. Texto livre pode revelar algo da casa (um remédio, por exemplo), então não vai para eventos nem logs: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
