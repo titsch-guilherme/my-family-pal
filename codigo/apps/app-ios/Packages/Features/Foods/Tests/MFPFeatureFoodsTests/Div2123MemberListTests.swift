@@ -67,6 +67,51 @@ import Testing
         #expect(await w.diary().day?.isSelf == true)
     }
 
+    // MARK: Going around while the list is not there
+
+    @Test("[RF-ALI-DIARIO-011] C04 DIV-2123: outro dia, com a lista ainda por carregar, continua na Lia")
+    func anotherDayWhileLoading() async throws {
+        let w = FoodsWorld()
+        await members(w, known: false)
+        w.changes.memberId = "lia"
+        let m = DiaryModel(useCases: w.useCases, changes: w.changes)
+        await m.go(date: today.adding(days: -1))
+        #expect(m.day == nil && w.changes.memberId == "lia")
+        await m.load()
+        await m.go(date: today.adding(days: -1))
+        #expect(m.state == .failed(unavailable) && w.changes.memberId == "lia")
+        await members(w, known: true)
+        await m.retry()
+        await m.go(date: today.adding(days: -1))
+        #expect(m.day?.memberId == "lia" && m.day?.date == today.adding(days: -1))
+    }
+
+    @Test("[RF-ALI-DIARIO-011] C04 DIV-2123: voltar da meta da Lia abre o diário da Lia, também quando a lista ainda não carregou")
+    func backFromTargets() async throws {
+        let w = FoodsWorld()
+        await members(w, known: false)
+        // Her own diary is open; the menu leads to Lia's target, and "Voltar" to the diary.
+        let diary = await w.diary(date: today.adding(days: -1))
+        #expect(diary.day?.isSelf == true)
+        #expect(await w.targets(member: "lia").state == .failed(unavailable))
+        await diary.load()
+        #expect(diary.state == .failed(unavailable))
+        await members(w, known: true)
+        await diary.retry()
+        #expect(diary.day?.memberId == "lia" && diary.day?.date == today.adding(days: -1))
+    }
+
+    @Test("[RF-ALI-DIARIO-011] C01 DIV-2123: depois de escolher a Lia na meta, o diário e \"Adicionar\" são da mesma pessoa")
+    func pickedInTargets() async throws {
+        let w = FoodsWorld()
+        let diary = await w.diary()
+        let targets = await w.targets()
+        await targets.pick(member: "lia")
+        await diary.load()
+        let add = await w.add()
+        #expect(diary.day?.memberId == "lia" && add.current?.memberId == "lia")
+    }
+
     // MARK: The service
 
     /// The identity service, with a member list that can fail.
