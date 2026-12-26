@@ -154,14 +154,17 @@ struct DataWorld {
         let d = DataWorld(w: World("u-marina"))
         let module = FamilyModule(gateway: d.w.gateway, session: d.w.session, environment: .dev, data: d.env)
         #expect(await module.savedOwnMember() == nil)
+        #expect(!(await module.hasSavedFamily()))
         // The list keeps who the person is, but not their profile yet.
         await d.list().load()
+        #expect(await module.hasSavedFamily())
         #expect(await module.savedOwnMember() == nil)
         let own = d.member("m-marina1")
         await own.load()
         #expect(await module.savedOwnMember() == "m-marina1")
         #expect(await own.leave())
         #expect(await module.savedOwnMember() == nil)
+        #expect(!(await module.hasSavedFamily()))
 
         let other = DataWorld(), next = FamilyModule(gateway: other.w.gateway, session: other.w.session, environment: .dev, data: other.env)
         await other.member("m-guilherme").load()

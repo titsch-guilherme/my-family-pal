@@ -69,18 +69,21 @@ public final class AccountStartModel {
     public private(set) var failed = false
     public private(set) var next: Route?
     private let useCases: AccountUseCases
+    private let saved: SavedProfile
 
-    public init(useCases: AccountUseCases) { self.useCases = useCases }
+    public init(useCases: AccountUseCases, saved: SavedProfile = .none) { self.useCases = useCases; self.saved = saved }
 
     public func start() async {
         failed = false
         do {
-            next = switch try await useCases.start() {
-            case .terms: .accountTerms
-            case .createFamily: .familyCreate
-            case .home: .home
+            switch try await useCases.start() {
+            case .terms: next = .accountTerms
+            case .createFamily: await saved.forget(); next = .familyCreate
+            case .home: next = .home
             }
         } catch {
+            // Without a connection the app opens with what the device keeps (FL-IDF-AUTH-02 E2, DIV-2210).
+            if (error as? AccountError)?.code == AccountError.noConnection, await saved.hasFamily() { next = .home; return }
             failed = true
         }
     }

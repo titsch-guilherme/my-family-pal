@@ -15,6 +15,9 @@ private actor Kept {
     private(set) var memberId: String?
     init(_ memberId: String?) { self.memberId = memberId }
     func forget() { memberId = nil }
+    nonisolated var profile: SavedProfile {
+        SavedProfile(memberId: { await self.memberId }, hasFamily: { await self.memberId != nil }, forget: { await self.forget() })
+    }
 }
 
 /// Answers `status`, or fails before reaching the service.
@@ -178,7 +181,7 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         let gateway = FakeAccountGateway(context: context)
         await gateway.setFailNext(error)
         let model = ProfileModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider(),
-                                 saved: SavedProfile(memberId: { await kept.memberId }, forget: { await kept.forget() }))
+                                 saved: kept.profile)
         await model.refresh()
         return model
     }
@@ -248,6 +251,37 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         #expect(model.failed)
         await model.start()
         #expect(model.next == .familyCreate)
+    }
+
+    private func launched(_ error: AccountError?, context: AccountContext? = FakeAccountGateway.seeded, kept: Kept) async -> AccountStartModel {
+        let gateway = FakeAccountGateway(context: context)
+        await gateway.setFailNext(error)
+        let model = AccountStartModel(useCases: AccountUseCases(gateway: gateway), saved: kept.profile)
+        await model.start()
+        return model
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 com a sessão válida e sem conexão, o app abre com a família guardada no aparelho (DIV-2210)")
+    func opensWithoutAConnection() async {
+        let model = await launched(AccountError(AccountError.noConnection), kept: Kept("m-guilherme"))
+        #expect(model.next == .home && !model.failed)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 sem conexão e sem nada guardado, ou com outra falha, o app pede para tentar de novo (DIV-2210)")
+    func staysOnTheFailure() async {
+        let empty = await launched(AccountError(AccountError.noConnection), kept: Kept(nil))
+        #expect(empty.next == nil && empty.failed)
+        for code in [nil, "account-blocked"] {
+            let refused = await launched(AccountError(code), kept: Kept("m-guilherme"))
+            #expect(refused.next == nil && refused.failed)
+        }
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 quem ficou sem família não abre mais com a que estava guardada (DIV-2210)")
+    func launchForgets() async {
+        let kept = Kept("m-guilherme")
+        #expect(await launched(nil, context: noFamily, kept: kept).next == .familyCreate)
+        #expect(await launched(AccountError(AccountError.noConnection), context: noFamily, kept: kept).failed)
     }
 
     @Test("[RF-LND-LEGAL-002] C02 os links do aceite abrem as páginas públicas do mesmo ambiente")

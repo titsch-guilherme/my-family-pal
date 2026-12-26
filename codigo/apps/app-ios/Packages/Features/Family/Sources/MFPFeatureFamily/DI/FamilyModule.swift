@@ -42,6 +42,9 @@ public final class FamilyModule {
         flash.leftFamily = nil
     }
 
+    /// The family is kept on the device: the app opens with it without a connection (FL-IDF-AUTH-02 E2, DIV-2210).
+    public func hasSavedFamily() async -> Bool { await data.read() != nil }
+
     /// The person's own member, when their profile is kept on the device and opens without a connection (DIV-2166).
     public func savedOwnMember() async -> String? {
         guard let kept = await data.read() else { return nil }

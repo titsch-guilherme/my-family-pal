@@ -116,7 +116,9 @@ final class AppDependencies {
         }
         let built = modules(apiClient, session, FamilyDataEnvironment(connectivity: connectivity, cache: cache))
         account = built.account
-        built.account.savedProfile = SavedProfile(memberId: { await built.family.savedOwnMember() }, forget: { await cache.removeAll() })
+        built.account.savedProfile = SavedProfile(memberId: { await built.family.savedOwnMember() },
+                                                          hasFamily: { await built.family.hasSavedFamily() },
+                                                          forget: { await cache.removeAll() })
         family = built.family
         home = built.home
         foods = built.foods
