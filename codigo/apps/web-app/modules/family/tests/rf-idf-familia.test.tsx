@@ -403,7 +403,7 @@ describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
     await marinaRemoved(state);
     await renderFamily('/family', { state });
     await screen.findByText(NOTICE);
-    expect(onTheDevice()).toEqual(['mfp.onboarding.seen']);
+    await waitFor(() => expect(onTheDevice()).toEqual(['mfp.onboarding.seen'])); // erased in an effect, after the notice is on screen
   });
 
   it('[RF-IDF-FAMILIA-006] C01 na próxima ação, com o app já aberto na lista, quem foi removido vê o aviso', async () => {
@@ -447,7 +447,7 @@ describe('RF-IDF-FAMILIA-008 Sair da família', () => {
     expect(onTheDevice()).toHaveLength(3); // not before the confirmation
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Sair da família' }));
     await screen.findByText('Você não faz mais parte da família Família de Guilherme.');
-    expect(onTheDevice()).toEqual(['mfp.onboarding.seen']);
+    await waitFor(() => expect(onTheDevice()).toEqual(['mfp.onboarding.seen'])); // erased in an effect, after the notice is on screen
   });
 
   it('[RF-IDF-FAMILIA-008] C03 único administrador é orientado a escolher outro antes', async () => {
