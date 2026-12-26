@@ -5,8 +5,19 @@ import { createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts
 import { createFakeFamilyGateway } from '../src/adapters/outbound/fake-family-gateway.ts';
 import { NOW, button, dialog, member, renderFamily } from './harness.tsx';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  sessionStorage.clear();
+});
 const TOKEN = 'token-pedro-0000000000000';
+
+/** A recipe draft of the family being left and a choice of the browser itself. */
+const keepOnTheDevice = () => {
+  sessionStorage.setItem('mfp.recipes.draft.new', '{"name":"Bolo"}');
+  localStorage.setItem('mfp.onboarding.seen', '{"v":1}');
+};
+const onTheDevice = () => [...Object.keys(sessionStorage), ...Object.keys(localStorage)].sort();
 
 describe('RF-IDF-CONVITE-009/-010 acceptance screen and accepting', () => {
   it('[RF-IDF-CONVITE-009] C01 without a session shows who invited, the name and "Entrar com Google e aceitar"', async () => {
@@ -22,6 +33,16 @@ describe('RF-IDF-CONVITE-009/-010 acceptance screen and accepting', () => {
     fireEvent.click(await button('Aceitar convite'));
     expect(await screen.findByText('Início')).toBeTruthy();
     expect(member(state, 'm-pedro2')?.status).toBe('active');
+  });
+
+  it('[RF-IDF-CONVITE-010] C02 whoever was removed from a family and opens the invite straight away keeps nothing of it (DIV-2122)', async () => {
+    keepOnTheDevice();
+    const state = createFakeState(() => NOW);
+    state.users.get('u-pedro')!.removedFromFamilyName = 'Família Alves';
+    await renderFamily(`/invite/${TOKEN}`, { state, as: 'u-pedro' });
+    fireEvent.click(await button('Aceitar convite'));
+    expect(await screen.findByText('Início')).toBeTruthy();
+    expect(onTheDevice()).toEqual(['mfp.onboarding.seen']);
   });
 
   it('[RF-IDF-CONVITE-010][RF-IDF-AUTH-005] CONVITE-010 C01 and AUTH-005 C02: returns from login with ?accept=1 and accepts without a second click', async () => {
@@ -125,6 +146,7 @@ describe('RF-IDF-CONVITE-013 already a member of another family', () => {
   });
 
   it('[RF-IDF-CONVITE-013] C01/C02 leaves the current family and accepts after confirmation', async () => {
+    keepOnTheDevice();
     const state = withOtherFamily();
     state.families.get('f-2')!.members[1]!.role = 'admin';
     await renderFamily(`/invite/${TOKEN}`, { state, as: 'u-pedro' });
@@ -133,8 +155,11 @@ describe('RF-IDF-CONVITE-013 already a member of another family', () => {
     fireEvent.click(leave);
     const box = await dialog();
     expect(box.textContent).toContain('Sair da Família Alves e entrar na família de Guilherme?');
+    expect(onTheDevice()).toHaveLength(2); // not before the confirmation
     fireEvent.click(within(box).getByRole('button', { name: 'Sair e aceitar' }));
     await waitFor(() => expect(state.users.get('u-pedro')?.familyId).toBe('f-1'));
+    // The switch never passes by "Criar sua família": the draft of the family left goes here (ADR-0038, DIV-2122).
+    await waitFor(() => expect(onTheDevice()).toEqual(['mfp.onboarding.seen']));
   });
 
   // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.

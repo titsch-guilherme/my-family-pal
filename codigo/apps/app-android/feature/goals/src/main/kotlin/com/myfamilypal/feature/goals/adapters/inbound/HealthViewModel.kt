@@ -43,6 +43,9 @@ sealed interface HealthMessage {
 
 sealed interface HealthEffect {
     data class Navigate(val route: MfpRoute) : HealthEffect
+
+    /** Goes to [route] and takes the current screen out of the stack: it is finished and must not come back. */
+    data class Replace(val route: MfpRoute) : HealthEffect
     data object Back : HealthEffect
     data class Snackbar(val message: HealthMessage) : HealthEffect
 }

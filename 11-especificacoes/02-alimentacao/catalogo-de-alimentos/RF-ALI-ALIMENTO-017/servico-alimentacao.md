@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-017
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: eb96789a5c522dee
-atualizado: 2026-12-25
+base: 5caf37f5a798e7c6
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-ALIMENTO-017 · servico-alimentacao — Gerar o catálogo inicial de alimentos e aplicá-lo no deploy
@@ -46,7 +46,7 @@ Sem contrato próprio. Matriz: —.
 | Regra | Texto |
 |---|---|
 | `RN-ALI-ALIMENTO-019` | **Carga inicial do catálogo base (uma vez só):** na primeira implementação, um script gera o artefato `catalogo-inicial-de-alimentos` a partir do USDA FoodData Central (Foundation e SR Legacy para os genéricos; Branded Foods com GTIN para o leitor) e do Open Food Facts (partição separada sob a ODbL, ADR-0046). Cada item já vem em 100 g ou 100 mL, com os nutrientes do `ART-NUTRIENTES`, a categoria do `ART-CATEGORIAS-ALIMENTOS`, a fonte e a versão da fonte, e sem o selo "Verificado". Cada item tem o nome em inglês da fonte e o nome em pt-BR por tradução automática, marcado como automático até a revisão por amostra (ADR-0075, `DEC-346`). O artefato é aplicado pelo deploy de forma idempotente (ADR-0074): a mesma versão não grava nada; uma versão nova grava só o que mudou, inativa o que saiu sem apagar e nunca sobrescreve um item corrigido no backoffice. O mesmo artefato vai para `dev` e `prod`; o gerador roda fora do pipeline. Importações e correções item a item são feitas no backoffice (`gestao-de-catalogo-base`) quando ele existir. |
-| `RN-ALI-ALIMENTO-022` | **Produtos de marca do Open Food Facts:** (a) **o que entra:** produtos vendidos nos EUA com nome, código de barras válido (`RN-ALI-ALIMENTO-006`), calorias, proteína, carboidrato e gordura; ficam fora os de valores impossíveis (mais de 900 kcal ou macros somando mais de 100 g, por 100 g) e, de cada código repetido na fonte, fica o mais recente. (b) **Código nas duas fontes:** o código é único dentro de cada fonte; quando existe no USDA e no Open Food Facts ficam os dois itens, sem misturar campos, e o leitor abre o do USDA. (c) **Nome:** o da fonte, com a marca à parte, sem tradução automática; em pt-BR vale o nome em português da própria fonte, se houver (decidido em 2026-12-24, ALI-P-53). É a exceção à tradução da `RN-ALI-ALIMENTO-019`. (d) **Alérgenos:** os que a fonte declara, incluindo os de "pode conter" (decidido em 2026-12-24, ALI-P-54); sem declaração, o item fica "Alérgenos não informados" (`RN-ALI-RESTRICAO-003`). (e) **Busca por nome:** entram na busca, depois dos genéricos de mesma relevância; com a marca escrita na busca, os produtos dela vêm primeiro (decidido em 2026-12-24, ALI-P-52). (f) **Fonte à mostra:** o detalhe diz "Fonte: Open Food Facts (ODbL).", com ", conferido pela equipe" quando o item tem o selo Verificado; a cópia da família guarda e mostra a mesma fonte, mesmo depois de editada. (g) **Cópia aberta:** a partição adaptada é oferecida sob a ODbL antes de os itens chegarem a `prod` (decidido em 2026-12-24, ALI-P-55). |
+| `RN-ALI-ALIMENTO-022` | **Produtos de marca do Open Food Facts:** (a) **o que entra:** produtos vendidos nos EUA com nome, código de barras válido (`RN-ALI-ALIMENTO-006`), calorias, proteína, carboidrato e gordura; ficam fora os de valores impossíveis (mais de 900 kcal ou macros somando mais de 100 g, por 100 g) e, de cada código repetido na fonte, fica o mais recente. (b) **Código nas duas fontes:** o código é único dentro de cada fonte; quando existe no USDA e no Open Food Facts ficam os dois itens, sem misturar campos, e o leitor abre o do USDA. (c) **Nome:** o da fonte, com a marca à parte, sem tradução automática; em pt-BR vale o nome em português da própria fonte, se houver (decidido em 2026-12-24, ALI-P-53). É a exceção à tradução da `RN-ALI-ALIMENTO-019`. (d) **Alérgenos:** os que a fonte declara, incluindo os de "pode conter" (decidido em 2026-12-24, ALI-P-54); sem declaração, o item fica "Alérgenos não informados" (`RN-ALI-RESTRICAO-003`). (e) **Busca por nome:** entram na busca, depois dos genéricos de mesma relevância; com a marca escrita na busca, os produtos dela vêm primeiro (decidido em 2026-12-24, ALI-P-52). (f) **Fonte à mostra:** o detalhe diz "Fonte: Open Food Facts (ODbL).", com ", conferido pela equipe" quando o item tem o selo Verificado; a cópia da família guarda e mostra a mesma fonte, mesmo depois de editada. O **selo de dieta** ("Vegano", "Vegetariano") não aparece num produto de marca nem na cópia da família, porque a fonte muitas vezes não diz se o produto serve à dieta e o app não separa esse silêncio do que a família marcou; o que a família marcar continua valendo para os avisos e para o cardápio (decidido em 2026-12-25, ALI-P-56). (g) **Cópia aberta:** a partição adaptada é oferecida sob a ODbL antes de os itens chegarem a `prod` (decidido em 2026-12-24, ALI-P-55). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/regras-de-negocio/README.md).
 
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Open Food Facts em partição separada` | `63e9a394f3392b03` |
 | Cenário | `Versão nova do artefato` | `1657694bdd9fd1ae` |
 | RN | `RN-ALI-ALIMENTO-019` | `4f711f5f32bb6d5b` |
-| RN | `RN-ALI-ALIMENTO-022` | `9a1fa3c24c4ededb` |
+| RN | `RN-ALI-ALIMENTO-022` | `5995b58bb4b777bd` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada; status em implementação → a atualizar | RN `RN-ALI-ALIMENTO-019` (novo); RN `RN-ALI-ALIMENTO-022` (novo) |
 | 2026-12-25 | status a atualizar → em implementação |  |
 | 2026-12-25 | status em implementação → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | RN `RN-ALI-ALIMENTO-022` (9a1fa3c2→5995b58b) |
+| 2026-12-26 | status a atualizar → implementada |  |

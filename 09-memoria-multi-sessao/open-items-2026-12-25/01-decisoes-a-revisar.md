@@ -89,9 +89,7 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 | [DEC-1563](../../08-governanca/atas-e-decisoes/decisoes/DEC-1563.md) | Os favoritos de alimentos e receitas são da família, não de cada membro. |
 | [DEC-1565](../../08-governanca/atas-e-decisoes/decisoes/DEC-1565.md) | O alimento do catálogo base que o gerador põe no cardápio entra com o nome no idioma do app. |
 | [DEC-1676](../../08-governanca/atas-e-decisoes/decisoes/DEC-1676.md) | Escolhas de desenho das receitas do app, no serviço e no web. |
-| [DEC-1700](../../08-governanca/atas-e-decisoes/decisoes/DEC-1700.md) | Salvar uma receita sem falar da marca "Quantidade flexível" não apaga a marca. |
 | [DEC-1701](../../08-governanca/atas-e-decisoes/decisoes/DEC-1701.md) | O caso C06 do ingrediente flexível espera as receitas do app. |
-| [DEC-1703](../../08-governanca/atas-e-decisoes/decisoes/DEC-1703.md) | O que conta como ingrediente que serve, no ajuste do cardápio. |
 | [DEC-1711](../../08-governanca/atas-e-decisoes/decisoes/DEC-1711.md) | A carga dos produtos de marca roda num workflow manual do GitHub Actions (a ADR-0074 dizia "nunca no pipeline"), numa tabela à parte e com índice próprio em memória. |
 
 ### Treino, tarefas e identidade

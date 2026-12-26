@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "ler a porção do almoço no cardápio"
+---
+# No Cardápio, no dia que está na tela: abre o ajuste do almoço, lê a porção de um membro e volta.
+# env: MEMBRO (o nome dele). Saída: output.porcao, um número.
+- runFlow:
+    file: ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- scrollUntilVisible:
+    element: "${MEMBRO}, .* porç(ão|ões)"
+    direction: DOWN
+- copyTextFrom: "${MEMBRO}, .* porç(ão|ões)"
+- evalScript: ${output.porcao = Number(maestro.copiedText.match(/([\d,]+) porç/)[1].replace(',', '.'))}
+- assertTrue: ${output.porcao > 0}
+- runFlow: voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000

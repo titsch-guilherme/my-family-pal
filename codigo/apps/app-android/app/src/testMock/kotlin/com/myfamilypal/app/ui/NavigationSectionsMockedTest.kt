@@ -24,6 +24,8 @@ import com.myfamilypal.app.di.MockLaunch
 import com.myfamilypal.core.designsystem.components.MfpNavTags
 import com.myfamilypal.core.testing.SimulatedKeyboard
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExternalResource
@@ -42,6 +44,7 @@ private typealias SectionsApp = AndroidComposeTestRule<ActivityScenarioRule<Main
  * the layer the case table asks for: the whole app of the mock variant (in-memory adapters, the seed family of
  * Guilherme) opened on the JVM and used as a person uses it. The rules alone are in `core:navigation` (unit tests);
  * these go through the real screens, the section selector, the drawer and the system back.
+ * The system back on an inner screen and on a root screen is RF-APP-NAV-009.
  */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -168,6 +171,28 @@ class NavigationSectionsMockedTest {
         app.onAllNodes(hasText("Medidas") and drawer).onFirst().performClick()
         see(hasText("Medidas") and drawer and isSelected())
         onSection("Medidas")
+    }
+
+    @Test
+    fun `(RF-APP-NAV-009) C04 Voltar do Android numa tela interna`() {
+        signIn()
+        tap("Família")
+        see("Adicionar membro")
+        tap("Adicionar membro")
+        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty() }
+        back()
+        see("Adicionar membro")
+        see(inBar("Família") and isSelected())
+    }
+
+    @Test
+    fun `(RF-APP-NAV-009) C05 Voltar do Android na raiz de um destino`() {
+        health()
+        back()
+        see(inBar("Início") and isSelected())
+        assertFalse("the first back only goes to Início", app.activity.isFinishing)
+        back()
+        assertTrue("the back on Início closes the app", app.activity.isFinishing)
     }
 
     @Test

@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 872bac2a33062a2f
-atualizado: 2026-12-24
+base: 5cf7478f72e4ae25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-009 · app-ios — Definir a meta por calorias e distribuição em %
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | MetaNutricional |
 | Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
@@ -142,6 +142,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `meta-nutricional-percentual` | MetaNutricional `percentual` | compact | — |
+| `meta-nutricional-soma` | MetaNutricional `percentual` | compact | só evidência, sem nota |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -200,7 +201,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-MACRO-009` | `63f832d50c8c6963` |
-| Cenário | `Meta por calorias` | `256acfb9eb0ea4c6` |
+| Cenário | `Meta por calorias` | `2ce8ccd07755842d` |
 | Cenário | `Mudar só as calorias` | `50ad8ad79c180340` |
 | Cenário | `Soma diferente de 100%` | `eddbf15c9eb0b566` |
 | Cenário | `Trocar de modo` | `a181aaf7446c218d` |
@@ -249,3 +250,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1011dd1d→38dbbf3a) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/MetaNutricional` (38dbbf3a→f803fac3) |
 | 2026-12-24 | base alterada | Tela `alimentacao/MetaNutricional` (f803fac3→8159be00) |
+| 2026-12-26 | base alterada | Cenário `Meta por calorias` (256acfb9→2ce8ccd0) |

@@ -88,6 +88,7 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
         effects.collect { effect ->
             when (effect) {
                 is HealthEffect.Navigate -> navigator.navigate(effect.route)
+                is HealthEffect.Replace -> navigator.replace(effect.route)
                 HealthEffect.Back -> navigator.back()
                 is HealthEffect.Snackbar -> snackbar.showSnackbar(
                     when (val m = effect.message) {

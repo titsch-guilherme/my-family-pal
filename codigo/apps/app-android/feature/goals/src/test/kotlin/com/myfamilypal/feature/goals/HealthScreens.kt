@@ -49,12 +49,16 @@ class HealthScreens(private val compose: ComposeContentTestRule, val world: Worl
     val state get() = world.state
     val navigated = mutableListOf<MfpRoute>()
     var backs = 0
+
+    /** The navigations that took the current screen out of the stack. */
+    val replaced = mutableListOf<MfpRoute>()
     private var shown = false
     private var content by mutableStateOf<@Composable () -> Unit>({})
 
     private val navigator = object : MfpNavigator {
         override fun navigate(route: MfpRoute) { navigated += route }
         override fun back() { backs++ }
+        override fun replace(route: MfpRoute) { replaced += route; navigated += route }
     }
 
     private fun show(screen: @Composable () -> Unit) {

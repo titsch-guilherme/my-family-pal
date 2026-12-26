@@ -14,6 +14,7 @@ import { EQUIPMENT, MUSCLES, compareInstants, timerModeOf, type DoneSet, type Eq
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
+import { forgetNewExerciseDraft, keepNewExerciseDraft, loadNewExerciseDraft } from './new-exercise-draft.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
 import { t } from './texts.ts';
@@ -76,9 +77,11 @@ export function LibraryPage() {
   const uc = useLibraryUseCases();
   const proto = useProtoState();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [params, setParams] = useSearchParams();
   const latestParams = useRef(params);
+  // Back in the library, the exercise that was being created is over (saved or given up).
+  useEffect(() => forgetNewExerciseDraft(), []);
   useEffect(() => {
     latestParams.current = params;
   }, [params]);
@@ -131,7 +134,7 @@ export function LibraryPage() {
   const listed = recent.length ? recent : (suggestions ?? filtered);
   const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
@@ -381,7 +384,7 @@ export function ExerciseCreatePage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const editId = params.get('edit');
   const fromId = params.get('from');
@@ -414,6 +417,23 @@ export function ExerciseCreatePage() {
     }
   }, [base.data, loaded]);
 
+  // The draft of whoever is creating it: read once, over the exercise it started from, and kept from then on.
+  const draftOf = editId || proto || (fromId && !loaded) ? null : (household.data?.viewerMemberId ?? null);
+  const [draftRead, setDraftRead] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (!draftOf || saved) return;
+    if (draftRead === draftOf) return keepNewExerciseDraft(draftOf, fromId, { name, primary, equipment: equip, log });
+    const kept = loadNewExerciseDraft(draftOf, fromId);
+    if (kept) {
+      setName(kept.name);
+      setPrimary([...kept.primary]);
+      setEquip(kept.equipment);
+      setLog(kept.log);
+    }
+    setDraftRead(draftOf);
+  }, [draftOf, draftRead, saved, fromId, name, primary, equip, log]);
+
   // The confirmation waits for the count of workouts that use it: it must not say "em nenhum treino" from an old count.
   // The tap is kept meanwhile, because the count is read again several times after a command (`settle`, DIV-2016).
   // Without a count there is no confirmation: "em nenhum treino" would be a guess (DIV-2018).
@@ -431,7 +451,7 @@ export function ExerciseCreatePage() {
     if (countFailed) void inUse.refetch();
   };
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
   const submit = async () => {
@@ -445,6 +465,8 @@ export function ExerciseCreatePage() {
       return;
     }
     const { exerciseId } = await create.mutateAsync([input]);
+    setSaved(true);
+    forgetNewExerciseDraft();
     const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, ...FORM_LOG[log]! };
     if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
     else if (ctx.add) {
@@ -587,7 +609,7 @@ export function ExerciseDetailPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const navigate = useNavigate();
   // Arriving from "Salvar" of a new exercise: the read model may not have it yet, so "not found" is asked again for a
@@ -602,7 +624,7 @@ export function ExerciseDetailPage() {
   });
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
-  if (!household.data || !member || !exercise.data) return <LoadState of={[household, exercise]} />;
+  if (!household.data || !member || !exercise.data) return <LoadState of={[familyRead, exercise]} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
@@ -732,10 +754,10 @@ export function ExerciseHistoryPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [metric, setMetric] = useState<Metric>('1rm');
   const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
-  if (!household.data || !member || !data.data) return <LoadState of={[household, data]} />;
+  if (!household.data || !member || !data.data) return <LoadState of={[familyRead, data]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const { exercise, history, records } = data.data;

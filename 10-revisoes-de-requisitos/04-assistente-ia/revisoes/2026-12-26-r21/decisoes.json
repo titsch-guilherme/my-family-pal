@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-26-r21",
+  "gerado_em": "2026-12-26T02:01:25",
+  "exportado_em": "2026-12-26T02:33:15Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread \"Finalizar os RFs da Saúde com o gate passando\" em 2026-12-26 02:33 UTC (\"Aprovar as duas\").",
+  "itens": {
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c32491fe157453ec",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    }
+  }
+}
