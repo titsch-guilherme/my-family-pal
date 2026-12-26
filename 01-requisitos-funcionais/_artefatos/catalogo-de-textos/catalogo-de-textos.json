@@ -1965,6 +1965,34 @@
         "web:account"
       ]
     },
+    "profile.reauthPasswordBody": {
+      "en-US": "To delete your account, enter your current password.",
+      "pt-BR": "Para excluir a conta, digite a sua senha atual.",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "profile.reauthWithGoogle": {
+      "en-US": "Confirm with Google",
+      "pt-BR": "Confirmar com o Google",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "profile.reauthDeleting": {
+      "en-US": "Deleting…",
+      "pt-BR": "Excluindo…",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "profile.reauthRefused": {
+      "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
+      "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
+      "destinos": [
+        "web:account"
+      ]
+    },
     "profile.error": {
       "en-US": "Couldn't finish. Check your connection and try again.",
       "pt-BR": "Não foi possível concluir. Verifique a conexão e tente de novo.",
@@ -3460,6 +3488,34 @@
       "destinos": [
         "android:family",
         "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.reauthPasswordBody": {
+      "en-US": "To delete your account, enter your current password.",
+      "pt-BR": "Para excluir a conta, digite a sua senha atual.",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "adult.reauthWithGoogle": {
+      "en-US": "Confirm with Google",
+      "pt-BR": "Confirmar com o Google",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "adult.reauthDeleting": {
+      "en-US": "Deleting…",
+      "pt-BR": "Excluindo…",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "adult.reauthRefused": {
+      "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
+      "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
+      "destinos": [
         "web:family"
       ]
     },
@@ -23394,11 +23450,11 @@
     "about.faqAccountAnswers": {
       "en-US": [
         "The adults in your family can see and edit each other's information. Dependents' data stays with their guardians. No one outside your family sees your data.",
-        "On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted."
+        "On your profile, in the Family screen, tap Delete account and confirm with your password or by signing in with Google again. Your account and your data in the family are deleted."
       ],
       "pt-BR": [
         "Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.",
-        "No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos."
+        "No seu perfil, na tela Família, toque em Excluir conta e confirme com a sua senha ou entrando de novo com Google. A conta e os seus dados na família são excluídos."
       ],
       "destinos": [
         "android:family",
@@ -23516,7 +23572,9 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:shell"
+        "web:shell",
+        "web:account",
+        "web:family"
       ]
     },
     "password.signIn": {
@@ -23683,7 +23741,8 @@
         "android:account",
         "ios:account",
         "web:shell",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.confirmTitle": {
@@ -23897,7 +23956,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.currentWrong": {
@@ -23906,7 +23966,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.save": {

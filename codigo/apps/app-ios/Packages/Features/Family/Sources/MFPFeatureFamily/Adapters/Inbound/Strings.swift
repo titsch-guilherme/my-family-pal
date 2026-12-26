@@ -366,7 +366,7 @@ enum T {
     static var aboutFaqAccountQuestionsItem1: String { pick("Quem vê os meus dados?", "Who can see my data?") }
     static var aboutFaqAccountQuestionsItem2: String { pick("Como excluo a minha conta?", "How do I delete my account?") }
     static var aboutFaqAccountAnswersItem1: String { pick("Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.", "The adults in your family can see and edit each other's information. Dependents' data stays with their guardians. No one outside your family sees your data.") }
-    static var aboutFaqAccountAnswersItem2: String { pick("No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos.", "On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted.") }
+    static var aboutFaqAccountAnswersItem2: String { pick("No seu perfil, na tela Família, toque em Excluir conta e confirme com a sua senha ou entrando de novo com Google. A conta e os seus dados na família são excluídos.", "On your profile, in the Family screen, tap Delete account and confirm with your password or by signing in with Google again. Your account and your data in the family are deleted.") }
     static var aboutFaqMore: String { pick("Não encontrou o que procurava?", "Didn't find what you were looking for?") }
     static var aboutFaqAskAssistant: String { pick("Pergunte ao assistente", "Ask the assistant") }
     static var aboutFaqContact: String { pick("Escreva para support@my-family-pal.com", "Email support@my-family-pal.com") }

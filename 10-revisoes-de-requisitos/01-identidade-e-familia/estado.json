@@ -9130,6 +9130,12 @@
         "em": "2026-12-26T12:37:10",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-26 12:36 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-26-r37",
+      "gerada_em": "2026-12-26T16:22:17",
+      "itens": 249,
+      "registrada_em": null
     }
   ],
   "auditorias": [

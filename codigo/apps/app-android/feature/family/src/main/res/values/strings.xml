@@ -377,7 +377,7 @@
     <string name="about_faq_account_questions_item1">Who can see my data?</string>
     <string name="about_faq_account_questions_item2">How do I delete my account?</string>
     <string name="about_faq_account_answers_item1">The adults in your family can see and edit each other\'s information. Dependents\' data stays with their guardians. No one outside your family sees your data.</string>
-    <string name="about_faq_account_answers_item2">On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted.</string>
+    <string name="about_faq_account_answers_item2">On your profile, in the Family screen, tap Delete account and confirm with your password or by signing in with Google again. Your account and your data in the family are deleted.</string>
     <string name="about_faq_more">Didn\'t find what you were looking for?</string>
     <string name="about_faq_ask_assistant">Ask the assistant</string>
     <string name="about_faq_contact">Email support@my-family-pal.com</string>
