@@ -14629,8 +14629,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:19:18"
+      "sha": "f227f8cc07",
+      "comparado_em": "2026-12-26T22:19:31"
     },
     {
       "arquivo": "web-termos-large-escuro.png",
@@ -14675,8 +14675,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:19:19"
+      "sha": "f227f8cc07",
+      "comparado_em": "2026-12-26T22:19:32"
     },
     {
       "arquivo": "web-termos-nova-versao-compact.png",
@@ -14698,8 +14698,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:19:21"
+      "sha": "f227f8cc07",
+      "comparado_em": "2026-12-26T22:19:33"
     },
     {
       "arquivo": "web-termos-nova-versao-large.png",
@@ -14721,8 +14721,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:19:22"
+      "sha": "f227f8cc07",
+      "comparado_em": "2026-12-26T22:19:35"
     },
     {
       "arquivo": "web-termos-recusou-compact.png",
@@ -14744,8 +14744,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:19:23"
+      "sha": "f227f8cc07",
+      "comparado_em": "2026-12-26T22:19:36"
     },
     {
       "arquivo": "web-termos-recusou-large.png",
@@ -14767,8 +14767,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:19:25"
+      "sha": "f227f8cc07",
+      "comparado_em": "2026-12-26T22:19:37"
     },
     {
       "arquivo": "web-trocar-senha-compact.png",

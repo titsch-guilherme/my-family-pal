@@ -15607,9 +15607,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:07:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 4068)",
+      "sha": "f227f8cc07",
+      "capturado_em": "2026-12-26T22:19:13",
       "origem": "playwright"
     },
     {
@@ -15649,9 +15649,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:07:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 4068)",
+      "sha": "f227f8cc07",
+      "capturado_em": "2026-12-26T22:19:15",
       "origem": "playwright"
     },
     {
@@ -15668,9 +15668,9 @@
       "tema": "claro",
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:13:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 4068)",
+      "sha": "f227f8cc07",
+      "capturado_em": "2026-12-26T22:19:18",
       "origem": "playwright"
     },
     {
@@ -15687,9 +15687,9 @@
       "tema": "claro",
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:13:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 4068)",
+      "sha": "f227f8cc07",
+      "capturado_em": "2026-12-26T22:19:21",
       "origem": "playwright"
     },
     {
@@ -15706,9 +15706,9 @@
       "tema": "claro",
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:13:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 4068)",
+      "sha": "f227f8cc07",
+      "capturado_em": "2026-12-26T22:19:24",
       "origem": "playwright"
     },
     {
@@ -15725,9 +15725,9 @@
       "tema": "claro",
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:13:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 4068)",
+      "sha": "f227f8cc07",
+      "capturado_em": "2026-12-26T22:19:28",
       "origem": "playwright"
     },
     {
