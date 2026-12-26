@@ -61,7 +61,9 @@ export function measureLabel(measureName: string | undefined, quantity: number):
   if (plain) return foodUnitLabel(plain);
   const kind = MEASURE_KINDS.find((k) => k.id === measureName);
   const name = universal ? lower(universal[lang()]) : kind ? lower(kind[lang()]) : measureName;
-  return many ? plural(name) : name;
+  // A name the family made up stays as written ("2 un"), as in the diary and the menu.
+  const known = [...UNIVERSAL_MEASURES, ...MEASURE_KINDS].some((m) => lower(m[lang()]) === lower(name));
+  return many && known ? plural(name) : name;
 }
 
 /** A food amount kept in g or mL, in the unit of the preferences: "185 g", or "6,5 oz" in US (RN-ALI-ALIMENTO-011). */
