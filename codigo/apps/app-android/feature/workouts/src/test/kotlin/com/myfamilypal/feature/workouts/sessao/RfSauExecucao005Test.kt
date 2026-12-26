@@ -92,6 +92,56 @@ class RfSauExecucao005Test {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 o antigo não conta no superset nem recebe mais séries`() = runTest {
+        val w = SessionWorld()
+        var s = w.sessions.log(w.sessions.toggleSuperset(w.start(PULL1), 1), 1, 0)
+        val before = SessionRules.supersetRest(s, SessionRules.blockOf(s, 1))
+        s = w.sessions.swap(s, 1, w.store.exercise("plank")!!)
+        assertTrue(SessionRules.replaced(s.exercises, 1) && !SessionRules.replaced(s.exercises, 2))
+        assertEquals(before, SessionRules.supersetRest(s, SessionRules.blockOf(s, 2)), "the rest of the round is still of two")
+        assertEquals(s.exercises, w.sessions.addSet(s, 1).exercises)
+        assertEquals(s.exercises, w.sessions.swap(s, 1, w.store.exercise("face-pull")!!).exercises)
+        assertFalse(SessionRules.canLinkSuperset(s, 1))
+        // An exercise added after the one replaced enters after the one that took its place.
+        val added = w.sessions.addAfter(s, 1, w.store.exercise("face-pull")!!)
+        assertEquals("face-pull", w.reload(s).exercises[3].item.exerciseId, added.name)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 trocar de volta sem série feita no novo junta os dois`() = runTest {
+        val w = SessionWorld()
+        val logged = w.sessions.log(w.start(PULL1), 1, 0)
+        val row = w.store.exercise("barbell-bent-over-row")!!
+        val swapped = w.sessions.swap(logged, 1, w.store.exercise("plank")!!)
+        val back = w.sessions.swap(swapped, 2, row)
+        assertEquals(logged.exercises, back.exercises, "as if it had not been swapped")
+        assertEquals(1, back.current)
+        assertEquals(logged.rest!!.exerciseIndex to logged.rest!!.setIndex, back.rest!!.exerciseIndex to back.rest!!.setIndex)
+        assertFalse(SessionChanges.of(back).any)
+
+        // With a set done in the new one, each keeps its own.
+        val three = w.sessions.swap(w.sessions.log(swapped, 2, 0), 2, row)
+        assertEquals(listOf("barbell-bent-over-row", "plank", "barbell-bent-over-row"), three.exercises.slice(1..3).map { it.item.exerciseId })
+
+        // Every set done before the swap: the extra one leaves with the new exercise.
+        val all = w.logAll(logged, 1)
+        val extra = w.sessions.swap(all, 1, w.store.exercise("plank")!!)
+        assertEquals(1, extra.exercises[2].sets.size)
+        assertEquals(all.exercises, w.sessions.swap(extra, 2, row).exercises)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 as séries mudadas no dia não mudam as do treino no novo`() = runTest {
+        val w = SessionWorld()
+        val before = w.store.workouts.getValue(PULL1).exercises
+        var s = w.sessions.addSet(w.sessions.log(w.start(PULL1), 1, 0), 1)
+        s = w.sessions.addSet(w.sessions.swap(s, 1, w.store.exercise("plank")!!), 2)
+        assertFalse(SessionChanges.of(s).other)
+        val updated = SessionRules.updatedExercises(s, before, SaveOptions(updateWorkout = true))
+        assertEquals("plank" to before[1].sets.size, updated[1].exerciseId to updated[1].sets.size)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-005) C09 ao atualizar o treino, o novo toma o lugar do antigo`() = runTest {
         val w = SessionWorld()
         val before = w.store.workouts.getValue(PULL1).exercises

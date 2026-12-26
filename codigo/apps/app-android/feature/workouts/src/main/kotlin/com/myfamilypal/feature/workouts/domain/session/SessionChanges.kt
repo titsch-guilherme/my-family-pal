@@ -39,7 +39,7 @@ data class SessionChanges(
                     if (block.first() != i) null else block.map { s.exercises[it] }.filter { it in taken }.mapNotNull(::nameInWorkout).takeIf { it.size > 1 }
                 },
                 regrouped = s.regrouped,
-                other = enters.any { e -> e.origin == SessionOrigin.Added || s.exercises.any { it.place == e.place && it.setsChanged } },
+                other = enters.any { e -> e.origin == SessionOrigin.Added || (e.setsChanged && s.exercises.count { it.place == e.place } == 1) },
             )
         }
     }

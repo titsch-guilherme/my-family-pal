@@ -303,13 +303,15 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
     val s = ui.session
     val block = SessionRules.blockOf(s, s.current)
     // With every set done there is nothing to alternate.
-    val superset = block.size > 1 && block.any { !s.exercises[it].finished }
+    // One replaced today stays in the group only with its sets done.
+    val group = block.filter { !SessionRules.replaced(s.exercises, it) }
+    val superset = group.size > 1 && s.current in group && block.any { !s.exercises[it].finished }
     if (superset) {
         // ex-ss: the superset and its summed rest. On the last of the group, the one before it comes first.
-        val names = block.map { s.exercises[it].item.name }
-        val pos = block.indexOf(s.current) + 1
+        val names = group.map { s.exercises[it].item.name }
+        val pos = group.indexOf(s.current) + 1
         val before = names[(pos - 1).coerceAtMost(names.size - 2)]
-        val text = stringResource(R.string.session_superset_banner, pos, block.size, before, names.last(), clock(block.sumOf { s.exercises[it].item.restSeconds }))
+        val text = stringResource(R.string.session_superset_banner, pos, group.size, before, names.last(), clock(SessionRules.supersetRest(s, block)))
         val strong = before
         Text(
             bold(text, strong),
@@ -465,7 +467,7 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
                 onClick = if (current || !started) null else ({ vm.openSet(s.current, i) }),
             )
         }
-        if (started) MfpSetTableAdd(stringResource(R.string.health_add_set), vm::addSet, removeText = if (e.removableSet != null) stringResource(R.string.session_remove_set) else null, onRemove = vm::removeSet)
+        if (started && !SessionRules.replaced(ui.session.exercises, ui.session.current)) MfpSetTableAdd(stringResource(R.string.health_add_set), vm::addSet, removeText = if (e.removableSet != null) stringResource(R.string.session_remove_set) else null, onRemove = vm::removeSet)
     }
 }
 
@@ -601,7 +603,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
         SessionOverlay.Menu -> if (e != null) ContainedSheet(e.item.name, vm::close) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!ui.preview) {
-                    SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
+                    if (!SessionRules.replaced(s.exercises, s.current)) SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
                     SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
                     val grouped = SessionRules.blockOf(s, s.current).size > 1
                     if (grouped || SessionRules.canLinkSuperset(s, s.current)) {
