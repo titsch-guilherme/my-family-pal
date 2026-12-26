@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Desistir do código` | `baef6af74f3d6f6a` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
-| Tela | `alimentacao/Receitas` | `4c4ede84a65059aa` | E1 |
+| Tela | `alimentacao/Receitas` | `6a711ca85ccc4005` | E1 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -82,6 +82,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-26 | validação inicial | C01, C02, C03, C04, C05 | — | E1 |
+| V2 | 2026-12-26 | Tela `alimentacao/Receitas` 4c4ede84→6a711ca8 | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C05: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E1 |
 
 ## 5. Critérios retirados
 
