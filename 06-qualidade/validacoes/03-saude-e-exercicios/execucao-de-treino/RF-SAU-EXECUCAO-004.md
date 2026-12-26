@@ -162,7 +162,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E21 | 2026-12-23 | `a6141a2fd` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E22 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
-| E23 | 2026-12-26 | `bfd2bc345` | Local (swift test e simulador, macOS) | passou | branch `claude/relogio-do-treino-ios`; relógio do treino que parava na tela (`DIV-527`): Core 131, Workouts 267, Goals 105, capturas 93. Não revalida a tela, que mudou por outro RF (SetTimer) |
+| E23 | 2026-12-26 | `ba51af618` | Local (swift test e simulador, macOS) | passou | PR titsch-guilherme/my-family-pal#822; relógio do treino que parava na tela (`DIV-527`): capturas 93 neste SHA; Workouts 267 em `5bd260dfb`; Core 131 e Goals 105 em `bfd2bc345`. Não revalida a tela, que mudou por outro RF (SetTimer) |
 
 ## 3. RNF verificados junto
 
