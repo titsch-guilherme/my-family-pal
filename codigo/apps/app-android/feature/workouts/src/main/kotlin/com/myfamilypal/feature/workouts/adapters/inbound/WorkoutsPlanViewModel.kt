@@ -355,8 +355,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             if (planInTurn { workouts.delete(o.workoutId) } is MfpResult.Success) {
                 edit { it.copy(overlay = null, dayPosition = it.overview.nextPosition, workoutId = null, dayTab = false) }
                 refresh()
-            }
+            } else notDone(o)
         }
+    }
+
+    /** The notice sits under what is open: [asked] closes, and the member asks again (DIV-2172). */
+    private suspend fun notDone(asked: PlanOverlay) {
+        edit { if (it.overlay == asked) it.copy(overlay = null) else it }
+        notices.send(PlanNotice.NotSaved)
     }
 
     // -------------------------------------------------------------------------------------------- new workout and new plan
@@ -488,11 +494,12 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** Copies the chosen plan as the member's active plan, independent from now on (RF-SAU-TREINO-016). */
     fun copyFrom(planId: String) {
         val s = ui ?: return
+        val o = s.overlay ?: return
         viewModelScope.launch {
             if (planInTurn { workouts.copy(CopyScope.Plan, planId, s.overview.member.id) } is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 refresh(keepView = false)
-            }
+            } else notDone(o)
         }
     }
 
@@ -746,7 +753,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             if (workouts.copy(scope, source, target.id) is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 notices.send(PlanNotice.Copied(target.name))
-            }
+            } else notDone(o)
         }
     }
 

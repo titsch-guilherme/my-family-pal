@@ -6,6 +6,8 @@ import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
+import com.myfamilypal.feature.workouts.domain.CopyResult
+import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
@@ -29,6 +31,10 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     var planFailure: MfpError? = null
     /** The active plan cannot be read, as without a connection. */
     var planUnread = false
+    /** Nothing can be copied, as without a connection. */
+    var copyUnavailable = false
+    /** Family exercises cannot be deleted: the service refuses the only one of a workout (409). */
+    var exerciseInUse = false
     /** Workouts cannot be deleted, as without a connection. */
     var deleteUnavailable = false
     /** The service saves the workout or the plan, but its answer never arrives. */
@@ -41,6 +47,8 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
         object : ExerciseRepository by store.exercises {
             override suspend fun workoutsUsing(exerciseId: String): MfpResult<Int> =
                 if (countUnavailable) MfpResult.Failure(MfpError.NotFound()) else store.exercises.workoutsUsing(exerciseId)
+            override suspend fun deleteCustom(exerciseId: String): MfpResult<Unit> =
+                if (exerciseInUse) MfpResult.Failure(MfpError.Conflict()) else store.exercises.deleteCustom(exerciseId)
             override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> =
                 if (createUnavailable) MfpResult.Failure(MfpError.Network()) else store.exercises.createCustom(draft)
         },
@@ -51,6 +59,8 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
             override suspend fun get(workoutId: String): MfpResult<Workout> =
                 if (readsFail) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.get(workoutId)
             override suspend fun save(workout: Workout): MfpResult<Workout> = store.workoutRepository.save(workout).orLost()
+            override suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> =
+                if (copyUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.copy(scope, sourceId, targetMemberId)
             override suspend fun delete(workoutId: String): MfpResult<Unit> =
                 if (deleteUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.delete(workoutId)
             override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> =

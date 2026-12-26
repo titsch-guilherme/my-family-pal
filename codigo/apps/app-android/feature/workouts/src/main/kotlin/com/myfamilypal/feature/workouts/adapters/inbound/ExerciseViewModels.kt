@@ -294,7 +294,10 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     fun confirmDelete() {
         val id = ready?.exercise?.id ?: return
         viewModelScope.launch {
-            if (exercises.delete(id) is MfpResult.Success) { deleting.value = null; effects.send(HealthEffect.Back) }
+            val deleted = exercises.delete(id) is MfpResult.Success
+            // The notice sits under the confirmation: it closes either way, and the member asks again (DIV-2180).
+            deleting.value = null
+            effects.send(if (deleted) HealthEffect.Back else HealthEffect.NotSaved)
         }
     }
 

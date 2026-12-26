@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -111,7 +113,10 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
             edit { it.copy(busy = true) }
             when (workouts.update(s.workout.id, s.name, s.exercises)) {
                 is MfpResult.Success -> effects.send(HealthEffect.Back)
-                is MfpResult.Failure -> edit { it.copy(busy = false) }
+                is MfpResult.Failure -> {
+                    edit { it.copy(busy = false) }
+                    effects.send(HealthEffect.NotSaved)
+                }
             }
         }
     }
@@ -120,7 +125,9 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
     fun delete() {
         val s = ui ?: return
         viewModelScope.launch {
-            if (workouts.delete(s.workout.id) is MfpResult.Success) effects.send(HealthEffect.Back)
+            val deleted = workouts.delete(s.workout.id) is MfpResult.Success
+            edit { it.copy(deleting = false) }
+            effects.send(if (deleted) HealthEffect.Back else HealthEffect.NotSaved)
         }
     }
 }
@@ -128,13 +135,15 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
 @Composable
 fun WorkoutEditRoute(route: MfpRoute.WorkoutEdit, viewModel: WorkoutEditViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
+    val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
     LaunchedEffect(route) { viewModel.load(route.workoutId) }
     val ui = (state as? Load.Ready)?.value
     HealthFrame(
         title = stringResource(R.string.workouts_edit_title),
         overline = ui?.workout?.name,
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::addExercise) },
         scrim = ui?.menuFor != null,
         dock = if (ui != null) ({
