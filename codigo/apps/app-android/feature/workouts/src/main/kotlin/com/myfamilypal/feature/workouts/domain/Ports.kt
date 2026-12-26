@@ -61,6 +61,9 @@ enum class CopyScope { Workout, Plan }
 
 /** Who is looking and their family (outbound port, from the identity service). */
 fun interface HealthMembers {
+    /** The session ended: what is kept in memory for the account goes with it (ADR-0038, DIV-2090). */
+    fun signedOut() = Unit
+
     /** `refresh`: reads the family again instead of answering with what was read before (a member added since then shows). */
     suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer>
 

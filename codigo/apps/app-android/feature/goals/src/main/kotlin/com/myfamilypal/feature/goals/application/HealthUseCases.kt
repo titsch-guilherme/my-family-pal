@@ -57,8 +57,12 @@ class HealthUseCases(
 
     private fun forget(goalId: String) = synchronized(savedGoals) { savedGoals.remove(goalId) }
 
-    /** Forgets every goal created here: the session ended or another account signed in (they are this account's). */
-    fun forgetSaved() = synchronized(savedGoals) { savedGoals.clear() }
+    /** The session ended or another account signed in: what was created here and who was looking are of the previous one. */
+    fun forgetSaved() {
+        synchronized(savedGoals) { savedGoals.clear() }
+        savedAssessments.clear()
+        gateway.signedOut()
+    }
 
     /** RF-SAU-OBJETIVO-002, RF-SAU-OBJETIVO-007 */
     suspend fun createGoal(command: CreateGoalCommand): MfpResult<String> = when {
