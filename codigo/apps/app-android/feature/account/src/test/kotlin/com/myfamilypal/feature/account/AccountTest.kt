@@ -141,7 +141,7 @@ class AccountTest {
             override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
         }
         val waits = mutableListOf<Long>()
-        assertIs<MfpResult.Success<Unit>>(AccountUseCases(lagging) { waits += it }.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(lagging) { waits += it }.acceptTerms())
         assertEquals(3, readsAfter)
         assertEquals(2, waits.size)
         assertEquals(false, com.myfamilypal.core.common.NewAccount.awaitingRead)
@@ -156,7 +156,7 @@ class AccountTest {
             override suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit> = MfpResult.Success(Unit)
             override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
         }
-        assertIs<MfpResult.Success<Unit>>(AccountUseCases(never) { }.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(never) { }.acceptTerms())
         assertEquals(true, com.myfamilypal.core.common.NewAccount.awaitingRead)
         com.myfamilypal.core.common.NewAccount.awaitingRead = false
     }
@@ -221,6 +221,19 @@ class AccountTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-010) C02 reautenticação que falha mostra o aviso e nada é excluído (DIV-2140)`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(noFamily, recentSignIn = false)
+        val session = FakeSessionProvider().apply { nextSignIn = SignInOutcome.Failed }
+        val vm = ProfileViewModel(AccountUseCases(gateway), session)
+        advanceUntilIdle()
+        vm.reauthenticate()
+        advanceUntilIdle()
+        assertEquals(1, session.reauthentications)
+        assertTrue(vm.error.value)
+        assertEquals(noFamily, gateway.context)
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-007) C02 falha de rede ou do provedor mostra o aviso, permite tentar de novo e não cria conta`() = runTest(main.dispatcher) {
         val gateway = FakeAccountGateway(null)
         val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Failed }
@@ -256,7 +269,8 @@ class AccountTest {
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
         assertEquals(CURRENT_TERMS_VERSION, gateway.context?.termsAcceptedVersion)
         assertEquals("Família de Guilherme", gateway.context?.familyName)
-        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), termsNavs.single())
+        // Who already has a family goes to the home, not to "Criar sua família".
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), termsNavs.single())
         // Com a versão atual aceita, a próxima abertura segue direto para o início.
         assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
     }
@@ -267,9 +281,41 @@ class AccountTest {
         val served = "terms-0.2+privacy-0.2"
         val gateway = FakeAccountGateway(AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = served))
         assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startWith(gateway.context))
-        assertIs<MfpResult.Success<Unit>>(AccountUseCases(gateway) {}.acceptTerms())
+        assertIs<MfpResult.Success<StartDestination>>(AccountUseCases(gateway) {}.acceptTerms())
         assertEquals(served, gateway.acceptedVersion)
         assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
+    }
+
+    // DIV-2191: "Os termos mudaram" is for who already has an account; "Antes de começar", for who does not.
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 a tela só diz que os termos mudaram a quem já tem conta`() = runTest(main.dispatcher) {
+        val old = AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = "terms-0.0+privacy-0.0")
+        val again = TermsViewModel(AccountUseCases(FakeAccountGateway(old)), FakeSessionProvider(), config)
+        val first = TermsViewModel(AccountUseCases(FakeAccountGateway(null)), FakeSessionProvider(), config)
+        assertNull(again.newVersion.value)
+        advanceUntilIdle()
+        assertEquals(true, again.newVersion.value)
+        assertEquals(false, first.newVersion.value)
+        again.accept()
+        advanceUntilIdle()
+        // Accepting reads the account again just before the screen is left: the text stays.
+        assertEquals(true, again.newVersion.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 recusar a versão nova sai da conta sem apagá-la`() = runTest(main.dispatcher) {
+        val old = AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = "terms-0.0+privacy-0.0")
+        val gateway = FakeAccountGateway(old)
+        val session = FakeSessionProvider()
+        val vm = TermsViewModel(AccountUseCases(gateway), session, config)
+        val navs = navs(vm)
+        advanceUntilIdle()
+        vm.refuse()
+        advanceUntilIdle()
+        assertEquals(false, vm.refused.value)
+        assertEquals(1, session.signOuts)
+        assertEquals(old, gateway.context)
+        assertEquals(AccountNav(MfpRoute.Intro, reset = true), navs.single())
     }
 
     @Test

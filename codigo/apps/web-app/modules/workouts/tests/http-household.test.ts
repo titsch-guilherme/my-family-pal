@@ -31,10 +31,12 @@ describe('HTTP household', () => {
 
   it('keeps the last family while the service cannot answer, and not when it refuses', async () => {
     const { state, household } = family();
-    await household.getHousehold();
+    expect((await household.getHousehold()).stale).toBeUndefined();
     const failure = (init: { kind: 'network' } | { kind: 'http'; status: number }) => (state.failure = new HttpError({ ...init, correlationId: 'c' }));
     failure({ kind: 'network' });
     expect(await names(household)).toEqual(['Guilherme']);
+    // Marked, so that a screen asked for someone it does not have waits for a new read (DIV-2144).
+    expect((await household.getHousehold()).stale).toBe(true);
     for (const status of [429, 500, 503]) {
       failure({ kind: 'http', status });
       expect(await names(household)).toEqual(['Guilherme']);

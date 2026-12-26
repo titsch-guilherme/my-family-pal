@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão
@@ -24,10 +24,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Remover série` | `da8c9b0f2cf1b73b` | E18 |
 | Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | E2 |
 | RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E18 |
-| RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` | E18 |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5de7f3d79a1d6ead` | E18 |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` | E18 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `287139c174acd9d6` | E19 |
+| RN | `RN-SAU-EXECUCAO-006` | `39b6ba4396569e47` | E21 |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E21 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `2e7190b65ee6a863` | E22 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `bf699a3a9f545954` | E21 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E19 |
@@ -37,6 +37,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E14 |
 | Componente | `RestTimer` | `863e1849bde4e57a` | E14 |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E21 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E14 |
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E14 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
@@ -48,15 +49,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Acrescentar série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E18 | passou |
+| C01 Acrescentar série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E22 | passou |
 | C01 Acrescentar série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Acrescentar série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E17 | passou |
-| C02 Remover série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E18 | passou |
+| C01 Acrescentar série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E22 | passou |
+| C02 Remover série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E22 | passou |
 | C02 Remover série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Remover série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E17 | passou |
-| C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E18 | passou |
+| C02 Remover série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E22 | passou |
+| C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E22 | passou |
 | C03 O treino não muda sozinho | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 O treino não muda sozinho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E17 | passou |
+| C03 O treino não muda sozinho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E22 | passou |
 | C01 Acrescentar série | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C01 Acrescentar série | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C02 Remover série | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E20 | passou |
@@ -93,6 +94,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-23 | `509c19626` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E19 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E20 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
+| E21 | 2026-12-26 | `e2c1df03e2` | Local (Vitest) | passou | código da `main`, que este PR de documentos não muda: servico-saude 302 e 179, web-app workouts 411 |
+| E22 | 2026-12-26 | `ab510aaa96` | Local (Vitest) | passou | código da `main` com o PR 808 (campo opcional `replacesExerciseId` no contrato), rodado na revisão do PR 815: servico-saude 304 e 181, web-app workouts 418 |
 
 ## 3. RNF verificados junto
 
@@ -116,6 +119,12 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-20 | só web: Cenário `Acrescentar série` falta em sau; Cenário `Remover série` falta em sau; RN `RN-SAU-EXECUCAO-004` falta em sau; RN `RN-SAU-EXECUCAO-006` falta em sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, web; Componente `Chip` falta em and, web | C01, C02, C03 | — | E17 |
 | V10 | 2026-12-23 | só sau: Cenário `Acrescentar série` falta em sau; Cenário `Remover série` falta em sau; RN `RN-SAU-EXECUCAO-004` falta em sau; RN `RN-SAU-EXECUCAO-006` falta em sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and; Componente `Chip` falta em and | C01, C02, C03 | — | E18 |
 | V11 | 2026-12-23 | só and: Tela `saude-e-exercicios/ExecucaoTreino` falta em and; Componente `Chip` falta em and | C01, C02, C03 | — | E19 |
+| V12 | 2026-12-26 | só sau, web: RN `RN-SAU-EXECUCAO-006` 7d9bb3ea→39b6ba43; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` 5de7f3d7→5af23863; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` fb45a089→dd2b310f; Tela `saude-e-exercicios/ExecucaoTreino` 287139c1→bf699a3a; Componente `SetTimer` novo | C01, C02, C03 | — | E21 |
+| V13 | 2026-12-26 | só and: RN `RN-SAU-EXECUCAO-006` falta em and, ios; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em and, ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `SetTimer` falta em and, ios | — | C01: o cenário não mudou, nem o código deste app, a regra ganha só a troca com séries feitas (C09 a C12 do RF-SAU-EXECUCAO-005, pendentes) e a tela só o ícone e a linha do exercício por tempo, o contrato ganha campos e limites opcionais, e o relógio da série é do RF-SAU-EXECUCAO-016; C02: o cenário não mudou, nem o código deste app, a regra ganha só a troca com séries feitas (C09 a C12 do RF-SAU-EXECUCAO-005, pendentes) e a tela só o ícone e a linha do exercício por tempo, o contrato ganha campos e limites opcionais, e o relógio da série é do RF-SAU-EXECUCAO-016; C03: o cenário não mudou, nem o código deste app, a regra ganha só a troca com séries feitas (C09 a C12 do RF-SAU-EXECUCAO-005, pendentes) e a tela só o ícone e a linha do exercício por tempo, o contrato ganha campos e limites opcionais, e o relógio da série é do RF-SAU-EXECUCAO-016 | E21 |
+| V14 | 2026-12-26 | só ios: RN `RN-SAU-EXECUCAO-006` falta em ios; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `SetTimer` falta em ios | — | C01: o cenário não mudou, nem o código deste app, a regra ganha só a troca com séries feitas (C09 a C12 do RF-SAU-EXECUCAO-005, pendentes) e a tela só o ícone e a linha do exercício por tempo, o contrato ganha campos e limites opcionais, e o relógio da série é do RF-SAU-EXECUCAO-016; C02: o cenário não mudou, nem o código deste app, a regra ganha só a troca com séries feitas (C09 a C12 do RF-SAU-EXECUCAO-005, pendentes) e a tela só o ícone e a linha do exercício por tempo, o contrato ganha campos e limites opcionais, e o relógio da série é do RF-SAU-EXECUCAO-016; C03: o cenário não mudou, nem o código deste app, a regra ganha só a troca com séries feitas (C09 a C12 do RF-SAU-EXECUCAO-005, pendentes) e a tela só o ícone e a linha do exercício por tempo, o contrato ganha campos e limites opcionais, e o relógio da série é do RF-SAU-EXECUCAO-016 | E21 |
+| V15 | 2026-12-26 | só sau, web: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` dd2b310f→2e7190b6 | C01, C02, C03 | — | E22 |
+| V16 | 2026-12-26 | só and: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em and, ios | — | C01: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C02: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C03: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia | E22 |
+| V17 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios | — | C01: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C02: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C03: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia | E22 |
 
 ## 5. Critérios retirados
 

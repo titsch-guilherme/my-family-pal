@@ -20,17 +20,36 @@ interface Pair {
   readonly today: SessionExercise;
 }
 
+/** Exercise of the workout an exercise of the session stands for: itself, the one it replaced, or null when added today. */
+const placeOf = (e: SessionExercise): string | null => (e.replacesExerciseId === undefined ? e.exerciseId : e.replacesExerciseId);
+
+/**
+ * Exercises swapped after some of their sets (`replaced`), by the one that took their place: the next with the same
+ * place in the workout, or the next one at all when both were added today. One that nobody took is not here, so the
+ * workout does not lose it.
+ */
+const replacedBy = (exercises: ReadonlyArray<SessionExercise>): ReadonlyMap<SessionExercise, SessionExercise[]> => {
+  const byTaker = new Map<SessionExercise, SessionExercise[]>();
+  exercises.forEach((e, i) => {
+    if (!e.replaced) return;
+    const later = exercises.slice(i + 1).filter((x) => !x.replaced);
+    const taker = placeOf(e) === null ? later.slice(0, 1).find((x) => placeOf(x) === null) : later.find((x) => placeOf(x) === placeOf(e));
+    if (taker) byTaker.set(taker, [...(byTaker.get(taker) ?? []), e]);
+  });
+  return byTaker;
+};
+
 /**
  * Exercise of the workout behind each exercise of the session: `replacesExerciseId` says it (DIV-166); without it, it
  * follows from the order: between two exercises that are in both, the missing ones were swapped by the new ones (DEC-566, the
  * same reading of `keptBySkipped` in the command side).
  */
-const pairsOf = (session: Session, workout: Workout): { pairs: Pair[]; removed: boolean } => {
+const pairsOf = (exercises: ReadonlyArray<SessionExercise>, workout: Workout): { pairs: Pair[]; removed: boolean } => {
   const missing = new Set(workout.exercises);
   const own = new Map<SessionExercise, WorkoutExercise>();
   const fresh = new Map<WorkoutExercise | null, SessionExercise[]>([[null, []]]);
   let anchor: WorkoutExercise | null = null;
-  for (const e of session.exercises) {
+  for (const e of exercises) {
     const said = e.replacesExerciseId;
     const same = [...missing].find((w) => w.exerciseId === (said === undefined ? e.exerciseId : said));
     if (same) {
@@ -55,7 +74,7 @@ const pairsOf = (session: Session, workout: Workout): { pairs: Pair[]; removed: 
       missing.delete(w);
     }
   }
-  return { pairs: session.exercises.map((today) => ({ own: own.get(today) ?? null, today })), removed: missing.size > 0 };
+  return { pairs: exercises.map((today) => ({ own: own.get(today) ?? null, today })), removed: missing.size > 0 };
 };
 
 /** Indexes of the exercises of each superset, in order. */
@@ -67,7 +86,10 @@ const groupsOf = (groups: ReadonlyArray<number | null>): number[][] => {
 
 /** Changes of the day against the workout; null when there is nothing to take. */
 export const workoutChanges = (session: Session, workout: Workout, nameOf: NameOf): WorkoutChanges | null => {
-  const { pairs, removed } = pairsOf(session, workout);
+  // The one that took the place of another halfway stands for both, and brings only the sets that were left.
+  const replaced = replacedBy(session.exercises);
+  const left = new Set([...replaced.values()].flat());
+  const { pairs, removed } = pairsOf(session.exercises.filter((e) => !left.has(e)), workout);
   // Skipping is only for today: a skipped exercise added or swapped today does not enter the workout (DEC-566).
   const entering = pairs.filter(({ own, today }) => !today.skipped || own);
   const nameInWorkout = ({ own, today }: Pair) => (today.skipped && own ? nameOf(own.exerciseId) : nameOf(today.exerciseId, today.exerciseName));
@@ -89,7 +111,7 @@ export const workoutChanges = (session: Session, workout: Workout, nameOf: NameO
     entering.some(({ own }) => !own) ||
     positions.some((p, i) => i > 0 && p < positions[i - 1]!) ||
     // A skipped exercise sent by the phones brings only the sets done, so fewer sets there are not a change.
-    same.some(({ own, today }) => (today.skipped ? today.sets.length > own!.sets.length : today.sets.length !== own!.sets.length)) ||
+    same.some(({ own, today }) => (replaced.has(today) ? false : today.skipped ? today.sets.length > own!.sets.length : today.sets.length !== own!.sets.length)) ||
     (regrouped && now.length === 0);
   const loadsDiffer = session.exercises.some((e) => {
     const target = workout.exercises.find((w) => w.exerciseId === e.exerciseId);

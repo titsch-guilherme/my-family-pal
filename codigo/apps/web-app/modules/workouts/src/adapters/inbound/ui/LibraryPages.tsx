@@ -77,7 +77,7 @@ export function LibraryPage() {
   const uc = useLibraryUseCases();
   const proto = useProtoState();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [params, setParams] = useSearchParams();
   const latestParams = useRef(params);
   // Back in the library, the exercise that was being created is over (saved or given up).
@@ -134,7 +134,7 @@ export function LibraryPage() {
   const listed = recent.length ? recent : (suggestions ?? filtered);
   const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
@@ -384,7 +384,7 @@ export function ExerciseCreatePage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const editId = params.get('edit');
   const fromId = params.get('from');
@@ -451,7 +451,7 @@ export function ExerciseCreatePage() {
     if (countFailed) void inUse.refetch();
   };
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
   const submit = async () => {
@@ -609,7 +609,7 @@ export function ExerciseDetailPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const navigate = useNavigate();
   // Arriving from "Salvar" of a new exercise: the read model may not have it yet, so "not found" is asked again for a
@@ -624,7 +624,7 @@ export function ExerciseDetailPage() {
   });
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
-  if (!household.data || !member || !exercise.data) return <LoadState of={[household, exercise]} />;
+  if (!household.data || !member || !exercise.data) return <LoadState of={[familyRead, exercise]} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
@@ -754,10 +754,10 @@ export function ExerciseHistoryPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [metric, setMetric] = useState<Metric>('1rm');
   const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
-  if (!household.data || !member || !data.data) return <LoadState of={[household, data]} />;
+  if (!household.data || !member || !data.data) return <LoadState of={[familyRead, data]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const { exercise, history, records } = data.data;

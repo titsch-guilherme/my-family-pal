@@ -1,0 +1,92 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "decisoes",
+ "rodada": "2026-12-26-decisoes-pendentes",
+ "gerado_em": "2026-12-26",
+ "exportado_em": "2026-12-26T13:55:27.608Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "",
+ "itens": {
+  "DEC:DEC-1563": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "b9eb950f68137443",
+   "tipo": "decisao",
+   "id": "DEC-1563",
+   "titulo": "Favoritos da família: os detalhes"
+  },
+  "DEC:DEC-1539": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "19f37264c77671c9",
+   "tipo": "decisao",
+   "id": "DEC-1539",
+   "titulo": "No Android e no iPhone, quem começa o treino pedido na conversa é o app"
+  },
+  "DEC:DEC-1711": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "01adc424c066a9e6",
+   "tipo": "decisao",
+   "id": "DEC-1711",
+   "titulo": "Produtos de marca: como a carga é feita"
+  },
+  "DEC:DEC-1490": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "3bfda43ce99e51cd",
+   "tipo": "decisao",
+   "id": "DEC-1490",
+   "titulo": "Exportação dos dados de uma pessoa, montada em partes"
+  },
+  "DEC:DEC-1491": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "84ff5af7387bb613",
+   "tipo": "decisao",
+   "id": "DEC-1491",
+   "titulo": "O arquivo exportado vale 7 dias, e cada link, 5 minutos"
+  },
+  "DEC:DEC-1482": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "a164bd439fafdb92",
+   "tipo": "decisao",
+   "id": "DEC-1482",
+   "titulo": "Quem está bloqueado não exclui a conta nem sai da família pelo app"
+  },
+  "DEC:DEC-1410": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "d47d02673349aeec",
+   "tipo": "decisao",
+   "id": "DEC-1410",
+   "titulo": "Cada módulo decide se o dado sensível está revelado"
+  },
+  "DEC:DEC-2111": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "31a7244a47b097eb",
+   "tipo": "decisao",
+   "id": "DEC-2111",
+   "titulo": "Nove capturas do iPhone abaixo do exigido no PR 839"
+  },
+  "DEC:DEC-1661": {
+   "decisao": "rejeitado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "48491e968f1549f6",
+   "tipo": "decisao",
+   "id": "DEC-1661",
+   "titulo": "81 estados do módulo 01 sem captura"
+  }
+ }
+}

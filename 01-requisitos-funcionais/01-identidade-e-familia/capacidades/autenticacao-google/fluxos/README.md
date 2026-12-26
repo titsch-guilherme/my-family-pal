@@ -3,7 +3,7 @@ id: FL-IDF-AUTH
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # fluxos — autenticacao-google
@@ -106,8 +106,8 @@ flowchart TD
 
 **Caminho feliz**
 1. O usuário abre o próprio perfil e escolhe "Excluir conta".
-2. O app explica o efeito (conta e dados dele dentro da família serão excluídos) e pede reautenticação.
-3. O usuário se reautentica e confirma na confirmação reforçada.
+2. O app explica o efeito (conta e dados dele dentro da família serão excluídos) na confirmação reforçada, e o usuário confirma.
+3. Se o último login foi há mais de 5 minutos, o app pede a reautenticação: a senha atual para conta com senha, o Google para conta só com Google (`RN-IDF-SENHA-014`). Com a senha certa, a exclusão segue na hora; com o Google, o usuário volta ao perfil e repete a exclusão.
 4. O sistema exclui a conta e os dados do usuário na família (`CMD-DeleteUserAccount`) e encerra a sessão.
 5. O app mostra a introdução.
 
@@ -115,9 +115,11 @@ flowchart TD
 - A1 — no passo 1, o usuário é o último administrador com outros adultos ativos: o app pede que promova outro antes e oferece abrir a lista de membros.
 - A2 — no passo 2, o usuário é o único adulto ativo: o aviso inclui a exclusão da família, dos perfis de dependentes e dos dados dela.
 - A3 — o usuário cancela em qualquer passo: nada muda.
+- A4 — no passo 3, a conta tem senha e Google: o app pede a senha atual e oferece "Confirmar com o Google".
+- A5 — no passo 3, o usuário não lembra a senha: toca em "Esqueci minha senha" e segue `RF-IDF-SENHA-005`.
 
 **Erros**
-- E1 — falha na reautenticação ou sem conexão: mensagem de falha; nada é excluído.
+- E1 — falha na reautenticação ou sem conexão: mensagem de falha; nada é excluído. Com a senha errada, "Senha atual incorreta."; com o Google recusado ou de outra conta, o perfil diz que a conta não foi excluída e pede a mesma conta. A recusa por conta bloqueada também é falha aqui, e a sessão atual continua (`RN-IDF-AUTH-013`).
 
 **Pós-condições**
 - Conta e dados pessoais do usuário excluídos; conteúdo compartilhado permanece na família; ação registrada para auditoria.
@@ -127,7 +129,7 @@ flowchart TD
 - Ator principal: qualquer pessoa com conta, adulta ou dependente.
 - Requisitos: RF-IDF-AUTH-012. Regras: `RN-IDF-AUTH-013` a `RN-IDF-AUTH-015`.
 - Pré-condições: a conta, ou a família dela, está bloqueada (`RF-BKO-ACAO-001`, `-002`).
-- Gatilho: um serviço recusa um pedido do app, ou o login é recusado, por conta bloqueada.
+- Gatilho: um serviço recusa um pedido do app, ou o login é recusado, por conta bloqueada. A reautenticação de "Excluir conta" não é gatilho (A4).
 
 **Caminho feliz**
 1. O app encerra a sessão no dispositivo e apaga os dados locais da família.
@@ -140,6 +142,7 @@ flowchart TD
 - A1: no passo 3, não há app de e-mail; a pessoa copia o endereço mostrado na tela.
 - A2: no passo 3, a pessoa escolhe "Voltar para o login" e entra com outra conta.
 - A3: antes do passo 1, a sessão terminou sem o app saber do bloqueio; o app mostra a introdução (`RF-IDF-AUTH-006`), e a tela aparece quando a pessoa tenta entrar.
+- A4: a recusa vem na reautenticação de "Excluir conta" (`FL-IDF-AUTH-05`, E1); o app mostra a mensagem de falha e mantém a sessão e os dados locais. Se a conta bloqueada for a da sessão, o caminho feliz começa na próxima recusa de um serviço.
 
 **Pós-condições**
 - Nenhum dado da família no dispositivo; no servidor, nada muda.

@@ -115,6 +115,8 @@ test('[RF-IDF-MEMBRO-005] 05 dependente com conta', async ({ page, env, accounts
     await expect(own.getByText('Registro salvo.', { exact: true })).toBeVisible();
     await main(own).getByRole('link', { name: /^Peso/ }).click();
     await main(own).getByRole('link', { name: 'Criar objetivo de peso' }).click();
+    // The latest weight is still being read when the form opens, and until it arrives the action does nothing (DIV-2085).
+    await expect(own.getByRole('textbox', { name: 'Valor de partida' })).toHaveValue(/^52/);
     await own.getByRole('textbox', { name: 'Alvo' }).fill('50');
     await main(own).getByRole('button', { name: 'Criar objetivo' }).click();
     await expect(own.getByText('Objetivo criado: Chegar a 50 kg.')).toBeVisible();

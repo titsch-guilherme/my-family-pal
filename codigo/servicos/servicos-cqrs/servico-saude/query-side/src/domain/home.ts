@@ -133,6 +133,7 @@ export const todayWorkout = (t: MemberTraining, date: string): TodayWorkout => {
   if (day.done) return { state: 'done', workoutId: day.workoutId, time: day.time, session: day.done };
   const open = date === t.today && day.workoutId !== null ? t.sessions.find((s) => s.status === 'in_progress' && s.workoutId === day.workoutId) : undefined;
   if (open) return { state: 'in_progress', workoutId: day.workoutId, time: day.time, session: open };
-  if (!day.required) return { state: 'rest', workoutId: null, time: null, session: undefined };
+  // A rest day of a cycle names the next workout: only the phone knows that it was started there, ahead of time (ADR-0038).
+  if (!day.required) return { state: 'rest', workoutId: day.workoutId, time: null, session: undefined };
   return { state: 'scheduled', workoutId: day.workoutId, time: day.time, session: undefined };
 };

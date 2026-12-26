@@ -488,6 +488,15 @@
       "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
     },
     {
+      "rf": "RF-ALI-COMPRAS-008",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "Navegação entre telas já capturadas (as seções, `ListaDeCompras` em `lista` e o detalhe da receita); provado por teste de componente e pela jornada E2E, sem captura própria."
+    },
+    {
       "rf": "RF-ALI-MACRO-009",
       "criterios": [
         "C02"
@@ -2444,6 +2453,18 @@
       "aderencia": 0.9434,
       "regioes": [],
       "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-large-nativo.png",
+      "decisao": "DEC-1988",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9472,
+      "regioes": [],
+      "dono": "gaveta do protótipo largo não destaca Diário (como na DEC-1984); sem dono de código"
     }
   ],
   "telas_por_plataforma": [],

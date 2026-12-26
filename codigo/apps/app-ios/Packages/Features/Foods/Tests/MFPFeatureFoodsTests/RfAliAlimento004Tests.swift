@@ -22,6 +22,16 @@ import Testing
             s.family.append(copy)
         })
         let m = await w.detail("alimento-iogurte-natural-integral")
+        #expect(m.content?.alreadyInFamily == true)
+        #expect(m.content?.offersAddToFamily == false)
+    }
+
+    @Test("[RF-ALI-ALIMENTO-004] C02 Já adicionado por outra pessoa com a tela aberta") func rfAliAlimento004C02WhileOpen() async throws {
+        let w = FoodsWorld()
+        let m = await w.detail("alimento-iogurte-natural-integral")
+        #expect(m.content?.offersAddToFamily == true)
+        let c = try #require(m.content)
+        _ = try await w.useCases.addToFamily(c.context, c.food, measure: nil)
         #expect(!(await m.addToFamily()))
         #expect(m.content?.alreadyInFamily == true)
     }

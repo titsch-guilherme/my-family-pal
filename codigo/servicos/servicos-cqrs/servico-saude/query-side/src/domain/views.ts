@@ -272,6 +272,10 @@ export interface GoalProgress {
   readonly percentComplete: number;
   readonly remaining: number;
   readonly targetReached: boolean;
+  /**
+   * How many entries deleting the goal deletes (`deleteGoal` in the command-side, DEC-121): the ones of a body assessment
+   * or that count for another goal stay, so the clients neither announce them nor ask for the reinforced confirmation.
+   */
   readonly entryCount: number;
 }
 
@@ -290,7 +294,7 @@ export const goalProgress = (goal: Goal, entries: ReadonlyArray<ProgressEntry>):
     percentComplete: Math.min(100, Math.max(0, Math.round(ratio * 100))),
     remaining: targetReached ? 0 : Math.round(Math.abs(currentValue - goal.targetValue) * 100) / 100,
     targetReached,
-    entryCount: Math.max(1, own.length),
+    entryCount: Math.max(1, own.filter((e) => e.assessmentId === null && e.goalIds.length === 1).length),
   };
 };
 

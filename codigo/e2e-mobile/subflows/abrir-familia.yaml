@@ -4,7 +4,9 @@ name: open the Family tab
 - extendedWaitUntil:
     visible: "Família"
     timeout: 20000
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 - extendedWaitUntil:
     visible: "Adicionar membro"
     timeout: 15000

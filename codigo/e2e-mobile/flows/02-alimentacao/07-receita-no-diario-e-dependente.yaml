@@ -41,7 +41,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 - extendedWaitUntil:
     visible: "Adicionar membro"
     timeout: 15000
@@ -71,7 +73,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 15000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Receitas"
 
 # A família cadastra três receitas.
@@ -522,6 +526,12 @@ onFlowComplete:
     env:
       LINHA: "Frango grelhado"
       VALOR: "340 kcal"
+# O total do almoço também não muda com o registro da Lia.
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Almoço"
+      VALOR: "340"
 # O jantar, que também tem 1 porção do cardápio, pode já estar na tela: confere só o almoço.
 - assertNotVisible:
     text: "1 porção · do cardápio"
@@ -591,7 +601,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"

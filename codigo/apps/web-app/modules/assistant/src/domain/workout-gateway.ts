@@ -20,9 +20,10 @@ export interface WorkoutGateway {
 /** What the panel asks of the phone or computer. */
 export interface WorkoutDevice {
   now(): number;
-  /** The sound of the last seconds of the rest, and the vibration of its end. */
+  /** The sound of each of the last seconds of the rest. */
   pulse(): void;
-  vibrate(): void;
+  /** The end of the rest: the long tone, unless the sound is off, and a vibration. */
+  restComplete(): void;
   /** Keeps the screen on until the function that it answers is called. */
   keepAwake(): () => void;
 }
