@@ -137,7 +137,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E26 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 | E27 | 2026-12-24 | `7c85a85ac` | Local (Vitest) | passou | [PR 650](https://github.com/titsch-guilherme/my-family-pal/pull/650), já com a main; workouts 388; troca entre repetição e tempo (`DIV-1584`) |
 | E28 | 2026-12-25 | `8b25080ea` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#765; deslizar para a direita não sai mais da execução (DIV-2015): workouts 406, ui-web 135, teclado 16 |
-| E29 | 2026-12-25 | `5f7f7d4aa` | Local (swift test e simulador, macOS) | passou | PR titsch-guilherme/my-family-pal#645; exercício pulado e troca entre repetição e tempo (`DIV-1584`), já com a main: Core 121, Workouts 268, Goals 105, capturas 92, Maestro 3 |
+| E29 | 2026-12-25 | `2da8d58dd` | Local (swift test e simulador, macOS) | passou | PR titsch-guilherme/my-family-pal#645; exercício pulado e troca entre repetição e tempo (`DIV-1584`), já com a main: Core 131, Workouts 268, Goals 105, capturas 92, Maestro 3 |
 
 ## 3. RNF verificados junto
 
