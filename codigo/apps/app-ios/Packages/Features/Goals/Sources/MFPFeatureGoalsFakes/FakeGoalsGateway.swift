@@ -187,6 +187,8 @@ public actor FakeGoalsGateway: GoalsGateway {
     public func viewer() async throws -> HealthViewer { viewerValue() }
     public func members(_ familyId: String) async throws -> [HealthMember] { members }
     public func today() async -> Day { todayValue }
+    /// The member leaves the family.
+    public func removeMember(_ id: String) { members.removeAll { $0.memberId == id } }
 
     /// Leituras que ainda mostram os objetivos de antes da última mudança de situação, como o lado de leitura do serviço
     /// em dev (DIV-213): os testes ligam para provar que a tela espera a leitura alcançar o comando.

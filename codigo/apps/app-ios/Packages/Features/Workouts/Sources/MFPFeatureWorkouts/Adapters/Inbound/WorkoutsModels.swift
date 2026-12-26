@@ -80,6 +80,13 @@ public final class WorkoutsFlow {
     public func pop() { _ = stack.popLast() }
     public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? [] }
 
+    /// The chosen member is not in the family any more. A workout under way stays open: it is already on this device.
+    func memberLeft() {
+        memberId = nil
+        destination?.memberId = nil
+        if !stack.contains(.session), !stack.contains(.summary), !stack.isEmpty { reset() }
+    }
+
     func write(_ job: @escaping @Sendable () async -> Void) {
         let previous = writing
         writing = Task { await previous?.value; await job() }
@@ -183,19 +190,32 @@ public final class TrainingModel {
     public func refresh() async { await refresh(catchingUp: false) }
 
     private func refresh(catchingUp: Bool) async {
+        // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
+        let chosen = flow.destination?.memberId ?? flow.memberId
         do {
-            // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
-            let fetched = try await useCases.overview(memberId: flow.destination?.memberId ?? flow.memberId, calendar: Fmt.calendar)
-            let (d, behind) = applyWritten(fetched)
-            flow.memberId = d.member.id
-            state = .ready(d)
-            if behind && !catchingUp { catchUp() }
+            show(try await useCases.overview(memberId: chosen, calendar: Fmt.calendar), catchingUp: catchingUp)
         } catch {
-            if state.value == nil {
+            if let chosen, asWorkoutsError(error).kind == .forbidden, let own = try? await useCases.overview(memberId: nil, calendar: Fmt.calendar),
+               !own.members.contains(where: { $0.id == chosen }) {
+                // The chosen member is not in the family any more: back to "Você", with nothing open that was theirs (DIV-2116).
+                sheet = nil
+                undo = nil
+                openedDay = nil
+                tab = .overview
+                flow.memberLeft()
+                show(own, catchingUp: catchingUp)
+            } else if state.value == nil {
                 offlineSession = await useCases.ongoingOnDevice()
                 state = .failed(asWorkoutsError(error))
             }
         }
+    }
+
+    private func show(_ fetched: TrainingOverview, catchingUp: Bool) {
+        let (d, behind) = applyWritten(fetched)
+        flow.memberId = d.member.id
+        state = .ready(d)
+        if behind && !catchingUp { catchUp() }
     }
 
     /// "Tentar de novo" no erro.

@@ -69,6 +69,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func setOffline(_ value: Bool) { offline = value }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
+    /// The member leaves the family.
+    public func removeMember(_ id: String) { membersList.removeAll { $0.id == id } }
     public func setViewer(_ id: String) { viewerId = id }
     public func setTrainingDefaults(memberId: String, _ d: TrainingDefaults) { defaults[memberId] = d }
     public func setDefaultsFail(_ value: Bool) { defaultsFail = value }

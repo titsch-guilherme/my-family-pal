@@ -33,10 +33,19 @@ public enum GoalsFlashEvent: Equatable, Sendable {
 public final class GoalsSession {
     public var memberId: String?
     public var flash: GoalsFlashEvent?
+    /// How many times the chosen member was found out of the family: the screens open over the section close (DIV-2116).
+    public private(set) var departures = 0
     /// Onde a escolha do membro é dividida com as outras seções de Saúde (RN-APP-NAV-008); `nil` fora delas.
     public let destination: DestinationMember?
     public init(memberId: String? = nil, destination: DestinationMember? = nil) {
         self.memberId = memberId; self.destination = destination
+    }
+
+    /// The chosen member is not in the family any more: the section goes back to "Você".
+    func memberLeft() {
+        memberId = nil
+        destination?.memberId = nil
+        departures += 1
     }
 
     /// How long a goal created here waits for the read model (the settle of DEC-372 takes up to 15 s).
@@ -91,18 +100,35 @@ public class GoalsActionModel {
     }
 
     public func refresh() async {
+        // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
+        let chosen = session.destination?.memberId ?? session.memberId
         do {
-            // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
-            let d = session.withSaved(try await useCases.load(memberId: session.destination?.memberId ?? session.memberId))
-            session.memberId = d.member.memberId
-            state = .ready(d)
-            didLoad(d)
+            show(try await useCases.load(memberId: chosen))
         } catch {
-            if state.value == nil { state = .failed(asGoalsError(error)) }
+            if let chosen, asGoalsError(error).kind == .forbidden, let own = try? await useCases.load(), !own.members.contains(where: { $0.memberId == chosen }) {
+                closeOpen()
+                session.memberLeft()
+                // What was open for that member never goes on with the data of who uses the app (DIV-2116).
+                if picksMember { show(own) } else { state = .failed(.forbidden) }
+            } else if state.value == nil {
+                state = .failed(asGoalsError(error))
+            }
         }
     }
 
+    private func show(_ read: MemberHealth) {
+        let d = session.withSaved(read)
+        session.memberId = d.member.memberId
+        state = .ready(d)
+        didLoad(d)
+    }
+
     func didLoad(_ data: MemberHealth) {}
+
+    /// The screen has the "De quem são" chips at the root of a section, so it can go back to "Você".
+    var picksMember: Bool { false }
+    /// Closes the sheets and dialogs open over the screen.
+    func closeOpen() {}
 
     public func select(member: String) async {
         guard member != session.memberId else { return }
@@ -156,6 +182,9 @@ public final class GoalsListModel: GoalsActionModel {
     public override init(useCases: GoalsUseCases, session: GoalsSession) { super.init(useCases: useCases, session: session) }
 
     public var goals: [Goal] { data?.goals(status) ?? [] }
+
+    override var picksMember: Bool { true }
+    override func closeOpen() { reachedPrompt = nil; actionsFor = nil; deleting = nil; deleteAck = false; healthNotice = false }
 
     /// Medidas never shows the list, so it never loads it: the actions of a goal opened from there run on what that screen
     /// has read, and "Você atingiu o alvo" stays for Objetivos to offer (DIV-2110).
@@ -368,6 +397,7 @@ public final class GoalFormModel: GoalsActionModel {
 @Observable @MainActor
 public final class MeasuresModel: GoalsActionModel {
     public override init(useCases: GoalsUseCases, session: GoalsSession) { super.init(useCases: useCases, session: session) }
+    override var picksMember: Bool { true }
     public var summaries: [MeasureSummary] { data?.summaries(catalog: useCases.catalog) ?? [] }
 }
 
@@ -428,6 +458,8 @@ public final class ProgressModel: GoalsActionModel {
     public var initialEntry: ProgressEntry? { history.first { $0.isGoalInitial } }
     /// Medida com registro e sem objetivo ativo: sugere criar (RF-SAU-PROGRESSO-005 C01).
     public var suggestsGoal: Bool { goal == nil && !history.isEmpty && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
+
+    override func closeOpen() { form = nil; actionsFor = nil; reachedPrompt = nil; deleting = nil }
 
     public func openNew() {
         guard let d = data else { return }
