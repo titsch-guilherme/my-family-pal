@@ -3,11 +3,11 @@
 // again: it never shows, or changes, the data of the person who is looking in its place (DIV-2123).
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
 import { onlineManager } from '@tanstack/react-query';
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 import { createHttpFoodsGateway } from '../src/adapters/outbound/http-foods-gateway.ts';
-import { renderFoods } from './harness.tsx';
+import { meal, renderFoods } from './harness.tsx';
 
 /** The context read `failures` times without the member list, then with it. */
 const late = (failures: number) => {
@@ -110,6 +110,72 @@ describe('DIV-2123 Pessoa pedida no endereço sem a lista de membros', () => {
   it('sem pessoa no endereço, a tela abre mesmo sem a lista', async () => {
     await renderFoods('/diary/targets', late(Infinity));
     expect(await screen.findByRole('region', { name: 'Meta diária' })).toBeTruthy();
+  });
+});
+
+describe('DIV-2148 Quem sai da família com a tela aberta', () => {
+  /** Opens `path` for Lia, lets `prepare` touch the screen, then takes her out of the family and reads it again. */
+  const leaves = async (path: string, prepare: () => Promise<void>) => {
+    const state = createFakeFoodsState();
+    state.diary.targets['lia'] = state.diary.targets['guilherme']!;
+    let gone = false;
+    const h = await renderFoods(path, { state, gateway: { getContext: async () => (gone ? { ...state.context!, members: state.context!.members!.filter((m) => m.memberId !== 'lia') } : state.context) } });
+    await prepare();
+    gone = true;
+    await act(() => h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true }));
+    return h;
+  };
+  const ownChosen = async () => expect(await screen.findByRole('radio', { name: /Você/, checked: true })).toBeTruthy();
+
+  it('o formulário da meta fecha: os valores digitados não viram a meta de quem está usando', async () => {
+    const h = await leaves('/diary/targets/edit?member=lia', async () => {
+      fireEvent.click(await screen.findByRole('radio', { name: 'Gramas' }));
+      fireEvent.change(screen.getByLabelText('Proteína'), { target: { value: '33' } });
+    });
+    await ownChosen();
+    expect(await screen.findByRole('region', { name: 'Meta diária' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Salvar' })).toBeNull();
+    expect(h.calls.setMemberMacroTargets).not.toHaveBeenCalled();
+  });
+
+  it('o diálogo de remover a meta fecha', async () => {
+    const h = await leaves('/diary/targets?member=lia', async () => {
+      fireEvent.click(await screen.findByRole('button', { name: 'Remover a meta' }));
+      expect(await screen.findByRole('alertdialog')).toBeTruthy();
+    });
+    await ownChosen();
+    await screen.findByRole('region', { name: 'Meta diária' });
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(h.calls.deleteMemberMacroTargets).not.toHaveBeenCalled();
+  });
+
+  it('a folha de copiar uma refeição fecha', async () => {
+    const h = await leaves('/diary?member=lia', async () => {
+      fireEvent.click((await screen.findAllByRole('button', { name: 'Copiar de outro dia' }))[0]!);
+      expect(await screen.findByRole('dialog')).toBeTruthy();
+    });
+    await ownChosen();
+    await meal('Lanche da tarde');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(h.calls.copyDiaryMeal).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    '/diary/add',
+    '/diary/quick',
+    '/diary/nutrients',
+    '/diary/meal/breakfast',
+    '/diary/targets/daily',
+    '/diary/targets/history',
+    '/diary/restrictions/diet',
+    '/diary/restrictions/allergies',
+  ])('%s volta para a tela que diz de quem são os dados', async (path) => {
+    let title = '';
+    await leaves(`${path}?member=lia`, async () => {
+      title = (await screen.findByRole('heading', { level: 1 })).textContent!;
+    });
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).not.toBe(title));
+    await waitFor(() => expect(screen.getAllByText('Você').length).toBeGreaterThan(0));
   });
 });
 
