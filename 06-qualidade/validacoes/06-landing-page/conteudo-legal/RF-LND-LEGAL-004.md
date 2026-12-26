@@ -69,7 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-09 | `8996395` | Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
-| E3 | 2026-12-26 | `17bbf243a5` | Local (nuvem), Node 26: Vitest da landing (183 testes) e `rf-lnd-web-app.test.tsx` do web-app; capturas compact e large em 100% do protótipo | passou | [PR 892](https://github.com/titsch-guilherme/my-family-pal/pull/892) |
+| E3 | 2026-12-26 | `cab51dabba` | Local (nuvem), Node 26: Vitest da landing (183 testes) e `rf-lnd-web-app.test.tsx` do web-app; capturas compact e large em 100% do protótipo | passou | [PR 892](https://github.com/titsch-guilherme/my-family-pal/pull/892) |
 
 ## 3. RNF verificados junto
 

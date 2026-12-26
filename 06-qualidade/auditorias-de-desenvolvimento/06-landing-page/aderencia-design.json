@@ -161,8 +161,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "af208508b2",
-      "comparado_em": "2026-12-26T19:38:54"
+      "sha": "cab51dabba",
+      "comparado_em": "2026-12-26T19:51:08"
     },
     {
       "arquivo": "web-excluir-conta-large.png",
@@ -184,8 +184,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "af208508b2",
-      "comparado_em": "2026-12-26T19:38:56"
+      "sha": "cab51dabba",
+      "comparado_em": "2026-12-26T19:51:10"
     },
     {
       "arquivo": "web-inicio-aceito-compact.png",
