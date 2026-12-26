@@ -70,7 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E6 | 2026-12-26 | `b732d8ad98` | Local (nuvem do Claude: JVM, Gradle, Robolectric e Roborazzi) | passou | PR titsch-guilherme/my-family-pal#804; suíte JVM do Android 1351 testes, nenhuma falha; 5 capturas de dados e conexão comparadas, todas acima de 95% |
 | E7 | 2026-12-26 | `c5c982bd41` | Local (nuvem do Claude): Vitest | passou | PR titsch-guilherme/my-family-pal#804; o código do web é o da `main`, sem mudança neste PR; só a suíte que cita os critérios: `rf-app-dados.test.tsx` 24 testes |
-| E8 | 2026-12-25 | `f4461bde9` | Local macOS: swift test | passou | PR titsch-guilherme/my-family-pal#804; o iPhone não muda neste PR; suíte da família 248 testes, com os quatro do RF em `DataAndConnectionTests`; depois desse commit a `main` só mudou no pacote da família a leitura de número digitado e a lista de compras; as capturas do iPhone desta tela não foram refeitas |
+| E8 | 2026-12-25 | `f4461bde9` | Local macOS: swift test | passou | PR titsch-guilherme/my-family-pal#804; o iPhone não muda neste PR; suíte da família 248 testes, com os quatro do RF em `DataAndConnectionTests`; depois desse commit o pacote da família só mudou a visibilidade do `cache`, agora público; as capturas do iPhone desta tela não foram refeitas |
 
 ## 3. RNF verificados junto
 
