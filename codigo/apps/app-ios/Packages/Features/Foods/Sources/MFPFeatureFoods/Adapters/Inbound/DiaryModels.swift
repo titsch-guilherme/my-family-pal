@@ -77,7 +77,9 @@ public final class DiaryModel: FoodsCommandModel {
     /// Opens the diary of `memberId` (or the user) on `date` (or today). A later call, back on the diary, rereads the day: the menu
     /// or another member may have changed it meanwhile (as the web); after a change made here it rereads twice.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
-        if let day {
+        // Whom another screen opened meanwhile (the target's member chips, the menu) is whose diary shows here too: what
+        // is added next goes to that member (DIV-2123).
+        if let day, (changes.memberId ?? day.memberId) == day.memberId {
             let changed = changes.version != seenVersion
             seenVersion = changes.version
             await fetch(day)
