@@ -89,7 +89,7 @@ public final class DiaryModel: FoodsCommandModel {
         do {
             let context = try await useCases.context()
             let today = useCases.today()
-            let d = Day(context: context, memberId: useCases.member(context, asked: memberId ?? changes.memberId), date: date ?? changes.date ?? today,
+            let d = Day(context: context, memberId: try useCases.member(context, asked: memberId ?? changes.memberId), date: date ?? changes.date ?? today,
                         today: today, now: useCases.now())
             await open(d)
         } catch {
@@ -106,7 +106,7 @@ public final class DiaryModel: FoodsCommandModel {
         guard var d = day else { return }
         clearError()
         d.date = date ?? d.date
-        if let memberId { d.memberId = useCases.member(d.context, asked: memberId) }
+        if let memberId { d.memberId = (try? useCases.member(d.context, asked: memberId)) ?? d.memberId }
         d.diary = .loading
         await open(d)
     }
