@@ -180,10 +180,10 @@ struct TargetsView: View {
                             Note(T.targetsWhoSeesBody)
                         }
                         VStack(spacing: MfpSpace.s2) {
-                            dailyRow(s)
                             TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
                             // RN-ALI-MACRO-004 (DIV-1955): never for a dependent, not even on the own target.
                             if TargetsView.offersSuggestion(dependent: s.dependent) { TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) } }
+                            dailyRow(s)
                             TapRow(title: T.targetsHistory) { onNavigate(.targetsHistory) }
                             DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
                         }

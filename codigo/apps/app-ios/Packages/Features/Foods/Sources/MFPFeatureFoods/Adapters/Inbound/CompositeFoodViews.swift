@@ -28,7 +28,7 @@ struct CompositeFields: View {
         // There is a serving to show: an invalid number of servings makes none.
         let makes = form.ingredients.isEmpty ? nil : CompositeRules.servings(from: form.servings)
         // Side by side on regular widths, as the other fields of the form.
-        let fields = sizeClass == .regular ? AnyLayout(HStackLayout(alignment: .top, spacing: MfpSpace.s3)) : AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s3))
+        let fields = sizeClass == .regular ? AnyLayout(HStackLayout(alignment: .top, spacing: MfpSpace.s4)) : AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s4))
         fields {
             MfpField(T.recipesYieldField, text: servings, error: servingsError, kind: .integer).focused(focus, equals: .servings)
             MfpField(T.foodsServingName, text: servingName, help: makes.map { help(form, $0) }, error: servingNameError, maxLength: 40)
@@ -54,10 +54,8 @@ struct CompositeFields: View {
     private func row(_ i: FoodIngredient) -> some View {
         let quantity = FoodUnits.plainBase(i.measureId).map { Fmt.amount(i.quantity, $0) }
             ?? T.foodsMeasureLine(Fmt.num(i.quantity, 2), DiaryFmt.measureLabel(i.measureName, i.quantity))
-        return MfpListItem(i.name, meta: "\(quantity) · \(Fmt.num(i.values.kcal, 0)) kcal") {
-            Button { model.removeIngredient(i) } label: { MfpStrokeIcon(FoodGlyph.trash, size: 20, lineWidth: 2) }
-                .buttonStyle(.mfpIcon())
-                .accessibilityLabel(T.foodsRemoveIngredient(i.name))
+        return MfpListItem(i.name, meta: "\(quantity) · \(Fmt.num(i.values.kcal, 0)) kcal") { EmptyView() } trailing: {
+            RemoveRowButton(name: i.name) { model.removeIngredient(i) }
         }
     }
 
@@ -77,11 +75,22 @@ struct CompositeFields: View {
     }
 }
 
+/// The trash at the end of a row, an ingredient or a food of every day: 22 pt, stroke 2 of 24.
+struct RemoveRowButton: View {
+    let name: String
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) { MfpStrokeIcon(FoodGlyph.trashInRow, size: 22, lineWidth: 22 / 12) }
+            .buttonStyle(.mfpIcon())
+            .accessibilityLabel(T.foodsRemoveIngredient(name))
+    }
+}
+
 /// The meal groups of the generated menu, one checkbox each.
 struct MenuGroupChecks: View {
     @Binding var groups: Set<MenuMealGroup>
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: MfpSpace.s3) {
             ForEach(MenuMealGroup.allCases, id: \.self) { g in
                 MfpCheckbox(Fmt.menuGroupName(g), isOn: Binding(get: { groups.contains(g) }, set: { on in if on { groups.insert(g) } else { groups.remove(g) } }))
             }
@@ -108,7 +117,7 @@ struct FoodMenuMealsView: View {
     let onBack: () -> Void
 
     var body: some View {
-        FoodsPage(title: T.foodsMenuMealsTitle, large: true, onBack: onBack, maxWidth: 560) {
+        FoodsPage(title: T.foodsMenuMealsTitle, large: true, onBack: onBack, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError()
