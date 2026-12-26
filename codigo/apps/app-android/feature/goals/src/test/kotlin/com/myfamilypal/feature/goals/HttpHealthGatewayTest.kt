@@ -124,6 +124,15 @@ class HttpHealthGatewayTest {
     private fun <T> MfpResult<T>.ok(): T = assertIs<MfpResult.Success<T>>(this).value
 
     @Test
+    fun `(RF-SAU-OBJETIVO-006) C02 Objetivo com histórico - the count of entries is the one the service gives, not the history of the measure (DIV-2093)`() = runTest {
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":88,"unit":"kg","date":"2026-08-01","source":"manual","assessmentId":null,"isGoalInitial":false,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-08-01T11:00:00Z","editedAt":null},"""
+        val s = gateway().snapshot().ok()
+        val goal = s.goal("g-1")!!
+        assertEquals(3, s.history("m-gui", goal.metric).size)
+        assertEquals(2, goal.entryCount)
+    }
+
+    @Test
     fun `B1 every goal and progress command body follows its contract`() = runTest {
         val g = gateway()
         g.createGoal(CreateGoalCommand("m-gui", GoalType.BodyWeight, CatalogMetric("body-weight"), "Chegar a 78 kg", 86.0, 78.0, LocalDate.of(2027, 3, 31))).ok()
