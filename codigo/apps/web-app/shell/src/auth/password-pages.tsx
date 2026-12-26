@@ -5,7 +5,7 @@ import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { usePasswordSignInEnabled } from '@mfp/web-runtime/react';
 import { useRef, useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { t } from '../texts.ts';
 import { usePasswordFlow, usePasswordGateway } from './password-flow.tsx';
 import { passwordProblem, type PasswordProblem } from './password-gateway.ts';
@@ -13,6 +13,9 @@ import { CodeField, codeMessage, isCode, LockIcon, MailIcon, NewPasswordField, P
 import { safeReturnTo } from './return-to.ts';
 
 const useReturnTo = () => useSearchParams()[0].get('returnTo') ?? undefined;
+
+/** "Esqueci minha senha" of who is signed in and has to confirm the current password (RF-IDF-AUTH-010, FL-IDF-AUTH-05 A5). */
+const useRecovering = () => (useLocation().state as { recovering?: boolean } | null)?.recovering === true;
 
 /** Problems shown beside a field; the others go in the banner. */
 const onField = (problem: PasswordProblem | null) => Boolean(passwordMessage(problem) ?? codeMessage(problem)) || problem === 'email-invalid';
@@ -28,13 +31,14 @@ const authProblem = (error: unknown): PasswordProblem => {
  */
 export function PasswordRoute(props: { readonly children: ReactNode }) {
   const { status } = useSession();
+  const recovering = useRecovering();
   const { flow } = usePasswordFlow();
   const enabled = usePasswordSignInEnabled();
   const returnTo = useReturnTo();
   // Kept here: the flow forgets everything as soon as there is a session, maybe before the redirect below takes effect.
   const termsAccepted = useRef(false);
   if (status !== 'authenticated') termsAccepted.current = flow.termsAccepted;
-  if (status === 'authenticated') {
+  if (status === 'authenticated' && !recovering) {
     const target = safeReturnTo(returnTo);
     // Outside of an invite, which registers the account by itself, a new account has nothing to go back to.
     if (termsAccepted.current && !target.startsWith('/invite/')) return <Navigate to={routes.account.start()} replace state={{ termsAccepted: true }} />;
@@ -264,7 +268,9 @@ export function ForgotPasswordPage() {
   const gateway = usePasswordGateway();
   const navigate = useNavigate();
   const returnTo = useReturnTo();
-  const [email, setEmail] = useState(flow.email);
+  const recovering = useRecovering();
+  const ownEmail = useSession().session?.user.email;
+  const [email, setEmail] = useState(flow.email || (ownEmail ?? ''));
   const [problem, setProblem] = useState<PasswordProblem | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -276,7 +282,7 @@ export function ForgotPasswordPage() {
     try {
       await gateway.requestPasswordCode(email);
       update({ email: email.trim(), password: '', termsAccepted: false, codeFor: 'reset', codeSentAt: Date.now(), codeResent: false, notice: null });
-      navigate(routes.auth.newPassword(returnTo));
+      navigate(routes.auth.newPassword(returnTo), { state: { recovering } });
     } catch (error) {
       setProblem(passwordProblem(error));
       setBusy(false);
@@ -326,13 +332,14 @@ export function NewPasswordPage() {
   const gateway = usePasswordGateway();
   const navigate = useNavigate();
   const returnTo = useReturnTo();
+  const recovering = useRecovering();
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [problem, setProblem] = useState<PasswordProblem | null>(null);
   const [busy, setBusy] = useState(false);
   const { resend, resending, refused } = useResend(gateway.requestPasswordCode, setProblem);
 
-  if (flow.codeFor !== 'reset') return <Navigate to={routes.auth.forgotPassword(returnTo)} replace />;
+  if (flow.codeFor !== 'reset') return <Navigate to={routes.auth.forgotPassword(returnTo)} replace state={{ recovering }} />;
 
   const submit = async () => {
     if (busy) return;
@@ -349,6 +356,8 @@ export function NewPasswordPage() {
     try {
       // On success the session changes and the route redirects by itself.
       await session.signInWithPassword?.(flow.email, password);
+      // Who was already signed in has no change of status to redirect them.
+      if (recovering) navigate(safeReturnTo(returnTo), { replace: true });
     } catch {
       // The password is already the new one: the entry screen says so and asks for it.
       update({ notice: 'password-created' });
@@ -360,6 +369,7 @@ export function NewPasswordPage() {
   return (
     <PasswordFrame
       back={routes.auth.forgotPassword(returnTo)}
+      backState={{ recovering }}
       title={t.password.newPasswordTitle}
       intro={t.password.forgotSent}
       onSubmit={() => void submit()}

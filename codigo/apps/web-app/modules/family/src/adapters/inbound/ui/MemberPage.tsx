@@ -16,6 +16,7 @@ import {
   ListItemContent,
   ListItemIcon,
   listItemClass,
+  PasswordDialog,
   ProgressBar,
   Screen,
   avatarToneFor,
@@ -25,7 +26,7 @@ import {
 } from '@mfp/ui';
 import { useOptionalSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
-import { useCanChangePassword } from '@mfp/web-runtime/react';
+import { useCanChangePassword, useReauthentication, type PasswordConfirmationProblem } from '@mfp/web-runtime/react';
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -168,7 +169,13 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
     navigate(routes.family.create(), { replace: true });
   });
   const deleteAccount = useAction(useCases.deleteAccount, undefined, { endsAccount: true });
-  const [failure, setFailure] = useState<string | undefined>();
+  const { byPassword, byGoogleToo, confirmPassword } = useReauthentication();
+  // Back from Google with another account, or refused: nothing was deleted (RF-IDF-AUTH-010 C08).
+  const refused = (location.state as { reauthRefused?: boolean } | null)?.reauthRefused === true;
+  const [failure, setFailure] = useState<string | undefined>(own && refused ? t.adult.reauthRefused : undefined);
+  const [askingPassword, setAskingPassword] = useState(false);
+  const [passwordProblem, setPasswordProblem] = useState<PasswordConfirmationProblem | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const rename = useRename(family.familyId, profile, t.adult.editName, () => t.adult.editNameHelp);
 
   const guard = async (outcome: Promise<Outcome<unknown>>, done: () => void) => {
@@ -207,8 +214,71 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
     );
   };
 
+  const deletesFamily = onlyAdmin || onlyAdult;
+  const askGoogle = () =>
+    ask({
+      title: t.adult.reauthTitle,
+      body: t.adult.reauthBody,
+      confirm: t.adult.reauthConfirm,
+      onConfirm: () => session.signIn({ returnTo: location.pathname, reauthenticate: true }),
+    });
+  const deleteWithPassword = async (password: string) => {
+    setDeleting(true);
+    const problem = await confirmPassword(password);
+    if (problem === 'wrong' || problem === 'too-many') {
+      setPasswordProblem(problem);
+      setDeleting(false);
+      return;
+    }
+    const result = problem ? null : await deleteAccount.run();
+    if (result?.ok) {
+      setAskingPassword(false);
+      await session.signOut();
+      return;
+    }
+    setDeleting(false);
+    setAskingPassword(false);
+    setFailure(result ? errorText(result.error) : problem === 'refused' ? t.adult.reauthRefused : t.common.network);
+  };
+  const passwordDialog = askingPassword ? (
+    <PasswordDialog
+      title={t.adult.reauthTitle}
+      body={t.adult.reauthPasswordBody}
+      label={t.password.currentPassword}
+      revealLabels={{ show: t.password.showPassword, hide: t.password.hidePassword }}
+      error={passwordProblem === 'wrong' ? t.password.currentWrong : undefined}
+      locked={passwordProblem === 'too-many' ? t.password.tooMany : undefined}
+      links={
+        <>
+          <Link className="mfp-link" to={routes.auth.forgotPassword(location.pathname)} state={{ recovering: true }} style={{ alignSelf: 'flex-start' }}>
+            {t.password.forgot}
+          </Link>
+          {byGoogleToo ? (
+            <Button
+              variant="outline"
+              block
+              disabled={deleting}
+              onClick={() => {
+                setAskingPassword(false);
+                askGoogle();
+              }}
+            >
+              {t.adult.reauthWithGoogle}
+            </Button>
+          ) : null}
+        </>
+      }
+      cancel={t.common.cancel}
+      confirm={deletesFamily ? t.adult.deleteFamilyConfirm : t.adult.deleteConfirm}
+      busyLabel={t.adult.reauthDeleting}
+      busy={deleting}
+      onEdit={() => setPasswordProblem(null)}
+      onSubmit={(password) => void deleteWithPassword(password)}
+      onClose={() => setAskingPassword(false)}
+    />
+  ) : null;
+
   const removeAccount = () => {
-    const deletesFamily = onlyAdmin || onlyAdult;
     const onConfirm = async () => {
       const result = await deleteAccount.run();
       if (result.ok) {
@@ -217,12 +287,10 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
         return;
       }
       if (problemCode(result.error) === 'reauthentication-required') {
-        return ask({
-          title: t.adult.reauthTitle,
-          body: t.adult.reauthBody,
-          confirm: t.adult.reauthConfirm,
-          onConfirm: () => session.signIn({ returnTo: location.pathname, reauthenticate: true }),
-        });
+        if (!byPassword) return askGoogle();
+        closeDialog();
+        setPasswordProblem(null);
+        return setAskingPassword(true);
       }
       closeDialog();
       setFailure(errorText(result.error));
@@ -394,6 +462,13 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
     </p>
   );
 
+  const overlays = (
+    <>
+      {rename.dialog}
+      {passwordDialog}
+    </>
+  );
+
   if (wide) {
     return (
       <WideDetail title={own ? t.adult.ownTitle : profile.displayName} actions={actions} note={
@@ -403,7 +478,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
             {dangerZone}
           </>
         }
-        overlays={rename.dialog}
+        overlays={overlays}
       >
         {card}
         {notes}
@@ -412,7 +487,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   }
 
   return (
-    <Screen centered gap={4} topBar={<DetailBar title={own ? t.adult.ownTitle : profile.displayName} />} overlays={rename.dialog}>
+    <Screen centered gap={4} topBar={<DetailBar title={own ? t.adult.ownTitle : profile.displayName} />} overlays={overlays}>
       <DataStatusSlot />
       {card}
       {notes}

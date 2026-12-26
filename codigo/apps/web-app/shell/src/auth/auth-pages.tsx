@@ -1,4 +1,5 @@
 import { Banner, BannerIcon, BrandLogo, Button, EmptyState, EntryScreen } from '@mfp/ui';
+import { AuthError } from '@mfp/web-auth';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { termsRefused } from '@mfp/web-runtime/device-storage';
@@ -131,11 +132,14 @@ export function AuthCallbackPage() {
     session
       .handleRedirectCallback(globalThis.location.href)
       .then(({ returnTo }) => navigate(safeReturnTo(returnTo), { replace: true }))
-      .catch(() => {
+      .catch((error: unknown) => {
+        // A refused reauthentication keeps the session: back to the profile, which says that nothing was deleted (RF-IDF-AUTH-010 C08).
+        if (error instanceof AuthError && error.returnTo) return navigate(safeReturnTo(error.returnTo), { replace: true, state: { reauthRefused: true } });
         // Cognito answers the pre-sign-up rejection of the dev allowlist in the redirect (RF-IDF-AUTH-009 C02).
         const description = new URL(globalThis.location.href).searchParams.get('error_description') ?? '';
         if (/invit|allowlist|not allowed/i.test(description)) navigate(`${routes.auth.signIn()}?error=restricted`, { replace: true });
         else setFailed(true);
+        return undefined;
       });
   }, [session, navigate]);
 

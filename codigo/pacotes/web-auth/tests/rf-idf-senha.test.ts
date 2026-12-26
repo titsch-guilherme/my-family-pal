@@ -126,4 +126,30 @@ describe('[RF-IDF-SENHA-007] se a conta tem senha', () => {
     await session.signInWithPassword?.('ana@exemplo.com', 'uma frase boa');
     expect(session.getSnapshot().session?.user.hasPassword).toBe(hasPassword);
   });
+
+  const google = [{ userId: '123', providerName: 'Google', providerType: 'Google' }];
+  it.each([
+    ['uma lista', 'conta', google, true],
+    ['um texto JSON', 'conta', JSON.stringify(google), true],
+    ['outro provedor', 'conta', [{ providerName: 'Other' }], undefined],
+    ['nada', 'conta', undefined, undefined],
+    ['um texto ilegível', 'conta', '[', undefined],
+    ['uma lista, em conta só com Google', 'Google_123', google, undefined],
+  ])('[RF-IDF-AUTH-010] C07 diz se a conta com senha também entra com Google: identities é %s', async (_case, username, identities, hasGoogle) => {
+    const { session } = provider(() => Response.json({ accessToken: 'at', expiresIn: 900, idToken: idToken({ sub: 's-1', 'cognito:username': username, identities }) }));
+    await session.signInWithPassword?.('ana@exemplo.com', 'uma frase boa');
+    expect(session.getSnapshot().session?.user.hasGoogle).toBe(hasGoogle);
+  });
+
+  it.each([
+    [true, 'authenticated'],
+    [undefined, 'blocked'],
+  ])('[RF-IDF-AUTH-010] C06 conta bloqueada, com reauthenticate %s: a sessão fica %s', async (reauthenticate, status) => {
+    let blocked = false;
+    const { session } = provider(() => (blocked ? Response.json({ error: 'account-blocked' }, { status: 403 }) : Response.json({ accessToken: 'at', expiresIn: 900 })));
+    await session.signInWithPassword?.('ana@exemplo.com', 'uma frase boa');
+    blocked = true;
+    await expect(session.signInWithPassword?.('ana@exemplo.com', 'uma frase boa', reauthenticate ? { reauthenticate } : undefined)).rejects.toMatchObject({ code: 'account-blocked' });
+    expect(session.getSnapshot().status).toBe(status);
+  });
 });

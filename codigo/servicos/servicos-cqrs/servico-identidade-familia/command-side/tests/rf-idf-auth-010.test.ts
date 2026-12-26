@@ -25,6 +25,16 @@ describe('RF-IDF-AUTH-010 Excluir conta', () => {
     expect(h.eventTypes().slice(-2)).toEqual(['MemberLeft', 'UserAccountDeleted']);
   });
 
+  it('[RF-IDF-AUTH-010] C05 Conta com senha: recusada com o login antigo, exclui com a sessão que a senha atual acabou de criar', async () => {
+    const h = await makeHarness();
+    await h.familyWithMembers();
+    const old = await h.send(PEOPLE.marina, 'DeleteUserAccount', {}, { authTime: nowSeconds(h) - 301 });
+    expect([old.status, old.body.code]).toEqual([403, 'reauthentication-required']);
+    expect(h.repo.users.has(PEOPLE.marina.userId)).toBe(true);
+    await h.ok(PEOPLE.marina, 'DeleteUserAccount', {}, { authTime: nowSeconds(h) });
+    expect(h.repo.users.has(PEOPLE.marina.userId)).toBe(false);
+  });
+
   it('[RF-IDF-AUTH-010] Único administrador ou único adulto ativo', async () => {
     const h = await makeHarness();
     const { familyId } = await h.familyWithMembers();

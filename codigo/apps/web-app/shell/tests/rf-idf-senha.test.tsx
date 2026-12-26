@@ -2,14 +2,14 @@
 // E-mail and password screens (RF-IDF-SENHA-001 to -006 and -009) as the shell mounts them, over a service that answers
 // what each test says. The session is the simulated one with the two password operations.
 import { AuthError, type AuthErrorCode, type SessionProvider } from '@mfp/web-auth';
-import { createDevSessionProvider } from '@mfp/web-auth/local';
+import { createDevSessionProvider, DEV_USER } from '@mfp/web-auth/local';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SignInPage } from '../src/auth/auth-pages.tsx';
+import { AuthCallbackPage, SignInPage } from '../src/auth/auth-pages.tsx';
 import { PasswordFlowProvider } from '../src/auth/password-flow.tsx';
 import { ConfirmEmailPage, CreateAccountPage, ForgotPasswordPage, NewPasswordPage, PasswordRoute } from '../src/auth/password-pages.tsx';
 
@@ -36,6 +36,9 @@ interface Options {
   readonly signIn?: AuthErrorCode[];
   readonly confirm?: AuthErrorCode[];
   readonly state?: unknown;
+  readonly signedIn?: boolean;
+  /** Refusal of the callback of the managed login. */
+  readonly callback?: AuthError;
 }
 
 function Where() {
@@ -44,7 +47,7 @@ function Where() {
 }
 
 async function open(path: string, options: Options = {}) {
-  const dev = createDevSessionProvider({ autoSignIn: false });
+  const dev = createDevSessionProvider({ autoSignIn: options.signedIn === true });
   await dev.initialize();
   const signInWithPassword = vi.fn(async (_email: string, _password: string) => {
     const code = options.signIn?.shift();
@@ -55,7 +58,7 @@ async function open(path: string, options: Options = {}) {
     const code = options.confirm?.shift();
     if (code) throw new AuthError(code, 'refused');
   });
-  const session: SessionProvider = { ...dev, signInWithPassword, confirmSignUp };
+  const session: SessionProvider = { ...dev, signInWithPassword, confirmSignUp, ...(options.callback ? { handleRedirectCallback: () => Promise.reject(options.callback) } : {}) };
   const sent: Array<{ command: string; body: unknown }> = [];
   const fetchMock: typeof fetch = async (input, init) => {
     const name = String(input).split('/').at(-1)!;
@@ -72,6 +75,7 @@ async function open(path: string, options: Options = {}) {
         <PasswordFlowProvider>
           <Routes>
             <Route path="auth/sign-in" element={<SignInPage />} />
+            <Route path="auth/callback" element={<AuthCallbackPage />} />
             <Route path="auth/create-account" element={<PasswordRoute><CreateAccountPage /></PasswordRoute>} />
             <Route path="auth/confirm-email" element={<PasswordRoute><ConfirmEmailPage /></PasswordRoute>} />
             <Route path="auth/forgot-password" element={<PasswordRoute><ForgotPasswordPage /></PasswordRoute>} />
@@ -374,6 +378,28 @@ describe('[RF-IDF-SENHA-004] esqueci minha senha', () => {
     await waitFor(() => expect(where()).toBe('/account/start'));
     expect(sent.at(-1)).toEqual({ command: 'ConfirmPasswordReset', body: { email: EMAIL, code: '482913', password: PASSWORD } });
     expect(signInWithPassword).toHaveBeenCalledWith(EMAIL, PASSWORD);
+  });
+
+  it('[RF-IDF-AUTH-010] C05 com sessão, a partir de "Excluir conta": já traz o e-mail e volta ao perfil com a senha nova', async () => {
+    const { signInWithPassword } = await open('/auth/forgot-password?returnTo=%2Faccount%2Fprofile', { signedIn: true, state: { recovering: true } });
+    await heading('Esqueci minha senha');
+    expect((screen.getByLabelText('E-mail') as HTMLInputElement).value).toBe(DEV_USER.email);
+    press('Enviar código');
+    await heading('Criar nova senha');
+    savePassword();
+    await waitFor(() => expect(where()).toBe('/account/profile'));
+    expect(signInWithPassword).toHaveBeenCalledWith(DEV_USER.email, PASSWORD);
+  });
+
+  it('[RF-IDF-AUTH-010] C08 a reautenticação recusada volta ao perfil, que diz que a conta não foi excluída', async () => {
+    await open('/auth/callback', { signedIn: true, callback: new AuthError('other-account', 'refused', '/account/profile') });
+    await waitFor(() => expect(where()).toBe('/account/profile'));
+    expect(screen.getByTestId('where').dataset.state).toBe('{"reauthRefused":true}');
+  });
+
+  it('com sessão, sem vir de "Excluir conta", a tela não abre', async () => {
+    await open('/auth/forgot-password?returnTo=%2Faccount%2Fprofile', { signedIn: true });
+    await waitFor(() => expect(where()).toBe('/account/profile'));
   });
 
   it('[RF-IDF-SENHA-004] C03 a senha trocou, mas o login falhou: a entrada avisa e já traz o e-mail', async () => {

@@ -106,8 +106,8 @@ flowchart TD
 
 **Caminho feliz**
 1. O usuário abre o próprio perfil e escolhe "Excluir conta".
-2. O app explica o efeito (conta e dados dele dentro da família serão excluídos) e pede reautenticação.
-3. O usuário se reautentica e confirma na confirmação reforçada.
+2. O app explica o efeito (conta e dados dele dentro da família serão excluídos) na confirmação reforçada, e o usuário confirma.
+3. Se o último login foi há mais de 5 minutos, o app pede a reautenticação: a senha atual para conta com senha, o Google para conta só com Google (`RN-IDF-SENHA-014`). Com a senha certa, a exclusão segue na hora; com o Google, o usuário volta ao perfil e repete a exclusão.
 4. O sistema exclui a conta e os dados do usuário na família (`CMD-DeleteUserAccount`) e encerra a sessão.
 5. O app mostra a introdução.
 
@@ -115,9 +115,11 @@ flowchart TD
 - A1 — no passo 1, o usuário é o último administrador com outros adultos ativos: o app pede que promova outro antes e oferece abrir a lista de membros.
 - A2 — no passo 2, o usuário é o único adulto ativo: o aviso inclui a exclusão da família, dos perfis de dependentes e dos dados dela.
 - A3 — o usuário cancela em qualquer passo: nada muda.
+- A4 — no passo 3, a conta tem senha e Google: o app pede a senha atual e oferece "Confirmar com o Google".
+- A5 — no passo 3, o usuário não lembra a senha: toca em "Esqueci minha senha" e segue `RF-IDF-SENHA-005`.
 
 **Erros**
-- E1 — falha na reautenticação ou sem conexão: mensagem de falha; nada é excluído. A recusa por conta bloqueada também é falha aqui, e a sessão atual continua (`RN-IDF-AUTH-013`).
+- E1 — falha na reautenticação ou sem conexão: mensagem de falha; nada é excluído. Com a senha errada, "Senha atual incorreta."; com o Google recusado ou de outra conta, o perfil diz que a conta não foi excluída e pede a mesma conta. A recusa por conta bloqueada também é falha aqui, e a sessão atual continua (`RN-IDF-AUTH-013`).
 
 **Pós-condições**
 - Conta e dados pessoais do usuário excluídos; conteúdo compartilhado permanece na família; ação registrada para auditoria.

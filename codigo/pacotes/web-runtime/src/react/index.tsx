@@ -8,7 +8,7 @@ import { createContext, StrictMode, useContext, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createWebRuntime, type CreateWebRuntimeOptions, type WebRuntime } from '../runtime.ts';
 
-export { useCanChangePassword, usePasswordSignInEnabled } from './password-sign-in.ts';
+export { useCanChangePassword, usePasswordSignInEnabled, useReauthentication, type PasswordConfirmationProblem } from './password-sign-in.ts';
 
 const WebRuntimeContext = createContext<WebRuntime | null>(null);
 
