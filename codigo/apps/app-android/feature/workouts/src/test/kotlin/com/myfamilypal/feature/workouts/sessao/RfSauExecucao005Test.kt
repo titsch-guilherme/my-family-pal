@@ -52,6 +52,19 @@ class RfSauExecucao005Test {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-005) C02 Trocar na hora durante o descanso`() = runTest {
+        val w = SessionWorld()
+        val resting = w.sessions.log(w.start(PULL1), 1, 0)
+        assertEquals(1, resting.rest!!.setIndex, "the rest announces the second set")
+
+        // Every set starts again: the rest announces the first one, not the one that was next before the swap.
+        val swapped = w.sessions.swap(resting, 1, w.store.exercise("plank")!!)
+        assertEquals(0, swapped.exercises[1].pendingSet)
+        assertEquals(0, swapped.rest!!.setIndex)
+        assertEquals(resting.rest!!.endsAt, swapped.rest!!.endsAt, "the count goes on")
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-005) C03 Adicionar exercício na hora`() = runTest {
         val w = SessionWorld()
         // "Encolhimento com halteres" of the Gherkin is not in the exercise catalog: any library exercise works the same.

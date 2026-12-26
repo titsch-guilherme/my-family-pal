@@ -193,6 +193,33 @@ class RfSauExecucao016ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 Contagem chega ao fim com o resumo aberto, e a serie entra no treino salvo`() {
+        summaryWithClock()
+        x.w.clock.advance(35)
+        x.follow()
+        assertEquals(listOf(30, null, null), x.summary.ui!!.session.exercises[PLANK].sets.map { if (it.done) it.durationSeconds else null })
+        assertEquals(1, x.summary.ui!!.summary.doneSets, "the numbers follow")
+        assertNull(x.w.drafts.sessions.values.single().rest, "no rest starts in the summary")
+        x.summary.save()
+        assertEquals(1, saved().exercises.sumOf { it.doneSets })
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 a serie registrada pela notificacao com o resumo aberto entra no treino salvo`() {
+        val s = summaryWithClock()
+        x.w.clock.advance(35)
+        x.prepare { sessions.tick(reload(s)) }
+        x.follow()
+        x.summary.save()
+        assertEquals(1, saved().exercises.sumOf { it.doneSets })
+    }
+
+    /** The summary opened with the first set of the plank counting. */
+    private fun summaryWithClock(): WorkoutSession = x.prepare { sessions.reachSummary(sessions.startTimer(start(SessionSeed.CARDIO_CORE), PLANK, 30)) }.also(x::summary)
+
+    private fun saved() = x.w.service.saved.last()
+
+    @Test
     fun `(RF-SAU-EXECUCAO-016) C12 App fechado durante a contagem`() {
         val s = x.prepare { sessions.startTimer(start(SessionSeed.CARDIO_CORE), RUN, 1200) }
         x.w.clock.advance(7 * 60)
@@ -222,6 +249,36 @@ class RfSauExecucao016ScreenTest {
         assertIs<SessionOverlay.Permission>(x.vm.ui!!.overlay)
         x.tap("Agora não")
         x.label("Prancha, Prepare-se, 5").assertExists()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 a serie concluida pela notificacao deixa na tela o alvo da proxima`() {
+        open(RUN)
+        x.tap("Iniciar cronômetro")
+        x.advance(60)
+        x.vm.visible(false)
+        // "Concluir série" of the notification, over the session kept on the device.
+        x.prepare { sessions.nextOfTimer(sessions.session(x.current.id)!!) }
+        x.vm.visible(true)
+        compose.waitForIdle()
+        assertEquals(PLANK, x.current.current)
+        assertEquals("30 s", x.vm.ui!!.reps, "not the 20:00 of the run")
+        x.tap("Pular descanso")
+        x.tap("Iniciar contagem")
+        assertEquals(30, x.current.timer!!.targetSeconds)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 a acao da notificacao com a execucao na frente muda a tela`() {
+        open(RUN)
+        x.tap("Iniciar cronômetro")
+        x.advance(60)
+        x.prepare { sessions.nextOfTimer(reload(x.current)) }
+        compose.waitForIdle()
+        assertNull(x.current.timer)
+        assertEquals(listOf(60), logged(RUN))
+        x.tap("Pular descanso")
+        assertEquals(listOf(60), logged(RUN), "the next change is over what the notification logged")
     }
 
     private companion object { const val RUN = 0; const val PLANK = 1; const val SIDE = 2 }
