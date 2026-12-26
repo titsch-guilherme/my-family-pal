@@ -11,14 +11,14 @@ atualizado: 2026-12-26
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-LND-LEGAL-004](../../../../01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario/README.md#rf-lnd-legal-004--página-pública-de-exclusão-de-conta) · capacidade `conteudo-legal` · revisão: aprovado em 2026-12-08-r02 · registro de validação: `06-qualidade/validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md`
+Requisito: [RF-LND-LEGAL-004](../../../../01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario/README.md#rf-lnd-legal-004--página-pública-de-exclusão-de-conta) · capacidade `conteudo-legal` · revisão: aprovado em 2026-12-26-r06 · registro de validação: `06-qualidade/validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
-| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
