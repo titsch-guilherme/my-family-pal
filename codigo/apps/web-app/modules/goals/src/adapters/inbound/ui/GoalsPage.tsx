@@ -8,6 +8,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
 import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { useFormsOver } from './form-draft.ts';
 import { formatNumber, lowerFirst, shownSymbol, subjectName, useUnitsChoice } from './format.ts';
 import { useDeleteGoal, useGoals, useHousehold, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
@@ -66,6 +67,7 @@ export function GoalCard(props: { readonly goal: Goal; readonly to?: string; rea
 
 export function GoalsPage() {
   useUnitsChoice();
+  useFormsOver();
   const household = useHousehold();
   const proto = useProtoState();
   const [params] = useSearchParams();
