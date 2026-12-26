@@ -17,17 +17,17 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-IDF-AUTH-006` | `b5012c289dcab3b2` | E3 |
-| Cenário | `Reabrir o app com sessão válida` | `6ff087149d13f9eb` | E2 |
-| Cenário | `Sessão expirada ou revogada` | `011ccef8da137a05` | E2 |
-| Cenário | `Abrir um endereço do web-app com sessão válida` | `3e96c4a7c49d0749` | E3 |
-| RN | `RN-IDF-AUTH-006` | `1fd1206297267fc0` | E2 |
-| Tela | `identidade-e-familia/Login` | `c782f7686ef2edcc` | E3 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-IDF-AUTH-006` | `b5012c289dcab3b2` | E3 | — |
+| Cenário | `Reabrir o app com sessão válida` | `6ff087149d13f9eb` | E2 | — |
+| Cenário | `Sessão expirada ou revogada` | `011ccef8da137a05` | E2 | — |
+| Cenário | `Abrir um endereço do web-app com sessão válida` | `3e96c4a7c49d0749` | E3 | — |
+| RN | `RN-IDF-AUTH-006` | `1fd1206297267fc0` | E2 | — |
+| Tela | `identidade-e-familia/Login` | `fd5a2eef860b04b9` | E10 | ios, web |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E10 | ios, web |
 
 ## 1. Critérios de aceite → testes
 
@@ -35,12 +35,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Reabrir o app com sessão válida | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E9 | passou |
-| C01 Reabrir o app com sessão válida | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C01 Reabrir o app com sessão válida | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C01 Reabrir o app com sessão válida | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C01 Reabrir o app com sessão válida | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Reabrir o app com sessão válida | ios | mockado (integração: CognitoSessionProvider e HTTPTokenEndpoint reais, /oauth2/token simulado em URLProtocol) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/SessionAcrossLaunchesTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Sessão expirada ou revogada | and | unitário (JVM puro, destino de abertura) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpLaunchTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Sessão expirada ou revogada | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 Sessão expirada ou revogada | and | unitário (JVM puro, destino de abertura) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpLaunchTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C02 Sessão expirada ou revogada | and | unitário (JVM, respostas HTTP da renovação) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/TokenRefreshFailureTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Sessão expirada ou revogada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Sessão expirada ou revogada | ios | mockado (integração: CognitoSessionProvider e HTTPTokenEndpoint reais, /oauth2/token simulado em URLProtocol) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/SessionAcrossLaunchesTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest, macOS) | E3 | passou |
@@ -69,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-14 | `5a894116` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#113: pacote Account do iOS, 28 testes passaram |
 | E8 | 2026-12-14 | `2003d0c2` | prod (`https://my-family-pal.com/app/`), depois do deploy-prod 49197444371: teste manual do Guilherme com a conta dele, C03 web (link direto `/app/workouts/new?ex=back-squat` numa aba nova, logado, abre sem o login) | passou | Confirmado pelo Guilherme no chat do projeto em 2026-12-14 02:44 UTC ("testado e ok"); config com `tokenHandlerPath` e `/api/auth/v1/refresh` conferidos por curl |
 | E9 | 2026-12-26 | `65975755e` | Local Linux (nuvem): Gradle JVM (Android) | passou | PR titsch-guilherme/my-family-pal#827 (branch `claude/reautenticar-conta-atual-android`), DIV-2140 e DIV-2142; Android: core/auth 25, família 369 e conta 61; os testes novos foram vistos falhar sem a correção |
+| E10 | 2026-12-26 | `cd8d0cea8` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#827; suíte JVM do app inteira, 2920 testes, nenhum falhou; capturas `login`, `perfil-proprio` e `excluir-conta` refeitas |
 
 ## 3. RNF verificados junto
 
@@ -84,6 +85,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
 | V2 | 2026-12-13 | RF `RF-IDF-AUTH-006` 44970350→b5012c28; Cenário `Abrir um endereço do web-app com sessão válida` novo | C01, C02, C03 | — | E3 |
 | V3 | 2026-12-24 | Tela `identidade-e-familia/Login` 56718548→c782f768 | — | C01: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou; C02: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou; C03: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou | E3 |
+| V4 | 2026-12-26 | só and: Tela `identidade-e-familia/Login` c782f768→fd5a2eef; Fluxo `identidade-e-familia/01-entrada` 478aeb6d→4ce18475 | C01, C02 | C03: cenário só do web-app | E10 |
 
 ## 5. Critérios retirados
 
