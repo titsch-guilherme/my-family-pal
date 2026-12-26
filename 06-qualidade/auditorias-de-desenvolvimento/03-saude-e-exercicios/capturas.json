@@ -511,8 +511,8 @@
       "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
       "roteiro": "biblioteca-exercicios-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "347e081e3",
-      "capturado_em": "2026-12-25T19:15:49",
+      "sha": "077724c1a0",
+      "capturado_em": "2026-12-26T03:01:51",
       "origem": "roborazzi"
     },
     {
@@ -535,8 +535,54 @@
       "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
       "roteiro": "biblioteca-exercicios-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "347e081e3",
-      "capturado_em": "2026-12-25T19:15:49",
+      "sha": "077724c1a0",
+      "capturado_em": "2026-12-26T03:01:51",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-biblioteca-exercicios-detalhe-video-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalheVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01",
+        "RF-SAU-EXERCICIO-007:C04",
+        "RF-SAU-EXERCICIO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Detalhe do exercício com o vídeo da família",
+      "roteiro": "biblioteca-exercicios-detalhe-video",
+      "dados": "app com adaptadores simulados",
+      "sha": "077724c1a0",
+      "capturado_em": "2026-12-26T03:01:51",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-biblioteca-exercicios-detalhe-video-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalheVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01",
+        "RF-SAU-EXERCICIO-007:C04",
+        "RF-SAU-EXERCICIO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Detalhe do exercício com o vídeo da família",
+      "roteiro": "biblioteca-exercicios-detalhe-video",
+      "dados": "app com adaptadores simulados",
+      "sha": "077724c1a0",
+      "capturado_em": "2026-12-26T03:01:51",
       "origem": "roborazzi"
     },
     {
