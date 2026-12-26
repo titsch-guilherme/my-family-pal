@@ -37,6 +37,8 @@ fi
 echo "OK"
 
 for pkg in Packages/Core Packages/Features/*; do
+  # A feature that has only generated sources so far is not a package yet.
+  if [ ! -f "$pkg/Package.swift" ]; then echo "== $pkg: skipped, no Package.swift =="; continue; fi
   echo "== $pkg: build =="
   swift build --package-path "$pkg" 2>&1 | tail -3
   echo "== $pkg: test =="
