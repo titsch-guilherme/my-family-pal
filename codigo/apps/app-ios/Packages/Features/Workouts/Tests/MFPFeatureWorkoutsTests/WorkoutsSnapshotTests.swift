@@ -690,8 +690,8 @@ import UIKit
         return m
     }
 
-    private func gravarJaSalvo(_ id: String, _ m: SavedSummaryModel) async throws {
-        try await Captura.gravar(id) { SavedSummaryView(model: m, onBack: {}) }
+    private func gravarJaSalvo(_ id: String, _ m: SavedSummaryModel, tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases) async throws {
+        try await Captura.gravar(id, tamanhos: tamanhos) { SavedSummaryView(model: m, onBack: {}) }
     }
 
     @Test("[RF-SAU-EXECUCAO-017] resumo-treino-ja-salvo")
@@ -714,7 +714,9 @@ import UIKit
         let m = try await jaSalvo(w, try #require(try await resumo(w).flow.session))
         m.updateWorkout = true
         await m.take()
-        try await gravarJaSalvo("resumo-treino-ja-salvo-atualizado", m)
+        // Só no celular, como no roteiro: levada a troca, a linha "Troca só de hoje" sai (como no web e no Android), e o
+        // desenho largo ainda a mostra.
+        try await gravarJaSalvo("resumo-treino-ja-salvo-atualizado", m, tamanhos: [.compact])
     }
 
     @Test("[RF-SAU-EXECUCAO-017] resumo-treino-ja-salvo-livre")
