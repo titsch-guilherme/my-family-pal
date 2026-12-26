@@ -6251,6 +6251,7 @@
       "pt-BR": "Código de barras",
       "destinos": [
         "android:foods",
+        "android:recipes",
         "ios:foods",
         "web:foods",
         "web:recipes"

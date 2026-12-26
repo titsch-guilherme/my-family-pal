@@ -77,6 +77,7 @@ import kotlinx.coroutines.flow.Flow
 internal object RecipeIcons {
     val More: ImageVector by lazy { mfpStrokeIcon("RecipeMore", "M5 12h.01M12 12h.01M19 12h.01", 2.5f) }
     val Search: ImageVector by lazy { mfpStrokeIcon("RecipeSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
+    val Barcode: ImageVector by lazy { mfpStrokeIcon("RecipeBarcode", "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8") }
     val Edit: ImageVector by lazy { mfpStrokeIcon("RecipeEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
     val Leaf: ImageVector by lazy { mfpStrokeIcon("RecipeLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("RecipeTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }

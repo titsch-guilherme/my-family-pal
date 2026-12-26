@@ -7,6 +7,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.FoodUnits
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.application.DiaryUseCases
@@ -20,6 +21,7 @@ import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
+import com.myfamilypal.feature.foods.domain.FormBasis
 import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
@@ -410,7 +412,15 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
 /** RF-ALI-ALIMENTO-005, -006, -011, -016, -018: one form for create (per 100, per label serving or by ingredients) and edit. */
 @HiltViewModel
 class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges, private val createdFood: CreatedFood) : FoodsBaseViewModel(useCases, changes) {
-    data class Content(val context: FoodsContext, val foodId: String?, val initial: FoodForm, val form: FoodForm, val submitted: Boolean = false) {
+    data class Content(
+        val context: FoodsContext,
+        val foodId: String?,
+        val initial: FoodForm,
+        val form: FoodForm,
+        val submitted: Boolean = false,
+        /** Offers "Pelos ingredientes": not to the ingredient of another composite food. */
+        val byIngredients: Boolean = true,
+    ) {
         val editing get() = foodId != null
         val errors get() = if (form.composite) form.compositeErrors() else toSave.validate().errors
         val shownErrors get() = if (submitted) errors else emptyMap()
@@ -428,14 +438,26 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     val picker = FoodPicker(useCases, viewModelScope)
     private var loaded = false
     private var barcode: String? = null
-    private var forRecipe = false
+    private var ingredientFor: IngredientFor? = null
 
-    // [forRecipe]: opened by a recipe that misses this food, which gets it back when saved (RF-ALI-RECEITA-003 C05).
+    init {
+        // RF-ALI-ALIMENTO-022: the food found or registered by its barcode comes back as the ingredient to measure.
+        viewModelScope.launch {
+            createdFood.foodId(IngredientFor.CompositeFood).collect { id ->
+                val step = picker.state.value
+                if (id == null || step == null || step.foodId != null) return@collect
+                createdFood.taken(IngredientFor.CompositeFood)
+                picker.choose(id, justCreated = true)
+            }
+        }
+    }
+
+    // [ingredientFor]: opened by a recipe or a composite food that misses this one, which gets it back when saved (RF-ALI-RECEITA-003 C05).
     /** [barcode]: "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01). */
-    fun load(foodId: String?, barcode: String? = null, forRecipe: Boolean = false) {
+    fun load(foodId: String?, barcode: String? = null, ingredientFor: IngredientFor? = null) {
         if (loaded) return
         loaded = true
-        this.forRecipe = forRecipe
+        this.ingredientFor = ingredientFor
         this.barcode = barcode
         viewModelScope.launch {
             val context = when (val r = useCases.context()) {
@@ -444,8 +466,10 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
             }
             if (!context.canEdit) return@launch run { _state.value = Load.Failed(MfpError.Forbidden("adult-required")) }
             if (foodId == null) {
-                val form = FoodForm(barcode = barcode.orEmpty())
-                return@launch run { _state.value = Load.Ready(Content(context, null, form, form)) }
+                // A product nobody has is registered by its label, as an ingredient (RN-ALI-ALIMENTO-024).
+                val label = barcode != null && ingredientFor != null
+                val form = FoodForm(barcode = barcode.orEmpty(), basis = if (label) FormBasis.PerServing else FormBasis.Per100)
+                return@launch run { _state.value = Load.Ready(Content(context, null, form, form, byIngredients = ingredientFor != IngredientFor.CompositeFood)) }
             }
             when (val r = useCases.food(context, foodId)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
@@ -470,6 +494,9 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         picker.open(c.context, exclude = c.foodId)
     }
 
+    /** "Código de barras" beside the search; the form and the search stay under the reader. */
+    fun scanIngredient() = emit(FoodsEffect.Navigate(MfpRoute.IngredientBarcode(IngredientFor.CompositeFood)))
+
     fun ingredientChosen(ingredient: FoodIngredient) {
         edit { it.copy(ingredients = it.ingredients + ingredient) }
         picker.close()
@@ -482,8 +509,8 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         if (!c.canSave || c.errors.isNotEmpty()) return c.errors.keys.firstOrNull()
         run({ useCases.save(c.context, c.toSave, c.foodId) }) { id ->
             val code = barcode
-            if (forRecipe) createdFood.give(id)
-            changes.changed(if (code != null && c.foodId == null && !c.form.composite && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
+            ingredientFor?.let { createdFood.give(id, it) }
+            changes.changed(if (code != null && ingredientFor == null && c.foodId == null && !c.form.composite && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
             emit(FoodsEffect.Back)
         }
         return null
