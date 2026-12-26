@@ -90,10 +90,12 @@ fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: D
         }
         return
     }
-    val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.memberNames[entry.recordedBy] ?: entry.recordedBy
+    val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.authorName(entry.recordedBy)
+    val meal = DiaryFormat.mealName(LocalContext.current.resources, entry.meal)
+    val time = DiaryFormat.timeOf(entry.recordedAt)
     EditEntryScreen(
         entry,
-        stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(LocalContext.current.resources, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
+        if (who != null) stringResource(R.string.diary_entry_logged_by, meal, who, time) else "$meal · $time",
         editFood,
         busy,
         error,

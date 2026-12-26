@@ -85,7 +85,10 @@ data class FoodsContext(
     val memberNames: Map<String, String>,
     /** Members whose diary the user may open (all for an adult, only self for a dependent; DEC-101). */
     val members: List<FamilyMember> = emptyList(),
-)
+) {
+    /** Name of who recorded something; none once they left the family, when only their id is known (DIV-2121). */
+    fun authorName(id: String): String? = memberNames[id]?.ifEmpty { null }
+}
 
 data class NewMeasure(val kind: String, val baseAmount: Double, val name: String? = null, val measureId: String? = null)
 

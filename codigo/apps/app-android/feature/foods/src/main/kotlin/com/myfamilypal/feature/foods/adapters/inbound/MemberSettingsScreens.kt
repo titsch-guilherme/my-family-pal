@@ -199,7 +199,9 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
             targets.origin == TargetsOrigin.Suggested && goalKg != null ->
                 stringResource(R.string.targets_defined_by_percent_suggested, FoodsFormat.shortDate(last.changedAt), stringResource(R.string.goals_default_name_reach, WeightFormat.withUnit(goalKg)))
             // The prototype does not say who changed another adult's target (DIV-1722).
-            s.self || s.dependent -> stringResource(R.string.targets_last_change, FoodsFormat.shortDate(last.changedAt), s.who(last.changedBy, you))
+            s.self || s.dependent ->
+                // Only the date when who changed it left the family (DIV-2121).
+                stringResource(R.string.targets_last_change, FoodsFormat.shortDate(last.changedAt), s.who(last.changedBy, you).orEmpty()).removeSuffix(" · ")
             else -> null
         }
         if (s.self) {

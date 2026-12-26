@@ -269,10 +269,18 @@ internal object MenuFormat {
 
     /**
      * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal,
-     * target not met (by day and member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+     * target not met (by day and member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out,
+     * and so are the ones about someone who left the family (DIV-2121).
      */
     fun warningViews(res: Resources, codes: List<String>, members: List<Member>, me: String): List<WarningView> {
-        val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }
+        val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }.filter { (_, w) ->
+            val about = when (w) {
+                is MenuWarning.TargetChanged -> w.memberId
+                is MenuWarning.Low -> w.memberId
+                else -> null
+            }
+            about == null || members.any { it.memberId == about }
+        }
         val few = res.getString(R.string.menu_few_compatible_recipes)
         val out = mutableListOf<WarningView>()
         val noTargets = all.filter { it.second == MenuWarning.NoTargets }.map { it.first }

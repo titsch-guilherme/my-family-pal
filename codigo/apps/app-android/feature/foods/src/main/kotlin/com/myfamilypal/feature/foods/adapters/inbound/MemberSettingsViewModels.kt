@@ -30,8 +30,8 @@ data class MemberData<T>(val context: FoodsContext, val memberId: String, val da
     val memberName get() = member?.displayName ?: context.memberNames[memberId].orEmpty()
     val dependent get() = member?.dependent == true
 
-    /** "você" for the user, else the member's name (history and "Última alteração"). */
-    fun who(id: String, you: String) = if (id == context.memberId) you else context.memberNames[id] ?: id
+    /** "você" for the user, else the member's name (history and "Última alteração"); none when they left the family. */
+    fun who(id: String, you: String): String? = if (id == context.memberId) you else context.authorName(id)
 }
 
 /** Loads one member's data and reloads it when another screen changes it. */
