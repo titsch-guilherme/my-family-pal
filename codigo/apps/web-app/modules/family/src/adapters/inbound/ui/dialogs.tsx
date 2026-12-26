@@ -41,8 +41,8 @@ export function ConfirmDialog(props: { readonly spec: ConfirmSpec | null; readon
           <Button
             variant={danger ? 'danger' : 'primary'}
             busy={busy}
-            disabled={busy}
             onClick={async () => {
+              if (busy) return;
               setBusy(true);
               try {
                 await spec.onConfirm();
@@ -101,7 +101,7 @@ export function NameDialog(props: {
           <Button variant="text" onClick={props.onClose} disabled={busy}>
             {t.common.cancel}
           </Button>
-          <Button busy={busy} disabled={!valid || busy} onClick={() => void save()}>
+          <Button busy={busy} disabled={!valid} onClick={() => void save()}>
             {t.common.save}
           </Button>
         </>

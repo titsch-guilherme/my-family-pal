@@ -87,6 +87,12 @@
             "pausa": 800
           },
           {
+            "clicar": "Mais"
+          },
+          {
+            "pausa": 400
+          },
+          {
             "clicar": {
               "texto": "Família",
               "exato": false
@@ -1845,7 +1851,28 @@
       "criterios": [
         "RF-IDF-SENHA-001:C01",
         "RF-IDF-SENHA-003:C04"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "esperar": "Esqueci minha senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "login-senha-visivel",
@@ -1863,7 +1890,39 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher os campos e tocar no olho do campo \"Senha\"",
       "criterios": [
         "RF-IDF-SENHA-003:C05"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase de senha"
+            }
+          },
+          {
+            "clicar": "Mostrar senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "login-senha-incorretos",
@@ -1881,7 +1940,43 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar com a senha errada",
       "criterios": [
         "RF-IDF-SENHA-003:C03"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "wrong password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "E-mail ou senha incorretos."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "login-senha-bloqueio",
@@ -1899,7 +1994,42 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); errar a senha 5 vezes e tentar de novo",
       "criterios": [
         "RF-IDF-SENHA-006:C01"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "locked password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "Muitas tentativas."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "login-senha-erro-rede",
@@ -1915,7 +2045,42 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar sem conexão"
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar sem conexão",
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "offline password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "Não foi possível entrar."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta",
@@ -1934,7 +2099,52 @@
       "criterios": [
         "RF-IDF-SENHA-001:C02",
         "RF-IDF-SENHA-001:C03"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "criar-conta-sem-aceite",
@@ -1952,7 +2162,42 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher sem marcar o aceite",
       "criterios": [
         "RF-IDF-SENHA-001:C06"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta-digitando",
@@ -1970,7 +2215,51 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); digitar 7 caracteres na senha",
       "criterios": [
         "RF-IDF-SENHA-005:C05"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha f"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta-email-invalido",
@@ -1988,7 +2277,60 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar um e-mail sem formato válido",
       "criterios": [
         "RF-IDF-SENHA-001:C08"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Informe um e-mail válido."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta-senha-curta",
@@ -2008,7 +2350,60 @@
       "criterios": [
         "RF-IDF-SENHA-001:C07",
         "RF-IDF-SENHA-005:C01"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha f"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Use de 10 a 64 caracteres."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "codigo-email",
@@ -2026,7 +2421,67 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); criar a conta e digitar o código",
       "criterios": [
         "RF-IDF-SENHA-002:C01"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "codigo-email-errado",
@@ -2046,7 +2501,72 @@
       "criterios": [
         "RF-IDF-SENHA-002:C02",
         "RF-IDF-SENHA-004:C04"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "000000"
+            }
+          },
+          {
+            "clicar": "Confirmar"
+          },
+          {
+            "esperar": "Código incorreto."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "codigo-email-reenviado",
@@ -2064,7 +2584,42 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Reenviar código\"",
       "criterios": [
         "RF-IDF-SENHA-002:C04"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "unconfirmed password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "Enviamos um novo código."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "nova-senha",
@@ -2083,7 +2638,37 @@
       "criterios": [
         "RF-IDF-SENHA-004:C01",
         "RF-IDF-SENHA-004:C03"
-      ]
+      ],
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "esperar": "Criar nova senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "esqueci-senha",
@@ -2098,7 +2683,31 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Esqueci minha senha\""
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Esqueci minha senha\"",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "perfil-com-senha",
@@ -2113,10 +2722,54 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir o próprio perfil com uma conta com senha",
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir o próprio perfil com uma conta com senha, com outro administrador na família",
       "criterios": [
         "RF-IDF-SENHA-007:C01"
-      ]
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?session=with-password",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "esperar": "Trocar senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "trocar-senha",
@@ -2134,7 +2787,37 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); próprio perfil, \"Trocar senha\"",
       "criterios": [
         "RF-IDF-SENHA-007:C03"
-      ]
+      ],
+      "web": {
+        "rota": "account/change-password?session=with-password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "trocar-senha-errada",
@@ -2152,7 +2835,3569 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar a senha atual errada e salvar",
       "criterios": [
         "RF-IDF-SENHA-007:C04"
-      ]
+      ],
+      "web": {
+        "rota": "account/change-password?session=with-password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "wrong password"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Senha atual incorreta."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "aceitar-convite-carregando",
+      "tela": "AceitarConvite",
+      "estado": "carregando",
+      "rfs": [
+        "RF-IDF-CONVITE-009"
+      ],
+      "criterios": [],
+      "descricao": "Convite ainda carregando",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-fake.slow": "getInvitePreview"
+            }
+          },
+          {
+            "ir": "invite/token-pedro-0000000000000"
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir o link do convite com a leitura do convite demorando (dados simulados)"
+    },
+    {
+      "id": "aceitar-convite-outra-familia",
+      "tela": "AceitarConvite",
+      "estado": "outraFamilia",
+      "rfs": [
+        "RF-IDF-CONVITE-013"
+      ],
+      "criterios": [],
+      "descricao": "Quem abre o convite já é membro de outra família (Casa Silva)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000?persona=outrafamilia",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir o link com a conta de um membro de outra família"
+    },
+    {
+      "id": "aceitar-convite-trocar",
+      "tela": "AceitarConvite",
+      "estado": "trocarConfirmar",
+      "rfs": [
+        "RF-IDF-CONVITE-013"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de sair da família atual e aceitar",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000?persona=outrafamilia",
+        "passos": [
+          {
+            "clicar": "Sair da família atual e aceitar"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Convite com conta de outra família → Sair da família atual e aceitar"
+    },
+    {
+      "id": "aceitar-convite-trocar-unico-adulto",
+      "tela": "AceitarConvite",
+      "estado": "trocarUnicoAdulto",
+      "rfs": [
+        "RF-IDF-CONVITE-013"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação para o único adulto da outra família: ela é excluída",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000?persona=unicoadulto",
+        "passos": [
+          {
+            "clicar": "Sair da família atual e aceitar"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Convite com a conta do único adulto de outra família → Sair da família atual e aceitar"
+    },
+    {
+      "id": "aceitar-convite-saida-bloqueada",
+      "tela": "AceitarConvite",
+      "estado": "saidaBloqueada",
+      "rfs": [
+        "RF-IDF-CONVITE-013"
+      ],
+      "criterios": [],
+      "descricao": "O único administrador da outra família precisa escolher outro antes de sair",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000?persona=unicoadmin",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Convite com a conta do único administrador de outra família, que tem outro adulto"
+    },
+    {
+      "id": "aceitar-vinculo",
+      "tela": "AceitarConvite",
+      "estado": "vinculo",
+      "rfs": [
+        "RF-IDF-CONVITE-014"
+      ],
+      "criterios": [],
+      "descricao": "Convite de vínculo do dependente, sem sessão",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "invite/token-lia-00000000000000000?persona=vinculopendente"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Sair da conta e abrir o link do convite de vínculo da Lia"
+    },
+    {
+      "id": "aceitar-vinculo-conta-em-familia",
+      "tela": "AceitarConvite",
+      "estado": "vinculoContaEmFamilia",
+      "rfs": [
+        "RF-IDF-CONVITE-014"
+      ],
+      "criterios": [],
+      "descricao": "Convite de vínculo aberto com uma conta que já está em uma família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-lia-00000000000000000?persona=outrafamilia",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir o link do convite de vínculo com a conta de um membro de outra família"
+    },
+    {
+      "id": "aceitar-convite-erro-rede",
+      "tela": "AceitarConvite",
+      "estado": "erroRede",
+      "rfs": [
+        "RF-IDF-CONVITE-009"
+      ],
+      "criterios": [],
+      "descricao": "Sem conexão ao carregar o convite",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-fake.failing": "getInvitePreview"
+            }
+          },
+          {
+            "ir": "invite/token-pedro-0000000000000"
+          },
+          {
+            "pausa": 4000
+          },
+          {
+            "esperar": "Não foi possível carregar o convite"
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir o link do convite sem conexão"
+    },
+    {
+      "id": "compartilhar-convite-copiado",
+      "tela": "Compartilhar",
+      "estado": "webCopiado",
+      "rfs": [
+        "RF-IDF-CONVITE-015"
+      ],
+      "criterios": [],
+      "descricao": "Link copiado: o botão muda por 2 s e a Snackbar confirma",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Pedro"
+            }
+          },
+          {
+            "clicar": "Compartilhar convite"
+          },
+          {
+            "esperar": "Link do convite"
+          },
+          {
+            "clicar": "Copiar link"
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Só no web: Família → Adicionar membro → nome → Compartilhar convite → Copiar link"
+    },
+    {
+      "id": "compartilhar-convite-erro-copiar",
+      "tela": "Compartilhar",
+      "estado": "webErroCopiar",
+      "rfs": [
+        "RF-IDF-CONVITE-015"
+      ],
+      "criterios": [],
+      "descricao": "O navegador bloqueou a cópia: o campo ensina a copiar à mão",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Pedro"
+            }
+          },
+          {
+            "clicar": "Compartilhar convite"
+          },
+          {
+            "esperar": "Link do convite"
+          },
+          {
+            "bloquear_copia": true
+          },
+          {
+            "clicar": "Copiar link"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Só no web: o mesmo caminho, com a área de transferência bloqueada"
+    },
+    {
+      "id": "adicionar-adulto",
+      "tela": "Convite",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "descricao": "Adicionar membro com o nome de um adulto preenchido",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Pedro"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Adicionar membro → nome"
+    },
+    {
+      "id": "adicionar-membro-enviando",
+      "tela": "Convite",
+      "estado": "enviando",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "descricao": "Criando o convite: botão ocupado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Pedro"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.slow": "createInvite"
+            }
+          },
+          {
+            "clicar": "Compartilhar convite"
+          },
+          {
+            "pausa": 200
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Adicionar membro → nome → Compartilhar convite, com a resposta demorando"
+    },
+    {
+      "id": "adicionar-membro-erro",
+      "tela": "Convite",
+      "estado": "erroAdulto",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "descricao": "Falha de rede ao criar o convite",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Pedro"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.failing": "createInvite"
+            }
+          },
+          {
+            "clicar": "Compartilhar convite"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Adicionar membro → nome → Compartilhar convite, sem conexão"
+    },
+    {
+      "id": "adicionar-dependente-erro",
+      "tela": "Convite",
+      "estado": "erroMenor",
+      "rfs": [
+        "RF-IDF-MEMBRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Falha de rede ao adicionar o dependente",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Lia"
+            }
+          },
+          {
+            "marcar": "É dependente"
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.failing": "addDependent"
+            }
+          },
+          {
+            "clicar": "Adicionar à família"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Adicionar membro → nome → É dependente → Adicionar à família, sem conexão"
+    },
+    {
+      "id": "adicionar-dependente-por-membro",
+      "tela": "Convite",
+      "estado": "membro",
+      "rfs": [
+        "RF-IDF-MEMBRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Membro sem papel de administrador: só adiciona dependente",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add?persona=membro",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Theo"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Com a conta da Marina: Família → Adicionar dependente → nome"
+    },
+    {
+      "id": "criar-familia-vazio",
+      "tela": "CriarFamilia",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-FAMILIA-001"
+      ],
+      "criterios": [],
+      "descricao": "Nome apagado: botão desativado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/create?persona=nova",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome da família",
+              "valor": ""
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Criar sua família → apagar o nome"
+    },
+    {
+      "id": "criar-familia-criando",
+      "tela": "CriarFamilia",
+      "estado": "criando",
+      "rfs": [
+        "RF-IDF-FAMILIA-001"
+      ],
+      "criterios": [],
+      "descricao": "Criando a família: botão ocupado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/create?persona=nova",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-fake.slow": "createFamily"
+            }
+          },
+          {
+            "clicar": "Criar família"
+          },
+          {
+            "pausa": 200
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Criar sua família → Criar família, com a resposta demorando"
+    },
+    {
+      "id": "criar-familia-erro",
+      "tela": "CriarFamilia",
+      "estado": "erro",
+      "rfs": [
+        "RF-IDF-FAMILIA-001"
+      ],
+      "criterios": [],
+      "descricao": "Falha de rede ao criar a família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/create?persona=nova",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-fake.failing": "createFamily"
+            }
+          },
+          {
+            "clicar": "Criar família"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Criar sua família → Criar família, sem conexão"
+    },
+    {
+      "id": "criar-familia-removido",
+      "tela": "CriarFamilia",
+      "estado": "removido",
+      "rfs": [
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-001"
+      ],
+      "criterios": [],
+      "descricao": "Quem foi removido da família anterior vê o aviso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/create?persona=removida",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Entrar com uma conta que foi removida da família Casa Silva"
+    },
+    {
+      "id": "criar-familia-sair-conta",
+      "tela": "CriarFamilia",
+      "estado": "sairConta",
+      "rfs": [
+        "RF-IDF-AUTH-008"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de sair da conta, sem família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/create?persona=nova",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Criar sua família → Sair da conta"
+    },
+    {
+      "id": "dependente-criado",
+      "tela": "Dependente",
+      "estado": "criado",
+      "rfs": [
+        "RF-IDF-MEMBRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Perfil da dependente recém-adicionada, com a Snackbar",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Lia"
+            }
+          },
+          {
+            "marcar": "É dependente"
+          },
+          {
+            "clicar": "Adicionar à família"
+          },
+          {
+            "pausa": 500
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Adicionar membro → Lia → É dependente → Adicionar à família"
+    },
+    {
+      "id": "dependente-vinculo-pendente",
+      "tela": "Dependente",
+      "estado": "vinculoPendente",
+      "rfs": [
+        "RF-IDF-CONVITE-014"
+      ],
+      "criterios": [],
+      "descricao": "Convite de vínculo em aberto",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1?persona=vinculopendente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Perfil da Lia com o convite de vínculo em aberto"
+    },
+    {
+      "id": "dependente-vinculada",
+      "tela": "Dependente",
+      "estado": "vinculada",
+      "rfs": [
+        "RF-IDF-MEMBRO-003"
+      ],
+      "criterios": [],
+      "descricao": "Conta Google vinculada: desvincular e converter",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1?persona=vinculada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Perfil da Lia com a conta vinculada"
+    },
+    {
+      "id": "dependente-cancelar-vinculo",
+      "tela": "Dependente",
+      "estado": "confirmarCancelarVinculo",
+      "rfs": [
+        "RF-IDF-CONVITE-014"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de cancelar o convite de vínculo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1?persona=vinculopendente",
+        "passos": [
+          {
+            "clicar": "Cancelar convite de vínculo"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Perfil da Lia com o convite em aberto → Cancelar convite de vínculo"
+    },
+    {
+      "id": "dependente-desvincular",
+      "tela": "Dependente",
+      "estado": "confirmarDesvincular",
+      "rfs": [
+        "RF-IDF-MEMBRO-003"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de desvincular a conta",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1?persona=vinculada",
+        "passos": [
+          {
+            "clicar": "Desvincular"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Perfil da Lia com a conta vinculada → Desvincular"
+    },
+    {
+      "id": "dependente-converter",
+      "tela": "Dependente",
+      "estado": "confirmarConverter",
+      "rfs": [
+        "RF-IDF-MEMBRO-007"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de converter em perfil adulto",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1?persona=vinculada",
+        "passos": [
+          {
+            "clicar": "Converter em perfil adulto"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Perfil da Lia com a conta vinculada → Converter em perfil adulto"
+    },
+    {
+      "id": "dependente-remover",
+      "tela": "Dependente",
+      "estado": "confirmarRemover",
+      "rfs": [
+        "RF-IDF-FAMILIA-007"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de remover a dependente e excluir o perfil",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1",
+        "passos": [
+          {
+            "clicar": "Remover da família"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Perfil da Lia → Remover da família"
+    },
+    {
+      "id": "dependente-editar-nome",
+      "tela": "Dependente",
+      "estado": "editarNome",
+      "rfs": [
+        "RF-IDF-MEMBRO-009"
+      ],
+      "criterios": [],
+      "descricao": "Diálogo de editar o nome da dependente",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-lia1",
+        "passos": [
+          {
+            "clicar": "Editar nome"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Perfil da Lia → Editar nome"
+    },
+    {
+      "id": "familia-membro",
+      "tela": "Familia",
+      "estado": "membro",
+      "rfs": [
+        "RF-IDF-FAMILIA-002"
+      ],
+      "criterios": [],
+      "descricao": "Lista da família vista por quem não é administrador",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family?persona=membro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Aba Família com a conta da Marina"
+    },
+    {
+      "id": "familia-apos-compartilhar",
+      "tela": "Familia",
+      "estado": "aposCompartilhar",
+      "rfs": [
+        "RF-IDF-CONVITE-003"
+      ],
+      "criterios": [],
+      "descricao": "Volta do compartilhamento: Pedro pendente e a Snackbar",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/add",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Pedro"
+            }
+          },
+          {
+            "clicar": "Compartilhar convite"
+          },
+          {
+            "esperar": "Link do convite"
+          },
+          {
+            "clicar": "Fechar"
+          },
+          {
+            "pausa": 500
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Adicionar membro → compartilhar o convite → fechar"
+    },
+    {
+      "id": "familia-proprio-perfil",
+      "tela": "FamiliaAdaptativa",
+      "estado": "guilherme",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "criterios": [],
+      "descricao": "Lista-detalhe com o próprio perfil aberto",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-guilherme",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Família em tela larga → Guilherme (você)",
+      "design_por_tamanho": {
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "guilherme",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
+    },
+    {
+      "id": "familia-detalhe-um-painel",
+      "tela": "FamiliaAdaptativa",
+      "estado": "&pane=detail",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "criterios": [],
+      "descricao": "Tela média: o perfil da Marina ocupa o painel inteiro (`marina` + `pane=detail`)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "tamanhos": [
+          "medium"
+        ]
+      },
+      "como_chegar": "Família em tela média → Marina",
+      "design_por_tamanho": {
+        "medium": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "marina"
+        }
+      }
+    },
+    {
+      "id": "login-com-familia",
+      "tela": "Login",
+      "estado": "comFamilia",
+      "rfs": [
+        "RF-IDF-AUTH-005"
+      ],
+      "criterios": [],
+      "descricao": "Login de quem já tem família: a mesma tela, que leva ao Início",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "auth/sign-in?returnTo=/home"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o app sem sessão, com uma conta que já tem família"
+    },
+    {
+      "id": "login-entrando",
+      "tela": "Login",
+      "estado": "carregando",
+      "rfs": [
+        "RF-IDF-AUTH-002"
+      ],
+      "criterios": [],
+      "descricao": "Entrando: o botão espera o Google",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": "Continuar com Google"
+          },
+          {
+            "pausa": 200
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Login → Continuar com Google"
+    },
+    {
+      "id": "login-erro",
+      "tela": "Login",
+      "estado": "erro",
+      "rfs": [
+        "RF-IDF-AUTH-007"
+      ],
+      "criterios": [],
+      "descricao": "Falha de login: a mensagem e o botão para tentar de novo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "auth/sign-in?error=failed"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Login com falha do provedor ou da rede"
+    },
+    {
+      "id": "login-sessao-terminou",
+      "tela": "Login",
+      "estado": "sessao",
+      "rfs": [
+        "RF-IDF-AUTH-006"
+      ],
+      "criterios": [],
+      "descricao": "A sessão terminou: aviso informativo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "auth/sign-in?error=expired"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir o app com a sessão encerrada pelo servidor"
+    },
+    {
+      "id": "login-dev-restrito",
+      "tela": "Login",
+      "estado": "devRestrito",
+      "rfs": [
+        "RF-IDF-AUTH-009"
+      ],
+      "criterios": [],
+      "descricao": "Conta não convidada para o ambiente de desenvolvimento",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "auth/sign-in?error=restricted"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Login em dev com uma conta fora da lista"
+    },
+    {
+      "id": "membro-administrador",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeAdmin",
+      "rfs": [
+        "RF-IDF-FAMILIA-005"
+      ],
+      "criterios": [],
+      "descricao": "Administrador vê outro administrador",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Marina, já administradora"
+    },
+    {
+      "id": "perfil-proprio-admin",
+      "tela": "PerfilAdulto",
+      "estado": "proprioAdmin",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "criterios": [],
+      "descricao": "Próprio perfil de administrador, com outro na família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tornar a Marina administradora e abrir o próprio perfil"
+    },
+    {
+      "id": "perfil-proprio-unico-adulto",
+      "tela": "PerfilAdulto",
+      "estado": "proprioUnicoAdulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "criterios": [],
+      "descricao": "Próprio perfil do único adulto da família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Remover da família"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Remover da família",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 500
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Remover a Marina e abrir o próprio perfil"
+    },
+    {
+      "id": "perfil-proprio-membro",
+      "tela": "PerfilAdulto",
+      "estado": "proprioMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "criterios": [],
+      "descricao": "Próprio perfil de quem não é administrador",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?persona=membro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Seu perfil com a conta da Marina"
+    },
+    {
+      "id": "rebaixar-admin",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarRebaixar",
+      "rfs": [
+        "RF-IDF-FAMILIA-005"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de remover o papel de administrador",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Remover papel de administrador"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Marina administradora → Remover papel de administrador"
+    },
+    {
+      "id": "sair-familia",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarSair",
+      "rfs": [
+        "RF-IDF-FAMILIA-008"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de sair da família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?persona=membro",
+        "passos": [
+          {
+            "clicar": "Sair da família"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Seu perfil com a conta da Marina → Sair da família"
+    },
+    {
+      "id": "sair-familia-bloqueado",
+      "tela": "PerfilAdulto",
+      "estado": "sairBloqueado",
+      "rfs": [
+        "RF-IDF-FAMILIA-008"
+      ],
+      "criterios": [],
+      "descricao": "O único administrador precisa escolher outro antes de sair",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-guilherme",
+        "passos": [
+          {
+            "clicar": "Sair da família"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Seu perfil → Sair da família"
+    },
+    {
+      "id": "sair-familia-unico-adulto",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarSairUnico",
+      "rfs": [
+        "RF-IDF-FAMILIA-008"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de sair para o único adulto: a família é excluída",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Remover da família"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Remover da família",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": "Sair da família"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Remover a Marina → Seu perfil → Sair da família"
+    },
+    {
+      "id": "excluir-conta-unico-adulto",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirContaUnico",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação de excluir a conta do único adulto: a família deixa de existir",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Remover da família"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Remover da família",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Remover a Marina → Seu perfil → Excluir conta"
+    },
+    {
+      "id": "editar-proprio-nome",
+      "tela": "PerfilAdulto",
+      "estado": "editarNome",
+      "rfs": [
+        "RF-IDF-MEMBRO-009"
+      ],
+      "criterios": [],
+      "descricao": "Diálogo de editar o próprio nome",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": "Editar nome"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Seu perfil → Editar nome"
+    },
+    {
+      "id": "termos-nova-versao",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/terms?terms=old",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Entrar com uma conta que aceitou uma versão anterior dos termos"
+    },
+    {
+      "id": "termos-recusou",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "descricao": "Não aceitou: a conta não é criada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "account/terms",
+        "passos": [
+          {
+            "clicar": "Não aceito"
+          },
+          {
+            "pausa": 400
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Primeiro acesso → Não aceito"
+    },
+    {
+      "id": "login-senha-preenchido",
+      "tela": "LoginComSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "descricao": "E-mail e senha preenchidos",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher os campos",
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "login-senha-entrando",
+      "tela": "LoginComSenha",
+      "estado": "entrando",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "descricao": "Entrando com e-mail e senha",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Entrar com e-mail\" com a rede lenta",
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "login-senha-nao-confirmada",
+      "tela": "LoginComSenha",
+      "estado": "naoConfirmada",
+      "rfs": [
+        "RF-IDF-SENHA-002",
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "descricao": "Conta que não confirmou o e-mail, antes de receber um novo código",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher com uma conta que não confirmou o e-mail",
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "unconfirmed password"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "login-senha-criada",
+      "tela": "LoginComSenha",
+      "estado": "senhaCriada",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "descricao": "Senha criada, e a entrada automática não funcionou",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); criar a nova senha pelo código e perder a conexão ao entrar",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "esperar": "Criar nova senha"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "offline password"
+            }
+          },
+          {
+            "clicar": "Salvar nova senha"
+          },
+          {
+            "esperar": "Senha criada."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "login-senha-dev-restrito",
+      "tela": "LoginComSenha",
+      "estado": "devRestrito",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "descricao": "Ambiente de desenvolvimento, e-mail não convidado",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); só em dev: entrar com um e-mail fora da lista de convidados",
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "stranger password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "login-senha-convite",
+      "tela": "LoginComSenha",
+      "estado": "convite",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "descricao": "Entrada a partir do convite",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir um link de convite sem sessão e tocar em \"Entrar com e-mail e aceitar\"",
+      "web": {
+        "rota": "invite/token-pedro-0000000000000?session=password",
+        "passos": [
+          {
+            "clicar": "Entrar com e-mail e aceitar"
+          },
+          {
+            "esperar": "Entre para aceitar o convite"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "aceitar-convite-com-senha",
+      "tela": "AceitarConvite",
+      "estado": "validoComSenha",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "descricao": "Convite válido, sem sessão, com o login por e-mail e senha ligado",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir um link de convite sem sessão",
+      "web": {
+        "rota": "invite/token-pedro-0000000000000?session=password",
+        "passos": [
+          {
+            "esperar": "Entrar com e-mail e aceitar"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "criar-conta-vazio",
+      "tela": "CriarConta",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "descricao": "Campos vazios ao tocar em \"Criar conta\"",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); marcar o aceite e tocar em \"Criar conta\" sem preencher",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": ""
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Informe seu nome"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "criar-conta-criando",
+      "tela": "CriarConta",
+      "estado": "criando",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "descricao": "Criando a conta",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Criar conta\" com a rede lenta",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "criar-conta-senha-igual-email",
+      "tela": "CriarConta",
+      "estado": "senhaIgualEmail",
+      "rfs": [
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [],
+      "descricao": "Senha igual ao e-mail",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); usar o e-mail como senha",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Escolha uma senha diferente do seu e-mail."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "criar-conta-senha-comum",
+      "tela": "CriarConta",
+      "estado": "senhaComum",
+      "rfs": [
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [],
+      "descricao": "Senha muito comum",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); usar uma senha da lista de senhas comuns, com pelo menos 10 caracteres",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "common password"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Essa senha é muito comum."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "criar-conta-limite",
+      "tela": "CriarConta",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "descricao": "Limite de códigos por e-mail",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); pedir códigos para o mesmo e-mail até o limite",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "limit@example.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Muitas tentativas."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "criar-conta-erro-rede",
+      "tela": "CriarConta",
+      "estado": "erroRede",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "descricao": "Falha de rede ao criar a conta",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Criar conta\" sem conexão",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "offline@example.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "criar-conta-dev-restrito",
+      "tela": "CriarConta",
+      "estado": "devRestrito",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "descricao": "Ambiente de desenvolvimento, e-mail não convidado",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); só em dev: criar a conta com um e-mail fora da lista de convidados",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "stranger@example.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "codigo-email-padrao",
+      "tela": "CodigoEmail",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "descricao": "Código recém-enviado, com a espera para reenviar",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); criar a conta",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "codigo-email-confirmando",
+      "tela": "CodigoEmail",
+      "estado": "confirmando",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "descricao": "Confirmando o e-mail",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); digitar o código e tocar em \"Confirmar\" com a rede lenta",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": "Confirmar"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "codigo-email-senha-nao-confere",
+      "tela": "CodigoEmail",
+      "estado": "senhaNaoConfere",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "descricao": "Código digitado numa conta criada antes com outra senha",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); repetir o cadastro de um e-mail ainda não confirmado, com outra senha, e digitar o código",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "wrong password"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "codigo-email-vencido",
+      "tela": "CodigoEmail",
+      "estado": "codigoVencido",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "descricao": "Código vencido",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar o código depois de 24 horas",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "111111"
+            }
+          },
+          {
+            "clicar": "Confirmar"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "codigo-email-limite",
+      "tela": "CodigoEmail",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "descricao": "Muitas tentativas com o código",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); errar o código até o limite",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "222222"
+            }
+          },
+          {
+            "clicar": "Confirmar"
+          },
+          {
+            "esperar": "Muitas tentativas."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "nova-senha-comum",
+      "tela": "CodigoEmail",
+      "estado": "novaSenhaComum",
+      "rfs": [
+        "RF-IDF-SENHA-004",
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [],
+      "descricao": "Nova senha muito comum",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Esqueci minha senha\", código certo e uma senha da lista de senhas comuns",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "esperar": "Criar nova senha"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "common password"
+            }
+          },
+          {
+            "clicar": "Salvar nova senha"
+          },
+          {
+            "esperar": "Essa senha é muito comum."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "nova-senha-salvando",
+      "tela": "CodigoEmail",
+      "estado": "salvandoSenha",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "descricao": "Salvando a nova senha",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Salvar nova senha\" com a rede lenta",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "esperar": "Criar nova senha"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": "Salvar nova senha"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "esqueci-senha-enviando",
+      "tela": "EsqueciSenha",
+      "estado": "enviando",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "descricao": "Enviando o código",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Enviar código\" com a rede lenta",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "esqueci-senha-email-invalido",
+      "tela": "EsqueciSenha",
+      "estado": "emailInvalido",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "descricao": "E-mail em formato inválido",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar um e-mail sem formato válido",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "esperar": "Informe um e-mail válido."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "esqueci-senha-limite",
+      "tela": "EsqueciSenha",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "descricao": "Limite de códigos por e-mail",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); pedir códigos para o mesmo e-mail até o limite",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "limit@example.com"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "esperar": "Muitas tentativas."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "esqueci-senha-erro-rede",
+      "tela": "EsqueciSenha",
+      "estado": "erroRede",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "descricao": "Falha de rede ao pedir o código",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Enviar código\" sem conexão",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "offline@example.com"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "esqueci-senha-apos-confirmar",
+      "tela": "EsqueciSenha",
+      "estado": "aposConfirmar",
+      "rfs": [
+        "RF-IDF-SENHA-002",
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "descricao": "E-mail confirmado, mas a senha do cadastro não entrou",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); confirmar o e-mail de uma conta criada antes com outra senha",
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "wrong password"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "clicar": "Confirmar"
+          },
+          {
+            "esperar": "Esqueci minha senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "trocar-senha-salvando",
+      "tela": "TrocarSenha",
+      "estado": "salvando",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "descricao": "Salvando a senha nova",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Salvar\" com a rede lenta",
+      "web": {
+        "rota": "account/change-password?session=with-password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "trocar-senha-curta",
+      "tela": "TrocarSenha",
+      "estado": "senhaCurta",
+      "rfs": [
+        "RF-IDF-SENHA-005",
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "descricao": "Nova senha fora do tamanho",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar uma nova senha com menos de 10 caracteres",
+      "web": {
+        "rota": "account/change-password?session=with-password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "minha f"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Use de 10 a 64 caracteres."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "trocar-senha-comum",
+      "tela": "TrocarSenha",
+      "estado": "senhaComum",
+      "rfs": [
+        "RF-IDF-SENHA-005",
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "descricao": "Nova senha muito comum",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar uma nova senha da lista de senhas comuns",
+      "web": {
+        "rota": "account/change-password?session=with-password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "common password"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Essa senha é muito comum."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "trocar-senha-limite",
+      "tela": "TrocarSenha",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-006",
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "descricao": "Muitas tentativas com a senha atual",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); errar a senha atual até o bloqueio",
+      "web": {
+        "rota": "account/change-password?session=with-password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "locked password"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Muitas tentativas."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
+    },
+    {
+      "id": "perfil-senha-trocada",
+      "tela": "PerfilAdulto",
+      "estado": "senhaTrocada",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-007:C03"
+      ],
+      "descricao": "De volta ao perfil, com o aviso da senha trocada",
+      "plataformas": [
+        "web"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); próprio perfil, \"Trocar senha\", senhas válidas e \"Salvar\"",
+      "web": {
+        "rota": "account/change-password?session=with-password&account=family",
+        "passos": [
+          {
+            "clicar": "Voltar"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Marina"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": "Trocar senha"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nova senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Senha trocada."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     }
   ]
 }

@@ -21,7 +21,7 @@ function Where() {
   );
 }
 
-export async function renderAccount(path: string, state: FakeAccountState = createFakeAccountState(), gateway: Partial<AccountGateway> = {}) {
+export async function renderAccount(path: string | { readonly pathname: string; readonly state?: unknown }, state: FakeAccountState = createFakeAccountState(), gateway: Partial<AccountGateway> = {}) {
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
   await runtime.session.initialize();
@@ -32,6 +32,7 @@ export async function renderAccount(path: string, state: FakeAccountState = crea
           <Routes>
             <Route path="/home" element={<Where />} />
             <Route path="/family/*" element={<Where />} />
+            <Route path="/auth/*" element={<Where />} />
             <Route path="*" element={<StandaloneModuleRoutes module={accountModule} />} />
           </Routes>
         </MemoryRouter>

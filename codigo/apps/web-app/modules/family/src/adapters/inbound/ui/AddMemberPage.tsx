@@ -80,7 +80,7 @@ function AddMemberForm({ viewer }: { readonly viewer: Viewer }) {
       }}
       dock={
         <ActionDock role="group" aria-label={t.common.mainAction}>
-          <Button type="submit" form="add-member-form" size="lg" disabled={!isValidName(name) || busy} busy={busy} icon={!dependent && !busy ? <ShareIcon /> : undefined}>
+          <Button type="submit" form="add-member-form" size="lg" disabled={!isValidName(name)} busy={busy} icon={!dependent && !busy ? <ShareIcon /> : undefined}>
             {busy ? t.add.submitting : dependent ? t.add.submitDependent : t.add.submitAdult}
           </Button>
         </ActionDock>

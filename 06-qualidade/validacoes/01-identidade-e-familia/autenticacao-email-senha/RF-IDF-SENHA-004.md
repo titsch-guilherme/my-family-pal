@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app, servico-identidade-familia, infra]
 rf: RF-IDF-SENHA-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-SENHA-004 Esqueci minha senha
@@ -48,24 +48,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Pedir o código | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
-| C01 Pedir o código | web |  |  |  |  |  |
+| C01 Pedir o código | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C01 Pedir o código | and |  |  |  |  |  |
 | C01 Pedir o código | ios |  |  |  |  |  |
 | C02 Resposta igual exista ou não a conta | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C02 Resposta igual exista ou não a conta | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
-| C02 Resposta igual exista ou não a conta | web |  |  |  |  |  |
+| C02 Resposta igual exista ou não a conta | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C02 Resposta igual exista ou não a conta | and |  |  |  |  |  |
 | C02 Resposta igual exista ou não a conta | ios |  |  |  |  |  |
 | C03 Definir a nova senha | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
-| C03 Definir a nova senha | web |  |  |  |  |  |
+| C03 Definir a nova senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C03 Definir a nova senha | and |  |  |  |  |  |
 | C03 Definir a nova senha | ios |  |  |  |  |  |
 | C04 Código errado ou vencido | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
-| C04 Código errado ou vencido | web |  |  |  |  |  |
+| C04 Código errado ou vencido | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C04 Código errado ou vencido | and |  |  |  |  |  |
 | C04 Código errado ou vencido | ios |  |  |  |  |  |
 | C05 Conta bloqueada por tentativas | infra |  |  |  |  |  |
+| C05 Conta bloqueada por tentativas | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
 | C06 Conta ainda não confirmada | infra |  |  |  |  |  |
+| C06 Conta ainda não confirmada | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
 
 ## 2. Execuções
 
@@ -74,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
+| E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 
 ## 3. RNF verificados junto
 
@@ -96,6 +99,7 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- **Apps:** as telas novas do login com e-mail e senha ainda não existem no Android, no iPhone nem no web. As linhas dos apps ficam vazias até a implementação.
+- **Apps:** as telas do login com e-mail e senha existem no web desde 2026-12-26. No Android e no iPhone ainda não: as linhas deles ficam vazias até a implementação.
+- As provas novas do web são de tela, com a rede simulada. Falta a jornada E2E em dev, que só pode rodar depois do merge.
 - C05 e C06 são comportamento do Cognito, a conferir em dev: sem prova.
 - C01 e C04 têm prova no serviço além da que a tabela pede, que é só dos apps.
