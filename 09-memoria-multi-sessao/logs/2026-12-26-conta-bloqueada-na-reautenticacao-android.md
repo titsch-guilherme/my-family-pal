@@ -10,3 +10,4 @@ atualizado: 2026-12-26
 - Na reautenticação, a recusa por bloqueio não diz de qual conta é. O app trata como falha e mantém a sessão e os dados locais.
 - Se a conta bloqueada for a atual, o próximo pedido a um serviço responde `account-blocked` e a tela aparece como antes.
 - Depende do PR 827 (mesmo arquivo) e da rodada r36 do 01, que muda `RN-IDF-AUTH-013` e `FL-IDF-AUTH-06`.
+- Rodada r36 aprovada pelo coordenador em 2026-12-26 05:23 UTC, pela delegação do Guilherme. **A revisar pelo Guilherme.**
