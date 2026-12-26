@@ -8,6 +8,6 @@ atualizado: 2026-12-26
 # 2026-12-26: Tocar de novo depois de uma resposta perdida, no Android
 
 - O defeito da DIV-2155 (iPhone) também existia no Android (DIV-2099): cada toque mandava outra `Idempotency-Key`, e o serviço criava outro item igual.
-- `CreationKeys` (`core/networking`) guarda a chave do pedido sem resposta. O mesmo comando com o mesmo corpo vai de novo com ela, até ter resposta ou até um comando que possa desfazer o que foi criado (excluir, por exemplo). Vale para treino, exercício da família, cópia, plano novo, objetivo, registro e avaliação corporal.
+- `CreationKeys` (`core/networking`) guarda a chave do pedido sem resposta. O mesmo comando com o mesmo corpo vai de novo com ela, até ter resposta ou até um comando que possa desfazer ou mudar o que foi criado (excluir ou editar, por exemplo). Vale para treino, exercício da família, cópia, plano novo, objetivo, registro e avaliação corporal.
 - Acrescentar exercícios a um treino ou um dia ao plano regrava a lista inteira, e a chave não resolve. O app confere antes se a tentativa anterior já entrou.
 - Continua aberto: criar com outro corpo depois de uma resposta perdida (a pessoa mudou o nome, por exemplo) cria outro item.
