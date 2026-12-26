@@ -45,6 +45,9 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
 
     private var started = false
 
+    override val asked: String? get() = _memberId.value
+    override val hasSelector: Boolean get() = true
+
     fun start(memberId: String?) {
         // Back on the screen (from an assessment, a goal or another section): read again, what changed there shows here.
         if (started) return refresh()
@@ -88,6 +91,7 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         _tab.value = GoalStatus.Active
         _create.value = null
         _edit.value = null
+        readAgainIfUnknown()
     }
 
     fun selectTab(status: GoalStatus) {
