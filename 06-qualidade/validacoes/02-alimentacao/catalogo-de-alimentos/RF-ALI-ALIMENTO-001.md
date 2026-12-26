@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-ALI-ALIMENTO-001 Buscar alimento por nome
@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` | E5 |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E5 |
 | Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` | E6 |
-| Tela | `alimentacao/Alimentos` | `93d74113a7a1614b` | E6 |
+| Tela | `alimentacao/Alimentos` | `fa94ae5e082c454e` | E8 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E5 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E5 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E5 |
@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-24 | `525285d88` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402 (merge da main com o PR 315); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E6 | 2026-12-25 | `84f99b281` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402 (merge da main de 2026-12-25, cenário C04 e tela AdicionarAlimento novos); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E7 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
+| E8 | 2026-12-26 | `db93f1f03` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#802: command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
 
 ## 3. RNF verificados junto
 
@@ -105,6 +106,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04 | — | E5 |
 | V2 | 2026-12-24 | só ios: Cenário `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` b903ba2a→086954ea; Tela `alimentacao/AdicionarAlimento` e9bbd91c→abb8ffcd; Tela `alimentacao/Alimentos` 91b890bb→93d74113 | C01, C02, C03, C04 | — | E6 |
 | V3 | 2026-12-25 | só ali, and, web: Cenário `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` falta em ali, and, web; Tela `alimentacao/AdicionarAlimento` falta em and, web; Tela `alimentacao/Alimentos` falta em and, web | — | C01: o cenário e as telas mudaram na main (r25, DEC-1710), não neste PR, que só mexe no iPhone, e Android e web revalidam nas próprias frentes do fechamento; C02: o cenário e as telas mudaram na main (r25, DEC-1710), não neste PR, que só mexe no iPhone, e Android e web revalidam nas próprias frentes do fechamento; C03: o cenário e as telas mudaram na main (r25, DEC-1710), não neste PR, que só mexe no iPhone, e Android e web revalidam nas próprias frentes do fechamento; C04: o cenário e as telas mudaram na main (r25, DEC-1710), não neste PR, que só mexe no iPhone, e Android e web revalidam nas próprias frentes do fechamento | E6 |
+| V4 | 2026-12-26 | Tela `alimentacao/Alimentos` 93d74113→fa94ae5e | — | C01: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C04: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF | E8 |
 
 ## 5. Critérios retirados
 

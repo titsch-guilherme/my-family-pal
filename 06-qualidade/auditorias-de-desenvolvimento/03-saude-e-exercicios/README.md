@@ -2,7 +2,7 @@
 id: AUD-DEV-03-saude-e-exercicios
 status: gerado
 deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/03-saude-e-exercicios, 11-especificacoes/03-saude-e-exercicios]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Auditoria de desenvolvimento — 03-saude-e-exercicios
@@ -11,6 +11,7 @@ Gerado por `auditoria_dev.py auditar 03-saude-e-exercicios` (não edite à mão)
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
+| 2026-12-26 | `a8d4e96351` | 0/58 | 216/261 | 1246 | [2026-12-26-auditoria-dev.html](2026-12-26-auditoria-dev.html) |
 | 2026-12-25 | `bba72bb55a` | 0/58 | 216/261 | 1242 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
 | 2026-12-24 | `e78e94d5b` | 0/58 | 216/261 | 1242 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 | 2026-12-23 | `cd82560ed` | 0/56 | 207/235 | 1220 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |

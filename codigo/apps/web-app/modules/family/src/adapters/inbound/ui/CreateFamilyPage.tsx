@@ -4,6 +4,7 @@
 import { Avatar, Banner, BrandLogo, Button, Dialog, EmptyState, EntryScreen, Field, ProgressBar } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
+import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -18,6 +19,11 @@ export function CreateFamilyPage() {
   const session = useSessionProvider();
   const navigate = useNavigate();
   const left = leftFamilyName(useQueryClient(), context.data);
+  // Whoever left the family, or was removed from it, lands here: nothing of it stays in this browser (ADR-0038).
+  // Going straight to another family by an invite is in AcceptInvitePage.
+  useEffect(() => {
+    if (left) forgetFamilyStorage();
+  }, [left]);
   const [name, setName] = useState<string | null>(null);
   const create = useAction(useCases.createFamily, (created, client) => enterFamily(client, created, normalizeName(name ?? '')));
   const [signingOut, setSigningOut] = useState(false);
