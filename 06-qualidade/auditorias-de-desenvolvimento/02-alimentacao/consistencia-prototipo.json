@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "db93f1f03c",
-  "base": "db93f1f03c293aa73322c94dd8459e26342b0cb2",
-  "gerado_em": "2026-12-26T01:37:23",
+  "sha": "144879a3f",
+  "base": "b26d4d81745d5c05859897d6ca22941ecbdbbb25",
+  "gerado_em": "2026-12-26T17:05:58",
   "telas": {
     "AdicionarAlimento": {
       "hash": "ebcc17faa91ec410",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Alimentos": {
-      "hash": "21200a80203327b1",
+      "hash": "8722728034e1b22d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -209,7 +209,7 @@
       "mudou": {}
     },
     "Receitas": {
-      "hash": "9ba637d8bd10799d",
+      "hash": "be6c14cc3c93e2ca",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -297,7 +297,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 8,
-    "celulas": 472,
+    "celulas": 508,
     "telas_mudadas": 0,
     "bloqueios": 1,
     "conferir": 0,

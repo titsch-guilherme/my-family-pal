@@ -38,7 +38,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 
 # Sem receitas, a lista diz isso e oferece criar a primeira (RECEITA-001 C03).
 - extendedWaitUntil:

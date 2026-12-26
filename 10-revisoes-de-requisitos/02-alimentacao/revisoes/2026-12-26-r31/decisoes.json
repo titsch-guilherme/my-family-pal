@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-26-r31",
+  "gerado_em": "2026-12-26T17:04:56",
+  "exportado_em": "2026-12-26T17:10:09Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Buscar ingrediente por código de barras\" em 2026-12-26 17:10 UTC (\"aprovado\"). Arquivo montado pela thread a partir dessa aprovação, com os sete itens para decidir da rodada.",
+  "itens": {
+    "RF:RF-ALI-ALIMENTO-022": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "79f84b6f08f9deb3",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-022",
+      "titulo": "Escolher o ingrediente do alimento composto pelo código de barras"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "50dbd0e959379a46",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "RF:RF-ALI-RECEITA-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "75af964eb9a7c41d",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-013",
+      "titulo": "Escolher o ingrediente pelo código de barras"
+    },
+    "CT:RF-ALI-ALIMENTO-022": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d92e324f81ce5422",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-022 · casos de teste",
+      "titulo": "Escolher o ingrediente do alimento composto pelo código de barras"
+    },
+    "CT:RF-ALI-RECEITA-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b5ea80b2d3c054e3",
+      "tipo": "CT",
+      "id": "RF-ALI-RECEITA-013 · casos de teste",
+      "titulo": "Escolher o ingrediente pelo código de barras"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b4e5ba6466b9112",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c4ede84a65059aa",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    }
+  }
+}

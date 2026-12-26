@@ -37,7 +37,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Alimentos"
 # Enquanto a lista carrega, "Ler código de barras" é um filtro; sem alimento da família, é um botão em outro lugar.
 - extendedWaitUntil:

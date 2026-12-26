@@ -197,7 +197,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Família"
     timeout: 30000
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 - extendedWaitUntil:
     visible: "Rui \\(você\\)"
     timeout: 30000
@@ -463,7 +465,9 @@ onFlowComplete:
     visible: "Família"
     timeout: 30000
 - assertVisible: "Início"
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 - extendedWaitUntil:
     visible: "Leo \\(você\\)"
     timeout: 30000
