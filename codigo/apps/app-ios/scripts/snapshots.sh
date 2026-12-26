@@ -65,7 +65,7 @@ for PACOTE in ${MFP_SNAPSHOT_PACKAGES:-Family Account Workouts Goals}; do
     [ -d "$BUNDLE" ] && RESULTADOS+=("$BUNDLE")
     continue
   fi
-  ESQUEMA="MFPFeature$PACOTE""
+  ESQUEMA="MFPFeature$PACOTE"
   # With more than one library product (the feature and its Fakes, ADR-0051) SwiftPM puts the test action only in the
   # "<package>-Package" scheme; with a single product, in the package scheme itself.
   XCESQUEMA=$ESQUEMA
