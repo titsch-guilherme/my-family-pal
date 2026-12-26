@@ -98,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `e58a3fcd4` | Local Linux (nuvem): Vitest (web-app: workouts 316, shell 150, ui-web 119, web-navigation 60), teclado 16 e capturas no Chromium | passou | [PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441), com a main de 2026-12-24 |
 | E3 | 2026-12-26 | `6fb0b01a5` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 849](https://github.com/titsch-guilherme/my-family-pal/pull/849); app-ios: Core 133, Workouts 275, Goals 105, capturas do 03 94, Core no simulador 32 (em `30b13336e`, mesmo código do app), e o teste do cartão no app inteiro |
 | E4 | 2026-12-26 | `6fb0b01a5` | CI ci-web-app (Vitest) | passou | [run 51921964648](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51921964648), no PR 849, que não muda o web |
+| E5 | 2026-12-26 | `c264e6cc60` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 849](https://github.com/titsch-guilherme/my-family-pal/pull/849), depois da revisão (o cartão entra por um `ViewModifier`); app-ios: Core 133, Workouts 275, Goals 105, capturas do 03 94, Core no simulador 32 e o cartão no app inteiro |
 
 ## 3. RNF verificados junto
 
