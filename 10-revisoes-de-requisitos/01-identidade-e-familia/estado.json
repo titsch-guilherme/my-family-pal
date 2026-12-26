@@ -4927,6 +4927,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo Termos aprovado (novaVersao); junção com os textos que entraram na main",
+          "divergencias": [
+            "DIV-2191"
+          ],
+          "hash": "cb19660583b47c8b",
+          "hash_anterior": "5afaa83e7f9483a7",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo Termos aprovado (novaVersao); junção com os textos que entraram na main); DIV-2191"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: correção mecânica, vale o requisito aprovado",
           "divergencias": [
             "DIV-2193"
@@ -4950,6 +4964,20 @@
           "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
         },
         {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem os protótipos das telas de senha aprovados; junção com os textos que entraram na main",
+          "divergencias": [
+            "DIV-2193"
+          ],
+          "hash": "3db67d58816ba50c",
+          "hash_anterior": "cb19660583b47c8b",
+          "feedback": "correção mecânica (DEC-054: valem os protótipos das telas de senha aprovados; junção com os textos que entraram na main); DIV-2193"
+        },
+        {
           "rodada": "2026-12-26-r37",
           "data": "2026-12-26",
           "revisor": "Guilherme",
@@ -4970,6 +4998,20 @@
           "hash": "78a8de807385220e",
           "hash_anterior": "f6fc94d517ef212b",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-IDF-AUTH-010 C05, rodada 2026-12-26-r37); mostrar e ocultar a senha também no perfil da família no web); DIV-2194"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem os textos aprovados na r37; junção com os textos que entraram na main",
+          "divergencias": [
+            "DIV-2194"
+          ],
+          "hash": "7c2b8e25fa9b21b5",
+          "hash_anterior": "78a8de807385220e",
+          "feedback": "correção mecânica (DEC-054: valem os textos aprovados na r37; junção com os textos que entraram na main); DIV-2194"
         }
       ],
       "decisao": "aprovado",
@@ -4977,7 +5019,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "78a8de807385220e"
+      "hash": "7c2b8e25fa9b21b5"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

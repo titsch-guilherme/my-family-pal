@@ -2194,6 +2194,69 @@
       "jornada": "25-porcoes-do-alimento-composto"
     },
     {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C03",
+      "titulo": "Código não encontrado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C03",
+      "titulo": "Código não encontrado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C03",
+      "titulo": "Código não encontrado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C04",
+      "titulo": "Desistir do código",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C04",
+      "titulo": "Desistir do código",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-022",
+      "cenario": "C04",
+      "titulo": "Desistir do código",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-ALI-RECEITA-001",
       "cenario": "C01",
       "titulo": "Lista com filtro",
@@ -2829,6 +2892,69 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "18-ingrediente-flexivel"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C03",
+      "titulo": "Código não encontrado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C03",
+      "titulo": "Código não encontrado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C03",
+      "titulo": "Código não encontrado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C05",
+      "titulo": "Desistir do código",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C05",
+      "titulo": "Desistir do código",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-013",
+      "cenario": "C05",
+      "titulo": "Desistir do código",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-001",
