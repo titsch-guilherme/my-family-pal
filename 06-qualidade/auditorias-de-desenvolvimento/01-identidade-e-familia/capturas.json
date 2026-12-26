@@ -4905,6 +4905,234 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-termos-nova-versao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-nova-versao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-nova-versao-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-nova-versao-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-nova-versao-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-nova-versao-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "novaVersao",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Quem já tem conta aceita a versão nova dos termos",
+      "roteiro": "termos-nova-versao",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-recusou-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-recusou-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-recusou-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-recusou-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-recusou-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-recusou-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Termos",
+      "estado": "recusou",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Não aceitou: a conta não é criada",
+      "roteiro": "termos-recusou",
+      "dados": "app com adaptadores simulados",
+      "sha": "91ac699cce",
+      "capturado_em": "2026-12-26T12:47:52",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "ios-aceitar-convite-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
