@@ -748,6 +748,50 @@
       "jornada": "07-execucao-guiada"
     },
     {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C09",
+      "titulo": "Trocar com séries já feitas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C09",
+      "titulo": "Trocar com séries já feitas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C09",
+      "titulo": "Trocar com séries já feitas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C11",
+      "titulo": "Voltar ao exercício trocado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C11",
+      "titulo": "Voltar ao exercício trocado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C11",
+      "titulo": "Voltar ao exercício trocado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-006",
       "cenario": "C01",
       "titulo": "Nota do exercício",
@@ -1196,6 +1240,28 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "15-treino-salvo-e-libras"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-014",
+      "cenario": "C03",
+      "titulo": "A escolha vale em todos os aparelhos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-014",
+      "cenario": "C03",
+      "titulo": "A escolha vale em todos os aparelhos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-014",
+      "cenario": "C03",
+      "titulo": "A escolha vale em todos os aparelhos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "17-som-do-fim-do-descanso"
     },
     {
       "rf": "RF-SAU-EXECUCAO-015",
