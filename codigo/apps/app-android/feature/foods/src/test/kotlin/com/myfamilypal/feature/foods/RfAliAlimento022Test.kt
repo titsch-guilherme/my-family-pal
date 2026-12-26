@@ -1,11 +1,14 @@
 package com.myfamilypal.feature.foods
 
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.adapters.inbound.CameraAccess
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsNotice
+import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import kotlinx.coroutines.delay
 import kotlin.test.Test
@@ -154,6 +157,34 @@ class RfAliAlimento022Test : FoodsScreenTest() {
         s.exists("Digitar o código")
         assertEquals(null, s.world.createdFood.foodId(COMPOSITE).value)
         assertEquals(0, s.world.navigator.backs)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-022) C04 Desistir do código - quem volta e abre Digitar o código de novo não é levado pela resposta anterior`() {
+        var fails = false
+        val s = FoodsScreens(compose, FoodsWorld { service ->
+            object : FoodsGateway by service {
+                override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup> {
+                    delay(1_000)
+                    return if (fails) MfpResult.Failure(MfpError.Network()) else service.lookupFoodByBarcode(familyId, barcode)
+                }
+            }
+        })
+        val vm = s.barcode(COMPOSITE)
+        listOf(false, true).forEach { late ->
+            fails = late
+            s.click("Digitar o código")
+            s.type("Código de barras", YOGURT_CODE)
+            s.click("Buscar")
+            s.tap("Voltar")
+            s.click("Digitar o código")
+            s.idle(2_000)
+            assertEquals("", s.valueOf("Código de barras"))
+            assertEquals(null, vm.error.value)
+            assertEquals(null, s.world.createdFood.foodId(COMPOSITE).value)
+            assertEquals(0, s.world.navigator.backs)
+            s.tap("Voltar")
+        }
     }
 
     @Test

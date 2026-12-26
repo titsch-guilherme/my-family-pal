@@ -45,6 +45,9 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
     private val _state = MutableStateFlow<Load<State>>(Load.Loading)
     val state: StateFlow<Load<State>> = _state.asStateFlow()
 
+    /** Counts the steps opened: an answer asked in an earlier one is late. */
+    private var step = 0
+
     init {
         load()
     }
@@ -65,11 +68,13 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
     private fun update(f: (State) -> State) = _state.update { s -> if (s is Load.Ready) Load.Ready(f(s.value)) else s }
 
     fun openScanner() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Camera) }
     }
 
     override fun typeCode() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Typing()) }
     }
@@ -98,9 +103,10 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
 
     private fun lookup(code: String) {
         val s = current() ?: return
-        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }) { r ->
-            // "Voltar" before the answer: the step it belongs to is gone.
-            if (current()?.scan?.let { it::class } != s.scan::class) return@run
+        val asked = step
+        // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again.
+        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }, handled = { step != asked }) { r ->
+            if (step != asked) return@run
             val foodId = r.foodId
             update { if (foodId != null) it.copy(found = foodId) else it.copy(scan = Scan.NotFound(code, r.canCreate)) }
         }
