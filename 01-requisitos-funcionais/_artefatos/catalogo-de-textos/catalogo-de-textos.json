@@ -958,7 +958,6 @@
       "destinos": [
         "android:workouts",
         "android:family",
-        "android:workouts",
         "ios:family",
         "web:family",
         "web:workouts"
