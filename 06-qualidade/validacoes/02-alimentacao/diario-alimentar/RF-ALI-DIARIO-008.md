@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Editar a quantidade | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Editar a quantidade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Editar a quantidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Editar a quantidade | ios | unidade (quem saiu da família) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/WhoLeftTheFamilyTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Editar a quantidade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Mover para outra refeição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Mover para outra refeição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
@@ -84,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `34865fcf` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#737; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-25 | `9d4cfc0b` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#761; separador de milhar digitado (DEC-2011); foods 247, recipes 68, menu 124, teclado 16 |
 | E5 | 2026-12-25 | `60b4d4cd` | dev (Playwright, web-app publicado) | passou | Jornada web `03-diario-alimentar`, com "1.500" na quantidade: grava 1.500 g e 1.335 kcal (DEC-2011); suíte E2E do módulo, 25 de 25 |
+| E6 | 2026-12-26 | `166246efa` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem saiu da família não aparece pelo id no iPhone (DIV-2121); Foods 204 testes |
 
 ## 3. RNF verificados junto
 

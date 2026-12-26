@@ -60,6 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Detalhes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-003.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Detalhes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento003Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Detalhes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento003Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Detalhes | ios | unidade (quem saiu da família) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/WhoLeftTheFamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C01 Detalhes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-003.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Dependente com conta vinculada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-003.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento003Test.kt` | Local (JVM, Gradle) | E2 | passou |
@@ -74,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-26 | `166246efa` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem saiu da família não aparece pelo id no iPhone (DIV-2121); Foods 204 testes |
 
 ## 3. RNF verificados junto
 
