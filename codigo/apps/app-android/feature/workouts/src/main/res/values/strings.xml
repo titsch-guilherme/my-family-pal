@@ -142,6 +142,7 @@
     <string name="exercises_delete_body">It will be removed from %1$s workouts. Logged sessions are kept.</string>
     <string name="exercises_delete_body_one">It will be removed from %1$s workout. Logged sessions are kept.</string>
     <string name="exercises_delete_body_unused">It isn\'t in any workout.</string>
+    <string name="exercises_delete_only_exercise">“%1$s” is the only exercise in a workout. Edit or delete that workout first.</string>
     <string name="exercises_log_type_countdown">Time, counting down</string>
     <string name="exercises_log_type_stopwatch">Time, with a stopwatch</string>
     <string name="exercises_log_type_distance">Distance and time (stopwatch)</string>

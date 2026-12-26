@@ -2171,14 +2171,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4676a530b5f4d9a4"
+        },
+        {
+          "rodada": "2026-12-26-r40",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1611cf3fa6848c78"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r07",
-      "data": "2026-12-12",
+      "rodada": "2026-12-26-r40",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4676a530b5f4d9a4"
+      "hash": "1611cf3fa6848c78"
     },
     "RF:RF-SAU-EXERCICIO-005": {
       "tipo": "RF",
@@ -2227,11 +2235,11 @@
       "id": "CAP-SAU-EXERCICIO",
       "titulo": "exercicios",
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r35",
-      "data": "2026-12-24",
+      "rodada": "2026-12-26-r40",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6b6ab75174be76c6",
+      "hash": "7b62b5d33568686e",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -2296,6 +2304,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6b6ab75174be76c6"
+        },
+        {
+          "rodada": "2026-12-26-r40",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7b62b5d33568686e"
         }
       ]
     },
@@ -5188,14 +5204,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "67934d5ba09065f4"
+        },
+        {
+          "rodada": "2026-12-26-r40",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "21b9be8577e42d00"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-26-r40",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "67934d5ba09065f4"
+      "hash": "21b9be8577e42d00"
     },
     "CT:RF-SAU-EXERCICIO-005": {
       "tipo": "CT",
@@ -7416,7 +7440,15 @@
       "rodada": "2026-12-26-r40",
       "gerada_em": "2026-12-26T08:17:34",
       "itens": 214,
-      "registrada_em": null
+      "registrada_em": "2026-12-26T08:38:19",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-26T08:38:19",
+        "confirmado_por": "Guilherme, mensagem no projeto, 2026-12-26 13:26 UTC (R40 aprovado)"
+      }
     }
   ],
   "auditorias": [
