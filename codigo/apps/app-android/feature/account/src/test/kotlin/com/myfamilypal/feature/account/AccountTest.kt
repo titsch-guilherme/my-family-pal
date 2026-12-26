@@ -9,6 +9,7 @@ import com.myfamilypal.core.config.LegalPage
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.StoredFamily
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.account.adapters.inbound.AccountBaseViewModel
@@ -34,6 +35,7 @@ import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.core.common.MfpResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -184,6 +186,52 @@ class AccountTest {
         assertEquals(AccountNav(MfpRoute.FamilyMember("m-guilherme")), navs.single())
     }
 
+    private class Stored(var member: String?, var family: Boolean = member != null) : StoredFamily {
+        override suspend fun exists() = family
+        override suspend fun remember(mayOpen: Boolean) {
+            family = mayOpen
+        }
+        override suspend fun ownProfileId(): String? = member
+        override suspend fun forget() {
+            family = false
+            member = null
+        }
+    }
+
+    private fun TestScope.offlineProfile(error: MfpError, stored: String?): Pair<ProfileViewModel, List<AccountNav>> {
+        val gateway = FakeAccountGateway().apply { failNext = error }
+        val vm = ProfileViewModel(AccountUseCases(gateway), FakeSessionProvider(), Stored(stored))
+        val navs = navs(vm)
+        advanceUntilIdle()
+        return vm to navs
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) sem conexão, abre o perfil guardado do membro (DIV-2166)`() = runTest(main.dispatcher) {
+        val (vm, navs) = offlineProfile(MfpError.Network(), stored = "m-guilherme")
+        assertEquals(AccountNav(MfpRoute.FamilyMember("m-guilherme")), navs.single())
+        assertEquals(ProfileViewModel.State.Loading, vm.state.value)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) sem perfil guardado, ou se o serviço falhou, mostra o erro (DIV-2166)`() = runTest(main.dispatcher) {
+        for ((error, stored) in listOf(MfpError.Network() to null, MfpError.Unknown() to "m-guilherme")) {
+            val (vm, navs) = offlineProfile(error, stored)
+            assertEquals(ProfileViewModel.State.Failed, vm.state.value)
+            assertEquals(emptyList(), navs)
+        }
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) a leitura da conta sem família apaga o perfil guardado (DIV-2166)`() = runTest(main.dispatcher) {
+        for ((context, kept) in listOf(noFamily to null, null to null, noFamily.copy(memberId = "m-1") to "m-1")) {
+            val stored = Stored("m-1")
+            ProfileViewModel(AccountUseCases(FakeAccountGateway(context)), FakeSessionProvider(), stored)
+            advanceUntilIdle()
+            assertEquals(kept, stored.member)
+        }
+    }
+
     @Test
     fun `(RF-IDF-AUTH-008) C01 sair encerra a sessão e volta à introdução`() = runTest(main.dispatcher) {
         val session = FakeSessionProvider()
@@ -290,6 +338,70 @@ class AccountTest {
         assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(null))
         assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(noFamily))
         assertEquals(StartDestination.CreateFamily, AccountRules.startDestination(noFamily.copy(termsAcceptedVersion = CURRENT_TERMS_VERSION)))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) sem conexão, com a família guardada, o app abre no Início (DIV-2210)`() = runTest(main.dispatcher) {
+        // The family is enough: the own profile may never have opened here.
+        val vm = AccountStartViewModel(AccountUseCases(FakeAccountGateway().apply { failNext = MfpError.Network() }), Stored(member = null, family = true))
+        val navs = navs(vm)
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), navs.single())
+        assertFalse(vm.failed.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) sem nada guardado, ou com outra falha, o app não abre no Início (DIV-2210)`() = runTest(main.dispatcher) {
+        for ((error, family) in listOf(MfpError.Network() to false, MfpError.Unknown() to true, MfpError.Forbidden("account-blocked") to true)) {
+            val vm = AccountStartViewModel(AccountUseCases(FakeAccountGateway().apply { failNext = error }), Stored(member = null, family = family))
+            val navs = navs(vm)
+            advanceUntilIdle()
+            assertTrue(vm.failed.value, "$error")
+            assertEquals(emptyList(), navs)
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) conta sem família apaga o que estava guardado e vai para criar a família (DIV-2210)`() = runTest(main.dispatcher) {
+        val stored = Stored("m-1")
+        val vm = AccountStartViewModel(AccountUseCases(FakeAccountGateway(noFamily.copy(termsAcceptedVersion = CURRENT_TERMS_VERSION))), stored)
+        val navs = navs(vm)
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
+        assertFalse(stored.exists())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) a leitura da conta com família fica marcada, na abertura e na tela da conta (DIV-2210)`() = runTest(main.dispatcher) {
+        val opened = Stored(member = null)
+        AccountStartViewModel(AccountUseCases(FakeAccountGateway()), opened)
+        val profile = Stored(member = null)
+        ProfileViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), profile)
+        advanceUntilIdle()
+        assertTrue(opened.exists())
+        assertTrue(profile.exists())
+        assertNull(opened.ownProfileId())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 com termos novos por aceitar, abrir sem conexão não pula o aceite (DIV-2210)`() = runTest(main.dispatcher) {
+        val stored = Stored("m-guilherme")
+        val outdated = AccountContext("u-guilherme", "Guilherme Silva", "Família de Guilherme", "m-guilherme", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = "terms-0.2+privacy-0.2")
+        val gateway = FakeAccountGateway(outdated)
+        AccountStartViewModel(AccountUseCases(gateway), stored)
+        advanceUntilIdle()
+        assertFalse(stored.exists())
+        // Only the mark leaves, and the account screen, which reads the same account, does not put it back.
+        assertEquals("m-guilherme", stored.ownProfileId())
+        ProfileViewModel(AccountUseCases(gateway), FakeSessionProvider(), stored)
+        advanceUntilIdle()
+        assertFalse(stored.exists())
+        gateway.failNext = MfpError.Network()
+        val offline = AccountStartViewModel(AccountUseCases(gateway), stored)
+        val navs = navs(offline)
+        advanceUntilIdle()
+        assertTrue(offline.failed.value)
+        assertEquals(emptyList(), navs)
     }
 
     @Test

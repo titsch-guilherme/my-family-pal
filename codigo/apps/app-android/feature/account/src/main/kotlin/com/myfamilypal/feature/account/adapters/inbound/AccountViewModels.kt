@@ -8,12 +8,15 @@ import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.NoTestSignIn
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.NewAccount
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.StoredFamily
 import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.domain.AccountContext
+import com.myfamilypal.feature.account.domain.AccountRules
 import com.myfamilypal.feature.account.domain.StartDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -109,7 +112,10 @@ class BlockedAccountViewModel @Inject constructor(private val session: SessionPr
 
 /** Destination after login (RF-IDF-AUTH-005): terms, create family or home. */
 @HiltViewModel
-class AccountStartViewModel @Inject constructor(private val useCases: AccountUseCases) : AccountBaseViewModel() {
+class AccountStartViewModel @Inject constructor(
+    private val useCases: AccountUseCases,
+    private val stored: StoredFamily = StoredFamily.None,
+) : AccountBaseViewModel() {
     private val _failed = MutableStateFlow(false)
     val failed: StateFlow<Boolean> = _failed.asStateFlow()
 
@@ -121,15 +127,24 @@ class AccountStartViewModel @Inject constructor(private val useCases: AccountUse
         _failed.value = false
         viewModelScope.launch {
             when (val r = useCases.start()) {
-                is MfpResult.Failure -> _failed.value = true
-                is MfpResult.Success -> go(
+                // FL-IDF-AUTH-02 E2: without a connection the app opens with what is stored (DIV-2210).
+                is MfpResult.Failure -> if (r.error is MfpError.Network && stored.exists()) go(MfpRoute.Home, reset = true) else _failed.value = true
+                is MfpResult.Success -> {
                     when (r.value) {
-                        StartDestination.Terms -> MfpRoute.AccountTerms
-                        StartDestination.CreateFamily -> MfpRoute.FamilyCreate
-                        StartDestination.Home -> MfpRoute.Home
-                    },
-                    reset = true,
-                )
+                        // Opening offline would skip the new terms (RF-IDF-AUTH-011 C03).
+                        StartDestination.Terms -> stored.remember(mayOpen = false)
+                        StartDestination.CreateFamily -> stored.forget()
+                        StartDestination.Home -> stored.remember(mayOpen = true)
+                    }
+                    go(
+                        when (r.value) {
+                            StartDestination.Terms -> MfpRoute.AccountTerms
+                            StartDestination.CreateFamily -> MfpRoute.FamilyCreate
+                            StartDestination.Home -> MfpRoute.Home
+                        },
+                        reset = true,
+                    )
+                }
             }
         }
     }
@@ -183,7 +198,11 @@ class TermsViewModel @Inject constructor(
 
 /** Account profile (RF-IDF-AUTH-008 and -010). With a family, the profile is the member one (family module). */
 @HiltViewModel
-class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases, private val session: SessionProvider) : AccountBaseViewModel() {
+class ProfileViewModel @Inject constructor(
+    private val useCases: AccountUseCases,
+    private val session: SessionProvider,
+    private val stored: StoredFamily = StoredFamily.None,
+) : AccountBaseViewModel() {
     /** E-mail of the Google account (ID token), shown on the profile without family. */
     val email: String? get() = session.session.value?.email
 
@@ -209,9 +228,15 @@ class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases
     fun refresh() {
         viewModelScope.launch {
             when (val r = useCases.gateway.getMyContext()) {
-                is MfpResult.Failure -> _state.value = State.Failed
+                is MfpResult.Failure -> {
+                    // RF-APP-DADOS-003: without a connection, the stored profile opens with the time of its data (DIV-2166).
+                    val memberId = if (r.error is MfpError.Network) stored.ownProfileId() else null
+                    if (memberId != null) go(MfpRoute.FamilyMember(memberId), reset = false) else _state.value = State.Failed
+                }
                 is MfpResult.Success -> {
                     val context = r.value
+                    if (context?.memberId == null) stored.forget()
+                    else stored.remember(mayOpen = AccountRules.startDestination(context) == StartDestination.Home)
                     when {
                         context == null -> go(MfpRoute.AccountTerms, reset = true)
                         context.memberId != null -> go(MfpRoute.FamilyMember(context.memberId), reset = false)
