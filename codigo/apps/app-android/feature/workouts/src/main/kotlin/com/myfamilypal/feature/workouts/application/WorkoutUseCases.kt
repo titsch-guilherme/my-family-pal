@@ -161,7 +161,11 @@ class WorkoutUseCases(
     suspend fun move(workoutId: String, exerciseId: String, up: Boolean) = edit(workoutId) { Workouts.move(it, exerciseId, up) }
 
     /** Dragging: the exercise, or its whole superset, goes to the place of another block (RF-SAU-TREINO-012 C01). */
-    suspend fun moveBlock(workoutId: String, from: Int, to: Int) = edit(workoutId) { Workouts.moveBlock(it, from, to) }
+    suspend fun moveBlock(workoutId: String, exerciseId: String, targetId: String) = edit(workoutId) { list ->
+        val from = list.indexOfFirst { it.id == exerciseId }
+        val to = list.indexOfFirst { it.id == targetId }
+        if (from < 0 || to < 0) null else Workouts.moveBlock(list, from, to)
+    }
 
     suspend fun superset(workoutId: String, exerciseId: String, withAbove: Boolean) = edit(workoutId) { Workouts.makeSuperset(it, exerciseId, withAbove) }
 

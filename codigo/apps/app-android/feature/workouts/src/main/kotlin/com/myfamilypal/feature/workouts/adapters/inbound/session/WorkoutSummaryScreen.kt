@@ -189,7 +189,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                 val navigator = LocalMfpNavigator.current
                 MfpButton(stringResource(R.string.common_done), navigator::back, if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp), large = true)
             } else {
-                MfpIconButton(SessionGlyphs.Trash, stringResource(R.string.summary_discard_workout), vm::askDiscard, style = MfpIconButtonStyle.Outline, large = true)
+                MfpIconButton(SessionGlyphs.Trash, stringResource(R.string.summary_discard_workout), vm::askDiscard, enabled = !ui.busy && ui.saved == null, style = MfpIconButtonStyle.Outline, large = true)
                 MfpButton(
                     stringResource(R.string.summary_save),
                     vm::askSave,

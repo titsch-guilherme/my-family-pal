@@ -2,6 +2,7 @@ package com.myfamilypal.feature.workouts.adapters.inbound
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpDestinationMember
@@ -35,6 +36,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -172,6 +175,37 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
 
     private val ui get() = (_state.value as? Load.Ready)?.value
 
+    /**
+     * One change at a time, in the order they were made (DIV-2160): each one reads the workout or the plan, changes it and
+     * saves it whole, so two at once lose one of them, and one held by the gateway's limit would land over the next.
+     */
+    private val writes = Mutex()
+
+    /** Changes being sent or waiting for their turn. */
+    private var sending = 0
+
+    /** A read was left out because a change was on its way: whoever ends last reads again. */
+    private var behind = false
+
+    /** Moves on when the days on the service stop being the ones a queued move was dragged over. */
+    private var daysChanged = 0
+
+    private suspend fun <T> inTurn(block: suspend () -> T): T {
+        sending++
+        try {
+            return writes.withLock { block() }
+        } finally {
+            sending--
+            if (sending == 0 && behind) viewModelScope.launch { refresh() }
+        }
+    }
+
+    /** A change of the days of the plan: see [daysChanged]. */
+    private suspend fun <T> planInTurn(block: suspend () -> MfpResult<T>): MfpResult<T> = inTurn { block().also { if (it is MfpResult.Success) daysChanged++ } }
+
+    /** With another change on its way, what was read or saved is already old, and would undo on screen what comes next. */
+    private fun waitsForAnother(): Boolean = (sending > 0).also { if (it) behind = true }
+
     /** Without a member, the one chosen in another section of Saúde (RN-APP-NAV-008), then the last one shown here. */
     fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
@@ -190,7 +224,10 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun refresh(keepView: Boolean = true) {
         val before = ui
         val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
-        when (val r = workouts.overview(memberId)) {
+        val r = workouts.overview(memberId)
+        if (keepView && waitsForAnother()) return
+        behind = false
+        when (r) {
             is MfpResult.Success -> {
                 // A read can take seconds while the projection catches up with a command (ADR-0078). What the person
                 // opened meanwhile (a workout, a day) stays: the E2E journey Android 03/06 against dev lost that tap.
@@ -208,10 +245,12 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
      * A read that never catches up in about 10 s is shown as it is.
      */
     private suspend fun showUpdated(updated: Workout) {
+        if (waitsForAnother()) return
         edit { it.copy(overview = it.overview.reordered(updated.id, updated.exercises)) }
         for (wait in SETTLE_WAITS) {
             delay(wait)
             val r = workouts.overview(memberId)
+            if (waitsForAnother()) return
             if (r is MfpResult.Success && r.value.workouts.firstOrNull { it.id == updated.id }?.exercises == updated.exercises) {
                 val previous = ui?.takeIf { it.overview.member.id == r.value.member.id }
                 if (previous != null) _state.value = Load.Ready(previous.with(r.value))
@@ -297,7 +336,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun deleteWorkout() {
         val o = ui?.overlay as? PlanOverlay.DeleteWorkout ?: return
         viewModelScope.launch {
-            if (workouts.delete(o.workoutId) is MfpResult.Success) {
+            if (planInTurn { workouts.delete(o.workoutId) } is MfpResult.Success) {
                 edit { it.copy(overlay = null, dayPosition = it.overview.nextPosition, workoutId = null, dayTab = false) }
                 refresh()
             }
@@ -376,7 +415,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val name = s.overview.days.getOrNull(position)?.workout?.name ?: return
         edit { it.copy(overlay = null) }
         viewModelScope.launch {
-            when (val r = workouts.removeFromPlan(s.overview.member.id, position)) {
+            when (val r = planInTurn { workouts.removeFromPlan(s.overview.member.id, position) }) {
                 is MfpResult.Success -> {
                     refresh(keepView = false)
                     notices.send(PlanNotice.RemovedFromPlan(name))
@@ -406,7 +445,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val s = ui ?: return
         edit { it.copy(overlay = null) }
         viewModelScope.launch {
-            if (block(s) is MfpResult.Failure) return@launch notices.send(PlanNotice.NotSaved)
+            if (planInTurn { block(s) } is MfpResult.Failure) return@launch notices.send(PlanNotice.NotSaved)
             refresh(keepView = false)
             if (notice != null) notices.send(notice)
         }
@@ -424,7 +463,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun copyFrom(planId: String) {
         val s = ui ?: return
         viewModelScope.launch {
-            if (workouts.copy(CopyScope.Plan, planId, s.overview.member.id) is MfpResult.Success) {
+            if (planInTurn { workouts.copy(CopyScope.Plan, planId, s.overview.member.id) } is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 refresh(keepView = false)
             }
@@ -480,7 +519,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val rest = parseRest(o.rest) ?: e.restSeconds
         editSetsOverlay { it.copy(saving = true) }
         viewModelScope.launch {
-            val r = workouts.updateSets(day.id, e.id, sets, rest)
+            val r = inTurn { workouts.updateSets(day.id, e.id, sets, rest) }
             if (r is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 showUpdated(r.value)
@@ -515,7 +554,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun undoRemove() {
         val (workoutId, exercise, index) = undo ?: return
         undo = null
-        viewModelScope.launch { if (workouts.restore(workoutId, exercise, index) is MfpResult.Success) refresh() }
+        viewModelScope.launch { if (inTurn { workouts.restore(workoutId, exercise, index) } is MfpResult.Success) refresh() }
     }
 
     fun openSwap(exerciseId: String) {
@@ -543,23 +582,27 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun moveExerciseTo(from: Int, to: Int) {
         val day = ui?.day ?: return
         edit { it.copy(overview = it.overview.reordered(day.id, Workouts.moveBlock(day.exercises, from, to))) }
-        saveOrder { workouts.moveBlock(day.id, from, to) }
+        // By the exercises, not by their places: a change still on its way may move the places before this one is sent.
+        val (moved, target) = (day.exercises.getOrNull(from) ?: return) to (day.exercises.getOrNull(to) ?: return)
+        saveOrder { workouts.moveBlock(day.id, moved.id, target.id) }
     }
 
     /** The new order is already on screen: one that was not saved goes back to what the service has, and says so. */
     private fun saveOrder(block: suspend () -> MfpResult<*>) {
         viewModelScope.launch {
-            if (block() is MfpResult.Failure) notices.trySend(PlanNotice.NotSaved)
+            if (inTurn(block) is MfpResult.Failure) notices.trySend(PlanNotice.NotSaved)
             refresh()
         }
     }
 
     private fun change(block: suspend (Workout) -> MfpResult<Workout>) {
-        val day = ui?.day ?: return
+        val s = ui ?: return
+        val day = s.day ?: return
         viewModelScope.launch {
-            val r = block(day)
+            val r = inTurn { block(day) }
             if (r is MfpResult.Success) {
-                edit { it.copy(overlay = null) }
+                // What was opened while this one waited stays open.
+                edit { if (it.overlay == s.overlay) it.copy(overlay = null) else it }
                 showUpdated(r.value)
             }
         }
@@ -576,7 +619,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** "Adicionar folga": a rest at the end of the cycle (RF-SAU-TREINO-010). */
     fun addRest() {
         val s = ui ?: return
-        viewModelScope.launch { if (workouts.addRest(s.overview.member.id) is MfpResult.Success) refresh() }
+        viewModelScope.launch { if (inTurn { workouts.addRest(s.overview.member.id) } is MfpResult.Success) refresh() }
     }
 
     /** A day of the structure dragged to another position (RF-SAU-TREINO-010 C07); the open detail follows its workout. */
@@ -588,7 +631,12 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             // The day the person had chosen goes with its workout.
             if (moved.followsNext) moved else moved.copy(dayPosition = moved.overview.days.firstOrNull { it.workout?.id == shown }?.position ?: moved.dayPosition)
         }
-        saveOrder { workouts.movePlanDay(s.overview.member.id, from, to) }
+        val over = daysChanged
+        saveOrder {
+            // The days have no id: over an order that was not saved, or days that changed, these places are of other days.
+            val r = if (over == daysChanged) workouts.movePlanDay(s.overview.member.id, from, to) else MfpResult.Failure(MfpError.Conflict())
+            r.also { if (it is MfpResult.Failure) daysChanged++ }
+        }
     }
 
     fun openWeekly() = edit { s ->
@@ -614,7 +662,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
 
     private fun changePlan(block: suspend () -> MfpResult<WorkoutPlan>) {
         viewModelScope.launch {
-            if (block() is MfpResult.Success) {
+            if (planInTurn(block) is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 refresh(keepView = false)
             }

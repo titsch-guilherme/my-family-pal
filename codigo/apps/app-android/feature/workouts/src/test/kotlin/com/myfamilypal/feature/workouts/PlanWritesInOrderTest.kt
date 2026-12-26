@@ -1,0 +1,138 @@
+package com.myfamilypal.feature.workouts
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.workouts.adapters.inbound.Load
+import com.myfamilypal.feature.workouts.adapters.inbound.PlanOverlay
+import com.myfamilypal.feature.workouts.adapters.inbound.PlanUi
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
+import com.myfamilypal.feature.workouts.application.WorkoutUseCases
+import com.myfamilypal.feature.workouts.domain.Plans
+import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutPlan
+import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import com.myfamilypal.feature.workouts.domain.Workouts
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+/**
+ * DIV-2160: two quick changes of the plan go one after the other. The first one may wait seconds (the gateway refused it
+ * and it goes again, DIV-2125), and landing after the second it would take the second away.
+ */
+class PlanWritesInOrderTest {
+    @get:Rule val main = MainDispatcherRule()
+
+    private val world = HealthWorld()
+
+    /** The first save waits for its answer, which is a refusal when it completes with false; the others are answered at once. */
+    private val first = CompletableDeferred<Boolean>()
+    private var sent = 0
+    private val service = object : WorkoutRepository by world.store.workoutRepository {
+        private suspend fun <T> answer(save: suspend () -> MfpResult<T>): MfpResult<T> =
+            if (++sent == 1 && !first.await()) MfpResult.Failure(MfpError.Network()) else save()
+        override suspend fun save(workout: Workout) = answer { world.store.workoutRepository.save(workout) }
+        override suspend fun savePlan(plan: WorkoutPlan) = answer { world.store.workoutRepository.savePlan(plan) }
+    }
+    private val vm = WorkoutsPlanViewModel(
+        WorkoutUseCases(service, world.store.exercises, world.store.healthMembers, world.store.sessionProbe, world.store.clock) { "id" },
+        world.exercises,
+    )
+
+    private fun TestScope.opened(): PlanUi {
+        vm.load()
+        advanceUntilIdle()
+        vm.openWorkout(PULL1)
+        return shown()
+    }
+    private fun shown() = (vm.state.value as Load.Ready).value
+    private fun ids(w: Workout?) = w!!.exercises.map { it.id }
+    private fun days() = shown().overview.days.map { it.workout?.id }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C01 Arrastar duas vezes seguidas, com a primeira demorando, guarda as duas`() = runTest(main.dispatcher) {
+        val before = opened().day!!.exercises
+        vm.moveExerciseTo(0, 1)
+        vm.moveExerciseTo(2, 3)
+        advanceUntilIdle()
+        assertEquals(1, sent, "the second waits for the first")
+        val both = Workouts.moveBlock(Workouts.moveBlock(before, 0, 1), 2, 3).map { it.id }
+        assertEquals(both, ids(shown().day), "both are on screen meanwhile")
+
+        first.complete(true)
+        advanceUntilIdle()
+
+        assertEquals(2, sent)
+        assertEquals(both, ids(world.workout(PULL1)))
+        assertEquals(both, ids(shown().day))
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C01 Arrastar depois de remover, move o exercicio arrastado`() = runTest(main.dispatcher) {
+        val before = opened().day!!.exercises
+        vm.remove(before[0].id)
+        vm.moveExerciseTo(2, 3)
+        first.complete(true)
+        advanceUntilIdle()
+        val expected = (listOf(before[1], before[3], before[2]) + before.drop(4)).map { it.id }
+        assertEquals(expected, ids(world.workout(PULL1)))
+        assertEquals(expected, ids(shown().day))
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C01 Arrastar, a primeira ordem recusada nao leva a segunda`() = runTest(main.dispatcher) {
+        val before = opened().day!!.exercises
+        vm.moveExerciseTo(0, 1)
+        vm.moveExerciseTo(2, 3)
+        first.complete(false)
+        advanceUntilIdle()
+        val second = Workouts.moveBlock(before, 2, 3).map { it.id }
+        assertEquals(second to second, ids(world.workout(PULL1)) to ids(shown().day))
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-010) C07 Arrastar dois dias seguidos, com o primeiro demorando, guarda os dois`() = runTest(main.dispatcher) {
+        opened()
+        val plan = world.store.plans.getValue(GUILHERME)
+        vm.moveDay(0, 1)
+        vm.moveDay(1, 2)
+        first.complete(true)
+        advanceUntilIdle()
+        val both = Plans.moveDay(Plans.moveDay(plan, 0, 1), 1, 2).cycle
+        assertEquals(both, world.store.plans.getValue(GUILHERME).cycle)
+        assertEquals(both, days())
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-010) C07 Um dia arrastado sobre uma ordem recusada nao move outro dia`() = runTest(main.dispatcher) {
+        opened()
+        val cycle = world.store.plans.getValue(GUILHERME).cycle
+        vm.moveDay(0, 1)
+        vm.moveDay(1, 2)
+        first.complete(false)
+        advanceUntilIdle()
+        assertEquals(1, sent, "the second is not sent")
+        assertEquals(cycle to cycle, world.store.plans.getValue(GUILHERME).cycle to days())
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 O que foi aberto enquanto a mudanca esperava continua aberto`() = runTest(main.dispatcher) {
+        val before = opened().day!!.exercises
+        vm.openActions(before[1].id)
+        vm.move(before[1].id, up = true)
+        advanceUntilIdle()
+        vm.close()
+        vm.editSets(before[2].id)
+        first.complete(true)
+        advanceUntilIdle()
+        assertEquals(before[2].id, (shown().overlay as? PlanOverlay.Sets)?.exerciseId)
+        assertEquals(before[1].id, world.workout(PULL1).exercises.first().id)
+    }
+}
