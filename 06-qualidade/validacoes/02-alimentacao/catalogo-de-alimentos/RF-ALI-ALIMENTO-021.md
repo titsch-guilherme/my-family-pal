@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-021
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-ALI-ALIMENTO-021 Dividir o alimento composto em porções
@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `6bfc0beff2ed4542` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `683d21d668c19c25` | E1 |
-| Tela | `alimentacao/Alimentos` | `fa94ae5e082c454e` | E1 |
+| Tela | `alimentacao/Alimentos` | `1b4e5ba6466b9112` | E4 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -46,6 +46,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `MacroSplit` | `86205948271f3231` | E1 |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E4 |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E1 |
 | Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
@@ -104,6 +105,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-25 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
+| V2 | 2026-12-26 | Tela `alimentacao/Alimentos` fa94ae5e→1b4e5ba6; Componente `ScannerFrame` novo | — | C01: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C02: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C03: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C04: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C05: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C06: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF | E4 |
 
 ## 5. Critérios retirados
 
