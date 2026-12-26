@@ -6,6 +6,10 @@ export interface SessionUser {
   readonly name?: string;
   readonly email?: string;
   readonly pictureUrl?: string;
+  /** The account has a password of its own, even when this session came from Google linked to it (RF-IDF-SENHA-007). */
+  readonly hasPassword?: boolean;
+  /** An account with a password that also signs in with Google (RF-IDF-AUTH-010 C07): it may confirm who it is with either one. */
+  readonly hasGoogle?: boolean;
 }
 
 export interface Session {
@@ -33,7 +37,8 @@ export interface SignInOptions {
   /**
    * Asks for a fresh sign-in even with a live session (`prompt=login`), so the new token carries a new `auth_time`:
    * the reauthentication of destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002).
-   * Coming back with another account is an error of the callback and does not switch the session (DIV-2141).
+   * Coming back with another account, or refused, is an error of the callback and does not switch the session
+   * (DIV-2141); that `AuthError` says in `returnTo` where to go back to.
    */
   readonly reauthenticate?: boolean;
   /** Sign-in name typed before the redirect: the managed login opens with it filled in. */
@@ -61,11 +66,18 @@ export interface SessionProvider {
    */
   block(): void;
   /**
-   * E-mail and password sign-in of E2E test accounts (ADR-0066, RF-IDF-TESTE-002). Only some adapters have it, and
-   * the server only accepts it where the environment allows (never in prod). Rejects with `AuthError`
-   * `invalid-credentials` for any refusal, without saying which part was wrong.
+   * E-mail and password sign-in (ADR-0071, RF-IDF-SENHA-003). Only some adapters have it, and the server refuses it
+   * while the toggle is off. Rejects with `AuthError`: `invalid-credentials` (wrong password or unknown e-mail, without
+   * saying which), `not-confirmed`, `too-many-attempts`, `password-sign-in-disabled`, `not-invited`, `account-blocked`
+   * or `sign-in-failed`. With `reauthenticate`, for who is signed in and confirms who they are before a destructive
+   * action (RN-IDF-SENHA-014), a refusal never ends the session, not even the one of a blocked account.
    */
-  signInWithPassword?(email: string, password: string): Promise<void>;
+  signInWithPassword?(email: string, password: string, options?: { readonly reauthenticate?: boolean }): Promise<void>;
+  /**
+   * Confirms the e-mail of a new account with the code sent to it (RF-IDF-SENHA-002); creates no session. Rejects with
+   * `AuthError` `code-mismatch`, `code-expired`, `too-many-attempts` or `sign-in-failed`.
+   */
+  confirmSignUp?(email: string, code: string): Promise<void>;
 }
 
 export const ANONYMOUS: SessionSnapshot = Object.freeze({ status: 'anonymous', session: null });

@@ -75,7 +75,7 @@ class FamilyVersionInEveryModuleTest {
 
     @Test
     fun `(RNF-CQRS-CONS-001) ADR-0078 the Home counts whoever was just added`() =
-        waits("Home", { HttpHomeGateway(api, versions).otherMembers("f-1", "m-1").ok() }, 1)
+        waits("Home", { HttpHomeGateway(api, versions).members("f-1").ok().size }, 2)
 
     @Test
     fun `(RNF-CQRS-CONS-001) ADR-0078 Objetivos and Medidas show whoever was just added`() =
@@ -105,7 +105,7 @@ class FamilyVersionInEveryModuleTest {
         assertEquals("kept in memory", 1, asked.size)
         // Leo is added, and the Home reads the family first, which forgets the version.
         wrote(2)
-        HttpHomeGateway(api, versions).otherMembers("f-1", "m-1").ok()
+        HttpHomeGateway(api, versions).members("f-1").ok()
         // Without connection, what is in memory still serves (a workout in progress does not stop).
         offline = true
         assertEquals(listOf("Guilherme"), store.healthMembers.viewer().ok().members.map { it.name })

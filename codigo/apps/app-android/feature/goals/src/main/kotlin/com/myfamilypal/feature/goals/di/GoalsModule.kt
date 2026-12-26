@@ -34,6 +34,7 @@ object GoalsModule {
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Goals> { GoalsRoute(memberId = null) }
+        scope.entry<MfpRoute.GoalCreate> { GoalsRoute(memberId = null, create = true) }
         scope.entry<MfpRoute.MemberGoals> { GoalsRoute(memberId = it.memberId) }
         scope.entry<MfpRoute.Measurements> { MeasurementsRoute(memberId = null) }
         scope.entry<MfpRoute.GoalDetail> { GoalDetailRoute(it.goalId, it.memberId) }

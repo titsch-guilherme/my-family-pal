@@ -65,7 +65,7 @@ gh pr checks <N>
 | `gh pr checks <N>` | `gh api ".../commits/<sha>/check-runs?per_page=100"` |
 | `gh pr merge <N> --merge --match-head-commit <sha>` | `gh api -X PUT .../pulls/<N>/merge -f merge_method=merge -f sha=<sha>` |
 
-**O que a nuvem não roda:** iOS (`swift test` com frameworks da Apple, `xcodebuild`), emulador, simulador e Maestro; o Android na JVM roda se o SDK estiver presente. Para essas linhas, confira a evidência que o autor pôs no PR (comando, resultado e SHA, o mesmo do `gate.json`) e leia o código com mais cuidado. Sem a evidência, ou se a sua correção ou a `main` trazida mudou código nativo, peça ao coordenador que a thread autora rode as suítes no Mac e ponha o resultado no PR; até lá, o veredito é `bloqueado`. Escreva no log o que foi rodado por você e o que veio do autor.
+**O que a nuvem não roda:** iOS (`swift test` com frameworks da Apple, `xcodebuild`), emulador, simulador e Maestro; o Android na JVM roda se o SDK estiver presente. Para essas linhas, confira a evidência que o autor pôs no PR (comando, resultado e SHA, o mesmo do `gate.json`) e leia o código com mais cuidado. Sem a evidência, ou se a sua correção ou a `main` trazida mudou o código do app, peça ao coordenador que a thread autora rode as suítes no Mac e ponha o resultado no PR; até lá, o veredito é `bloqueado`. A jornada em aparelho vale enquanto o código do app for igual ao do SHA em que ela rodou, mesmo com a `main` trazida (`DEC-2252`): confira com o comando do [ways of working](../../../08-governanca/ways-of-working.md), seção 3, porque o portão não compara o código do app, e anote os dois SHAs no log. Escreva no log o que foi rodado por você e o que veio do autor.
 
 Quando algo rodar no Mac, ele é dividido (`AGENTS.md`, regra 27; `DEC-672`): um build do Android ou do iOS por vez, com a vez pedida ao coordenador; os demais podem rodar junto. O `emulator-5554` e o simulador iOS são por revezamento, com prioridade do E2E, e não se abre emulador extra. Depois do Gradle, `./gradlew --status` e, sem daemon `BUSY`, `./gradlew --stop`. Teste que falha: rode também na `main` pura antes de culpar o PR.
 
@@ -101,7 +101,7 @@ Um PR que implementa ou muda RF só entra com o portão de código ok (ADR-0081)
 - **Confira, não acredite no texto do PR:** leia o `gate.json` que o autor pôs no corpo do PR ou num comentário (o arquivo fica em `06-qualidade/auditorias-de-desenvolvimento/_local/`, fora do git, e a nuvem não alcança a worktree dele). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem ele, ou com ele velho, peça ao autor para rodar o gate e colar o resultado.
 - **Confira as capacidades.** `capacidades` e `rfs_tocados` do `gate.json` têm de bater com o que o código muda e com a linha `Capacidades:` do PR. A ferramenta só acha o RF citado numa linha mudada do código; mudança de comportamento sem citação depende de você. RF que falta: peça para rodar de novo com `--rfs`. `compartilhado` só vale para design system e base comum.
 - Registre, por capacidade, `X de Y` RFs completos e quantos itens faltam para fechar.
-- **Avisos de forma (`DEC-730` a `DEC-732`, PRs abertos a partir de 2026-12-18):** PR acima de cerca de 1.500 linhas de produto sem justificativa na descrição, branch empilhada ou `main` trazida mais de uma vez pedem `mudanças pedidas`, salvo motivo escrito no PR. `capturas_a_refazer` do `gate.json` tem de estar vazio. Achado que muda código pede recaptura só das telas que a correção toca.
+- **Avisos de forma (`DEC-731`, `DEC-732` e `DEC-2250`):** PR acima de cerca de 1.500 linhas de produto sem justificativa na descrição, branch empilhada ou `main` trazida mais de uma vez pedem `mudanças pedidas`, salvo motivo escrito no PR. `capturas_a_refazer` do `gate.json` tem de estar vazio. Achado que muda código pede recaptura só das telas que a correção toca.
 - Gate bloqueado sem exceção escrita: veredito `bloqueado`, mesmo com CI verde. Decisão do coordenador ou de outra thread não é exceção.
 - PR só de documento, ferramenta, infraestrutura ou E2E: `N/A`, com o motivo no log.
 
@@ -135,7 +135,7 @@ Com o veredito `aprovado` e a CI do head verde (ou no caso da `DEC-1655`, abaixo
 
 1. **Antes:** PR que muda tela ou navegação coberta por jornada E2E, ou os destinos visíveis em dev ou prod, é avisado à thread de E2E, pelo coordenador, antes do merge.
 2. **PR da thread de E2E:** só aprove. Ela tira do rascunho e mergeia.
-3. Confira: não é rascunho; CI verde no head atual, ou as condições da `DEC-1655`; entre o SHA revisado e o head só entraram as suas correções já testadas e o log; a `main` não andou em área que o PR toca (se andou, repita a seção 2). A ordem de entrada é a da fila do coordenador (`DEC-730`): mergeie só o PR da vez, com a `main` trazida uma vez pela thread autora.
+3. Confira: não é rascunho; CI verde no head atual, ou as condições da `DEC-1655`; entre o SHA revisado e o head só entraram as suas correções já testadas e o log; a `main` não andou em área que o PR toca (se andou, repita a seção 2). A ordem de entrada é a da fila da área do PR (web e serviço, Android ou iPhone), mantida pelo coordenador (`DEC-2250`): mergeie só o PR da vez, com a `main` trazida uma vez pela thread autora.
 4. Rode o merge sozinho, sem pipe nem encadeamento, com o SHA completo:
    ```sh
    gh pr merge <N> --merge --admin --match-head-commit <sha>
