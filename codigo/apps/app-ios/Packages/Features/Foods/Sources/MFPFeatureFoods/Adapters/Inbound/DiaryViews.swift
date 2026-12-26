@@ -707,10 +707,7 @@ struct MealDetailView: View {
                     // "Café da manhã · hoje", the total, the range with the status and how much of it (prototype Diario `refeicao`).
                     Panel {
                         Note("\(DiaryFmt.mealName(meal)) · \(Fmt.lower(DiaryFmt.dayTitle(day.date, today: day.today).0))")
-                        HStack(alignment: .lastTextBaseline, spacing: 4) {
-                            Text(DiaryFmt.kcal(sum.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                            Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
-                        }
+                        BigCalories(value: DiaryFmt.kcal(sum.kcal))
                         if summary?.range != nil || summary?.status != nil {
                             HStack {
                                 if let r = summary?.range { Note(T.diaryRecommendedRange(DiaryFmt.kcal(r.minKcal), DiaryFmt.kcal(r.maxKcal))) }
