@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -548,23 +549,24 @@ fun MfpActionDock(
     val docks = LocalMfpDocks.current
     val self = remember { Any() }
     DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
-    BoxWithConstraints(
-        modifier
-            .fillMaxWidth()
-            .onSizeChanged { docks?.heights?.set(self, it.height) }
-            // mfp-action-dock: bg-app from the bottom up to 72 % of the height, fading to transparent at the top.
-            .background(Brush.verticalGradient(0f to Color.Transparent, 0.28f to bg, 1f to bg))
-            .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding()),
-        contentAlignment = Alignment.CenterEnd,
-    ) {
-        val compact = mfpCompactWindow()
-        Row(
-            (if (compact) Modifier.fillMaxWidth() else Modifier)
-                .padding(horizontal = if (compact) 16.dp else 24.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
-            verticalAlignment = Alignment.CenterVertically,
+    MfpAboveDock(modifier.fillMaxWidth().onSizeChanged { docks?.heights?.set(self, it.height) }) {
+        BoxWithConstraints(
+            Modifier
+                .fillMaxWidth()
+                // mfp-action-dock: bg-app from the bottom up to 72 % of the height, fading to transparent at the top.
+                .background(Brush.verticalGradient(0f to Color.Transparent, 0.28f to bg, 1f to bg))
+                .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding()),
+            contentAlignment = Alignment.CenterEnd,
         ) {
-            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content, nutri)
+            val compact = mfpCompactWindow()
+            Row(
+                (if (compact) Modifier.fillMaxWidth() else Modifier)
+                    .padding(horizontal = if (compact) 16.dp else 24.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content, nutri)
+            }
         }
     }
 }
@@ -574,6 +576,11 @@ class MfpDocks {
     internal val heights = mutableStateMapOf<Any, Int>()
     /** Height in pixels of the tallest one; 0 when the screen has none. */
     val height: Int get() = heights.values.maxOrNull() ?: 0
+
+    /** The docks that show what stays above the navigation ([MfpAboveDock]), the last to come at the end. */
+    internal val carriers = mutableStateListOf<Any>()
+    /** A dock on screen shows it, so the app does not. */
+    val carriesAboveNavigation: Boolean get() = carriers.isNotEmpty()
 }
 
 val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }

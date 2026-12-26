@@ -613,7 +613,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "ca0607055726dc10",
+    "ROTEIRO": "a5f1ed794863377a",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "7d5f79ebad596a25",
@@ -703,12 +703,12 @@
     "TEXTO:workouts.workoutPlanView": "a5fd5ad497be4c8e",
     "TEXTO:workouts.workoutWord": "6bd4f215aea50031",
     "TEXTO:workouts.workoutPlanByStructure": "bcda92b2db867fa1",
-    "TEXTO:workouts.sessionBarLabel": "bdff7a482fd249b3",
-    "TEXTO:workouts.sessionBarMinute": "2f3bc132268142d8",
-    "TEXTO:workouts.sessionBarMinutes": "fde8ca0f09f94576",
-    "TEXTO:workouts.sessionBarPaused": "a1ae72544cd1877d",
-    "TEXTO:workouts.sessionBarPausedLabel": "a405211ea4157e07",
-    "TEXTO:workouts.sessionBarRestSpoken": "f436c33e68a4267a",
+    "TEXTO:workouts.sessionBarLabel": "7e770bf45db1e9f6",
+    "TEXTO:workouts.sessionBarMinute": "10494836ca32c58b",
+    "TEXTO:workouts.sessionBarMinutes": "1741ec419a22cd95",
+    "TEXTO:workouts.sessionBarPaused": "9bdaf19911d5f01a",
+    "TEXTO:workouts.sessionBarPausedLabel": "303a267dcc23c216",
+    "TEXTO:workouts.sessionBarRestSpoken": "df61f9ec9d9db45d",
     "TEXTO:workouts.placeRefused": "b5e27828969c7838",
     "TEXTO:exercises.addVideo": "23f030193a87b4ee",
     "TEXTO:exercises.changeVideo": "ccfaf220eaaeeeb5",
@@ -6516,6 +6516,69 @@
       "para": "594fdb50193ddbe4"
     },
     {
+      "item": "TEXTO:workouts.sessionBarLabel",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:29:36",
+      "sha": "899c61470",
+      "de": "bdff7a482fd249b3",
+      "para": "7e770bf45db1e9f6"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarPausedLabel",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:29:38",
+      "sha": "899c61470",
+      "de": "a405211ea4157e07",
+      "para": "303a267dcc23c216"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarPaused",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:29:41",
+      "sha": "899c61470",
+      "de": "a1ae72544cd1877d",
+      "para": "9bdaf19911d5f01a"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarRestSpoken",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:29:43",
+      "sha": "899c61470",
+      "de": "f436c33e68a4267a",
+      "para": "df61f9ec9d9db45d"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarMinute",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:29:45",
+      "sha": "899c61470",
+      "de": "2f3bc132268142d8",
+      "para": "10494836ca32c58b"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarMinutes",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:29:47",
+      "sha": "899c61470",
+      "de": "fde8ca0f09f94576",
+      "para": "1741ec419a22cd95"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:29:49",
+      "sha": "899c61470",
+      "de": "318a3687dd56af57",
+      "para": "7c60217a04fe3d79"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-537",
@@ -6532,6 +6595,15 @@
       "sha": "daaafe80b",
       "de": "d601fcf1ad1d79ac",
       "para": "d51c2d68b8474ca1"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-24T20:47:11",
+      "sha": "03ae195ed",
+      "de": "7c60217a04fe3d79",
+      "para": "65bafc5bd93848ca"
     },
     {
       "item": "ROTEIRO",
@@ -6748,6 +6820,15 @@
       "sha": "d21d72d18",
       "de": "eb3a3c7718a2428b",
       "para": "ca0607055726dc10"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1657",
+      "em": "2026-12-25T03:27:45",
+      "sha": "eabd61c3f",
+      "de": "ca0607055726dc10",
+      "para": "a5f1ed794863377a"
     },
     {
       "item": "TEXTO:assessment.birthDate",

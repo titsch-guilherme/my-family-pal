@@ -153,4 +153,15 @@ class MfpNavStateTest {
         assertEquals(MfpDestination.defaultOrder, dependent.bar)
         assertEquals(adult, dependent)
     }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-015) C01 Continuar não deixa duas execuções do mesmo treino na pilha`() {
+        val nav = app()
+        nav.navigate(MfpRoute.Workouts)
+        nav.navigate(MfpRoute.WorkoutSession(workoutId = "w-1", memberId = "m-1"))
+        nav.navigate(MfpRoute.WorkoutSummary("s-1"))
+        nav.select(Family)
+        nav.navigate(MfpRoute.WorkoutSession(memberId = "m-1"))
+        assertEquals(listOf<Any>(MfpRoute.Workouts, MfpRoute.WorkoutSession(memberId = "m-1")), nav.stackOf(Health))
+    }
 }

@@ -444,4 +444,11 @@
     <string name="summary_set_weight">Set %1$s · kg</string>
     <string name="summary_edit_done">Done</string>
     <string name="summary_edit_set">Edit set %1$s</string>
+
+    <string name="workouts_session_bar_label">Workout in progress: %1$s, %2$s, %3$s. Continue</string>
+    <string name="workouts_session_bar_paused_label">Workout paused: %1$s, %2$s, %3$s. Continue</string>
+    <string name="workouts_session_bar_paused">Paused</string>
+    <string name="workouts_session_bar_rest_spoken">%1$s seconds of rest</string>
+    <string name="workouts_session_bar_minute">1 minute</string>
+    <string name="workouts_session_bar_minutes">%1$s minutes</string>
 </resources>
