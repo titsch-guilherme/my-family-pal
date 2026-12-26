@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// RF-IDF-TESTE-002: entrar com e-mail e senha de conta de teste, atrás do toggle (ADR-0066, RN-IDF-TESTE-006/007).
-import type { SessionProvider } from '@mfp/web-auth';
+// RF-IDF-TESTE-002: a conta de teste entra pelo formulário do produto (RF-IDF-SENHA-003), atrás do mesmo toggle.
+import { AuthError, type SessionProvider } from '@mfp/web-auth';
 import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
@@ -9,6 +9,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SignInPage } from '../src/auth/auth-pages.tsx';
+import { PasswordFlowProvider } from '../src/auth/password-flow.tsx';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -47,9 +48,11 @@ async function renderSignIn(options: Options = {}) {
   render(
     <WebRuntimeProvider runtime={runtime}>
       <MemoryRouter initialEntries={['/auth/sign-in']}>
-        <Routes>
-          <Route path="auth/sign-in" element={<SignInPage />} />
-        </Routes>
+        <PasswordFlowProvider>
+          <Routes>
+            <Route path="auth/sign-in" element={<SignInPage />} />
+          </Routes>
+        </PasswordFlowProvider>
       </MemoryRouter>
     </WebRuntimeProvider>,
   );
@@ -64,7 +67,7 @@ describe('[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste', () =>
     const { signInWithPassword, requests } = await renderSignIn();
     await waitFor(() => expect(form()).toBeTruthy());
     expect(requests.some((url) => url.endsWith('/api/family/v1/queries/GetFeatureFlags'))).toBe(true);
-    expect(screen.getByText('Só para contas de teste neste ambiente.')).toBeTruthy();
+    expect(screen.queryByText(/contas de teste/)).toBeNull();
     fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: EMAIL } });
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'uma-senha-sorteada' } });
     fireEvent.click(screen.getByRole('button', { name: 'Entrar com e-mail' }));
@@ -74,7 +77,7 @@ describe('[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste', () =>
   });
 
   it('C02 e-mail ou senha errados mostram uma única mensagem, sem dizer qual', async () => {
-    await renderSignIn({ signIn: async () => Promise.reject(new Error('refused')) });
+    await renderSignIn({ signIn: async () => Promise.reject(new AuthError('invalid-credentials', 'refused')) });
     await waitFor(() => expect(form()).toBeTruthy());
     fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: EMAIL } });
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'errada' } });
@@ -92,11 +95,14 @@ describe('[RF-IDF-TESTE-002] Entrar com e-mail e senha de conta de teste', () =>
     expect(form()).toBeNull();
   });
 
-  it('C04 em prod o formulário não aparece e o toggle nem é consultado', async () => {
+  it('[RF-IDF-SENHA-009] C03 Mesma build em dev e prod: em prod, quem decide também é só o toggle', async () => {
     const { requests } = await renderSignIn({ environment: 'prod', flag: true });
+    await waitFor(() => expect(form()).toBeTruthy());
+    expect(requests.some((url) => url.includes('GetFeatureFlags'))).toBe(true);
+    cleanup();
+    await renderSignIn({ environment: 'prod', flag: false });
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(form()).toBeNull();
-    expect(requests.filter((url) => url.includes('GetFeatureFlags'))).toEqual([]);
   });
 
   it('sem um adaptador de sessão com login por senha, o formulário não aparece', async () => {

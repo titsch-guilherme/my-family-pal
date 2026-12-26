@@ -23,8 +23,9 @@ import {
   useSnackbar,
   useWindowSizeClass,
 } from '@mfp/ui';
-import { useSessionProvider } from '@mfp/web-auth/react';
+import { useOptionalSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
+import { useCanChangePassword } from '@mfp/web-runtime/react';
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -154,6 +155,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   const navigate = useNavigate();
   const location = useLocation();
   const own = profile.memberId === viewer.memberId;
+  const hasPassword = useOptionalSession().session?.user.hasPassword === true;
   const wide = useWide();
   const isAdmin = profile.role === 'admin';
   const onlyAdmin = isOnlyAdmin(family, profile.memberId);
@@ -357,7 +359,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
             {own ? `${profile.displayName} ${t.common.you}` : profile.displayName}
           </span>
           <span className="mfp-text-body-sm mfp-text-secondary" style={{ display: 'block' }}>
-            {t.family.metaAdult(roleLabel)}
+            {own && hasPassword ? t.family.metaAdultPassword(roleLabel) : t.family.metaAdult(roleLabel)}
           </span>
         </span>
         <Badge tone="success">{t.badge.active}</Badge>
@@ -367,6 +369,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   );
   const notes = (
     <>
+      {own ? <PasswordChanged /> : null}
       {own && onlyAdmin && !onlyAdult ? <Banner tone="info">{t.adult.onlyAdminNote}</Banner> : null}
       {own && onlyAdult ? <Banner tone="info">{t.adult.onlyAdultNote}</Banner> : null}
       {failure ? (
@@ -383,6 +386,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       <ListItemContent title={t.preferences.title} meta={t.preferences.entryMeta} chevron />
     </Link>
   ) : null;
+  const passwordItem = own ? <ChangePasswordItem /> : null;
   const dangerZone = <DangerZone title={t.adult.dangerZone} actions={danger} />;
   const privacy = own ? null : (
     <p className="mfp-text-caption mfp-text-secondary" style={{ lineHeight: 1.5 }}>
@@ -395,6 +399,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       <WideDetail title={own ? t.adult.ownTitle : profile.displayName} actions={actions} note={
           <>
             {privacy ?? preferences}
+            {passwordItem}
             {dangerZone}
           </>
         }
@@ -414,6 +419,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
       {privacy}
       {preferences}
+      {passwordItem}
       {dangerZone}
     </Screen>
   );
@@ -664,7 +670,9 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     return (
       <WideDetail title={name} actions={[...linkActions, ...profileActions]} note={note} overlays={overlays}>
         <Header member={profile} name={title} meta={meta} badge={badge} facts={guardian ? [[t.dependent.accountTitle, accountFact]] : undefined} />
+        {self ? <PasswordChanged /> : null}
         {control}
+        {self ? <ChangePasswordItem /> : null}
         {failureBanner}
       </WideDetail>
     );
@@ -674,6 +682,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     <Screen centered gap={4} topBar={<DetailBar title={name} />} overlays={overlays}>
       <DataStatusSlot />
       <Header member={profile} name={title} meta={meta} badge={badge} />
+      {self ? <PasswordChanged /> : null}
       {control}
       {guardian ? (
         <section className="mfp-card">
@@ -701,8 +710,24 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
       ) : null}
       {failureBanner}
       {profileActions.length > 0 ? <div className="mfp-stack">{profileActions}</div> : null}
+      {self ? <ChangePasswordItem /> : null}
     </Screen>
   );
+}
+
+/** RF-IDF-SENHA-007 C01 and C02: in the own profile, only for an account with a password. */
+function ChangePasswordItem() {
+  return useCanChangePassword() ? (
+    <Link to={routes.account.changePassword()} className={listItemClass()}>
+      <ListItemContent title={t.password.profileItem} chevron />
+    </Link>
+  ) : null;
+}
+
+/** Back from "Trocar senha", which hands the result over in the navigation (RF-IDF-SENHA-007 C03). */
+function PasswordChanged() {
+  const changed = (useLocation().state as { passwordChanged?: boolean } | null)?.passwordChanged === true;
+  return changed ? <Banner tone="success">{t.password.changed}</Banner> : null;
 }
 
 function PendingMember({ family, invites, profile, confirm, closeDialog, share, shareAgain }: Shared) {

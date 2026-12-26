@@ -54,7 +54,7 @@ export function TermsPage() {
           </>
         }
         bottom={
-          <Button size="lg" block onClick={() => void session.signIn({ returnTo: routes.account.start() })}>
+          <Button size="lg" block onClick={() => navigate(routes.auth.signIn(), { replace: true })}>
             {t.terms.backToStart}
           </Button>
         }
