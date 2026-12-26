@@ -10,23 +10,29 @@ import { pathToFileURL } from 'node:url';
 const APP = 'com.myfamilypal.app.dev';
 const WHOLE_MS = 3500;
 
-/** Plays of the app (by uid) in the playback log of `dumpsys audio`, with how long each one lasted. */
+/**
+ * Plays of the app (by uid) in the playback log of `dumpsys audio`, with how long each one lasted. A MediaPlayer is
+ * registered with no attributes ("new player ..."): they come later, in "player piid:N new AudioAttributes:...".
+ */
 export function plays(dump, uid) {
   const open = new Map();
   const done = [];
+  const isRestSound = (line) => /USAGE_MEDIA/.test(line) && /CONTENT_TYPE_SONIFICATION/.test(line);
   for (const line of dump.split(/\r?\n/)) {
     const at = line.match(/^\s*(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)[:.](\d{3})\s/);
     const piid = line.match(/\bpiid:(\d+)/)?.[1];
     if (!at || !piid) continue;
     const [month, day, h, m, s, ms] = at.slice(1).map(Number);
     const time = Date.UTC(2000, month - 1, day, h, m, s, ms);
+    const player = open.get(piid);
     if (/new player/.test(line)) {
       open.delete(piid);
-      if (new RegExp(`uid/pid:${uid}/`).test(line) && /USAGE_MEDIA/.test(line) && /CONTENT_TYPE_SONIFICATION/.test(line)) open.set(piid, null);
-    } else if (open.has(piid)) {
-      if (/event:started/.test(line)) open.set(piid, open.get(piid) ?? time);
-      else if (/releasing player|event:(stopped|released|paused)/.test(line) && open.get(piid) !== null) {
-        done.push({ piid, ms: time - open.get(piid) });
+      if (new RegExp(`uid/pid:${uid}/`).test(line)) open.set(piid, { sound: isRestSound(line), start: null });
+    } else if (player) {
+      if (/new AudioAttributes:/.test(line)) player.sound = isRestSound(line);
+      else if (/event:started/.test(line)) player.start ??= time;
+      else if (/releasing player|event:(stopped|released|paused)/.test(line) && player.start !== null) {
+        if (player.sound) done.push({ piid, ms: time - player.start });
         open.delete(piid);
       }
     }
