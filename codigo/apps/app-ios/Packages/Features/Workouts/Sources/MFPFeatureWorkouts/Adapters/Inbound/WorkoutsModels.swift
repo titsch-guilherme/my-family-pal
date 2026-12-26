@@ -88,6 +88,9 @@ public final class WorkoutsFlow {
         writing = Task { await previous?.value; await job() }
     }
 
+    /// Espera as gravações a caminho: quem lê a sessão do aparelho não pega a de antes da última série.
+    func settled() async { await writing?.value }
+
     /// Salva ou descarta depois das gravações que já estavam a caminho; se falhar, a sessão continua aberta.
     func close<R: Sendable>(_ job: () async throws -> R) async throws -> R {
         closing = true
@@ -438,6 +441,7 @@ public final class TrainingModel {
     /// treino parado nele, sem iniciar (C05).
     public func openExercise(_ item: WorkoutItem) async {
         guard let d = data, let w = selectedDay?.workout, let i = w.items.firstIndex(where: { $0.id == item.id }) else { return }
+        await flow.settled()
         guard var s = await useCases.ongoing(memberId: d.member.id), s.workoutId == w.id else {
             flow.preview = WorkoutPreview(session: useCases.preview(w, member: d.member, viewer: d.viewer, exercise: i),
                                           workout: w, member: d.member, viewer: d.viewer)
@@ -772,7 +776,8 @@ public final class SessionModel {
     /// "Continuar a sessão": a que está em andamento, de outro treino.
     public func continueOpen() async {
         guard case .conflict(let open)? = sheet else { return }
-        show(open, workout: nil)
+        // O treino de onde a sessão veio continua valendo: sem ele, o resumo não oferece "Atualizar o treino com essas mudanças".
+        show(open, workout: flow.sessionWorkout?.id == open.workoutId ? flow.sessionWorkout : nil)
         await loadMembers()
     }
 
@@ -787,9 +792,10 @@ public final class SessionModel {
     public var now: Date { useCases.now }
 
     /// Mudança na sessão: guarda no aparelho e atualiza a Live Activity.
-    /// `activity`: foi a pessoa quem mudou (conta para a sessão esquecida).
-    private func mutate(activity: Bool = true, _ change: (inout WorkoutSession) -> Void) {
-        guard !isPreview, !flow.closing, let before = flow.session else { return }
+    /// `activity`: foi a pessoa quem mudou (conta para a sessão esquecida). `behindPreview`: vale para a sessão em andamento
+    /// também com outro treino à mostra, como os botões da Live Activity.
+    private func mutate(activity: Bool = true, behindPreview: Bool = false, _ change: (inout WorkoutSession) -> Void) {
+        guard behindPreview || !isPreview, !flow.closing, let before = flow.session else { return }
         var s = before
         change(&s)
         if activity { s.lastActivityAt = now } else if s == before { return }
@@ -940,8 +946,8 @@ public final class SessionModel {
         }
     }
 
-    public func adjustRest(by seconds: Int) { let t = now; mutate { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
-    public func skipRest() { mutate { SessionRules.skipRest(&$0) } }
+    public func adjustRest(by seconds: Int) { let t = now; mutate(behindPreview: true) { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
+    public func skipRest() { mutate(behindPreview: true) { SessionRules.skipRest(&$0) } }
 
     // MARK: Pausa (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014)
 

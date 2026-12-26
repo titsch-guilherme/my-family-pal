@@ -134,6 +134,53 @@ import ViewInspector
         m.logCurrentSet()
         #expect(m.session?.exercises[0].doneCount == 1)
     }
+
+    /// Puxar 1 começado pela tela e, por cima dele, Pernas 1 à mostra.
+    private func previewOver(_ w: World) async throws -> (TrainingModel, SessionModel) {
+        let t = try await day(w)
+        #expect(await t.start())
+        let m = SessionModel(useCases: w.uc, flow: t.flow)
+        m.logCurrentSet()
+        t.flow.reset()
+        t.tab = .day(try #require(t.data?.days.first { $0.workout?.id == "w-legs1" }).position)
+        await t.openExercise(try #require(t.selectedDay?.workout?.items[2]))
+        #expect(m.isPreview && m.session?.workoutId == "w-legs1")
+        return (t, m)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001] C04 \"Continuar a sessão\" guarda o treino de onde ela veio, para atualizá-lo no resumo")
+    func continueKeepsWorkout() async throws {
+        let w = await World()
+        let (t, m) = try await previewOver(w)
+        await m.startWorkout()
+        await m.continueOpen()
+        #expect(m.session?.workoutId == "w-pull1" && t.flow.sessionWorkout?.id == "w-pull1")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001] C05 Com outro treino à mostra, o descanso da sessão em andamento ainda muda pela Live Activity")
+    func restBehindPreview() async throws {
+        let w = await World()
+        let (t, m) = try await previewOver(w)
+        let shown = m.session
+        let left = try #require(t.flow.session?.rest).remaining(at: m.now)
+        m.adjustRest(by: 15)
+        #expect(t.flow.session?.rest?.remaining(at: m.now) == left + 15)
+        m.skipRest()
+        #expect(t.flow.session?.rest == nil && t.flow.session?.doneSets == 1)
+        #expect(m.isPreview && m.session == shown)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001] C06 O toque logo depois de registrar não perde a série")
+    func openRightAfterLogging() async throws {
+        let w = await World()
+        let t = try await day(w)
+        #expect(await t.start())
+        let m = SessionModel(useCases: w.uc, flow: t.flow)
+        m.logCurrentSet()
+        t.flow.reset()
+        await t.openExercise(try #require(t.selectedDay?.workout?.items.first { $0.exercise.id == "dumbbell-pullover" }))
+        #expect(m.session?.doneSets == 1 && m.session?.current?.exercise.id == "dumbbell-pullover")
+    }
 }
 
 /// Começar pela tela Treinos, com os repositórios em memória.
