@@ -14,6 +14,7 @@ import { EQUIPMENT, MUSCLES, compareInstants, timerModeOf, type DoneSet, type Eq
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
+import { forgetNewExerciseDraft, keepNewExerciseDraft, loadNewExerciseDraft } from './new-exercise-draft.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
 import { t } from './texts.ts';
@@ -79,6 +80,8 @@ export function LibraryPage() {
   const member = useMember(household.data);
   const [params, setParams] = useSearchParams();
   const latestParams = useRef(params);
+  // Back in the library, the exercise that was being created is over (saved or given up).
+  useEffect(() => forgetNewExerciseDraft(), []);
   useEffect(() => {
     latestParams.current = params;
   }, [params]);
@@ -414,6 +417,23 @@ export function ExerciseCreatePage() {
     }
   }, [base.data, loaded]);
 
+  // The draft of whoever is creating it: read once, over the exercise it started from, and kept from then on.
+  const draftOf = editId || proto || (fromId && !loaded) ? null : (household.data?.viewerMemberId ?? null);
+  const [draftRead, setDraftRead] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (!draftOf || saved) return;
+    if (draftRead === draftOf) return keepNewExerciseDraft(draftOf, fromId, { name, primary, equipment: equip, log });
+    const kept = loadNewExerciseDraft(draftOf, fromId);
+    if (kept) {
+      setName(kept.name);
+      setPrimary([...kept.primary]);
+      setEquip(kept.equipment);
+      setLog(kept.log);
+    }
+    setDraftRead(draftOf);
+  }, [draftOf, draftRead, saved, fromId, name, primary, equip, log]);
+
   // The confirmation waits for the count of workouts that use it: it must not say "em nenhum treino" from an old count.
   // The tap is kept meanwhile, because the count is read again several times after a command (`settle`, DIV-2016).
   // Without a count there is no confirmation: "em nenhum treino" would be a guess (DIV-2018).
@@ -445,6 +465,8 @@ export function ExerciseCreatePage() {
       return;
     }
     const { exerciseId } = await create.mutateAsync([input]);
+    setSaved(true);
+    forgetNewExerciseDraft();
     const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, ...FORM_LOG[log]! };
     if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
     else if (ctx.add) {
