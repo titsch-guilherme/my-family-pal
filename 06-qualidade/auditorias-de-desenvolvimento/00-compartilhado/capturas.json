@@ -63,6 +63,27 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-dados-atualizando-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "atualizando",
+      "rfs": [
+        "RF-APP-DADOS-003"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
+      "roteiro": "dados-atualizando",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-dados-guardado-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -79,8 +100,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "1da24c16f",
-      "capturado_em": "2026-12-25T12:02:51",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
       "origem": "roborazzi"
     },
     {
@@ -120,8 +141,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "1da24c16f",
-      "capturado_em": "2026-12-25T12:02:52",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
       "origem": "roborazzi"
     },
     {
@@ -142,8 +163,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "1da24c16f",
-      "capturado_em": "2026-12-25T12:02:52",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
       "origem": "roborazzi"
     },
     {
@@ -165,8 +186,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "1da24c16f",
-      "capturado_em": "2026-12-25T12:02:51",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
       "origem": "roborazzi"
     },
     {

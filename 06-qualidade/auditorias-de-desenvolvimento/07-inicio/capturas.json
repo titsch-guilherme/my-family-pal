@@ -2,6 +2,69 @@
   "modulo": "07-inicio",
   "capturas": [
     {
+      "arquivo": "and-painel-abrir-assistente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-005"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android ela ainda é a provisória)",
+      "roteiro": "painel-abrir-assistente",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-acao-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-acao-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-acao-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-acao-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-painel-acima-da-meta-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -18,8 +81,8 @@
       "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
       "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -39,8 +102,8 @@
       "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
       "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -66,7 +129,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -93,15 +157,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -127,7 +192,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -154,15 +220,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -188,7 +255,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -215,15 +283,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -249,7 +318,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -276,15 +346,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -310,7 +381,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -337,15 +409,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -371,7 +444,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -398,15 +472,142 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-atalhos-padrao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Mais destinos do que cabem na barra e nenhum atalho escolhido: os que estão em \"Mais\" viram atalhos (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-atalhos-padrao",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-atalhos-padrao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mais destinos do que cabem na barra e nenhum atalho escolhido: os que estão em \"Mais\" viram atalhos (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-atalhos-padrao",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-aviso-dispensado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-dispensado",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-aviso-dispensado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-dispensado",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-aviso-nao-volta-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-nao-volta",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-aviso-nao-volta-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-nao-volta",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -426,8 +627,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -447,8 +648,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -468,8 +669,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -489,8 +690,228 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-com-atalhos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-com-atalhos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-com-atalhos-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-com-atalhos-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-convite-resolvido-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-convite-resolvido",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-convite-resolvido-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-convite-resolvido",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-de-madrugada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "23:00 no web e 3:00 no Android: ainda é noite (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-de-madrugada",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-de-madrugada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "23:00 no web e 3:00 no Android: ainda é noite (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-de-madrugada",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-em-lisboa-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-em-lisboa",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-em-lisboa-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-em-lisboa",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -514,8 +935,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -539,8 +960,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -564,8 +985,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -589,8 +1010,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -615,8 +1036,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -641,8 +1062,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -667,8 +1088,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -693,8 +1114,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -719,8 +1140,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -745,8 +1166,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -767,8 +1188,8 @@
       "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
       "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -789,8 +1210,92 @@
       "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
       "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-guia-da-outra-administradora-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-da-outra-administradora",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-guia-da-outra-administradora-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-da-outra-administradora",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-guia-dispensado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-dispensado",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-guia-dispensado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-dispensado",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -810,8 +1315,8 @@
       "descricao": "Guia na aba Saúde: treino e plano feitos",
       "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -831,8 +1336,54 @@
       "descricao": "Guia na aba Saúde: treino e plano feitos",
       "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-nada-pendente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-PASSOS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-nada-pendente",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-nada-pendente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-PASSOS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-nada-pendente",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -853,8 +1404,8 @@
       "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
       "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -875,8 +1426,8 @@
       "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
       "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -898,8 +1449,8 @@
       "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
       "roteiro": "painel-sequencia-zerada",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -921,8 +1472,8 @@
       "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
       "roteiro": "painel-sequencia-zerada",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -942,8 +1493,8 @@
       "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
       "roteiro": "painel-treino-em-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -963,8 +1514,8 @@
       "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
       "roteiro": "painel-treino-em-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -1000,8 +1551,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -1037,8 +1588,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -1074,8 +1625,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -1111,8 +1662,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -1148,8 +1699,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
       "origem": "roborazzi"
     },
     {
@@ -1185,8 +1736,92 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "f7bbdffb16",
-      "capturado_em": "2026-12-26T02:26:59",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-virada-da-saudacao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-virada-da-saudacao",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-painel-virada-da-saudacao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-virada-da-saudacao",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:49:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-personalizar-atalhos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "compartilhado/NavegacaoPrincipal",
+      "estado": "personalizarAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
+      "roteiro": "personalizar-atalhos",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-personalizar-atalhos-limite-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "compartilhado/NavegacaoPrincipal",
+      "estado": "atalhosLimite",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
+      "roteiro": "personalizar-atalhos-limite",
+      "dados": "app com adaptadores simulados",
+      "sha": "b732d8ad98",
+      "capturado_em": "2026-12-26T02:56:16",
       "origem": "roborazzi"
     },
     {

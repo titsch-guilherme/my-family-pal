@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-
 afeta: []
 rf: RF-INI-ATALHO-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-14
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-INI-ATALHO-002 Escolher os atalhos junto com a navegação
@@ -35,14 +35,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Escolher atalhos | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Escolher atalhos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/03-atalhos-do-inicio.spec.mjs` | dev | E5 | passou |
+| C01 Escolher atalhos | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/HomeShortcutsTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Escolher atalhos | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Escolher atalhos | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C01 Escolher atalhos | ios | mockado (ViewInspector, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/HomeShortcutsScreenTests.swift` | Local (xcodebuild test, simulador) | E4 | passou |
 | C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/03-atalhos-do-inicio.spec.mjs` | dev | E5 | passou |
-| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | and | mockado | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/HomeShortcutsTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C03 Atalhos valem em todos os aparelhos do membro | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Atalhos valem em todos os aparelhos do membro | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/03-atalhos-do-inicio.spec.mjs` | dev | E5 | passou |
+| C03 Atalhos valem em todos os aparelhos do membro | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Atalhos valem em todos os aparelhos do membro | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E1 | passou |
 
 ## 2. Execuções
@@ -56,6 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-14 | `5eb217e1d` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E4 | 2026-12-14 | `ea9dab63e` | Local (xcodebuild test, simulador) | passou | PR titsch-guilherme/my-family-pal#215; camada mockado nativa |
 | E5 | 2026-12-24 | `36c4f0d52` | dev | passou | PR titsch-guilherme/my-family-pal#643; jornada web 07/03 no app publicado (`a7b552f07`), três passadas |
+| E6 | 2026-12-26 | `b732d8ad98` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
