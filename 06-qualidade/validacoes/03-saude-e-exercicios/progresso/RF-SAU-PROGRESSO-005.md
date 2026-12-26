@@ -89,7 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
 | E15 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Goals 104; posterior às mudanças de `ProgressRecorded`, da tela Progresso e do Card |
-| E16 | 2026-12-26 | `e6fe4b3ae` | Nuvem (Linux): Vitest e JVM (Gradle) | passou | branch `claude/equipe-no-progresso-android`; serviço de saúde 302, web-app goals 128, app-android unit-jvm 831 |
+| E16 | 2026-12-26 | `e6fe4b3ae` | Local Linux (nuvem): Vitest e JVM (Gradle) | passou | [PR 809](https://github.com/titsch-guilherme/my-family-pal/pull/809); serviço de saúde 302, web-app goals 128, app-android unit-jvm 831 |
 
 ## 3. RNF verificados junto
 
