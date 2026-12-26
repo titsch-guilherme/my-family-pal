@@ -193,6 +193,9 @@ public enum ExerciseRules {
         guard e.isFamily else { return false }
         return viewer.isAdult || e.createdBy == viewer.memberId
     }
+
+    /// Only adults delete: it changes the workouts of every member (RN-SAU-EXERCICIO-003).
+    public static func canDelete(_ e: Exercise, viewer: Viewer) -> Bool { e.isFamily && viewer.isAdult }
 }
 
 /// 1RM estimado pela fórmula de Epley (RN-SAU-EXERCICIO-006).

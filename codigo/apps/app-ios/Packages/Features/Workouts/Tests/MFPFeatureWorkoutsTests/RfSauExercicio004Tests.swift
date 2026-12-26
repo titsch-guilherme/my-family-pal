@@ -9,7 +9,9 @@ import Testing
         var legs = await w.workout("w-legs1")
         legs.items.append(WorkoutRules.newItem(id: "inv", exercise: ex("fam-inverted-row")))
         try await w.uc.updateWorkout(legs, member: w.member(World.g), viewer: w.viewer())
-        try await w.uc.renameCustomExercise(ex("fam-inverted-row"), to: "Remada invertida", viewer: w.viewer())
+        var renamed = ex("fam-inverted-row")
+        renamed.names = .init("Remada invertida")
+        try await w.uc.updateCustomExercise(renamed, viewer: w.viewer())
         #expect(try await w.uc.exercise("fam-inverted-row").name(.ptBR) == "Remada invertida")
         #expect(await w.workout("w-legs1").items.last?.exercise.name(.ptBR) == "Remada invertida")
     }
@@ -39,10 +41,15 @@ import Testing
         let w = await World()
         let base = ex("barbell-bench-press")
         #expect(!ExerciseRules.canEdit(base, viewer: try await w.viewer()))
-        await #expect(throws: WorkoutsError(.forbidden)) { try await w.uc.renameCustomExercise(base, to: "Supino", viewer: w.viewer()) }
+        await #expect(throws: WorkoutsError(.forbidden)) { try await w.uc.updateCustomExercise(base, viewer: w.viewer()) }
         await #expect(throws: WorkoutsError(.forbidden)) { try await w.uc.deleteCustomExercise(base, viewer: w.viewer()) }
         // Dependente com conta só edita o que criou.
         let lia = Viewer(familyId: "f-1", memberId: World.lia, kind: .dependent, isAdmin: false)
         #expect(!ExerciseRules.canEdit(ex("fam-inverted-row"), viewer: lia))
+        // O que criou ela edita, mas só um adulto exclui (RN-SAU-EXERCICIO-003).
+        var own = ex("fam-inverted-row")
+        own.createdBy = World.lia
+        #expect(ExerciseRules.canEdit(own, viewer: lia) && !ExerciseRules.canDelete(own, viewer: lia))
+        await #expect(throws: WorkoutsError(.forbidden)) { try await w.uc.deleteCustomExercise(own, viewer: lia) }
     }
 }

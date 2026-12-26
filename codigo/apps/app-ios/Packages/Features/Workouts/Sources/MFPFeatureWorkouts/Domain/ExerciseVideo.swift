@@ -8,6 +8,14 @@ public struct ExerciseVideo: Equatable, Sendable {
     public init(url: String, addedBy: String, addedAt: Date) { self.url = url; self.addedBy = addedBy; self.addedAt = addedAt }
 }
 
+/// What only the family knows of an exercise, which the library list does not bring: who created it (nil in the ones of the
+/// library) and its video.
+public struct ExerciseFamilySide: Equatable, Sendable {
+    public let createdBy: String?
+    public let video: ExerciseVideo?
+    public init(createdBy: String?, video: ExerciseVideo?) { self.createdBy = createdBy; self.video = video }
+}
+
 /// "Vídeo da família" of the detail. `addedBy` is the name of who added it, or nil when that person left the family; only
 /// adults change it (`canChange`, RN-SAU-EXERCICIO-009).
 public struct FamilyVideo: Equatable, Sendable {

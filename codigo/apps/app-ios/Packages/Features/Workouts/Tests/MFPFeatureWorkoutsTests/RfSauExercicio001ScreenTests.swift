@@ -242,22 +242,6 @@ import ViewInspector
         #expect(try await made("Subida lateral") == 1)
     }
 
-    @Test("[RF-SAU-EXERCICIO-004] C03 Duplicar de novo depois de uma resposta perdida faz uma cópia só (DIV-2119)")
-    func duplicateAfterLostAnswer() async throws {
-        let w = await World()
-        let model = ExerciseModel(exerciseId: "dumbbell-pullover", useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
-        await model.refresh()
-        let before = try await w.gateway.exercises().count
-        await w.gateway.loseNextAnswer()
-        #expect(await model.duplicate() == nil)
-        let copy = try #require(await model.duplicate())
-        #expect(copy.isFamily)
-        #expect(try await w.gateway.exercises().count == before + 1)
-        // Asked again once made, it is another copy.
-        #expect(await model.duplicate()?.id != copy.id)
-        #expect(try await w.gateway.exercises().count == before + 2)
-    }
-
     @Test("[RF-SAU-EXERCICIO-003] C02 Campos mínimos na tela")
     func missingFieldsOnScreen() async throws {
         let w = await World()

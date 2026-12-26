@@ -354,9 +354,12 @@ public struct UpdateCustomExerciseRequest: Codable, Equatable, Sendable {
     public let secondaryMuscles: [String]?
     public let equipment: String?
     public let logType: String?
-    public init(familyId: String, exerciseId: String, name: String?, primaryMuscles: [String]?, secondaryMuscles: [String]?, equipment: String?, logType: String?) {
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010); left out, the exercise keeps the one it has.
+    public let timerMode: String?
+    public init(familyId: String, exerciseId: String, name: String?, primaryMuscles: [String]?, secondaryMuscles: [String]?, equipment: String?, logType: String?,
+                timerMode: String?) {
         self.familyId = familyId; self.exerciseId = exerciseId; self.name = name; self.primaryMuscles = primaryMuscles
-        self.secondaryMuscles = secondaryMuscles; self.equipment = equipment; self.logType = logType
+        self.secondaryMuscles = secondaryMuscles; self.equipment = equipment; self.logType = logType; self.timerMode = timerMode
     }
 }
 

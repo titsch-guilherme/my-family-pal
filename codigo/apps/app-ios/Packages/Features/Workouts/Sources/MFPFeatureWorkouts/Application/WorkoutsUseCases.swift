@@ -115,25 +115,29 @@ public struct WorkoutsUseCases: Sendable {
         e = Exercise(id: id ?? ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
                      logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy,
                      stopwatch: e.stopwatch)
+        try Self.check(e)
         return try await gateway.createCustomExercise(e)
     }
 
-    public func renameCustomExercise(_ e: Exercise, to name: String, viewer: Viewer) async throws {
+    /// Saves the exercise as the form left it (RF-SAU-EXERCICIO-004 C01).
+    public func updateCustomExercise(_ e: Exercise, viewer: Viewer) async throws {
         guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        guard ExerciseRules.validate(name: name, logType: e.logType, primary: e.primary, secondary: e.secondary).isEmpty else {
-            throw WorkoutsError(.validation, "name")
-        }
-        var updated = e
-        updated.names = .init(name.trimmingCharacters(in: .whitespacesAndNewlines))
-        try await gateway.updateCustomExercise(updated)
+        try Self.check(e)
+        try await gateway.updateCustomExercise(e)
+    }
+
+    private static func check(_ e: Exercise) throws {
+        let errors = ExerciseRules.validate(name: e.names.pt, logType: e.logType, primary: e.primary, secondary: e.secondary)
+        guard errors.isEmpty else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
     }
 
     /// Quantos treinos perdem o exercício ao excluir (a confirmação simples diz o número).
     public func deletionImpact(_ e: Exercise) async throws -> Int { try await gateway.workoutsUsing(exerciseId: e.id) }
 
     public func deleteCustomExercise(_ e: Exercise, viewer: Viewer) async throws {
-        guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        try await gateway.deleteCustomExercise(id: e.id)
+        guard ExerciseRules.canDelete(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        // Asked again after a lost answer, it is already gone.
+        do { try await gateway.deleteCustomExercise(id: e.id) } catch let error as WorkoutsError where error.kind == .notFound {}
     }
 
     /// Adds, changes or takes away (nil) the family's video (RF-SAU-EXERCICIO-007 C01, C03, C05).

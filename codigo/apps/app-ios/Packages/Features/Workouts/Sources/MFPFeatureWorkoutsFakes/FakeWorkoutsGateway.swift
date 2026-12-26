@@ -123,12 +123,14 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func deleteCustomExercise(id: String) async throws {
         try check()
-        guard let e = catalog.first(where: { $0.id == id }), e.isFamily else { throw WorkoutsError(.forbidden) }
+        guard let e = catalog.first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
+        guard e.isFamily else { throw WorkoutsError(.forbidden) }
         catalog.removeAll { $0.id == id }
         for (wid, var w) in workoutsById {
             w.items.removeAll { $0.exercise.id == id }
             workoutsById[wid] = w
         }
+        if losesAnswer { losesAnswer = false; throw WorkoutsError(.network) }
     }
 
     /// The family's video of each exercise (RF-SAU-EXERCICIO-007), by exercise id.
@@ -138,7 +140,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     /// Makes the next change of a video fail, as the service not answering.
     public func failNextVideo() { videoFailure = true }
 
-    public func video(exerciseId: String) async throws -> ExerciseVideo? { try check(); return videos[exerciseId] }
+    public func familySide(exerciseId: String) async throws -> ExerciseFamilySide {
+        try check()
+        return ExerciseFamilySide(createdBy: catalog.first { $0.id == exerciseId }?.createdBy, video: videos[exerciseId])
+    }
     public func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo? {
         try check()
         if videoFailure { videoFailure = false; throw WorkoutsError(.network) }

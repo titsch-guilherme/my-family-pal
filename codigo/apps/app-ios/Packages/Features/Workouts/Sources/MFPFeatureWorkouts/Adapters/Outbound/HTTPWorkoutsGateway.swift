@@ -16,6 +16,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
     static let libraryTTL: TimeInterval = 60
+    /// The family exercises written here (nil: deleted) stay over the library for a while: the search is made from an index
+    /// that follows the commands a little later and has no version to wait for, so it could still answer the old name, or
+    /// the exercise that was deleted.
+    private var written: [String: (exercise: Exercise?, at: Date)] = [:]
+    static let writtenTTL: TimeInterval = 120
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
@@ -150,6 +155,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         context = nil
         exerciseCache = [:]
         libraryCache = [:]
+        written = [:]
     }
 
     public func members() async throws -> [HealthMember] {
@@ -174,8 +180,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func exercises() async throws -> [Exercise] {
         let asked = account
-        let out = try await library(memberId: nil).map(exercise)
-        if asked == account { for e in out { exerciseCache[e.id] = e } }
+        var out = try await library(memberId: nil).map(exercise)
+        guard asked == account else { return out }
+        written = written.filter { Date.now.timeIntervalSince($0.value.at) < Self.writtenTTL }
+        let read = Set(out.map(\.id))
+        out = out.compactMap { e in written[e.id].map(\.exercise) ?? e }
+        out += written.values.compactMap(\.exercise).filter { !read.contains($0.id) }
+        for e in out { exerciseCache[e.id] = e }
         return out
     }
 
@@ -226,30 +237,41 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         var created = e
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
-        if asked == account { exerciseCache[id] = created }
+        if asked == account { keep(created, id) }
         libraryCache = [:]
         return created
     }
 
+    private func keep(_ e: Exercise?, _ id: String) {
+        exerciseCache[id] = e
+        written[id] = (e, .now)
+    }
+
     public func updateCustomExercise(_ e: Exercise) async throws {
+        let asked = account
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
-            secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
+            secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue,
+            timerMode: Self.timerMode(e)))
+        if asked == account { keep(e, e.id) }
         libraryCache = [:]
     }
 
     public func deleteCustomExercise(id: String) async throws {
+        let asked = account
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
+        if asked == account { keep(nil, id) }
         libraryCache = [:]
     }
 
     /// Always asked to the service: the video is not in the catalog the app ships with, nor in the library list.
-    public func video(exerciseId: String) async throws -> ExerciseVideo? {
+    public func familySide(exerciseId: String) async throws -> ExerciseFamilySide {
         let fid = try await familyId()
         let d: ExerciseDTO = try await query(HealthWorkoutsContracts.getExercisePath, ["familyId": fid, "exerciseId": exerciseId, "locale": locale])
-        return d.video.map { ExerciseVideo(url: $0.url, addedBy: $0.addedBy, addedAt: Self.date($0.addedAt) ?? .now) }
+        return ExerciseFamilySide(createdBy: d.createdBy,
+                                  video: d.video.map { ExerciseVideo(url: $0.url, addedBy: $0.addedBy, addedAt: Self.date($0.addedAt) ?? .now) })
     }
 
     public func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo? {

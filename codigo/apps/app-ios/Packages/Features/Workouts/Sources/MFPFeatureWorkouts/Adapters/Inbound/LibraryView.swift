@@ -49,7 +49,7 @@ public struct LibraryView: View {
                 .healthPageTop(sizeClass)
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                    if model.creating { createForm } else { list }
+                    if model.creating { ExerciseForm(draft: $model.draft) } else { list }
                 }
                 .frame(maxWidth: HealthPage.content, alignment: .leading)
                 .padding(.horizontal, HealthPage.margin(sizeClass))
@@ -295,73 +295,6 @@ public struct LibraryView: View {
             .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(on ? MfpColor.actionPrimaryBg : MfpColor.borderControl, lineWidth: 1.5) }
             .overlay { if on { MfpStrokeIcon(HealthGlyph.check, size: 16, lineWidth: 3).foregroundStyle(MfpColor.actionPrimaryFg) } }
             .frame(width: 22, height: 22)
-    }
-
-    // MARK: Criar
-
-    private var createForm: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s4) {
-            MfpField(T.commonName, text: $model.draft.name, error: model.draft.nameError)
-            VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                Text(T.exercisesPrimaryMuscle).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-                // .bl-chips: rolam na horizontal no celular e quebram linha a partir de 600 pt.
-                if sizeClass == .regular {
-                    ChipFlow(spacing: MfpSpace.s2) { muscleChips }.padding(.bottom, 2)
-                } else {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: MfpSpace.s2) { muscleChips }.padding(.bottom, 2)
-                    }
-                    .scrollClipDisabled(false)
-                }
-            }
-            selectField(T.exercisesEquipment, value: MuscleNames.name(model.draft.equipment)) {
-                ForEach([Equipment.other, .dumbbellPair, .dumbbellSingle, .barbell, .machine, .bodyweight, .cable, .kettlebell, .band], id: \.self) { e in
-                    Button(MuscleNames.name(e)) { model.draft.equipment = e }
-                }
-            }
-            // "Como registrar" é um campo de escolha, como o Equipamento (r11).
-            selectField(T.exercisesHowToLog, value: model.draft.log?.name ?? "", help: model.draft.log?.hint, error: model.draft.logError) {
-                ForEach(LogChoice.allCases, id: \.self) { c in
-                    Button(c.name) { model.draft.log = c }
-                }
-            }
-            MfpParagraph(T.exercisesCreateHelp, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary)
-        }
-        // `mfp-screen__body--form`: até 560 pt, centralizado.
-        .frame(maxWidth: 560, alignment: .leading)
-        .frame(maxWidth: .infinity)
-    }
-
-    @ViewBuilder private var muscleChips: some View {
-        ForEach(model.draft.allMuscles ? MuscleGroup.allCases.filter { $0 != .fullBody } : [.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
-            let on = model.draft.primary.contains(g)
-            MfpChip(MuscleNames.name(g), selected: on) {
-                if on { model.draft.primary.removeAll { $0 == g } } else if model.draft.primary.count < 3 { model.draft.primary.append(g) }
-            } leading: { EmptyView().frame(width: 0) }
-        }
-        if !model.draft.allMuscles { MfpChip(T.exercisesMoreMuscles) { model.draft.allMuscles = true } }
-    }
-
-    /// Campo de escolha (`select.mfp-field__input`): rótulo em cima e o valor no campo; o menu lista as opções.
-    private func selectField<Options: View>(_ label: String, value: String, help: String? = nil, error: String? = nil,
-                                            @ViewBuilder options: () -> Options) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-            Menu { options() } label: {
-                HStack {
-                    Text(value).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
-                    Spacer()
-                }
-                .padding(.horizontal, 14)
-                .frame(minHeight: 48)
-                .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
-                .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1))
-            }
-            .accessibilityLabel(label)
-            .accessibilityValue(value)
-            .accessibilityHint(error ?? help ?? "")
-            if let error { MfpFieldMessage(error, error: true) } else if let help { MfpFieldMessage(help) }
-        }
     }
 
     // MARK: Dock

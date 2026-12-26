@@ -68,7 +68,9 @@ public struct WorkoutsRootView: View {
         case .exercise:
             if let exercise {
                 ExerciseView(model: exercise, history: false, addLabel: addLabel, onBack: { flow.pop() },
-                             onHistory: { flow.push(.history(exercise.exerciseId)) }, onAdd: { addFromDetail(exercise.exerciseId) })
+                             onHistory: { flow.push(.history(exercise.exerciseId)) }, onAdd: { addFromDetail(exercise.exerciseId) },
+                             onChanged: { library?.changed($0) }, onCreated: { created($0, from: exercise.exerciseId) },
+                             onDeleted: { deleted(exercise.exerciseId) })
                     .id(ObjectIdentifier(exercise))
             }
         case .history:
@@ -87,6 +89,19 @@ public struct WorkoutsRootView: View {
     private var addLabel: String? {
         guard flow.stack.dropLast().last.map({ if case .library(let p) = $0, p != .browse { true } else { false } }) == true else { return nil }
         return T.exercisesAddToWorkout
+    }
+
+    /// Adding, the copy is chosen and the library comes back; otherwise its page takes the place of the one it came from.
+    /// Who left that page before the answer stays where they are.
+    private func created(_ e: Exercise, from id: String) {
+        guard flow.screen == .exercise(id) else { return }
+        flow.pop()
+        if case .library(let p) = flow.screen, p != .browse, let library { library.pick(e) } else { flow.push(.exercise(e.id)) }
+    }
+
+    private func deleted(_ id: String) {
+        library?.forget(id)
+        if flow.screen == .exercise(id) { flow.pop() }
     }
 
     private func addFromDetail(_ id: String) {

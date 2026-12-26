@@ -39,7 +39,7 @@ import Testing
             "/CreateCustomExercise": #"{"commandId":"c","status":"completed","aggregateId":"fam-1"}"#,
             "/UpdateCustomExercise": #"{"commandId":"c","status":"completed"}"#,
             "/DeleteCustomExercise": #"{"commandId":"c","status":"completed"}"#,
-            "/GetExercise": #"{"exerciseId":"fam-1","origin":"family","name":"A","primaryMuscles":["back"],"secondaryMuscles":[],"equipment":"other","logType":"weight_reps","status":"active","video":{"url":"https://youtu.be/abc123XYZ_0","addedBy":"m-marina","addedAt":"2026-12-07T12:00:00Z"}}"#,
+            "/GetExercise": #"{"exerciseId":"fam-1","origin":"family","name":"A","primaryMuscles":["back"],"secondaryMuscles":[],"equipment":"other","logType":"weight_reps","status":"active","createdBy":"m-lia","video":{"url":"https://youtu.be/abc123XYZ_0","addedBy":"m-marina","addedAt":"2026-12-07T12:00:00Z"}}"#,
             "/SetExerciseVideo": #"{"commandId":"c","status":"completed"}"#,
             "/CreateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-new"}"#,
             "/UpdateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-1"}"#,
@@ -112,10 +112,31 @@ import Testing
                             "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession"])
     }
 
+    @Test("[RF-SAU-EXERCICIO-004] C01 the change goes with how the time is counted, and stays over a library still with the old name")
+    func editedStaysOverTheOldLibrary() async throws {
+        var routes = Self.routes()
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-1","origin":"family","name":"Antigo","primaryMuscles":["back"],"equipment":"other","logType":"duration","timerMode":"countdown"}],"nextToken":null}"#
+        let (gw, t) = gateway(routes)
+        var e = try #require(try await gw.exercises().first)
+        #expect(try await gw.familySide(exerciseId: "fam-1").createdBy == "m-lia")
+        e.names = .init("Novo")
+        e.stopwatch = true
+        try await gw.updateCustomExercise(e)
+        let body = String(decoding: try #require(t.requests.last?.httpBody), as: UTF8.self)
+        #expect(body.contains(#""timerMode":"stopwatch""#), "\(body)")
+        #expect(try await gw.exercises().map { $0.name(.ptBR) } == ["Novo"])
+        // Deleted, it does not come back either; and the next account sees what the service says.
+        try await gw.deleteCustomExercise(id: "fam-1")
+        #expect(try await gw.exercises().isEmpty)
+        let account: any WorkoutsGateway = gw
+        await account.signedOut()
+        #expect(try await gw.exercises().map { $0.name(.ptBR) } == ["Antigo"])
+    }
+
     @Test("[RF-SAU-EXERCICIO-007] the family video is read from GetExercise, and taking it away sends url null")
     func familyVideo() async throws {
         let (gw, t) = gateway(Self.routes())
-        #expect(try await gw.video(exerciseId: "fam-1") == ExerciseVideo(url: "https://youtu.be/abc123XYZ_0", addedBy: "m-marina", addedAt: HTTPWorkoutsGateway.date("2026-12-07T12:00:00Z")!))
+        #expect(try await gw.familySide(exerciseId: "fam-1").video == ExerciseVideo(url: "https://youtu.be/abc123XYZ_0", addedBy: "m-marina", addedAt: HTTPWorkoutsGateway.date("2026-12-07T12:00:00Z")!))
         #expect(try await gw.setVideo(exerciseId: "fam-1", url: "https://youtu.be/abc123XYZ_0")?.addedBy == "m-guilherme")
         #expect(try await gw.setVideo(exerciseId: "fam-1", url: nil) == nil)
         let body = String(decoding: try #require(t.requests.last?.httpBody), as: UTF8.self)
