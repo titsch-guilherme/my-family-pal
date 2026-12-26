@@ -1648,7 +1648,8 @@
           "h": 0.085
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-compact-nativo.png",
@@ -1669,7 +1670,8 @@
           "h": 0.18
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-expanded-escuro-nativo.png",
@@ -1690,7 +1692,8 @@
           "h": 0.25
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-expanded-nativo.png",
@@ -1711,7 +1714,8 @@
           "h": 0.198
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-large-escuro-nativo.png",
@@ -1732,7 +1736,8 @@
           "h": 0.213
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-large-nativo.png",
@@ -1753,7 +1758,8 @@
           "h": 0.169
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-medium-escuro-nativo.png",
@@ -1782,7 +1788,8 @@
           "h": 0.105
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-alimentos-detalhe-sem-alergenos-medium-nativo.png",
@@ -1811,31 +1818,8 @@
           "h": 0.067
         }
       ],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9391,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9384,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+      "dono": "frente 6 (RFs novos da alimentação no iPhone)",
+      "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
       "arquivo": "ios-diario-futuro-expanded-nativo.png",
@@ -2126,18 +2110,6 @@
       "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
-      "arquivo": "ios-meta-nutricional-remover-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "MetaNutricional",
-      "estado": "remover",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "1ec1fd1f9300bb04",
-      "aderencia": 0.9381,
-      "regioes": [],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
-    },
-    {
       "arquivo": "ios-meta-nutricional-remover-medium-nativo.png",
       "decisao": "DEC-1981",
       "tela": "MetaNutricional",
@@ -2291,66 +2263,6 @@
       "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
-      "arquivo": "ios-receitas-lista-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Receitas",
-      "estado": "lista",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "9ba637d8bd10799d",
-      "aderencia": 0.7898,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-receitas-lista-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Receitas",
-      "estado": "lista",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "9ba637d8bd10799d",
-      "aderencia": 0.7607,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-restricoes-dependente-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Restricoes",
-      "estado": "dependente",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9345,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-restricoes-dependente-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Restricoes",
-      "estado": "dependente",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9448,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-restricoes-dependente-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Restricoes",
-      "estado": "dependente",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.94,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-restricoes-dependente-medium-nativo.png",
       "decisao": "DEC-1981",
       "tela": "Restricoes",
@@ -2359,42 +2271,6 @@
       "tema": "claro",
       "prototipo_hash": "291913cf9d8d80a7",
       "aderencia": 0.93,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-registrado-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "registrado",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9319,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-registrado-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "registrado",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9328,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-registrado-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "registrado",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9475,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
@@ -2520,6 +2396,42 @@
       "aderencia": 0.9471,
       "regioes": [],
       "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-restricoes-alergias-large-escuro-nativo.png",
+      "decisao": "DEC-1986",
+      "tela": "Restricoes",
+      "estado": "alergias",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "291913cf9d8d80a7",
+      "aderencia": 0.9473,
+      "regioes": [],
+      "dono": "gaveta do protótipo largo destaca Diário (como na DEC-1984); sem dono de código"
+    },
+    {
+      "arquivo": "ios-restricoes-alergias-large-nativo.png",
+      "decisao": "DEC-1986",
+      "tela": "Restricoes",
+      "estado": "alergias",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "291913cf9d8d80a7",
+      "aderencia": 0.9377,
+      "regioes": [],
+      "dono": "gaveta do protótipo largo destaca Diário (como na DEC-1984); sem dono de código"
+    },
+    {
+      "arquivo": "ios-restricoes-alergias-medium-escuro-nativo.png",
+      "decisao": "DEC-1986",
+      "tela": "Restricoes",
+      "estado": "alergias",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "291913cf9d8d80a7",
+      "aderencia": 0.9496,
+      "regioes": [],
+      "dono": "gaveta do protótipo largo destaca Diário (como na DEC-1984); sem dono de código"
     },
     {
       "arquivo": "ios-alimentos-acoes-large-nativo.png",

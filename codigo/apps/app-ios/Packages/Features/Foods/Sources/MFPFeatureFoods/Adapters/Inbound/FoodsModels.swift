@@ -395,7 +395,7 @@ public final class FoodDetailModel: FoodsCommandModel {
             let context = try await useCases.context()
             let food = try await useCases.food(context, foodId)
             let old = content
-            state = .ready(Content(context: context, food: food, chosen: old?.chosen, alreadyInFamily: old?.alreadyInFamily ?? false, restrictions: old?.restrictions))
+            state = .ready(Content(context: context, food: food, chosen: old?.chosen, alreadyInFamily: food.inFamily || old?.alreadyInFamily == true, restrictions: old?.restrictions))
             if old?.restrictions == nil, let r = try? await useCases.restrictions(context, member: context.memberId), var c = content {
                 c.restrictions = r
                 state = .ready(c)

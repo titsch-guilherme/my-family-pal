@@ -238,6 +238,17 @@ onFlowComplete:
     timeout: 15000
 - assertVisible: "210"
 - runFlow: ../../subflows/escolher-gramas.yaml
+# "1.500" digitado em português é mil e quinhentos, não um e meio (DEC-2011). No iPhone entra com a regra de lá.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/trocar-quantidade.yaml
+          env:
+            CAMPO: "Quanto\\?"
+            VALOR: "1.500"
+      - assertVisible: "1\\.335"
 - runFlow:
     file: ../../subflows/trocar-quantidade.yaml
     env:

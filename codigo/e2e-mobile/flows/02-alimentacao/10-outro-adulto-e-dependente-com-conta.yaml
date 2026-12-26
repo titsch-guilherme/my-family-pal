@@ -1,0 +1,526 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-009][RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RESTRICAO-003][RF-ALI-ALIMENTO-003][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-CARDAPIO-002] 10 outro adulto e dependente com conta"
+tags:
+  - 02-alimentacao
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 10 — Alimentação entre os adultos da família e um dependente com conta (módulo 02, Android e iPhone). Caixa preta contra
+# dev (ADR-0066): três contas de teste vazias num aparelho só, uma por vez. Ana cria a família com o dependente Theo e
+# convida o Bruno, um adulto sem papel de administrador; o Bruno vê o diário da Ana e registra nele, e cuida da meta e das
+# alergias do Theo; o Theo vincula a conta e fica com o próprio diário e a própria meta, sem as ações de adulto nos
+# catálogos e no cardápio. Nada é simulado. Porte da jornada web 02/10, com os casos do dependente nas outras seções.
+#
+# No iPhone o link do convite abre no Safari (PQ-182): a pessoa aceita pelo web-app e segue no app.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-009 · C03
+#   RF-ALI-DIARIO-011 · C02, C03 e C04
+#   RF-ALI-MACRO-002 · C02 e C03
+#   RF-ALI-RESTRICAO-003 · C01 e C02
+#   RF-ALI-ALIMENTO-003 · C02
+#   RF-ALI-RECEITA-002 · C02
+#   RF-ALI-RECEITA-003 · C06
+#   RF-ALI-CARDAPIO-002 · C02
+
+# Pré-voo: três contas de teste vazias. Ana cria a família, o dependente Theo com convite de vínculo e o convite do Bruno.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - stopApp: com.apple.mobilesafari
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+      CONTA: ana
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bruno Teste"
+      CONTA: bruno
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Theo Teste"
+      CONTA: theo
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Theo"
+- scrollUntilVisible:
+    element: "Compartilhar convite de vínculo"
+    direction: DOWN
+- tapOn: "Compartilhar convite de vínculo"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- evalScript: ${output.linkTheo = output.link}
+- extendedWaitUntil:
+    visible: "Vínculo pendente"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Bruno"
+- evalScript: ${output.linkBruno = output.link}
+
+# Ana copia um alimento para o catálogo da família e cadastra uma receita.
+- tapOn: "Alimentação"
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+- tapOn: "Buscar alimento"
+- inputText: "iogurte natural desnatado"
+- extendedWaitUntil:
+    visible: "Iogurte, natural, desnatado"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Iogurte, natural, desnatado"
+- extendedWaitUntil:
+    visible: "Informação nutricional.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Adicionar ao catálogo da família"
+    direction: DOWN
+- tapOn: "Adicionar ao catálogo da família"
+- extendedWaitUntil:
+    visible: "Da família \\(1\\)"
+    timeout: 20000
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Banana amassada"
+      CATEGORIA: "Café da manhã"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "240"
+
+# Ana registra o almoço dela.
+- extendedWaitUntil:
+    visible: "Diário"
+    timeout: 15000
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Salada da Ana"
+      KCAL: "320"
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/registrar-no-diario.yaml
+    env:
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "100"
+
+# Ana abre "Dieta e alergias" do Theo e marca a alergia a amendoim (RESTRICAO-003 C01).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element: "Theo"
+    direction: UP
+- tapOn: "Theo"
+- extendedWaitUntil:
+    visible: "Diário d[ao] Theo.*"
+    timeout: 15000
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alterar: Alergias e intolerâncias"
+    timeout: 15000
+- assertVisible: "Restrições d[ao] Theo\\. Todo adulto da família é responsável .*"
+- tapOn: "Alterar: Alergias e intolerâncias"
+- extendedWaitUntil:
+    visible: "Amendoim"
+    timeout: 15000
+- tapOn: "Amendoim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alergia a amendoim"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# Bruno entra e aceita o convite: vira membro adulto, sem o papel de administrador.
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.bruno.email}
+      SENHA: ${output.bruno.senha}
+      LINK: ${output.linkBruno}
+      BOTAO: "Aceitar convite"
+      AREA: "Alimentação"
+      SAIR: "sim"
+
+# Bruno escolhe a Ana no seletor do diário, vê o almoço dela e registra nele; o Theo também está no seletor
+# (DIARIO-011 C02 e C04).
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Theo"
+    timeout: 20000
+- tapOn: "Ana.*"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Salada da Ana"
+      VALOR: "320 kcal"
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Suco que o Bruno anotou"
+      KCAL: "110"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Suco que o Bruno anotou"
+      VALOR: "110 kcal"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Salada da Ana"
+      VALOR: "320 kcal"
+
+# Bruno favorita a banana do almoço da Ana. Os favoritos são da família: o Theo a vê nos dele e a tira, e ela sai
+# também para o Bruno, no fim (DIARIO-009 C03).
+- scrollUntilVisible:
+    element: "Bananas, cruas.*"
+    direction: DOWN
+- tapOn: "Bananas, cruas.*"
+- extendedWaitUntil:
+    visible: "Marcar como favorito"
+    timeout: 15000
+- tapOn: "Marcar como favorito"
+- extendedWaitUntil:
+    notVisible: "Marcar como favorito"
+    timeout: 10000
+
+# Bruno vê e muda as alergias do Theo (RESTRICAO-003 C02).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element: "Theo"
+    direction: UP
+- tapOn: "Theo"
+- extendedWaitUntil:
+    visible: "Diário d[ao] Theo.*"
+    timeout: 15000
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alergia a amendoim"
+    timeout: 20000
+- tapOn: "Alterar: Alergias e intolerâncias"
+- extendedWaitUntil:
+    visible: "Amendoim"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Intolerância à lactose"
+    direction: DOWN
+- scroll
+- waitForAnimationToEnd
+- tapOn: "Intolerância à lactose"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Intolerância à lactose"
+    timeout: 15000
+- assertVisible: "Alergia a amendoim"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 15000
+
+# Bruno define a meta de proteína do Theo em 30 g, sem aprovação de ninguém (MACRO-002 C02).
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Meta d[ao] Theo\\. Todo adulto da família é responsável .*"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar a meta d[ao] Theo"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "30"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- assertVisible: ".*Proteína 30 g.*"
+- assertNotVisible: ".*[Aa]prova.*"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# Theo entra e vincula a conta ao perfil dele.
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Bruno"
+      EMAIL: ${output.theo.email}
+      SENHA: ${output.theo.senha}
+      LINK: ${output.linkTheo}
+      BOTAO: "Vincular conta"
+      AREA: "Alimentação"
+
+# O diário do Theo não tem seletor de membro; ele registra dois itens, muda um e remove o outro (DIARIO-011 C03).
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- assertNotVisible: "Ana.*"
+- assertNotVisible: "Bruno.*"
+- assertNotVisible: "Você"
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Sanduíche do Theo"
+      KCAL: "280"
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Biscoito do Theo"
+      KCAL: "90"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Sanduíche do Theo"
+      VALOR: "280 kcal"
+- assertNotVisible: "Salada da Ana"
+- tapOn: "Biscoito do Theo"
+- tapOn: "Remover"
+- extendedWaitUntil:
+    notVisible: "Biscoito do Theo"
+    timeout: 15000
+
+# A banana que o Bruno marcou está nos favoritos do Theo, que a tira (DIARIO-009 C03).
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Favoritos"
+- extendedWaitUntil:
+    visible: "Bananas, cruas"
+    timeout: 15000
+- tapOn: "Bananas, cruas"
+- extendedWaitUntil:
+    visible: "Tirar dos favoritos"
+    timeout: 15000
+- tapOn: "Tirar dos favoritos"
+- extendedWaitUntil:
+    visible: "Marcar como favorito"
+    timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+# Ela sai também da lista de favoritos.
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Favoritos"
+- extendedWaitUntil:
+    notVisible: "Bananas, cruas"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# Theo muda a própria meta de proteína para 40 g (MACRO-002 C03; o Bruno confere no fim).
+- scrollUntilVisible:
+    element: "Ajustar meta"
+    direction: UP
+- tapOn: "Ajustar meta"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 15000
+- assertVisible: ".*Proteína 30 g.*"
+- scrollUntilVisible:
+    element: "Alterar a meta"
+    direction: DOWN
+- tapOn: "Alterar a meta"
+- extendedWaitUntil:
+    visible: "Proteína, g"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "40"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: ".*Proteína 40 g.*"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# O cardápio sem semana gerada não oferece "Gerar cardápio" ao Theo (CARDAPIO-002 C02).
+- scrollUntilVisible:
+    element: "Cardápio"
+    direction: UP
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para esta semana"
+    timeout: 20000
+- assertNotVisible: "Gerar cardápio"
+- assertNotVisible: "Gerar"
+
+# Receitas: sem "Nova receita" na lista e sem editar nem excluir no detalhe (RECEITA-003 C06, RECEITA-002 C02).
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Banana amassada"
+    timeout: 20000
+- assertNotVisible: "Adicionar"
+- assertNotVisible: "(Criar|Nova) receita"
+- tapOn: "Banana amassada"
+- extendedWaitUntil:
+    visible: "2 porções · Para .*"
+    timeout: 20000
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Marcar como favorita"
+    timeout: 15000
+- assertNotVisible: "Editar.*"
+- assertNotVisible: "Excluir.*"
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    notVisible: "Marcar como favorita"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+
+# Alimentos: vê os detalhes, sem cadastrar, editar nem excluir (ALIMENTO-003 C02).
+- extendedWaitUntil:
+    visible: "Alimentos"
+    timeout: 15000
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Iogurte, natural, desnatado"
+    timeout: 20000
+- assertNotVisible: "Adicionar"
+- assertNotVisible: "Cadastrar.*"
+- tapOn: "Iogurte, natural, desnatado"
+- extendedWaitUntil:
+    visible: "Informação nutricional.*"
+    timeout: 15000
+- assertNotVisible: "Mais ações"
+- scrollUntilVisible:
+    element: "Calorias"
+    direction: DOWN
+- assertVisible: "50 kcal"
+- assertNotVisible: "Adicionar ao catálogo da família"
+- assertNotVisible: "Editar.*"
+- assertNotVisible: "Excluir.*"
+- runFlow: ../../subflows/voltar.yaml
+
+# Bruno volta: vê no diário do Theo o que ele registrou e, na meta, que foi o Theo quem a mudou, e quando.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Theo"
+      EMAIL: ${output.bruno.email}
+      SENHA: ${output.bruno.senha}
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Favoritos"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: ".*favorit.*"
+    timeout: 15000
+- assertNotVisible: "Bananas, cruas"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Theo"
+    direction: UP
+- tapOn: "Theo"
+- extendedWaitUntil:
+    visible: "Diário d[ao] Theo.*"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Sanduíche do Theo"
+      VALOR: "280 kcal"
+- assertNotVisible: "Biscoito do Theo"
+- scrollUntilVisible:
+    element: "Ajustar meta"
+    direction: UP
+- tapOn: "Ajustar meta"
+- extendedWaitUntil:
+    visible: ".*Proteína 40 g.*"
+    timeout: 20000
+- assertVisible: "Última alteração: .*·.Theo.*"

@@ -225,6 +225,8 @@ import UIKit
     func adicionarDescartar() async throws {
         let m = await FoodsWorld().add(meal: .afternoonSnack)
         for n in ["Iogurte natural integral", "Granola"] { m.toggle(try quick(m, n)) }
+        // The dialog opens over the Escolhidos tab, as in the prototype AdicionarAlimento `descartar`.
+        m.setTab(.chosen)
         try await adicionar("adicionar-alimento-descartar", m, sheet: .discard)
     }
 

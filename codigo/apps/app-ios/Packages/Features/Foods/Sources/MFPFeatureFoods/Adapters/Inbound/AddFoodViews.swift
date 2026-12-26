@@ -234,12 +234,21 @@ private struct AddFoodContent: View {
                 }
             } else if s.tab == .chosen {
                 ForEach(s.chosen) { c in
-                    MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
-                                macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
-                                action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    // As chosen from Recentes or Favoritos, untouched: the same row there, with the grams, "Verificado" and the
+                    // fiber (prototype AdicionarAlimento `escolhidos`).
+                    // The copy that knows the fiber wins: a food can be in both lists, one of them without nutrients.
+                    let copies = (s.quick.recent + s.quick.favorites).filter { Chosen.of($0) == c }
+                    if let item = copies.first(where: { !$0.nutrients.isEmpty }) ?? copies.first {
+                        QuickRow(model: model, s: s, item: item, onDetail: onDetail)
+                    } else {
+                        MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
+                                    macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
+                                    action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    }
                 }
-                // The summary under the list (prototype AdicionarAlimento `escolhidos`).
+                // The summary under the list, 4 pt further than the rows' gap (prototype AdicionarAlimento `escolhidos`).
                 Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
+                    .padding(.top, MfpSpace.s1)
             } else {
                 let recent = s.tab == .recent
                 // Prototype: the group title only on Recentes; Favoritos goes straight to the list.
