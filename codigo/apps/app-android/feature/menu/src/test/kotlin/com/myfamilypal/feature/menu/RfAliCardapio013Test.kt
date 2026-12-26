@@ -40,6 +40,19 @@ class RfAliCardapio013Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-013) C03 Passo concluído em outra tela - ao voltar o guia mostra a meta definida, também com a leitura atrasada (DIV-1312)`() {
+        val s = screens(MenuWorld(FakeMenuPersona.FirstMenu))
+        val vm = s.week()
+        s.show { }
+        s.show { MenuRoute(vm) }
+        assertTrue(s.hasLabel("1 de 4 passos feitos", substring = true))
+        s.world.state.withTargets = setOf("guilherme", "marina")
+        s.idle(5_000)
+        assertTrue(s.hasLabel("2 de 4 passos feitos", substring = true))
+        assertTrue(s.hasLabel("Feito. 2 de 2 adultos", substring = true))
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-013) C03 Passo feito fica marcado - ao voltar ao Cardápio, o guia conta de novo`() {
         val s = screens(MenuWorld(FakeMenuPersona.FirstMenu))
         val vm = s.week()

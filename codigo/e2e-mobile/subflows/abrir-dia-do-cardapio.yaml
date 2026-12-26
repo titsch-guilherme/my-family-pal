@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "escolher um dia da semana no cardápio"
+---
+# env: DIA, de 0 (segunda) a 6 (domingo).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+      index: ${DIA}
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+    index: ${DIA}

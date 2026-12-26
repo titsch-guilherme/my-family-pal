@@ -1,0 +1,327 @@
+appId: ${APP_ID}
+name: "[RF-ALI-ALIMENTO-018] 18 alimento composto"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 18 — O alimento feito de outros alimentos (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia cadastra café, leite e açúcar, junta os três num "Café com leite" cuja porção é a soma dos ingredientes,
+# registra no diário, corrige o leite e gera um cardápio com o composto. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-ALIMENTO-018 · C01 Valores pelos ingredientes; C02 Aparece na busca do diário; C03 Entra no cardápio no café da
+#                         manhã e nos lanches; C05 Ingrediente editado; C06 Sem ingredientes
+# Os ingredientes são alimentos da família: os valores são os do cenário, diga o que disser o catálogo base.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- tapOn: "Alimentação"
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 30000
+
+# Os três ingredientes.
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Café coado"
+      LIQUIDO: "sim"
+      KCAL: "2"
+      CARBOIDRATO: "0"
+      PROTEINA: "0,3"
+      GORDURA: "0"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Leite integral"
+      LIQUIDO: "sim"
+      KCAL: "62"
+      CARBOIDRATO: "4,7"
+      PROTEINA: "3,2"
+      GORDURA: "3,3"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Açúcar"
+      KCAL: "387"
+      CARBOIDRATO: "97"
+      PROTEINA: "0"
+      GORDURA: "0"
+
+# Sem ingredientes, "Salvar" fica desativado (ALIMENTO-018 C06).
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Café com leite"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Pelos ingredientes"
+    direction: DOWN
+- tapOn: "Pelos ingredientes"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+# O botão desligado não salva: o formulário continua aberto.
+- tapOn: "Salvar"
+- waitForAnimationToEnd
+- assertVisible: "Adicionar ingrediente"
+- takeScreenshot: ${PLAT}-e2e-02-18-sem-ingredientes
+
+# Com os três, "1 xícara (210 g)" tem 73 kcal e vira a medida padrão (ALIMENTO-018 C01).
+- runFlow:
+    file: ../../subflows/ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Café coado"
+      QUANTO: "150"
+      LINHA: "150 mL · 3 kcal"
+- runFlow:
+    file: ../../subflows/ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Leite integral"
+      QUANTO: "50"
+      LINHA: "50 mL · 31 kcal"
+- runFlow:
+    file: ../../subflows/ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Açúcar"
+      QUANTO: "10"
+      LINHA: "10 g · 39 kcal"
+- scrollUntilVisible:
+    element: "Nome da porção"
+    direction: DOWN
+    centerElement: true
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção"
+- inputText: "1 xícara"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: ".*1 xícara \\(210 g\\).*"
+    direction: DOWN
+- assertVisible: "(.*\\D)?73(\\D.*)?"
+- takeScreenshot: ${PLAT}-e2e-02-18-soma-dos-ingredientes
+- scrollUntilVisible:
+    element: "Lanches"
+    direction: DOWN
+- tapOn: "Café da manhã"
+- tapOn: "Lanches"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/abrir-alimento.yaml
+    env:
+      ALIMENTO: "Café com leite"
+- extendedWaitUntil:
+    visible: "(.*\\D)?1 xícara.*210 g.*"
+    timeout: 15000
+- assertVisible: "73"
+- takeScreenshot: ${PLAT}-e2e-02-18-medida-padrao
+- runFlow: ../../subflows/voltar.yaml
+
+# A busca do diário por "café" traz o composto com a medida dele, e o registro entra com 73 kcal (ALIMENTO-018 C02).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "café"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Café com leite"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: ".*1 xícara.*"
+- tapOn: "Café com leite"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- assertVisible: "Medida: 1 xícara.*|1 xícara.*"
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "1"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Café com leite registrado no café da manhã\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- extendedWaitUntil:
+    visible: "Consumido 73 kcal hoje"
+    timeout: 20000
+
+# O leite corrigido para 100 kcal leva o composto a 92 kcal, e o registro do diário fica com 73 (ALIMENTO-018 C05).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Alimentos"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/abrir-alimento.yaml
+    env:
+      ALIMENTO: "Leite integral"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Editar"
+    timeout: 10000
+- tapOn: "Editar"
+- extendedWaitUntil:
+    visible: "Editar alimento"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "100"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "10"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "6"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "4"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    file: ../../subflows/abrir-alimento.yaml
+    env:
+      ALIMENTO: "Café com leite"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+# O serviço recalcula o composto um instante depois da correção: quem volta ao alimento encontra o valor novo.
+- repeat:
+    times: 8
+    while:
+      notVisible: "92"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          visible:
+            text: "Café com leite"
+            index: 1
+          timeout: 15000
+      - tapOn:
+          text: "Café com leite"
+          index: 1
+      - extendedWaitUntil:
+          visible: "Mais ações"
+          timeout: 15000
+- assertVisible: "92"
+- takeScreenshot: ${PLAT}-e2e-02-18-ingrediente-corrigido
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Consumido 73 kcal hoje"
+    timeout: 20000
+
+# O cardápio usa o composto no café da manhã e no lanche da tarde, nunca no almoço nem no jantar (ALIMENTO-018 C03).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 60000
+- evalScript: ${output.dia = 0}
+- repeat:
+    times: 7
+    commands:
+      - scrollUntilVisible:
+          element: "Semana anterior"
+          direction: UP
+      - scrollUntilVisible:
+          element:
+            text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+            index: ${output.dia}
+          direction: DOWN
+          centerElement: true
+      - tapOn:
+          text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+          index: ${output.dia}
+      - scrollUntilVisible:
+          element:
+            text: "Café com leite"
+            below: "Café da manhã"
+          direction: DOWN
+      # Sem receita, o almoço e o jantar ficam sem item: o composto não vai para uma refeição que não foi marcada.
+      - assertNotVisible: "Almoço"
+      - scrollUntilVisible:
+          element:
+            text: "Café com leite"
+            below: "Lanche da tarde"
+          direction: DOWN
+      - assertNotVisible: "Almoço"
+      - assertNotVisible: "Jantar"
+      - evalScript: ${output.dia = output.dia + 1}
+- takeScreenshot: ${PLAT}-e2e-02-18-cardapio

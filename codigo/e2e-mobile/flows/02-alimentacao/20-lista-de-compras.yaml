@@ -1,0 +1,911 @@
+appId: ${APP_ID}
+name: "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 20 — Lista de compras (módulo 02, Android; o iPhone ainda não tem a lista). Caixa preta contra dev (ADR-0066):
+# duas contas de teste vazias num aparelho só, uma por vez. Marina cria a família com a dependente Lia, que vincula a
+# própria conta; as duas escrevem na mesma lista, e o cardápio aprovado põe nela os ingredientes. Nada é simulado. Porte
+# da jornada web 14-lista-de-compras.
+#
+# As contas da lista: as receitas rendem 2 porções e a família tem duas pessoas, sem meta, com 1 porção cada. Cada
+# refeição pede, para as duas, os gramas inteiros da receita: 200 g de banana, 200 g de frango grelhado ou 100 g de frango
+# desfiado. A próxima semana conta inteira; desta contam só os dias a partir de hoje, e por isso dela a jornada confere a
+# presença dos itens, e não a quantidade.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-COMPRAS-001 · C01, C02, C03 e C04
+#   RF-ALI-COMPRAS-002 · C01, C02, C03 e C06
+#   RF-ALI-COMPRAS-003 · C01, C02, C04 e C05
+#   RF-ALI-COMPRAS-004 · C01, C02, C03, C04 e C05
+#   RF-ALI-COMPRAS-005 · C01, C02 e C03
+#   RF-ALI-COMPRAS-006 · C01 e C02
+#   RF-ALI-COMPRAS-007 · C01
+# O COMPRAS-005 C04 (duas pessoas marcando ao mesmo tempo) pede um segundo aparelho.
+
+# Pré-voo: duas contas vazias. Marina cria a família e a dependente Lia, com o convite de vínculo, e duas receitas.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+      CONTA: marina
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+      CONTA: lia
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- scrollUntilVisible:
+    element: "Compartilhar convite de vínculo"
+    direction: DOWN
+- tapOn: "Compartilhar convite de vínculo"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- extendedWaitUntil:
+    visible: "Vínculo pendente"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- tapOn: "Alimentação"
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Banana amassada"
+      CATEGORIA: "Café da manhã"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "200"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "200"
+
+# Pelo ícone do Cardápio, a lista vazia explica de onde vêm os itens (COMPRAS-001 C01 e C03).
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Nada para comprar"
+    timeout: 20000
+- assertVisible: "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item\\."
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-vazia
+
+# Três itens seguidos, com o campo aberto e vazio entre eles; confirmar vazio fecha o campo (COMPRAS-004 C01 e C02).
+- tapOn: "Adicionar item"
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- inputText: "Queijo"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- inputText: "Papel toalha"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover Papel toalha"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- inputText: "Esponja"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover Esponja"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- pressKey: Enter
+- extendedWaitUntil:
+    notVisible: "Escreva um item"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 10000
+- assertVisible:
+    text: "Mover Papel toalha"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Esponja"
+    below: "Mover Papel toalha"
+
+# Lia entra, vincula a conta, vê a mesma lista e escreve Uvas (COMPRAS-001 C02 e C04).
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 15000
+- evalScript: ${output.linkLia = output.link}
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Marina Teste"
+      EMAIL: ${output.lia.email}
+      SENHA: ${output.lia.senha}
+      LINK: ${output.linkLia}
+      BOTAO: "Vincular conta"
+      AREA: "Alimentação"
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 30000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "Mover Esponja"
+- assertVisible:
+    text: "Mover Papel toalha"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Esponja"
+    below: "Mover Papel toalha"
+- tapOn: "Adicionar item"
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- inputText: "Uvas"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover Uvas"
+    timeout: 15000
+- pressKey: Enter
+- extendedWaitUntil:
+    notVisible: "Escreva um item"
+    timeout: 10000
+
+# Marina volta e vê o que a Lia escreveu, no fim da lista (COMPRAS-001 C02).
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Lia"
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 30000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "Mover Uvas"
+- assertVisible:
+    text: "Mover Papel toalha"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Esponja"
+    below: "Mover Papel toalha"
+- assertVisible:
+    text: "Mover Uvas"
+    below: "Mover Esponja"
+
+# Marcar tira o item da lista e o conta nos comprados, do último ao mais antigo; desmarcar o devolve ao fim (COMPRAS-005
+# C01, C02 e C03).
+- tapOn: "Papel toalha"
+- extendedWaitUntil:
+    notVisible: "Mover Papel toalha"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "1 comprado"
+    timeout: 10000
+- tapOn: "Uvas"
+- extendedWaitUntil:
+    notVisible: "Mover Uvas"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "2 comprados"
+    timeout: 10000
+- assertNotVisible: "Limpar comprados"
+- tapOn: "2 comprados"
+- extendedWaitUntil:
+    visible: "Limpar comprados"
+    timeout: 10000
+- assertVisible:
+    text: "Papel toalha"
+    below: "Uvas"
+- takeScreenshot: ${PLAT}-e2e-02-20-comprados
+- tapOn: "Uvas"
+- extendedWaitUntil:
+    visible: "Mover Uvas"
+    timeout: 10000
+- assertVisible:
+    text: "Mover Esponja"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Uvas"
+    below: "Mover Esponja"
+- extendedWaitUntil:
+    visible: "1 comprado"
+    timeout: 10000
+
+# Editar mantém o lugar; remover e desfazer devolve o item ao mesmo lugar (COMPRAS-004 C03 e C05).
+- tapOn:
+    text: "Esponja"
+    index: 1
+- extendedWaitUntil:
+    visible: "Remover"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/reescrever-item-da-lista.yaml
+    env:
+      DE: "Esponja"
+      PARA: "Esponja 3 unidades"
+- assertVisible:
+    text: "Mover Esponja 3 unidades"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Uvas"
+    below: "Mover Esponja 3 unidades"
+- tapOn:
+    text: "Queijo"
+    index: 1
+- extendedWaitUntil:
+    visible: "Remover"
+    timeout: 10000
+- tapOn: "Remover"
+- extendedWaitUntil:
+    visible: "Queijo removido\\."
+    timeout: 10000
+- assertNotVisible: "Mover Queijo"
+- tapOn: "Desfazer"
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- assertVisible:
+    text: "Mover Esponja 3 unidades"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Uvas"
+    below: "Mover Esponja 3 unidades"
+
+# Arrastar pela alça até o topo; pela folha da alça, descer um lugar (COMPRAS-006 C01 e C02).
+- waitForAnimationToEnd
+- swipe:
+    from: "Mover Uvas"
+    direction: UP
+    duration: 1500
+- waitForAnimationToEnd
+- assertVisible:
+    text: "Mover Queijo"
+    below: "Mover Uvas"
+- assertVisible:
+    text: "Mover Esponja 3 unidades"
+    below: "Mover Queijo"
+- tapOn: "Mover Uvas"
+- extendedWaitUntil:
+    visible: "Mover para baixo"
+    timeout: 10000
+- tapOn: "Mover para baixo"
+- extendedWaitUntil:
+    notVisible: "Mover para baixo"
+    timeout: 15000
+- waitForAnimationToEnd
+- assertVisible:
+    text: "Mover Uvas"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Esponja 3 unidades"
+    below: "Mover Uvas"
+
+# A ordem é da lista, e não do aparelho: continua depois de abrir de novo.
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 15000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Mover Uvas"
+    timeout: 20000
+- assertVisible:
+    text: "Mover Uvas"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Esponja 3 unidades"
+    below: "Mover Uvas"
+
+# Limpar os comprados e desfazer (COMPRAS-007 C01).
+- tapOn: "Uvas"
+- extendedWaitUntil:
+    visible: "2 comprados"
+    timeout: 10000
+- tapOn: "2 comprados"
+- extendedWaitUntil:
+    visible: "Limpar comprados"
+    timeout: 10000
+- tapOn: "Limpar comprados"
+- extendedWaitUntil:
+    visible: "2 comprados apagados\\."
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "2 comprados"
+    timeout: 5000
+- tapOn: "Desfazer"
+- extendedWaitUntil:
+    visible: "2 comprados"
+    timeout: 20000
+
+# O rascunho desta semana não mexe na lista (COMPRAS-002 C02).
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow: ../../subflows/gerar-o-cardapio.yaml
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- assertNotVisible: "Mover Bananas, cruas"
+- assertNotVisible: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
+
+# Aprovar e tocar em "Ver lista" traz os ingredientes depois do que já estava (COMPRAS-002 C01).
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+- tapOn: "Ver lista"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "Mover Bananas, cruas"
+- assertVisible:
+    text: "Mover Esponja 3 unidades"
+    below: "Mover Queijo"
+- assertVisible:
+    text: "Mover Bananas, cruas"
+    below: "Mover Esponja 3 unidades"
+- assertVisible:
+    text: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
+    below: "Mover Esponja 3 unidades"
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-do-cardapio
+
+# Remover a banana: um ajuste na mesma semana não a traz de volta (COMPRAS-003 C04).
+- runFlow:
+    file: ../../subflows/abrir-item-da-lista.yaml
+    env:
+      ITEM: "Bananas, cruas"
+- tapOn: "Remover"
+- extendedWaitUntil:
+    visible: "Bananas, cruas removido\\."
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Mover Bananas, cruas"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- evalScript: ${output.hoje = (new Date().getDay() + 6) % 7}
+- runFlow:
+    file: ../../subflows/trocar-o-jantar.yaml
+    env:
+      DIA: ${output.hoje}
+      RECEITA: "Banana amassada"
+      MESMO_ASSIM: "sim"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 15000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- assertNotVisible: "Mover Bananas, cruas"
+
+# O frango desta semana está comprado: a próxima pede o dela, numa linha nova. A caixa responde pelo nome.
+- tapOn: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+- extendedWaitUntil:
+    notVisible: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "3 comprados"
+    timeout: 10000
+
+# A próxima semana em rascunho, só com o frango grelhado; o desfiado entra depois, para a escolha dele ser da jornada.
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- runFlow: ../../subflows/gerar-o-cardapio.yaml
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango desfiado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "100"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/trocar-o-jantar.yaml
+    env:
+      DIA: "0"
+      RECEITA: "Frango desfiado"
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+- tapOn: "Ver lista"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+
+# A banana volta, porque a semana é outra: 7 cafés da manhã de 200 g. O frango das duas receitas soma numa linha só: 13
+# refeições de 200 g e uma de 100 g (COMPRAS-003 C04, COMPRAS-002 C03).
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "Mover Bananas, cruas"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Bananas, cruas"
+      QUANTIDADE: "1,4 kg"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      QUANTIDADE: "2,7 kg"
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-da-proxima-semana
+
+# Trocar o jantar de terça, de frango para banana, diminui uma linha e aumenta a outra, sem trocar de lugar (COMPRAS-003
+# C01).
+- runFlow:
+    when:
+      visible:
+        text: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
+        above: "Mover Bananas, cruas"
+    commands:
+      - evalScript: ${output.primeiro = "Frango, peito, sem pele, sem osso, só a carne, grelhado"}
+      - evalScript: ${output.segundo = "Bananas, cruas"}
+- runFlow:
+    when:
+      visible:
+        text: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
+        below: "Mover Bananas, cruas"
+    commands:
+      - evalScript: ${output.primeiro = "Bananas, cruas"}
+      - evalScript: ${output.segundo = "Frango, peito, sem pele, sem osso, só a carne, grelhado"}
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-o-jantar.yaml
+    env:
+      DIA: "1"
+      RECEITA: "Banana amassada"
+      MESMO_ASSIM: "sim"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      QUANTIDADE: "2,5 kg"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Bananas, cruas"
+      QUANTIDADE: "1,6 kg"
+- assertVisible:
+    text: "Mover ${output.segundo}"
+    below: "Mover ${output.primeiro}"
+
+# Com o frango já comprado, o jantar que volta pede só a diferença, numa linha nova (COMPRAS-003 C02).
+- tapOn: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+- extendedWaitUntil:
+    notVisible: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "4 comprados"
+    timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-o-jantar.yaml
+    env:
+      DIA: "1"
+      RECEITA: "Frango grelhado"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      QUANTIDADE: "200 g"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Bananas, cruas"
+      QUANTIDADE: "1,4 kg"
+- assertVisible: "4 comprados"
+
+# Com as unidades imperiais, Marina vê o frango em onças e a Lia continua vendo em gramas; de volta ao Internacional, em
+# gramas para as duas (COMPRAS-002 C06).
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Marina Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Unidades"
+    timeout: 15000
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\)"
+    timeout: 10000
+- tapOn: "Imperial \\(EUA\\)"
+- runFlow: ../../subflows/voltar.yaml
+- runFlow: ../../subflows/voltar-de-preferencias.yaml
+- runFlow:
+    when:
+      visible: "Sair da conta"
+    file: ../../subflows/voltar-para-familia.yaml
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      QUANTIDADE: "7,1 oz"
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-em-oncas
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Marina Teste"
+      EMAIL: ${output.lia.email}
+      SENHA: ${output.lia.senha}
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 30000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      QUANTIDADE: "200 g"
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Lia"
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 30000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Marina Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Unidades"
+    timeout: 15000
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\)"
+    timeout: 10000
+- tapOn: "Internacional.*"
+- runFlow: ../../subflows/voltar.yaml
+- runFlow: ../../subflows/voltar-de-preferencias.yaml
+- runFlow:
+    when:
+      visible: "Sair da conta"
+    file: ../../subflows/voltar-para-familia.yaml
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      QUANTIDADE: "200 g"
+
+# Gerar de novo a semana aprovada, sem aprovar, deixa a lista como estava; aprovar a recalcula (COMPRAS-003 C05). A
+# quarta-feira ganha uma banana no jantar, para a aprovação mudar a lista: 8 refeições de 200 g.
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- runFlow: ../../subflows/gerar-de-novo.yaml
+- runFlow:
+    file: ../../subflows/trocar-o-jantar.yaml
+    env:
+      DIA: "2"
+      RECEITA: "Banana amassada"
+      MESMO_ASSIM: "sim"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Bananas, cruas"
+      QUANTIDADE: "1,4 kg"
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      QUANTIDADE: "200 g"
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+- tapOn: "Ver lista"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/conferir-item-da-lista.yaml
+    env:
+      ITEM: "Bananas, cruas"
+      QUANTIDADE: "1,6 kg"
+
+# Editar a banana a troca pelo que Marina escreveu, e o alimento não volta na semana (COMPRAS-004 C04).
+- runFlow:
+    file: ../../subflows/abrir-item-da-lista.yaml
+    env:
+      ITEM: "Bananas, cruas"
+- runFlow:
+    file: ../../subflows/reescrever-item-da-lista.yaml
+    env:
+      DE: "Bananas, cruas"
+      PARA: "Banana 2 pencas"
+- extendedWaitUntil:
+    notVisible: "Mover Bananas, cruas"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-o-jantar.yaml
+    env:
+      DIA: "3"
+      RECEITA: "Banana amassada"
+      MESMO_ASSIM: "sim"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Mover Banana 2 pencas"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 15000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Mover Banana 2 pencas"
+    timeout: 20000
+- assertNotVisible: "Mover Bananas, cruas"

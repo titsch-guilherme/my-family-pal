@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "trocar quantas porções o alimento composto rende"
+---
+# env: VALOR.
+- scrollUntilVisible:
+    element: "Rende \\(porções\\)"
+    direction: UP
+    centerElement: true
+- waitForAnimationToEnd
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
+- eraseText: 5
+- inputText: ${VALOR}
+- runFlow: fechar-teclado-da-folha.yaml

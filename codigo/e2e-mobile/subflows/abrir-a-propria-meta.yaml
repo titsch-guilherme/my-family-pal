@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "abrir a própria meta pelo Diário"
+---
+# De qualquer aba, com a meta já definida: abre Alimentação > Diário e a tela da meta.
+- tapOn: "Alimentação"
+- scrollUntilVisible:
+    element: "Diário"
+    direction: UP
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Ajustar meta"
+    direction: UP
+- tapOn: "Ajustar meta"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000

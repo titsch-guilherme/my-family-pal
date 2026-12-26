@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
@@ -258,6 +259,18 @@ class FoodsScreens(
         repeat(scrollables.fetchSemanticsNodes().size) { i ->
             scrollables[i].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
         }
+        idle(1_000)
+    }
+
+    /** Scrolls until [text] is at the middle of the window's height, where a capture script item with `rolar_ate` is drawn. */
+    fun scrollToMiddle(text: String) {
+        val target = node(text).fetchSemanticsNode()
+        val area = generateSequence(target.parent) { it.parent }.first {
+            it.config.contains(SemanticsActions.ScrollBy) && it.config.contains(SemanticsProperties.VerticalScrollAxisRange)
+        }
+        val windowMiddle = compose.onRoot().fetchSemanticsNode().size.height / 2f
+        val missing = target.positionInWindow.y + target.size.height / 2f - windowMiddle
+        compose.runOnUiThread { area.config[SemanticsActions.ScrollBy].action?.invoke(0f, missing) }
         idle(1_000)
     }
 

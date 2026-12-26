@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+name: "adicionar um ingrediente ao alimento composto"
+---
+# Do formulário do alimento em "Pelos ingredientes": escolhe o alimento, informa a quantidade na medida dele e confere a linha.
+# env: ALIMENTO (o nome), QUANTO e LINHA (em regex).
+- scrollUntilVisible:
+    element: "Adicionar ingrediente"
+    direction: DOWN
+- tapOn: "Adicionar ingrediente"
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000
+- tapOn: "Buscar alimento"
+- inputText: ${ALIMENTO}
+- runFlow: fechar-teclado.yaml
+- extendedWaitUntil:
+    visible:
+      text: ${ALIMENTO}
+      index: 1
+    timeout: 20000
+- tapOn:
+    text: ${ALIMENTO}
+    index: 1
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- runFlow:
+    file: trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: ${QUANTO}
+- tapOn: "Adicionar"
+- scrollUntilVisible:
+    element: ${LINHA}
+    direction: DOWN

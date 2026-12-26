@@ -388,6 +388,7 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     composition = composition?.let { c ->
         Composition(c.servingName, c.servingAmount, c.ingredients.map { FoodIngredient(it.foodId, it.measureId, it.name, it.measureName, it.quantity, it.values.toDomain(), it.baseAmount, it.baseUnit == "mL") }, c.servings)
     },
+    inFamily = inFamily,
 )
 
 private fun LogItem.dto() = when (this) {

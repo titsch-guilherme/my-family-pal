@@ -522,6 +522,12 @@ onFlowComplete:
     env:
       LINHA: "Frango grelhado"
       VALOR: "340 kcal"
+# O total do almoço também não muda com o registro da Lia.
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Almoço"
+      VALOR: "340"
 # O jantar, que também tem 1 porção do cardápio, pode já estar na tela: confere só o almoço.
 - assertNotVisible:
     text: "1 porção · do cardápio"

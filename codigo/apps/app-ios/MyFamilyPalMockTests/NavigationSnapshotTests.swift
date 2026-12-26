@@ -33,6 +33,9 @@ import UIKit
         defaults.set(persona, forKey: "mfp.persona")
         defaults.set(offline ? "1" : "0", forKey: "mfp.offline")
         defaults.set("dev-user", forKey: "mfp.session.user")
+        // An order of the menu saved on the simulator by an earlier run would change the captures.
+        for key in defaults.dictionaryRepresentation().keys
+        where key.hasPrefix("mfp.preferences.") || key.hasPrefix("mfp.mock.preferences.") { defaults.removeObject(forKey: key) }
         DestinationBadges.shared.publish(.family, nil)
         let dependencies = AppDependencies.variant()
         if !keepCache { await dependencies.cache.removeAll() }

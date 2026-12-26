@@ -1,0 +1,397 @@
+appId: ${APP_ID}
+name: "[RF-ALI-CARDAPIO-005][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-010] 22 avisos e cópias do cardápio"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 22 — Avisos empilhados do cardápio e refeição repetida em outro dia (módulo 02, Android). Caixa preta contra dev
+# (ADR-0066): duas contas de teste vazias num aparelho só. Nada é simulado. Porte das jornadas web 13 e 22. Precisa do
+# app com os avisos que se fecham e com a refeição de destino em "Repetir em outros dias" (PR do Cardápio, frente 3).
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-CARDAPIO-005 · C02 Edição de cardápio aprovado
+#   RF-ALI-CARDAPIO-009 · C04 Vários avisos viram um; C05 Dispensar um aviso; C06 O aviso dispensado volta
+#   RF-ALI-CARDAPIO-010 · C01 Replicar uma refeição; C02 Cópia independente
+# Fica de fora o CARDAPIO-003 C01 (nada na tela mostra a faixa de 90% a 110%, DIV-1614). O CARDAPIO-008 C03 está na
+# jornada 23.
+
+# Pré-voo: duas contas vazias. Marina cria a família, convida o Guilherme e define uma meta que as receitas não alcançam.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+      CONTA: marina
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Guilherme Teste"
+      CONTA: guilherme
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Guilherme"
+- evalScript: ${output.linkGuilherme = output.link}
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Definir em gramas"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "150"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Banana amassada"
+      CATEGORIA: "Café da manhã"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "240"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Arroz branco"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "arroz branco cozido"
+      ALIMENTO: "Arroz, branco, grão longo, comum, enriquecido, cozido"
+      GRAMAS: "300"
+
+# Sem receita de lanche, com poucas para variar e sem proteína: vários avisos. A tela abre com um só e "Mais N avisos";
+# abrir mostra todos, e "Mostrar menos" recolhe (CARDAPIO-009 C04).
+- tapOn: "Cardápio"
+- runFlow: ../../subflows/gerar-o-cardapio.yaml
+- scrollUntilVisible:
+    element: "Mais \\d+ avisos"
+    direction: DOWN
+- assertNotVisible: "Meta de proteína de Marina Teste não atendida"
+- copyTextFrom: "Mais \\d+ avisos"
+- evalScript: ${output.escondidos = Number(maestro.copiedText.match(/\d+/)[0])}
+- assertTrue: ${output.escondidos >= 2}
+- takeScreenshot: ${PLAT}-e2e-02-22-avisos-recolhidos
+- tapOn: "Mais \\d+ avisos"
+- scrollUntilVisible:
+    element: "Meta de proteína de Marina Teste não atendida"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Mostrar menos"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-02-22-avisos-abertos
+- tapOn: "Mostrar menos"
+- extendedWaitUntil:
+    visible: "Mais ${output.escondidos} avisos"
+    timeout: 10000
+- assertNotVisible: "Meta de proteína de Marina Teste não atendida"
+
+# Marina fecha o aviso da proteína: some para ela, também ao abrir a tela de novo (CARDAPIO-009 C05).
+- tapOn: "Mais \\d+ avisos"
+- scrollUntilVisible:
+    element: "Meta de proteína de Marina Teste não atendida"
+    direction: DOWN
+- tapOn:
+    text: "Fechar aviso"
+    rightOf: "Meta de proteína de Marina Teste não atendida"
+- extendedWaitUntil:
+    notVisible: "Meta de proteína de Marina Teste não atendida"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Mostrar menos"
+    direction: DOWN
+- tapOn: "Mostrar menos"
+- evalScript: ${output.menos = "Mais " + (output.escondidos - 1) + " avisos?"}
+- extendedWaitUntil:
+    visible: "${output.menos}"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "${output.menos}"
+    direction: DOWN
+
+# Guilherme aceita o convite e continua vendo todos, com o da proteína da Marina (CARDAPIO-009 C05).
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Marina Teste"
+      EMAIL: ${output.guilherme.email}
+      SENHA: ${output.guilherme.senha}
+      LINK: ${output.linkGuilherme}
+      BOTAO: "Aceitar convite"
+      AREA: "Alimentação"
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Mais \\d+ avisos"
+    direction: DOWN
+- tapOn: "Mais \\d+ avisos"
+- scrollUntilVisible:
+    element: "Meta de proteína de Marina Teste não atendida"
+    direction: DOWN
+
+# Guilherme muda a própria porção do almoço: a meta da Marina segue sem ser atendida, e o aviso volta para ela
+# (CARDAPIO-009 C06).
+- runFlow:
+    file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- scrollUntilVisible:
+    element: "Você"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Você"
+      VALOR: "2"
+      ESQUERDA: "sim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Guilherme"
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Mais \\d+ avisos"
+    direction: DOWN
+- tapOn: "Mais \\d+ avisos"
+- scrollUntilVisible:
+    element: "Meta de proteína de Marina Teste não atendida"
+    direction: DOWN
+
+# Uma receita nova, para as trocas; Marina aprova a semana.
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "300"
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 20000
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
+    timeout: 20000
+
+# Trocar o almoço de sábado mantém o cardápio aprovado (CARDAPIO-005 C02).
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "5"
+- runFlow:
+    file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/escolher-receita-da-refeicao.yaml
+    env:
+      RECEITA: "Frango grelhado"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
+    timeout: 20000
+- assertNotVisible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "5"
+- scrollUntilVisible:
+    element: "Almoço"
+    direction: DOWN
+    centerElement: true
+- scrollUntilVisible:
+    element:
+      text: "Frango grelhado"
+      below: "Almoço"
+    direction: DOWN
+
+# A cobertura do domingo, antes da cópia, e a porção do almoço de sábado.
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "6"
+- scrollUntilVisible:
+    element: "(Atendido )?Prot\\. \\d+%.*"
+    direction: DOWN
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
+- evalScript: ${output.cobertura = maestro.copiedText}
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "5"
+- runFlow:
+    file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- scrollUntilVisible:
+    element: "Marina Teste, .* porç(ão|ões)"
+    direction: DOWN
+- copyTextFrom: "Marina Teste, .* porç(ão|ões)"
+- evalScript: ${output.porcao = maestro.copiedText}
+
+# Repetir o almoço de sábado no jantar de domingo: a mesma receita, a mesma porção, e a cobertura do domingo muda
+# (CARDAPIO-010 C01).
+- scrollUntilVisible:
+    element: "Repetir em outros dias"
+    direction: DOWN
+- tapOn: "Repetir em outros dias"
+- extendedWaitUntil:
+    visible: "Repetir o almoço de sábado em"
+    timeout: 15000
+- tapOn: "Refeição: Almoço"
+- extendedWaitUntil:
+    visible: "Jantar"
+    timeout: 10000
+- tapOn: "Jantar"
+- extendedWaitUntil:
+    visible: "Refeição: Jantar"
+    timeout: 10000
+- tapOn: "Domingo.*"
+- takeScreenshot: ${PLAT}-e2e-02-22-repetir-em-outra-refeicao
+- scrollUntilVisible:
+    element: "Repetir em 1 dia"
+    direction: DOWN
+- tapOn: "Repetir em 1 dia"
+- extendedWaitUntil:
+    visible: "Refeição repetida em 1 dia\\."
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Cardápio"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "6"
+- extendedWaitUntil:
+    notVisible: "${output.cobertura}"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "(Atendido )?Prot\\. \\d+%.*"
+    direction: DOWN
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
+- assertTrue: ${maestro.copiedText != output.cobertura}
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- assertVisible: "Frango grelhado"
+- scrollUntilVisible:
+    element: "${output.porcao}"
+    direction: DOWN
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+
+# Trocar o almoço de sábado não muda a cópia (CARDAPIO-010 C02).
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "5"
+- runFlow:
+    file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/escolher-receita-da-refeicao.yaml
+    env:
+      RECEITA: "Arroz branco"
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "5"
+- scrollUntilVisible:
+    element: "Almoço"
+    direction: DOWN
+    centerElement: true
+- scrollUntilVisible:
+    element:
+      text: "Arroz branco"
+      below: "Almoço"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "6"
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- assertVisible: "Frango grelhado"
+- scrollUntilVisible:
+    element: "${output.porcao}"
+    direction: DOWN

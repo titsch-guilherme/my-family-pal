@@ -181,6 +181,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         guard let b = (state.base + state.extra).first(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
         var d = b.detail(.base)
         d.menuMeals = marked
+        d.inFamily = state.family.contains { $0.fromBaseFoodId == foodId }
         return d
     }
 

@@ -24,17 +24,38 @@ class RfAliAlimento004Test : FoodsScreenTest() {
     fun `(RF-ALI-ALIMENTO-004) C02 Já adicionado`() {
         s.world.state.family = s.world.state.family + s.world.state.base[0].copy(foodId = "copia", fromBaseFoodId = "alimento-iogurte-natural-integral")
         s.detail("alimento-iogurte-natural-integral")
+        s.exists("Já está no catálogo da família")
+        s.absent("Adicionar ao catálogo da família")
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-004) C02 Já adicionado por outra pessoa com a tela aberta`() {
+        s.detail("alimento-iogurte-natural-integral")
+        s.world.state.family = s.world.state.family + s.world.state.base[0].copy(foodId = "copia", fromBaseFoodId = "alimento-iogurte-natural-integral")
         s.click("Adicionar ao catálogo da família")
         s.exists("Já está no catálogo da família")
         s.absent("Adicionar ao catálogo da família")
     }
 
     @Test
-    fun `(RF-ALI-ALIMENTO-004) C03 Porção de 100 g como padrão`() {
+    fun `(RF-ALI-ALIMENTO-004) C01 Porção de 100 g como padrão`() {
         s.detail("alimento-arroz-branco-cozido")
         s.click("100 g")
         s.click("Adicionar ao catálogo da família")
         val copy = assertNotNull(s.world.state.family.firstOrNull { it.fromBaseFoodId == "alimento-arroz-branco-cozido" })
         assertEquals(100.0, copy.measures.first().baseAmount)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-004) C03 Porção inválida`() {
+        val before = s.world.food("alimento-granola-caseira")!!.measures.size
+        s.measures("alimento-granola-caseira")
+        s.fill(compose, "Nome", "pote pequeno")
+        for (amount in listOf("0", "-5")) {
+            s.fill(compose, "Equivale a, g", amount)
+            s.click("Adicionar medida")
+            s.exists("Use um valor maior que 0.")
+            assertEquals(before, s.world.food("alimento-granola-caseira")!!.measures.size)
+        }
     }
 }
