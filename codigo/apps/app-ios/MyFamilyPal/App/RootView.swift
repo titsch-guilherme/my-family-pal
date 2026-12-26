@@ -2,6 +2,7 @@ import MFPDesignSystem
 import MFPFeatureFoods
 import MFPFeatureMenu
 import MFPFeatureRecipes
+import MFPFeatureWorkouts
 import MFPNavigation
 import SwiftUI
 
@@ -97,6 +98,7 @@ struct RootView: View {
     private var shell: some View {
         GeometryReader { geo in
             let form = NavigationForm.forWidth(geo.size.width)
+            let above = sessionBar
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
                     if form != .bar {
@@ -115,19 +117,24 @@ struct RootView: View {
                     }
                     // TabView só como contêiner que mantém cada destino montado e tira os outros do VoiceOver e do toque;
                     // a barra do sistema fica escondida e a navegação é a TabBar/rail próprios do protótipo.
-                    TabView(selection: $router.selectedTab) {
-                        ForEach(router.available, id: \.self) { d in
-                            destination(d)
-                                // Toques no destino atual: a raiz rola ao topo e a seção volta à raiz (RF-APP-NAV-003).
-                                .environment(\.mfpReselections, router.reselections(of: d))
-                                .tag(d)
-                                .toolbar(.hidden, for: .tabBar)
+                    VStack(spacing: 0) {
+                        TabView(selection: $router.selectedTab) {
+                            ForEach(router.available, id: \.self) { d in
+                                destination(d)
+                                    // Toques no destino atual: a raiz rola ao topo e a seção volta à raiz (RF-APP-NAV-003).
+                                    .environment(\.mfpReselections, router.reselections(of: d))
+                                    .environment(\.mfpAboveNavigation, d == router.selectedTab ? above : nil)
+                                    .tag(d)
+                                    .toolbar(.hidden, for: .tabBar)
+                            }
                         }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .environment(\.mfpDocks, docks)
+                        .mfpSnackbar(notices, above: docks)
+                        .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
+                        // Beside the rail or the drawer, at the end of the content column; the screens with a dock draw it above it.
+                        if let above, !docks.carriesAboveNavigation { above }
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .environment(\.mfpDocks, docks)
-                    .mfpSnackbar(notices, above: docks)
-                    .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
                 // por cima, como um safeAreaInset, que o TabView não repassa às telas: o botão do rodapé ficava sob a barra).
@@ -137,6 +144,13 @@ struct RootView: View {
             }
         }
         .background(MfpColor.bgApp)
+        .task { await dependencies.sessionBar.follow() }
+    }
+
+    /// Treino em andamento (RF-SAU-EXECUCAO-015); tocar abre a execução em Treinos.
+    private var sessionBar: AnyView? {
+        guard dependencies.sessionBar.session != nil, router.showsSessionBar(keyboardOpen: keyboardOpen) else { return nil }
+        return AnyView(SessionBarView(model: dependencies.sessionBar) { router.go(to: .workouts) })
     }
 
     private var railSections: [MfpNavRail.Section] {
@@ -160,7 +174,8 @@ struct RootView: View {
         case .health where router.section(of: .health) == .workouts:
             // Treinos desenha a própria TopBar (sobretítulo "Saúde", biblioteca) com o seletor de seção abaixo dela.
             NavigationStack {
-                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), onDepthChange: { router.workoutsDeep = $0 })
+                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), sessionBar: dependencies.sessionBar,
+                                                   onDepthChange: { router.workoutsDeep = $0 })
                     .toolbar(.hidden, for: .navigationBar)
             }
         case .health where [.goals, .measurements].contains(router.section(of: .health)):
