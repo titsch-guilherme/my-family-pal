@@ -455,7 +455,7 @@ export function PlanPage() {
               </span>
               <div className="tp-plan__text">
                 <p className="tp-plan__name">{plan.name}</p>
-                <p className="tp-plan__meta">{planMeta(plan, data, hh, member, weeklyNext)}</p>
+                <p className="tp-plan__meta">{planMeta(plan, drafted ? { ...data, view: { ...data.view, next: null } } : data, hh, member, weeklyNext)}</p>
               </div>
               <button type="button" className={iconButtonClass('outline')} aria-label={t.workouts.workoutPlanActions} onClick={() => setOverlay({ kind: 'planActions' })}>
                 <MoreIcon />
@@ -749,7 +749,15 @@ export function PlanPage() {
               onClick={async () => {
                 if (!workout) return;
                 close();
-                await remove.mutateAsync([workout.workoutId]);
+                const { workoutId } = workout;
+                setTakingOut(true);
+                try {
+                  await inOrder(() => remove.mutateAsync([workoutId]));
+                  // It leaves the plan as well, also from an order still on screen.
+                  setCycleDraft((shown) => (shown ? { ...shown, cycle: shown.cycle.filter((day) => day.workoutId !== workoutId) } : shown));
+                } finally {
+                  setTakingOut(false);
+                }
                 if (onScreen.current) setParams(keep);
               }}
             >

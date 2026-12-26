@@ -177,6 +177,24 @@ describe('RF-SAU-TREINO-010', () => {
     await waitFor(async () => expect((await days()).getAllByRole('listitem')).toHaveLength(7));
   });
 
+  it('[RF-SAU-TREINO-010] C07 Reordenar o ciclo: excluir um treino espera a ordem que está a caminho, e o dia dele sai da tela', async () => {
+    const { calls, edit } = slowPlan();
+    const fake = await renderWorkouts('/workouts', { edit, protoStates: false });
+    await waitFor(async () => expect((await days()).getAllByRole('listitem')).toHaveLength(8));
+    expect(screen.getByText(/Ciclo de 8 dias.*próximo/i)).toBeTruthy();
+    await drag(0, 1);
+    await waitFor(() => expect(calls).toHaveLength(1));
+    expect(screen.queryByText(/Ciclo de 8 dias.*próximo/i)).toBeNull();
+    fireEvent.click((await days()).getByRole('link', { name: /Pernas 1/ }));
+    fireEvent.click(await button('Ações do treino'));
+    fireEvent.click(await button('Excluir treino'));
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' }));
+    expect(fake.state.library.workouts.has('w-legs-1')).toBe(true);
+    calls[0]!.answer(true);
+    await waitFor(() => expect(cycleOf(fake)).toEqual(['w-pull-1', 'w-push-1', null, 'w-push-2', 'w-pull-2', 'w-legs-2', null]));
+    await waitFor(async () => expect((await days()).getAllByRole('listitem')).toHaveLength(7));
+  });
+
   it('[RF-SAU-TREINO-010] C08 Trocar o modelo do plano', async () => {
     const fake = await renderWorkouts('/workouts');
     fireEvent.click(await button('Ações do plano de treino'));
