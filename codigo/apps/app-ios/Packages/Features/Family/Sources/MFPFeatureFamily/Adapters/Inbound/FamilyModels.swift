@@ -205,12 +205,10 @@ public final class FamilyDataEnvironment {
     }
 
     /// In the same store, so signing out and leaving the family erase it too.
-    func rememberFamily() async { await cache.set(Data([1]), forKey: Self.inFamilyKey) }
+    /// `false`: new terms still to accept, so the app does not open with it (RF-IDF-AUTH-011 C03).
+    func rememberFamily(_ mayOpen: Bool) async { await cache.set(Data([mayOpen ? 1 : 0]), forKey: Self.inFamilyKey) }
 
-    func hasFamily() async -> Bool {
-        if await cache.value(forKey: Self.inFamilyKey) != nil { return true }
-        return await read() != nil
-    }
+    func hasFamily() async -> Bool { await cache.value(forKey: Self.inFamilyKey) == Data([1]) }
 
     func write(_ data: FamilyData, profile: MemberProfile? = nil) async -> Date {
         var profiles = await read()?.profiles ?? [:]

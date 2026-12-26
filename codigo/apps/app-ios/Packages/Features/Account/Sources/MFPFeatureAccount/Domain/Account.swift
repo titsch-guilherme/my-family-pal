@@ -59,15 +59,15 @@ public struct SavedProfile: Sendable {
     public let memberId: @Sendable () async -> String?
     /// The person had accepted the terms and was in a family at the last reading.
     public let hasFamily: @Sendable () async -> Bool
-    /// The service says this account is in a family.
-    public let remember: @Sendable () async -> Void
+    /// The service says this account is in a family, and whether the app may open with it (no new terms to accept).
+    public let remember: @Sendable (Bool) async -> Void
     /// The service says this account is in no family: what is kept of one leaves.
     public let forget: @Sendable () async -> Void
     public init(memberId: @escaping @Sendable () async -> String?, hasFamily: @escaping @Sendable () async -> Bool,
-                remember: @escaping @Sendable () async -> Void, forget: @escaping @Sendable () async -> Void) {
+                remember: @escaping @Sendable (Bool) async -> Void, forget: @escaping @Sendable () async -> Void) {
         self.memberId = memberId; self.hasFamily = hasFamily; self.remember = remember; self.forget = forget
     }
-    public static let none = SavedProfile(memberId: { nil }, hasFamily: { false }, remember: {}, forget: {})
+    public static let none = SavedProfile(memberId: { nil }, hasFamily: { false }, remember: { _ in }, forget: {})
 }
 
 /// Port to the service. `getMyContext` returns `nil` when there is no account yet.

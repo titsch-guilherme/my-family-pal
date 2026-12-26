@@ -45,7 +45,7 @@ public final class FamilyModule {
     /// The person was in a family at the last reading: the app opens without a connection (FL-IDF-AUTH-02 E2, DIV-2210).
     /// Kept at every reading of the account, so it does not wait for Família or a profile to open.
     public func hasSavedFamily() async -> Bool { await data.hasFamily() }
-    public func rememberFamily() async { await data.rememberFamily() }
+    public func rememberFamily(_ mayOpen: Bool) async { await data.rememberFamily(mayOpen) }
 
     /// The person's own member, when their profile is kept on the device and opens without a connection (DIV-2166).
     public func savedOwnMember() async -> String? {
@@ -67,7 +67,7 @@ public final class FamilyModule {
     /// Selo de Família ao entrar com sessão (RF-APP-NAV-006, RN-APP-NAV-007): aparece sem abrir Família (cr01 CMP-007).
     /// A lista o atualiza depois, a cada leitura. Uma leitura que falha deixa o selo como estava.
     public func refreshBadge() async {
-        guard let count = try? await useCases.failedInviteCount(inFamily: { [data] in await data.rememberFamily() }) else { return }
+        guard let count = try? await useCases.failedInviteCount(inFamily: { [data] in await data.rememberFamily($0) }) else { return }
         publishBadge(FamilyBadge.make(count: count))
     }
 

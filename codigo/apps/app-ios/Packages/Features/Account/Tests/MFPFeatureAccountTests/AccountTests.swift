@@ -16,9 +16,9 @@ private actor Kept {
     init(_ memberId: String?) { self.memberId = memberId; family = memberId != nil }
     private(set) var family: Bool
     func forget() { memberId = nil; family = false }
-    func remember() { family = true }
+    func remember(_ mayOpen: Bool) { family = mayOpen }
     nonisolated var profile: SavedProfile {
-        SavedProfile(memberId: { await self.memberId }, hasFamily: { await self.family }, remember: { await self.remember() }, forget: { await self.forget() })
+        SavedProfile(memberId: { await self.memberId }, hasFamily: { await self.family }, remember: { await self.remember($0) }, forget: { await self.forget() })
     }
 }
 
@@ -292,6 +292,9 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
                                  termsAcceptedVersion: "terms-0.0+privacy-0.0")
         let kept = Kept("m-guilherme")
         #expect(await launched(nil, context: old, kept: kept).next == .accountTerms)
+        #expect(await launched(AccountError(AccountError.noConnection), context: old, kept: kept).failed)
+        // The account's own screen reads the same context and does not undo it.
+        #expect(await opened(nil, context: old, kept: kept).next == .familyMember(id: "m-guilherme"))
         #expect(await launched(AccountError(AccountError.noConnection), context: old, kept: kept).failed)
     }
 
