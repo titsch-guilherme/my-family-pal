@@ -59,7 +59,7 @@ export function createHttpHousehold(http: HttpClient): HttpHousehold {
     try {
       return (last = await load(call));
     } catch (e) {
-      if (last && passing(e)) return last;
+      if (last && passing(e)) return { ...last, stale: true };
       throw e;
     }
   };
