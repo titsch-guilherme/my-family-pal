@@ -48,6 +48,7 @@ import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpPickerField
+import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSkeleton
 import com.myfamilypal.core.designsystem.components.MfpSkeletonCard
@@ -66,6 +67,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.foods.R
 import kotlinx.coroutines.flow.Flow
@@ -79,6 +81,8 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 
 /** Line icons of the Alimentos prototype (24x24, stroke 2). */
 internal object FoodIcons {
+    /** Shopping cart, as the menu draws it (prototype Cardapio). */
+    val Cart: ImageVector by lazy { mfpStrokeIcon("FoodCart", "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01") }
     val More: ImageVector by lazy { mfpStrokeIcon("FoodMore", "M5 12h.01M12 12h.01M19 12h.01", 2.5f) }
     val Search: ImageVector by lazy { mfpStrokeIcon("FoodSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
     val Edit: ImageVector by lazy { mfpStrokeIcon("FoodEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
@@ -268,6 +272,13 @@ internal fun BigNumber(text: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun Note(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+}
+
+/** The shopping list opens from every section of Alimentação; "Voltar" comes back to the section it was opened from (RF-ALI-COMPRAS-008). */
+@Composable
+internal fun ShoppingListButton() {
+    val navigator = LocalMfpNavigator.current
+    MfpIconButton(FoodIcons.Cart, stringResource(R.string.shopping_title), { navigator.navigate(MfpRoute.ShoppingList) })
 }
 
 /** Destination section selector (RN-APP-NAV-008), provided by the shell. */

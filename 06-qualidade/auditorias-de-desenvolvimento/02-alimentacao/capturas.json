@@ -7970,20 +7970,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -7995,20 +7997,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8020,20 +8024,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8045,20 +8051,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8070,20 +8078,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8095,20 +8105,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8120,20 +8132,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8145,20 +8159,22 @@
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-ALIMENTO-001:C01",
         "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:55",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8668,8 +8684,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8691,8 +8707,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8714,8 +8730,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8737,8 +8753,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8760,8 +8776,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -8783,8 +8799,8 @@
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -10645,7 +10661,8 @@
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
         "RF-ALI-CARDAPIO-008",
-        "RF-ALI-COMPRAS-001"
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
@@ -10653,15 +10670,16 @@
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
         "RF-ALI-CARDAPIO-008:C01",
-        "RF-ALI-COMPRAS-001:C01"
+        "RF-ALI-COMPRAS-001:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:59",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -10674,7 +10692,8 @@
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
         "RF-ALI-CARDAPIO-008",
-        "RF-ALI-COMPRAS-001"
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
@@ -10682,15 +10701,16 @@
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
         "RF-ALI-CARDAPIO-008:C01",
-        "RF-ALI-COMPRAS-001:C01"
+        "RF-ALI-COMPRAS-001:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:59",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -10703,7 +10723,8 @@
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
         "RF-ALI-CARDAPIO-008",
-        "RF-ALI-COMPRAS-001"
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
@@ -10711,15 +10732,16 @@
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
         "RF-ALI-CARDAPIO-008:C01",
-        "RF-ALI-COMPRAS-001:C01"
+        "RF-ALI-COMPRAS-001:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:59",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -10732,7 +10754,8 @@
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
         "RF-ALI-CARDAPIO-008",
-        "RF-ALI-COMPRAS-001"
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
@@ -10740,15 +10763,16 @@
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
         "RF-ALI-CARDAPIO-008:C01",
-        "RF-ALI-COMPRAS-001:C01"
+        "RF-ALI-COMPRAS-001:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:59",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -10893,7 +10917,8 @@
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
         "RF-ALI-CARDAPIO-008",
-        "RF-ALI-COMPRAS-001"
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
@@ -10901,15 +10926,16 @@
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
         "RF-ALI-CARDAPIO-008:C01",
-        "RF-ALI-COMPRAS-001:C01"
+        "RF-ALI-COMPRAS-001:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:59",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -10922,7 +10948,8 @@
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
         "RF-ALI-CARDAPIO-008",
-        "RF-ALI-COMPRAS-001"
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
@@ -10930,15 +10957,16 @@
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
         "RF-ALI-CARDAPIO-008:C01",
-        "RF-ALI-COMPRAS-001:C01"
+        "RF-ALI-COMPRAS-001:C01",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:59",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -12432,7 +12460,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12440,15 +12469,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -12462,7 +12492,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12470,15 +12501,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -12492,7 +12524,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12500,15 +12533,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -12522,7 +12556,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12530,15 +12565,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -12552,7 +12588,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12560,15 +12597,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -12582,7 +12620,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12590,15 +12629,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -12612,7 +12652,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12620,15 +12661,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -12642,7 +12684,8 @@
         "RF-ALI-DIARIO-013",
         "RF-ALI-DIARIO-014",
         "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-DIARIO-001:C01",
@@ -12650,15 +12693,16 @@
         "RF-ALI-DIARIO-014:C01",
         "RF-ALI-DIARIO-014:C02",
         "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
+        "RF-ALI-DIARIO-006:C03",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:39:01",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -15310,8 +15354,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -15331,8 +15375,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -15352,8 +15396,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -15373,8 +15417,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:22",
       "origem": "roborazzi"
     },
     {
@@ -15394,8 +15438,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15415,8 +15459,8 @@
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15437,8 +15481,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15459,8 +15503,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15481,8 +15525,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15503,8 +15547,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15525,8 +15569,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15547,8 +15591,8 @@
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:10",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15568,8 +15612,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15589,8 +15633,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15610,8 +15654,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15631,8 +15675,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15652,8 +15696,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15673,8 +15717,8 @@
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15694,8 +15738,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15715,8 +15759,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15736,8 +15780,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15757,8 +15801,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15778,8 +15822,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15799,8 +15843,8 @@
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15823,8 +15867,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15847,8 +15891,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15871,8 +15915,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15895,8 +15939,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:23",
       "origem": "roborazzi"
     },
     {
@@ -15919,8 +15963,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -15943,8 +15987,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -15964,8 +16008,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -15985,8 +16029,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16006,8 +16050,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16027,8 +16071,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16048,8 +16092,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16069,8 +16113,8 @@
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16090,8 +16134,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16111,8 +16155,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16132,8 +16176,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16153,8 +16197,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:11",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16174,8 +16218,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16195,8 +16239,8 @@
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16216,8 +16260,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16237,8 +16281,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16258,8 +16302,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16279,8 +16323,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16300,8 +16344,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16321,8 +16365,8 @@
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16342,8 +16386,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16363,8 +16407,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16384,8 +16428,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16405,8 +16449,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16426,8 +16470,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:24",
       "origem": "roborazzi"
     },
     {
@@ -16447,8 +16491,8 @@
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -20921,20 +20965,22 @@
       "estado": "lista",
       "rfs": [
         "RF-ALI-RECEITA-001",
-        "RF-ALI-RESTRICAO-005"
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-RECEITA-001:C01",
         "RF-ALI-RECEITA-001:C02",
-        "RF-ALI-RESTRICAO-005:C02"
+        "RF-ALI-RESTRICAO-005:C02",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:15",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -20945,20 +20991,22 @@
       "estado": "lista",
       "rfs": [
         "RF-ALI-RECEITA-001",
-        "RF-ALI-RESTRICAO-005"
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-RECEITA-001:C01",
         "RF-ALI-RECEITA-001:C02",
-        "RF-ALI-RESTRICAO-005:C02"
+        "RF-ALI-RESTRICAO-005:C02",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:15",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -20969,20 +21017,22 @@
       "estado": "lista",
       "rfs": [
         "RF-ALI-RECEITA-001",
-        "RF-ALI-RESTRICAO-005"
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-RECEITA-001:C01",
         "RF-ALI-RECEITA-001:C02",
-        "RF-ALI-RESTRICAO-005:C02"
+        "RF-ALI-RESTRICAO-005:C02",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:15",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -20993,20 +21043,22 @@
       "estado": "lista",
       "rfs": [
         "RF-ALI-RECEITA-001",
-        "RF-ALI-RESTRICAO-005"
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-RECEITA-001:C01",
         "RF-ALI-RECEITA-001:C02",
-        "RF-ALI-RESTRICAO-005:C02"
+        "RF-ALI-RESTRICAO-005:C02",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:15",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -21017,20 +21069,22 @@
       "estado": "lista",
       "rfs": [
         "RF-ALI-RECEITA-001",
-        "RF-ALI-RESTRICAO-005"
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-RECEITA-001:C01",
         "RF-ALI-RECEITA-001:C02",
-        "RF-ALI-RESTRICAO-005:C02"
+        "RF-ALI-RESTRICAO-005:C02",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:15",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
@@ -21041,20 +21095,22 @@
       "estado": "lista",
       "rfs": [
         "RF-ALI-RECEITA-001",
-        "RF-ALI-RESTRICAO-005"
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-RECEITA-001:C01",
         "RF-ALI-RECEITA-001:C02",
-        "RF-ALI-RESTRICAO-005:C02"
+        "RF-ALI-RESTRICAO-005:C02",
+        "RF-ALI-COMPRAS-008:C01"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:15",
+      "sha": "3439b5e3b",
+      "capturado_em": "2026-12-26T21:42:25",
       "origem": "roborazzi"
     },
     {
