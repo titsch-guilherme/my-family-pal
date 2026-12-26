@@ -17,44 +17,44 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-007` | `85c4fae4b1c66f0e` | E2 | — |
-| Cenário | `Resumo` | `9b56a52b92e8b242` | E17 | — |
-| Cenário | `Recordes em destaque` | `f3cdc0b02f1cf2f9` | E2 | — |
-| Cenário | `Séries não feitas` | `75be57b1a2ea8e07` | E17 | — |
-| Cenário | `Volume com halteres` | `4675e39aa8505b2a` | E2 | — |
-| Cenário | `Ir ao resumo e voltar` | `748cc12581f7577b` | E17 | — |
-| Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` | E17 | — |
-| RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 | — |
-| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E17 | — |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `34c7936a66c74a7e` | E26 | agente, and, sau, web |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4bb5e4704b427a84` | E19 | — |
-| Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 | — |
-| Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `bf699a3a9f545954` | E26 | and, web |
-| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E19 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E14 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E18 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E14 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E14 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 | — |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E14 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 | — |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E19 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E14 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E19 | — |
-| Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E14 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E14 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-007` | `85c4fae4b1c66f0e` | E2 |
+| Cenário | `Resumo` | `9b56a52b92e8b242` | E17 |
+| Cenário | `Recordes em destaque` | `f3cdc0b02f1cf2f9` | E2 |
+| Cenário | `Séries não feitas` | `75be57b1a2ea8e07` | E17 |
+| Cenário | `Volume com halteres` | `4675e39aa8505b2a` | E2 |
+| Cenário | `Ir ao resumo e voltar` | `748cc12581f7577b` | E17 |
+| Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` | E17 |
+| RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 |
+| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E17 |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `34c7936a66c74a7e` | E25 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4bb5e4704b427a84` | E19 |
+| Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 |
+| Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `bf699a3a9f545954` | E25 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E19 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E14 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E18 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E14 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E14 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E14 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E19 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E14 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E19 |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E14 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E14 |
 
 ## 1. Critérios de aceite → testes
 
@@ -133,7 +133,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-24 | `45c5ad551` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: workouts 392, goals 119, ui-web 133, teclado 16, command-side 295, query-side 173, api-agente 607; 55 capturas web |
 | E24 | 2026-12-24 | `45c5ad551` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: unit-jvm e Roborazzi do módulo 03, 793 testes; Maestro 2 e E2E 10 no emulador |
 | E25 | 2026-12-25 | `8b25080ea` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#765; deslizar para a direita não sai mais da execução (DIV-2015): workouts 406, ui-web 135, teclado 16 |
-| E26 | 2026-12-26 | `a8f2fe58b` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840); app-ios: Core 131, Workouts 279, Goals 105, capturas do 03 95 |
+| E26 | 2026-12-26 | `a4da8f76c` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840); app-ios: Core 131, Workouts 278, Goals 105, capturas do 03 95 |
 
 ## 3. RNF verificados junto
 
@@ -162,6 +162,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V14 | 2026-12-24 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `SetTimer` falta em ios; Componente `Snackbar` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C04: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C05: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C06: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020) | E21 |
 | V15 | 2026-12-24 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em ios; Componente `SetTimer` falta em ios; Componente `Snackbar` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C04: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C05: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C06: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020) | E19 |
 | V16 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` 79375315→34c7936a; Tela `saude-e-exercicios/ExecucaoTreino` ba7ab227→bf699a3a | C01, C02, C03, C04, C05, C06 | — | E26 |
+| V17 | 2026-12-26 | só agente, sau: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em agente, and, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, web | — | C01: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C02: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C03: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C04: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C05: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C06: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo | E23 |
+| V18 | 2026-12-26 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, web | — | C01: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C02: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C03: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C04: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C05: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C06: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo | E24 |
+| V19 | 2026-12-26 | só web: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em web; Tela `saude-e-exercicios/ExecucaoTreino` falta em web | — | C01: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C02: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C03: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C04: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C05: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo; C06: o cenário não mudou, o contrato só ganha o campo opcional replacesExerciseId, e a tela só muda o ícone e a linha do exercício por tempo | E25 |
 
 ## 5. Critérios retirados
 
