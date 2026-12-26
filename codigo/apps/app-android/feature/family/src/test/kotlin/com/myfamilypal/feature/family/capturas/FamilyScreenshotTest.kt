@@ -66,6 +66,7 @@ import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.Reauthentication
+import com.myfamilypal.core.auth.PasswordChange
 import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.feature.family.adapters.inbound.loadFamily
 import com.myfamilypal.feature.family.adapters.inbound.toSnapshot
@@ -252,6 +253,14 @@ class FamilyScreenshotTest(private val v: Variante) {
             tela
         }
 
+        /** PerfilAdulto · proprioComSenha: "Trocar senha" in the own profile of an account with a password. */
+        private fun comSenha(w: World): @Composable () -> Unit {
+            val conta = FakeSessionProvider(Session("u-guilherme", null, null, email = "guilherme@example.test", hasPassword = true))
+            val senhas = object : PasswordLogin { override val available = MutableStateFlow(true) }
+            val vm = MemberViewModel(w.useCases, conta, w.data, passwordChange = PasswordChange(conta, senhas))
+            return { MemberRoute("m-guilherme", vm) }
+        }
+
         private fun ComposeContentTestRule.assentar() = repeat(3) {
             mainClock.advanceTimeBy(500)
             ShadowLooper.idleMainLooper()
@@ -344,6 +353,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
             // Seu perfil with a family, as its only admin (PerfilAdulto · proprioUltimoAdmin); "Avatar/Seu perfil".
             Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme"), detalhe = true),
+            Caso(listOf("RF-IDF-SENHA-007"), "perfil-com-senha", ::comSenha, detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), detalhe = true),
             // "Confirme que é você" after the reinforced confirmation (PerfilAdulto · reautenticar*, RF-IDF-AUTH-010 C05 to C08).
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-senha", reautenticar(), pedirSenha(), detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),

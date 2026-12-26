@@ -1,11 +1,15 @@
 package com.myfamilypal.feature.account
 
+import com.myfamilypal.core.auth.PasswordChange
+import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.PasswordOutcome
 import com.myfamilypal.core.auth.PasswordRefusal
+import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.account.adapters.inbound.ChangePasswordViewModel
 import com.myfamilypal.feature.account.adapters.inbound.ConfirmEmailViewModel
 import com.myfamilypal.feature.account.adapters.inbound.CreateAccountViewModel
 import com.myfamilypal.feature.account.adapters.inbound.ForgotPasswordViewModel
@@ -30,19 +34,27 @@ class PasswordWorld(on: Boolean = true) : PasswordLogin, PasswordGateway {
     var entering: PasswordOutcome = PasswordOutcome.Success
     var confirming: PasswordRefusal? = null
     var answering: PasswordProblem? = null
+    var current = PasswordConfirmation.Confirmed
+
+    /** Who is signed in, for "Trocar senha". */
+    val account = FakeSessionProvider(Session("u-ana", null, null, email = ANA, hasPassword = true))
+    val change = PasswordChange(account, this)
 
     override val available = MutableStateFlow(on)
     override suspend fun signInWithPassword(email: String, password: String) = entering.also { calls += "enter $email $password" }
     override suspend fun confirmSignUp(email: String, code: String) = confirming.also { calls += "confirm $email $code" }
+    override suspend fun confirmPassword(password: String) = current.also { calls += "check $password" }
     override suspend fun signUp(name: String, email: String, password: String, locale: String) = answering.also { calls += "signUp $name $email $password $locale" }
     override suspend fun resendSignUpCode(email: String) = answering.also { calls += "resend $email" }
     override suspend fun requestPasswordCode(email: String) = answering.also { calls += "request $email" }
     override suspend fun confirmPasswordReset(email: String, code: String, password: String) = answering.also { calls += "reset $email $code $password" }
+    override suspend fun changePassword(current: String, new: String) = answering.also { calls += "change $current $new" }
 
     fun refusing(reason: PasswordRefusal) = apply { entering = PasswordOutcome.Refused(reason) }
 
     fun intro() = IntroViewModel(FakeSessionProvider(session = null, token = null), config, this, this, flow)
     fun create() = CreateAccountViewModel(this, this, flow, config)
+    fun changePassword() = ChangePasswordViewModel(account, this, this, change)
     fun forgot() = ForgotPasswordViewModel(this, this, flow)
 
     /** After "Criar conta", or after the sign-in of who had not confirmed (`terms = false`). */

@@ -8,6 +8,7 @@ enum class PasswordProblem {
     PasswordCommon,
     CodeMismatch,
     CodeExpired,
+    CurrentWrong,
     TooManyAttempts,
     NotInvited,
     Failed;
@@ -58,6 +59,9 @@ interface PasswordGateway {
     suspend fun resendSignUpCode(email: String): PasswordProblem?
     suspend fun requestPasswordCode(email: String): PasswordProblem?
     suspend fun confirmPasswordReset(email: String, code: String, password: String): PasswordProblem?
+
+    /** Of who is signed in. Ends every session of the account, this one too (RF-IDF-SENHA-007). */
+    suspend fun changePassword(current: String, new: String): PasswordProblem?
 }
 
 /** Where there is no password sign-in: the mock variant and tests that do not use it. */
@@ -66,4 +70,5 @@ object NoPasswordGateway : PasswordGateway {
     override suspend fun resendSignUpCode(email: String) = PasswordProblem.Failed
     override suspend fun requestPasswordCode(email: String) = PasswordProblem.Failed
     override suspend fun confirmPasswordReset(email: String, code: String, password: String) = PasswordProblem.Failed
+    override suspend fun changePassword(current: String, new: String) = PasswordProblem.Failed
 }

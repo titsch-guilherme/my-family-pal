@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordChange
 import com.myfamilypal.core.auth.PasswordPrompt
 import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.SessionProvider
@@ -465,6 +466,7 @@ class MemberViewModel @Inject constructor(
     private val session: SessionProvider,
     env: FamilyDataEnvironment,
     private val reauthentication: Reauthentication = Reauthentication(session),
+    val passwordChange: PasswordChange = PasswordChange(session),
 ) : FamilyBaseViewModel(useCases, env) {
     data class Content(val data: FamilyData, val profile: MemberProfile) {
         val member get() = profile.member
@@ -485,7 +487,9 @@ class MemberViewModel @Inject constructor(
     val forgotPasswordUrl: String get() = reauthentication.forgotPasswordUrl
 
     /** The signed-in account has a password: "E-mail e senha" in the header of the own profile. */
-    val hasPassword: Boolean get() = session.session.value?.hasPassword == true
+    val hasPassword: Boolean get() = passwordChange.hasPassword
+
+    override fun onCleared() = passwordChange.seen()
 
     fun load(memberId: String) {
         if (this.memberId == memberId) return

@@ -1,9 +1,12 @@
 package com.myfamilypal.feature.account.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.auth.PasswordChange
+import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.PasswordOutcome
 import com.myfamilypal.core.auth.PasswordRefusal
+import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.LegalPage
 import com.myfamilypal.core.navigation.MfpRoute
@@ -260,6 +263,71 @@ class NewPasswordViewModel @Inject constructor(
             }
             refused
         }
+    }
+}
+
+/** "Trocar senha" (RF-IDF-SENHA-007). */
+@HiltViewModel
+class ChangePasswordViewModel @Inject constructor(
+    private val session: SessionProvider,
+    private val passwords: PasswordLogin,
+    private val gateway: PasswordGateway,
+    private val change: PasswordChange,
+) : AccountBaseViewModel() {
+    data class Form(val current: String = "", val password: String = "") {
+        override fun toString() = "Form"
+    }
+
+    private val _form = MutableStateFlow(Form())
+    val form: StateFlow<Form> = _form.asStateFlow()
+    private val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+    private val _problem = MutableStateFlow<PasswordProblem?>(null)
+    val problem: StateFlow<PasswordProblem?> = _problem.asStateFlow()
+
+    /** Nothing more to do here: the password changed, or this account has none to change. */
+    private val _finished = MutableStateFlow(!change.hasPassword || !change.signInOn.value)
+    val finished: StateFlow<Boolean> = _finished.asStateFlow()
+
+    fun setCurrent(value: String) = edit { it.copy(current = value) }
+
+    fun setPassword(value: String) = edit { it.copy(password = value) }
+
+    private fun edit(change: (Form) -> Form) {
+        _form.value = change(_form.value)
+        _problem.value = null
+    }
+
+    fun submit() {
+        if (_busy.value || _finished.value) return
+        val (current, new) = _form.value
+        val email = session.session.value?.email.orEmpty()
+        _problem.value = if (current.isEmpty()) PasswordProblem.CurrentWrong else PasswordRules.refusal(new, email)
+        if (_problem.value != null) return
+        viewModelScope.launch {
+            _busy.value = true
+            val refused = refusalOf(current) ?: gateway.changePassword(current, new)
+            _problem.value = refused
+            if (refused == null) {
+                // Every session ended, this one too. The password is already the new one: if this sign-in fails, the app
+                // asks for it when the token expires.
+                passwords.signInWithPassword(email, new)
+                change.done()
+                _finished.value = true
+            }
+            _busy.value = false
+        }
+    }
+
+    /**
+     * Checks the current password, and gives a token that Cognito lets change it: the one of a Google sign-in, for an
+     * account linked to it, does not have that permission.
+     */
+    private suspend fun refusalOf(current: String): PasswordProblem? = when (passwords.confirmPassword(current)) {
+        PasswordConfirmation.Confirmed -> null
+        PasswordConfirmation.Wrong -> PasswordProblem.CurrentWrong
+        PasswordConfirmation.TooManyAttempts -> PasswordProblem.TooManyAttempts
+        PasswordConfirmation.Refused, PasswordConfirmation.Failed -> PasswordProblem.Failed
     }
 }
 

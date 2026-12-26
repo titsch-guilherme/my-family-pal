@@ -247,6 +247,8 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
     val refused by viewModel.refused.collectAsStateWithLifecycle()
     val reauth by viewModel.needsReauth.collectAsStateWithLifecycle()
     val passwordPrompt by viewModel.passwordPrompt.collectAsStateWithLifecycle()
+    val passwordChanged by viewModel.passwordChange.changed.collectAsStateWithLifecycle()
+    val passwordSignIn by viewModel.passwordChange.signInOn.collectAsStateWithLifecycle()
     val navigator = LocalMfpNavigator.current
     var dialog by remember { mutableStateOf<String?>(null) }
     CollectNavigation(viewModel.navigation)
@@ -288,11 +290,22 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
                                     Modifier.padding(top = 12.dp),
                                 )
                             }
+                            if (passwordChanged) MfpBanner(stringResource(R.string.password_changed), tone = MfpTone.Success)
                             if (error) MfpBanner(stringResource(R.string.profile_error), tone = MfpTone.Danger)
                             if (refused) MfpBanner(stringResource(R.string.profile_reauth_refused), tone = MfpTone.Danger)
                             MfpButton(stringResource(R.string.profile_sign_out), { dialog = "signOut" }, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
                             // Preferências without a family: only Idioma and Unidades (Preferencias, IDF-P-25).
                             MfpListItem(stringResource(R.string.preferences_title), meta = stringResource(R.string.preferences_entry_meta_no_family), chevron = true, onClick = { navigator.navigate(MfpRoute.FamilyPreferences) })
+                            if (viewModel.hasPassword && passwordSignIn) {
+                                MfpListItem(
+                                    stringResource(R.string.password_profile_item),
+                                    chevron = true,
+                                    onClick = {
+                                        viewModel.passwordChange.seen()
+                                        navigator.navigate(MfpRoute.AccountPassword)
+                                    },
+                                )
+                            }
                             // Zona de perigo (RN-IDF-MEMBRO-014): the last section, with what the deletion takes.
                             MfpDangerZone(stringResource(R.string.adult_danger_zone), listOf(MfpDangerAction("delete", stringResource(R.string.profile_delete), stringResource(R.string.adult_delete_note), busy = busy) { dialog = "delete" }))
                         }

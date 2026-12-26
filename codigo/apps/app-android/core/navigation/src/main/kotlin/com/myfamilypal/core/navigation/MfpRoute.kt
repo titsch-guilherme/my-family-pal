@@ -34,6 +34,9 @@ sealed interface MfpRoute : NavKey {
 
     /** Perfil da conta (sem família: sair e excluir conta; com família, o perfil de membro). */
     @Serializable data object Account : MfpRoute
+
+    /** "Trocar senha" (RF-IDF-SENHA-007): over the own profile, without the app navigation. */
+    @Serializable data object AccountPassword : MfpRoute
     @Serializable data object Family : MfpRoute
     @Serializable data object FamilyCreate : MfpRoute
     @Serializable data object FamilyAdd : MfpRoute
@@ -170,7 +173,7 @@ sealed interface MfpRoute : NavKey {
 
     companion object {
         /** Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família). */
-        val bare: Set<MfpRoute> get() = setOf(AccountBlocked, AccountStart, AccountTerms, FamilyCreate) + signedOut
+        val bare: Set<MfpRoute> get() = setOf(AccountBlocked, AccountStart, AccountTerms, AccountPassword, FamilyCreate) + signedOut
 
         /** Screens of who has no session yet: signing out, or opening the app again, does not leave them. */
         val signedOut: Set<MfpRoute> get() = setOf(Intro, PasswordCreateAccount, PasswordConfirmEmail, PasswordForgot, PasswordNew)

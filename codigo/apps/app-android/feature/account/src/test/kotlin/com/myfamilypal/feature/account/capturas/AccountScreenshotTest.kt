@@ -25,6 +25,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.account.adapters.inbound.BlockedAccountRoute
 import com.myfamilypal.feature.account.adapters.inbound.BlockedAccountViewModel
+import com.myfamilypal.feature.account.adapters.inbound.ChangePasswordRoute
 import com.myfamilypal.feature.account.adapters.inbound.ConfirmEmailRoute
 import com.myfamilypal.feature.account.adapters.inbound.ConfirmEmailViewModel
 import com.myfamilypal.feature.account.adapters.inbound.CreateAccountRoute
@@ -36,6 +37,7 @@ import com.myfamilypal.feature.account.adapters.inbound.TermsRoute
 import com.myfamilypal.feature.account.adapters.inbound.TermsViewModel
 import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.account.application.AccountUseCases
+import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordRefusal
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.feature.account.ANA
@@ -169,6 +171,14 @@ class AccountScreenshotTest(private val v: Variante) {
             return { ConfirmEmailRoute(vm) }
         }
 
+        private fun trocar(errada: Boolean): @Composable () -> Unit {
+            val vm = PasswordWorld().apply { if (errada) current = PasswordConfirmation.Wrong }.changePassword()
+            vm.setCurrent(if (errada) "wrong password" else GOOD_PASSWORD)
+            vm.setPassword(GOOD_PASSWORD)
+            if (errada) vm.submit()
+            return { ChangePasswordRoute(vm) }
+        }
+
         val casos = listOf(
             Caso(listOf("RF-IDF-AUTH-012"), "conta-bloqueada") { { BlockedAccountRoute(remember { contaBloqueada() }) } },
             Caso(listOf("RF-IDF-AUTH-012"), "conta-bloqueada-copiado", tocar = "Copiar endereço de e-mail") { { BlockedAccountRoute(remember { contaBloqueada() }) } },
@@ -191,6 +201,8 @@ class AccountScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-SENHA-002"), "codigo-email-reenviado") { confirmar(reenviado = true) { } },
             Caso(listOf("RF-IDF-SENHA-004"), "nova-senha") { PasswordWorld().newPassword().let { vm -> { NewPasswordRoute(vm) } } },
             Caso(listOf("RF-IDF-SENHA-004"), "esqueci-senha") { PasswordWorld().forgot().apply { setEmail(ANA) }.let { vm -> { ForgotPasswordRoute(vm) } } },
+            Caso(listOf("RF-IDF-SENHA-007"), "trocar-senha") { trocar(errada = false) },
+            Caso(listOf("RF-IDF-SENHA-007"), "trocar-senha-errada") { trocar(errada = true) },
             // Seu perfil sem família (PerfilAdulto · semFamilia): sair da conta e excluir conta.
             // Conta nova: sem termos aceitos e sem família.
             Caso(listOf("RF-IDF-AUTH-011"), "termos") {

@@ -18,6 +18,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.PasswordConfirmEmail::class)
         subclass(MfpRoute.PasswordForgot::class)
         subclass(MfpRoute.PasswordNew::class)
+        subclass(MfpRoute.AccountPassword::class)
         subclass(MfpRoute.AccountBlocked::class)
         subclass(MfpRoute.AccountStart::class)
         subclass(MfpRoute.AccountTerms::class)

@@ -392,6 +392,8 @@
     <string name="password_too_many">Too many attempts. Wait a few minutes and try again.</string>
     <string name="password_current_password">Current password</string>
     <string name="password_current_wrong">Incorrect current password.</string>
+    <string name="password_changed">Password changed. We signed you out on your other devices.</string>
+    <string name="password_profile_item">Change password</string>
 
     <string name="family_meta_adult_password">E-mail and password · %1$s</string>
 </resources>

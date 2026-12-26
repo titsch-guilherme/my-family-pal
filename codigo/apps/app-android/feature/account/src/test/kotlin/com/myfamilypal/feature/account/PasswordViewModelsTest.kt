@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.account
 
+import com.myfamilypal.core.auth.PasswordChange
+import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordOutcome
 import com.myfamilypal.core.auth.PasswordRefusal
 import com.myfamilypal.core.auth.Session
@@ -12,6 +14,7 @@ import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.account.adapters.inbound.AccountBaseViewModel
 import com.myfamilypal.feature.account.adapters.inbound.AccountNav
 import com.myfamilypal.feature.account.adapters.inbound.AccountStartViewModel
+import com.myfamilypal.feature.account.adapters.inbound.ChangePasswordViewModel
 import com.myfamilypal.feature.account.adapters.inbound.ConfirmEmailViewModel
 import com.myfamilypal.feature.account.adapters.inbound.CreateAccountViewModel.EmailError
 import com.myfamilypal.feature.account.adapters.inbound.NewPasswordViewModel
@@ -368,5 +371,87 @@ class PasswordViewModelsTest {
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
         assertEquals(listOf(AccountNav(MfpRoute.FamilyCreate, reset = true)), opened)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C03 checks the current password, changes it and signs in with the new one, once`() = runTest(main.dispatcher) {
+        val w = PasswordWorld()
+        val vm = w.changePassword()
+        vm.setCurrent("senha antiga")
+        vm.setPassword(GOOD_PASSWORD)
+        vm.submit()
+        vm.submit()
+        advanceUntilIdle()
+        vm.submit()
+        advanceUntilIdle()
+        assertEquals(listOf("check senha antiga", "change senha antiga $GOOD_PASSWORD", "enter $ANA $GOOD_PASSWORD"), w.calls)
+        assertTrue(vm.finished.value && w.change.changed.value && !vm.busy.value)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C03 the password changed even when the sign-in with the new one fails`() = runTest(main.dispatcher) {
+        val w = PasswordWorld().refusing(PasswordRefusal.Failed)
+        val vm = w.changePassword()
+        vm.setCurrent("senha antiga")
+        vm.setPassword(GOOD_PASSWORD)
+        vm.submit()
+        advanceUntilIdle()
+        assertTrue(vm.finished.value && w.change.changed.value)
+        assertNull(vm.problem.value)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C04 a wrong or empty current password is told on the field, and nothing changes`() = runTest(main.dispatcher) {
+        val w = PasswordWorld()
+        val vm = w.changePassword()
+        vm.setPassword(GOOD_PASSWORD)
+        vm.submit()
+        assertEquals(PasswordProblem.CurrentWrong, vm.problem.value)
+        assertTrue(w.calls.isEmpty())
+        vm.setCurrent("errada")
+        assertNull(vm.problem.value)
+        val told = listOf(
+            PasswordConfirmation.Wrong to PasswordProblem.CurrentWrong,
+            PasswordConfirmation.TooManyAttempts to PasswordProblem.TooManyAttempts,
+            PasswordConfirmation.Failed to PasswordProblem.Failed,
+        )
+        for ((answer, problem) in told) {
+            w.current = answer
+            vm.submit()
+            advanceUntilIdle()
+            assertEquals(problem, vm.problem.value)
+        }
+        assertTrue(w.calls.all { it.startsWith("check") })
+        assertFalse(vm.finished.value || w.change.changed.value)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-005, RF-IDF-SENHA-007) C04 a new password that is short, the e-mail or common is refused`() = runTest(main.dispatcher) {
+        val w = PasswordWorld()
+        val vm = w.changePassword()
+        vm.setCurrent("senha antiga")
+        for ((typed, problem) in listOf("curta" to PasswordProblem.PasswordLength, ANA to PasswordProblem.PasswordEqualsEmail)) {
+            vm.setPassword(typed)
+            vm.submit()
+            assertEquals(problem, vm.problem.value)
+        }
+        assertTrue(w.calls.isEmpty())
+        vm.setPassword(GOOD_PASSWORD)
+        for (problem in listOf(PasswordProblem.PasswordCommon, PasswordProblem.CurrentWrong, PasswordProblem.Failed)) {
+            w.answering = problem
+            vm.submit()
+            advanceUntilIdle()
+            assertEquals(problem, vm.problem.value)
+        }
+        assertFalse(vm.finished.value)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C02 the screen closes for an account without a password, or with the sign-in with it off`() = runTest(main.dispatcher) {
+        val w = PasswordWorld()
+        assertFalse(w.changePassword().finished.value)
+        assertTrue(PasswordWorld(on = false).changePassword().finished.value)
+        val google = FakeSessionProvider(Session("u-ana", null, null, email = ANA))
+        assertTrue(ChangePasswordViewModel(google, w, w, PasswordChange(google, w)).finished.value)
     }
 }

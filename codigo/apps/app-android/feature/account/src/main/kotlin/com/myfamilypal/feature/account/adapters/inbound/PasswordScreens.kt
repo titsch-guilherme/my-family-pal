@@ -395,3 +395,41 @@ fun NewPasswordRoute(viewModel: NewPasswordViewModel = hiltViewModel()) {
         )
     }
 }
+
+/** Over the own profile, which says that the password changed (RF-IDF-SENHA-007 C03). */
+@Composable
+fun ChangePasswordRoute(viewModel: ChangePasswordViewModel = hiltViewModel()) {
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val problem by viewModel.problem.collectAsStateWithLifecycle()
+    val form by viewModel.form.collectAsStateWithLifecycle()
+    val finished by viewModel.finished.collectAsStateWithLifecycle()
+    val navigator = LocalMfpNavigator.current
+    LaunchedEffect(finished) { if (finished) navigator.back() }
+    PasswordFrame(
+        title = stringResource(R.string.password_change_title),
+        intro = stringResource(R.string.password_change_intro),
+        actions = {
+            MfpButton(stringResource(if (busy) R.string.password_saving else R.string.password_save), viewModel::submit, Modifier.fillMaxWidth(), busy = busy, large = true)
+        },
+    ) {
+        problem?.takeUnless { it.onField }?.let { ProblemBanner(it, stringResource(R.string.profile_error)) }
+        PasswordField(
+            stringResource(R.string.password_current_password),
+            form.current,
+            viewModel::setCurrent,
+            ContentType.Password,
+            error = stringResource(R.string.password_current_wrong).takeIf { problem == PasswordProblem.CurrentWrong },
+            enabled = !busy,
+        )
+        PasswordField(
+            stringResource(R.string.password_new_password),
+            form.password,
+            viewModel::setPassword,
+            ContentType.NewPassword,
+            help = passwordHint(form.password),
+            error = passwordError(problem),
+            enabled = !busy,
+            onSubmit = viewModel::submit,
+        )
+    }
+}

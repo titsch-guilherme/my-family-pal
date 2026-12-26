@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.LegalPage
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordChange
 import com.myfamilypal.core.auth.PasswordPrompt
 import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.SessionProvider
@@ -286,10 +287,11 @@ class ProfileViewModel @Inject constructor(
     private val session: SessionProvider,
     private val stored: StoredFamily = StoredFamily.None,
     private val reauthentication: Reauthentication = Reauthentication(session),
+    val passwordChange: PasswordChange = PasswordChange(session),
 ) : AccountBaseViewModel() {
     /** E-mail of the Google account (ID token), shown on the profile without family. */
     val email: String? get() = session.session.value?.email
-    val hasPassword: Boolean get() = session.session.value?.hasPassword == true
+    val hasPassword: Boolean get() = passwordChange.hasPassword
 
     sealed interface State {
         data object Loading : State
@@ -394,6 +396,8 @@ class ProfileViewModel @Inject constructor(
             }
         }
     }
+
+    override fun onCleared() = passwordChange.seen()
 
     /** What was said about the last password is gone once it is edited. */
     fun editPassword() {

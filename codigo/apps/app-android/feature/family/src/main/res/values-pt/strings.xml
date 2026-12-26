@@ -392,6 +392,8 @@
     <string name="password_too_many">Muitas tentativas. Espere alguns minutos e tente de novo.</string>
     <string name="password_current_password">Senha atual</string>
     <string name="password_current_wrong">Senha atual incorreta.</string>
+    <string name="password_changed">Senha trocada. Saímos da sua conta nos outros aparelhos.</string>
+    <string name="password_profile_item">Trocar senha</string>
 
     <string name="family_meta_adult_password">E-mail e senha · %1$s</string>
 </resources>

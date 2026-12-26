@@ -24006,6 +24006,7 @@
       "pt-BR": "Senha trocada. Saímos da sua conta nos outros aparelhos.",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"
@@ -24016,6 +24017,7 @@
       "pt-BR": "Trocar senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"

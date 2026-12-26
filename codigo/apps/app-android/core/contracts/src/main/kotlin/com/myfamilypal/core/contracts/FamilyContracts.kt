@@ -133,6 +133,9 @@ interface VersionedReply { val versions: List<AggregateVersion> }
 @Serializable data class ConfirmPasswordResetBody(val email: String, val code: String, val password: String) {
     override fun toString() = "ConfirmPasswordResetBody"
 }
+@Serializable data class ChangePasswordBody(val currentPassword: String, val newPassword: String) {
+    override fun toString() = "ChangePasswordBody"
+}
 @Serializable class EmptyBody
 
 /** Command response without a result of interest: the aggregate and the versions it wrote (ADR-0078). */
@@ -171,4 +174,7 @@ object FamilyContracts {
     val resendSignUpCode = c("ResendSignUpCode")
     val requestPasswordCode = c("RequestPasswordCode")
     val confirmPasswordReset = c("ConfirmPasswordReset")
+
+    /** With the session: "Trocar senha". */
+    val changePassword = c("ChangePassword")
 }

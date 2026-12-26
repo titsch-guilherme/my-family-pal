@@ -20,17 +20,25 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.hasClickAction
+import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordRefusal
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.account.adapters.inbound.ChangePasswordRoute
 import com.myfamilypal.feature.account.adapters.inbound.ConfirmEmailRoute
 import com.myfamilypal.feature.account.adapters.inbound.CreateAccountRoute
 import com.myfamilypal.feature.account.adapters.inbound.ForgotPasswordRoute
 import com.myfamilypal.feature.account.adapters.inbound.IntroRoute
 import com.myfamilypal.feature.account.adapters.inbound.NewPasswordRoute
+import com.myfamilypal.feature.account.adapters.inbound.ProfileRoute
+import com.myfamilypal.feature.account.adapters.inbound.ProfileViewModel
+import com.myfamilypal.feature.account.application.AccountUseCases
+import com.myfamilypal.feature.account.domain.AccountContext
+import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
 import com.myfamilypal.feature.account.domain.PasswordProblem
+import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,7 +47,7 @@ import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** The e-mail and password screens rendered on the JVM, in pt-BR and compact size (RF-IDF-SENHA-001 to -006 and -009). */
+/** The e-mail and password screens rendered on the JVM, in pt-BR and compact size (RF-IDF-SENHA-001 to -007 and -009). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-port-notnight-xhdpi")
 class PasswordScreensTest {
@@ -213,5 +221,38 @@ class PasswordScreensTest {
         vm.submit()
         compose.waitForIdle()
         assertEquals(listOf("reset Intro", "open PasswordForgot"), moves)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C04 Trocar senha tells the wrong current password on its field`() {
+        val w = PasswordWorld().apply { current = PasswordConfirmation.Wrong }
+        val vm = w.changePassword()
+        show { ChangePasswordRoute(vm) }
+        assertEquals(1, count("Você continua conectado aqui. Saímos da sua conta nos outros aparelhos."))
+        assertEquals(ContentType.Password, autofillOf("Senha atual"))
+        assertEquals(ContentType.NewPassword, autofillOf("Nova senha"))
+        type("Senha atual", "errada")
+        type("Nova senha", GOOD_PASSWORD)
+        button("Salvar").performClick()
+        compose.waitForIdle()
+        assertEquals(1, count("Senha atual incorreta."))
+        assertEquals(emptyList(), moves)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C01-C03 the profile opens Trocar senha and, back from it, says that the password changed`() {
+        val w = PasswordWorld()
+        val gateway = FakeAccountGateway(context = AccountContext("u-ana", "Ana Lima", null, null, CURRENT_TERMS_VERSION))
+        val vm = ProfileViewModel(AccountUseCases(gateway), w.account, passwordChange = w.change)
+        show { ProfileRoute(vm) }
+        assertEquals(1, count("E-mail e senha"))
+        button("Trocar senha").performScrollTo().performClick()
+        assertEquals(listOf("open AccountPassword"), moves)
+        w.change.done()
+        compose.waitForIdle()
+        assertEquals(1, count("Senha trocada. Saímos da sua conta nos outros aparelhos."))
+        w.available.value = false
+        compose.waitForIdle()
+        assertEquals(0, count("Trocar senha"))
     }
 }

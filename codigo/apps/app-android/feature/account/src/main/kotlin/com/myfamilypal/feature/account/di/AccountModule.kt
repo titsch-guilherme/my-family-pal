@@ -4,6 +4,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.feature.account.adapters.inbound.AccountStartRoute
 import com.myfamilypal.feature.account.adapters.inbound.BlockedAccountRoute
+import com.myfamilypal.feature.account.adapters.inbound.ChangePasswordRoute
 import com.myfamilypal.feature.account.adapters.inbound.ConfirmEmailRoute
 import com.myfamilypal.feature.account.adapters.inbound.CreateAccountRoute
 import com.myfamilypal.feature.account.adapters.inbound.ForgotPasswordRoute
@@ -46,5 +47,6 @@ object AccountModule {
         scope.entry<MfpRoute.AccountStart> { AccountStartRoute() }
         scope.entry<MfpRoute.AccountTerms> { TermsRoute() }
         scope.entry<MfpRoute.Account> { ProfileRoute() }
+        scope.entry<MfpRoute.AccountPassword> { ChangePasswordRoute() }
     }
 }

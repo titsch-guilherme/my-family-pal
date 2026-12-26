@@ -3,6 +3,7 @@ package com.myfamilypal.feature.account.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
+import com.myfamilypal.core.contracts.ChangePasswordBody
 import com.myfamilypal.core.contracts.ConfirmPasswordResetBody
 import com.myfamilypal.core.contracts.EmailBody
 import com.myfamilypal.core.contracts.FamilyContracts as C
@@ -14,8 +15,8 @@ import kotlinx.serialization.json.JsonElement
 import javax.inject.Inject
 
 /**
- * HTTP adapter of [PasswordGateway]: public commands of servico-identidade-familia, sent without a session
- * and without an `Idempotency-Key` (ADR-0071).
+ * HTTP adapter of [PasswordGateway]: commands of servico-identidade-familia, public but for `ChangePassword`, sent
+ * without an `Idempotency-Key` (ADR-0071).
  */
 class HttpPasswordGateway @Inject constructor(private val api: ApiClient) : PasswordGateway {
     override suspend fun signUp(name: String, email: String, password: String, locale: String) =
@@ -28,6 +29,9 @@ class HttpPasswordGateway @Inject constructor(private val api: ApiClient) : Pass
     override suspend fun confirmPasswordReset(email: String, code: String, password: String) =
         problemOf(api.keylessCommand<ConfirmPasswordResetBody, JsonElement>(C.confirmPasswordReset, ConfirmPasswordResetBody(email.trim(), code, password)))
 
+    override suspend fun changePassword(current: String, new: String) =
+        problemOf(api.keylessCommand<ChangePasswordBody, JsonElement>(C.changePassword, ChangePasswordBody(current, new)))
+
     companion object {
         private fun problemOf(answer: MfpResult<JsonElement>): PasswordProblem? = (answer as? MfpResult.Failure)?.let { problemOf(it.error) }
 
@@ -37,6 +41,7 @@ class HttpPasswordGateway @Inject constructor(private val api: ApiClient) : Pass
             "password-length" -> PasswordProblem.PasswordLength
             "password-equals-email" -> PasswordProblem.PasswordEqualsEmail
             "password-common" -> PasswordProblem.PasswordCommon
+            "current-password-incorrect" -> PasswordProblem.CurrentWrong
             "code-mismatch" -> PasswordProblem.CodeMismatch
             "code-expired" -> PasswordProblem.CodeExpired
             else -> when {

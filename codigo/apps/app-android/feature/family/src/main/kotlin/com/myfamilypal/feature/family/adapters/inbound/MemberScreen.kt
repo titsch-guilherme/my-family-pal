@@ -273,6 +273,29 @@ private fun DeleteWithPassword(prompt: PasswordPrompt, vm: MemberViewModel, dele
     )
 }
 
+/** "Trocar senha": only for an account with a password, while the sign-in with it is on (RF-IDF-SENHA-007 C01 and C02). */
+@Composable
+private fun ChangePasswordEntry(vm: MemberViewModel) {
+    val navigator = LocalMfpNavigator.current
+    val signInOn by vm.passwordChange.signInOn.collectAsStateWithLifecycle()
+    if (!vm.hasPassword || !signInOn) return
+    MfpListItem(
+        title = stringResource(R.string.password_profile_item),
+        chevron = true,
+        onClick = {
+            vm.passwordChange.seen()
+            navigator.navigate(MfpRoute.AccountPassword)
+        },
+    )
+}
+
+/** Back from "Trocar senha" with a new one (C03). */
+@Composable
+private fun PasswordChangedNotice(vm: MemberViewModel) {
+    val changed by vm.passwordChange.changed.collectAsStateWithLifecycle()
+    if (changed) MfpBanner(stringResource(R.string.password_changed), tone = MfpTone.Success)
+}
+
 @Composable
 private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confirm: MutableState<Confirm?>, onRename: () -> Unit) {
     val navigator = LocalMfpNavigator.current
@@ -290,6 +313,7 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (c.own && vm.hasPassword) R.string.family_meta_adult_password else R.string.family_meta_adult, roleLabel), facts) {
         MfpBadge(stringResource(R.string.badge_active), tone = MfpTone.Success)
     }
+    if (c.own) PasswordChangedNotice(vm)
     val error by vm.actionError.collectAsStateWithLifecycle()
     if (error == ReauthenticationRefused) ErrorBanner(error)
     if (c.own && onlyAdmin && !onlyAdult) MfpBanner(stringResource(R.string.adult_only_admin_note))
@@ -339,7 +363,10 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     }
     // Preferências (r27, IDF-P-25): language, units and "Personalizar navegação", after the account actions and before the
     // danger zone (PerfilAdulto, FamiliaAdaptativa).
-    if (c.own) PreferencesEntry()
+    if (c.own) {
+        PreferencesEntry()
+        ChangePasswordEntry(vm)
+    }
     // The adult's own profile screen gives the note 18 of line height; the list-detail uses the plain caption (12/1.3).
     if (!c.own) Text(stringResource(R.string.adult_privacy), style = if (LocalWideDetail.current) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
     // Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03 and C04): the actions that delete data or take access away
@@ -395,12 +422,14 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (guardian) R.string.dependent_meta else R.string.dependent_meta_other), headerFacts) {
         MfpBadge(stringResource(R.string.badge_dependent), tone = MfpTone.Info)
     }
+    if (c.own) PasswordChangedNotice(vm)
     if (!guardian) {
         // A dependent with a linked account signs out from their own profile (RF-IDF-AUTH-008). No "Delete account"
         // (RN-IDF-AUTH-010) and no "Leave family" (RN-IDF-MEMBRO-007): only the guardian unlinks or removes.
         if (c.own) {
             val signOut = Confirm(stringResource(R.string.adult_sign_out_title), stringResource(R.string.common_sign_out), vm::signOut, body = stringResource(R.string.adult_sign_out_body))
             Actions { MfpButton(stringResource(R.string.common_sign_out), { confirm.value = signOut }, actionWidth(), MfpButtonStyle.Text) }
+            ChangePasswordEntry(vm)
         }
         return
     }

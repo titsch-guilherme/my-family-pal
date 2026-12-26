@@ -51,4 +51,11 @@ class MfpLaunchTest {
         assertEquals(MfpRoute.Intro, MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.AccountBlocked))
         assertTrue(MfpRoute.isBare(MfpRoute.AccountBlocked), "no app navigation")
     }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C01 Trocar senha has no app navigation and closes when the session ends`() {
+        assertTrue(MfpRoute.isBare(MfpRoute.AccountPassword), "no app navigation")
+        assertEquals(MfpRoute.Intro, MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.AccountPassword))
+        assertNull(MfpLaunch.afterSessionChange(signedIn = true, top = MfpRoute.AccountPassword))
+    }
 }

@@ -10,6 +10,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import com.myfamilypal.core.auth.PasswordChange
+import com.myfamilypal.core.auth.PasswordLogin
+import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -27,6 +30,7 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
 import com.myfamilypal.feature.family.domain.MemberRole
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -381,5 +385,47 @@ class FamilyScreenContentTest {
         compose.waitUntil(5_000) { routes.isNotEmpty() }
         assertEquals(listOf<MfpRoute>(MfpRoute.Home), routes)
         assertEquals("f-1", w.state.users.getValue("u-pedro").familyId)
+    }
+
+    // ---------------------------------------------------------------- Trocar senha
+
+    private fun withAccount(id: String, hasPassword: Boolean = true, on: Boolean = true): PasswordChange {
+        val w = World()
+        val session = FakeSessionProvider(Session("u-guilherme", null, null, email = "guilherme@example.test", hasPassword = hasPassword))
+        val change = PasswordChange(session, object : PasswordLogin { override val available = MutableStateFlow(on) })
+        show { MemberRoute(id, MemberViewModel(w.useCases, session, w.data, passwordChange = change)) }
+        return change
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C01-C03 the own profile of an account with a password has Trocar senha and says that it changed`() {
+        val change = withAccount("m-guilherme")
+        exists("Trocar senha")
+        exists("E-mail e senha", substring = true)
+        absent("Senha trocada", substring = true)
+        change.done()
+        compose.waitForIdle()
+        exists("Senha trocada. Saímos da sua conta nos outros aparelhos.")
+        compose.onNodeWithText("Trocar senha").performScrollTo().performClick()
+        compose.waitForIdle()
+        absent("Senha trocada", substring = true)
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C02 the profile of a Google account has no Trocar senha`() {
+        withAccount("m-guilherme", hasPassword = false)
+        absent("Trocar senha")
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007, RF-IDF-SENHA-009) C01 there is no Trocar senha while the sign-in with it is off`() {
+        withAccount("m-guilherme", on = false)
+        absent("Trocar senha")
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-007) C01 the profile of another member has no Trocar senha`() {
+        withAccount("m-marina1")
+        absent("Trocar senha")
     }
 }
