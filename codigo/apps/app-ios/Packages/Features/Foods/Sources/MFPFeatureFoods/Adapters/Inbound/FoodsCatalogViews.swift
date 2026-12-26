@@ -560,7 +560,7 @@ struct FoodAllergensView: View {
     let onBack: () -> Void
 
     var body: some View {
-        FoodsPage(title: T.foodsAllergensAndDiets, large: true, onBack: onBack) {
+        FoodsPage(title: T.foodsAllergensAndDiets, large: true, onBack: onBack, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()
@@ -577,15 +577,15 @@ struct FoodAllergensView: View {
         Note(T.foodsAllergensHint(food.name))
         if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         GroupHeading(T.foodsContainsHeading)
-        // 55 pt from row to row, as the prototype's 48 pt checkboxes with 8 pt between them.
-        VStack(alignment: .leading, spacing: 11) {
+        // 56 pt from row to row, as the prototype's 48 pt checkboxes with 8 pt between them.
+        VStack(alignment: .leading, spacing: MfpSpace.s3) {
             ForEach(FamilyFoodModel.allergenIds, id: \.self) { id in
                 MfpCheckbox(Fmt.allergenName(id), isOn: Binding(get: { model.allergens.contains(id) },
                                                                  set: { on in if on { model.allergens.insert(id) } else { model.allergens.remove(id) } }))
             }
         }
         GroupHeading(T.foodsFitsDiets)
-        VStack(alignment: .leading, spacing: 11) {
+        VStack(alignment: .leading, spacing: MfpSpace.s3) {
             ForEach(NutritionNames.diets, id: \.id) { d in
                 let conflict = FamilyFoodModel.conflictingAllergens(d.id, model.allergens)
                 MfpCheckbox(Fmt.dietName(d.id), isOn: Binding(get: { model.fits.contains(d.id) && conflict.isEmpty },

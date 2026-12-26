@@ -479,11 +479,8 @@ struct EditEntryPage: View {
                     }
                 }
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                    }
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                    BigCalories(value: DiaryFmt.kcal(values.kcal))
                     Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
                           T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
                 }
