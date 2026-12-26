@@ -10944,8 +10944,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "eb9d6d1cc2",
-      "capturado_em": "2026-12-26T05:13:40",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:33",
       "origem": "playwright"
     },
     {
@@ -11004,8 +11004,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "eb9d6d1cc2",
-      "capturado_em": "2026-12-26T05:13:49",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:43",
       "origem": "playwright"
     },
     {
@@ -11306,8 +11306,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "eb9d6d1cc2",
-      "capturado_em": "2026-12-26T05:13:29",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:24",
       "origem": "playwright"
     },
     {
@@ -11494,8 +11494,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "eb9d6d1cc2",
-      "capturado_em": "2026-12-26T05:13:15",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:12",
       "origem": "playwright"
     },
     {
@@ -11547,8 +11547,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "eb9d6d1cc2",
-      "capturado_em": "2026-12-26T05:13:20",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:16",
       "origem": "playwright"
     },
     {

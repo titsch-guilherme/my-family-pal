@@ -24,10 +24,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sessão expirada ou revogada` | `011ccef8da137a05` | E2 |
 | Cenário | `Abrir um endereço do web-app com sessão válida` | `3e96c4a7c49d0749` | E3 |
 | RN | `RN-IDF-AUTH-006` | `1fd1206297267fc0` | E2 |
-| Tela | `identidade-e-familia/Login` | `c782f7686ef2edcc` | E3 |
+| Tela | `identidade-e-familia/Login` | `fd5a2eef860b04b9` | E7 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
-| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 |
+| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E7 |
 
 ## 1. Critérios de aceite → testes
 
@@ -46,8 +46,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E10 | passou |
 | C02 Sessão expirada ou revogada | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E10 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E10 | passou |
-| C01 Reabrir o app com sessão válida | web | E2E (Playwright caixa preta contra dev: recarga e aba nova) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E4 | passou |
-| C03 Abrir um endereço do web-app com sessão válida | web | E2E (Playwright caixa preta contra dev: aba nova, recarga e login com `returnTo`) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E4 | passou |
+| C01 Reabrir o app com sessão válida | web | E2E (Playwright caixa preta contra dev: recarga e aba nova) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
+| C03 Abrir um endereço do web-app com sessão válida | web | E2E (Playwright caixa preta contra dev: aba nova, recarga e login com `returnTo`) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | and | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | ios | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E10 | passou |
@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-14 | `5a894116` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#113: pacote Account do iOS, 28 testes passaram |
 | E8 | 2026-12-14 | `2003d0c2` | prod (`https://my-family-pal.com/app/`), depois do deploy-prod 49197444371: teste manual do Guilherme com a conta dele, C03 web (link direto `/app/workouts/new?ex=back-squat` numa aba nova, logado, abre sem o login) | passou | Confirmado pelo Guilherme no chat do projeto em 2026-12-14 02:44 UTC ("testado e ok"); config com `tokenHandlerPath` e `/api/auth/v1/refresh` conferidos por curl |
 | E10 | 2026-12-26 | `eb9d6d1cc` | Local Linux (nuvem): Vitest (serviço, web), suíte de teclado e capturas do web | passou | PR titsch-guilherme/my-family-pal#830 (branch `claude/reautenticar-a-mesma-conta`), DIV-2141; serviço 242 command-side e 161 query-side, web-auth 34, família 203, conta 24, shell 160 e teclado 16; os testes novos foram vistos falhar sem a correção |
+| E11 | 2026-12-26 | `13bfc96c3` | dev (`https://dev.my-family-pal.com/app/`): Playwright, jornadas web 01 do módulo 01, depois do deploy-dev 51897257268 | passou | PR titsch-guilherme/my-family-pal#830; a jornada 01 passou inteira, antes da mudança deste PR chegar a dev |
 
 ## 3. RNF verificados junto
 
@@ -82,6 +83,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
 | V2 | 2026-12-13 | RF `RF-IDF-AUTH-006` 44970350→b5012c28; Cenário `Abrir um endereço do web-app com sessão válida` novo | C01, C02, C03 | — | E3 |
 | V3 | 2026-12-24 | Tela `identidade-e-familia/Login` 56718548→c782f768 | — | C01: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou; C02: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou; C03: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou | E3 |
+| V4 | 2026-12-26 | só web: Tela `identidade-e-familia/Login` c782f768→fd5a2eef; Fluxo `identidade-e-familia/01-entrada` 478aeb6d→4ce18475 | C01, C02, C03 | — | E10 |
+| V5 | 2026-12-26 | só and, ios: Tela `identidade-e-familia/Login` falta em and, ios; Fluxo `identidade-e-familia/01-entrada` falta em and, ios | — | C01: só texto, a r34 do 01 (DEC-1662) completou os README das telas e do fluxo, e o protótipo que este critério usa não mudou; C02: só texto, a r34 do 01 (DEC-1662) completou os README das telas e do fluxo, e o protótipo que este critério usa não mudou; C03: só texto, a r34 do 01 (DEC-1662) completou os README das telas e do fluxo, e o protótipo que este critério usa não mudou | E7 |
 
 ## 5. Critérios retirados
 
