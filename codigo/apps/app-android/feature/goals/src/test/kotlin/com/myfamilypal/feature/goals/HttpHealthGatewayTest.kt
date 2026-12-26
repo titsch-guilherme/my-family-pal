@@ -63,7 +63,7 @@ class HttpHealthGatewayTest {
     private val calls = mutableListOf<Call>()
     private var commandAnswer: () -> Pair<String, HttpStatusCode> = { """{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""" to HttpStatusCode.OK }
 
-    private val context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
+    private var context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
     private val members = """{"items":[
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"admin","status":"active"},
@@ -255,6 +255,20 @@ class HttpHealthGatewayTest {
         assertEquals(LocalDate.of(2026, 10, 6), s.goal("g-1")!!.initialDate)
         assertEquals("e-0", s.goal("g-0")!!.initialEntryId)
         assertEquals(LocalDate.of(2026, 8, 1), s.goal("g-0")!!.initialDate)
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-002) DIV-2090 depois de sair, o que e registrado vai para a familia de quem entrou`() = runTest {
+        val g = gateway()
+        val useCases = com.myfamilypal.feature.goals.application.HealthUseCases(g)
+        g.snapshot().ok()
+        useCases.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).ok()
+        assertEquals(1, useCases.savedAssessments("m-gui"))
+        useCases.forgetSaved()
+        assertEquals(0, useCases.savedAssessments("m-gui"))
+        context = context.replace("f-1", "f-2")
+        g.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).ok()
+        assertEquals("\"f-2\"", (command("RecordBodyAssessment").body as kotlinx.serialization.json.JsonObject)["familyId"].toString())
     }
 
     @Test
