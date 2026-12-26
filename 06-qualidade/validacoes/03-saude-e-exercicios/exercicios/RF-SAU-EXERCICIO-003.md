@@ -107,7 +107,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 | E14 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105 |
 | E15 | 2026-12-26 | `6dec92556` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816); app-android unit-jvm 882; servico-saude 302+179, web-app workouts 411, goals 128 |
-| E16 | 2026-12-26 | `a44c6e28cf` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | app-android unit-jvm 1055 (03), 0 falhas; nada vem escolhido em "Como registrar" e os campos que faltam são destacados (DIV-2149); 198 capturas refeitas, todas ≥ 95% |
+| E16 | 2026-12-26 | `a44c6e28cf` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#852: app-android unit-jvm 1055 (03), 0 falhas; nada vem escolhido em "Como registrar" e os campos que faltam são destacados (DIV-2149); 198 capturas refeitas, todas ≥ 95% |
 
 ## 3. RNF verificados junto
 
