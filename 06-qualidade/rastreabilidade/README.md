@@ -295,6 +295,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | and, ios, web, ali | CMD-SetFoodMenuMeals, QRY-GetFood, CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu, QRY-GetFoodDiary, EVT-FoodMenuMealsSet | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047, ADR-0078 | R1 Alimentos |
 | RF-ALI-ALIMENTO-020 | Usar um produto de marca do Open Food Facts | and, ios, web, ali | QRY-LookupFoodByBarcode, QRY-GetFood, QRY-SearchFoods, CMD-AddFoodToFamilyCatalog | RNF-CQRS-DESEMP-001, RNF-DESEMP-009 | ADR-0046, ADR-0047, ADR-0074, ADR-0075 | R1 Alimentos |
 | RF-ALI-ALIMENTO-021 | Dividir o alimento composto em porções | and, ios, web, ali | CMD-CreateCompositeFood, CMD-UpdateCompositeFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos |
+| RF-ALI-ALIMENTO-022 | Escolher o ingrediente do alimento composto pelo código de barras | and, ios, web | QRY-LookupFoodByBarcode, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047, ADR-0048 | R1 Alimentos |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 
@@ -311,6 +312,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | and, ios, web, ali | QRY-SearchBaseRecipes, QRY-GetBaseRecipe, CMD-AddRecipeToFamily, EVT-RecipeCreated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0047 | R1 Receitas |
 | RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | ali | — | RNF-CQRS-DESEMP-001 | ADR-0047, ADR-0074 | — |
 | RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe, QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
+| RF-ALI-RECEITA-013 | Escolher o ingrediente pelo código de barras | and, ios, web | QRY-LookupFoodByBarcode, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047, ADR-0048 | R1 Receitas |
 
 #### Macros por membro (`macros-por-membro`)
 
