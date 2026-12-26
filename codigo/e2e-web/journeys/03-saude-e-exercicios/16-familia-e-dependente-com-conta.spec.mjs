@@ -166,6 +166,8 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
       await bruno.reload();
       await expect(activePlan(bruno)).toContainText('Plano da Ana', { timeout: 8_000 });
     }).toPass({ timeout: 40_000 });
+    // The plan says who built it when it was not its owner.
+    await expect(activePlan(bruno)).toContainText('montado por Ana');
     const workout = main(bruno).getByRole('link', { name: /Força da Ana/ }).first();
     await expect(workout).toBeVisible();
     await expect(workout).not.toContainText('hoje');
@@ -253,6 +255,23 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
     await expect(title(own, 'Medidas')).toBeVisible(SETTLED);
     await expect(main(own).getByRole('link', { name: /^Peso .* 50,0 kg$/ })).toBeVisible(SETTLED);
     await expect(whoseData(own).getByRole('link', { name: /Ana|Bruno|Lia/ })).toHaveCount(0);
+  });
+
+  await test.step('Ana registra o peso do Theo: para ele, o registro diz quem fez (PROGRESSO-006 C01, PROGRESSO-002)', async () => {
+    await section(page, 'Medidas');
+    await whoseData(page).getByRole('link', { name: /^Theo/ }).click();
+    await expect(main(page).getByRole('link', { name: /^Peso .* 50,0 kg$/ })).toBeVisible(SETTLED);
+    await button(page, 'Registrar medida').click();
+    const sheet = page.getByRole('dialog', { name: 'Registrar medida' });
+    await sheet.getByRole('textbox', { name: 'Peso' }).fill('51');
+    await button(sheet, 'Salvar registro').click();
+    const entries = (of) => of.getByRole('list', { name: 'Registros' }).getByRole('listitem');
+    for (const [who, author] of [[page, 'registrado por você'], [own, 'registrado por Ana']]) {
+      await main(who).getByRole('link', { name: /^Peso .* 51,0 kg$/ }).click(SETTLED);
+      await expect(entries(who).filter({ hasText: '51,0' })).toContainText(author, SETTLED);
+      // What the Theo recorded himself has no author on it.
+      await expect(entries(who).filter({ hasText: '50,0' })).not.toContainText('registrado por');
+    }
   });
 
   await test.step('Carla, de outra família, abre as medidas da Ana pelo endereço e só chega às dela, vazias (PROGRESSO-006 C04)', async () => {
