@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "c1bf943f3",
-  "base": "c1bf943f34ca73e93ff34f3a003c7cdd9f58becd",
-  "gerado_em": "2026-12-25T06:34:43",
+  "sha": "a7fc5fe9c7",
+  "base": "e2c1df03e2efff6695a8c9a63d5d1246b3c3b71c",
+  "gerado_em": "2026-12-26T03:22:17",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -591,7 +591,7 @@
       "mudou": {}
     },
     "Preferencias": {
-      "hash": "418663da94a411b4",
+      "hash": "aba89e33aac1370d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -622,7 +622,56 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "adulto": [
+          "compact",
+          "large",
+          "medium",
+          "expanded"
+        ],
+        "iphone": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "dependente": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "idioma": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "unidades": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "unidadesGranular": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinosErro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "SobreApp": {
       "hash": "7309cbfb41878db8",
@@ -656,14 +705,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "licencas": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Termos": {
       "hash": "d2379822873cecfa",
@@ -735,22 +777,20 @@
     }
   },
   "escopo": {
-    "SobreApp": {
+    "Preferencias": {
       "rfs": [
-        "RF-IDF-SOBRE-001",
-        "RF-IDF-SOBRE-002",
-        "RF-IDF-SOBRE-003",
-        "RF-IDF-SOBRE-004",
-        "RF-IDF-SOBRE-005",
-        "RF-IDF-SOBRE-006"
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
       ],
       "capacidades": [
-        "sobre-o-app"
+        "cadastro-de-membros"
       ],
       "telas_sem_mudanca": [
-        "Familia",
-        "FamiliaAdaptativa",
-        "InicioDependente"
+        "Convite",
+        "Dependente",
+        "InicioDependente",
+        "MembroPendente",
+        "PerfilAdulto"
       ]
     }
   },
@@ -792,7 +832,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 21,
-    "celulas": 644,
+    "celulas": 648,
     "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 3,
