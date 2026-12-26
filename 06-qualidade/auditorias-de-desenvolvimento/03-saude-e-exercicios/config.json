@@ -380,6 +380,42 @@
         }
       ],
       "regra": "borda de 1,5 do chip, que o Chromium desenha com 1 no protótipo"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-compact-nativo.png",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-2112",
+      "prototipo_hash": "17e3ff6063a73260",
+      "aderencia": 0.949,
+      "regioes": [],
+      "regra": "o protótipo deixa o próximo no Dia 2, contra o próprio aviso (DIV-2150)"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-large-nativo.png",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-2112",
+      "prototipo_hash": "17e3ff6063a73260",
+      "aderencia": 0.9442,
+      "regioes": [],
+      "regra": "o protótipo deixa o próximo no Dia 2, contra o próprio aviso (DIV-2150)"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-medium-nativo.png",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2112",
+      "prototipo_hash": "17e3ff6063a73260",
+      "aderencia": 0.944,
+      "regioes": [],
+      "regra": "o protótipo deixa o próximo no Dia 2, contra o próprio aviso (DIV-2150)"
     }
   ],
   "telas_por_plataforma": [],
