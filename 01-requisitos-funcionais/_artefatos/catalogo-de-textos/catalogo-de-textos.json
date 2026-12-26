@@ -1766,6 +1766,8 @@
         "name"
       ],
       "destinos": [
+        "android:account",
+        "ios:account",
         "web:account"
       ]
     },
@@ -1773,6 +1775,8 @@
       "en-US": "The terms have changed",
       "pt-BR": "Os termos mudaram",
       "destinos": [
+        "android:account",
+        "ios:account",
         "web:account"
       ]
     },
@@ -1780,6 +1784,8 @@
       "en-US": "We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.",
       "pt-BR": "Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.",
       "destinos": [
+        "android:account",
+        "ios:account",
         "web:account"
       ]
     },
@@ -1787,6 +1793,8 @@
       "en-US": "Version 2 · what changed is at the top",
       "pt-BR": "Versão 2 · o que mudou está no início",
       "destinos": [
+        "android:account",
+        "ios:account",
         "web:account"
       ],
       "nota": "Muda junto com terms.version a cada versão nova publicada dos documentos."
@@ -1795,6 +1803,8 @@
       "en-US": "Accept and continue",
       "pt-BR": "Aceitar e continuar",
       "destinos": [
+        "android:account",
+        "ios:account",
         "web:account"
       ]
     },
@@ -1802,6 +1812,8 @@
       "en-US": "Not now (sign out)",
       "pt-BR": "Agora não (sair da conta)",
       "destinos": [
+        "android:account",
+        "ios:account",
         "web:account"
       ]
     },
