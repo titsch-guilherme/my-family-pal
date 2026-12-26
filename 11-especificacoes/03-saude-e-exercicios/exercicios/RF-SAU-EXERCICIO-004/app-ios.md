@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 26a2dc8e14a1c8ea
-atualizado: 2026-12-24
+base: 1244d8c03a953e9e
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-EXERCICIO-004 · app-ios — Editar e excluir exercício personalizado
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r07 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-26-r40 (2026-12-26) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios |
 | Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
@@ -168,6 +168,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-812** (2026-12-20): **Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31.** O cenário entrou com a rodada r31, aprovada depois que o PR 383 (tela de treinos do iPhone) estava pronto. O 383 toca o RF, e o portão cobrava o C07 em mockado e screenshot. O C07 é da capacidade "bibl…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-2047** (2026-12-26): **O PR 812 entra sem o resultado da suíte `app-ios/e2e` e sem a captura iOS `meta-nutricional-dia-a-dia` no portão.** A correção do achado 1 da revisão muda o `UnbalancedSplit` em `MemberSettingsViews.swift`, e por isso o portão passa a contar RF-ALI-MACRO-009 como tocado e a cobrar a capacidade 02/macros-por-membro… _(vigente, a revisar pelo Guilherme)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -176,7 +177,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXERCICIO-003` | **Personalizado pertence à família**, não ao membro: todos os membros o veem; adultos criam, editam e excluem; dependente com conta cria e edita só os que ele criou. Nomes podem repetir os da base (aparecem com o selo "Da família"). Ao sair da família, os personalizados que o membro criou ficam com a família. |
-| `RN-SAU-EXERCICIO-005` | Excluir um personalizado o tira dos treinos que o usam (com aviso de quantos) e mantém sessões, histórico e recordes com o nome da época. Confirmação simples. Exercício base não é editado nem excluído pela família; "Duplicar como personalizado" copia os atributos para a família. |
+| `RN-SAU-EXERCICIO-005` | Excluir um personalizado o tira dos treinos que o usam (com aviso de quantos) e mantém sessões, histórico e recordes com o nome da época. Confirmação simples. Se ele é o único exercício de um treino, a exclusão é recusada e nada muda, porque um treino precisa de pelo menos um exercício (`RN-SAU-TREINO-004`). Exercício base não é editado nem excluído pela família; "Duplicar como personalizado" copia os atributos para a família. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/regras-de-negocio/README.md).
 
@@ -193,6 +194,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Editar | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` |
 | C02 Excluir em uso | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` |
 | C03 Exercício base não é editável | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` |
+| C04 Excluir o único exercício de um treino | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-004] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-004 codigo/` achar todos.
 
@@ -211,9 +213,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-EXERCICIO-004` | `923a976aa38d23f3` |
 | Cenário | `Editar` | `8f6f0720d6a2cc62` |
 | Cenário | `Excluir em uso` | `646dd7cbb7907744` |
+| Cenário | `Excluir o único exercício de um treino` | `6295858eb82e1740` |
 | Cenário | `Exercício base não é editável` | `3c476fb22ef01e28` |
 | RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` |
-| RN | `RN-SAU-EXERCICIO-005` | `433f9b2ca641d61b` |
+| RN | `RN-SAU-EXERCICIO-005` | `83c268add8316e49` |
 | Contrato | `codigo/contratos/health/commands/DeleteCustomExercise.v1.json` | `2880b87dbf47fd3c` |
 | Contrato | `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` | `69ccebd1562c1fed` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseDeleted.v1.json` | `020f394088319d59` |
@@ -263,3 +266,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4daa60d8→74642d7f) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` (c40f681f→69ccebd1) |
+| 2026-12-26 | base alterada | Cenário `Excluir o único exercício de um treino` (novo); RN `RN-SAU-EXERCICIO-005` (433f9b2c→83c268ad) |
