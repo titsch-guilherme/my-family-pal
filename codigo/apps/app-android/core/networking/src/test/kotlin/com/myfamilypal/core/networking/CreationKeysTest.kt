@@ -56,4 +56,15 @@ class CreationKeysTest {
         create("A", answered = false)
         assertEquals(3, sent.toSet().size)
     }
+
+    @Test
+    fun `DIV-2099 what was made and then edited does not come back in place of a new one`() = runTest {
+        for (edit in listOf("UpdateProgressEntry", "UpdateGoal", "UpdateWorkout", "UpdateCustomExercise")) {
+            sent.clear()
+            create("A", answered = false)
+            keys.answered(edit)
+            create("A", answered = true)
+            assertEquals(2, sent.toSet().size, edit)
+        }
+    }
 }

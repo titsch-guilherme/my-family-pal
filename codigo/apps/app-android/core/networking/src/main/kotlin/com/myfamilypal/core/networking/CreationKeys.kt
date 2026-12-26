@@ -29,13 +29,16 @@ class CreationKeys(private val ids: IdGenerator = RandomUuidGenerator) {
         }
     }
 
-    /** [command] was answered: after a deletion, or another plan in use, making the same thing again is a new wish. */
+    /** [command] was answered: after a deletion, an edit, or another plan in use, making the same thing again is a new wish. */
     fun answered(command: String) {
         if (UNDOES.any(command::startsWith)) synchronized(unanswered) { unanswered.clear() }
     }
 
     private companion object {
-        /** Takes away what was made, or puts another plan in the place of the one that was made. */
-        val UNDOES = listOf("Delete", "Remove", "Archive", "Choose", "Set", "Copy")
+        /**
+         * Takes away what was made, changes it into something else, or puts another plan in its place. With the old key the
+         * service would answer with the item already changed, and nothing new would be made.
+         */
+        val UNDOES = listOf("Delete", "Remove", "Archive", "Choose", "Set", "Copy", "UpdateWorkout", "UpdateCustomExercise", "UpdateGoal", "UpdateProgressEntry")
     }
 }
