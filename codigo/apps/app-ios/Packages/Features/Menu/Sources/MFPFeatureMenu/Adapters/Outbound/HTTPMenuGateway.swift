@@ -132,6 +132,11 @@ public actor HTTPMenuGateway: MenuGateway {
                           allergenSources: sources)
     }
 
+    public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
+        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId])
+        return RecipeInfo(recipeId: f.foodId, name: f.name, meals: Self.meals(f.menuMeals), allergens: f.allergens ?? [], notForDiets: f.notForDiets ?? [], allergenSources: [:])
+    }
+
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions? {
         let r: DietaryRestrictionsDTO = try await query(NutritionContracts.getDietaryRestrictions, ["familyId": familyId, "memberId": memberId])
         return MemberRestrictions(memberId, diet: r.diet, restrictions: r.restrictions ?? [], excludedAllergens: r.excludedAllergens ?? [])
@@ -169,7 +174,8 @@ public actor HTTPMenuGateway: MenuGateway {
                                 flexible: (x.flexibleIngredients ?? []).map { i in
                                     FlexibleIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", amountPerServing: i.amountPerServing,
                                                        members: i.members.map { .init($0.memberId, $0.amount, adjusted: $0.adjusted, manual: $0.manual) })
-                                })
+                                },
+                                serving: x.itemKind == "food" ? x.serving.map { FoodServing($0.quantity, $0.measureName) } : nil)
             },
             coverage: (m.coverage ?? []).compactMap { c in
                 MenuDay(iso: c.date).map { Coverage(c.memberId, $0, kcal: c.percent.kcal ?? 0, protein: c.percent.protein, carbs: c.percent.carbs, fat: c.percent.fat) }

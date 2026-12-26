@@ -248,7 +248,14 @@ public struct TargetsDTO: Codable, Equatable, Sendable {
 
 public struct KcalRangeDTO: Codable, Equatable, Sendable { public let minKcal: Double, maxKcal: Double }
 public struct MealSummaryDTO: Codable, Equatable, Sendable { public let meal: String; public let totalKcal: Double?; public let range: KcalRangeDTO?; public let status: String? }
-public struct PlannedMealDTO: Codable, Equatable, Sendable { public let meal: String, recipeId: String, recipeName: String, portion: Double, kcal: Double }
+/// One serving of a food of the menu: its default measure when it entered the menu (RF-ALI-ALIMENTO-019).
+public struct FoodServingDTO: Codable, Equatable, Sendable {
+    public let quantity: Double, measureId: String, measureName: String, baseAmount: Double, baseUnit: String
+}
+/// `itemKind` `food`: `recipeId` is the food's id and `serving` what one serving is (RF-ALI-ALIMENTO-019).
+public struct PlannedMealDTO: Codable, Equatable, Sendable {
+    public let meal: String, recipeId: String, recipeName: String, portion: Double, kcal: Double, itemKind: String?, serving: FoodServingDTO?
+}
 
 public struct FoodDiaryDTO: Codable, Equatable, Sendable {
     public let date: String, entries: [DiaryEntryDTO]?, totals: MacrosDTO?, targets: TargetsDTO?, remainingKcal: Double?, meals: [MealSummaryDTO]?
@@ -506,6 +513,8 @@ public struct MenuMealDTO: Codable, Equatable, Sendable {
     public let date: String, meal: String, recipeId: String, recipeName: String, servings: [MenuServingDTO]?, perServing: MacrosDTO
     /// Absent when the recipe has none.
     public let flexibleIngredients: [FlexibleIngredientDTO]?
+    /// As in `PlannedMealDTO`.
+    public let itemKind: String?, serving: FoodServingDTO?
 }
 public struct CoveragePercentDTO: Codable, Equatable, Sendable { public let kcal: Double?; public let protein: Double?; public let carbs: Double?; public let fat: Double? }
 public struct CoverageDTO: Codable, Equatable, Sendable { public let memberId: String; public let date: String; public let percent: CoveragePercentDTO }

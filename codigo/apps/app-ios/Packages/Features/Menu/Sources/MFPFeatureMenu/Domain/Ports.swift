@@ -28,6 +28,8 @@ public protocol MenuGateway: Sendable {
     func duplicateWeek(familyId: String, sourceWeekStart: MenuDay, targetWeekStart: MenuDay, replaceExisting: Bool) async throws
     func listRecipes(familyId: String) async throws -> [RecipeOption]
     func recipe(familyId: String, recipeId: String) async throws -> RecipeInfo
+    /// QRY-GetFood of a food of the menu, for the warnings of "Ajustar refeição" (RF-ALI-ALIMENTO-019 C05).
+    func food(familyId: String, foodId: String) async throws -> RecipeInfo
     func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions?
     /// The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide).
     func setupGuide(familyId: String) async throws -> MenuGuide

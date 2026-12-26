@@ -142,6 +142,24 @@ enum MFmt {
         return lower(name)
     }
 
+    /// "234 kcal por porção", or "1 xícara por porção · 90 kcal" of a food (RF-ALI-ALIMENTO-019).
+    static func perServing(_ meal: MenuMeal) -> String {
+        guard let s = meal.serving else { return T.nutritionKcalPerServing(kcal(meal.perServing.kcal)) }
+        return T.menuFoodPerServing(foodPortion(s), kcal(meal.perServing.kcal))
+    }
+
+    /// One serving of a food: "1 xícara", "2 fatias", "100 g", or "3,5 oz" in the units of the preferences.
+    static func foodPortion(_ s: FoodServing, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        if s.measureName == "gram" || s.measureName == "milliliter" {
+            let liquid = s.measureName == "milliliter"
+            if units.food == .us { return "\(num(UnitConversion.shown(s.quantity, liquid ? .floz : .oz))) \(liquid ? T.nutritionUnitFlOz : T.nutritionUnitOz)" }
+            return "\(num(s.quantity)) \(liquid ? "mL" : "g")"
+        }
+        // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
+        let known = NutritionNames.measureKinds.first { $0.id == s.measureName }?.name(pt) ?? NutritionNames.universalMeasures.first { $0.id == s.measureName }?.name(pt)
+        return "\(num(s.quantity)) \(known.map(lower) ?? s.measureName)"
+    }
+
     static func allergenName(_ id: String) -> String { lower(NutritionNames.allergens.nameOf(id, pt)) }
     static func dietName(_ id: String) -> String { lower(NutritionNames.diets.nameOf(id, pt)) }
     static func restrictionName(_ id: String) -> String { lower(NutritionNames.restrictions.first { $0.id == id }?.name(pt) ?? id) }

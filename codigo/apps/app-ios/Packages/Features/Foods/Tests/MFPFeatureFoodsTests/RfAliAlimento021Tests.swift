@@ -100,4 +100,13 @@ import Testing
         let update = UpdateCompositeFoodBody(familyId: "F", foodId: "A", name: "A", servingName: "1 porção", servings: 5, ingredients: [], category: nil, locale: nil)
         #expect(String(decoding: try JSONEncoder().encode(update), as: UTF8.self).contains("\"servings\":5"))
     }
+
+    @Test("[RF-ALI-ALIMENTO-021] a medida conhecida vai para o plural a partir de 2, e a inventada pela família fica (DIV-2032)")
+    func measuresInThePlural() {
+        T.portuguese = true
+        #expect(DiaryFmt.quantityText(2, "colher de chá") == "2 colheres de chá")
+        #expect(DiaryFmt.quantityText(3, "tablespoon") == "3 colheres de sopa")
+        #expect(DiaryFmt.quantityText(1.5, "cup") == "1,5 xícara")
+        #expect(DiaryFmt.quantityText(2, "pote da vó") == "2 pote da vó")
+    }
 }
