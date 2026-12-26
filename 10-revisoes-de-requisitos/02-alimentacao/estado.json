@@ -9477,6 +9477,12 @@
         "em": "2026-12-26T17:10:57",
         "confirmado_por": "Guilherme, thread \"Buscar ingrediente por código de barras\", 2026-12-26 17:10 UTC (\"aprovado\")"
       }
+    },
+    {
+      "rodada": "2026-12-26-r32",
+      "gerada_em": "2026-12-26T17:24:48",
+      "itens": 310,
+      "registrada_em": null
     }
   ],
   "auditorias": [
