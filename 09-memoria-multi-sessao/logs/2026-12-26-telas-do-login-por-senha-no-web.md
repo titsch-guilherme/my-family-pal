@@ -10,4 +10,5 @@ resumo: as telas do login por e-mail e senha chegam ao web, com a troca da senha
 - **Protótipos:** três telas contradiziam o próprio requisito (DIV-2193). Duas trocas de estado: `LoginComSenha` perde `vazio`, e `TrocarSenha` `trocada` vira `PerfilAdulto` `senhaTrocada`.
 - **Botão ocupado:** continua com a cor e o foco e ignora o segundo toque, como a DIV-2192 já fez nas outras telas. Os campos ficam só para leitura enquanto salva.
 - **Dados locais:** `?session=password` abre a entrada com a senha ligada, e `?session=with-password` abre uma sessão que tem senha. Senhas e códigos que provocam cada recusa estão em `local-password-gateway.local.ts`. Nada disso vai para o build publicado.
-- **Falta:** a jornada E2E em dev, que só roda depois do merge; as mesmas telas no Android e no iPhone.
+- **Tamanho da nova senha:** os três formulários dizem se o tamanho está certo enquanto a pessoa digita (`RF-IDF-SENHA-005` C05); a regra e o texto ficam em `passwordHint`, no `@mfp/web-auth`.
+- **Falta:** a jornada E2E `01-primeiro-acesso` em dev. Ela ainda espera o texto "Só para contas de teste neste ambiente.", que saiu da tela, e só pode ser corrigida e rodada depois de este PR chegar a dev. A mudança está pronta e vai num PR próprio, logo depois do merge, com esta thread como dona. Faltam também as mesmas telas no Android e no iPhone.

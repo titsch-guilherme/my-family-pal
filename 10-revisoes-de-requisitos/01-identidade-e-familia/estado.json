@@ -4073,6 +4073,20 @@
           "hash": "79b2cce4b917c0b5",
           "hash_anterior": "9b3085dbc4bcba13",
           "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
+        },
+        {
+          "rodada": "2026-12-25-r34",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, vale o requisito aprovado",
+          "divergencias": [
+            "DIV-2193"
+          ],
+          "hash": "28a209a29a222f34",
+          "hash_anterior": "79b2cce4b917c0b5",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
         }
       ],
       "decisao": "aprovado",
@@ -4080,7 +4094,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "79b2cce4b917c0b5",
+      "hash": "28a209a29a222f34",
       "rfs_hash": {
         "RF-IDF-AUTH-008": "893c5f4731f325cd",
         "RF-IDF-AUTH-010": "a3395759c6777e9f",
