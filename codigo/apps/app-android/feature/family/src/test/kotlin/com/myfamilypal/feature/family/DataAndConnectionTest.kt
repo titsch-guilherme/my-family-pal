@@ -35,7 +35,7 @@ import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
-import com.myfamilypal.feature.family.adapters.outbound.SnapshotOwnProfile
+import com.myfamilypal.feature.family.adapters.outbound.SnapshotStoredFamily
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.MemberItem
@@ -47,6 +47,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -355,12 +356,13 @@ class DataAndConnectionTest {
     @Test
     fun `(RF-APP-DADOS-003) the own profile opened before is offered and opens offline, with sign out (DIV-2166)`() {
         val w = World()
-        val own = SnapshotOwnProfile(w.snapshots)
-        fun stored() = runBlocking { own.memberId() }
+        val own = SnapshotStoredFamily(w.snapshots)
+        fun stored() = runBlocking { own.ownProfileId() }
         assertNull(stored())
         var shown by mutableStateOf("m-lia1" to MemberViewModel(w.useCases, w.session, w.data))
         show { key(shown.second) { MemberRoute(shown.first, shown.second) } }
         assertNull(stored(), "someone else's profile is not the own one")
+        assertTrue(runBlocking { own.exists() }, "the family is stored even without the own profile (DIV-2210)")
         shown = "m-guilherme" to MemberViewModel(w.useCases, w.session, w.data)
         compose.waitForIdle()
         assertEquals("m-guilherme", stored())
@@ -382,13 +384,14 @@ class DataAndConnectionTest {
             val vm = MemberViewModel(w.useCases, w.session, w.data)
             vm.load("m-marina1")
             compose.waitForIdle()
-            assertEquals("m-marina1", runBlocking { SnapshotOwnProfile(w.snapshots).memberId() })
+            assertEquals("m-marina1", runBlocking { SnapshotStoredFamily(w.snapshots).ownProfileId() })
             if (leave) vm.leave() else {
                 runBlocking { w.gateway.leaveFamily("f-1") }
                 FamilyViewModel(w.useCases, w.data)
             }
             compose.waitForIdle()
             assertNull(w.snapshots.value, "leave=$leave")
+            assertFalse(runBlocking { SnapshotStoredFamily(w.snapshots).exists() })
         }
     }
 
@@ -405,7 +408,7 @@ class DataAndConnectionTest {
         MemberViewModel(w.useCases, w.session, w.data).load("m-guilherme")
         compose.waitForIdle()
         store.write(assertNotNull(w.snapshots.value))
-        assertEquals("m-guilherme", SnapshotOwnProfile(store).memberId())
+        assertEquals("m-guilherme", SnapshotStoredFamily(store).ownProfileId())
         store.clear()
         assertNull(store.read())
     }
