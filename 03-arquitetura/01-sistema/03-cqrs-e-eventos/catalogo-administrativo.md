@@ -113,13 +113,13 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 |---|---|---|---|---|
 | `EVT-MemberMcpAccessGranted` | MCP liberado para um membro. | `familyId`, `memberId`, `userId` | projeções | RF-BKO-MCPMEM-001 |
 | `EVT-MemberMcpAccessRevoked` | MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`). | `familyId`, `memberId`, `userId`, `cause` | projeções | RF-BKO-MCPMEM-002 |
-| `EVT-UserBlocked` | Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
-| `EVT-UserUnblocked` | Usuário desbloqueado. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
+| `EVT-UserBlocked` | Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. Com `familyId` e `memberId` quando ele está numa família. | `userId`, `familyId`, `memberId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-001 |
+| `EVT-UserUnblocked` | Usuário desbloqueado. Com `familyId` e `memberId` quando ele está numa família. | `userId`, `familyId`, `memberId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-001 |
 | `EVT-UserSessionsEnded` | Um operador encerrou as sessões do usuário: a ficha deixa de mostrar as que estavam abertas. | `userId` | projeções | RF-BKO-ACAO-003 |
-| `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-002 |
-| `EVT-FamilyUnblocked` | Família desbloqueada. | `familyId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-002 |
+| `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-002 |
+| `EVT-FamilyUnblocked` | Família desbloqueada. | `familyId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-002 |
 | `EVT-SensitiveDataRevealed` | Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4). | `familyId`, `memberId`, `operatorId`, `revealedUntil` | servico-alimentacao, servico-saude | RF-BKO-VISAO-005 |
-| `EVT-UserDataExportRequested` | Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. | `exportId`, `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-007 |
+| `EVT-UserDataExportRequested` | Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. | `exportId`, `userId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario, api-agente | RF-BKO-ACAO-007 |
 
 ### `servico-alimentacao` (slug `nutrition`)
 
@@ -130,7 +130,7 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `CMD-AdminGenerateWeeklyMenu` (espelho de `CMD-GenerateWeeklyMenu`) | Admin da plataforma, Suporte | `familyId`, `weekStart`, `replaceExisting`, `options`, `locale` | `EVT-WeeklyMenuGenerated` | duas etapas | `admin_generate_weekly_menu` | RF-BKO-API-003 |
-| `CMD-AdminUpdateMenuMeal` (espelho de `CMD-UpdateMenuMeal`) | Admin da plataforma, Suporte | `familyId`, `menuId`, `date`, `meal`, `recipeId`, `servings`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | duas etapas | `admin_update_menu_meal` | RF-BKO-API-003 |
+| `CMD-AdminUpdateMenuMeal` (espelho de `CMD-UpdateMenuMeal`) | Admin da plataforma, Suporte | `familyId`, `menuId`, `date`, `meal`, `recipeId`, `servings`, `ingredientAmounts`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | duas etapas | `admin_update_menu_meal` | RF-BKO-API-003 |
 | `CMD-AdminCreateRecipe` (espelho de `CMD-CreateRecipe`) | Admin da plataforma, Suporte | `familyId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeCreated` | duas etapas | `admin_create_recipe` | RF-BKO-API-004 |
 | `CMD-AdminUpdateRecipe` (espelho de `CMD-UpdateRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeUpdated` | duas etapas | `admin_update_recipe` | RF-BKO-API-004 |
 | `CMD-AdminDeleteRecipe` (espelho de `CMD-DeleteRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId` | `EVT-RecipeDeleted` | duas etapas | `admin_delete_recipe` | RF-BKO-API-004 |
@@ -157,11 +157,11 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | `QRY-AdminGetRecipe` (espelho de `QRY-GetRecipe`) | Admin da plataforma, Suporte, Leitura | `familyId`, `recipeId`, `minVersion`, `versions` | sim | não | `admin_get_recipe` | RF-BKO-API-004 |
 | `QRY-AdminSearchFoods` (espelho de `QRY-SearchFoods`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `category`, `cursor`, `locale`, `versions` | sim | não | `admin_search_foods` | RF-BKO-API-005 |
 | `QRY-AdminGetFood` (espelho de `QRY-GetFood`) | Admin da plataforma, Suporte, Leitura | `familyId`, `foodId`, `locale`, `minVersion`, `versions` | sim | não | `admin_get_food` | RF-BKO-API-005 |
-| `QRY-AdminGetMemberMacroTargets` (espelho de `QRY-GetMemberMacroTargets`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `includeHistory`, `minVersion`, `versions` | sim | sim | `admin_get_member_macro_targets` | RF-BKO-API-005 |
+| `QRY-AdminGetMemberMacroTargets` (espelho de `QRY-GetMemberMacroTargets`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `includeHistory`, `locale`, `minVersion`, `versions` | sim | sim | `admin_get_member_macro_targets` | RF-BKO-API-005 |
 | `QRY-AdminGetDietaryRestrictions` (espelho de `QRY-GetDietaryRestrictions`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `minVersion`, `versions` | sim | sim | `admin_get_dietary_restrictions` | RF-BKO-API-005 |
 | `QRY-AdminGetFoodDiary` (espelho de `QRY-GetFoodDiary`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `date`, `versions` | sim | sim | `admin_get_food_diary` | RF-BKO-API-005 |
 | `QRY-AdminSearchBaseFoods` | Admin da plataforma, Suporte, Curador, Leitura | `term`, `status`, `verified`, `origin`, `category`, `cursor`, `limit` | não | não | `search_base_catalog` | RF-BKO-CATBASE-001 |
-| `QRY-AdminGetBaseFood` | Admin da plataforma, Suporte, Curador, Leitura | `baseFoodId` | não | não | `get_base_food` | RF-BKO-CATBASE-001, RF-BKO-CATBASE-008 |
+| `QRY-AdminGetBaseFood` | Admin da plataforma, Suporte, Curador, Leitura | `baseFoodId`, `cursor` | não | não | `get_base_food` | RF-BKO-CATBASE-001, RF-BKO-CATBASE-008 |
 | `QRY-AdminListCatalogBatches` | Admin da plataforma, Curador, Leitura | `state`, `cursor` | não | não | `list_catalog_batches` | RF-BKO-CATBASE-003, RF-BKO-CATBASE-008 |
 | `QRY-AdminGetCatalogBatch` | Admin da plataforma, Curador, Leitura | `batchId`, `lines`, `cursor` | não | não | `get_catalog_batch` | RF-BKO-CATBASE-002, RF-BKO-CATBASE-003, RF-BKO-CATBASE-008, RF-BKO-MCP-006 |
 | `QRY-AdminListFoodSuggestions` | Admin da plataforma, Curador | `cursor` | não | não | `list_food_suggestions` | RF-BKO-CATBASE-006 |
@@ -211,10 +211,10 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `CMD-AdminSetAssistantMonthlyCap` | Admin da plataforma | `monthlyCapUsd` | — | duas etapas + passkey | `set_assistant_monthly_cap` | RF-BKO-USOIA-002 |
-| `CMD-AdminSetFamilyAssistantCapException` | Admin da plataforma | `familyId`, `monthlyCapUsd`, `until` | — | duas etapas + passkey | `set_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
+| `CMD-AdminSetFamilyAssistantCapException` | Admin da plataforma | `familyId`, `familyName`, `monthlyCapUsd`, `until` | — | duas etapas + passkey | `set_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminRemoveFamilyAssistantCapException` | Admin da plataforma | `familyId` | — | duas etapas | `remove_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminSetAssistantRequestLimits` | Admin da plataforma | `limits` | — | duas etapas + passkey | `set_assistant_request_limits` | RF-BKO-USOIA-004 |
-| `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `userId`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
+| `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `familyName`, `userId`, `userName`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminResumeAssistant` | Admin da plataforma | `scope`, `familyId`, `userId` | — | duas etapas + passkey | `resume_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminSetToolConfirmationOverride` | Admin da plataforma | `tool`, `level`, `until` | — | duas etapas + passkey | `set_tool_confirmation_override` | RF-BKO-USOIA-008 |
 | `CMD-AdminRemoveToolConfirmationOverride` | Admin da plataforma | `tool` | — | duas etapas + passkey | `remove_tool_confirmation_override` | RF-BKO-USOIA-008 |
@@ -223,7 +223,7 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 
 | ID | Papéis | Parâmetros | Motivo | Sensível | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `QRY-AdminGetAssistantUsageSettings` | Admin da plataforma, Suporte, Leitura | — | não | não | `get_assistant_usage_settings` | RF-BKO-USOIA-001 |
+| `QRY-AdminGetAssistantUsageSettings` | Admin da plataforma, Suporte, Leitura | `cursor` | não | não | `get_assistant_usage_settings` | RF-BKO-USOIA-001 |
 | `QRY-AdminGetAssistantUsage` | Admin da plataforma, Suporte, Leitura | `familyId`, `month`, `cursor` | opcional | não | `get_assistant_usage` | RF-BKO-USOIA-005 |
 | `QRY-AdminListAssistantSettingChanges` | Admin da plataforma, Suporte, Leitura | `cursor` | não | não | `list_assistant_setting_changes` | RF-BKO-USOIA-006 |
 | `QRY-AdminListAssistantControls` | Admin da plataforma, Suporte, Leitura | `familyId`, `cursor` | não | não | `list_assistant_controls` | RF-BKO-USOIA-007, RF-BKO-USOIA-008 |
@@ -243,6 +243,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `CMD-AdminSignOutEverywhere` | Admin da plataforma, Suporte, Curador, Leitura | — | — | duas etapas | `sign_out_everywhere` | RF-BKO-ACESSO-005 |
 | `CMD-AdminApproveActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | — | nenhuma + passkey | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `CMD-AdminRevokeConnectedClient` | Admin da plataforma, Suporte, Curador, Leitura | `connectionId` | — | duas etapas | `revoke_connected_client` | RF-BKO-MCP-007 |
+| `CMD-AdminRemoveMyPasskey` | Admin da plataforma, Suporte, Curador, Leitura | `passkeyId` | — | duas etapas + passkey | — (só o painel) | RF-BKO-ACESSO-008, RF-BKO-ACESSO-004 |
 | `CMD-AdminExportAuditLog` | Admin da plataforma | `filter` | — | duas etapas | `export_audit_log` | RF-BKO-AUDIT-002, RF-BKO-MCP-006 |
 
 #### Queries
@@ -253,6 +254,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `QRY-AdminListOperators` | Admin da plataforma | `status`, `cursor` | não | não | `list_operators` | RF-BKO-ACESSO-006 |
 | `QRY-AdminGetActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | não | não | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `QRY-AdminListConnectedClients` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `cursor` | não | não | `list_connected_clients` | RF-BKO-MCP-007 |
+| `QRY-AdminListMyPasskeys` | Admin da plataforma, Suporte, Curador, Leitura | — | não | não | — (só o painel) | RF-BKO-ACESSO-008 |
 | `QRY-AdminSearchAuditLog` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `targetId`, `operation`, `channel`, `onlyActions`, `from`, `to`, `cursor` | não | não | `search_audit_log` | RF-BKO-AUDIT-002, RF-BKO-AUDIT-001 |
 
 <!-- admin-contracts:end -->

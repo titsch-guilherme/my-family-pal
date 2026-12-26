@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: e7041f1542871b03
-atualizado: 2026-12-24
+base: 863edf760882af39
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RECEITA-005 · app-android — Excluir receita
@@ -62,6 +62,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Receitas | expanded | NavigationRail (5 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Receitas | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+
+- Receitas: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -179,6 +181,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-1160** (2026-12-23): (Faixa DEC-1160 a DEC-1179 para a thread do passivo de E2E.) **O PR 467 entra na `main` com o visual do Android da Alimentação abaixo de 95%**, como exceção ao portão G0 só para este PR. Os bloqueios do `gate` são todos de aderência ao protótipo; os de teste, caso, captura e pacote continuam valendo. Nenhuma captura…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, di… _(vigente; as escolhas da thread estão a revisar)_
+- **DEC-1677** (2026-12-24): **A família sem receitas chega às receitas do app pela tela vazia.** O estado `vazio` de Receitas ganha o botão "Ver receitas do app" ao lado de "Criar receita"
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -224,7 +228,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-006` | `c1e45dd9f577e6ab` |
 | Contrato | `codigo/contratos/nutrition/commands/DeleteRecipe.v1.json` | `4d5dd5d371299c97` |
 | Contrato | `codigo/contratos/nutrition/events/RecipeDeleted.v1.json` | `7671dd518f71dedc` |
-| Tela | `alimentacao/Receitas` | `8a15d005f4e57c3e` |
+| Tela | `alimentacao/Receitas` | `e99fd27af1962b96` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -268,3 +272,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/Receitas` (4d024142→8a15d005) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
+| 2026-12-25 | base alterada | Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |

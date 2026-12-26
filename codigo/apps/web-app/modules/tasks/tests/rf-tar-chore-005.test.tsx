@@ -40,7 +40,7 @@ describe('RF-TAR-CHORE-005 Deixar livre para quem puder fazer', () => {
     expect(await screen.findByText('“Regar as plantas” é sua desta vez.')).toBeTruthy();
     const sheet = await openTask(guilherme, 'Regar as plantas');
     expect(await within(sheet).findByText('Tarefa doméstica livre · é sua desta vez · 3 estrelas')).toBeTruthy();
-    expect(options(sheet)).toEqual(['Marcar como feita', 'Devolver', 'Pular desta vez']);
+    expect(options(sheet)).toEqual(['Marcar como feita', 'Devolver', 'Pular desta vez', 'Editar', 'Excluir']);
     fireEvent.click(option(sheet, 'Devolver'));
     await waitFor(async () => expect(titles(await open())).toContain('Regar as plantas'));
     expect(count(guilherme)).toBe('1 de 6');

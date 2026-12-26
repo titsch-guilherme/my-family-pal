@@ -1,6 +1,6 @@
 import Foundation
 
-/// Use cases of the recipe screens: one entry per user intent, over the gateway (RF-ALI-RECEITA-001 to -009).
+/// Use cases of the recipe screens: one entry per user intent, over the gateway (RF-ALI-RECEITA-001 to -010).
 public struct RecipesUseCases: Sendable {
     public let gateway: any RecipesGateway
     public init(gateway: any RecipesGateway) { self.gateway = gateway }
@@ -45,6 +45,20 @@ public struct RecipesUseCases: Sendable {
     /// RF-ALI-RECEITA-005.
     public func delete(_ c: RecipesContext, _ recipeId: String) async throws {
         try await gateway.deleteRecipe(familyId: c.familyId, recipeId: recipeId)
+    }
+
+    /// RF-ALI-RECEITA-010: the recipes of the app, all or by name.
+    public func searchApp(_ c: RecipesContext, text: String = "") async throws -> [AppRecipeSummary] {
+        let t = Self.searchText(text)
+        return try await gateway.searchAppRecipes(familyId: c.familyId, text: t.isEmpty ? nil : t)
+    }
+
+    public func appRecipe(_ c: RecipesContext, _ baseRecipeId: String) async throws -> AppRecipe {
+        try await gateway.appRecipe(familyId: c.familyId, baseRecipeId: baseRecipeId)
+    }
+
+    public func addToFamily(_ c: RecipesContext, _ baseRecipeId: String) async throws -> String {
+        try await gateway.addAppRecipeToFamily(familyId: c.familyId, baseRecipeId: baseRecipeId)
     }
 
     /// RF-ALI-RECEITA-003: the foods for an ingredient.

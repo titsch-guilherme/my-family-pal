@@ -17,6 +17,25 @@ import Testing
         #expect(entry.name == "Pão italiano" && entry.meal == .breakfast && entry.quantity == 2 && entry.measureId == "medida-fatia")
     }
 
+    @Test("[RF-ALI-DIARIO-003] C01 Registrar fecha na hora: com o dia ainda sendo relido, um segundo toque não grava de novo")
+    func rfAliDiario003C01NoDoubleLog() async throws {
+        let w = FoodsWorld()
+        let m = await w.add(meal: .lunch)
+        let bread = try await open(m, "pão it", "Pão italiano")
+        m.choose(HowMuch(bread, food: m.detailFood, quantity: "2").chosen)
+        let before = await logged(w).count
+        await w.gateway.update { $0.diaryDelay = .seconds(3) }
+        let first = Task { await m.log(m.current!.chosen) }
+        // The day is still being read: the chosen list is already empty and "Quanto?" already closed.
+        for _ in 0..<100 where m.logs == 0 { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(m.logs == 1)
+        #expect(m.current!.chosen.isEmpty)
+        await m.log(m.current!.chosen)
+        await w.gateway.update { $0.diaryDelay = .zero }
+        await first.value
+        #expect(await logged(w).count == before + 1)
+    }
+
     @Test("[RF-ALI-DIARIO-003] C02 Trocar a medida") func rfAliDiario003C02() async throws {
         let m = await FoodsWorld().add()
         let bread = try await open(m, "pão it", "Pão italiano")
@@ -61,5 +80,37 @@ import Testing
         // The warning does not block: after the confirmation it is logged.
         await m.log([h.chosen])
         #expect(await logged(w, "lia").last?.name == "Paçoca")
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C01 o total do dia aparece sem esperar os favoritos")
+    func dayBeforeFavorites() async throws {
+        let w = FoodsWorld { $0.favoritesDelay = .seconds(20) }
+        let m = DiaryModel(useCases: w.useCases, changes: w.changes)
+        let load = Task { await m.load() }
+        defer { load.cancel() }
+        for _ in 0..<200 where m.day?.diary.value == nil { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(m.day?.diary.value?.totals.kcal ?? 0 > 0)
+        #expect(m.day?.favorites.isEmpty == true)
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C01 uma leitura antiga que chega depois não cobre o total novo")
+    func olderReadDoesNotReplaceTheNewer() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let entry = try #require(m.day?.diary.value?.entries.first)
+        let reads = await w.gateway.diaryReads
+        await w.gateway.update { $0.diaryDelay = .seconds(1) }
+        let old = Task { await m.refresh() }
+        while await w.gateway.diaryReads == reads { await Task.yield() }
+        await w.gateway.update { s in
+            s.diaryDelay = .zero
+            s.entries.removeAll { $0.entry.entryId == entry.entryId }
+        }
+        await m.refresh()
+        let total = m.day?.diary.value?.totals
+        #expect(m.day?.diary.value?.entries.contains { $0.entryId == entry.entryId } == false)
+        await old.value
+        #expect(m.day?.diary.value?.totals == total)
+        #expect(m.day?.diary.value?.entries.contains { $0.entryId == entry.entryId } == false)
     }
 }

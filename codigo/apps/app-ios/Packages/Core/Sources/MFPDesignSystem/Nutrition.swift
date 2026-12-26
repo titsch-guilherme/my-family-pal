@@ -160,7 +160,9 @@ public struct MfpMacroSplit: View {
                     HStack(spacing: MfpSpace.s3) {
                         HStack(spacing: MfpSpace.s2) {
                             Circle().fill(r.kind.tint).frame(width: 10, height: 10)
-                            Text(r.label).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                            // One line, as the prototype's legend: in a narrow column the name shrinks a little instead of
+                            // breaking into "Carboi / drato".
+                            Text(r.label).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         Text(r.percentText).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
@@ -190,8 +192,10 @@ public struct MfpNutritionRow: Hashable, Sendable, Identifiable {
 /// Nutrient table: calories and macros in bold, children indented with a dotted rule, optional note below.
 public struct MfpNutritionFacts: View {
     let rows: [MfpNutritionRow]
-    let note: String?
-    public init(_ rows: [MfpNutritionRow], note: String? = nil) { self.rows = rows; self.note = note }
+    let notes: [String]
+    public init(_ rows: [MfpNutritionRow], note: String? = nil) { self.rows = rows; self.notes = note.map { [$0] } ?? [] }
+    /// Several notes under the rows, one paragraph each (the diary's partial notes per count of items, DIV-199).
+    public init(_ rows: [MfpNutritionRow], notes: [String]) { self.rows = rows; self.notes = notes }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -213,7 +217,7 @@ public struct MfpNutritionFacts: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            if let note {
+            ForEach(notes, id: \.self) { note in
                 Text(note).font(sans(12)).foregroundStyle(MfpColor.textSecondary).padding(.top, MfpSpace.s2)
             }
         }
@@ -346,7 +350,8 @@ public struct MfpEnergySummary<Action: View>: View {
                 HStack(alignment: .top, spacing: narrow ? 6 : 8) {
                     ForEach(macros, id: \.self) { m in
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary)
+                            // One line, as the prototype ("Carboidrato" in the 300 pt column of the wide layout).
+                            Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary).lineLimit(1).fixedSize()
                             Text(m.text).font(sans(narrow ? 13 : 14, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                                 .padding(.top, 2).padding(.bottom, 8)
                             Spacer(minLength: 0)
@@ -375,7 +380,7 @@ public struct MfpEnergySummary<Action: View>: View {
     @ViewBuilder private func side(_ s: (String, String)?, _ narrow: Bool) -> some View {
         VStack(spacing: 0) {
             if let s {
-                Text(s.0).font(sans(13, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center)
+                Text(s.0).font(sans(13, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center).lineLimit(1).fixedSize()
                 Text(s.1).font(MfpFont.serif(narrow ? 18 : 22, .title2)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
             }
         }
@@ -407,6 +412,9 @@ public struct MfpEnergySummaryCompact: View {
         self.label = label; self.progress = progress; self.main = main; self.ringLabel = ringLabel; self.sub = sub; self.over = over; self.macros = macros
     }
 
+    /// Width of the grid (the content box), for the macros' `minmax(88px, 34%)`.
+    @State private var gridWidth: CGFloat = 324
+
     /// The strong part of the main line ("Restam **953** kcal"): Fraunces 20.
     public static func strong(_ text: String) -> AttributedString {
         var a = AttributedString(text)
@@ -430,14 +438,17 @@ public struct MfpEnergySummaryCompact: View {
                 VStack(spacing: 5) {
                     ForEach(macros, id: \.self) { m in
                         HStack(spacing: 6) {
-                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: 10).accessibilityHidden(true)
+                            // 10/1 as the CSS: each row is 10 pt high, 5 pt apart.
+                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: 10, height: 10).accessibilityHidden(true)
                             MacroTrack(percent: m.percent, color: m.kind.tint, height: 5, description: m.description)
                         }
                     }
                 }
-                .frame(width: 104)
+                // `minmax(88px, 34%)` of the grid: 110 pt on the phone, wider on the iPad.
+                .frame(width: max(88, (gridWidth * 0.34).rounded()))
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
         .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -516,23 +527,26 @@ public struct MfpMealLog<PlannedAction: View, Actions: View>: View {
 
     private var rule: some View { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
 
+    /// The total spans the name and range rows only (`grid-row: 1 / span 2`); the status goes below, under the name.
     private var head: some View {
-        HStack(spacing: MfpSpace.s3) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
-                if let status {
-                    Text(status.text).font(sans(12, .semibold))
-                        .foregroundStyle(status.within ? MfpColor.successFg : MfpColor.textSecondary)
-                        .padding(.horizontal, 8).padding(.vertical, 2)
-                        .background(status.within ? MfpColor.successBg : MfpColor.bgSubtle, in: .capsule)
-                        .padding(.top, 4)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: MfpSpace.s3) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                    if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(total).font(sans(17, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(unit).font(sans(12)).foregroundStyle(MfpColor.textSecondary)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            VStack(alignment: .trailing, spacing: 0) {
-                Text(total).font(sans(17, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                Text(unit).font(sans(12)).foregroundStyle(MfpColor.textSecondary)
+            if let status {
+                Text(status.text).font(sans(12, .semibold))
+                    .foregroundStyle(status.within ? MfpColor.successFg : MfpColor.textSecondary)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(status.within ? MfpColor.successBg : MfpColor.bgSubtle, in: .capsule)
+                    .padding(.top, 6)
             }
         }
         .padding(MfpSpace.s4)
@@ -552,14 +566,14 @@ public extension MfpMealLog where PlannedAction == EmptyView {
     }
 }
 
-/// Item list of a MealLog (also used alone on the meal detail): 52 pt rows divided by a 1 pt rule.
+/// Item list of a MealLog (also used alone on the meal detail): 52 pt rows. No rule between them: each prototype row is
+/// the first child of its own `li`, so `.mfp-meal-log__item:first-child { border-top: 0 }` leaves them all without one.
 public struct MfpMealLogItems: View {
     let items: [MfpMealLogItem]
     public init(_ items: [MfpMealLogItem]) { self.items = items }
     public var body: some View {
         VStack(spacing: 0) {
-            ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                if i > 0 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+            ForEach(items, id: \.id) { item in
                 Group {
                     if let action = item.action { Button(action: action) { row(item) }.buttonStyle(.plain) } else { row(item) }
                 }
@@ -707,6 +721,45 @@ public struct MfpSegmentedControl: View {
     }
 }
 
+// MARK: - Tabs
+
+/// Tabs (mfp-tabs, DS-COMP-TABS): a row over a 1 pt rule; each tab 48 pt high with 16 pt sides, 15 pt 500 secondary; the
+/// selected one 700 primary with a 3 pt underline in the primary action color. `selected` −1 leaves none selected (the
+/// search results replace the tabs' lists). Scrolls sideways when the tabs do not fit. Port of the Android `MfpTabs`.
+public struct MfpTabs: View {
+    let label: String
+    let options: [String]
+    let selected: Int
+    let onSelect: (Int) -> Void
+    public init(_ label: String, options: [String], selected: Int, onSelect: @escaping (Int) -> Void) {
+        self.label = label; self.options = options; self.selected = selected; self.onSelect = onSelect
+    }
+    public var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 4) {
+                ForEach(Array(options.enumerated()), id: \.offset) { i, text in
+                    let on = i == selected
+                    Button { onSelect(i) } label: {
+                        Text(text).font(sans(15, on ? .bold : .medium)).lineLimit(1)
+                            .foregroundStyle(on ? MfpColor.textPrimary : MfpColor.textSecondary)
+                            .padding(.horizontal, MfpSpace.s4)
+                            .frame(minHeight: 48)
+                            .overlay(alignment: .bottom) { if on { Rectangle().fill(MfpColor.actionPrimaryBg).frame(height: 3) } }
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                }
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+}
+
 // MARK: - ScannerFrame
 
 /// The barcode reader's frame (componente ScannerFrame, prototype AdicionarAlimento `leitor`): the camera behind, the
@@ -764,7 +817,6 @@ public struct MfpScannerFrame<Camera: View, Actions: View>: View {
 /// The four corners (28 pt each, 3 pt white, radius 14) and the reading line, still when Reduce Motion is on.
 private struct ScannerCorners: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var down = false
     private static var line: Color { Color(red: 0x9F / 255, green: 0xC5 / 255, blue: 0xA8 / 255) }
 
     var body: some View {
@@ -779,17 +831,22 @@ private struct ScannerCorners: View {
                             Rectangle().frame(width: corner, height: corner)
                         }
                 }
-                let position = reduceMotion ? 0.5 : (down ? 0.85 : 0.15)
+                // From the middle, 36 pt up and down every 2.4 s, as `mfp-scan` in the prototype.
                 Rectangle()
                     .fill(Self.line)
                     .frame(width: g.size.width * 0.84, height: 2)
-                    .position(x: g.size.width / 2, y: g.size.height * position)
+                    .keyframeAnimator(initialValue: CGFloat.zero, repeating: !reduceMotion) { line, y in
+                        line.offset(y: y)
+                    } keyframes: { _ in
+                        KeyframeTrack {
+                            CubicKeyframe(reduceMotion ? 0 : 36, duration: 1.2)
+                            CubicKeyframe(reduceMotion ? 0 : -36, duration: 2.4)
+                            CubicKeyframe(0, duration: 1.2)
+                        }
+                    }
+                    .position(x: g.size.width / 2, y: g.size.height / 2)
             }
         }
         .accessibilityHidden(true)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.linear(duration: 2.4).repeatForever(autoreverses: true)) { down = true }
-        }
     }
 }

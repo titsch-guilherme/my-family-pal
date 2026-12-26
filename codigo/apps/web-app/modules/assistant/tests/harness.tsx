@@ -4,14 +4,16 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState, type ReactNode } from 'react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, vi } from 'vitest';
 import { ActionsPage } from '../src/adapters/inbound/ui/ActionsPage.tsx';
 import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.tsx';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
-import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
+import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary, SharedInvite } from '../src/domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
+import type { Dictation } from '../src/domain/dictation.ts';
 import type { Workout, WorkoutSet, WorkoutSummary } from '../src/domain/workout.ts';
 import type { WorkoutDevice, WorkoutGateway } from '../src/domain/workout-gateway.ts';
 import type { ReducePhoto } from '../src/domain/photo.ts';
@@ -143,6 +145,12 @@ export class ScriptedGateway implements AssistantGateway {
     this.undone.push(actionId);
     return this.undoResult;
   };
+  readonly invitesRead: string[] = [];
+  inviteAnswer: SharedInvite | Error = new Error('not scripted');
+  invite = (inviteId: string) => {
+    this.invitesRead.push(inviteId);
+    return this.inviteAnswer instanceof Error ? Promise.reject(this.inviteAnswer) : Promise.resolve(this.inviteAnswer);
+  };
   readonly ratings: [string, Feedback][] = [];
   rateResult: () => Promise<void> = () => Promise.resolve();
   rate = (_conversationId: string, messageId: string, feedback: Feedback) => {
@@ -183,17 +191,24 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', workouts: WorkoutGateway = new ScriptedWorkouts(), device: WorkoutDevice = new FakeDevice(), reducePhoto?: ReducePhoto, state?: unknown) {
-  const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
-    app: 'web-app',
-    origin: 'http://localhost',
-    fetch: async () => Response.json({}),
-  });
+/** The runtime of the app, with no service behind it. */
+export function Runtime({ children }: { readonly children: ReactNode }) {
+  const [runtime] = useState(() =>
+    createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
+      app: 'web-app',
+      origin: 'http://localhost',
+      fetch: async () => Response.json({}),
+    }),
+  );
+  return <WebRuntimeProvider runtime={runtime}>{children}</WebRuntimeProvider>;
+}
+
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', workouts: WorkoutGateway = new ScriptedWorkouts(), device: WorkoutDevice = new FakeDevice(), reducePhoto?: ReducePhoto, state?: unknown, dictation?: Dictation) {
   render(
-    <WebRuntimeProvider runtime={runtime}>
+    <Runtime>
       <MemoryRouter initialEntries={[{ pathname: path, state }]}>
         <SnackbarProvider>
-          <AssistantDependenciesProvider gateway={gateway} workouts={workouts} device={device} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
+          <AssistantDependenciesProvider gateway={gateway} workouts={workouts} device={device} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})} {...(dictation ? { dictation } : {})}>
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />
@@ -203,7 +218,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
           </AssistantDependenciesProvider>
         </SnackbarProvider>
       </MemoryRouter>
-    </WebRuntimeProvider>,
+    </Runtime>,
   );
   await act(async () => {});
   return gateway;

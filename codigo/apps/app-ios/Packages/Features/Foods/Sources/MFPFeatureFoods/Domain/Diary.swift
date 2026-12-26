@@ -86,13 +86,16 @@ public struct DiaryEntry: Equatable, Sendable, Identifiable {
     /// `allergen:<id>` and `diet:<id>` for the member's restrictions today.
     public var warnings: [String]
     public var baseAmount: Double?, liquid: Bool
+    /// Logged by "Comi o planejado", also a swapped item of kind food or recipe: "do cardápio" (RN-ALI-DIARIO-007, -020).
+    public var fromMenu: Bool
     public var id: String { entryId }
     public init(entryId: String, meal: Meal, kind: EntryKind, name: String, values: Macros, recordedBy: String, recordedAt: String,
                 sourceId: String? = nil, quantity: Double? = nil, measureName: String? = nil, measureId: String? = nil,
-                nutrients: [String: Double] = [:], warnings: [String] = [], baseAmount: Double? = nil, liquid: Bool = false) {
+                nutrients: [String: Double] = [:], warnings: [String] = [], baseAmount: Double? = nil, liquid: Bool = false, fromMenu: Bool = false) {
         self.entryId = entryId; self.meal = meal; self.kind = kind; self.name = name; self.values = values; self.recordedBy = recordedBy
         self.recordedAt = recordedAt; self.sourceId = sourceId; self.quantity = quantity; self.measureName = measureName
         self.measureId = measureId; self.nutrients = nutrients; self.warnings = warnings; self.baseAmount = baseAmount; self.liquid = liquid
+        self.fromMenu = fromMenu || kind == .planned
     }
 }
 
@@ -138,6 +141,29 @@ public struct PlannedMeal: Equatable, Sendable, Codable {
     public let meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double
     public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double) {
         self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal
+    }
+}
+
+/// "Trocar" in "Registrar <refeição>" (RN-ALI-DIARIO-020): what the member ate in place of the planned item.
+public enum PlannedReplacement: Equatable, Sendable {
+    case food(foodId: String, measureId: String, quantity: Double)
+    case recipe(recipeId: String, servings: Double)
+}
+
+public enum PlannedSwap {
+    /// RN-ALI-DIARIO-020: the quantity of the new item that keeps the calories of the swapped one, rounded to the measure's
+    /// step and never below one step; without calories on either side, `fallback`.
+    public static func quantity(previousKcal: Double, kcalPerUnit: Double, step: Double, fallback: Double) -> Double {
+        guard previousKcal > 0, kcalPerUnit > 0 else { return fallback }
+        let steps = (previousKcal / kcalPerUnit / step).rounded()
+        return (max(1, steps) * step * 100).rounded() / 100
+    }
+    /// 5 for grams and milliliters, 0.25 for the others.
+    public static func step(_ measureId: String?) -> Double { measureId == "gram" || measureId == "milliliter" ? 5 : 0.25 }
+    /// A quantity of the planned recipe: 0.25 to 3 servings, in steps of 0.25 (CMD-LogPlannedMeal).
+    public static func validServings(_ q: Double?) -> Bool {
+        guard let q else { return false }
+        return q >= 0.25 && q <= 3 && (q * 4).rounded() == q * 4
     }
 }
 
@@ -189,8 +215,77 @@ public struct TargetsHistoryItem: Equatable, Sendable {
 
 public struct MemberTargets: Equatable, Sendable {
     public let targets: Targets?, staleSuggestion: Bool, history: [TargetsHistoryItem]
-    public init(targets: Targets?, staleSuggestion: Bool, history: [TargetsHistoryItem] = []) {
+    /// Weight used by the suggested target in force and the latest weight record (RF-ALI-MACRO-012), and the target of
+    /// the active weight goal, for the note of a suggested target ("a partir do objetivo").
+    public let suggestionWeightKg: Double?, currentWeightKg: Double?, weightGoalTargetKg: Double?
+    public init(targets: Targets?, staleSuggestion: Bool, history: [TargetsHistoryItem] = [], suggestionWeightKg: Double? = nil,
+                currentWeightKg: Double? = nil, weightGoalTargetKg: Double? = nil) {
         self.targets = targets; self.staleSuggestion = staleSuggestion; self.history = history
+        self.suggestionWeightKg = suggestionWeightKg; self.currentWeightKg = currentWeightKg; self.weightGoalTargetKg = weightGoalTargetKg
+    }
+}
+
+// MARK: - Suggested target (RF-ALI-MACRO-010, DEC-744)
+
+public enum WeightGoal: String, Sendable, CaseIterable { case lose, maintain, gain
+    /// Its id in catalogo-de-objetivos-nutricionais.
+    public var catalogId: String { switch self { case .lose: "lose-weight"; case .maintain: "maintain-weight"; case .gain: "gain-weight" } }
+}
+
+/// Activity level as the contract spells it (`very_active`); the catalog spells it `very-active`.
+public enum ActivityLevel: String, Sendable, CaseIterable { case sedentary, light, moderate, active, veryActive = "very_active"
+    public var catalogId: String { rawValue.replacingOccurrences(of: "_", with: "-") }
+}
+
+public enum ProfileField: String, Sendable { case weight, height, sex, birthDate }
+
+/// QRY-CalculateSuggestedMacroTargets params: without goal and level, the query only returns `prefill`.
+public struct SuggestionParams: Equatable, Hashable, Sendable {
+    public var goal: WeightGoal?, activityLevel: ActivityLevel?, pacePercentPerWeek: Double?, restingKcal: Double?
+    public var weightKg: Double?, targetWeightKg: Double?, heightCm: Double?, sex: String?, birthDate: String?
+    public init(goal: WeightGoal? = nil, activityLevel: ActivityLevel? = nil, pacePercentPerWeek: Double? = nil, restingKcal: Double? = nil,
+                weightKg: Double? = nil, targetWeightKg: Double? = nil, heightCm: Double? = nil, sex: String? = nil, birthDate: String? = nil) {
+        self.goal = goal; self.activityLevel = activityLevel; self.pacePercentPerWeek = pacePercentPerWeek; self.restingKcal = restingKcal
+        self.weightKg = weightKg; self.targetWeightKg = targetWeightKg; self.heightCm = heightCm; self.sex = sex; self.birthDate = birthDate
+    }
+}
+
+/// What the health area already knows of the member (DEC-744), so the screen asks only the rest (C03).
+public struct SuggestionPrefill: Equatable, Sendable {
+    public let goal: WeightGoal?, currentWeightKg: Double?, targetWeightKg: Double?, hasWeightGoal: Bool, activityLevel: ActivityLevel?, restingKcal: Double?
+    public init(goal: WeightGoal?, currentWeightKg: Double?, targetWeightKg: Double?, hasWeightGoal: Bool, activityLevel: ActivityLevel?, restingKcal: Double?) {
+        self.goal = goal; self.currentWeightKg = currentWeightKg; self.targetWeightKg = targetWeightKg; self.hasWeightGoal = hasWeightGoal
+        self.activityLevel = activityLevel; self.restingKcal = restingKcal
+    }
+}
+
+public struct SuggestionExplanation: Equatable, Sendable {
+    public let bmrKcal: Double, factor: Double, adjustmentKcal: Double, floorApplied: Bool, maintenanceKcal: Double?
+    public init(bmrKcal: Double, factor: Double, adjustmentKcal: Double, floorApplied: Bool, maintenanceKcal: Double?) {
+        self.bmrKcal = bmrKcal; self.factor = factor; self.adjustmentKcal = adjustmentKcal; self.floorApplied = floorApplied; self.maintenanceKcal = maintenanceKcal
+    }
+}
+
+public struct Suggestion: Equatable, Sendable {
+    public enum Problem: String, Sendable { case targetNotBelow = "target-not-below-current", targetNotAbove = "target-not-above-current" }
+    public let suggested: Targets?, explanation: SuggestionExplanation?, missingProfile: [ProfileField], prefill: SuggestionPrefill?, problem: Problem?
+    public init(suggested: Targets?, explanation: SuggestionExplanation?, missingProfile: [ProfileField], prefill: SuggestionPrefill?, problem: Problem?) {
+        self.suggested = suggested; self.explanation = explanation; self.missingProfile = missingProfile; self.prefill = prefill; self.problem = problem
+    }
+}
+
+/// What "Usar esta meta" writes in the health area first (RN-ALI-MACRO-014, -015): only what was missing there.
+public struct SuggestionHealthWrites: Equatable, Sendable {
+    public struct Profile: Equatable, Sendable {
+        public var heightCm: Double?, sex: String?, birthDate: String?, activityLevel: ActivityLevel?, restingEnergyKcal: Double?
+        public init() {}
+        public var isEmpty: Bool { heightCm == nil && sex == nil && birthDate == nil && activityLevel == nil && restingEnergyKcal == nil }
+    }
+    public var weightKg: Double?, weightGoal: (initialKg: Double, targetKg: Double, title: String)?, profile: Profile?
+    public init() {}
+    public static func == (a: Self, b: Self) -> Bool {
+        a.weightKg == b.weightKg && a.profile == b.profile && a.weightGoal?.initialKg == b.weightGoal?.initialKg
+            && a.weightGoal?.targetKg == b.weightGoal?.targetKg && a.weightGoal?.title == b.weightGoal?.title
     }
 }
 

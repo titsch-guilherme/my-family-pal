@@ -3,6 +3,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { OPERATOR_ROLES, type OperatorRole } from '../../../domain/operator.ts';
 import type { ReasonKind, TeamAction, TeamMember } from '../../../domain/team.ts';
 import { invalidFields, type FormField } from '../../../domain/team-form.ts';
+import { PasskeyNote } from './PasskeyNote.tsx';
 import { roleName, t } from './texts.ts';
 
 /** What the operator chose to do; `member` is who it is about. */
@@ -22,16 +23,6 @@ const wordsOf = (request: TeamRequest) => {
   if (request.type === 'reset-factors') return { title: t.opsTeam.resetTitle(name), body: t.opsTeam.resetBody(name), confirm: t.opsTeam.reset };
   return { title: t.opsTeam.deactivateTitle(name), body: t.opsTeam.deactivateBody(name), confirm: t.ops.deactivate };
 };
-
-const PasskeyNote = () => (
-  <p className="mfp-inline-confirm__passkey">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <circle cx="8" cy="15" r="4" />
-      <path d="M10.8 12.2 20 3M17 6l3 3" />
-    </svg>
-    {t.ops.passkeyRequired}
-  </p>
-);
 
 export interface TeamActionDialogProps {
   readonly request: TeamRequest;

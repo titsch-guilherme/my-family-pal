@@ -418,6 +418,51 @@
    "como_chegar": "AdicionarAlimento, estado `detalhe` do protótipo: Detalhe e Quanto?"
   },
   {
+   "id": "adicionar-alimento-detalhe-marca",
+   "tela": "AdicionarAlimento",
+   "estado": "detalheMarca",
+   "rfs": [
+    "RF-ALI-ALIMENTO-020"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-020:C01",
+    "RF-ALI-ALIMENTO-020:C03"
+   ],
+   "descricao": "Quanto? de um produto de marca",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "honey oat"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Honey oat granola bar",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `detalheMarca` do protótipo: buscar \"honey oat\" e tocar no produto"
+  },
+  {
    "id": "adicionar-alimento-liquido",
    "tela": "AdicionarAlimento",
    "estado": "liquido",
@@ -474,10 +519,14 @@
    ],
    "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/add?meal=afternoon_snack",
@@ -885,6 +934,169 @@
    "como_chegar": "Alimentos, estado `detalheBase` do protótipo: Alimento do catálogo base, só leitura"
   },
   {
+   "id": "alimentos-detalhe-sem-macros",
+   "tela": "Alimentos",
+   "estado": "detalheFamilia",
+   "rfs": [
+    "RF-ALI-ALIMENTO-014"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-014:C02"
+   ],
+   "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
+   "plataformas": [
+    "web",
+    "and"
+   ],
+   "so_evidencia": [
+    "web",
+    "and"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Água com gás"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "0"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "0"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "0"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "0"
+      }
+     },
+     {
+      "tecla": "Enter"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": {
+       "texto": "Água com gás",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Por 100 g"
+     },
+     {
+      "ausente": "Origem das calorias"
+     },
+     {
+      "pausa": 4500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos: cadastrar \"Água com gás\" com 0 nos três macros e abrir o detalhe. O protótipo não desenha este estado: a captura é só evidência do cenário."
+  },
+  {
+   "id": "alimentos-detalhe-marca",
+   "tela": "Alimentos",
+   "estado": "detalheMarca",
+   "rfs": [
+    "RF-ALI-ALIMENTO-020"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-020:C01",
+    "RF-ALI-ALIMENTO-020:C03"
+   ],
+   "descricao": "Produto de marca do Open Food Facts",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/off-00078000000017",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `detalheMarca` do protótipo: digitar o código 0078000000017 e abrir o detalhe"
+  },
+  {
+   "id": "alimentos-detalhe-marca-familia",
+   "tela": "Alimentos",
+   "estado": "detalheMarca",
+   "rfs": [
+    "RF-ALI-ALIMENTO-020"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-020:C02"
+   ],
+   "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/off-00078000000017",
+    "passos": [
+     {
+      "clicar": "Adicionar ao catálogo da família"
+     },
+     {
+      "esperar": "Honey oat granola bar agora é da família."
+     },
+     {
+      "clicar": {
+       "texto": "Honey oat granola bar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Fonte: Open Food Facts (ODbL).",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos: adicionar \"Honey oat granola bar\" à família e abrir a cópia pela lista"
+  },
+  {
    "id": "alimentos-adicionado",
    "tela": "Alimentos",
    "estado": "adicionado",
@@ -944,9 +1156,6 @@
     "rota": "foods/alimento-arroz-branco-cozido?persona=ja-na-familia",
     "passos": [
      {
-      "clicar": "Adicionar ao catálogo da família"
-     },
-     {
       "esperar": "Já está no catálogo da família"
      },
      {
@@ -960,7 +1169,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, detalhe de um item do catálogo base que a família já copiou (persona `ja-na-familia`); tocar em \"Adicionar ao catálogo da família\". O protótipo não tem este estado: a captura é só evidência do cenário."
+   "como_chegar": "Alimentos, detalhe de um item do catálogo base que a família já copiou (persona `ja-na-familia`); no Android e no iPhone, tocar em \"Adicionar ao catálogo da família\"; no web o aviso já está na abertura. O protótipo não tem este estado: a captura é só evidência do cenário."
   },
   {
    "id": "alimentos-detalhe-familia",
@@ -1379,11 +1588,13 @@
    "tela": "Alimentos",
    "estado": "criarComposto",
    "rfs": [
-    "RF-ALI-ALIMENTO-018"
+    "RF-ALI-ALIMENTO-018",
+    "RF-ALI-ALIMENTO-021"
    ],
    "criterios": [
-    "C01",
-    "C03"
+    "RF-ALI-ALIMENTO-018:C01",
+    "RF-ALI-ALIMENTO-018:C03",
+    "RF-ALI-ALIMENTO-021:C03"
    ],
    "descricao": "Cadastrar alimento composto pelos ingredientes",
    "plataformas": [
@@ -1502,6 +1713,369 @@
     ]
    },
    "como_chegar": "Alimentos, estado `criarComposto` do protótipo: \"Pelos ingredientes\" no cadastro de alimento"
+  },
+  {
+   "id": "alimentos-criar-composto-porcoes",
+   "tela": "Alimentos",
+   "estado": "criarCompostoPorcoes",
+   "rolar_ate": "Rende (porções)",
+   "rfs": [
+    "RF-ALI-ALIMENTO-021"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alimento composto dividido em porções",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Carne moída refogada"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Carne moída"
+      }
+     },
+     {
+      "clicar": "Carne moída"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Cebola"
+      }
+     },
+     {
+      "clicar": "Cebola"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Sal"
+      }
+     },
+     {
+      "clicar": "Sal"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "2"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Pimenta-do-reino"
+      }
+     },
+     {
+      "clicar": "Pimenta-do-reino"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Páprica"
+      }
+     },
+     {
+      "clicar": "Páprica"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "marcar": "Almoço e jantar"
+     },
+     {
+      "preencher": {
+       "campo": "Rende (porções)",
+       "valor": "5"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 porção"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarCompostoPorcoes` do protótipo: \"Pelos ingredientes\" com \"Rende (porções)\" em 5"
+  },
+  {
+   "id": "alimentos-criar-composto-erro",
+   "tela": "Alimentos",
+   "estado": "criarCompostoErro",
+   "rolar_ate": "Rende (porções)",
+   "rfs": [
+    "RF-ALI-ALIMENTO-021"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Alimento composto com número de porções inválido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Carne moída refogada"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Carne moída"
+      }
+     },
+     {
+      "clicar": "Carne moída"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Cebola"
+      }
+     },
+     {
+      "clicar": "Cebola"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Sal"
+      }
+     },
+     {
+      "clicar": "Sal"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "2"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Pimenta-do-reino"
+      }
+     },
+     {
+      "clicar": "Pimenta-do-reino"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Páprica"
+      }
+     },
+     {
+      "clicar": "Páprica"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "marcar": "Almoço e jantar"
+     },
+     {
+      "preencher": {
+       "campo": "Rende (porções)",
+       "valor": "0"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 porção"
+      }
+     },
+     {
+      "clicar": "Salvar"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarCompostoErro` do protótipo: \"Rende (porções)\" em 0 e \"Salvar\""
   },
   {
    "id": "alimentos-medidas",
@@ -1651,10 +2225,12 @@
    ],
    "descricao": "Alimento em uso: o app recusa e lista as receitas que o usam",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/alimento-pao-de-queijo-da-vo",
@@ -1688,7 +2264,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. Android e iPhone: falta o teste de captura (DIV-1656)."
+   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. iPhone: falta o teste de captura (DIV-1656)."
   },
   {
    "id": "cardapio-semana",
@@ -1724,6 +2300,61 @@
     ]
    },
    "como_chegar": "Cardapio, estado `semana` do protótipo: Semana aprovada com a cobertura das metas"
+  },
+  {
+   "id": "cardapio-semana-flexivel",
+   "tela": "Cardapio",
+   "estado": "semanaFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C01",
+    "C07"
+   ],
+   "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaFlexivel` do protótipo: Semana com ingredientes ajustados à meta de quem vê"
+  },
+  {
+   "id": "cardapio-semana-atendida",
+   "tela": "Cardapio",
+   "estado": "semanaAtendida",
+   "rfs": [
+    "RF-ALI-CARDAPIO-003"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=atendida",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaAtendida` do protótipo: Semana com a meta do dia atendida: selo e todos os macros com ✓"
   },
   {
    "id": "cardapio-vazio",
@@ -2188,6 +2819,33 @@
    "como_chegar": "Cardapio, estado `refeicao` do protótipo: Ajustar uma refeição, restrição de quem come"
   },
   {
+   "id": "cardapio-refeicao-flexivel",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C08"
+   ],
+   "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivel` do protótipo: Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar"
+  },
+  {
    "id": "cardapio-duplicar-refeicao",
    "tela": "Cardapio",
    "estado": "duplicarRefeicao",
@@ -2310,6 +2968,92 @@
     ]
    },
    "como_chegar": "Cardapio, estado `hoje` do protótipo: Cardápio de hoje e amanhã"
+  },
+  {
+   "id": "cardapio-hoje-rascunho",
+   "tela": "Cardapio",
+   "estado": "hoje",
+   "rfs": [
+    "RF-ALI-CARDAPIO-011"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-011:C02"
+   ],
+   "descricao": "Refeições de hoje com o cardápio em rascunho",
+   "plataformas": [
+    "web",
+    "and"
+   ],
+   "so_evidencia": [
+    "web",
+    "and"
+   ],
+   "web": {
+    "rota": "menu/today",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Voltar"
+     },
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "gerado em rascunho"
+     },
+     {
+      "pausa": 4500
+     },
+     {
+      "voltar": true
+     },
+     {
+      "esperar": "Rascunho"
+     }
+    ]
+   },
+   "como_chegar": "Cardapio, estado `hoje`, com o cardápio da semana em rascunho: gerar de novo e voltar. O protótipo não desenha este estado: a captura é só evidência do cenário."
+  },
+  {
+   "id": "cardapio-hoje-flexivel",
+   "tela": "Cardapio",
+   "estado": "hojeFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C07"
+   ],
+   "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/today?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `hojeFlexivel` do protótipo: Hoje com ingredientes ajustados à meta de quem vê"
   },
   {
    "id": "compras-lista",
@@ -2665,7 +3409,8 @@
    ],
    "descricao": "Dia sem registros",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary?persona=dia-vazio",
@@ -2687,6 +3432,7 @@
    ],
    "criterios": [
     "C01",
+    "C02",
     "C03"
    ],
    "descricao": "Botão Adicionar: escolher a refeição ou exercício",
@@ -3135,6 +3881,69 @@
    "como_chegar": "Diario, estado `ontem` do protótipo: Outro dia: ontem"
   },
   {
+   "id": "diario-calendario",
+   "tela": "Diario",
+   "estado": "ontem",
+   "rfs": [
+    "RF-ALI-DIARIO-002"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-002:C02"
+   ],
+   "descricao": "Escolher a data no calendário",
+   "plataformas": [
+    "ios"
+   ],
+   "so_evidencia": [
+    "ios"
+   ],
+   "como_chegar": "Diário, toque no título do dia: o calendário. O protótipo não desenha este estado (cenarios_sem_estado), então a captura é evidência, sem nota de aderência"
+  },
+  {
+   "id": "diario-outra-data",
+   "tela": "Diario",
+   "estado": "ontem",
+   "rfs": [
+    "RF-ALI-DIARIO-002"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-002:C02"
+   ],
+   "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
+   "plataformas": [
+    "web",
+    "and"
+   ],
+   "so_evidencia": [
+    "web",
+    "and"
+   ],
+   "web": {
+    "rota": "diary",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Escolher outra data",
+       "valor": "2026-12-10"
+      }
+     },
+     {
+      "esperar": "Quinta-feira"
+     },
+     {
+      "pausa": 600
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario: tocar na data e escolher 10/12/2026 no calendário. O protótipo não desenha este estado: a captura é só evidência do cenário."
+  },
+  {
    "id": "diario-futuro",
    "tela": "Diario",
    "estado": "futuro",
@@ -3169,6 +3978,43 @@
     ]
    },
    "como_chegar": "Diario, estado `futuro` do protótipo: Dia futuro: o planejado e o consumo estimado"
+  },
+  {
+   "id": "diario-futuro-sem-cardapio",
+   "tela": "Diario",
+   "estado": "futuro",
+   "rfs": [
+    "RF-ALI-DIARIO-002"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-002:C05"
+   ],
+   "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?date=2026-12-14&member=marina",
+    "passos": [
+     {
+      "esperar": "Ainda não há cardápio para este dia."
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario da Marina na segunda-feira seguinte, 14/12/2026, que não tem cardápio. O protótipo não desenha este estado: a captura é só evidência do cenário."
   },
   {
    "id": "diario-acima",
@@ -3232,11 +4078,13 @@
    "tela": "Diario",
    "estado": "marina",
    "rfs": [
-    "RF-ALI-DIARIO-011"
+    "RF-ALI-DIARIO-011",
+    "RF-ALI-DIARIO-013"
    ],
    "criterios": [
-    "C02",
-    "C04"
+    "RF-ALI-DIARIO-011:C02",
+    "RF-ALI-DIARIO-011:C04",
+    "RF-ALI-DIARIO-013:C02"
    ],
    "descricao": "Diário de outro adulto",
    "plataformas": [
@@ -3494,6 +4342,20 @@
    ],
    "web": {
     "rota": "diary/targets/edit",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "50"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "20"
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -3502,6 +4364,64 @@
     ]
    },
    "como_chegar": "MetaNutricional, estado `percentual` do protótipo: Calorias e % com restaurar padrão"
+  },
+  {
+   "id": "meta-nutricional-soma",
+   "tela": "MetaNutricional",
+   "estado": "percentual",
+   "rfs": [
+    "RF-ALI-MACRO-009"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-009:C02"
+   ],
+   "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/targets/edit",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "50"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "25"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "30"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `percentual`, com 50%, 25% e 30%. O protótipo não desenha este estado: a captura é só evidência do cenário."
   },
   {
    "id": "meta-nutricional-sugerida",
@@ -3618,7 +4538,8 @@
    ],
    "descricao": "Dependente com conta vinculada altera a própria meta",
    "plataformas": [
-    "web"
+    "web",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit?persona=dependente",
@@ -3655,7 +4576,10 @@
      "large"
     ]
    },
-   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)"
+   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)",
+   "so_evidencia": [
+    "ios"
+   ]
   },
   {
    "id": "meta-nutricional-outro-adulto",
@@ -3686,6 +4610,33 @@
    "como_chegar": "MetaNutricional, estado `outroAdulto` do protótipo: Meta de outro adulto"
   },
   {
+   "id": "meta-nutricional-dia-a-dia",
+   "tela": "MetaNutricional",
+   "estado": "diaADia",
+   "rfs": [
+    "RF-ALI-MACRO-013"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alimentos do dia a dia, descontados da meta no cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/targets/daily",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `diaADia` do protótipo: Alimentos do dia a dia"
+  },
+  {
    "id": "meta-nutricional-historico",
    "tela": "MetaNutricional",
    "estado": "historico",
@@ -3703,6 +4654,7 @@
    ],
    "web": {
     "rota": "diary/targets/history",
+    "fuso": "America/Sao_Paulo",
     "tamanhos": [
      "compact",
      "medium",
@@ -3733,6 +4685,9 @@
     "passos": [
      {
       "clicar": "Remover a meta"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -3802,6 +4757,60 @@
    "como_chegar": "Receitas, estado `vazio` do protótipo: Sem receitas"
   },
   {
+   "id": "receitas-do-app",
+   "tela": "Receitas",
+   "estado": "catalogoBase",
+   "rfs": [
+    "RF-ALI-RECEITA-010"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Receitas do app, para adicionar à família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes?source=app",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, filtro \"Do app\""
+  },
+  {
+   "id": "receitas-do-app-detalhe",
+   "tela": "Receitas",
+   "estado": "detalheBase",
+   "rfs": [
+    "RF-ALI-RECEITA-010"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Receita do app: ingredientes e valores, só leitura",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/app/receita-feijao-caseiro",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, filtro \"Do app\", \"Feijão caseiro\""
+  },
+  {
    "id": "receitas-detalhe",
    "tela": "Receitas",
    "estado": "detalhe",
@@ -3830,6 +4839,33 @@
     ]
    },
    "como_chegar": "Receitas, estado `detalhe` do protótipo: Receita: ingredientes, valores e nutrientes por porção"
+  },
+  {
+   "id": "receitas-detalhe-flexivel",
+   "tela": "Receitas",
+   "estado": "detalheFlexivel",
+   "rfs": [
+    "RF-ALI-RECEITA-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Receita com o selo nos ingredientes flexíveis",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/receita-frango-ao-curry-com-arroz?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `detalheFlexivel` do protótipo: Receita com o selo nos ingredientes flexíveis"
   },
   {
    "id": "receitas-acoes",
@@ -3874,9 +4910,28 @@
    ],
    "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
    "plataformas": [
+    "web",
     "and"
    ],
-   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\""
+   "web": {
+    "rota": "recipes/receita-frango-ao-curry-com-arroz?persona=dependente",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "so_evidencia": [
+    "web",
+    "and"
+   ],
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web e no Android a captura é só evidência do cenário"
   },
   {
    "id": "receitas-criar",
@@ -3911,10 +4966,12 @@
    "tela": "Receitas",
    "estado": "ingrediente",
    "rfs": [
-    "RF-ALI-RECEITA-008"
+    "RF-ALI-RECEITA-008",
+    "RF-ALI-RECEITA-012"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-RECEITA-008:C01",
+    "RF-ALI-RECEITA-012:C02"
    ],
    "descricao": "Ingrediente numa medida do alimento",
    "plataformas": [
@@ -3965,6 +5022,67 @@
    "como_chegar": "Receitas, estado `ingrediente` do protótipo: Ingrediente numa medida do alimento"
   },
   {
+   "id": "receitas-ingrediente-flexivel",
+   "tela": "Receitas",
+   "estado": "ingredienteFlexivel",
+   "rfs": [
+    "RF-ALI-RECEITA-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ingrediente marcado como flexível",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "arroz"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Arroz branco cru",
+       "exato": true
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "marcar": "Quantidade flexível"
+     },
+     {
+      "clicar": {
+       "texto": "185 g = 670 kcal"
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `ingredienteFlexivel` do protótipo: Ingrediente marcado como flexível"
+  },
+  {
    "id": "receitas-ingrediente-medidas",
    "tela": "Receitas",
    "estado": "ingrediente",
@@ -3976,9 +5094,48 @@
    ],
    "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\""
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário. No Android e no iPhone a foto é da folha de medidas aberta, que o protótipo não desenha: também é só evidência; a tela sem a folha é comparada em `receitas-ingrediente`",
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "aveia"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Aveia em flocos",
+       "exato": true
+      }
+     },
+     {
+      "opcoes": "Medida"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
   },
   {
    "id": "receitas-editar",

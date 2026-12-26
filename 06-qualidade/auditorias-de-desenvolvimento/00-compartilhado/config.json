@@ -148,6 +148,18 @@
       }
     },
     {
+      "componente": "app-ios",
+      "nome": "snapshots-family",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES=Family MFP_SNAPSHOT_ONLY='FamilySnapshotTests/primeiraVez()' scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "xctest-render"
+      }
+    },
+    {
       "componente": "app-android",
       "nome": "e2e",
       "pasta": "codigo/e2e-mobile",

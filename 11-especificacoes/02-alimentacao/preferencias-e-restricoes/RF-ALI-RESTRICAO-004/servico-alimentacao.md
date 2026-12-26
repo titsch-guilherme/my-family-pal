@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RESTRICAO-004-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RESTRICAO-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 614abfbff8c8cfaa
-atualizado: 2026-12-24
+base: 311781b6f2e11d54
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RESTRICAO-004 · servico-alimentacao — Cardápio respeita as restrições de quem come
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Troca manual de receita` | `d0bc066e5b2038b2` |
 | RN | `RN-ALI-RESTRICAO-004` | `a3ac75127e827f05` |
 | RN | `RN-ALI-RESTRICAO-005` | `cab1be7c239b0a6e` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |
+| 2026-12-25 | status a atualizar → implementada |  |

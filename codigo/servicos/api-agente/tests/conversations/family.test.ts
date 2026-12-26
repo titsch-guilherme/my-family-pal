@@ -140,6 +140,20 @@ describe('invites by the conversation, with the real services', () => {
     expect(conversation.messages[1].parts.slice(1)).toMatchObject(names.flatMap((name) => [{ type: 'result_card', title: `Convidar alguém: ${name}` }, shareButton(invites.find(({ invitedName }) => invitedName === name)?.inviteId)]));
     await expectNoLink(world, conversationOf(events));
   });
+
+  it('the longest list fits in the message: every invite shows, and only the last buttons are left out', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const names = Array.from('ABCDEFGHIJKLMNOPQRST', (letter) => `Pessoa ${letter}`);
+    world.model.add({ calls: names.map((invitedName) => ['create_invite', { invitedName }] as const) });
+    const { events } = await world.send('convida todo mundo', guilherme);
+    expect(await world.touch(cardOf(events).pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    const conversation = await world.read(conversationOf(events), guilherme);
+    expect(contractErrors('GetConversation', conversation)).toEqual([]);
+    const types = conversation.messages[1].parts.map(({ type }: MessagePart) => type);
+    expect(types).toHaveLength(40);
+    expect(types.filter((type: string) => type === 'result_card')).toHaveLength(names.length);
+    expect(types.at(-1)).toBe('result_card');
+  });
 });
 
 describe('actions of the device', () => {

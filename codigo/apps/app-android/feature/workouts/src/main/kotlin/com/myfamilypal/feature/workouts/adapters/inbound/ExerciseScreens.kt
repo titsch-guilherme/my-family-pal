@@ -30,6 +30,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.ui.unit.Dp
@@ -93,6 +94,7 @@ import com.myfamilypal.core.designsystem.components.MfpMuscleMap
 import com.myfamilypal.core.designsystem.components.MfpRemovableChip
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -395,11 +397,14 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
     val deleting by viewModel.deleting.collectAsStateWithLifecycle()
     CollectHealthEffects(viewModel.effect)
     LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
+    val snackbar = remember { SnackbarHostState() }
+    val countFailed = stringResource(R.string.workouts_error)
+    LaunchedEffect(viewModel, countFailed) { viewModel.countFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(countFailed)) } }
     val ready = (state as? Load.Ready)?.value
     HealthFrame(
         title = ready?.exercise?.name.orEmpty(),
         overline = stringResource(R.string.health_overline_workouts),
-        snackbar = null,
+        snackbar = snackbar,
         actions = if (ready?.canEdit == true) ({
             MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.common_edit), viewModel::duplicateOrEdit)
             MfpIconButton(WorkoutGlyphs.Trash, stringResource(R.string.common_delete), viewModel::askDelete)

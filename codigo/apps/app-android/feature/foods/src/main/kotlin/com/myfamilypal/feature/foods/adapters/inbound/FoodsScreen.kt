@@ -1,17 +1,15 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.selection.selectableGroup
@@ -43,17 +41,20 @@ internal val CATEGORY_CHIPS = listOf("bread-and-bakery", "fruits", "dairy", "pou
 @Composable
 fun FoodsRoute(viewModel: FoodsListViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val opening by viewModel.opening.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     val navigator = LocalMfpNavigator.current
     FoodsScreen(
         state = state,
+        opening = opening,
         snackbar = snackbar,
         onText = viewModel::setText,
         onCategory = viewModel::setCategory,
         onOpen = { navigator.navigate(MfpRoute.FoodDetail(it)) },
         onCreate = { navigator.navigate(MfpRoute.FoodCreate) },
+        onBarcode = { navigator.navigate(MfpRoute.FoodBarcode) },
         onMore = viewModel::loadMore,
         onRetry = viewModel::retry,
     )
@@ -62,11 +63,13 @@ fun FoodsRoute(viewModel: FoodsListViewModel = hiltViewModel()) {
 @Composable
 internal fun FoodsScreen(
     state: Load<FoodsListViewModel.State>,
+    opening: FoodsListViewModel.Opening,
     snackbar: SnackbarHostState,
     onText: (String) -> Unit,
     onCategory: (String) -> Unit,
     onOpen: (String) -> Unit,
     onCreate: () -> Unit,
+    onBarcode: () -> Unit = {},
     onMore: () -> Unit,
     onRetry: () -> Unit,
 ) {
@@ -76,16 +79,39 @@ internal fun FoodsScreen(
     FoodsFrame(
         title = stringResource(R.string.foods_title),
         snackbar = snackbar,
+        overline = stringResource(R.string.nav_nutrition),
         back = false,
         large = true,
         gap = 16.dp,
         fab = if (canEdit && ready?.emptyFamily == false) ({ MfpFab(addLabel, onCreate) }) else null,
     ) {
         SectionNav()
-        when (state) {
-            Load.Loading -> FoodsLoading()
-            is Load.Failed -> FoodsLoadError(onRetry)
-            is Load.Ready -> ListBody(state.value, onText, onCategory, onOpen, onCreate, onMore, onRetry)
+        if (state is Load.Failed) {
+            FoodsLoadError(onRetry)
+        } else {
+            // The search and the categories are there from the first load; what the user asks meanwhile is kept.
+            SearchControls(ready?.text ?: opening.text, ready?.category ?: opening.category, categories = ready?.emptyFamily != true, onText, onCategory, onBarcode)
+            if (ready == null || ready.results is Load.Loading) FoodsLoading() else ListBody(ready, onOpen, onCreate, onBarcode, onMore, onRetry)
+        }
+    }
+}
+
+@Composable
+private fun SearchControls(text: String, category: String, categories: Boolean, onText: (String) -> Unit, onCategory: (String) -> Unit, onBarcode: () -> Unit) {
+    val placeholder = stringResource(R.string.foods_search_placeholder)
+    MfpField(label = placeholder, value = text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
+    if (categories) {
+        // RF-ALI-ALIMENTO-002: the reader from the list (prototype Alimentos; the web's `mfp-nutri-chips`).
+        FlowRow(Modifier.fillMaxWidth().chipRows()) {
+            MfpFilterChip(stringResource(R.string.add_food_scan_title), selected = false, onClick = onBarcode, icon = FoodIcons.Barcode)
+        }
+        val label = stringResource(R.string.foods_category)
+        FlowRow(
+            Modifier.fillMaxWidth().chipRows().semantics { contentDescription = label }.selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            MfpFilterChip(stringResource(R.string.foods_all), selected = category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
+            CATEGORY_CHIPS.forEach { id -> MfpFilterChip(FoodsFormat.categoryName(id), selected = category == id, onClick = { onCategory(id) }, radio = true, check = false) }
         }
     }
 }
@@ -93,39 +119,29 @@ internal fun FoodsScreen(
 @Composable
 private fun ListBody(
     s: FoodsListViewModel.State,
-    onText: (String) -> Unit,
-    onCategory: (String) -> Unit,
     onOpen: (String) -> Unit,
     onCreate: () -> Unit,
+    onBarcode: () -> Unit,
     onMore: () -> Unit,
     onRetry: () -> Unit,
 ) {
-    val placeholder = stringResource(R.string.foods_search_placeholder)
-    MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
-    if (!s.emptyFamily) {
-        val label = stringResource(R.string.foods_category)
-        FlowRow(
-            Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            MfpFilterChip(stringResource(R.string.foods_all), selected = s.category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
-            CATEGORY_CHIPS.forEach { id -> MfpFilterChip(FoodsFormat.categoryName(id), selected = s.category == id, onClick = { onCategory(id) }, radio = true, check = false) }
-        }
-    }
     when (val r = s.results) {
-        Load.Loading -> FoodsLoading()
+        Load.Loading -> Unit
         is Load.Failed -> FoodsLoadError(onRetry)
         is Load.Ready -> {
             val items = r.value.items
-            val create: (@Composable () -> Unit)? = if (s.context.canEdit) ({ MfpButton(stringResource(R.string.foods_create_food), onCreate) }) else null
+            val create: (@Composable () -> Unit)? = if (s.context.canEdit) ({ MfpButton(stringResource(R.string.foods_create_food), onCreate, Modifier.fillMaxWidth()) }) else null
             when {
                 s.emptyFamily -> MfpEmptyState(
                     title = stringResource(R.string.foods_empty_family_title),
                     body = stringResource(R.string.foods_empty_family_body),
                     icon = FoodIcons.Leaf,
                     module = MfpModule.Alimentacao,
-                    actions = create?.let { { it() } },
+                    // Prototype Alimentos `vazioFamilia`: the barcode reader is the empty state's second action, not a chip.
+                    actions = {
+                        create?.invoke()
+                        MfpButton(stringResource(R.string.add_food_scan_title), onBarcode, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                    },
                 )
                 items.isEmpty() -> MfpEmptyState(
                     title = if (s.searching) stringResource(R.string.add_food_nothing_found, s.text.trim()) else stringResource(R.string.foods_empty),
@@ -138,12 +154,12 @@ private fun ListBody(
                     val family = r.value.family
                     val base = r.value.base
                     if (family.isNotEmpty()) {
-                        GroupHeading(stringResource(R.string.foods_from_family_count, family.size.toString()))
-                        FoodStack(family, onOpen)
+                        NutriGroup(stringResource(R.string.foods_from_family_count, family.size.toString()))
+                        FoodStack(family, s.favorites, onOpen)
                     }
                     if (base.isNotEmpty()) {
-                        GroupHeading(stringResource(R.string.foods_base_catalog))
-                        FoodStack(base, onOpen)
+                        NutriGroup(stringResource(R.string.foods_base_catalog))
+                        FoodStack(base, s.favorites, onOpen)
                     }
                     if (r.value.nextCursor != null) {
                         MfpButton(stringResource(R.string.foods_load_more), onMore, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, busy = r.value.loadingMore)
@@ -155,20 +171,24 @@ private fun ListBody(
 }
 
 @Composable
-private fun FoodStack(items: List<FoodSummary>, onOpen: (String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.forEach { item -> FoodRow(item) { onOpen(item.foodId) } }
+private fun FoodStack(items: List<FoodSummary>, favorites: Set<String>, onOpen: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        items.forEach { item -> FoodRow(item, favorite = item.foodId in favorites) { onOpen(item.foodId) } }
     }
 }
 
 @Composable
-internal fun FoodRow(item: FoodSummary, onClick: () -> Unit) {
+internal fun FoodRow(item: FoodSummary, favorite: Boolean = false, onClick: () -> Unit) {
     val verified = stringResource(R.string.foods_verified)
+    val favoriteLabel = stringResource(R.string.nutrition_favorite)
     MfpFoodItem(
         name = item.name,
         meta = foodMeta(item),
         macros = foodMacros(item),
-        badges = if (item.verified) listOf(MfpFoodBadgeKind.Verified to verified) else emptyList(),
+        badges = listOfNotNull(
+            if (item.verified) MfpFoodBadgeKind.Verified to verified else null,
+            if (favorite) MfpFoodBadgeKind.Favorite to favoriteLabel else null,
+        ),
         onClick = onClick,
     )
 }
@@ -189,7 +209,7 @@ internal fun foodMacros(item: FoodSummary): List<MfpFoodMacro> {
 /** "1 unidade · 40 g · 120 kcal", or "100 g · 61 kcal" without a measure. */
 @Composable
 internal fun foodMeta(item: FoodSummary): String {
-    val total = FoodsFormat.amount(item.baseAmount, FoodsFormat.unit(item.liquid))
+    val total = FoodsFormat.amount(LocalContext.current.resources, item.baseAmount, item.liquid)
     val kcal = FoodsFormat.num(item.perDefault.kcal, 0)
     val measure = item.defaultMeasure ?: return "$total · $kcal kcal"
     val line = stringResource(R.string.foods_measure_line, FoodsFormat.num(item.defaultQuantity ?: 1.0, 2), FoodsFormat.defaultMeasureName(measure))

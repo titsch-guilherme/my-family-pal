@@ -52,6 +52,8 @@ export interface FoodsGateway {
   getMemberMacroTargets(familyId: string, memberId: string, includeHistory: boolean, call?: Call): Promise<MemberTargets>;
   setMemberMacroTargets(familyId: string, memberId: string, targets: TargetsInput): Promise<void>;
   deleteMemberMacroTargets(familyId: string, memberId: string): Promise<void>;
+  /** CMD-SetDailyFood (RF-ALI-MACRO-013): sets how much of the food the member eats every day; `null` takes it off the list. */
+  setDailyFood(familyId: string, memberId: string, foodId: string, amount: { readonly measureId: string; readonly quantity: number } | null): Promise<void>;
   /** QRY-CalculateSuggestedMacroTargets (RF-ALI-MACRO-010): an adult's suggestion; never a dependent's. */
   calculateSuggestedMacroTargets(familyId: string, memberId: string, params: SuggestionParams, call?: Call): Promise<Suggestion>;
   /** Saved name of the member's active weight goal, from the health area's goal query (QRY-ListGoals); null without one. */

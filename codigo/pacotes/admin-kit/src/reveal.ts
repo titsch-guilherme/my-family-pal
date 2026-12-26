@@ -33,9 +33,9 @@ export const whileRevealed = <TBody extends { readonly familyId: string }>({ rev
     return memberId;
   };
   return {
-    async preview(body, session) {
+    async preview(body, session, caller) {
       const memberId = await assertRevealed(body, session);
-      const effect = await command.preview(body, session);
+      const effect = await command.preview(body, session, caller);
       return memberId === undefined ? effect : { ...effect, target: { type: 'member', id: memberId } };
     },
     async execute(body, session, call) {

@@ -1,30 +1,21 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "df7aa76b7",
-  "data": "2026-12-24T17:40:28",
-  "pronto": false,
-  "bloqueios": 27,
+  "sha": "84a3a3c0c",
+  "data": "2026-12-25T19:02:49",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: identidade-e-familia/PerfilAdulto × RF-IDF-MEMBRO-012; identidade-e-familia/01-entrada × RF-IDF-AUTH-006; identidade-e-familia/02-adicionar-membro-e-convidar × RF-IDF-MEMBRO-003",
-        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-DADOS-EXEMPLO"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "66 de 66 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "Convite [estado] desenha o mesmo que `vazio`: o protótipo não trata esse estado? (1×, ex.: adulto@compact)",
-        "CriarFamilia [estado] desenha o mesmo que `padrao`: o protótipo não trata esse estado? (1×, ex.: vazio@compact)",
-        "FamiliaAdaptativa [estado] desenha o mesmo que `nenhum`: o protótipo não trata esse estado? (1×, ex.: &pane=detail@compact)",
-        "Login [estado] desenha o mesmo que `primeiro`: o protótipo não trata esse estado? (1×, ex.: comFamilia@compact)",
-        "LoginComSenha [estado] desenha o mesmo que `padrao`: o protótipo não trata esse estado? (3×, ex.: preenchido@compact, senhaVisivel@compact)"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "644 renderizações em 21 telas"
     },
@@ -33,21 +24,16 @@
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "Login [parcial] `mfp-spinner`: largura/posição/fonte (0, 14, 16) → (1, 14, 16) (vigésimos da tela, px) em Login: carregando@expanded; continua como era em CriarFamilia: criando@expanded",
-        "Login [tamanho] mudou só em expanded (1 estado(s): carregando); compact, medium, large iguais à base",
         "Dependente [irmao] em expanded, large a tela `semConta` segue FamiliaAdaptativa `lia` (roteiro, item `dependente`), que não mostra: \"Metas de macros, cardápio, treinos, objetivos e registros de\"; \"são editados por você, sem precisar de conta. Com uma conta \"; \"também pode alterar as próprias metas, objetivos e treinos.\"; \"(opcional)\"; \"Sem conta\"; \"Se Lia tiver uma conta Google, compartilhe um convite de vín\"",
         "MembroPendente [irmao] em expanded, large a tela `expirado` segue FamiliaAdaptativa `ana` (roteiro, item `pendente-expirado`), que não mostra: \"O link não funciona mais. Gere um novo convite para\"; \"; não precisa cadastrar de novo.\"; \"Convite\"; \"Link\"; \"enviado no convite (por segurança, não fica guardado)\"; \"verá\" (+2)",
         "MembroPendente [irmao] em expanded, large a tela `valido` segue FamiliaAdaptativa `pedro` (roteiro, item `pendente-valido`), que não mostra: \"Convite\"; \"verá\"; \"“Você aparecerá como\"; \"Envia o mesmo link de novo. A validade não muda.\""
       ],
-      "resumo": "640 células em 21 telas"
+      "resumo": "644 células em 21 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [
-        "10 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
-        "2 texto(s) de cenário fora do catálogo, ex.: RF-IDF-SOBRE-004: \"Apache-2.0\" não está no catálogo de textos (pt-BR)"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-IDF-FAMILIA-001: \"Recebeu um convite? Abra o link que a pessoa enviou.\" não aparece em nenhum protótipo do módulo (telas do RF: CriarFamilia)",
         "RF-IDF-FAMILIA-001: \"Adicionar membros\" não aparece em nenhum protótipo do módulo (telas do RF: CriarFamilia)",
@@ -61,40 +47,20 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [
-        "135 de 214 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-IDF-AUTH-003 C01 \"Login bem-sucedido\"; RF-IDF-AUTH-003 C02 \"Mesma conta em outro dispositivo\"; RF-IDF-AUTH-005 C01 \"Usuário que já participa de uma família\"",
-        "104 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: AceitarConvite `carregando`, AceitarConvite `validoComSenha`, AceitarConvite `outraFamilia`, AceitarConvite `trocarConfirmar`, AceitarConvite `trocarUnicoAdulto`, AceitarConvite `saidaBloqueada`",
-        "RF-IDF-AUTH-002: sem item no roteiro para a tela LoginComSenha em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-AUTH-002: sem item no roteiro para a tela LoginComSenha em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-AUTH-005: sem item no roteiro para a tela LoginComSenha em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-AUTH-005: sem item no roteiro para a tela LoginComSenha em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-AUTH-005: sem item no roteiro para a tela LoginComSenha em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-AUTH-007: sem item no roteiro para a tela LoginComSenha em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-AUTH-007: sem item no roteiro para a tela LoginComSenha em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-MEMBRO-011: sem item no roteiro para a tela InicioDependente em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SENHA-001: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
-        "RF-IDF-SENHA-003: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
-        "RF-IDF-SENHA-004: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
-        "RF-IDF-SENHA-006: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
-        "RF-IDF-SENHA-009: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
-        "RF-IDF-TESTE-002: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
-        "… e mais 62 tela(s) × plataforma sem item no roteiro"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-IDF-AUTH-012: cita regras ou requisitos de BKO (telas: ContaBloqueada); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IDF-SOBRE-003: cita regras ou requisitos de LND (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IDF-SOBRE-005: cita regras ou requisitos de ALI (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "79 de 214 cenários ligados a um estado"
+      "resumo": "216 de 216 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [
-        "não existe 01-requisitos-funcionais/_artefatos/dados-de-exemplo/01-identidade-e-familia.json"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "0 de 9 consultas com resposta de exemplo"
+      "resumo": "9 de 9 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",

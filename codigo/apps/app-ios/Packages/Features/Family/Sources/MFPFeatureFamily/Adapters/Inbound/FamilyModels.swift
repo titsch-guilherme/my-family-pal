@@ -189,7 +189,8 @@ struct FamilySnapshot: Codable, Sendable {
 @MainActor
 public final class FamilyDataEnvironment {
     let connectivity: any ConnectivityMonitor
-    let cache: any CacheStore
+    /// Public: the app hands the same store, erased on sign-out, to the other modules (the menu keeps the shopping list there).
+    public let cache: any CacheStore
     let now: () -> Date
     private static let key = "family.snapshot.v1"
 
@@ -302,11 +303,11 @@ public class FamilyActionModel {
     /// `loadFamily`, asked again with the settle waits while the context still lacks the family created on this
     /// device. If it never shows, the load fails (the screen offers to try again) instead of answering "no family",
     /// which sends the person to "Criar sua família".
-    func loadFamilyOnceProjected() async throws -> FamilyData? {
-        var data = try await useCases.loadFamily()
+    func loadFamilyOnceProjected(opening: (@MainActor (FamilyOpening) -> Void)? = nil) async throws -> FamilyData? {
+        var data = try await useCases.loadFamily(opening: opening)
         for delay in settleDelays where data == nil && flash.hasJustCreatedFamily() {
             await settleSleep(delay)
-            data = try await useCases.loadFamily()
+            data = try await useCases.loadFamily(opening: opening)
         }
         if data != nil { flash.familyRead() } else if flash.hasJustCreatedFamily() { throw FamilyError(.notFound, "family-not-projected") }
         return data
@@ -317,9 +318,11 @@ public class FamilyActionModel {
     /// one could bring back the old projection and undo it).
     /// `confirmed`: what the screen shows once the read has the command's own effect. Without it any change ends the
     /// reloads, the late effect of an earlier command included.
+    /// `endsAccount`: the command ended the account, so nothing is read again: a slow answer would hold the person on
+    /// the screen of an account that no longer exists (DIV-553).
     func act<V: Sendable>(
         _ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }, optimistic: (() -> Void)? = nil,
-        confirmed: (@MainActor @Sendable (V) -> Bool)? = nil
+        confirmed: (@MainActor @Sendable (V) -> Bool)? = nil, endsAccount: Bool = false
     ) async -> V? {
         guard !busy, requireOnline() else { return nil }
         busy = true
@@ -328,6 +331,7 @@ public class FamilyActionModel {
         do {
             let versionedBefore = await useCases.gateway.versionedCommands()
             let value = try await block()
+            if endsAccount { return value }
             if await useCases.gateway.versionedCommands() > versionedBefore {
                 // ADR-0078: the command said which versions it wrote, and the gateway's reads wait for them. One read
                 // is exact, whatever else changed meanwhile; nothing is guessed by time.
@@ -380,6 +384,16 @@ public final class FamilyListModel: FamilyActionModel {
     public private(set) var state: Load<FamilyData> = .loading {
         didSet { if let data = state.value { publishBadge(data) } }
     }
+    /// The header and the action of the first load, known before the members (DadosEConexao · primeiraVez).
+    private(set) var opening: FamilyOpening?
+    /// What the TopBar and the dock show: the loaded family, or the one just known while the members load.
+    var header: FamilyOpening? {
+        switch state {
+        case .ready(let data): FamilyOpening(viewer: data.viewer, family: data.family)
+        case .loading: opening
+        case .failed: nil
+        }
+    }
     /// Conta sem família: a tela leva a "Criar sua família".
     public private(set) var noFamily = false
 
@@ -402,7 +416,7 @@ public final class FamilyListModel: FamilyActionModel {
 
     override public func refresh() async {
         do {
-            if let loaded = try await loadFamilyOnceProjected() {
+            if let loaded = try await loadFamilyOnceProjected(opening: { [weak self] in self?.opening = $0 }) {
                 let shown = flash.withoutRemoved(loaded.members)
                 let listed = shown.hiding
                     ? FamilyData(context: loaded.context, viewer: loaded.viewer, family: loaded.family, members: shown.members, invites: loaded.invites)
@@ -429,14 +443,18 @@ public final class FamilyListModel: FamilyActionModel {
     }
 
     public func rename(_ name: String) async -> Bool {
-        guard let id = state.value?.viewer.familyId else { return false }
+        // From the header: the pencil is there before the members (DadosEConexao · primeiraVez).
+        guard let id = header?.viewer.familyId else { return false }
         // RF-IDF-FAMILIA-003: the new name shows at once, even while the projection still holds the old one
         // (E2E journey 02 against dev, 2026-12-13).
         return await act({ try await useCases.renameFamily(id, name: name) }, optimistic: { [self] in
-            guard let now = state.value else { return }
             let change = FamilyFlash.Change.familyName(FamilyRules.normalizeName(name))
             flash.changed(change)
-            state = .ready(change.applied(to: now))
+            if let now = state.value {
+                state = .ready(change.applied(to: now))
+            } else if let known = opening {
+                opening = FamilyOpening(viewer: known.viewer, family: change.applied(to: known.family))
+            }
         }) != nil
     }
 }
@@ -571,7 +589,7 @@ public final class MemberModel: FamilyActionModel {
             guard error.code == FamilyError.reauthenticationRequired else { return false }
             needsReauth = true
             return true
-        }) != nil
+        }, endsAccount: true) != nil
         if ok { await session.signOut() }
     }
 
@@ -840,7 +858,7 @@ public final class InviteModel: FamilyActionModel {
     }
 
     override public func refresh() async {
-        guard let preview = try? await useCases.gateway.getInvitePreview(token) else { state = .networkError; return }
+        guard let preview = try? await useCases.invitePreview(token) else { state = .networkError; return }
         guard case let .valid(type, familyName, _, _) = preview else { state = .unavailable; return }
         guard await session.currentSession() != nil else { state = .signedOut(preview); return }
         let context: MyContext?

@@ -52,6 +52,7 @@ export interface CreateCompositeFoodBody {
   readonly name: string;
   readonly category?: string;
   readonly servingName: string;
+  readonly servings?: number;
   readonly ingredients: ReadonlyArray<IngredientInput>;
   readonly menuMeals?: ReadonlyArray<Meal>;
   /** Language of the names of base ingredients (DEC-347). */

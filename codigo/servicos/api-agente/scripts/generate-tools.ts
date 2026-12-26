@@ -178,14 +178,9 @@ const NARROWED: Readonly<Record<string, object>> = {
     description: FOOD_VALUES,
   },
 };
-/**
- * Hidden inside of a list. `flexible`: the card of a changed recipe has no approved text to say it (RF-ALI-RECEITA-012).
- * The service keeps the mark of an ingredient sent without it (DEC-1700).
- */
-const HIDDEN_INSIDE = new Set(['flexible']);
 /** A category inside of an option: the contract only mentions the catalog. */
 const withinLists = (schema: object): object =>
-  JSON.parse(JSON.stringify(schema), (key, value) => (HIDDEN_INSIDE.has(key) ? undefined : key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
+  JSON.parse(JSON.stringify(schema), (key, value) => (key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
 const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
   CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
   GenerateWeeklyMenu: { options: { description: 'constraints: what the person asked for this week, for this time only. They leave out a category or a food, fix a recipe in a meal, or limit the preparation time. Anything else (lighter, cheaper, seasonal) cannot be applied: say so, and offer these.' } },
