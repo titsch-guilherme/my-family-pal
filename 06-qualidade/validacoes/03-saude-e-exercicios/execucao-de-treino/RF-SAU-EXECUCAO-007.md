@@ -140,6 +140,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E30 | 2026-12-26 | `25a26ce54a` | Local (Vitest, nuvem) | passou | [PR 859](https://github.com/titsch-guilherme/my-family-pal/pull/859): api-agente `workout.test.ts`, 57 testes; este PR não muda o api-agente |
 | E31 | 2026-12-26 | `a4da8f76c` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840); app-ios: Core 131, Workouts 278, Goals 105, capturas do 03 95 |
 | E32 | 2026-12-26 | `46c5a4a78` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840); app-ios: Core 131, depois das correções da revisão: Workouts 280, Goals 105, capturas do 03 95 |
+| E33 | 2026-12-26 | `865d20b63` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840) com a main de 2026-12-26: Core 131, Workouts 280, Goals 105, capturas do 03 95 |
 
 ## 3. RNF verificados junto
 
