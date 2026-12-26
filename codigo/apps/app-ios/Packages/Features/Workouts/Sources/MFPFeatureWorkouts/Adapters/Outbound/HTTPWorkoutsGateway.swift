@@ -62,7 +62,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
     }
 
-    private func familyId() async throws -> String { try await viewer().familyId }
+    /// The commands and queries of a screen use the family its load read, without asking again.
+    private func known() async throws -> Viewer {
+        if let context { return context }
+        return try await viewer()
+    }
+
+    private func familyId() async throws -> String { try await known().familyId }
 
     /// `aggregateId` do `CommandAccepted`: vem sempre nos commands que criam (DEC-050); sem ele, a resposta é inválida.
     static func aggregateId(_ data: Data) throws -> String {
@@ -132,13 +138,24 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     // MARK: Quem é o membro
 
+    /// Asked again on each load of a screen: an invite moves the person to another family without leaving the account
+    /// (DIV-2101). Without network, who the person was still answers.
     public func viewer() async throws -> Viewer {
-        if let context { return context }
         let asked = account
+        do { return try await readViewer(asked) } catch let error as WorkoutsError where error.kind == .network {
+            if asked == account, let context { return context }
+            throw error
+        }
+    }
+
+    private func readViewer(_ asked: Int) async throws -> Viewer {
         let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
-        if asked == account { context = v }
+        if asked == account {
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:] }
+            context = v
+        }
         return v
     }
 
@@ -150,7 +167,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func members() async throws -> [HealthMember] {
-        let v = try await viewer()
+        let v = try await known()
         var out: [HealthMember] = []
         var next: String?
         repeat {
