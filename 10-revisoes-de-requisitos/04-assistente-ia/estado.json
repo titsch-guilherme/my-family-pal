@@ -358,14 +358,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8fe2034987155d17"
+        },
+        {
+          "rodada": "2026-12-26-r22",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "597692c9ae2f800b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r18",
-      "data": "2026-12-24",
+      "rodada": "2026-12-26-r22",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8fe2034987155d17"
+      "hash": "597692c9ae2f800b"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
@@ -933,14 +941,22 @@
           "hash": "532708e7e2673885",
           "hash_anterior": "bd27333b3b974af2",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados, r15, r16 e r18); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-26-r22",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "738b6395bfe88908"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r18",
-      "data": "2026-12-24",
+      "rodada": "2026-12-26-r22",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "532708e7e2673885",
+      "hash": "738b6395bfe88908",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
@@ -953,7 +969,7 @@
         "RF-IA-CONVERSA-011": "523785ceb05b4625",
         "RF-IA-CONVERSA-012": "7c92a8c1c4832f2c",
         "RF-IA-CONVERSA-013": "aa23733c5d196e0f",
-        "RF-IA-CONVERSA-014": "de9a913b4c97623f",
+        "RF-IA-CONVERSA-014": "47fb9f4af4999fd8",
         "RF-IA-CONVERSA-015": "00942e84109d05a6",
         "RF-IA-CONVERSA-016": "0f637a7e185ce132",
         "RF-IA-CONVERSA-017": "fd7f237fe5c9eb21",
@@ -2246,14 +2262,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "de9a913b4c97623f"
+        },
+        {
+          "rodada": "2026-12-26-r22",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "47fb9f4af4999fd8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-26-r22",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "de9a913b4c97623f"
+      "hash": "47fb9f4af4999fd8"
     },
     "RF:RF-IA-CONVERSA-015": {
       "tipo": "RF",
@@ -2354,14 +2378,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5be9fb7463094720"
+        },
+        {
+          "rodada": "2026-12-26-r22",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "eefe7bd7ac5e392b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r17",
-      "data": "2026-12-24",
+      "rodada": "2026-12-26-r22",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5be9fb7463094720"
+      "hash": "eefe7bd7ac5e392b"
     },
     "RF:RF-IA-PLANOS-001": {
       "tipo": "RF",
@@ -3709,14 +3741,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5d54406e390f05fe"
+        },
+        {
+          "rodada": "2026-12-26-r22",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "499c4c464cc5748d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-26-r22",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5d54406e390f05fe"
+      "hash": "499c4c464cc5748d"
     },
     "CT:RF-IA-CONVERSA-015": {
       "tipo": "CT",
@@ -5121,7 +5161,11 @@
       "rodada": "2026-12-26-r22",
       "gerada_em": "2026-12-26T14:40:46",
       "itens": 224,
-      "registrada_em": null
+      "registrada_em": "2026-12-26T14:46:26",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
