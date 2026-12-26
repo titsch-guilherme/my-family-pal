@@ -18,8 +18,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -39,8 +39,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -58,8 +58,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -77,8 +77,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -99,8 +99,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -121,8 +121,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -142,8 +142,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -163,8 +163,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -184,8 +184,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -205,8 +205,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -224,8 +224,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -243,8 +243,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -264,8 +264,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -285,8 +285,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -304,8 +304,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -323,8 +323,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -342,8 +342,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -361,8 +361,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -380,8 +380,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -399,8 +399,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -421,8 +421,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -443,8 +443,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:41",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -2445,8 +2445,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:42",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -2468,8 +2468,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:42",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -2949,8 +2949,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -2970,8 +2970,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -2991,8 +2991,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3012,8 +3012,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3034,8 +3034,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3056,8 +3056,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3077,8 +3077,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3098,8 +3098,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3118,8 +3118,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3138,8 +3138,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:17",
       "origem": "roborazzi"
     },
     {
@@ -3158,8 +3158,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3178,8 +3178,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3198,8 +3198,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3218,8 +3218,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3238,8 +3238,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3258,8 +3258,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3283,8 +3283,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3308,8 +3308,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3330,8 +3330,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3352,8 +3352,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:43",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3373,8 +3373,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3394,8 +3394,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3413,8 +3413,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3432,8 +3432,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3453,8 +3453,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3474,8 +3474,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3495,8 +3495,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3516,8 +3516,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3536,8 +3536,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3556,8 +3556,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3577,8 +3577,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
@@ -3598,8 +3598,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "69bb29941",
-      "capturado_em": "2026-12-24T20:56:44",
+      "sha": "9e77a964bb",
+      "capturado_em": "2026-12-26T00:17:18",
       "origem": "roborazzi"
     },
     {
