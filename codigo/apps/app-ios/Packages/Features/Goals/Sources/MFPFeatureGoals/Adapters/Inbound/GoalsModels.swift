@@ -211,8 +211,11 @@ public final class GoalFormModel: GoalsActionModel {
     public var performanceUnit = ""
     public var measureQuery = ""
     public var showAllMeasures = false
-    public var initialText = ""
-    public var targetText = ""
+    public var initialText = "" { didSet { if initialText != oldValue { targetRefused = false } } }
+    public var targetText = "" { didSet { if targetText != oldValue { targetRefused = false } } }
+    /// The target was refused for being equal to the starting value: the field says why until one of them changes
+    /// (RF-SAU-OBJETIVO-002 C04).
+    public private(set) var targetRefused = false
     public var deadline: Day?
     public var title = ""
     /// A pessoa mexeu no nome: o app para de sugerir.
@@ -279,16 +282,22 @@ public final class GoalFormModel: GoalsActionModel {
         switch step {
         case .type: type != nil
         case .measure: measure != nil && (type != .performance || !unit.isEmpty)
-        case .values: valuesValid
+        // A target equal to the start keeps the button on: tapping it says why it is refused.
+        case .values: valuesValid || (targetEqualsInitial && othersValid)
         }
     }
 
     public var targetEqualsInitial: Bool { initialValue != nil && initialValue == targetValue }
 
-    public var valuesValid: Bool {
-        GoalRules.isValidValue(initialValue) && GoalRules.isValidValue(targetValue) && !targetEqualsInitial
+    /// The deadline has to be after today: the field says so as soon as it is chosen.
+    public var deadlinePast: Bool { deadline.map { d in data.map { d <= $0.today } ?? false } ?? false }
+
+    public var valuesValid: Bool { othersValid && !targetEqualsInitial }
+
+    private var othersValid: Bool {
+        GoalRules.isValidValue(initialValue) && GoalRules.isValidValue(targetValue)
             && !GoalRules.normalize(title).isEmpty && GoalRules.normalize(title).count <= GoalRules.titleMaxLength
-            && (deadline.map { d in data.map { d > $0.today } ?? true } ?? true)
+            && !deadlinePast
     }
 
     public func next() {
@@ -323,6 +332,7 @@ public final class GoalFormModel: GoalsActionModel {
     public var needsHealthNotice: Bool { data?.member.kind == .dependent && !healthNoticeAccepted }
 
     public func save() async -> Bool {
+        if targetEqualsInitial { targetRefused = true; return false }
         if let g = editing {
             let change = GoalChange(targetValue: targetValue != g.targetValue ? targetValue : nil,
                                     deadline: deadline != g.deadline ? .some(deadline) : nil,
@@ -475,10 +485,13 @@ public final class AssessmentModel: GoalsActionModel {
 
     public var step: Step = .chooseProtocol
     /// Id do protocolo do catálogo ou `free`.
-    public var choice: String?
+    public var choice: String? { didSet { if choice != oldValue { required = [] } } }
     /// Medidas escolhidas na avaliação livre.
     public var freeMeasures: [String] = []
-    public var texts: [String: String] = [:]
+    public var texts: [String: String] = [:] { didSet { if texts != oldValue { required = [] } } }
+    /// Measures of the protocol found blank when saving: marked as required, with "Salvar como avaliação livre" offered,
+    /// until something changes (RF-SAU-PROGRESSO-007 C04).
+    public private(set) var required: Set<String> = []
     public var date: Day = Day(2000, 1, 1)
     /// "Before calculating" step: sex and date of birth, filled from the health profile (C03) or entered (C02).
     public var sex: Sex?
@@ -499,7 +512,7 @@ public final class AssessmentModel: GoalsActionModel {
     public var catalog: MeasureCatalog { useCases.catalog }
 
     /// Protocolos oferecidos: 3 dobras do sexo do perfil (ou o masculino), 7 dobras e circunferências; dependente
-    /// não tem as de dobras com estimativa, mas pode registrar as medidas.
+    /// registra as mesmas medidas, sem a estimativa (RF-SAU-PROGRESSO-008 C04).
     public var protocolId: String? {
         guard let c = choice, c != Self.free else { return nil }
         if c == MeasureCatalog.jp3Male || c == MeasureCatalog.jp3Female {
@@ -575,6 +588,14 @@ public final class AssessmentModel: GoalsActionModel {
     public func saveAsFree() {
         freeMeasures = measureIds.filter { values[$0] != nil }
         choice = Self.free
+    }
+
+    /// "Salvar avaliação": marks the blank measures of the protocol, or goes on. True when it is time to confirm.
+    public func requestSave() -> Bool {
+        guard onlyMissing else { return proceed() }
+        required = Set(issues.compactMap { if case .missing(let id) = $0 { id } else { nil } })
+        showMore = true  // a required measure never stays behind "Mais N medidas"
+        return false
     }
 
     /// Salvar a partir das medidas: pede sexo e idade antes, se faltar.
