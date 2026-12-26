@@ -245,6 +245,8 @@ public final class TrainingModel {
     /// leitura não alcança, a tela mostra o que foi salvo e relê em 1, 2 e 4 s (o recuo por tempo do ADR-0078, item 5).
     private var written: [String: (workout: Workout, at: Date)] = [:]
     private static let writtenWindow: TimeInterval = 15
+    /// The same for the order of the days: `plan` is shown while the reading side still answers `before`.
+    private var writtenPlan: (before: WorkoutPlan, plan: WorkoutPlan, at: Date)?
     private var catchingUp = false
 
     /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
@@ -263,6 +265,12 @@ public final class TrainingModel {
             guard let read = fetched.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
             if Self.same(read, entry.workout) { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
+        if let w = writtenPlan {
+            if fetched.plan == w.before, useCases.now.timeIntervalSince(w.at) <= Self.writtenWindow {
+                d = d.reordered(w.plan)
+                behind = true
+            } else { writtenPlan = nil }
+        }
         return (d, behind)
     }
 
@@ -272,7 +280,7 @@ public final class TrainingModel {
         Task { [weak self] in
             for wait in [1_000, 2_000, 4_000] {
                 try? await Task.sleep(for: .milliseconds(wait))
-                guard let self, !self.written.isEmpty else { break }
+                guard let self, !self.written.isEmpty || self.writtenPlan != nil else { break }
                 await self.refresh(catchingUp: true)
             }
             self?.catchingUp = false
@@ -540,6 +548,26 @@ public final class TrainingModel {
     }
 
     public func addToPlan(_ workoutId: String) async { await append(.workout(workoutId)) }
+    /// A day of the cycle dragged, or moved by its accessibility actions, to another position (RF-SAU-TREINO-010 C07). The list
+    /// changes at once, and the day that was open goes with its workout.
+    public func moveDay(from: Int, to: Int) async {
+        guard let d = data, let plan = d.plan, plan.isCycle, !busy else { return }
+        let moved = PlanRules.movingDay(from, to: to, in: plan)
+        guard moved != plan else { return }
+        let opened = openedDay
+        openedDay = opened.map { $0 < d.days.count ? PlanRules.position($0, movingDay: from, to: to) : $0 }
+        state = .ready(d.reordered(moved))
+        let ok = await act {
+            try await useCases.savePlan(moved, member: d.member, viewer: d.viewer)
+            writtenPlan = (plan, moved, useCases.now)
+        }
+        if !ok {
+            openedDay = opened
+            state = .ready(d)
+            flow.flash = .notSaved
+        }
+    }
+
     /// "Adicionar folga" no fim do ciclo.
     public func addRest() async { await append(.rest) }
     private func append(_ slot: CycleSlot) async {

@@ -19,6 +19,8 @@ public struct TrainingView: View {
     @State private var planTried = false
     /// Arrastar os exercícios do dia (RF-SAU-TREINO-012 C01).
     @State private var order = DragOrder()
+    /// The days of the cycle being dragged (RF-SAU-TREINO-010 C07).
+    @State private var dayOrder = DragOrder()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: TrainingModel, sectionNav: AnyView, editing: String? = nil, draftPlanName: String = "", onBack: @escaping () -> Void = {},
@@ -168,7 +170,7 @@ public struct TrainingView: View {
         Binding(get: { model.sheet == .createPlan }, set: { if !$0 { model.sheet = nil } })
     }
 
-    private var createPlanDialog: some View {
+    var createPlanDialog: some View {
         MfpDialog(T.workoutsCreateWorkoutPlan, actions: [
             MfpDialogAction(T.commonCancel) { model.sheet = nil },
             MfpDialogAction(T.commonSave, variant: .primary) {
@@ -180,27 +182,7 @@ public struct TrainingView: View {
                 MfpField(T.commonName, text: $planName, error: planTried && !NewWorkouts.validName(planName) ? T.commonNameInvalid : nil)
                 VStack(alignment: .leading, spacing: MfpSpace.s2) {
                     Text(T.workoutsWorkoutPlanModel).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textPrimary)
-                    HStack(spacing: 2) {
-                        ForEach([false, true], id: \.self) { w in
-                            let on = planWeekly == w
-                            Button { planWeekly = w } label: {
-                                Text(w ? T.workoutsPlanByWeekday : T.workoutsWorkoutPlanByStructure)
-                                    .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
-                                    .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
-                                    .lineLimit(1).minimumScaleFactor(0.8)
-                                    .frame(maxWidth: .infinity, minHeight: 40)
-                                    .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
-                                    .contentShape(.capsule)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
-                        }
-                    }
-                    .padding(4)
-                    .background(MfpColor.bgSubtle, in: .capsule)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityLabel(T.workoutsWorkoutPlanModel)
-                    HealthHint(planWeekly ? T.workoutsModelWeeklyHelp : T.workoutsModelCycleHelp)
+                    PlanModelChoice(weekly: $planWeekly)
                 }
             }
         }
@@ -214,7 +196,7 @@ public struct TrainingView: View {
         }, set: { if !$0 { model.sheet = nil } })
     }
 
-    @ViewBuilder private var planDialog: some View {
+    @ViewBuilder var planDialog: some View {
         let cancel = MfpDialogAction(T.commonCancel) { model.sheet = nil }
         switch model.sheet {
         case .removeFromPlan(let position)?:
@@ -410,7 +392,7 @@ public struct TrainingView: View {
                 Text(T.workoutsPlanHint).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.45, size: 14)
             }
-            VStack(spacing: 10) { ForEach(d.days) { day in dayRow(day, d) } }
+            dayList(d)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(T.workoutsPlanDays)
             HStack(spacing: MfpSpace.s2) {
@@ -468,6 +450,35 @@ public struct TrainingView: View {
         .frame(width: 56, height: 56)
         .background(rest ? MfpColor.bgSubtle : MfpColor.moduleSaudeBg, in: .rect(cornerRadius: MfpRadius.md))
         .accessibilityHidden(true)
+    }
+
+    /// The days of the plan. "Arraste para mudar a ordem" (RF-SAU-TREINO-010 C07): by the handle, by touch and hold, or by the
+    /// accessibility actions; a week keeps its weekdays.
+    private func dayList(_ d: TrainingOverview) -> some View {
+        let count = d.days.count
+        let movable = d.plan?.isCycle == true && count > 1
+        let move: (Int, Int) -> Void = { from, to in Task { await model.moveDay(from: from, to: to) } }
+        return VStack(spacing: 10) {
+            ForEach(dayOrder.preview(count), id: \.self) { i in
+                let lifted = dayOrder.isDragging(i)
+                ZStack {
+                    dayRow(d.days[i], d).opacity(lifted ? 0 : 1)
+                    if lifted { Color.clear.dropSlot().overlay { dayRow(d.days[i], d).liftedRow() }.allowsHitTesting(false) }
+                }
+                .zIndex(lifted ? 1 : 0)
+                .modifier(DragItemModifier(order: dayOrder, index: i, count: count, enabled: movable, onMove: move))
+                .overlay(alignment: .leading) {
+                    // Outside the row, so the gesture goes on when the row is lifted.
+                    if movable { Color.clear.frame(width: 36).contentShape(.rect).dragHandle(dayOrder, index: i, count: count, onMove: move).accessibilityHidden(true) }
+                }
+                .accessibilityActions {
+                    if movable, i > 0 { Button(T.workoutsMoveUp) { move(i, i - 1) } }
+                    if movable, i < count - 1 { Button(T.workoutsMoveDown) { move(i, i + 1) } }
+                }
+            }
+        }
+        .coordinateSpace(.named(DragOrder.space))
+        .animation(.easeOut(duration: 0.15), value: dayOrder.preview(count))
     }
 
     private func dayRow(_ day: PlanDay, _ d: TrainingOverview) -> some View {
@@ -824,7 +835,7 @@ public struct TrainingView: View {
 
     @State private var copyTarget: String?
 
-    private var copyDialog: some View {
+    var copyDialog: some View {
         let targets = model.copyTargets
         let workout = model.sheet == .copyWorkout ? model.selectedDay?.workout : nil
         return MfpDialog(T.workoutsCopyTitle(workout?.name ?? model.data?.plan?.name ?? ""), actions: [
@@ -1012,6 +1023,37 @@ private struct SetTargetField: View {
             .accessibilityLabel(label)
             .mfpKeptInView(focused)
             .mfpAdvances($focused, numeric: true)
+    }
+}
+
+/// "Por estrutura" or "Por dia da semana", and the line that explains the chosen one (RF-SAU-TREINO-010 C09).
+struct PlanModelChoice: View {
+    @Binding var weekly: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            HStack(spacing: 2) {
+                ForEach([false, true], id: \.self) { w in
+                    let on = weekly == w
+                    Button { weekly = w } label: {
+                        Text(w ? T.workoutsPlanByWeekday : T.workoutsWorkoutPlanByStructure)
+                            .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
+                            .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                            .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
+                            .contentShape(.capsule)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                }
+            }
+            .padding(4)
+            .background(MfpColor.bgSubtle, in: .capsule)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(T.workoutsWorkoutPlanModel)
+            HealthHint(weekly ? T.workoutsModelWeeklyHelp : T.workoutsModelCycleHelp)
+        }
     }
 }
 

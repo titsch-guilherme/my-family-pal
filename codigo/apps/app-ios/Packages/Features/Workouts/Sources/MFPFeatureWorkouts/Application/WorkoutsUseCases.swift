@@ -38,6 +38,23 @@ public struct TrainingOverview: Sendable, Equatable {
     /// O dia do plano ou o treino solto na posição.
     public func day(at position: Int) -> PlanDay? { days.first { $0.position == position } ?? looseDays.first { $0.position == position } }
 
+    /// The days of a plan by structure, with the next one and the suggested rests (RN-SAU-TREINO-010).
+    static func cycleDays(_ plan: WorkoutPlan, workouts: [Workout]) -> [PlanDay] {
+        let n = PlanRules.next(plan.cycle, lastDone: plan.lastDonePosition)
+        return plan.cycle.enumerated().map { i, slot in
+            PlanDay(position: i, workout: slot.workoutId.flatMap { id in workouts.first { $0.id == id } }, isNext: n?.position == i,
+                    isSuggestedRest: n?.suggestedRests.contains(i) ?? false, isLast: i == plan.cycle.count - 1)
+        }
+    }
+
+    /// The same overview with the days of the cycle in the order of `plan`: what the person just did, before the reading side
+    /// of the service has it.
+    func reordered(_ plan: WorkoutPlan) -> TrainingOverview {
+        let days = Self.cycleDays(plan, workouts: workouts)
+        return TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days, workouts: workouts, others: others,
+                                next: days.first(where: \.isNext), ongoing: ongoing)
+    }
+
     /// A mesma visão com o treino trocado onde ele aparece (lista, dias do plano, soltos e próximo). Serve para mostrar o
     /// que a pessoa acabou de salvar enquanto o lado de leitura do serviço ainda devolve a versão anterior (DIV-219).
     public func replacing(_ w: Workout) -> TrainingOverview {
@@ -154,14 +171,8 @@ public struct WorkoutsUseCases: Sendable {
         var days: [PlanDay] = []
         var next: PlanDay?
         if let plan, plan.isCycle {
-            let n = PlanRules.next(plan.cycle, lastDone: plan.lastDonePosition)
-            for (i, slot) in plan.cycle.enumerated() {
-                let w = slot.workoutId.flatMap { wid in workouts.first { $0.id == wid } }
-                let day = PlanDay(position: i, workout: w, isNext: n?.position == i, isSuggestedRest: n?.suggestedRests.contains(i) ?? false,
-                                  isLast: i == plan.cycle.count - 1)
-                if day.isNext { next = day }
-                days.append(day)
-            }
+            days = TrainingOverview.cycleDays(plan, workouts: workouts)
+            next = days.first(where: \.isNext)
         }
         if let plan, case .weekly(let slots) = plan.model {
             // Semanal: segunda a domingo; o próximo é o primeiro dia com treino a partir de agora.
