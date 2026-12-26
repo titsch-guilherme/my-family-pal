@@ -170,8 +170,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E31 | 2026-12-26 | `dfdbfaac21` | Local (Vitest) | passou | https://github.com/titsch-guilherme/my-family-pal/pull/842 |
 | E32 | 2026-12-26 | `53f761217a` | Local (Vitest, nuvem) | passou | revisão do PR titsch-guilherme/my-family-pal#842, com a correção da volta ao exercício trocado (C11, C12): workouts 446 |
 | E33 | 2026-12-26 | `c8fa6e3ba` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 680](https://github.com/titsch-guilherme/my-family-pal/pull/680); app-android unit-jvm 828; 22 capturas |
-| E34 | 2026-12-26 | `ee61f12e74` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#PENDENTE: app-android unit-jvm 1048 (03); troca com séries feitas (C09 a C12), jornada 03/40 escrita e ainda não rodada |
-| E35 | 2026-12-26 | `ec6b102b8f` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#PENDENTE, com a rodada única e a `main`: app-android unit-jvm (03), 0 falhas; captura da execução ≥ 95% |
+| E34 | 2026-12-26 | `ee61f12e74` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#848: app-android unit-jvm 1048 (03); troca com séries feitas (C09 a C12), jornada 03/40 escrita e ainda não rodada |
+| E35 | 2026-12-26 | `ec6b102b8f` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#848, com a rodada única e a `main`: app-android unit-jvm (03), 0 falhas; captura da execução ≥ 95% |
 
 ## 3. RNF verificados junto
 
