@@ -82,7 +82,32 @@
       }
     }
   ],
-  "excecoes_aderencia": [],
+  "excecoes_aderencia": [
+    {
+      "arquivo": "and-painel-treino-em-andamento-compact-escuro-nativo.png",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "decisao": "DEC-2050",
+      "prototipo_hash": "0e5026bf8b371331",
+      "aderencia": 0.9305,
+      "regioes": [],
+      "dono": "thread do Início em widgets no Android, até o PR 545 entrar"
+    },
+    {
+      "arquivo": "and-painel-treino-em-andamento-compact-nativo.png",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-2050",
+      "prototipo_hash": "0e5026bf8b371331",
+      "aderencia": 0.9431,
+      "regioes": [],
+      "dono": "thread do Início em widgets no Android, até o PR 545 entrar"
+    }
+  ],
   "telas_por_plataforma": [
     {
       "tela": "Inicio",
