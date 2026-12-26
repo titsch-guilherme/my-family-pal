@@ -175,9 +175,15 @@ object Workouts {
             equipment = replacement.equipment,
             primaryMuscles = replacement.primaryMuscles,
             secondaryMuscles = replacement.secondaryMuscles,
-            sets = old.sets.map { if (sameEquipment) it else it.copy(loadKg = null) },
+            sets = old.sets.map { if (timed(old.logType) != timed(replacement.logType)) usualTarget(replacement.logType) else if (sameEquipment) it else it.copy(loadKg = null) },
         )
     }
+
+    /** Measured by its seconds, not by repetitions. */
+    private fun timed(logType: LogType) = logType == LogType.Duration || logType == LogType.DistanceDuration
+
+    /** The target of a set that has none in the measure of its exercise: 60 s or 12 repetitions (DIV-1584). */
+    private fun usualTarget(logType: LogType) = if (timed(logType)) SetTarget(durationSeconds = 60) else SetTarget(reps = 12)
 
     /** A new exercise of the workout: three sets of 12 (or 60 s), no load, the default rest (RF-SAU-TREINO-015). */
     fun newExercise(id: String, exercise: Exercise): WorkoutExercise = WorkoutExercise(
@@ -188,7 +194,7 @@ object Workouts {
         equipment = exercise.equipment,
         primaryMuscles = exercise.primaryMuscles,
         secondaryMuscles = exercise.secondaryMuscles,
-        sets = List(3) { if (exercise.logType == LogType.Duration || exercise.logType == LogType.DistanceDuration) SetTarget(durationSeconds = 60) else SetTarget(reps = 12) },
+        sets = List(3) { usualTarget(exercise.logType) },
     )
 
     /** Applies the load of [index] to the following sets ("Aplicar às séries seguintes"). */
