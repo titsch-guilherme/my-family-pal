@@ -134,6 +134,11 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     private var starting: Job? = null
     private var inFront = true
 
+    init {
+        // "Concluir série", "Pausar" or "Pular descanso" of the notification with this screen in front.
+        viewModelScope.launch { sessions.kept.collect { id -> if (inFront && ui?.session?.id == id) readKept(id, onlyChanged = true) } }
+    }
+
     val ui: SessionScreenUi? get() = (_state.value as? SessionLoad.Ready)?.ui
 
     fun load(route: MfpRoute.WorkoutSession) {
@@ -339,21 +344,28 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val id = ui?.session?.id ?: return
         if (!visible) return
         viewModelScope.launch {
-            changes.withLock {
-                val fresh = sessions.session(id) ?: return@withLock
-                val ticked = sessions.tick(fresh)
-                // The clock may have logged its set meanwhile: the fields are of the set to do now, with what was typed in it.
-                val fields = fieldsOf(ticked)
-                edit {
-                    it.copy(
-                        context = it.context.copy(session = ticked), now = sessions.clock.instant(),
-                        load = fields.first, reps = fields.second, typed = fields != valuesOf(ticked),
-                    ).let { n -> n.copy(suggestion = suggestion(n)) }
-                }
-            }
-            syncTicker()
+            readKept(id)
             followWorkout()
         }
+    }
+
+    /** Takes the session as the device keeps it; [onlyChanged] leaves the screen alone when it already shows it. */
+    private suspend fun readKept(id: String, onlyChanged: Boolean = false) {
+        changes.withLock {
+            val u = ui?.takeIf { !it.preview } ?: return@withLock
+            val fresh = sessions.session(id) ?: return@withLock
+            if (onlyChanged && fresh == u.session) return@withLock
+            val ticked = sessions.tick(fresh)
+            // The clock may have logged its set meanwhile: the fields are of the set to do now, with what was typed in it.
+            val fields = fieldsOf(ticked)
+            edit {
+                it.copy(
+                    context = it.context.copy(session = ticked), now = sessions.clock.instant(),
+                    load = fields.first, reps = fields.second, typed = fields != valuesOf(ticked),
+                ).let { n -> n.copy(suggestion = suggestion(n)) }
+            }
+        }
+        syncTicker()
     }
 
     // --------------------------------------------------------------------------------------------- logging

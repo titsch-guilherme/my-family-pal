@@ -68,7 +68,15 @@ data class OngoingSession(
     val paused: Boolean = false,
     /** The clock of a set done by time, instead of a rest (RF-SAU-EXECUCAO-016). */
     val timer: SetTimer? = null,
-)
+    /** The clock of a set still running behind the rest of another exercise: it comes back when the rest is over. */
+    val behind: OngoingSession? = null,
+) {
+    /** What the clock of the set, shown or behind the rest, belongs to. */
+    val clock: OngoingSession? get() = if (timer != null) this else behind
+
+    /** What to show at [now]: with the rest over, the clock that was behind it. */
+    fun at(now: Instant): OngoingSession = behind?.takeIf { !paused && restEndsAt?.isAfter(now) != true } ?: this
+}
 
 /**
  * The session outside the screen on Android (RN-SAU-EXECUCAO-004/-005/-013, ADR-0039): a WorkManager worker promoted to
@@ -100,7 +108,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
     }
 
     override fun restCleared() {
-        ongoing.value = ongoing.value?.copy(restEndsAt = null)
+        ongoing.value = ongoing.value?.let { it.behind ?: it.copy(restEndsAt = null) }
     }
 
     override fun paused(session: WorkoutSession) {
@@ -164,7 +172,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             val index = rest?.exerciseIndex ?: timer?.exercise ?: s.current
             val e = s.exercises.getOrNull(index)
             val set = (rest?.setIndex ?: timer?.set ?: e?.pendingSet ?: 0) + 1
-            return OngoingSession(s.memberId, s.workoutName, e?.item?.name.orEmpty(), set, e?.sets?.size ?: 0, rest?.endsAt?.takeIf { rest.paused == null }, rest?.totalSeconds ?: 0, paused = s.paused || rest?.paused != null || timer?.paused != null, timer = timer)
+            return OngoingSession(s.memberId, s.workoutName, e?.item?.name.orEmpty(), set, e?.sets?.size ?: 0, rest?.endsAt?.takeIf { rest.paused == null }, rest?.totalSeconds ?: 0, paused = s.paused || rest?.paused != null || timer?.paused != null, timer = timer, behind = if (rest != null && s.timer != null) of(s, null) else null)
         }
 
         fun soundOn(context: Context): Boolean = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SOUND, true)
@@ -380,14 +388,17 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
                     alertedFor = end
                     AndroidRestAlerts.restEnded(ctx, o)
                 }
-                val cue = o.timer?.let { SetTimers.cue(it, now) }
-                if (cue != null && cue.id != signalled) AndroidRestAlerts.timerSignal(ctx, o, cue.kind)
+                val clock = o.clock
+                val cue = clock?.timer?.let { SetTimers.cue(it, now) }
+                if (clock != null && cue != null && cue.id != signalled) AndroidRestAlerts.timerSignal(ctx, clock, cue.kind)
                 signalled = cue?.id
                 // With the execution on screen the set is logged there.
-                if (o.timer != null && !AndroidRestAlerts.inApp.value && SetTimers.read(o.timer, now).finished != null) {
+                if (clock?.timer != null && !AndroidRestAlerts.inApp.value && SetTimers.read(clock.timer, now).finished != null) {
                     val logged = sessions.value.open(o.memberId)?.let { sessions.value.tick(it) }
-                    if (logged != null && logged.timer == null) AndroidRestAlerts.timerEnded(ctx, o)
+                    if (logged != null && logged.timer == null) AndroidRestAlerts.timerEnded(ctx, clock)
                 }
+                // The rest is over, and its notice given: the clock behind it shows again.
+                AndroidRestAlerts.ongoing.compareAndSet(o, o.at(now))
                 delay(1000)
             }
         } finally {

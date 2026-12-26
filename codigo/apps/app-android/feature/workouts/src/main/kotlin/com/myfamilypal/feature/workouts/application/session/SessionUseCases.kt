@@ -40,6 +40,9 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.withContext
 
 /** Starting a session: it began, or the member already has one open (RN-SAU-EXECUCAO-001: one at a time). */
@@ -76,6 +79,13 @@ class SessionUseCases(
 
     /** Sessions saved or discarded here: nothing puts them back. */
     private val ended: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    /**
+     * The sessions changed on the device, by id: an action of the notification with the app in front changes the session
+     * under the screen, which reads it again. Only the id: the session is of whoever is signed in.
+     */
+    val kept: SharedFlow<String> get() = _kept
+    private val _kept = MutableSharedFlow<String>(extraBufferCapacity = 16, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     private fun now() = clock.instant()
     private fun today() = LocalDate.now(clock)
@@ -174,10 +184,11 @@ class SessionUseCases(
         // A tick or a notification action that arrives after the session was saved or discarded does not reopen it.
         if (session.id in ended) return next
         drafts.put(next)
+        _kept.tryEmit(next.id)
         when {
             next.timer != session.timer && next.rest == null -> alerts.timerChanged(next)
             next.paused != session.paused -> alerts.paused(next)
-            next.rest != null && next.rest != session.rest -> alerts.restStarted(next, next.rest)
+            next.rest != null && (next.rest != session.rest || next.timer != session.timer) -> alerts.restStarted(next, next.rest)
             next.rest == null && session.rest != null -> alerts.restCleared()
         }
         return next
@@ -273,6 +284,21 @@ class SessionUseCases(
     suspend fun tick(s: WorkoutSession) = update(s) {
         val end = it.timer?.let { timer -> SetTimers.read(timer, now()).finished }
         SessionRules.tick(if (end == null) it else logTimer(it, end.seconds, end.at), now())
+    }
+
+    /**
+     * The session as the device keeps it, for the summary opened with the clock of a set running: the notification may
+     * have logged the set, and a countdown that got to zero logs it here. No rest starts, and the workout lasts until
+     * the end of that set.
+     */
+    suspend fun followInSummary(s: WorkoutSession): WorkoutSession {
+        val kept = drafts.byId(s.id) ?: return s
+        val end = kept.timer?.let { SetTimers.read(it, now()).finished }
+        if (end == null && kept.rest == null && kept.restDone == null) return kept
+        return update(kept) {
+            val logged = if (end == null) it else logTimer(it, end.seconds, end.at).copy(lastActivityAt = maxOf(it.lastActivityAt, end.at))
+            logged.copy(rest = null, restDone = null)
+        }
     }
 
     private fun logTimer(s: WorkoutSession, seconds: Int, at: Instant): WorkoutSession =
