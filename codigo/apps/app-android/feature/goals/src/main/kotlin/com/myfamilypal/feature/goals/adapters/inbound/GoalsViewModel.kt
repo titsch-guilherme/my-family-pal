@@ -41,14 +41,17 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
 
     /** Creation form (RF-SAU-OBJETIVO-002), null on the list. */
     private val _create = MutableStateFlow<GoalForm?>(null)
+    private var createOnOpen = false
     val create: StateFlow<GoalForm?> = _create.asStateFlow()
 
     private var started = false
 
-    fun start(memberId: String?) {
+    /** [create]: opens on the creation of a goal of whoever is using the app, once. */
+    fun start(memberId: String?, create: Boolean = false) {
         // Back on the screen (from an assessment, a goal or another section): read again, what changed there shows here.
         if (started) return refresh()
         started = true
+        createOnOpen = create
         // RN-APP-NAV-008: the member chosen in another section of Saúde is the one shown here, and a later choice
         // there reaches this screen too.
         if (memberId != null) MfpDestinationMember.select(memberId)
@@ -67,6 +70,11 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         // way back (DIV-226).
         val s = ready()
         if (s != null && _tab.value != GoalStatus.Active && s.goalsOf(selectedMember(s).id).none { it.status != GoalStatus.Active }) _tab.value = GoalStatus.Active
+        if (s != null && createOnOpen) {
+            createOnOpen = false
+            selectMember(s.viewerId)
+            startCreate()
+        }
         val measureId = GoalFromMeasure.take() ?: return
         val form = if (measureId == WEIGHT) GoalForm(type = GoalType.BodyWeight) else GoalForm(type = GoalType.BodyMeasure, measureId = measureId)
         toValues(form)

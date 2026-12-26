@@ -103,8 +103,8 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
 
 /** Objetivos (RF-SAU-OBJETIVO-001..007): list by status, create in 3 steps, edit, actions sheet and dialogs. */
 @Composable
-fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId) { viewModel.start(memberId) }
+fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel(), create: Boolean = false) {
+    LaunchedEffect(memberId) { viewModel.start(memberId, create) }
     val snapshot by viewModel.snapshot.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectHealthEffects(viewModel.effect, snackbar)

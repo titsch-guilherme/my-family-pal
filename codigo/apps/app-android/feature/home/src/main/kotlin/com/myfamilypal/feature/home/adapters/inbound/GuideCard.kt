@@ -115,8 +115,8 @@ private fun stepRoute(id: GuideStepId, me: String): MfpRoute = when (id) {
     GuideStepId.RecipesPerMeal -> MfpRoute.Recipes()
     GuideStepId.FirstMenu -> MfpRoute.Menu
     GuideStepId.FirstMeal -> MfpRoute.Diary()
-    // Creating a workout or a goal opens from the module's own screen on Android.
+    // Creating a workout opens from the module's own screen on Android.
     GuideStepId.FirstWorkout, GuideStepId.WorkoutPlan -> MfpRoute.Workouts
-    GuideStepId.FirstGoal -> MfpRoute.Goals
+    GuideStepId.FirstGoal -> MfpRoute.GoalCreate
     GuideStepId.FirstProgress -> MfpRoute.Measurements
 }

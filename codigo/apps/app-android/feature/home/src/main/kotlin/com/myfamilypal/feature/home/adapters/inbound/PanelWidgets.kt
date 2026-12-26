@@ -525,7 +525,7 @@ fun GoalsWidget(goal: GoalWidget?, navigate: (MfpRoute) -> Unit) {
             MfpWidgetFormat.Circle,
             Modifier.testTag(PanelTags.GOALS),
             label = sentence(title, none, action),
-            onClick = { navigate(MfpRoute.Goals) },
+            onClick = { navigate(MfpRoute.GoalCreate) },
             module = MfpModule.Saude,
             empty = true,
             foot = { MfpWidgetAction(action) },

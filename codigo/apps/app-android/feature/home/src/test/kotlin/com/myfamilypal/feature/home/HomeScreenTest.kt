@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -289,7 +290,7 @@ class HomeScreenTest {
         text("Sem conexão. Tente quando estiver online").assertIsDisplayed()
     }
 
-    @Test fun `RF-INI-PAINEL-011 C01 a energia do dia abre o diário de quem está usando`() {
+    @Test fun `RF-INI-PAINEL-011 C01 e C05 a energia do dia abre o diário de quem está usando`() {
         show()
         compose.onNodeWithTag(PanelTags.ENERGY).performClick()
         assertEquals(listOf<MfpRoute>(MfpRoute.Diary("M-GUILHERME")), navigated)
@@ -306,6 +307,17 @@ class HomeScreenTest {
         show()
         val y = listOf(PanelTags.ENERGY, HomeTags.NOTICE, PanelTags.DIARY, PanelTags.MENU_TODAY, HomeTags.ASSISTANT).map { compose.onNodeWithTag(it).fetchSemanticsNode().positionInRoot.y }
         assertEquals(y.sorted(), y)
+    }
+
+    @Test fun `RF-INI-PASSOS-004 C04 cada passo leva à tela certa`() {
+        show("vazio")
+        inside("Conversar", HomeTags.STEPS).performClick()
+        inside("Adicionar", HomeTags.STEPS).performClick()
+        inside("Saúde", HomeTags.STEPS).performClick()
+        compose.waitForIdle()
+        inside("Montar", HomeTags.STEPS).performClick()
+        compose.onNodeWithContentDescription("Criar: Criar um objetivo").performClick()
+        assertEquals(listOf(MfpRoute.Assistant, MfpRoute.Family, MfpRoute.Workouts, MfpRoute.GoalCreate), navigated)
     }
 
     @Test fun `RF-INI-PASSOS-003 C01 dispensar esconde o guia`() {

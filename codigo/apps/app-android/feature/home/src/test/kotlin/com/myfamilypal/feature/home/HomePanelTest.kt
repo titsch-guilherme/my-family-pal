@@ -79,7 +79,7 @@ class HomePanelTest {
         compose.onNodeWithTag(PanelTags.CELEBRATION).assertDoesNotExist()
     }
 
-    @Test fun `RF-INI-PAINEL-001 C04 cada widget leva ao módulo dono`() {
+    @Test fun `RF-INI-PAINEL-001 C04, RF-INI-PAINEL-005 C02 e RF-INI-PAINEL-012 C05 cada widget leva ao módulo dono`() {
         show(panelOf("andamento"))
         val owners = mapOf(
             PanelTags.MENU_TODAY to MfpRoute.MenuToday,
@@ -200,7 +200,7 @@ class HomePanelTest {
         assertEquals(1, generated)
         compose.onNodeWithTag(PanelTags.DIARY).performClick()
         compose.onNodeWithTag(PanelTags.GOALS).performClick()
-        assertEquals(listOf(MfpRoute.Diary(), MfpRoute.Goals), opened)
+        assertEquals(listOf(MfpRoute.Diary(), MfpRoute.GoalCreate), opened)
     }
 
     @Test fun `RF-INI-PAINEL-004 C02 voltar ao treino em andamento`() {
