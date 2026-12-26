@@ -85,9 +85,12 @@ public final class FoodsUseCases: Sendable {
     // MARK: Diary
 
     /// The member asked for when the user may open their diary, else the user (as the web's `?member=`).
-    public func member(_ c: FoodsContext, asked: String?) -> String {
-        guard let asked, asked == c.memberId || c.members.contains(where: { $0.memberId == asked }) else { return c.memberId }
-        return asked
+    /// Without the member list it fails, and the screen offers to try again: the user's own data never shows, or changes,
+    /// in place of that member's (DIV-2123).
+    public func member(_ c: FoodsContext, asked: String?) throws -> String {
+        guard let asked, asked != c.memberId else { return c.memberId }
+        guard c.membersKnown else { throw FoodsError(.network, "members-unavailable") }
+        return c.members.contains { $0.memberId == asked } ? asked : c.memberId
     }
 
     /// Records go up to today (the service refuses later days, `future-date`).
