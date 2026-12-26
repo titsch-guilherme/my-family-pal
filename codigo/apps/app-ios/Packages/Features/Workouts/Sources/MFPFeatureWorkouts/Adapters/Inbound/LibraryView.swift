@@ -39,6 +39,7 @@ public struct LibraryView: View {
         if let item = swapItem, let s = swapping, let w = training?.data?.day(at: s.position)?.workout {
             return T.healthJoinDot(item.exercise.name(Fmt.language), w.name)
         }
+        if case .newWorkout(let draft) = model.purpose { return draft.name }
         return T.healthOverlineWorkouts
     }
 
@@ -320,8 +321,13 @@ public struct LibraryView: View {
             }
         } else if case .newWorkout = model.purpose, !model.selected.isEmpty {
             MfpActionDock {
-                MfpButton(T.exercisesAddCount(model.selected.count), large: true) {
-                    adding { await model.createWorkout(in: $0) }
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    if let failure = model.createFailure {
+                        MfpFieldMessage(failure == .placeRefused ? T.workoutsPlaceRefused : T.workoutsSaveFailed, error: true)
+                    }
+                    MfpButton(T.exercisesAddCount(model.selected.count), busy: model.savingWorkout, large: true) {
+                        Task { if let training, await model.createWorkout(in: training) { onDone() } }
+                    }
                 }
             }
         } else if case .addToSession = model.purpose, !model.selected.isEmpty {

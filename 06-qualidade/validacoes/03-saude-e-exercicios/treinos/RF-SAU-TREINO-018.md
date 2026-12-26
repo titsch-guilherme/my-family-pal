@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-TREINO-018
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, web-app]
+afeta: [servico-saude, app-ios, web-app]
 rf: RF-SAU-TREINO-018
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -79,6 +79,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Escolher um plano guardado próprio | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
 | C04 Escolher o plano guardado de outra pessoa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
 | C05 Excluir um plano guardado | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C01 Tela de planos de treino | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Arquivar o plano ativo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Escolher um plano guardado próprio | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Escolher o plano guardado de outra pessoa | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C05 Excluir um plano guardado | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C06 Dependente | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
 
 ## 2. Execuções
 
@@ -91,6 +97,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-19 | `4c6e14b5e` | Local (Vitest) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); query-side 93 testes, depois de ListWorkoutPlans ganhar as posições e os dados dos treinos livres |
 | E4 | 2026-12-24 | `610cd16ab` | Local (Vitest; capturas no Chromium) | passou | PR das sessões ordenadas por instante no web; workouts 353 testes e as capturas do Chromium das telas do RF, todas acima de 98% |
 | E5 | 2026-12-24 | `ced580eaf` | Local (Vitest) | passou | PR das sessões ordenadas por instante no web; suítes do servico-saude |
+| E6 | 2026-12-26 | `567e81c57` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 319 testes e 240 capturas da tela de treinos |
 
 ## 3. RNF verificados junto
 

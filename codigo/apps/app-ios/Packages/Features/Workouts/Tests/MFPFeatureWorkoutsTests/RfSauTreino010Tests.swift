@@ -87,7 +87,13 @@ private let cycleSizes: [(String, Int)] = [
         let switched = PlanRules.toWeekly(plan)
         #expect(!switched.plan.isCycle)
         #expect(switched.toAssign == ["w-push1", "w-pull1", "w-legs1", "w-push2", "w-pull2", "w-legs2"])
-        try await w.uc.savePlan(switched.plan, member: w.member(World.g), viewer: w.viewer())
+        // A week without any workout is refused; with one it is saved.
+        await #expect(throws: WorkoutsError(.validation)) {
+            try await w.uc.savePlan(switched.plan, member: w.member(World.g), viewer: w.viewer())
+        }
+        var assigned = switched.plan
+        assigned.model = .weekly(PlanRules.weekly([.mon: switched.toAssign[0]]))
+        try await w.uc.savePlan(assigned, member: w.member(World.g), viewer: w.viewer())
         #expect(try await w.gateway.workouts(memberId: World.g).count == 6)
     }
 }

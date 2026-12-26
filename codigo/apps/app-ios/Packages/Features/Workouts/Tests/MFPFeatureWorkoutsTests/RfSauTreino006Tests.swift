@@ -57,9 +57,17 @@ import Testing
         let w = await World(seed: .empty)
         let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
         await m.refresh()
+        // A plan needs a workout: without any, the first one is made before the plan is saved (RF-SAU-TREINO-010 C09).
         await m.createPlan(name: "  Semana nova ", weekly: true)
+        #expect(await w.gateway.planOf(World.g) == nil)
+        let draft = try #require(m.chooseExercises())
+        #expect(draft == NewWorkoutDraft(name: "Treino A", placement: .weekday(.tue), newPlan: "Semana nova"))
+        let library = LibraryModel(purpose: .newWorkout(draft), useCases: w.uc, flow: m.flow)
+        library.toggle("push-up")
+        #expect(await library.createWorkout(in: m))
         let plan = try #require(await w.gateway.planOf(World.g))
         #expect(plan.name == "Semana nova" && !plan.isCycle)
+        #expect(m.data?.day(at: 1)?.workout?.name == "Treino A")
     }
 
     @Test("[RF-SAU-TREINO-016] C04 Copiar de alguém da família")

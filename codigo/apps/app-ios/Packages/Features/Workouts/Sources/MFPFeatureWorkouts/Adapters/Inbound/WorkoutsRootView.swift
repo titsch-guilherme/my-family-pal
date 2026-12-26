@@ -15,6 +15,7 @@ public struct WorkoutsRootView: View {
     @State private var library: LibraryModel?
     @State private var exercise: ExerciseModel?
     @State private var summary: SummaryModel?
+    @State private var plans: PlansModel?
 
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
@@ -40,7 +41,12 @@ public struct WorkoutsRootView: View {
         case .library(let p): if library?.purpose != p { library = LibraryModel(purpose: p, useCases: useCases, flow: flow) }
         case .exercise(let id), .history(let id): if exercise?.exerciseId != id { exercise = ExerciseModel(exerciseId: id, useCases: useCases, flow: flow) }
         case .summary: if summary == nil { summary = SummaryModel(useCases: useCases, flow: flow) }
-        case .plan: summary = nil; Task { await training.refresh() }
+        case .plan:
+            summary = nil; plans = nil
+            // Each "Novo treino" starts without anything chosen.
+            if case .newWorkout? = library?.purpose { library = nil }
+            Task { await training.refresh() }
+        case .plans: if plans == nil { plans = PlansModel(training: training) }
         case .session: summary = nil
         case .editWorkout: break
         }
@@ -79,6 +85,8 @@ public struct WorkoutsRootView: View {
                         onDetail: { flow.push(.exercise($0)) })
         case .summary:
             if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
+        case .plans:
+            if let plans { PlansView(model: plans, onBack: { flow.pop() }) }
         case .editWorkout(let id):
             TrainingView(model: training, sectionNav: sectionNav, editing: id, onBack: { flow.pop() }, onOpenLibrary: { flow.push(.library($0)) })
         }

@@ -32,7 +32,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     var catalog: [Exercise]
     var workoutsById: [String: Workout]
     var workoutOrder: [String]
+    /// The active plan of each member.
     var plans: [String: WorkoutPlan]
+    /// The family's saved plans, with when each one was saved.
+    public private(set) var savedPlans: [(plan: WorkoutPlan, savedAt: Date)] = []
     /// Padrões de série por membro; quem não tem recebe os do app (RF-SAU-TREINO-019).
     var defaults: [String: TrainingDefaults] = [:]
     /// A leitura dos padrões falha (sem rede), e só ela.
@@ -82,6 +85,35 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         plans[memberId] = nil
         for (id, w) in workoutsById where w.memberId == memberId { workoutsById[id] = nil }
         workoutOrder.removeAll { workoutsById[$0] == nil }
+    }
+
+    /// The saved plans and free workouts of TreinosPlano · planos (RF-SAU-TREINO-018), as the web app seeds them.
+    public func seedSavedPlans() {
+        let chosen = ["barbell-bench-press", "overhead-press", "lateral-raise", "face-pull", "push-up", "bench-dip", "dumbbell-curl", "crunch"]
+        func add(_ id: String, _ memberId: String, _ name: String, _ minutes: Int, _ count: Int, last: Date? = nil) -> String {
+            let items = chosen.prefix(count).enumerated().map { i, e in Self.item(id, i, e, Self.same(3, 10)) }
+            workoutsById[id] = Workout(id: id, memberId: memberId, name: name, manualMinutes: minutes, items: items, lastSessionAt: last)
+            workoutOrder.append(id)
+            return id
+        }
+        let g = Self.guilherme, m = Self.marina
+        let strength: [CycleSlot] = [
+            .workout(add("w-f-1", g, "Supino e ombros", 55, 7)), .workout(add("w-f-2", g, "Terra e costas", 55, 6)),
+            .workout(add("w-f-3", g, "Agachamento", 55, 6)), .rest,
+            .workout(add("w-f-4", g, "Desenvolvimento", 55, 7)), .workout(add("w-f-5", g, "Braços e core", 55, 8)),
+        ]
+        savedPlans.append((WorkoutPlan(id: Self.strengthPlan, memberId: g, name: "Força em 5 dias", model: .cycle(strength)), Self.at(11, 2)))
+        savedPlans.append((WorkoutPlan(id: Self.wholeBodyPlan, memberId: m, name: "Corpo todo 3 vezes", model: .weekly(PlanRules.weekly([
+            .mon: add("w-ct-a", m, "Corpo todo A", 50, 6), .wed: add("w-ct-b", m, "Corpo todo B", 50, 6), .fri: add("w-ct-c", m, "Corpo todo C", 55, 7),
+        ]))), Self.at(9, 20)))
+        _ = add("w-mobilidade", g, "Mobilidade de quadril", 20, 5, last: Self.at(11, 29))
+        _ = add("w-bracos", g, "Braços", 45, 6)
+    }
+    public static let strengthPlan = "p-forca", wholeBodyPlan = "p-corpo-todo"
+
+    /// The active plan of the member goes to the saved ones.
+    public func archive(memberId: String) {
+        if let p = plans.removeValue(forKey: memberId) { savedPlans.append((p, Self.now)) }
     }
 
     private func check() throws { if offline { throw WorkoutsError(.network) } }
@@ -170,6 +202,25 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         return w.id
     }
 
+    @discardableResult
+    public func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String {
+        try check()
+        if var p = plans[w.memberId] {
+            switch (placement, p.model) {
+            case (nil, _): break
+            case (.cycleEnd?, .cycle(let cycle)):
+                guard cycle.count < PlanRules.maxPositions else { throw WorkoutsError(.validation, "plan-cycle-full") }
+                p.model = .cycle(cycle + [.workout(w.id)])
+            case (.weekday(let day)?, .weekly(var days)):
+                days[day] = WeeklySlot(workoutId: w.id, time: days[day]?.time)
+                p.model = .weekly(days)
+            default: throw WorkoutsError(.validation, "plan-placement-invalid")
+            }
+            plans[w.memberId] = p
+        }
+        return try await saveWorkout(w)
+    }
+
     public func deleteWorkout(id: String) async throws {
         try check()
         guard let w = workoutsById.removeValue(forKey: id) else { throw WorkoutsError(.notFound) }
@@ -186,24 +237,104 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         return defaults[memberId] ?? .app
     }
 
-    public func plan(memberId: String) async throws -> WorkoutPlan? { try check(); return plans[memberId] }
+    public func plan(memberId: String) async throws -> WorkoutPlan? {
+        try check()
+        if laggingPlanReads > 0 {
+            laggingPlanReads -= 1
+            return lagPlans[memberId]
+        }
+        return plans[memberId]
+    }
+
+    var laggingPlanReads = 0
+    var lagPlans: [String: WorkoutPlan] = [:]
+    /// The next `reads` reads of a plan answer the plans as they are now, even after a command: the reading side of the
+    /// service, late (DIV-219).
+    public func lagPlanReads(_ reads: Int) {
+        lagPlans = plans
+        laggingPlanReads = reads
+    }
     @discardableResult
     public func savePlan(_ p: WorkoutPlan) async throws -> String { try check(); plans[p.memberId] = p; return p.id }
 
     @discardableResult
+    public func createPlan(_ p: WorkoutPlan) async throws -> String {
+        try check()
+        archive(memberId: p.memberId)
+        plans[p.memberId] = p
+        return p.id
+    }
+
+    public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
+        try check()
+        guard let current = plans[p.memberId], current.id == p.id else { throw WorkoutsError(.notFound) }
+        guard let next = PlanRules.removingDay(position, from: current) else { throw WorkoutsError(.validation, WorkoutsUseCases.planNeedsAWorkout) }
+        plans[p.memberId] = next
+    }
+
+    private func summary(_ p: WorkoutPlan, _ at: Date) -> PlanSummary {
+        let days: [(Weekday?, String?)] = switch p.model {
+        case .weekly(let week): Weekday.allCases.map { ($0, week[$0]?.workoutId) }
+        case .cycle(let cycle): cycle.map { (nil, $0.workoutId) }
+        }
+        let n = days.filter { $0.1 != nil }.count
+        return PlanSummary(id: p.id, memberId: p.memberId, name: p.name, weekly: !p.isCycle, days: days.count, workouts: n, rests: days.count - n,
+                           updatedAt: at, slots: days.map { day, id in
+            let w = id.flatMap { workoutsById[$0] }
+            return PlanSlot(weekday: day, workoutName: w?.name, exerciseCount: w?.exerciseCount ?? 0)
+        })
+    }
+
+    public func plans(memberId: String) async throws -> PlanShelf {
+        let viewer = try await viewer()
+        let visible = Set(WorkoutAccess.visibleMembers(membersList, viewer: viewer).map(\.id))
+        let active = plans[memberId]
+        let inPlan = Set((active?.cycle.compactMap(\.workoutId) ?? []) + (active.map(PlanRules.weeklyWorkoutIds) ?? []))
+        return PlanShelf(active: active.map { summary($0, Self.now) },
+                         saved: savedPlans.filter { visible.contains($0.plan.memberId) }.sorted { $0.savedAt > $1.savedAt }.map { summary($0.plan, $0.savedAt) },
+                         free: workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId && !inPlan.contains($0.id) }.map(FreeWorkout.init))
+    }
+
+    public func archivePlan(id: String) async throws {
+        try check()
+        guard let p = plans.values.first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
+        archive(memberId: p.memberId)
+    }
+
+    public func choosePlan(id: String, memberId: String) async throws {
+        try check()
+        guard let i = savedPlans.firstIndex(where: { $0.plan.id == id }) else { throw WorkoutsError(.notFound) }
+        let chosen = savedPlans[i].plan
+        if chosen.memberId != memberId { try await copyPlan(id, to: memberId); return }
+        savedPlans.remove(at: i)
+        archive(memberId: memberId)
+        plans[memberId] = chosen
+    }
+
+    public func deletePlan(id: String) async throws {
+        try check()
+        guard let i = savedPlans.firstIndex(where: { $0.plan.id == id }) else { throw WorkoutsError(.notFound) }
+        savedPlans.remove(at: i)
+    }
+
+    @discardableResult
     public func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy {
         try check()
-        guard let source = plans.values.first(where: { $0.id == planId }),
+        guard let source = (plans.values + savedPlans.map(\.plan)).first(where: { $0.id == planId }),
               let target = membersList.first(where: { $0.id == memberId }) else { throw WorkoutsError(.notFound) }
         var map: [String: String] = [:]
-        for id in Set(source.cycle.compactMap(\.workoutId)) {
+        for id in Set(source.cycle.compactMap(\.workoutId) + PlanRules.weeklyWorkoutIds(source)) {
             guard let w = workoutsById[id] else { continue }
             let copy = WorkoutRules.copy(w, to: target, by: viewerId, newId: newId("w"))
             map[id] = copy.id
             try await saveWorkout(copy)
         }
-        let cycle = source.cycle.map { slot -> CycleSlot in slot.workoutId.map { .workout(map[$0] ?? $0) } ?? .rest }
-        let plan = WorkoutPlan(id: newId("p"), memberId: memberId, name: source.name, model: .cycle(cycle), createdBy: viewerId)
+        let model: PlanModel = switch source.model {
+        case .cycle(let cycle): .cycle(cycle.map { slot -> CycleSlot in slot.workoutId.map { .workout(map[$0] ?? $0) } ?? .rest })
+        case .weekly(let days): .weekly(days.mapValues { WeeklySlot(workoutId: $0.workoutId.map { map[$0] ?? $0 }, time: $0.time) })
+        }
+        let plan = WorkoutPlan(id: newId("p"), memberId: memberId, name: source.name, model: model, createdBy: viewerId)
+        archive(memberId: memberId)
         plans[memberId] = plan
         return WorkoutCopy(workoutIds: Array(map.values).sorted(), planId: plan.id)
     }

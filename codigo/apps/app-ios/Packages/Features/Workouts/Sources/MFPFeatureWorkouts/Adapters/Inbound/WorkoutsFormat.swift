@@ -123,6 +123,13 @@ enum Fmt {
     static func workouts(_ n: Int) -> String { n == 1 ? T.workoutsCountWorkoutsOne(n) : T.workoutsCountWorkouts(n) }
     static func rests(_ n: Int) -> String { n == 1 ? T.workoutsCountRestsOne(n) : T.workoutsCountRests(n) }
 
+    /// "2 de nov." and "Nov 2".
+    static func dayMonthShort(_ date: Date) -> String {
+        var f = Date.FormatStyle(date: .omitted, time: .omitted).day().month(.abbreviated).locale(locale)
+        f.timeZone = timeZone
+        return date.formatted(f)
+    }
+
     /// "há 5 dias", "ontem", "hoje".
     static func lastDone(_ date: Date?, now: Date) -> String? {
         guard let date else { return nil }
