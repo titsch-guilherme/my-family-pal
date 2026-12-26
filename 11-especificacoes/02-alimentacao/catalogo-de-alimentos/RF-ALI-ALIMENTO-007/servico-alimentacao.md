@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-007-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-007
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: 7dcacf68e8fb0cba
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-ALIMENTO-007 · servico-alimentacao — Excluir alimento próprio
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-25 | status em implementação → implementada |  |

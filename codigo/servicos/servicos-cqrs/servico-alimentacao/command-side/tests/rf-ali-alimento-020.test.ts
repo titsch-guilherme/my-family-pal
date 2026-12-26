@@ -207,7 +207,7 @@ describe('RF-ALI-ALIMENTO-017 A carga dos produtos de marca (ADR-0074)', () => {
 
   it('[RF-ALI-ALIMENTO-017] o arquivo com hash diferente do manifesto é recusado', async () => {
     const gz = gzipSync(`${JSON.stringify(at('01', 10))}\n${JSON.stringify(at('02', 10))}\n`);
-    const artifact = { version: 'v1', key: 'k', sha256: createHash('sha256').update(gz).digest('hex') };
+    const artifact = { version: 'v1', key: 'k', sha256: createHash('sha256').update(gz).digest('hex'), openCopy: true };
     const read = async (a: typeof artifact) => { const out: BrandedItem[] = []; for await (const i of brandedItems(gz, a)) out.push(i); return out; };
     expect(await read(artifact)).toHaveLength(2);
     await expect(read({ ...artifact, sha256: '0' })).rejects.toThrow('does not match the manifest');

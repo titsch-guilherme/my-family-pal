@@ -149,6 +149,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-detalhe-flexivel` | Receitas `detalheFlexivel` | compact | — |
+| `receitas-ingrediente` | Receitas `ingrediente` | compact | — |
+| `receitas-ingrediente-flexivel` | Receitas `ingredienteFlexivel` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
@@ -174,6 +182,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
 - **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, di… _(vigente; as escolhas da thread estão a revisar)_
 - **DEC-1677** (2026-12-24): **A família sem receitas chega às receitas do app pela tela vazia.** O estado `vazio` de Receitas ganha o botão "Ver receitas do app" ao lado de "Criar receita"
+- **DEC-1952** (2026-12-25): **No catálogo de receitas vazio, vale o texto do protótipo aprovado: o botão é "Criar receita".** O cenário do `RF-ALI-RECEITA-001` C03 cita "Nova receita", que nos protótipos e nos apps é o título da tela que o botão abre. A ação é a mesma, então a jornada que toca em "Criar receita" e chega a "Nova receita" cobre…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 

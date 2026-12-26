@@ -10,6 +10,8 @@ export type Source = 'base' | 'family';
 export type DataSource = 'usda' | 'open-food-facts';
 /** Id of a branded product of Open Food Facts: this and its 14-digit code (RN-ALI-ALIMENTO-022). */
 export const BRANDED_PREFIX = 'off-';
+/** The id is made of the code, in any of its lengths. */
+export const brandedIdOf = (barcode: string): string => `${BRANDED_PREFIX}${barcode.padStart(14, '0')}`;
 /** Language of the names of base items (ADR-0075 option D), as in GetExercise. */
 export type Locale = 'pt-BR' | 'en-US';
 
@@ -57,6 +59,8 @@ export const nameIn = (food: FoodValues & { readonly names?: BaseFoodView['names
 export interface Composition {
   readonly servingName: string;
   readonly servingMeasureId: string;
+  /** Absent when the ingredients make one serving (RN-ALI-ALIMENTO-023). */
+  readonly servings?: number;
   readonly ingredients: RecipeRecord['ingredients'];
   readonly partialNutrients: ReadonlyArray<string>;
 }
@@ -142,9 +146,10 @@ function nutrientsFor(per100: Readonly<Record<string, number>> | undefined, amou
   return { nutrients: Object.fromEntries(entries.map(([id, value]) => [id, round2((value * amount) / 100)])) };
 }
 
-const compositionOf = ({ servingName, servingMeasureId, ingredients, partialNutrients }: Composition, food: FoodValues) => ({
+const compositionOf = ({ servingName, servingMeasureId, servings = 1, ingredients, partialNutrients }: Composition, food: FoodValues) => ({
   servingName,
   servingAmount: food.measures.find((m) => m.measureId === servingMeasureId)!.baseAmount,
+  servings,
   ingredients: ingredientLines(ingredients),
   partialNutrients: [...partialNutrients],
 });

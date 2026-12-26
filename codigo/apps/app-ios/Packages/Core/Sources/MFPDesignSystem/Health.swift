@@ -122,7 +122,8 @@ public struct MfpSearchField: View {
     public var body: some View {
         HStack(spacing: MfpSpace.s2) {
             MfpStrokeIcon(MfpGlyph.search, size: 20).foregroundStyle(MfpColor.textSecondary)
-            TextField("", text: $text, prompt: Text(placeholder))
+            // mfp-field__input::placeholder: text-secondary, as MfpField.
+            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(MfpColor.textSecondary))
                 .font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
                 .focused($focused)
                 .submitLabel(.search)

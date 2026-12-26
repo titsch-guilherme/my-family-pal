@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-RECEITA-012-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Levar os RFs novos da alimentação ao iPhone
 rf: RF-ALI-RECEITA-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -149,6 +149,14 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-detalhe-flexivel` | Receitas `detalheFlexivel` | compact | — |
+| `receitas-ingrediente` | Receitas `ingrediente` | compact | — |
+| `receitas-ingrediente-flexivel` | Receitas `ingredienteFlexivel` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
@@ -244,7 +252,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- A marca vai em `RecipeIngredient.flexible` e volta ao serviço em todo salvamento. Antes, editar a receita no iPhone não mandava o campo.
+- A caixa "Quantidade flexível" só aparece quando o alimento tem calorias (`IngredientQuantity.canFlex`); o selo fica no detalhe da receita, e não na lista do formulário, como no web.
 <!-- manual:fim -->
 
 ## Histórico
@@ -257,3 +266,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (14214927→75b812f8); Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (95ef1fbc→786d9afb) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (75b812f8→2e1fd483); Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (786d9afb→7d2140c2); Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (3128604c→e66916f4) |
 | 2026-12-25 | base alterada | Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |
+| 2026-12-25 | status a fazer → em implementação | Levar os RFs novos da alimentação ao iPhone |

@@ -1,8 +1,12 @@
 package com.myfamilypal.feature.menu
 
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuStatus
+import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
+import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -27,6 +31,17 @@ class RfAliCardapio002Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-002) C01 Geração - o cardápio que demora a aparecer na leitura entra sozinho na tela (DIV-1176)`() {
+        val s = screens(MenuWorld(service = ::LateReads))
+        s.week(NEXT_WEEK)
+        s.click("Gerar cardápio")
+        s.click("Gerar")
+        s.absent("14 a 20 de dezembro · rascunho")
+        s.idle(ms = 1_500)
+        s.exists("14 a 20 de dezembro · rascunho")
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-002) C02 Sem permissão - o dependente não vê Gerar cardápio nem o ajuste das refeições`() {
         val s = screens(MenuWorld(FakeMenuPersona.Dependent))
         s.week(NEXT_WEEK)
@@ -47,4 +62,15 @@ class RfAliCardapio002Test : MenuScreenTest() {
         s.click("Nova receita")
         assertEquals(MfpRoute.RecipeCreate, s.world.navigator.routes.last())
     }
+}
+
+/** The service as in the cloud: the read right after generating still says the week is empty. */
+private class LateReads(private val real: MenuGateway) : MenuGateway by real {
+    private var late = false
+
+    override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
+        real.generateMenu(familyId, weekStart, replaceExisting, includeLateSnack).also { late = true }
+
+    override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate): MfpResult<WeeklyMenu?> =
+        if (late) MfpResult.Success(null).also { late = false } else real.getWeeklyMenu(familyId, weekStart)
 }

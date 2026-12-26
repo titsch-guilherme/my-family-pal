@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RECEITA-010-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Levar os RFs novos da alimentação ao iPhone
 rf: RF-ALI-RECEITA-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
 base: e0767898f873bca1
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RECEITA-010 · app-ios — Ver as receitas do app e adicionar à família
@@ -252,7 +252,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- "Do app" é um filtro da mesma lista: vale junto com os chips de refeição e com a busca digitada; "Todas" e "Favoritas" voltam às receitas da família, como no web.
+- A receita do app tem tela e modelo próprios (`AppRecipeView`, `AppRecipeModel`), só leitura. "Ver na família" abre a cópia por cima; excluir a cópia traz de volta "Adicionar à família".
+- Se outro adulto adicionou antes (`already-in-family`), a tela mostra a cópia que já existe, sem erro.
 <!-- manual:fim -->
 
 ## Histórico
@@ -262,3 +264,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/AddRecipeToFamily.v1.json` (novo); Contrato `codigo/contratos/nutrition/events/RecipeCreated.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetBaseRecipe.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/SearchBaseRecipes.v1.json` (novo); Tela `alimentacao/Receitas` (8a15d005→36806a74) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Receitas` (36806a74→e99fd27a) |
+| 2026-12-25 | status a fazer → em implementação | Levar os RFs novos da alimentação ao iPhone |

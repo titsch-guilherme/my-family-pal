@@ -18,13 +18,8 @@ const eventName = (name: string): string => {
   return typeof text === 'string' ? text : t.opsTimeline.other;
 };
 
-type NameOf = (memberId: string) => string | undefined;
-
 /** With the member it is about, when that is not who did it. */
-const titleOf = ({ name, memberId, who }: TimelineEvent, nameOf: NameOf): string => {
-  const member = memberId ? nameOf(memberId) : undefined;
-  return member && member !== who.name ? t.opsTimeline.about(eventName(name), member) : eventName(name);
-};
+const titleOf = ({ name, memberName, who }: TimelineEvent): string => (memberName && memberName !== who.name ? t.opsTimeline.about(eventName(name), memberName) : eventName(name));
 
 function Who({ who }: { readonly who: TimelineEvent['who'] }) {
   if (who.kind === 'team') return <Badge tone="info">{t.opsTimeline.team}</Badge>;
@@ -38,7 +33,6 @@ const Why = ({ reason }: { readonly reason: string | null }) => (reason ? <div c
 interface TimelineProps {
   readonly owner: TimelineOwner;
   readonly reason: Reason;
-  readonly nameOf?: NameOf;
 }
 
 /** The events of one filter, and what goes below them. */
@@ -99,7 +93,7 @@ export function TimelineTable(props: TimelineProps) {
                 <tr key={index}>
                   <td>{lastAccess(event.at, now, 'time')}</td>
                   <td>
-                    {titleOf(event, () => undefined)}
+                    {titleOf(event)}
                     <Why reason={event.reason} />
                   </td>
                   <td>
@@ -119,7 +113,7 @@ export function TimelineTable(props: TimelineProps) {
 }
 
 /** RF-BKO-VISAO-006 in the record of a family, next to its members. */
-export function TimelineList(props: TimelineProps & { readonly nameOf: NameOf }) {
+export function TimelineList(props: TimelineProps) {
   const { type, choose, events, below } = useEvents(props);
   const now = new Date();
   return (
@@ -134,7 +128,7 @@ export function TimelineList(props: TimelineProps & { readonly nameOf: NameOf })
         <ul className="admin-timeline__list mfp-text-body-sm">
           {events.map((event, index) => (
             <li key={index}>
-              {titleOf(event, props.nameOf)}
+              {titleOf(event)}
               <div className="mfp-data-table__muted">
                 {lastAccess(event.at, now, 'time')} · <Who who={event.who} />
               </div>

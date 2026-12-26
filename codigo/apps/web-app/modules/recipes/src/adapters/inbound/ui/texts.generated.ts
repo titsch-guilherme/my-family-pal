@@ -84,6 +84,10 @@ export const PT_BR = {
     viewInFamily: 'Ver na família',
     addedToFamily: 'Adicionada à família',
     viewFromApp: 'Ver receitas do app',
+    flexibleQuantity: 'Quantidade flexível',
+    flexibleQuantityHint: 'O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.',
+    flexible: 'Flexível',
+    flexibleNote: 'O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.',
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -247,6 +251,10 @@ export const EN_US: Texts = {
     viewInFamily: 'View in family',
     addedToFamily: 'Added to the family',
     viewFromApp: 'See recipes from the app',
+    flexibleQuantity: 'Flexible amount',
+    flexibleQuantityHint: "The menu can increase or decrease this ingredient to reach each person's target. The others stay as in the recipe.",
+    flexible: 'Flexible',
+    flexibleNote: "The menu adjusts the flexible ones to each person's target. These are the recipe's amounts.",
   },
   nutrition: {
     breakfast: 'Breakfast',

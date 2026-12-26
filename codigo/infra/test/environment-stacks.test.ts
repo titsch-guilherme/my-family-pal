@@ -4,11 +4,12 @@
 // authorizer, only the functions that own the writes can write a write table, and every queue and Pipe has a DLQ.
 // Needs the service bundles and the web builds, as the environment synth does.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { WILDCARD_RESOURCE_ACTIONS } from '../lib/nag.ts';
+import { assertOpenCopy } from '../lib/services/alimentacao-stack.ts';
 
 type Statement = { Effect: string; Action: string | string[]; Resource: unknown; Condition?: unknown };
 type Resource = { Type: string; Properties?: Record<string, unknown> };
@@ -68,6 +69,8 @@ const PUBLIC_ROUTES = {
   prod: [
     'GET /api/family/v1/queries/GetFeatureFlags',
     'GET /api/family/v1/queries/GetInvitePreview',
+    // The open copy of the branded products (RN-IDF-SOBRE-009).
+    'GET /api/nutrition/v1/open-data/open-food-facts',
     'POST /api/auth/v1/logout',
     'POST /api/auth/v1/password',
     'POST /api/auth/v1/refresh',
@@ -213,6 +216,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(reach.map((s) => [s.id.startsWith('ChatServiceRole'), actions(s)])).toEqual([
       [true, ['s3:PutObject', 's3:GetObject', 's3:DeleteObject']],
       [true, ['s3:ListBucket']],
+      // Its part of the export of a person, in the bucket of the exports.
+      [false, ['s3:PutObject']],
     ]);
     expect(JSON.stringify(reach[0]?.Resource)).toContain('/photos/*');
     // The other wildcards of the function are the ones of the tracing and of the environment key.
@@ -220,7 +225,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
   });
 
-  it('svc-alimentacao: only dev has the branded products, on a table apart from the families and read from the load bucket', () => {
+  it('svc-alimentacao: the branded products are on a table apart from the families and read from the load bucket', () => {
     const data = stacks.find((s) => s.name === `mfp-${env}-svc-alimentacao-data`)!;
     const stack = services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!;
     const tables = ofType(data, 'AWS::DynamoDB::GlobalTable').map(([, r]) => r.Properties ?? {});
@@ -228,11 +233,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     // The operators' batches have a bucket of their own (RF-BKO-CATBASE), so only the load bucket counts here.
     const reach = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('load-artifacts'));
     const functions = ofType(stack, 'AWS::Lambda::Function').filter(([id]) => id.startsWith('BrandedCatalogLoad'));
-    if (env === 'prod') {
-      // Not before the open copy of the data is online (ALI-P-55, DEC-1710).
-      expect([branded, reach, functions]).toEqual([[], [], []]);
-      return;
-    }
+    // The operators have no functions in prod yet.
+    const here = (name: string) => env === 'dev' || !/^(Admin|Management|BaseFoodRecipes|FoodSuggestions)/.test(name);
     expect(branded).toHaveLength(1);
     expect(branded[0]).not.toHaveProperty('StreamSpecification');
     expect(functions).toHaveLength(1);
@@ -240,14 +242,20 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       ['AdminQuery', ['s3:GetObject']],
       ['BrandedCatalogLoad', ['s3:GetObject']],
       ['Query', ['s3:GetObject']],
-    ]);
+    ].filter(([name]) => here(String(name))));
     for (const s of reach) expect(JSON.stringify(s.Resource)).toContain('/alimentos-de-marca/*');
     // Whoever reads the ingredients of a family's records finds the branded ones too, and a branded code is no suggestion.
     const readers = ofType(stack, 'AWS::Lambda::Function').filter(([, r]) => JSON.stringify(r.Properties?.['Environment'] ?? {}).includes('BRANDED_TABLE_NAME')).map(([id]) => id.replace(/[0-9A-F]{8}$/, ''));
-    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'FoodSuggestions', 'Query']);
-    const collects = statements(stack).filter((s) => s.id.startsWith('FoodSuggestions') && JSON.stringify(s.Resource).includes('Branded'));
-    expect(collects.length).toBeGreaterThan(0);
+    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'FoodSuggestions', 'ManagementCommand', 'ManagementQuery', 'Query'].filter(here));
+    const collects = statements(stack).filter((s) => /^(FoodSuggestions|Management)/.test(s.id) && JSON.stringify(s.Resource).includes('Branded'));
+    expect(collects.length > 0).toBe(env === 'dev');
     expect(collects.flatMap(actions).filter((action) => WRITE_ACTIONS.includes(action))).toEqual([]);
+  });
+
+  it('RN-IDF-SOBRE-009: the public file of ~46 MB has a low limit of its own, where there are branded products', () => {
+    const limits = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Stage')).map(([, r]) => (r.Properties?.['RouteSettings'] ?? {}) as Record<string, unknown>);
+    const limit = limits.map((settings) => settings['GET /api/nutrition/v1/open-data/open-food-facts']).filter(Boolean);
+    expect(limit).toEqual([{ ThrottlingBurstLimit: 5, ThrottlingRateLimit: 0.1 }]);
   });
 
   it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
@@ -278,9 +286,29 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
 
   it.runIf(env === 'dev')('svc-agente: a deleted account or family, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
-    const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
-    expect(others).toEqual([]);
-    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] });
+    const rules = ofType(stack, 'AWS::Events::Rule').filter(([id]) => !id.startsWith('DataExport'));
+    expect(rules.map(([, rule]) => rule.Properties?.['EventPattern'])).toEqual([{ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] }]);
+  });
+
+  it.runIf(env === 'dev').each(['svc-alimentacao', 'svc-saude', 'svc-tarefas-e-calendario', 'svc-agente'])('[RF-BKO-ACAO-007] %s: writes its part of an export, and only reads its own tables', (service) => {
+    const stack = services.find((s) => s.name === `mfp-dev-${service}`)!;
+    const [[, rule]] = ofType(stack, 'AWS::Events::Rule').filter(([id]) => id.startsWith('DataExport')) as [[string, Resource]];
+    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserDataExportRequested.' }] });
+    const reach = statements(stack).filter((s) => s.id.startsWith('DataExportServiceRole') && actions(s).some((action) => /^(s3|dynamodb):/.test(action)));
+    expect(reach.map(actions)).toEqual([['s3:PutObject'], ['dynamodb:GetItem', 'dynamodb:Query']]);
+    expect(JSON.stringify(reach[0]?.Resource)).toContain('/*/parts/*');
+    expect(JSON.stringify(reach[1]?.Resource)).not.toContain('*');
+  });
+
+  it.runIf(env === 'dev')('[RF-BKO-ACAO-007] the files of the exports are private and last little more than the 7 days', () => {
+    const data = services.concat(stacks).find((s) => s.name === 'mfp-dev-svc-identidade-familia-data')!;
+    const [[, bucket]] = ofType(data, 'AWS::S3::Bucket') as [[string, Resource]];
+    expect(bucket.Properties).toMatchObject({
+      LifecycleConfiguration: { Rules: [{ ExpirationInDays: 8, Status: 'Enabled' }] },
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+      BucketEncryption: { ServerSideEncryptionConfiguration: [{ ServerSideEncryptionByDefault: { SSEAlgorithm: 'aws:kms' } }] },
+    });
+    expect(bucket.Properties).not.toHaveProperty('VersioningConfiguration');
   });
 
   it.runIf(env === 'dev')('svc-agente: the operators reach the counts and the settings, never a conversation, and the chat cannot change the settings', () => {
@@ -290,7 +318,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const operators = onTable.filter(({ id }) => id.startsWith('Admin'));
     for (const statement of operators) {
       if (JSON.stringify(statement.Resource).includes('/index/')) expect(JSON.stringify(statement.Resource)).toContain('/index/byMonth');
-      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
+      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS","USAGE#SIGNALS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
     }
     const writers = operators.filter((s) => actions(s).some((a) => a !== 'dynamodb:GetItem' && a !== 'dynamodb:Query'));
     expect(writers.map(({ id }) => id)).toEqual([expect.stringMatching(/^AdminCommand/)]);
@@ -380,4 +408,20 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(JSON.stringify(pipes[0]![1].Properties)).toContain('DeadLetterConfig');
     },
   );
+});
+
+describe('[RF-IDF-SOBRE-005] C07 Cópia aberta de cada carga', () => {
+  const manifest = (extra: object): string => {
+    const dir = mkdtempSync(join(tmpdir(), 'mfp-manifest-'));
+    outdirs.push(dir);
+    const file = join(dir, 'manifesto.json');
+    writeFileSync(file, JSON.stringify({ versao: '2026-12-26.1', arquivos: [{ chave: 'alimentos-de-marca/2026-12-26.1/produtos.jsonl.gz' }], ...extra }));
+    return file;
+  };
+
+  it('prod refuses a load with no open copy, or with the one of another version', () => {
+    expect(() => assertOpenCopy(manifest({}))).toThrow(/2026-12-26\.1.*no open copy/);
+    expect(() => assertOpenCopy(manifest({ copiaAberta: { chave: 'alimentos-de-marca/2026-12-25.1/produtos.jsonl.gz' } }))).toThrow(/no open copy/);
+    expect(() => assertOpenCopy(manifest({ copiaAberta: { chave: 'alimentos-de-marca/2026-12-26.1/produtos.jsonl.gz' } }))).not.toThrow();
+  });
 });

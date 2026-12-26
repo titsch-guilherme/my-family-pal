@@ -26,6 +26,7 @@ let package = Package(
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
                 .product(name: "MFPNetworking", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
             ]
         ),
         .target(
@@ -33,6 +34,7 @@ let package = Package(
             dependencies: [
                 "MFPFeatureMenu",
                 .product(name: "MFPCommon", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
             ]
         ),
         .testTarget(

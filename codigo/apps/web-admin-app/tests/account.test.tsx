@@ -23,6 +23,8 @@ const PANEL = connection('con_web', 'Painel', 'frontend', { current: true, lastU
 const CODE = connection('con_code', 'Claude Code', 'mcp');
 const SCRIPT = connection('con_script', 'Script de importação', 'api', { lastUsedAt: null });
 
+const passkey = (passkeyId: string, name: string, createdAt: string) => ({ passkeyId, name, createdAt });
+
 /** `refusals` answers the steps of the commands, in order, before they start to work. */
 function api({ items = [PANEL, CODE, SCRIPT], refusals = [] as Response[] } = {}) {
   let open = items;
@@ -30,6 +32,7 @@ function api({ items = [PANEL, CODE, SCRIPT], refusals = [] as Response[] } = {}
   const answer = (url: string, init?: RequestInit): Response => {
     if (url.includes('AdminGetMyOperator')) return operator(['support']);
     if (url.includes('AdminListConnectedClients')) return Response.json({ items: open, registeredClients: [], nextCursor: null });
+    if (url.includes('AdminListMyPasskeys')) return Response.json({ items: [passkey('pk_old', 'Windows Hello', '2026-11-12T12:05:00.000Z')] });
     const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
     sent.push({ name: url.split('/').at(-1) as string, body });
     const refused = refusals.shift();
@@ -109,6 +112,17 @@ describe('connected clients (RF-BKO-MCP-007)', () => {
     expect(session.getSnapshot().status).toBe('anonymous');
   });
 
+  it('[RF-BKO-ACESSO-008] C02 closes the dashboard of an operator who was invited again or deactivated', async () => {
+    let over = false;
+    const { answer } = api();
+    await open('/', (url, init) => (over ? problem(403, 'operator_inactive') : answer(url, init)));
+    const account = await screen.findByRole('link', { name: 'Minha conta, Bia' });
+    over = true;
+    await userEvent.click(account);
+    expect(await screen.findByRole('heading', { name: 'Sem acesso ao backoffice' })).toBeTruthy();
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
   it('[RF-BKO-ACESSO-003] C04 signs out of every device and client, this session included', async () => {
     const { answer, sent } = api();
     const { session } = await open('/account', answer);
@@ -117,6 +131,97 @@ describe('connected clients (RF-BKO-MCP-007)', () => {
     await userEvent.click(await button('Sair de todos'));
     await waitFor(() => expect(signOut).toHaveBeenCalledOnce());
     expect(sent.map(({ name }) => name)).toEqual(['AdminSignOutEverywhere', 'AdminSignOutEverywhere']);
+  });
+});
+
+describe('own passkeys (RF-BKO-ACESSO-008)', () => {
+  const OLD = passkey('pk_old', 'Chaves do iCloud', '2026-11-12T12:05:00.000Z');
+  const NEW = passkey('pk_new', 'Chaves do iCloud', new Date().toISOString());
+  const LATER = new Date(Date.now() + 5 * 60_000).toISOString();
+  /** `recent`: whether the operator used the passkey just now. `refusal` answers the removal itself. */
+  function passkeysApi({ items = [NEW, OLD], recent = true, refusal = undefined as Response | undefined } = {}) {
+    let own = items;
+    const sent: { readonly body: Record<string, unknown>; readonly key: string | null }[] = [];
+    const others = api({ items: [PANEL] }).answer;
+    const answer = (url: string, init?: RequestInit): Response => {
+      if (url.includes('AdminListMyPasskeys')) return Response.json({ items: own });
+      if (!url.includes('AdminRemoveMyPasskey')) return others(url, init);
+      const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+      sent.push({ body, key: new Headers(init?.headers).get('idempotency-key') });
+      if (body.dryRun) return Response.json({ result: { confirmationId: 'conf-0001', expiresAt: LATER, recentPasskeyRequired: !recent } });
+      if (refusal) return refusal;
+      own = own.filter((p) => p.passkeyId !== body.passkeyId);
+      return Response.json({ result: {} });
+    };
+    return { answer, sent };
+  }
+  const removals = () => screen.findAllByRole('button', { name: /^Remover: / });
+
+  it('[RF-BKO-ACESSO-008] C01 goes to register another passkey, and says so on the way back only when there is one more', async () => {
+    const { session } = await open('/account', passkeysApi({ items: [OLD] }).answer);
+    const signIn = vi.spyOn(session, 'signIn').mockResolvedValue();
+    await userEvent.click(await button('Cadastrar outra passkey'));
+    await waitFor(() => expect(signIn).toHaveBeenCalledWith(expect.objectContaining({ addPasskey: true, returnTo: '/account?passkeys=1' })));
+    cleanup();
+    await open('/account?passkeys=1', passkeysApi().answer);
+    expect(await screen.findByText('Passkey cadastrada.')).toBeTruthy();
+    await expectAccessible();
+    cleanup();
+    await open('/account?passkeys=1', passkeysApi({ items: [OLD] }).answer);
+    expect(await screen.findByText('Esta é a sua única passkey. Para trocar, cadastre a nova antes.')).toBeTruthy();
+    expect(screen.queryByText('Passkey cadastrada.')).toBeNull();
+  });
+
+  it('[RF-BKO-ACESSO-008] C01 removes the lost one, told apart by the date, after asking', async () => {
+    const { answer, sent } = passkeysApi();
+    await open('/account', answer);
+    const [, old] = await removals();
+    expect(old!.getAttribute('aria-label')).toMatch(/^Remover: Chaves do iCloud, 12\/11\/2026, /);
+    await userEvent.click(old!);
+    const dialog = await screen.findByRole('alertdialog', { name: 'Remover a passkey Chaves do iCloud?' });
+    expect(dialog.textContent).toMatch(/Cadastrada em 12\/11\/2026, .*Será pedida a sua passkey/);
+    expect(sent).toEqual([]);
+    await expectAccessible();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Remover' }));
+    expect(await screen.findByText('Passkey removida.')).toBeTruthy();
+    expect(await screen.findByText('Esta é a sua única passkey. Para trocar, cadastre a nova antes.')).toBeTruthy();
+    expect(sent.map(({ body }) => body)).toEqual([{ passkeyId: 'pk_old', dryRun: true }, { passkeyId: 'pk_old', confirmationId: 'conf-0001' }]);
+    expect(sent[1]!.key).toBe('conf-0001');
+  });
+
+  it('[RF-BKO-ACESSO-008] C01 writes the date of a passkey registered today in full, in the middle of the sentence', async () => {
+    await open('/account', passkeysApi({ items: [OLD, { ...OLD, passkeyId: 'pk_today', createdAt: new Date().toISOString() }] }).answer);
+    const today = (await removals()).find((b) => b.getAttribute('aria-label')?.includes('hoje'));
+    await userEvent.click(today!);
+    expect((await screen.findByRole('alertdialog')).textContent).toContain(`Cadastrada em ${new Date().toLocaleDateString('pt-BR')}, `);
+  });
+
+  it('[RF-BKO-ACESSO-004] C01 asks for the passkey first, and removes when the operator comes back from it', async () => {
+    const { answer, sent } = passkeysApi({ recent: false });
+    const { session } = await open('/account', answer);
+    const signIn = vi.spyOn(session, 'signIn').mockResolvedValue();
+    await userEvent.click((await removals())[1]!);
+    await userEvent.click(await button('Remover'));
+    await waitFor(() => expect(signIn).toHaveBeenCalledWith(expect.objectContaining({ reauthenticate: true, returnTo: '/account?confirmed=conf-0001' })));
+    expect(sent).toHaveLength(1);
+    cleanup();
+    await open('/account?confirmed=conf-0001', answer);
+    expect(await screen.findByText('Passkey removida.')).toBeTruthy();
+    expect(sent.map(({ body }) => body).at(-1)).toEqual({ passkeyId: 'pk_old', confirmationId: 'conf-0001' });
+  });
+
+  it('[RF-BKO-ACESSO-008] C04 A última passkey não sai: offers only to register another', async () => {
+    await open('/account', passkeysApi({ items: [OLD] }).answer);
+    expect(await screen.findByText('Esta é a sua única passkey. Para trocar, cadastre a nova antes.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Remover/ })).toBeNull();
+    expect((await button('Cadastrar outra passkey') as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('[RF-BKO-ACESSO-008] C04 says so when the API refuses the removal', async () => {
+    await open('/account', passkeysApi({ refusal: problem(409, 'last_passkey') }).answer);
+    await userEvent.click((await removals())[1]!);
+    await userEvent.click(await button('Remover'));
+    expect((await screen.findByRole('alert')).textContent).toBe('Não deu certo. Nada mudou. Tente de novo.');
   });
 });
 

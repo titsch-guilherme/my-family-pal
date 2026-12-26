@@ -1,12 +1,5 @@
 package com.myfamilypal.core.designsystem.components
 
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.DisposableEffect
-import com.myfamilypal.core.designsystem.theme.cssLineBox
-import androidx.compose.ui.layout.Layout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,17 +33,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -67,6 +66,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 
 // Avatar, Badge, IconButton, ListItem, ProgressBar, TopBar e ActionDock (05-design/design-system/componentes/3-aprovado).
 
@@ -115,6 +115,8 @@ fun MfpAvatar(
     label: String? = null,
     /** What the dashed placeholder shows: "?" for someone not yet known, "+" for a row being added. */
     placeholderText: String = "?",
+    /** A size of the component around it (the 24 dp of the MealCard); the initial follows it. */
+    diameter: Dp = size.dp,
 ) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
@@ -127,7 +129,7 @@ fun MfpAvatar(
     Box(
         modifier
             .then(if (ring) Modifier.border(2.dp, c.borderFocus, CircleShape).padding(2.dp).border(2.dp, c.bgApp, CircleShape).padding(2.dp) else Modifier)
-            .size(size.dp)
+            .size(diameter)
             .clip(CircleShape)
             .background(if (placeholder) c.bgSubtle else bg)
             .then(if (placeholder) Modifier.dashedCircle(c.borderControl) else Modifier)
@@ -137,7 +139,7 @@ fun MfpAvatar(
         Text(
             if (placeholder) placeholderText else avatarInitial(name),
             color = if (placeholder) c.textSecondary else fg,
-            fontSize = (size.dp.value * 0.4f).sp,
+            fontSize = (diameter.value * 0.4f).sp,
             fontWeight = FontWeight.Bold,
         )
     }
@@ -230,6 +232,8 @@ fun MfpIconButton(
     large: Boolean = false,
     busy: Boolean = false,
     checked: Boolean? = null,
+    /** Glyph of a quieter `Standard` button, such as the grip of a list. */
+    quiet: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val m = modifier.size(if (large) 48.dp else 44.dp).semantics { if (busy) stateDescription = "carregando" }
@@ -244,10 +248,13 @@ fun MfpIconButton(
             onCheckedChange = { if (!busy) onClick() },
             modifier = m,
             enabled = enabled,
+            // A toggle keeps its style's look when off (tonal: the secondary fill, as the prototype's "+" on a food row).
             colors = IconButtonDefaults.iconToggleButtonColors(
-                contentColor = c.textPrimary,
-                checkedContainerColor = c.actionSecondaryBg,
-                checkedContentColor = c.actionSecondaryFg,
+                containerColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryBg else androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryFg else c.textPrimary,
+                // Filled when on: the primary pair (the "chosen" check of a food row in the prototype).
+                checkedContainerColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryBg else c.actionSecondaryBg,
+                checkedContentColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryFg else c.actionSecondaryFg,
                 disabledContainerColor = c.bgSubtle,
                 disabledContentColor = c.textDisabled,
             ),
@@ -257,7 +264,7 @@ fun MfpIconButton(
     when (style) {
         MfpIconButtonStyle.Standard -> IconButton(
             action, m, enabled,
-            colors = IconButtonDefaults.iconButtonColors(contentColor = c.textPrimary, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
+            colors = IconButtonDefaults.iconButtonColors(contentColor = if (quiet) c.textSecondary else c.textPrimary, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
         ) { glyph() }
         MfpIconButtonStyle.Outline -> OutlinedIconButton(
             action, m, enabled,
@@ -277,6 +284,12 @@ fun MfpIconButton(
 
 // ---------------------------------------------------------------------------------------------- ListItem
 
+/** `mfp-list`: list items one under the other, 8 dp apart (`--mfp-space-2`), as the sheets of the prototypes draw them. */
+@Composable
+fun MfpList(modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+}
+
 /**
  * Uma linha de lista: um único alvo clicável (ações secundárias ficam no detalhe). Em cartão (padrão) cada linha é um
  * cartão `bg-surface` com borda; `divided = true` é a linha dentro de um [MfpDividedList]. `compact` reduz a 48 dp e
@@ -295,6 +308,10 @@ fun MfpListItem(
     overline: String? = null,
     compact: Boolean = false,
     divided: Boolean = false,
+    /** Title color; the danger action of a sheet ("Excluir") uses `danger-fg`, as the prototype. */
+    titleColor: Color = Color.Unspecified,
+    /** `false` dims the item and its [onClick] does nothing (mfp-list-item:disabled). */
+    enabled: Boolean = true,
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
@@ -302,7 +319,7 @@ fun MfpListItem(
         divided -> Modifier.background(if (selected) c.stateHover else Color.Transparent)
         else -> Modifier
             .background(c.bgSurface, shape)
-            .border(1.dp, if (selected) c.borderFocus else c.borderDefault, shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.borderFocus else c.borderDefault, shape)
             .clip(shape)
     }
     Row(
@@ -310,7 +327,7 @@ fun MfpListItem(
             .fillMaxWidth()
             .heightIn(min = if (compact) 48.dp else 64.dp)
             .then(container)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { if (selected) stateDescription = "selecionado" }
             // The bordered item reserves its 1 dp border as CSS does (border-box); the divided row has none.
             .padding(horizontal = if (divided) 14.dp else 15.dp, vertical = (if (compact) 6.dp else 10.dp) + (if (divided) 0.dp else 1.dp)),
@@ -320,7 +337,7 @@ fun MfpListItem(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) titleColor else c.textDisabled, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
         if (trailing != null || chevron) {
@@ -519,7 +536,14 @@ fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
  * `withTabBar = true` quando a TabBar logo abaixo já trata a área segura.
  */
 @Composable
-fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, content: @Composable () -> Unit) {
+fun MfpActionDock(
+    modifier: Modifier = Modifier,
+    withTabBar: Boolean = false,
+    // Alimentação (prototypes' `sx-dock`, web `mfp-nutri-action-dock`): from 600 dp the main button, the last one,
+    // is at least 280 dp and the others take their own width.
+    nutri: Boolean = false,
+    content: @Composable () -> Unit,
+) {
     val bg = MfpTheme.colors.bgApp
     val docks = LocalMfpDocks.current
     val self = remember { Any() }
@@ -540,7 +564,7 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content)
+            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content, nutri)
         }
     }
 }
@@ -556,11 +580,16 @@ val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
 @Composable
-private fun DockButtons(content: @Composable () -> Unit) {
+private fun DockButtons(content: @Composable () -> Unit, nutri: Boolean = false) {
     Layout(content) { measurables, constraints ->
         val gap = 12.dp.roundToPx()
-        val min = 220.dp.roundToPx().coerceAtMost(constraints.maxWidth)
-        val placeables = measurables.map { it.measure(constraints.copy(minWidth = min, minHeight = 0)) }
+        val min = (if (nutri) 280.dp else 220.dp).roundToPx().coerceAtMost(constraints.maxWidth)
+        val placeables = measurables.mapIndexed { i, m ->
+            val own = if (nutri && i < measurables.lastIndex) 0 else min
+            // A button that asks for the whole width (fillMaxWidth, for the compact dock) still hugs its label here.
+            val hug = maxOf(own, m.maxIntrinsicWidth(constraints.maxHeight)).coerceAtMost(constraints.maxWidth)
+            m.measure(constraints.copy(minWidth = own, maxWidth = hug, minHeight = 0))
+        }
         val width = placeables.sumOf { it.width } + gap * (placeables.size - 1).coerceAtLeast(0)
         val height = placeables.maxOfOrNull { it.height } ?: 0
         layout(width, height) {

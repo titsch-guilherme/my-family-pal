@@ -15,8 +15,23 @@ export function useReveal(target: RevealTarget) {
   const deadline = until?.getTime();
   useEffect(() => {
     if (deadline === undefined) return undefined;
-    const timer = setTimeout(() => redraw((n) => n + 1), deadline - Date.now());
-    return () => clearTimeout(timer);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      clearTimeout(timer);
+      const left = deadline - Date.now();
+      // A timer can fire a moment before the clock gets there: ask again, or the data would stay on the screen.
+      if (left > 0) timer = setTimeout(check, left);
+      else redraw((n) => n + 1);
+    };
+    check();
+    // A timer runs late when the computer sleeps: whoever comes back to the tab must not find data whose time is over.
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
+    };
   }, [deadline]);
   const { mutate, isPending, isError, reset } = useMutation({
     mutationFn: (reason: Reason) => sensitiveData.reveal(target, reason),

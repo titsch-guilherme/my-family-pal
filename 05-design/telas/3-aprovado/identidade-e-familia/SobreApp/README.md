@@ -5,7 +5,7 @@ modulo: identidade-e-familia
 componentes: [Button, IconButton, ListItem, Card, Accordion, TopBar, NavigationRail, Snackbar]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 aprovado_em: 2026-12-13
 ---
 
@@ -28,7 +28,7 @@ Protótipo: [`SobreApp.dc.html`](SobreApp.dc.html) (abrir por um servidor local,
 
 - **Termos e Política abrem fora:** o item mostra o ícone de link externo no lugar da seta, e o leitor de tela ouve "Abre no navegador" (`about.opensInBrowser`). A data do aceite usa o formato do idioma.
 - **Versão em texto simples** sob o nome do app, para quem pede ajuda dizer qual versão tem.
-- **Licenças:** "Dados e conteúdo" vem antes das bibliotecas, em cartões com "Ver a fonte" e "Ver a licença". A lista do protótipo é um exemplo do Android; cada plataforma mostra a lista gerada no build dela (`RN-IDF-SOBRE-005`).
+- **Licenças:** "Dados e conteúdo" vem antes das bibliotecas, em cartões com "Ver a fonte" e "Ver a licença". O cartão do Open Food Facts tem também "Baixar os dados", que baixa a cópia aberta do catálogo (`RN-IDF-SOBRE-009`, 2026-12-25); o endereço no protótipo é um exemplo. A lista do protótipo é um exemplo do Android; cada plataforma mostra a lista gerada no build dela (`RN-IDF-SOBRE-005`).
 - **FAQ com o Accordion** que a landing já usa: no web, `<details>`; nos apps, lista expansível nativa (Compose e `DisclosureGroup`), como o README do componente passa a dizer.
 - **A confirmar:** fim do FAQ ("Pergunte ao assistente" e e-mail de suporte, IDF-P-19), FAQ dentro do app (IDF-P-20) e ferramenta de licenças por plataforma (IDF-P-21).
 

@@ -19,7 +19,7 @@ atualizado: 2026-12-12
 1. O app abre o leitor: "Aponte a câmera para o código de barras".
 2. O usuário aponta para a embalagem; o código é lido.
 3. O app procura nos catálogos (família, depois base) e mostra "Produto encontrado · código ..." com os valores por 100 g.
-4. O usuário ajusta a porção padrão, se quiser.
+4. O usuário escolhe outra das medidas do produto como porção padrão, se quiser.
 5. Toca em "Adicionar ao catálogo da família"; o alimento é criado (`RN-ALI-ALIMENTO-003`) e o app confirma.
 
 **Caminhos alternativos**
@@ -30,7 +30,7 @@ atualizado: 2026-12-12
 
 **Erros**
 - E1 — no passo 1, câmera sem permissão: mensagem e oferta de digitar o código; nada é criado.
-- E2 — no passo 3 ou 5, falha de rede: mensagem; a leitura e a porção digitada são preservadas.
+- E2 — no passo 3 ou 5, falha de rede: mensagem; a leitura e a medida escolhida são preservadas.
 
 **Pós-condições**
 - O alimento está disponível como ingrediente de receitas.
@@ -56,7 +56,7 @@ atualizado: 2026-12-12
 **Pós-condições**
 - Alimento da família criado; se aplicável, sugestão enviada ao catálogo base [sugestão ALI-P-12].
 
-> **Revisão de 2026-12-12 (referência Lifesum, (decidido em 2026-12-12, ALI-P-28)):** o cadastro passa a ter três etapas, "Informações básicas" (nome, marca, categoria, código de barras) → "Porção" (padrão de 100 g ou personalizada, nome, quantidade em g ou mL) → "Valores" (da porção escolhida, com nutrientes e alérgenos opcionais). Requisitos: RF-ALI-ALIMENTO-011, -012, -016; RF-ALI-RESTRICAO-006.
+> **Revisão de 2026-12-12 (referência Lifesum, (decidido em 2026-12-12, ALI-P-28)):** o cadastro pede nome, categoria e código de barras, a forma de informar os valores (por 100 g, por porção do rótulo ou pelos ingredientes) e os valores, com nutrientes opcionais. É uma página só, salva de uma vez, e o nome da porção é opcional; alérgenos e dietas se marcam depois, no alimento salvo (rodada r27, 2026-12-25, DEC-1953). Requisitos: RF-ALI-ALIMENTO-011, -012, -016; RF-ALI-RESTRICAO-006.
 
 ### FL-ALI-ALIMENTO-03 — Buscar alimento por nome
 

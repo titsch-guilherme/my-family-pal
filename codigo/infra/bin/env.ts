@@ -91,6 +91,7 @@ const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
   new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, timelineTable: svcData.timelineTable, flags }),
 );
 let managementAccess: ManagementAccess | undefined;
+let backofficeWeb: BackofficeWebStack | undefined;
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
@@ -124,6 +125,7 @@ if (config.backoffice) {
   // Its rules send `/mcp` to a route that has to exist.
   web.addStackDependency(mcp);
   web.addStackDependency(operators);
+  backofficeWeb = web;
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
@@ -145,7 +147,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     webAppClient: identity.clients['web-app'],
     managedLoginDomain: identity.domainUrl,
     devices: { android: identity.clients.android, ios: identity.clients.ios, web: identity.clients['web-app'] },
-    management: managementAccess,
+    management: managementAccess && svcData.exports && { ...managementAccess, exports: svcData.exports },
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -158,6 +160,7 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     writeTable: saudeData.writeTable,
     readTable: saudeData.readTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     api: api.api,
     authorizer: api.authorizer,
     version,
@@ -187,7 +190,7 @@ stack('svc-lista-de-espera', 'service', 'servico-lista-de-espera', 'personal', (
 const svcAlimentacaoData = stack('svc-alimentacao-data', 'data', 'servico-alimentacao', 'personal', (id) =>
   new AlimentacaoDataStack(app, id, config, data.key, { env }),
 );
-stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
+const svcAlimentacao = stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
   new AlimentacaoStack(app, id, config, {
     env,
     key: data.key,
@@ -195,6 +198,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     readTable: svcAlimentacaoData.readTable,
     brandedTable: svcAlimentacaoData.brandedTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     alarms: observability.alarms,
     api: api.api,
     authorizer: api.authorizer,
@@ -202,6 +206,8 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     management: managementAccess,
   }),
 );
+// It reads the bucket of the catalog batches from SSM at deploy.
+backofficeWeb?.addStackDependency(svcAlimentacao);
 
 // Tasks and calendar service (module 08).
 const plannerData = stack('svc-tarefas-e-calendario-data', 'data', 'servico-tarefas-e-calendario', 'personal', (id) =>
@@ -214,6 +220,7 @@ stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'pe
     writeTable: plannerData.writeTable,
     readTable: plannerData.readTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     api: api.api,
     authorizer: api.authorizer,
     version,
@@ -237,6 +244,7 @@ const agentStack = agent
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,
         bus: messaging.bus,
+        exports: svcData.exports,
         alarms: observability.alarms,
         version,
         settings: agent.settings,
