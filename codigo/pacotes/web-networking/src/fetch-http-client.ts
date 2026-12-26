@@ -3,6 +3,7 @@ import { eventsOf } from './event-stream.ts';
 import type { AccessTokenSource, HttpRequest, HttpResponse, QueryParams, RequestIdGenerator, StreamingHttpClient } from './http-client.ts';
 import { HttpError, isProblemDetails } from './http-error.ts';
 import { defaultRequestIds } from './ids.ts';
+import { gatewayRefused, waitForTurn } from './retry.ts';
 
 export interface FetchHttpClientOptions {
   /** Origin/base of the routes. `''` = same origin (web-app default: `/api` and `/agent` on the same domain). */
@@ -71,9 +72,23 @@ export function createFetchHttpClient(options: FetchHttpClientOptions): Streamin
     return { response, correlationId };
   }
 
+  /**
+   * A command the gateway refused for too many requests goes again, with the same `Idempotency-Key`, after each wait: the
+   * service never saw it, and the limit is of everybody together (DIV-2125). Reads have the query's own rule.
+   */
+  async function inTurn(request: HttpRequest) {
+    for (let refusals = 0; ; refusals++) {
+      try {
+        return await open(request, JSON_TYPES.join(', '), AbortSignal.timeout(timeoutMs));
+      } catch (error) {
+        if (request.idempotencyKey === undefined || !gatewayRefused(error) || !(await waitForTurn(refusals, request.signal))) throw error;
+      }
+    }
+  }
+
   return {
     async request<T>(request: HttpRequest): Promise<HttpResponse<T>> {
-      const { response, correlationId } = await open(request, JSON_TYPES.join(', '), AbortSignal.timeout(timeoutMs));
+      const { response, correlationId } = await inTurn(request);
       const payload = await readBody(response, correlationId);
       return { status: response.status, headers: response.headers, data: payload as T, correlationId };
     },
