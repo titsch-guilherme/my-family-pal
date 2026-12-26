@@ -211,7 +211,7 @@
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.name": "eb23c6b48867fa6a",
     "TEXTO:common.nameHelp": "7500943e31e1e82e",
-    "TEXTO:common.nameInvalid": "7ab8635c8f51ad6f",
+    "TEXTO:common.nameInvalid": "a0a3af6f5369e27d",
     "TEXTO:common.network": "7d5f79ebad596a25",
     "TEXTO:common.retry": "d025101e9a5c78a6",
     "TEXTO:common.save": "36f35733c7be3fb9",
@@ -505,9 +505,15 @@
     "TEXTO:terms.title": "9eafbb8b9374ed11",
     "TEXTO:terms.version": "fda9b5d4b261fce4",
     "DADOS": "2bdc43ecf004e14d",
-    "ROTEIRO": "e9fddb49cca0165f",
+    "ROTEIRO": "5b1ac66c230c67ba",
     "TEXTO:about.offOpenCopyBody": "b8c2e99c481045ad",
-    "TEXTO:about.openDataLink": "78740450c4041c1f"
+    "TEXTO:about.openDataLink": "78740450c4041c1f",
+    "TEXTO:preferences.restSound": "56a2bfadfb7a8b84",
+    "TEXTO:preferences.restSoundBody": "a39d65fc26c346a9",
+    "TEXTO:preferences.restSoundClassic": "e3e0aa5c49d792e4",
+    "TEXTO:preferences.restSoundClassicDetail": "c20e8e44961a4e2b",
+    "TEXTO:preferences.restSoundLow": "a0cc6cc89439a515",
+    "TEXTO:preferences.restSoundLowDetail": "edbc5cd7fc3ff262"
   },
   "mudancas": [
     {
@@ -556,6 +562,15 @@
       "para": "aba89e33aac1370d"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T03:30:39",
+      "sha": "6a9418bc95",
+      "de": "e9fddb49cca0165f",
+      "para": "5b1ac66c230c67ba"
+    },
+    {
       "item": "TEXTO:common.nameInvalid",
       "classe": "mecanica",
       "ref": "DIV-2091",
@@ -563,6 +578,69 @@
       "sha": "c184b4ac98",
       "de": "9b3b96825d457ab2",
       "para": "7ab8635c8f51ad6f"
+    },
+    {
+      "item": "TEXTO:preferences.restSound",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T04:01:48",
+      "sha": "69482ee5b5",
+      "de": "",
+      "para": "56a2bfadfb7a8b84"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundBody",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T04:01:50",
+      "sha": "69482ee5b5",
+      "de": "",
+      "para": "a39d65fc26c346a9"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundClassic",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T04:01:52",
+      "sha": "69482ee5b5",
+      "de": "",
+      "para": "e3e0aa5c49d792e4"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundClassicDetail",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T04:01:54",
+      "sha": "69482ee5b5",
+      "de": "",
+      "para": "c20e8e44961a4e2b"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundLow",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T04:01:57",
+      "sha": "69482ee5b5",
+      "de": "",
+      "para": "a0cc6cc89439a515"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundLowDetail",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T04:01:59",
+      "sha": "69482ee5b5",
+      "de": "",
+      "para": "edbc5cd7fc3ff262"
+    },
+    {
+      "item": "TEXTO:common.nameInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T08:25:42",
+      "sha": "1d54b10aee",
+      "de": "7ab8635c8f51ad6f",
+      "para": "a0a3af6f5369e27d"
     }
   ]
 }
