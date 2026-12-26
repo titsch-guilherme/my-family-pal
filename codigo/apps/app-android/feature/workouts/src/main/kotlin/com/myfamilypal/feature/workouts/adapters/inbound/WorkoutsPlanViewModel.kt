@@ -399,7 +399,13 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** "Usar um treino que já existe": the week to fill, or the workouts to put at the end of the cycle. */
     fun useExisting() = if (ui?.overview?.plan?.model == PlanModel.Weekly) openWeekly() else edit { it.copy(overlay = PlanOverlay.AddToPlan) }
 
-    fun addToPlan(workoutId: String) = command { workouts.addToCycle(it.overview.member.id, workoutId) }
+    /** The plan as it was when adding a day to it failed: the answer may have been lost, and the day is not added twice (DIV-2099). */
+    private var planBeforeFailure: WorkoutPlan? = null
+
+    private suspend fun addingDay(s: PlanUi, add: suspend (seen: WorkoutPlan?) -> MfpResult<WorkoutPlan>): MfpResult<WorkoutPlan> =
+        add(planBeforeFailure).also { planBeforeFailure = if (it is MfpResult.Failure) planBeforeFailure ?: s.overview.plan else null }
+
+    fun addToPlan(workoutId: String) = command { s -> addingDay(s) { workouts.addToCycle(s.overview.member.id, workoutId, it) } }
 
     fun openCreatePlan() = edit { it.copy(overlay = PlanOverlay.CreatePlan()) }
     fun setPlanName(text: String) = edit { s -> (s.overlay as? PlanOverlay.CreatePlan)?.let { s.copy(overlay = it.copy(name = text)) } ?: s }
@@ -635,7 +641,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** "Adicionar folga": a rest at the end of the cycle (RF-SAU-TREINO-010). */
     fun addRest() {
         val s = ui ?: return
-        viewModelScope.launch { if (inTurn { workouts.addRest(s.overview.member.id) } is MfpResult.Success) refresh() }
+        viewModelScope.launch { if (inTurn { addingDay(s) { workouts.addRest(s.overview.member.id, it) } } is MfpResult.Success) refresh() }
     }
 
     /** A day of the structure dragged to another position (RF-SAU-TREINO-010 C07); the open detail follows its workout. */

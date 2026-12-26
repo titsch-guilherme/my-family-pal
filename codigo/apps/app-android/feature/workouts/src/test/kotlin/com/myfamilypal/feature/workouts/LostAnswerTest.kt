@@ -1,0 +1,88 @@
+package com.myfamilypal.feature.workouts
+
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+/** DIV-2099: the service did it but the answer was lost, so the member touches again: nothing is added twice. */
+class LostAnswerTest {
+    @get:Rule val main = MainDispatcherRule()
+    private val world = HealthWorld()
+    private fun cycle() = world.store.plans.getValue(GUILHERME).cycle
+
+    @Test
+    fun `DIV-2099 Adicionar 2 ao treino outra vez nao repete os exercicios`() = runTest(main.dispatcher) {
+        val before = world.workout(PULL1).exercises.map { it.exerciseId }
+        val vm = ExerciseLibraryViewModel(world.exercises, world.workouts)
+        vm.load(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = PULL1, memberId = GUILHERME))
+        advanceUntilIdle()
+        listOf("face-pull", "plank").forEach(vm::toggle)
+        world.answersLost = true
+        vm.addSelected()
+        advanceUntilIdle()
+        world.answersLost = false
+        vm.addSelected()
+        advanceUntilIdle()
+        assertEquals(before + listOf("face-pull", "plank"), world.workout(PULL1).exercises.map { it.exerciseId })
+    }
+
+    @Test
+    fun `DIV-2099 Adicionar ao treino pelo detalhe outra vez nao repete o exercicio`() = runTest(main.dispatcher) {
+        fun count() = world.store.workouts.values.sumOf { w -> w.exercises.count { it.exerciseId == "plank" } }
+        val before = count()
+        val vm = ExerciseDetailViewModel(world.exercises, world.workouts)
+        vm.load("plank", GUILHERME)
+        advanceUntilIdle()
+        world.answersLost = true
+        vm.addToWorkout()
+        advanceUntilIdle()
+        world.answersLost = false
+        vm.addToWorkout()
+        advanceUntilIdle()
+        assertEquals(before + 1, count())
+    }
+
+    @Test
+    fun `DIV-2099 Adicionar folga outra vez poe uma so, e duas folgas pedidas continuam duas`() = runTest(main.dispatcher) {
+        val before = cycle()
+        val vm = plan()
+        world.answersLost = true
+        vm.addRest()
+        advanceUntilIdle()
+        world.answersLost = false
+        vm.addRest()
+        advanceUntilIdle()
+        assertEquals(before + null, cycle())
+        vm.addRest()
+        vm.addRest()
+        advanceUntilIdle()
+        assertEquals(before + listOf(null, null, null), cycle())
+    }
+
+    @Test
+    fun `DIV-2099 Usar um treino que ja existe outra vez poe um dia so`() = runTest(main.dispatcher) {
+        val before = cycle()
+        val vm = plan()
+        world.answersLost = true
+        vm.addToPlan(PULL1)
+        advanceUntilIdle()
+        world.answersLost = false
+        vm.addToPlan(PULL1)
+        advanceUntilIdle()
+        assertEquals(before + PULL1, cycle())
+    }
+
+    private fun kotlinx.coroutines.test.TestScope.plan() = WorkoutsPlanViewModel(world.workouts, world.exercises).also {
+        it.load()
+        advanceUntilIdle()
+    }
+}

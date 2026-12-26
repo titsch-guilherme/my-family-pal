@@ -200,7 +200,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         val workout = s.workout
         viewModelScope.launch {
             edit { it.copy(busy = true, failure = null) }
-            val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, s.newName ?: defaultName, s.selected, s.placement, s.planName)
+            val result = if (workout != null) workouts.addExercises(workout.id, s.selected, seen = workout) else workouts.create(s.data.memberId, s.newName ?: defaultName, s.selected, s.placement, s.planName)
             when (result) {
                 is MfpResult.Success -> {
                     if (workout != null) (result.value as? Workout)?.let(workouts::changedFromLibrary)
@@ -324,13 +324,20 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         }
     }
 
+    /** The workout as it was when adding to it failed: the next touch adds to this one, and not twice. */
+    private var addingTo: Workout? = null
+
     /** "Adicionar ao treino": to the member's next workout of the plan (or the first workout), then back. */
     fun addToWorkout() {
         val exercise = ready?.exercise ?: return
         viewModelScope.launch {
-            val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
-            val target = overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
-            effects.send(if (workouts.addExercises(target.id, listOf(exercise.id)) is MfpResult.Success) HealthEffect.Back else HealthEffect.NotSaved)
+            val target = addingTo ?: run {
+                val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
+                overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
+            }
+            val added = workouts.addExercises(target.id, listOf(exercise.id), seen = target) is MfpResult.Success
+            addingTo = target.takeUnless { added }
+            effects.send(if (added) HealthEffect.Back else HealthEffect.NotSaved)
         }
     }
 }

@@ -203,11 +203,17 @@ class WorkoutUseCases(
         return edit(workoutId) { list -> list.map { if (it.id == exerciseId) Workouts.swap(it, replacement) else it } }
     }
 
-    /** Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). */
-    suspend fun addExercises(workoutId: String, exerciseIds: List<String>): MfpResult<Workout> {
+    /**
+     * Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). [seen] is
+     * the workout the member is adding to: when it already ends with them, an attempt whose answer was lost did it and
+     * nothing is added twice (DIV-2099).
+     */
+    suspend fun addExercises(workoutId: String, exerciseIds: List<String>, seen: Workout? = null): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
         // The owner's defaults, whoever builds the workout; without them nothing enters with another value (RF-SAU-TREINO-019 C04).
-        val owner = workouts.get(workoutId).orFail { return it }.memberId
+        val current = workouts.get(workoutId).orFail { return it }
+        if (seen != null && current.exercises.map { it.exerciseId } == seen.exercises.map { it.exerciseId } + exerciseIds) return MfpResult.Success(current)
+        val owner = current.memberId
         val defaults = workouts.trainingDefaults(owner).orFail { return it }
         return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it, defaults) } }
     }
@@ -218,10 +224,12 @@ class WorkoutUseCases(
         return workouts.copy(scope, sourceId, targetMemberId)
     }
 
-    suspend fun addRest(memberId: String): MfpResult<WorkoutPlan> = appendToCycle(memberId, null)
+    suspend fun addRest(memberId: String, seen: WorkoutPlan? = null): MfpResult<WorkoutPlan> = appendToCycle(memberId, null, seen)
 
-    private suspend fun appendToCycle(memberId: String, workoutId: String?): MfpResult<WorkoutPlan> {
+    /** [seen]: the plan before an attempt that failed. When the saved one already has the day, that attempt did it and only its answer was lost (DIV-2099). */
+    private suspend fun appendToCycle(memberId: String, workoutId: String?, seen: WorkoutPlan?): MfpResult<WorkoutPlan> {
         val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        if (seen != null && plan.id == seen.id && plan.cycle == seen.cycle + workoutId) return MfpResult.Success(plan)
         if (plan.cycle.size >= Plans.CYCLE_MAX) return MfpResult.Failure(MfpError.Validation(code = INVALID))
         return workouts.savePlan(plan.copy(cycle = plan.cycle + workoutId))
     }
@@ -306,7 +314,7 @@ class WorkoutUseCases(
         if (Plans.validate(plan)) workouts.savePlan(plan) else MfpResult.Failure(MfpError.Validation(code = INVALID))
 
     /** "Usar um treino que já existe": one more day at the end of the cycle. */
-    suspend fun addToCycle(memberId: String, workoutId: String): MfpResult<WorkoutPlan> = appendToCycle(memberId, workoutId)
+    suspend fun addToCycle(memberId: String, workoutId: String, seen: WorkoutPlan? = null): MfpResult<WorkoutPlan> = appendToCycle(memberId, workoutId, seen)
 
     suspend fun removeFromPlan(memberId: String, position: Int): MfpResult<Unit> {
         val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())

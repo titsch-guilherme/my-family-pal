@@ -12,6 +12,7 @@ import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.CreationKeys
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.goals.domain.BodyAssessment
@@ -74,7 +75,12 @@ class HttpHealthGateway(
     /** Who is looking and the family, for the account that is signed in: signing out puts an empty one in its place. */
     @Volatile private var kept = Kept()
 
-    private class Kept { @Volatile var family: FamilyContext? = null }
+    private inner class Kept {
+        @Volatile var family: FamilyContext? = null
+
+        /** The keys of the creations whose answer was lost, for when the member tries again (DIV-2099). */
+        val creations = CreationKeys(ids)
+    }
 
     override fun signedOut() { kept = Kept() }
 
@@ -140,7 +146,13 @@ class HttpHealthGateway(
         api.query<T>(ApiPaths.query(ServiceSlug.Health, 1, name), params).mapError()
 
     private suspend fun send(name: String, body: JsonObject, key: String? = null): MfpResult<CommandAcceptedDto> =
-        api.command<JsonObject, CommandAcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key).mapError()
+        api.command<JsonObject, CommandAcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key).mapError().also {
+            if (it is MfpResult.Success) kept.creations.answered()
+        }
+
+    /** A command that creates something: sent again after a lost answer, it does not create twice. */
+    private suspend fun create(name: String, body: JsonObject): MfpResult<CommandAcceptedDto> =
+        kept.creations.creating(name, body) { key -> send(name, body, key) }
 
     private suspend fun ack(name: String, body: JsonObject): MfpResult<Unit> = send(name, body).map { }
 
@@ -228,7 +240,7 @@ class HttpHealthGateway(
             put("targetValue", amount(command.target))
             command.deadline?.let { put("deadline", it.toString()) }
         }
-        send("CreateGoal", body).map { it.aggregateId ?: it.resultString("goalId") }
+        create("CreateGoal", body).map { it.aggregateId ?: it.resultString("goalId") }
     }
 
     override suspend fun updateGoal(command: UpdateGoalCommand): MfpResult<Unit> = withFamily { ctx ->
@@ -262,7 +274,7 @@ class HttpHealthGateway(
             put("date", command.date.toString())
             command.note?.let { put("note", it) }
         }
-        send("RecordProgress", body).map { it.aggregateId ?: it.resultString("entryId") }
+        create("RecordProgress", body).map { it.aggregateId ?: it.resultString("entryId") }
     }
 
     override suspend fun updateEntry(entryId: String, value: Double, date: LocalDate, note: String?): MfpResult<Unit> = withFamily { ctx ->
@@ -284,11 +296,9 @@ class HttpHealthGateway(
     }
 
     override suspend fun recordAssessment(command: RecordAssessmentCommand): MfpResult<String> = withFamily { ctx ->
-        val assessmentId = ids.newId()
         val body = buildJsonObject {
             put("familyId", ctx.familyId)
             put("memberId", command.memberId)
-            put("assessmentId", assessmentId)
             // A free assessment is `protocolId: null` in the contract (B5).
             put("protocolId", command.protocolId?.let(::JsonPrimitive) ?: JsonNull)
             put("date", command.date.toString())
@@ -297,7 +307,10 @@ class HttpHealthGateway(
                 put("estimateInputs", buildJsonObject { put("sex", sex(command.sex)); put("birthDate", command.birthDate.toString()) })
             }
         }
-        send("RecordBodyAssessment", body, key = assessmentId).map { it.aggregateId ?: assessmentId }
+        // The assessment's id is made here and is also the key: sent again after a lost answer, both are the same.
+        kept.creations.creating("RecordBodyAssessment", body) { assessmentId ->
+            send("RecordBodyAssessment", JsonObject(body + ("assessmentId" to JsonPrimitive(assessmentId))), key = assessmentId).map { it.aggregateId ?: assessmentId }
+        }
     }
 
     override suspend fun deleteAssessment(assessmentId: String): MfpResult<Unit> = withFamily { ctx ->

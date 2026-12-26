@@ -2,6 +2,7 @@ package com.myfamilypal.feature.workouts.adapters.outbound
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.RandomUuidGenerator
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
@@ -11,6 +12,7 @@ import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.CreationKeys
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.workouts.domain.CopyResult
@@ -104,6 +106,9 @@ class HttpHealthStore(
         /** The member's active plan as last read, so saving it unchanged (the session moved it on) sends nothing. */
         val activePlans = mutableMapOf<String, WorkoutPlan?>()
 
+        /** The keys of the creations whose answer was lost, for when the member tries again (DIV-2099). */
+        val creations = CreationKeys()
+
         fun known(id: String): Exercise? = family[id] ?: base.exercises.firstOrNull { it.id == id }
     }
 
@@ -184,8 +189,15 @@ class HttpHealthStore(
 
     internal suspend fun send(name: String, body: JsonObject, key: String? = null): MfpResult<AcceptedDto> =
         api.command<JsonObject, AcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key).also {
-            if (it is MfpResult.Success) versions.record(it.value.versions)
+            if (it is MfpResult.Success) {
+                versions.record(it.value.versions)
+                kept.creations.answered()
+            }
         }
+
+    /** A command that creates something: sent again after a lost answer, it does not create twice. */
+    private suspend fun Kept.create(name: String, body: JsonObject, newKey: String = RandomUuidGenerator.newId()): MfpResult<AcceptedDto> =
+        creations.creating(name, body, newKey) { key -> send(name, body, key) }
 
     private suspend inline fun <reified T : Paged<I>, I> pages(name: String, params: Map<String, String>): MfpResult<List<I>> {
         val out = mutableListOf<I>()
@@ -287,7 +299,7 @@ class HttpHealthStore(
                 draft.timerMode?.let { put("timerMode", it.key) }
                 draft.duplicatedFrom?.let { put("duplicatedFrom", it) }
             }
-            send("CreateCustomExercise", body).map { a ->
+            create("CreateCustomExercise", body).map { a ->
                 Exercise(a.aggregateId.orEmpty(), ExerciseOrigin.Family, draft.name.trim(), draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType, createdBy = viewerId, duplicatedFrom = draft.duplicatedFrom, timerMode = draft.timerMode)
                     .also { family[it.id] = it }
             }
@@ -447,7 +459,7 @@ class HttpHealthStore(
                 }
             }
             // The device id only serves as the idempotency key; the workout keeps the service's id.
-            send("CreateWorkout", body, key = workout.id).map { a ->
+            create("CreateWorkout", body, newKey = workout.id).map { a ->
                 val id = a.aggregateId ?: workout.id
                 knownWorkouts += id
                 lastSessions[id] = workout.lastSessionOn
@@ -504,7 +516,8 @@ class HttpHealthStore(
                     },
                 )
             }
-            send("SetWorkoutPlan", body).map { a -> plan.copy(id = a.aggregateId ?: plan.id).also { activePlans[plan.memberId] = it } }
+            // Without `planId` the command makes a new plan.
+            (if (current?.id == plan.id) send("SetWorkoutPlan", body) else create("SetWorkoutPlan", body)).map { a -> plan.copy(id = a.aggregateId ?: plan.id).also { activePlans[plan.memberId] = it } }
         }
 
         override suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit> = planCommand("RemoveWorkoutFromPlan") {
@@ -543,7 +556,7 @@ class HttpHealthStore(
                 put("sourceId", sourceId)
                 put("targetMemberId", targetMemberId)
             }
-            send("CopyWorkout", body).map { a ->
+            create("CopyWorkout", body).map { a ->
                 val ids = (a.result?.get("workoutIds") as? JsonArray)?.map { (it as JsonPrimitive).content }.orEmpty()
                 val planId = (a.result?.get("planId") as? JsonPrimitive)?.takeUnless { it is JsonNull }?.content
                 knownWorkouts += ids

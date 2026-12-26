@@ -11,6 +11,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlin.test.assertIs
@@ -24,6 +25,9 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     var createUnavailable = false
     /** Nothing can be read, as when the gateway refuses the reads (429). */
     var readsFail = false
+    /** The service saves the workout or the plan, but its answer never arrives. */
+    var answersLost = false
+    private fun <T> MfpResult<T>.orLost(): MfpResult<T> = if (answersLost) MfpResult.Failure(MfpError.Network()) else this
     /** While set, the reads wait for it. */
     var slowRead: CompletableDeferred<Unit>? = null
     private val members = HealthMembers { refresh -> slowRead?.await(); if (readsFail) MfpResult.Failure(MfpError.Network()) else store.healthMembers.viewer(refresh) }
@@ -40,6 +44,8 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
         object : WorkoutRepository by store.workoutRepository {
             override suspend fun get(workoutId: String): MfpResult<Workout> =
                 if (readsFail) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.get(workoutId)
+            override suspend fun save(workout: Workout): MfpResult<Workout> = store.workoutRepository.save(workout).orLost()
+            override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> = store.workoutRepository.savePlan(plan).orLost()
         },
         store.exercises, members, store.sessionProbe, store.clock,
     ) { "id-${++seq}" }
