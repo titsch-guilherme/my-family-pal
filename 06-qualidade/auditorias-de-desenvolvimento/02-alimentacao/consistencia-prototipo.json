@@ -1,11 +1,11 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "a80f0ede4",
-  "base": "a80f0ede45e44ccab27fe53a7be7d1c14ba27a65",
-  "gerado_em": "2026-12-22T21:43:12",
+  "sha": "db93f1f03c",
+  "base": "db93f1f03c293aa73322c94dd8459e26342b0cb2",
+  "gerado_em": "2026-12-26T01:37:23",
   "telas": {
     "AdicionarAlimento": {
-      "hash": "4ce5f7249a118321",
+      "hash": "ebcc17faa91ec410",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Alimentos": {
-      "hash": "e036798145932847",
+      "hash": "21200a80203327b1",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Cardapio": {
-      "hash": "8facc8686c78b1fd",
+      "hash": "9cd802da564338d8",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -94,14 +94,14 @@
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 7
+          "estados_diferentes": 9
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 7
+          "estados_diferentes": 9
         }
       },
       "mudou": {}
@@ -140,8 +140,42 @@
       },
       "mudou": {}
     },
+    "ListaDeCompras": {
+      "hash": "b64404393f5430c0",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
     "MetaNutricional": {
-      "hash": "439d4fec58239aa7",
+      "hash": "1ec1fd1f9300bb04",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -162,7 +196,7 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 2
+          "estados_diferentes": 3
         },
         "large": {
           "nav": "gaveta",
@@ -175,7 +209,7 @@
       "mudou": {}
     },
     "Receitas": {
-      "hash": "41cb05fc534336ca",
+      "hash": "9ba637d8bd10799d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -206,14 +240,7 @@
           "estados_diferentes": 4
         }
       },
-      "mudou": {
-        "ingrediente": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Restricoes": {
       "hash": "291913cf9d8d80a7",
@@ -250,40 +277,29 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "Receitas": {
-      "rfs": [
-        "RF-ALI-RECEITA-001",
-        "RF-ALI-RECEITA-002",
-        "RF-ALI-RECEITA-003",
-        "RF-ALI-RECEITA-004",
-        "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-009",
-        "RF-ALI-RECEITA-010",
-        "RF-ALI-RECEITA-012",
-        "RF-ALI-RESTRICAO-005"
+  "escopo": {},
+  "achados": [
+    {
+      "checagem": "regra",
+      "tela": "AdicionarAlimento",
+      "detalhe": "em compact o ActionDock tem o botão alinhado ao fim; adaptatividade.md 3.6 pede botão de largura total",
+      "onde": [
+        "AdicionarAlimento:aviso@compact",
+        "AdicionarAlimento:detalhe@compact",
+        "AdicionarAlimento:detalheMarca@compact",
+        "AdicionarAlimento:liquido@compact",
+        "AdicionarAlimento:receita@compact"
       ],
-      "capacidades": [
-        "catalogo-de-receitas",
-        "preferencias-e-restricoes"
-      ],
-      "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Alimentos",
-        "Cardapio",
-        "Diario",
-        "Restricoes"
-      ]
+      "ocorrencias": 5,
+      "bloqueia": true
     }
-  },
-  "achados": [],
+  ],
   "aceitos": [],
   "resumo": {
-    "telas": 7,
-    "celulas": 400,
-    "telas_mudadas": 1,
-    "bloqueios": 0,
+    "telas": 8,
+    "celulas": 472,
+    "telas_mudadas": 0,
+    "bloqueios": 1,
     "conferir": 0,
     "aceitos": 0
   }

@@ -61,23 +61,32 @@ func guideSteps(_ s: MenuWeekModel.State, _ guide: MenuGuide, onLink: ((MenuLink
     }
 }
 
+/// The message of an action; approving the menu fills the shopping list, and "Ver lista" opens it (RF-ALI-COMPRAS-002 C01).
+@MainActor func showMenuNotice(_ notice: MenuNotice, _ snackbar: MfpSnackbarCenter, onList: @escaping () -> Void) {
+    if case .approved = notice {
+        snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.shoppingViewList), action: onList)
+    } else {
+        snackbar.show(MfpSnackbarMessage(noticeText(notice)))
+    }
+}
+
 struct MenuWeekView: View {
     @Bindable var model: MenuWeekModel
     let sectionNav: AnyView?
     let snackbar: MfpSnackbarCenter
     let onAdjust: (MenuMeal) -> Void
     let onLink: ((MenuLink) -> Void)?
+    var onList: () -> Void = {}
 
     var body: some View {
         let s = model.state.value
         let menu = model.menu
         MenuPage(title: T.navMenuSection, onMore: s.flatMap { $0.context.canEdit && menu != nil && !$0.past ? { model.sheet = .more } : nil },
-                 sectionNav: sectionNav, snackbar: snackbar) {
-            switch model.state {
-            case .loading: MenuLoading()
-            case .failed: MenuLoadError { Task { await model.retry() } }
-            case .ready(let s): week(s, menu)
-            }
+                 onList: onList, sectionNav: sectionNav, snackbar: snackbar) {
+            if let s { week(s, menu) }
+            if case .failed = model.state { MenuLoadError { Task { await model.retry() } } }
+            // One loading for the family and the week, so the skeleton neither restarts nor is announced twice.
+            if model.loadingWeek { MenuLoading(shape: .week) }
         }
         // The sheets go over the whole window, tab bar and rail included, like the dialogs (Sheet README, item 1).
         .mfpSheet(item: model.sheet) { kind in if let s = model.state.value { sheet(kind, s, model.menu) } }
@@ -86,7 +95,7 @@ struct MenuWeekView: View {
         .task { await model.load() }
     }
 
-    private func show(_ notice: MenuNotice?) { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }
+    private func show(_ notice: MenuNotice?) { if let notice { showMenuNotice(notice, snackbar, onList: onList) } }
 
     @ViewBuilder private func week(_ s: MenuWeekModel.State, _ menu: WeeklyMenu?) -> some View {
         // The banners name `onDismiss: nil` so the trailing closure goes to `actions`: without it, it became the banner's
@@ -116,8 +125,13 @@ struct MenuWeekView: View {
                 if s.canEdit { MfpButton(T.menuApprove, variant: .secondary, fullWidth: false) { model.clearError(); model.approveOpen = true } }
             }
         }
-        if !s.generating, let menu, !s.past, s.context.canEdit {
-            ForEach(warningViews(menu.warnings, context: s.context)) { v in warningBanner(v, s) }
+        if !s.generating, let menu, !s.past {
+            // RN-ALI-CARDAPIO-015: two or more warnings fold into one (BannerStack), each with "Fechar aviso".
+            MfpBannerStack(warningViews(menu.warnings, context: s.context),
+                           more: { $0 == 1 ? T.menuOneMoreWarning : T.menuMoreWarnings(String($0)) }, less: T.menuFewerWarnings,
+                           expanded: model.warningsOpen) { v in
+                warningBanner(v, s)
+            }
         }
         if s.generating {
             Panel {
@@ -126,8 +140,9 @@ struct MenuWeekView: View {
                 Note(generatingBody(s, menu: menu, extras: model.extras))
             }
         } else {
+            Group {
             switch s.menu {
-            case .loading: MenuLoading()
+            case .loading: EmptyView()
             case .failed: MenuLoadError { Task { await model.retryWeek() } }
             case .ready(nil) where s.canEdit && s.guide?.visible == true:
                 if let guide = s.guide { setupGuide(s, guide) }
@@ -140,6 +155,10 @@ struct MenuWeekView: View {
                 }
             case .ready(.some(let menu)): body(s, menu)
             }
+            }
+            // RF-ALI-CARDAPIO-008 C03: swiping the week changes it, as the arrows of the header.
+            .mfpSwipePages(onPrevious: { Task { await model.goWeek(s.weekStart.adding(weeks: -1)) } },
+                           onNext: { Task { await model.goWeek(s.weekStart.adding(weeks: 1)) } })
         }
     }
 
@@ -167,17 +186,20 @@ struct MenuWeekView: View {
     }
 
     private func warningBanner(_ v: WarningView, _ s: MenuWeekModel.State) -> some View {
-        MfpBanner(v.body, title: v.title, tone: .warning, glyph: MenuGlyph.warning, onDismiss: nil) {
+        MfpBanner(v.body, title: v.title, tone: .warning, glyph: MenuGlyph.warning,
+                  onDismiss: { Task { await model.dismissWarning(codes: v.codes) } }, dismissLabel: T.menuCloseWarning) {
             if let onLink {
                 // The actions wrap, 8 apart (prototype Cardapio, `avisos`): side by side from medium, one under the other
                 // when they do not fit.
                 MfpCluster(spacing: MfpSpace.s2) {
                     if v.recipes { MfpButton(T.menuViewRecipes, variant: .text, fullWidth: false) { onLink(.recipes) } }
                     if let id = v.targetOf { MfpButton(T.menuViewTargetOf(s.context.name(id)), variant: .text, fullWidth: false) { onLink(.targets(memberId: id)) } }
+                    if v.generate { MfpButton(T.menuGenerate, variant: .text, fullWidth: false) { model.clearError(); model.sheet = .generate } }
                     if v.setTargets { MfpButton(T.menuSetTargets, variant: .text, fullWidth: false) { onLink(.targets(memberId: s.context.memberId)) } }
                 }
             }
         }
+        .tightBody()
     }
 
     @ViewBuilder private func body(_ s: MenuWeekModel.State, _ menu: WeeklyMenu) -> some View {
@@ -185,6 +207,7 @@ struct MenuWeekView: View {
         MfpCluster(spacing: MfpSpace.s2) {
             ForEach(MenuRules.weekDays(s.weekStart), id: \.self) { d in MfpChip(MFmt.dayChip(d), selected: d == s.day, check: false) { model.selectDay(d) } }
         }
+        .accessibilityElement(children: .contain) // without it the label replaces the chips (DIV-1308)
         .accessibilityLabel(T.menuDay)
         if s.past {
             // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting
@@ -207,9 +230,9 @@ struct MenuWeekView: View {
             if meals.isEmpty { Note(T.menuNoMealsDay) }
             ForEach(meals, id: \.meal) { m in FamilyMealCard(meal: m, context: s.context, onAdjust: s.canEdit ? { onAdjust(m) } : nil) }
         }
-        if viewport >= 760 {
+        if viewport >= menuSplitWidth {
             HStack(alignment: .top, spacing: MfpSpace.s4) {
-                coverage.frame(width: max(300, (min(viewport - 2 * MfpSpace.s6, 720) - MfpSpace.s4) * 2 / 5))
+                coverage.frame(width: menuCoverageWidth(viewport))
                 dayMeals
             }
         } else {
@@ -227,13 +250,13 @@ struct MenuWeekView: View {
         case .generate: GenerateSheet(model: model, state: s, menu: menu, snackbar: snackbar)
         case .repeatWeek:
             MfpContainedSheet(T.menuRepeatWhichWeek, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
-                // mfp-list: only weeks that are over (DEC-333), 8 apart.
+                // mfp-list, 8 apart: the four weeks before the one on screen, the current week included, so next week
+                // repeats this one (DIV-206, as the web and the prototype Cardapio `duplicarSemana`).
                 VStack(spacing: MfpSpace.s2) {
                     switch model.pastWeeks {
-                    case .loading: MenuLoading()
+                    case .loading: MenuLoading(shape: .list)
                     case .failed: Note(T.commonLoadError).padding(.horizontal, MfpSpace.s4)
-                    case .ready(let all):
-                        let weeks = all.filter { MenuRules.isPastWeek($0.weekStart, today: s.today) }
+                    case .ready(let weeks):
                         if weeks.isEmpty { Note(T.menuNoPastWeeks).padding(.horizontal, MfpSpace.s4) }
                         ForEach(weeks, id: \.menuId) { w in
                             Button { Task { show(await model.repeatWeek(source: w.weekStart, target: s.weekStart, replaceExisting: false)) } } label: {
@@ -339,7 +362,7 @@ struct MenuTodayView: View {
     var body: some View {
         MenuPage(title: T.nutritionToday, onBack: onBack) {
             switch model.state {
-            case .loading: MenuLoading()
+            case .loading: MenuLoading(shape: .day)
             case .failed: MenuLoadError { Task { await model.load() } }
             case .ready(let t):
                 let days = [(t.today, T.nutritionToday), (t.tomorrow, T.nutritionTomorrow)]

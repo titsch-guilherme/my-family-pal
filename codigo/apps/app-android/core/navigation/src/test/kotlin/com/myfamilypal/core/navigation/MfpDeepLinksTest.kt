@@ -17,6 +17,12 @@ class MfpDeepLinksTest {
         assertNull(MfpDeepLinks.parse("http://my-family-pal.com/invite/abc12345"))
         assertNull(MfpDeepLinks.parse("https://evil.com/invite/abc12345"))
         assertNull(MfpDeepLinks.parse("https://my-family-pal.com/app"))
-        assertNull(MfpDeepLinks.parse("https://my-family-pal.com/invite/curto"))
+        assertNull(MfpDeepLinks.parse("https://my-family-pal.com/invite/"))
+        assertNull(MfpDeepLinks.parse("https://my-family-pal.com/invite/a/b"))
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-011) C01 a link with a token that is not of an invite still opens the invite`() {
+        assertEquals(MfpRoute.Invite("curto"), MfpDeepLinks.parse("https://my-family-pal.com/invite/curto"))
     }
 }

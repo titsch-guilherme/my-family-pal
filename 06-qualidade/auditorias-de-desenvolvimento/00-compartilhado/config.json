@@ -121,6 +121,13 @@
     },
     {
       "componente": "app-ios",
+      "nome": "core-simulador",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES=Core scripts/snapshots.sh {saida_dir} {saida}"
+    },
+    {
+      "componente": "app-ios",
       "nome": "family",
       "pasta": "codigo/apps/app-ios/Packages/Features/Family",
       "requer": "xcrun",
@@ -141,6 +148,18 @@
       "pasta": "codigo/apps/app-ios",
       "requer": "xcrun",
       "comando": "MFP_SNAPSHOT_PACKAGES='App Recipes' MFP_SNAPSHOT_ONLY='RecipesSnapshotTests/telaFolha()' scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "xctest-render"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots-family",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES=Family MFP_SNAPSHOT_ONLY='FamilySnapshotTests/primeiraVez()' scripts/snapshots.sh {saida_dir} {saida}",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",

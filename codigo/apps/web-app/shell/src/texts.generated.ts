@@ -53,6 +53,16 @@ export const PT_BR = {
     testSignInFailed: 'E-mail ou senha incorretos.',
     testOnly: 'Só para contas de teste neste ambiente.',
   },
+  blocked: {
+    title: 'Sua conta está bloqueada',
+    body: 'Você não pode usar o My Family Pal com esta conta agora. Seus dados continuam guardados.',
+    help: 'Para saber o motivo ou pedir o desbloqueio, escreva para o suporte. Você também pode pedir uma cópia dos seus dados ou a exclusão da conta.',
+    email: 'support@my-family-pal.com',
+    write: 'Escrever para o suporte',
+    copy: 'Copiar endereço de e-mail',
+    copied: 'Endereço copiado',
+    back: 'Voltar para o login',
+  },
   navigation: {
     healthSections: 'Seções de saúde',
     nutritionSections: 'Seções de alimentação',
@@ -137,6 +147,12 @@ export const PT_BR = {
     keepEditing: 'Continuar editando',
     discard: 'Descartar',
   },
+  tasks: {
+    title: 'Tarefas',
+  },
+  calendar: {
+    title: 'Calendário',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -192,6 +208,16 @@ export const EN_US: Texts = {
     testSignIn: 'Sign in with e-mail',
     testSignInFailed: 'Incorrect e-mail or password.',
     testOnly: 'Test accounts only in this environment.',
+  },
+  blocked: {
+    title: 'Your account is blocked',
+    body: "You can't use My Family Pal with this account right now. Your data is still saved.",
+    help: 'To find out why or ask us to unblock it, write to support. You can also ask for a copy of your data or to delete your account.',
+    email: 'support@my-family-pal.com',
+    write: 'Write to support',
+    copy: 'Copy e-mail address',
+    copied: 'Address copied',
+    back: 'Back to sign in',
   },
   navigation: {
     healthSections: 'Health sections',
@@ -276,5 +302,11 @@ export const EN_US: Texts = {
     discardTitle: 'Discard what you changed?',
     keepEditing: 'Keep editing',
     discard: 'Discard',
+  },
+  tasks: {
+    title: 'Tasks',
+  },
+  calendar: {
+    title: 'Calendar',
   },
 };

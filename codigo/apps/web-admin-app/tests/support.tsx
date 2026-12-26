@@ -8,6 +8,7 @@ import { render, screen } from '@testing-library/react';
 import axe from 'axe-core';
 import { MemoryRouter } from 'react-router';
 import { expect } from 'vitest';
+import type { AdminModuleRegistration } from '../src/app/admin-modules.ts';
 import { AdminRoutes } from '../src/app/App.tsx';
 import type { OperatorRole } from '../src/modules/operator-access/index.ts';
 
@@ -22,17 +23,20 @@ export const operator = (roles: readonly OperatorRole[], over: Record<string, un
   });
 export const problem = (status: number, code: string) => Response.json({ title: code, status, code }, { status, headers: { 'content-type': 'application/problem+json' } });
 
-export type Answer = (url: string, init: RequestInit | undefined) => Response;
+export type Answer = (url: string, init: RequestInit | undefined) => Response | Promise<Response>;
 
-export async function open(path: string, answer: Answer, session: SessionProvider = createDevSessionProvider()) {
+export async function open(path: string, answer: Answer, session: SessionProvider = createDevSessionProvider(), modules?: readonly AdminModuleRegistration[]) {
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
   const requests: string[] = [];
+  const adminParams: unknown[] = [];
   const runtime = createWebRuntime(config, {
     app: 'web-admin-app',
     origin: 'http://localhost',
     session,
     fetch: async (input, init) => {
       requests.push(String(input));
+      const params = new Headers(init?.headers).get('x-mfp-admin-params');
+      if (params) adminParams.push(JSON.parse(Buffer.from(params, 'base64url').toString()));
       return answer(String(input), init);
     },
   });
@@ -41,11 +45,11 @@ export async function open(path: string, answer: Answer, session: SessionProvide
   render(
     <WebRuntimeProvider runtime={runtime}>
       <MemoryRouter initialEntries={[path]}>
-        <AdminRoutes />
+        <AdminRoutes {...(modules ? { modules } : {})} />
       </MemoryRouter>
     </WebRuntimeProvider>,
   );
-  return { session, requests };
+  return { session, requests, adminParams };
 }
 
 export const menu = async () => (await screen.findByRole('navigation', { name: 'Navegação do backoffice' })).textContent;

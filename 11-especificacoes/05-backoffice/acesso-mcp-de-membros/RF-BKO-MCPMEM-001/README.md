@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-MCPMEM-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros]
 afeta: [servico-identidade-familia, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-MCPMEM-001 — Liberar o MCP para um membro
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-MCPMEM-001](../../../../01-requisitos-funcionais/05-backoffic
 
 ## Design
 
-[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar
+[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar

@@ -3,11 +3,13 @@
 // weeks and an empty next week. Generating copies the family's pattern into the week, as a draft, with the coverage
 // warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
 
-import { addDays, mondayOf, weekDays, type Coverage, type FoodServing, type Meal, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
+import { addDays, mondayOf, weekDays, type Coverage, type FlexibleIngredient, type FoodServing, type Meal, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
+import { MAX_TO_BUY, withAdded, withChecked, withMoved, withText, without, type ShoppingItem, type ShoppingList } from '../../domain/shopping.ts';
 
-/** `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu';
+/** `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). `flexible`: the
+ * bread, the rice and the chicken are flexible, as in `semanaFlexivel` (RF-ALI-CARDAPIO-014). */
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet';
 
 export const FAKE_TODAY = '2026-12-12';
 const FAMILY = 'familia-exemplo';
@@ -61,6 +63,53 @@ const RESTRICTIONS: Record<string, MemberRestrictions> = {
   marina: { memberId: 'marina', diet: 'vegetarian', restrictions: [], excludedAllergens: [] },
   lia: { memberId: 'lia', diet: null, restrictions: ['allergy-peanut'], excludedAllergens: ['peanut'] },
 };
+
+/** Flexible ingredients of the `flexible` persona, by recipe: grams per serving. */
+const FLEXIBLE: Readonly<Record<string, ReadonlyArray<readonly [foodId: string, name: string, amountPerServing: number]>>> = {
+  'receita-pao-com-ovos-mexidos': [['alimento-pao-frances', 'Pão francês', 60]],
+  'receita-frango-ao-curry-com-arroz': [
+    ['alimento-arroz-branco-cru', 'Arroz branco cru', 46.25],
+    ['alimento-peito-de-frango', 'Peito de frango', 125],
+  ],
+};
+/** What the menu of Saturday changed to reach the targets (prototype Cardapio, `semanaFlexivel`). */
+const ADJUSTED: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  'alimento-pao-frances': { guilherme: 150, marina: 75 },
+  'alimento-arroz-branco-cru': { guilherme: 60, marina: 60 },
+};
+
+type Amounts = ReadonlyArray<{ readonly memberId: string; readonly foodId: string; readonly amount: number }>;
+
+/** The meal with its flexible ingredients: `adjusted` by the menu and `byHand` by an adult, else the recipe's amount. */
+function withFlexible(meal: MenuMeal, adjusted: Amounts, byHand: Amounts = []): MenuMeal {
+  const of = (list: Amounts, foodId: string, memberId: string) => list.find((a) => a.foodId === foodId && a.memberId === memberId)?.amount;
+  const flexibleIngredients = (FLEXIBLE[meal.recipeId] ?? []).map(([foodId, name, amountPerServing]): FlexibleIngredient => {
+    const members = meal.servings.map(({ memberId, servings }) => {
+      const manual = of(byHand, foodId, memberId);
+      const amount = manual ?? of(adjusted, foodId, memberId) ?? amountPerServing * servings;
+      return { memberId, amount, adjusted: amount !== amountPerServing * servings, manual: manual !== undefined };
+    });
+    return { foodId, name, unit: 'g', amountPerServing, members, totalAmount: members.reduce((sum, m) => sum + m.amount, 0) };
+  });
+  return flexibleIngredients.length > 0 ? { ...meal, flexibleIngredients } : meal;
+}
+
+const SATURDAY = '2026-12-12';
+const flexibleWeek = (menu: WeeklyMenu): WeeklyMenu => {
+  const adjusted = Object.entries(ADJUSTED).flatMap(([foodId, members]) => Object.entries(members).map(([memberId, amount]) => ({ foodId, memberId, amount })));
+  const covered: Record<string, Coverage['percent']> = { guilherme: { kcal: 104, protein: 91, carbs: 90, fat: 128 }, marina: { kcal: 106, protein: 97, carbs: 92, fat: 128 } };
+  return {
+    ...menu,
+    meals: menu.meals.map((m) => withFlexible(m, m.date === SATURDAY ? adjusted : [])),
+    coverage: menu.coverage.map((c) => (c.date === SATURDAY ? { ...c, percent: covered[c.memberId] ?? c.percent } : c)),
+  };
+};
+
+/** The day Marina's target is met: the calories and every macro (prototype Cardapio, `semanaAtendida`). */
+const metWeek = (menu: WeeklyMenu): WeeklyMenu => ({
+  ...menu,
+  coverage: menu.coverage.map((c) => (c.date === SATURDAY && c.memberId === 'marina' ? { ...c, percent: { kcal: 101, protein: 95, carbs: 98, fat: 104 } } : c)),
+});
 
 const byId = (id: string) => FAKE_MENU_RECIPES.find((r) => r.recipeId === id);
 
@@ -139,6 +188,36 @@ function planWeek(recipes: ReadonlyArray<FakeRecipe>, days: ReadonlyArray<string
   return { meals, warnings: [...warnings] };
 }
 
+const written = (itemId: string, text: string, checkedAt?: string): ShoppingItem => ({ itemId, kind: 'written', text, ...(checkedAt ? { checkedAt } : {}) });
+const fromMenu = (foodId: string, name: string, value: number, unit: 'g' | 'mL' = 'g', measure?: { quantity: number; measureId: string; measureName: string }): ShoppingItem => ({
+  itemId: foodId,
+  kind: 'menu',
+  food: { foodId, name },
+  amount: { value, unit, ...(measure ? { measure } : {}) },
+});
+
+/** Two written items and what the menu of 14 to 20 December asks for: 7 servings of the curry (dados-de-exemplo). */
+export const FAKE_SHOPPING: ShoppingList = {
+  ready: true,
+  toBuy: [
+    written('parmesao', 'Parmesão'),
+    written('papel-toalha', 'Papel-toalha'),
+    fromMenu('cebola', 'Cebola', 262.5, 'g', { quantity: 1.75, measureId: 'medida-grande', measureName: 'large' }),
+    fromMenu('arroz-branco-cru', 'Arroz branco cru', 323.75),
+    fromMenu('creme-de-leite', 'Creme de leite', 350),
+    fromMenu('peito-de-frango', 'Peito de frango', 875),
+    fromMenu('azeite', 'Azeite', 23.33),
+    fromMenu('curry-em-po', 'Curry em pó', 14),
+    fromMenu('leite-de-coco', 'Leite de coco', 350, 'mL'),
+  ],
+  checked: [
+    written('ovos', 'Ovos', '2026-12-12T15:00:00.000Z'),
+    written('limao', 'Limão', '2026-12-12T14:00:00.000Z'),
+    written('extrato-de-baunilha', 'Extrato de baunilha', '2026-12-12T13:00:00.000Z'),
+    written('tortilha', 'Tortilha', '2026-12-12T12:00:00.000Z'),
+  ],
+};
+
 export interface FakeMenuState {
   readonly persona: FakePersona;
   menus: Record<string, WeeklyMenu>;
@@ -151,6 +230,9 @@ export interface FakeMenuState {
   recipes: ReadonlyArray<FakeRecipe>;
   /** Foods marked for the menu, each with its default measure. */
   foods: ReadonlyArray<FakeRecipe>;
+  shopping: ShoppingList;
+  /** The lists before a removal or a clearing, for "Desfazer". */
+  shoppingBefore: ShoppingList | null;
   seq: number;
 }
 
@@ -174,8 +256,10 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
           '2026-11-16': week('2026-11-16', 'cardapio-2026-11-16', 26),
           '2026-11-23': week('2026-11-23', 'cardapio-2026-11-23'),
           '2026-11-30': week('2026-11-30', 'cardapio-2026-11-30'),
-          '2026-12-07': week('2026-12-07', 'cardapio-2026-12-07'),
+          '2026-12-07': persona === 'flexible' ? flexibleWeek(week('2026-12-07', 'cardapio-2026-12-07')) : persona === 'targetMet' ? metWeek(week('2026-12-07', 'cardapio-2026-12-07')) : week('2026-12-07', 'cardapio-2026-12-07'),
         },
+    shopping: empty || first ? { ready: true, toBuy: [], checked: [] } : FAKE_SHOPPING,
+    shoppingBefore: null,
     seq: 0,
   };
 }
@@ -200,6 +284,9 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
     delete state.dismissedWarnings[menu.weekStart];
   };
   const recover = (menu: WeeklyMenu, meals: MenuMeal[]): WeeklyMenu => ({ ...menu, meals: [...meals].sort((a, b) => a.date.localeCompare(b.date) || order(a.meal) - order(b.meal)) });
+  const shoppingItem = (itemId: string) => {
+    if (![...state.shopping.toBuy, ...state.shopping.checked].some((i) => i.itemId === itemId)) throw new MenuError('shopping-item-not-found');
+  };
   const order = (m: Meal) => ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'].indexOf(m);
   const same = (a: Slot, b: Slot) => a.date === b.date && a.meal === b.meal;
 
@@ -217,7 +304,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       const dismissed = state.dismissedWarnings[menu.weekStart]?.[self()] ?? [];
       const warnings = (menu.warnings ?? []).filter((w) => !dismissed.includes(w));
       if (state.persona !== 'dependent') return { ...structuredClone(menu), warnings };
-      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:')) };
+      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:') && (!w.startsWith('targets-changed:') || w === `targets-changed:${self()}`)) };
     },
     async generateMenu(_familyId, weekStart, options) {
       // Generating takes a few seconds in the service (ADR-0050): long enough to see the `gerando` state.
@@ -247,7 +334,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       const menu = find(menuId);
       const current = menu.meals.find((m) => same(m, input));
       let meals = menu.meals.filter((m) => m !== current);
-      if (input.recipeId || input.servings?.length) {
+      if (input.recipeId || input.servings?.length || input.ingredientAmounts?.length) {
         const base = input.recipeId ? mealOf(input.date, input.meal, input.recipeId, [1, 1, 1]) : current;
         if (!base) throw new MenuError('recipe-required');
         if (input.recipeId && !byId(input.recipeId)) throw new MenuError('recipe-not-found');
@@ -257,7 +344,10 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
           const auto = input.recipeId ? base.servings.find((s) => s.memberId === m.memberId)! : (current?.servings.find((s) => s.memberId === m.memberId) ?? { memberId: m.memberId, servings: 1, manual: false });
           return manual ? { memberId: m.memberId, servings: manual.servings, manual: true } : (kept ?? auto);
         });
-        meals = [...meals, { ...base, servings }];
+        const kept = (manual: boolean): Amounts =>
+          (input.recipeId ? [] : (current?.flexibleIngredients ?? [])).flatMap((i) => i.members.flatMap((m) => (m.adjusted && m.manual === manual ? [{ foodId: i.foodId, memberId: m.memberId, amount: m.amount }] : [])));
+        const next = { ...base, servings };
+        meals = [...meals, state.persona === 'flexible' ? withFlexible(next, kept(false), [...(input.ingredientAmounts ?? []), ...kept(true)]) : next];
       } else if (!current) {
         throw new MenuError('meal-not-found');
       }
@@ -353,6 +443,48 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       await wait(latency);
       adult();
       state.guideDismissed = [...state.guideDismissed, 'guilherme'];
+    },
+    async getShoppingList() {
+      await wait(latency);
+      return structuredClone(state.shopping);
+    },
+    async prepareShoppingList() {
+      await wait(latency);
+      state.shopping = { ...state.shopping, ready: true };
+    },
+    async addShoppingItems(_familyId, texts) {
+      await wait(latency);
+      if (state.shopping.toBuy.length + texts.length > MAX_TO_BUY) throw new MenuError('shopping-list-full');
+      const items = texts.map((text) => written(`item-${++state.seq}`, text));
+      state.shopping = withAdded(state.shopping, items);
+      return items.map((i) => i.itemId);
+    },
+    async updateShoppingItem(_familyId, itemId, { text, beforeItemId }) {
+      await wait(latency);
+      shoppingItem(itemId);
+      if (text !== undefined) state.shopping = withText(state.shopping, itemId, text);
+      if (beforeItemId !== undefined) state.shopping = withMoved(state.shopping, itemId, beforeItemId);
+    },
+    async setShoppingItemsChecked(_familyId, itemIds, checked) {
+      await wait(latency);
+      itemIds.forEach(shoppingItem);
+      for (const id of itemIds) state.shopping = withChecked(state.shopping, id, checked, `${today}T16:10:00.000Z`);
+    },
+    async removeShoppingItem(_familyId, itemId) {
+      await wait(latency);
+      shoppingItem(itemId);
+      state.shoppingBefore = state.shopping;
+      state.shopping = without(state.shopping, itemId);
+    },
+    async clearCheckedShoppingItems() {
+      await wait(latency);
+      state.shoppingBefore = state.shopping;
+      state.shopping = { ...state.shopping, checked: [] };
+      return state.shoppingBefore.checked.map((i) => i.itemId);
+    },
+    async restoreShoppingItems() {
+      await wait(latency);
+      state.shopping = state.shoppingBefore ?? state.shopping;
     },
   };
 }

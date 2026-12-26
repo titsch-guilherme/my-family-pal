@@ -1,7 +1,7 @@
-import { baseExercise, BASE_EXERCISES, type Equipment, type Locale, type LogType, type MuscleGroup } from './catalogs.ts';
+import { baseExercise, BASE_EXERCISES, timerModeOf, type Equipment, type Locale, type LogType, type MuscleGroup, type TimerMode } from './catalogs.ts';
 import type { BodyAssessment, CustomExercise, Goal, Plan, ProgressEntry, Session, SessionExercise, SessionSet, Weekday, Workout } from './model.ts';
 import { WEEKDAYS } from './model.ts';
-import { localDateOf, type LocalNow } from './local-date.ts';
+import { compareInstants, localDateOf, type LocalNow } from './local-date.ts';
 
 // Values derived on reading (never stored): estimated duration, estimated 1RM, volume, records, goal progress and the
 // next workout of the plan. Pure functions over the read model.
@@ -16,6 +16,8 @@ export interface LibraryExercise {
   readonly secondaryMuscles: ReadonlyArray<MuscleGroup>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** How its time is counted; absent when it is not done by time (RN-SAU-EXERCICIO-002). */
+  readonly timerMode?: TimerMode;
   readonly status: 'active' | 'inactive';
   readonly steps: ReadonlyArray<string>;
   readonly illustration: string | null;
@@ -23,6 +25,11 @@ export interface LibraryExercise {
   /** One of the curated exercises of the catalog (ADR-0076). */
   readonly curated: boolean;
 }
+
+const timerModeIn = (e: Pick<LibraryExercise, 'logType' | 'timerMode'>): Pick<LibraryExercise, 'timerMode'> => {
+  const timerMode = timerModeOf(e.logType, e.timerMode);
+  return timerMode ? { timerMode } : {};
+};
 
 export const fromBase = (id: string, locale: Locale): LibraryExercise | undefined => {
   const base = baseExercise(id);
@@ -36,6 +43,7 @@ export const fromBase = (id: string, locale: Locale): LibraryExercise | undefine
     secondaryMuscles: base.secondaryMuscles,
     equipment: base.equipment,
     logType: base.logType,
+    ...timerModeIn(base),
     status: base.status,
     steps: base.steps[locale],
     illustration: base.illustration,
@@ -53,6 +61,7 @@ export const fromCustom = (c: CustomExercise): LibraryExercise => ({
   secondaryMuscles: c.secondaryMuscles,
   equipment: c.equipment,
   logType: c.logType,
+  ...timerModeIn(c),
   status: 'active',
   steps: [],
   illustration: null,
@@ -113,7 +122,8 @@ export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput, 
   const byUse = (a: LibraryExercise, b: LibraryExercise): number => {
     const ua = input.lastUsed.get(a.exerciseId);
     const ub = input.lastUsed.get(b.exerciseId);
-    if (ua && ub && ua !== ub) return ua < ub ? 1 : -1;
+    const order = ua && ub ? compareInstants(ub, ua) : 0;
+    if (order !== 0) return order;
     if (ua && !ub) return -1;
     if (!ua && ub) return 1;
     return a.name.localeCompare(b.name, locale);
@@ -200,7 +210,7 @@ const bestOf = (e: SessionExercise): Partial<Record<RecordKind, number>> => {
 const chronological = (sessions: ReadonlyArray<Session>): Session[] =>
   sessions
     .filter((s) => s.status === 'completed')
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+    .sort((a, b) => compareInstants(a.performedAt, b.performedAt) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 
 /**
  * Records of a member (RN-SAU-EXERCICIO-007): from the second session of an exercise on, a value that beats every
@@ -233,11 +243,27 @@ export const recordEvents = (sessions: ReadonlyArray<Session>): PersonalRecord[]
   return events;
 };
 
-/** Current records: the last record event of each exercise and kind. */
+/**
+ * Current records: the best mark of each exercise and kind, with the session where it was first reached, from the second
+ * session of the exercise on (RN-SAU-EXERCICIO-007). A mark of the first session that no other beat is the record too,
+ * although it was no record event (DIV-220).
+ */
 export const currentRecords = (sessions: ReadonlyArray<Session>): PersonalRecord[] => {
   const current = new Map<string, PersonalRecord>();
-  for (const r of recordEvents(sessions)) current.set(`${r.exerciseId}|${r.kind}`, r);
-  return [...current.values()];
+  const seen = new Map<string, number>();
+  for (const session of chronological(sessions)) {
+    for (const e of session.exercises) {
+      if (!e.sets.some(done)) continue;
+      seen.set(e.exerciseId, (seen.get(e.exerciseId) ?? 0) + 1);
+      for (const [kind, value] of Object.entries(bestOf(e)) as [RecordKind, number][]) {
+        const key = `${e.exerciseId}|${kind}`;
+        if (value > (current.get(key)?.value ?? 0)) {
+          current.set(key, { exerciseId: e.exerciseId, kind, value, unit: kind === 'max_reps' ? 'reps' : 'kg', sessionId: session.id, achievedAt: session.performedAt });
+        }
+      }
+    }
+  }
+  return [...current.values()].filter((r) => (seen.get(r.exerciseId) ?? 0) > 1);
 };
 
 export interface GoalProgress {
@@ -246,6 +272,10 @@ export interface GoalProgress {
   readonly percentComplete: number;
   readonly remaining: number;
   readonly targetReached: boolean;
+  /**
+   * How many entries deleting the goal deletes (`deleteGoal` in the command-side, DEC-121): the ones of a body assessment
+   * or that count for another goal stay, so the clients neither announce them nor ask for the reinforced confirmation.
+   */
   readonly entryCount: number;
 }
 
@@ -264,7 +294,7 @@ export const goalProgress = (goal: Goal, entries: ReadonlyArray<ProgressEntry>):
     percentComplete: Math.min(100, Math.max(0, Math.round(ratio * 100))),
     remaining: targetReached ? 0 : Math.round(Math.abs(currentValue - goal.targetValue) * 100) / 100,
     targetReached,
-    entryCount: Math.max(1, own.length),
+    entryCount: Math.max(1, own.filter((e) => e.assessmentId === null && e.goalIds.length === 1).length),
   };
 };
 

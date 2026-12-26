@@ -300,6 +300,6 @@ class MeasurementsViewModel @Inject constructor(useCases: HealthUseCases) : Heal
     fun newAssessment() {
         val s = ready() ?: return
         val m = member(s)
-        emit(HealthEffect.Navigate(MfpRoute.BodyAssessment(m.id.takeIf { it != s.viewerId })))
+        emit(HealthEffect.Navigate(MfpRoute.BodyAssessment(m.id.takeIf { it != s.viewerId }, useCases.savedAssessments(m.id))))
     }
 }

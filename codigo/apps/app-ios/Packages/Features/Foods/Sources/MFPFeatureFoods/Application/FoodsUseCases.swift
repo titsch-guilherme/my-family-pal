@@ -45,8 +45,8 @@ public final class FoodsUseCases: Sendable {
     }
 
     /// RF-ALI-ALIMENTO-005, -006: creates (returns the new id) or updates (returns `foodId`) from a valid form.
-    public func save(_ c: FoodsContext, form: FoodForm, foodId: String?) async throws -> String {
-        guard let input = form.validate().input else { throw FoodsError(.validation, "invalid-form") }
+    public func save(_ c: FoodsContext, form: FoodForm, foodId: String?, portuguese: Bool = false, stored: @Sendable (Double) -> Double = { $0 }) async throws -> String {
+        guard let input = form.validate(portuguese: portuguese, stored: stored).input else { throw FoodsError(.validation, "invalid-form") }
         guard let foodId else { return try await gateway.createFood(familyId: c.familyId, input: input) }
         try await gateway.updateFood(familyId: c.familyId, foodId: foodId,
                                      changes: FoodChanges(name: input.name, category: input.category, values: input.values, nutrients: input.nutrients))
@@ -90,8 +90,9 @@ public final class FoodsUseCases: Sendable {
         try await gateway.logFood(familyId: c.familyId, memberId: member, date: date, meal: meal, items: items)
     }
     @discardableResult
-    public func logPlanned(_ c: FoodsContext, member: String, date: DiaryDay, meal: Meal) async throws -> LogResult {
-        try await gateway.logPlannedMeal(familyId: c.familyId, memberId: member, date: date, meal: meal)
+    public func logPlanned(_ c: FoodsContext, member: String, date: DiaryDay, meal: Meal, servings: Double? = nil,
+                           replacement: PlannedReplacement? = nil) async throws -> LogResult {
+        try await gateway.logPlannedMeal(familyId: c.familyId, memberId: member, date: date, meal: meal, servings: servings, replacement: replacement)
     }
     public func update(_ c: FoodsContext, entryId: String, meal: Meal? = nil, measureId: String? = nil, quantity: Double? = nil) async throws {
         try await gateway.updateEntry(familyId: c.familyId, entryId: entryId, meal: meal, measureId: measureId, quantity: quantity)
@@ -130,6 +131,22 @@ public final class FoodsUseCases: Sendable {
         try await gateway.setTargets(familyId: c.familyId, memberId: member, targets: t)
     }
     public func deleteTargets(_ c: FoodsContext, member: String) async throws { try await gateway.deleteTargets(familyId: c.familyId, memberId: member) }
+
+    /// RF-ALI-MACRO-010: the suggested target for `params`; without goal and level, only what the health area knows.
+    public func suggest(_ c: FoodsContext, member: String, _ params: SuggestionParams) async throws -> Suggestion {
+        try await gateway.suggestTargets(familyId: c.familyId, memberId: member, params: params)
+    }
+
+    public func activeWeightGoalTitle(_ c: FoodsContext, member: String) async throws -> String? {
+        try await gateway.activeWeightGoalTitle(familyId: c.familyId, memberId: member)
+    }
+
+    /// "Usar esta meta" (RN-ALI-MACRO-014, -015): what the health area lacked, then the target with origin `suggested`.
+    public func useSuggestion(_ c: FoodsContext, member: String, writes: SuggestionHealthWrites, targets: Targets, today: String) async throws {
+        try await gateway.writeSuggestionHealth(familyId: c.familyId, memberId: member, writes: writes, today: today)
+        try await gateway.setTargets(familyId: c.familyId, memberId: member, targets: TargetsInput(
+            percentMode: true, kcal: targets.kcal, proteinG: targets.proteinG, carbsG: targets.carbsG, fatG: targets.fatG, percent: targets.percent, origin: .suggested))
+    }
     public func restrictions(_ c: FoodsContext, member: String) async throws -> DietaryRestrictions {
         try await gateway.restrictions(familyId: c.familyId, memberId: member)
     }

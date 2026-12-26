@@ -5,6 +5,7 @@
 
 import { DomainError } from '@mfp/service-kit/errors';
 import { MEALS, computeFromBasis, foodBasis, type Meal, type RecipeSnapshot } from './diary.ts';
+import type { Composition } from './composite.ts';
 import { round1, round2, type FoodValues, type Macros } from './food.ts';
 
 export const RECIPE_NAME_MAX = 80;
@@ -18,10 +19,17 @@ export interface IngredientInput {
   readonly foodId: string;
   readonly measureId: string;
   readonly quantity: number;
+  /**
+   * The menu may change its amount to reach each member's target (RN-ALI-RECEITA-014). Missing in an edit: the recipe
+   * keeps the mark it had, so an app that does not know it yet does not clear it (DEC-1700).
+   */
+  readonly flexible?: boolean | undefined;
 }
 
 /** Ingredient as stored: the input plus the values of the whole quantity, computed from the food. */
 export interface Ingredient extends IngredientInput {
+  /** Only when marked; an ingredient without calories never is. */
+  readonly flexible?: true;
   readonly name: string;
   readonly measureName: string;
   readonly baseAmount: number;
@@ -41,10 +49,24 @@ export interface Recipe extends RecipeSnapshot {
   readonly partialNutrients: ReadonlyArray<string>;
   readonly instructions: string | null;
   readonly prepMinutes: number | null;
+  /** Only in a copy of an app recipe: which one it came from (RN-ALI-RECEITA-012). */
+  readonly fromBaseRecipeId?: string;
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly version: number;
+}
+
+/** Recipe of the app (operators only; RN-ALI-RECEITA-011): the families read it and copy it. */
+export interface BaseRecipe {
+  readonly recipeId: string;
+  /** The en-US name; `names` has the pt-BR one. */
+  readonly name: string;
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
+  readonly servings: number;
+  readonly meals: ReadonlyArray<Meal>;
+  readonly ingredients: ReadonlyArray<IngredientInput>;
+  readonly active: boolean;
 }
 
 export interface RecipeFields {
@@ -58,8 +80,8 @@ export interface RecipeFields {
 
 export type RecipeChanges = Partial<RecipeFields>;
 
-/** A food as the recipe reads it (family copy or base item). */
-export type IngredientFood = FoodValues & { readonly foodId: string };
+/** A food as the recipe reads it (family copy, composite included, or base item). */
+export type IngredientFood = FoodValues & { readonly foodId: string; readonly composition?: Composition };
 
 const fail = (code: string, message: string): never => {
   throw new DomainError(code, message);
@@ -71,8 +93,9 @@ const checkName = (name: string): string => {
   return trimmed;
 };
 
-const checkServings = (servings: number): number => {
-  if (!Number.isInteger(servings) || servings < 1 || servings > SERVINGS_MAX) fail('invalid-servings', `A recipe makes 1 to ${SERVINGS_MAX} servings.`);
+/** 1 to 50 servings, for a recipe and for a composite food (RN-ALI-RECEITA-002, RN-ALI-ALIMENTO-023). */
+export const checkServings = (servings: number): number => {
+  if (!Number.isInteger(servings) || servings < 1 || servings > SERVINGS_MAX) fail('invalid-servings', `The ingredients make 1 to ${SERVINGS_MAX} servings.`);
   return servings;
 };
 
@@ -121,6 +144,7 @@ export function ingredientOf(food: IngredientFood, input: IngredientInput): Ingr
     values: computed.values,
     nutrients: computed.nutrients,
     allergens: [...food.allergens],
+    ...(input.flexible && food.per100.kcal > 0 ? { flexible: true } : {}),
   };
 }
 
@@ -131,6 +155,12 @@ const sum = (list: ReadonlyArray<Macros>): Macros =>
     carbsG: 0,
     fatG: 0,
   });
+
+const nutrientIdsOf = (ingredients: ReadonlyArray<Ingredient>) => [...new Set(ingredients.flatMap((i) => Object.keys(i.nutrients)))].sort();
+
+/** Nutrients that some ingredient informs and another does not, or that are already partial in a composite one (RN-ALI-RECEITA-010). */
+export const partialNutrientsOf = (ingredients: ReadonlyArray<Ingredient>, foods: ReadonlyMap<string, IngredientFood>): string[] =>
+  nutrientIdsOf(ingredients).filter((id) => ingredients.some((i) => i.nutrients[id] === undefined || foods.get(i.foodId)?.composition?.partialNutrients.includes(id)));
 
 /**
  * RN-ALI-RECEITA-004, -010: the sum of the ingredients divided by the servings. Nutrients: the sum of what the
@@ -144,20 +174,20 @@ export function perServingOf(ingredients: ReadonlyArray<Ingredient>, servings: n
     carbsG: round1(total.carbsG / servings),
     fatG: round1(total.fatG / servings),
   };
-  const ids = [...new Set(ingredients.flatMap((i) => Object.keys(i.nutrients)))].sort();
+  const ids = nutrientIdsOf(ingredients);
   const nutrientsPerServing = Object.fromEntries(ids.map((id) => [id, round2(ingredients.reduce((acc, i) => acc + (i.nutrients[id] ?? 0), 0) / servings)]));
-  const partialNutrients = ids.filter((id) => ingredients.some((i) => i.nutrients[id] === undefined));
-  return { perServing, nutrientsPerServing, partialNutrients };
+  return { perServing, nutrientsPerServing };
 }
 
 const derived = (ingredients: ReadonlyArray<Ingredient>, servings: number, foods: ReadonlyMap<string, IngredientFood>) => ({
   ...perServingOf(ingredients, servings),
+  partialNutrients: partialNutrientsOf(ingredients, foods),
   // The recipe carries the allergens and diets of its foods, for the diary and menu warnings (RN-ALI-RESTRICAO-*).
   allergens: [...new Set(ingredients.flatMap((i) => foods.get(i.foodId)?.allergens ?? []))].sort(),
   notForDiets: [...new Set(ingredients.flatMap((i) => foods.get(i.foodId)?.notForDiets ?? []))].sort(),
 });
 
-const buildIngredients = (inputs: ReadonlyArray<IngredientInput>, foods: ReadonlyMap<string, IngredientFood>, automatic = false): Ingredient[] => {
+export const buildIngredients = (inputs: ReadonlyArray<IngredientInput>, foods: ReadonlyMap<string, IngredientFood>, automatic = false): Ingredient[] => {
   // A recomputation the service does on its own (RN-ALI-RECEITA-005) keeps what the recipe already had: a measure that
   // left the food becomes its grams or milliliters, which may pass the limit typed by a person (DEC-338, cr01 ALI-007).
   if (!automatic) checkIngredientInputs(inputs);
@@ -173,6 +203,7 @@ export function newRecipe(input: {
   readonly familyId: string;
   readonly fields: RecipeFields;
   readonly foods: ReadonlyMap<string, IngredientFood>;
+  readonly fromBaseRecipeId?: string;
   readonly createdBy: string;
   readonly now: Date;
 }): Recipe {
@@ -189,6 +220,7 @@ export function newRecipe(input: {
     ...derived(ingredients, servings, input.foods),
     instructions: checkInstructions(fields.instructions),
     prepMinutes: checkPrep(fields.prepMinutes),
+    ...(input.fromBaseRecipeId ? { fromBaseRecipeId: input.fromBaseRecipeId } : {}),
     createdBy: input.createdBy,
     createdAt: input.now.toISOString(),
     updatedAt: input.now.toISOString(),
@@ -202,7 +234,8 @@ export function newRecipe(input: {
  */
 export function updateRecipe(recipe: Recipe, changes: RecipeChanges, foods: ReadonlyMap<string, IngredientFood>, now: Date, automatic = false): Recipe {
   const servings = changes.servings === undefined ? recipe.servings : checkServings(changes.servings);
-  const inputs = changes.ingredients ?? recipe.ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity }));
+  const marked = new Set(recipe.ingredients.filter((i) => i.flexible).map((i) => i.foodId));
+  const inputs = (changes.ingredients ?? recipe.ingredients).map(({ foodId, measureId, quantity, flexible = marked.has(foodId) }) => ({ foodId, measureId, quantity, flexible }));
   const ingredients = buildIngredients(inputs, foods, automatic);
   return {
     ...recipe,
@@ -218,18 +251,17 @@ export function updateRecipe(recipe: Recipe, changes: RecipeChanges, foods: Read
   };
 }
 
-/** RN-ALI-RECEITA-005: a food of the family changed; the recipes that use it are recomputed. */
-export function recomputeWithFood(recipe: Recipe, food: IngredientFood, others: ReadonlyMap<string, IngredientFood>, now: Date): Recipe {
-  const foods = new Map(others);
-  foods.set(food.foodId, food);
-  // A measure the food no longer has keeps the amount it stood for, in grams or milliliters.
-  const measures = new Set(foodBasis(food).measures.map((m) => m.measureId));
-  const ingredients = recipe.ingredients.map(({ foodId, measureId, quantity, baseAmount, baseUnit }) =>
-    foodId === food.foodId && !measures.has(measureId)
-      ? { foodId, measureId: baseUnit === 'mL' ? 'milliliter' : 'gram', quantity: baseAmount }
-      : { foodId, measureId, quantity },
-  );
-  return updateRecipe(recipe, { ingredients }, foods, now, true);
-}
+/** The ingredients as they were typed; a measure the food no longer has keeps the amount it stood for, in grams or milliliters. */
+export const inputsWithMeasures = (ingredients: ReadonlyArray<Ingredient>, foods: ReadonlyMap<string, IngredientFood>): IngredientInput[] =>
+  ingredients.map(({ foodId, measureId, quantity, baseAmount, baseUnit }) => {
+    const food = foods.get(foodId);
+    return !food || foodBasis(food).measures.some((m) => m.measureId === measureId)
+      ? { foodId, measureId, quantity }
+      : { foodId, measureId: baseUnit === 'mL' ? 'milliliter' : 'gram', quantity: baseAmount };
+  });
 
-export const usesFood = (recipe: Recipe, foodId: string) => recipe.ingredients.some((i) => i.foodId === foodId);
+/** RN-ALI-RECEITA-005: a food of the family changed; the recipes that use it are recomputed with the current foods. */
+export const recomputeRecipe = (recipe: Recipe, foods: ReadonlyMap<string, IngredientFood>, now: Date): Recipe =>
+  updateRecipe(recipe, { ingredients: inputsWithMeasures(recipe.ingredients, foods) }, foods, now, true);
+
+export const usesFood = (made: Pick<Recipe, 'ingredients'>, foodId: string) => made.ingredients.some((i) => i.foodId === foodId);

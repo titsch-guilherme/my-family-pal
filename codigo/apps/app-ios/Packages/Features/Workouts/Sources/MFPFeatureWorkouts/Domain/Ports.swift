@@ -46,6 +46,8 @@ public struct SaveOptions: Sendable, Equatable, Codable {
 /// Porta de saída para o servico-saude (contratos `codigo/contratos/health`).
 public protocol WorkoutsGateway: Sendable {
     func viewer() async throws -> Viewer
+    /// The person left the account: what the gateway keeps of them leaves too.
+    func signedOut() async
     func members() async throws -> [HealthMember]
     // Biblioteca
     func exercises() async throws -> [Exercise]
@@ -65,6 +67,8 @@ public protocol WorkoutsGateway: Sendable {
     @discardableResult func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String
     func deleteWorkout(id: String) async throws
     func plan(memberId: String) async throws -> WorkoutPlan?
+    /// Os padrões de série do membro; quem não escolheu recebe os do app (RF-SAU-TREINO-019).
+    func trainingDefaults(memberId: String) async throws -> TrainingDefaults
     /// Devolve o id do plano que o serviço guardou (DEC-050).
     @discardableResult func savePlan(_ p: WorkoutPlan) async throws -> String
     /// A new plan, which becomes the active one; the one active before goes to the saved ones.
@@ -126,4 +130,8 @@ public struct WorkoutCopy: Sendable, Equatable {
     public let workoutIds: [String]
     public let planId: String?
     public init(workoutIds: [String], planId: String?) { self.workoutIds = workoutIds; self.planId = planId }
+}
+
+public extension WorkoutsGateway {
+    func signedOut() async {}
 }

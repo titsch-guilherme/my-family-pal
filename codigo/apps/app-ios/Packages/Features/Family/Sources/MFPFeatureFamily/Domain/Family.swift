@@ -105,6 +105,9 @@ public enum FamilyRules {
         isAdmin ? invites.filter { $0.state == .expired }.count : 0
     }
 
+    /// The format of the token of an invite link, the one of the QRY-GetInvitePreview contract (the web's `isInviteToken`).
+    public static func isInviteToken(_ token: String) -> Bool { token.wholeMatch(of: /[A-Za-z0-9_-]{22,128}/) != nil }
+
     public static func normalizeName(_ value: String) -> String {
         value.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
@@ -184,6 +187,10 @@ public protocol FamilyGateway: Sendable {
     func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws
     func registerUserAccount(termsVersion: String) async throws
     func deleteUserAccount() async throws
+    /// What an exercise that enters a workout of the member starts with (RF-SAU-TREINO-019), from the health service.
+    func getTrainingDefaults(_ familyId: String, memberId: String) async throws -> TrainingDefaults
+    /// One's own, or a dependent's by an adult; anyone else is refused (RN-SAU-TREINO-019).
+    func setTrainingDefaults(_ familyId: String, memberId: String, _ defaults: TrainingDefaults) async throws
     /// Commands of this run that answered with versions (ADR-0078); the default is 0.
     func versionedCommands() async -> Int
 }

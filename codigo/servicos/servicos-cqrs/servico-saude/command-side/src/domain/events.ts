@@ -6,6 +6,7 @@ export interface EventDataMap {
   readonly CustomExerciseCreated: { readonly exerciseId: string; readonly createdBy: string };
   readonly CustomExerciseUpdated: { readonly exerciseId: string };
   readonly CustomExerciseDeleted: { readonly exerciseId: string; readonly removedFromWorkoutIds: ReadonlyArray<string> };
+  readonly ExerciseVideoSet: { readonly exerciseId: string };
   readonly WorkoutCreated: {
     readonly workoutId: string;
     readonly memberId: string;
@@ -116,6 +117,7 @@ export interface EventDataMap {
     readonly activityLevel: string | null;
     readonly restingEnergyKcal: number | null;
   };
+  readonly TrainingDefaultsSet: { readonly memberId: string; readonly updatedBy: string };
 }
 
 export type EventName = keyof EventDataMap;

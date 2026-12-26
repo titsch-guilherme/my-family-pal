@@ -41,10 +41,12 @@ const MAX_ATTEMPTS = 3;
 interface Plan<R> {
   /** Family the command works on (`undefined`: the actor's current family, if any). */
   readonly familyId?: string | undefined;
-  /** Account the command works on when it is not the actor's (system commands only). */
+  /** Account the command works on when it is not the actor's (system and operator commands only). */
   readonly subject?: string | undefined;
   /** Accepts a `system` actor (the test-account cleanup, ADR-0066). */
   readonly allowSystem?: boolean | undefined;
+  /** Only for an operator of the backoffice, whom `@mfp/admin-kit` has already authorized (ADR-0061). */
+  readonly by?: 'operator' | undefined;
   /**
    * The actor leaves their current family, when it is not `familyId`, in the same transaction (RF-IDF-CONVITE-013,
    * cr01 IDF-006): the draft starts on that family and `apply` moves on to `familyId`.
@@ -52,6 +54,8 @@ interface Plan<R> {
   readonly leaveCurrentFamily?: boolean | undefined;
   readonly apply: (draft: Draft, before: Snapshot) => R;
   readonly output: (result: R, change: Change) => CommandOutput;
+  /** Effect outside the write model that has to happen for the command to be saved; repeated on a retry. */
+  readonly beforeCommit?: ((change: Change) => Promise<unknown>) | undefined;
   /** What the idempotency record keeps when it must not be the response itself (a secret in it, cr01 IDF-005). */
   readonly stored?: ((output: CommandOutput) => CommandOutput) | undefined;
 }
@@ -61,17 +65,21 @@ interface Plan<R> {
  * state + outbox + idempotency in one transaction. A concurrent change of the same family or account is retried
  * on fresh state (two simultaneous accepts of one link: only the first wins, RN-IDF-CONVITE-014).
  */
-const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R>): Promise<CommandOutput> => {
+export const run = async <R>(deps: Pick<CommandDeps, 'repo' | 'clock' | 'ids'>, envelope: CommandEnvelope, plan: Plan<R>): Promise<CommandOutput> => {
   const { actor } = envelope;
-  if (actor.type !== 'user' && actor.type !== 'assistant' && !(plan.allowSystem && actor.type === 'system')) {
+  const operator = actor.type === 'admin';
+  const person = actor.type === 'user' || actor.type === 'assistant';
+  if (plan.by === 'operator' ? !operator : !person && !(plan.allowSystem && actor.type === 'system')) {
     throw new ForbiddenError('Operation allowed only to the user themself.', 'user-required');
   }
   for (let attempt = 1; ; attempt += 1) {
-    const before = await load(deps.repo, plan.subject ?? actor.userId, plan.familyId, plan.leaveCurrentFamily === true);
+    const before = await loadSnapshot(deps.repo, plan.subject ?? (operator ? undefined : actor.userId), plan.familyId, plan.leaveCurrentFamily === true);
+    if (person) await assertNotBlocked(deps.repo, before, actor.userId);
     const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, before.leaving ?? before.family, before.users);
     const result = plan.apply(draft, before);
     const change = draft.change();
     const output = withVersions(plan.output(result, change), change);
+    await plan.beforeCommit?.(change);
     try {
       await deps.repo.commit({
         before,
@@ -81,6 +89,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
           traceparent: envelope.traceparent,
           causationId: envelope.idempotency.key,
           actorType: actor.type,
+          actorId: actor.userId,
         },
         idempotency: envelope.idempotency.recordFor(plan.stored ? plan.stored(output) : output),
       });
@@ -109,8 +118,19 @@ const withVersions = (output: CommandOutput, change: Change): CommandOutput => {
   return versions.length > 0 ? { ...output, versions } : output;
 };
 
-const load = async (repo: IdentityRepository, userId: string, familyId: string | undefined, leaving = false): Promise<Snapshot> => {
-  const actor = await repo.getUser(userId);
+/**
+ * RN-BKO-ACAO-003: a blocked account, or one of a blocked family, does nothing. Read from the write model, so it counts
+ * at once, before the token expires.
+ */
+const assertNotBlocked = async (repo: IdentityRepository, { family, leaving, users }: Snapshot, userId: string): Promise<void> => {
+  const user = users.get(userId);
+  if (!user) return;
+  const own = user.familyId ? ([family, leaving].find((f) => f?.familyId === user.familyId) ?? (await repo.getFamily(user.familyId))) : undefined;
+  if (user.block || own?.block) throw new ForbiddenError('The account is blocked.', 'account-blocked');
+};
+
+export const loadSnapshot = async (repo: IdentityRepository, userId: string | undefined, familyId: string | undefined, leaving = false): Promise<Snapshot> => {
+  const actor = userId ? await repo.getUser(userId) : undefined;
   const family = await repo.getFamily(familyId ?? actor?.familyId ?? '');
   const users = new Map<string, UserAccount>();
   if (actor) users.set(actor.userId, actor);

@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { type ArtifactItem, applyBaseCatalog, itemHash } from '../src/application/apply-base-catalog.ts';
 import { readBaseCatalogArtifact } from '../src/main/base-catalog-load.ts';
+import { type BaseFood, checkPer100, copyName, NAME_MAX } from '../src/domain/food.ts';
 import { ALLERGENS, CATEGORIES, DIETS, OPTIONAL_NUTRIENTS } from '../src/domain/reference-data.ts';
-import { allergensOf, isDiscard, mapFood } from '../../../../../ferramentas-de-carga/alimentos/mapeamento.ts';
+import { allergensOf, isDiscard, mapFood, tidy } from '../../../../../ferramentas-de-carga/alimentos/mapeamento.ts';
 import type { BaseCatalogLoadStore, StoredBaseItem } from '../src/ports/base-catalog-load.ts';
 
 /** The base catalog partition in memory, with what each call wrote. */
@@ -19,11 +20,11 @@ class MemoryLoadStore implements BaseCatalogLoadStore {
     return this.version;
   }
   async listStored(): Promise<StoredBaseItem[]> {
-    return [...this.items.entries()].map(([foodId, i]) => ({ foodId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false, barcode: (i.data['barcode'] as string | null) ?? null }));
+    return [...this.items.entries()].map(([itemId, i]) => ({ itemId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false, barcode: (i.data['barcode'] as string | null) ?? null }));
   }
-  async put(item: ArtifactItem, hash: string) {
-    if (this.items.get(item.foodId)?.origin === 'backoffice') return 'backoffice' as const;
-    this.items.set(item.foodId, { data: { ...item }, origin: 'carga', itemHash: hash });
+  async put(foodId: string, item: Readonly<Record<string, unknown>>, hash: string) {
+    if (this.items.get(foodId)?.origin === 'backoffice') return 'backoffice' as const;
+    this.items.set(foodId, { data: { ...item }, origin: 'carga', itemHash: hash });
     this.writes++;
     return 'written' as const;
   }
@@ -87,6 +88,16 @@ describe('RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos e aplicá-l
     }
   });
 
+  it('[RF-ALI-ALIMENTO-017] todo item da carga pode ser copiado e salvo de novo: nome limpo, macros até 100 g e cópia com até 80 caracteres', () => {
+    const { items } = readBaseCatalogArtifact(new URL('../../../../../ferramentas-de-carga/alimentos/artefato/', import.meta.url).pathname);
+    const wrong = (items as unknown as BaseFood[]).filter((i) =>
+      [i.name, i.names!['pt-BR']!].some((n) => n !== n.trim().replace(/\s+/g, ' ') || copyName(n).length === 0 || copyName(n).length > NAME_MAX));
+    expect(wrong.map((i) => i.name)).toEqual([]);
+    expect(() => (items as unknown as BaseFood[]).forEach((i) => checkPer100(i.per100))).not.toThrow();
+    const oil = { ...(items[0] as unknown as BaseFood), name: 'Oil,  flaxseed ', per100: { kcal: 884, proteinG: 0.11, carbsG: 0, fatG: 100 } };
+    expect(tidy(oil as never)).toMatchObject({ name: 'Oil, flaxseed', per100: { kcal: 884, proteinG: 0.11, carbsG: 0, fatG: 99.9 } });
+  });
+
   it('[RF-ALI-ALIMENTO-017] C03 Carga aplicada no deploy', async () => {
     const store = new MemoryLoadStore();
     store.items.set('alimento-seed', { data: { foodId: 'alimento-seed', origin: 'seed', active: true }, origin: 'seed' });
@@ -128,6 +139,16 @@ describe('RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos e aplicá-l
     // Not in the next artifact either: an operator's item is never deactivated by the load.
     await applyBaseCatalog(store, '2027-01-10.1', []);
     expect(store.items.get('usda-1')?.data['active']).toBe(true);
+  });
+
+  it('RN-BKO-CATBASE-003: a carga não toma o código de barras que o backoffice deu a outro item', async () => {
+    const store = new MemoryLoadStore();
+    store.items.set('usda-1', { data: { foodId: 'usda-1', name: 'Suco', barcode: '7890000000017', active: true }, origin: 'backoffice', itemHash: itemHash({ x: 1 }) });
+    store.barcodes.set('7890000000017', 'usda-1');
+    const report = await applyBaseCatalog(store, '2026-12-14.1', [item('usda-1', 'Juice'), item('off-1', 'Juice box', { barcode: '7890000000017' }), item('off-2', 'Oats', { barcode: '7890000000024' })]);
+    expect(report).toMatchObject({ written: 1, conflicts: ['off-1', 'usda-1'] });
+    expect(store.items.has('off-1')).toBe(false);
+    expect([...store.barcodes]).toEqual([['7890000000017', 'usda-1'], ['7890000000024', 'off-2']]);
   });
 
   it('[RF-ALI-ALIMENTO-017] o artefato versionado bate com o manifesto, e um arquivo alterado é recusado', () => {

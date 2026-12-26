@@ -33,9 +33,9 @@ Cenário: Busca curta demais
   Então a busca não é executada
 
 Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)
-  Dado que "Iogurte natural integral" é favorito de "Marina"
+  Dado que "Iogurte natural integral" é favorito da família
   Quando ela busca por "iogurte" no Adicionar alimento do diário
-  Então, em cada grupo da lista, os favoritos dela aparecem antes dos outros itens
+  Então, em cada grupo da lista, os favoritos aparecem antes dos outros itens
 ```
 
 **Casos de teste**
@@ -45,7 +45,7 @@ Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-
 | C01 Busca encontra itens do catálogo base e da família | ali | — | and, ios, web | and, ios, web |
 | C02 Busca sem resultado | — | — | and, ios, web | and, ios, web |
 | C03 Busca curta demais | ali | — | — | and, ios, web |
-| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali | — | and, ios, web | and, ios, web |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | and, ios, web | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-002 — Buscar alimento por código de barras
 
@@ -111,15 +111,15 @@ Cenário: Dependente com conta vinculada
 
 ### RF-ALI-ALIMENTO-004 — Adicionar alimento do catálogo base ao catálogo da família
 
-**Como** membro adulto, **quero** adicionar um alimento do catálogo base ao catálogo da família, ajustando a porção padrão, **para** tê-lo à mão nas receitas.
+**Como** membro adulto, **quero** adicionar um alimento do catálogo base ao catálogo da família, **para** tê-lo à mão nas receitas.
 
 - Origem: protótipo `Alimento.dc.html` (botão "Adicionar ao catálogo da família", campo "Porção padrão (g)"); (decidido em 2026-12-12, ALI-P-13). Regras: `RN-ALI-ALIMENTO-003`. Fluxo: `FL-ALI-ALIMENTO-01`.
 
 ```gherkin
 Cenário: Adicionar
   Dado que o usuário vê "Iogurte natural integral" do catálogo base
-  Quando altera a porção padrão para 170 g e toca em "Adicionar ao catálogo da família"
-  Então existe um alimento da família com os valores copiados do base e porção padrão 170 g
+  Quando toca em "Adicionar ao catálogo da família"
+  Então existe um alimento da família com os valores e a porção padrão copiados do base
   E o item passa a aparecer como "Da família" nas buscas
 
 Cenário: Já adicionado
@@ -127,8 +127,9 @@ Cenário: Já adicionado
   Então a ação não é oferecida e o app mostra "Já está no catálogo da família"
 
 Cenário: Porção inválida
-  Quando a porção padrão é zero ou negativa
-  Então o app recusa e indica o valor mínimo
+  Dado que "Iogurte natural integral" já é da família
+  Quando o usuário adiciona a ele uma medida com quantidade zero ou negativa
+  Então o app recusa e pede um valor maior que 0
 ```
 
 **Casos de teste**
@@ -434,24 +435,23 @@ Cenário: Valores por porção
   Então o app guarda os valores por 100 g (450 kcal, proteína 10 g, carboidrato 66,7 g, gordura 16,7 g)
   E "3 biscoitos (30 g)" vira a medida padrão do alimento
 
-Cenário: Etapas
+Cenário: Cadastro numa página
   Quando "Marina" toca em "Cadastrar alimento"
-  Então o app pede primeiro nome, marca, categoria e código de barras
-  E depois a porção (padrão de 100 g ou personalizada, com nome e quantidade em g ou mL)
-  E por fim os valores da porção
+  Então uma página só pede o nome, a forma de informar os valores (por 100 g, por porção do rótulo ou pelos ingredientes) e os valores
+  E salva tudo de uma vez
 
-Cenário: Nome da porção obrigatório na porção personalizada
+Cenário: Porção personalizada sem nome
   Dado que "Marina" escolheu porção personalizada
-  Quando deixa o nome da porção em branco
-  Então "Próximo" fica desativado
+  Quando informa a quantidade e deixa o nome da porção em branco
+  Então o alimento é salvo com a quantidade informada
 
 **Casos de teste**
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Valores por porção | ali | — | and, ios, web | and, ios, web |
-| C02 Etapas | — | — | — | and, ios, web |
-| C03 Nome da porção obrigatório na porção personalizada | ali | — | — | and, ios, web |
+| C02 Cadastro numa página | — | — | — | and, ios, web |
+| C03 Porção personalizada sem nome | ali | — | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos e aplicá-lo no deploy
 
@@ -603,3 +603,111 @@ Cenário: Alimento com restrição de um membro
 | C03 O cardápio usa o alimento nas refeições marcadas | ali | — | — | and, ios, web |
 | C04 Alimento sem refeição marcada | ali | — | — | — |
 | C05 Alimento com restrição de um membro | ali | — | — | — |
+
+### RF-ALI-ALIMENTO-020 — Usar um produto de marca do Open Food Facts
+
+**Como** membro adulto, **quero** achar pelo código de barras ou pelo nome um produto de marca que o USDA não traz, sabendo de onde vêm os dados, **para** registrar o que está na embalagem sem digitar o rótulo.
+
+- Origem: feedback CAR-02 da primeira rodada (produtos de marca com código de barras); completa a carga do `RF-ALI-ALIMENTO-017` (cenário "Open Food Facts em partição separada") com o que a pessoa vê; ADR-0046 (atribuição no detalhe do alimento). Regras: `RN-ALI-ALIMENTO-022`, `-006`, `-007`, `-013`, `-019`; `RN-ALI-RESTRICAO-003`. Telas: `Alimentos` e `AdicionarAlimento` (estado `detalheMarca`).
+
+```gherkin
+Cenário: Fonte do produto no detalhe
+  Dado o produto "Honey oat granola bar", da marca "Green Field", carregado do Open Food Facts com o código 0078000000016
+  Quando o usuário lê ou digita esse código
+  Então vê o nome, a marca, o código, a porção do rótulo e os valores por 100 g
+  E vê "Fonte: Open Food Facts (ODbL)." no lugar da fonte do USDA
+
+Cenário: A cópia da família mantém a fonte
+  Quando o usuário adiciona "Honey oat granola bar" ao catálogo da família
+  Então o alimento da família continua mostrando "Fonte: Open Food Facts (ODbL)."
+
+Cenário: Alérgenos que a fonte não informa
+  Dado que o Open Food Facts não traz alérgenos para "Honey oat granola bar"
+  Quando o usuário abre o detalhe
+  Então vê "Alérgenos não informados", e nunca que o produto não tem alérgenos
+
+Cenário: Alimento genérico antes do produto de marca
+  Dado que o catálogo base tem "Granola" do USDA e produtos de marca com "granola" no nome
+  Quando o usuário busca "granola"
+  Então o alimento genérico aparece antes dos produtos de marca
+  E a busca por "green field granola" traz primeiro os produtos dessa marca
+
+Cenário: Mesmo código nas duas fontes
+  Dado um código de barras que existe no USDA e no Open Food Facts
+  Quando o usuário lê esse código
+  Então o app abre o item do USDA
+
+Cenário: Nome do produto em português
+  Dado que o app está em pt-BR
+  Quando o usuário abre um produto de marca
+  Então vê o nome em português que a fonte traz ou, se não houver, o nome da embalagem, sem tradução automática
+
+Cenário: Produto com dados ruins fica fora
+  Dado um produto da fonte sem nome, sem calorias ou macros, com código inválido ou com valores impossíveis
+  Quando a equipe gera o artefato
+  Então o produto não entra e o relatório da carga conta o motivo
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Fonte do produto no detalhe | ali | — | and, ios, web | and, ios, web |
+| C02 A cópia da família mantém a fonte | ali | — | and, ios, web | and, ios, web |
+| C03 Alérgenos que a fonte não informa | ali | — | and, ios, web | and, ios, web |
+| C04 Alimento genérico antes do produto de marca | ali | — | — | and, ios, web |
+| C05 Mesmo código nas duas fontes | ali | — | — | — |
+| C06 Nome do produto em português | ali | — | — | — |
+| C07 Produto com dados ruins fica fora | ali | — | — | — |
+
+### RF-ALI-ALIMENTO-021 — Dividir o alimento composto em porções
+
+**Como** membro adulto, **quero** dizer quantas porções rende o que preparei com os ingredientes, **para** registrar a porção que comi em vez da panela inteira.
+
+- Origem: pedido do responsável em 2026-12-25, com as telas do Android: "adicionar um campo para definir quantas porções tem", "em vez de logar a panela, cadastrar que essa quantidade de ingredientes tem 5 porções". Completa o `RF-ALI-ALIMENTO-018`. Regras: `RN-ALI-ALIMENTO-023`, `RN-ALI-ALIMENTO-020`. Tela: `Alimentos` (estados `criarComposto`, com 1 porção, `criarCompostoPorcoes` e `criarCompostoErro`).
+
+```gherkin
+Cenário: Panela dividida em porções
+  Dado que "Marina" está cadastrando "Carne moída refogada" com ingredientes que somam 613,19 g e 865 kcal
+  Quando ela informa 5 em "Rende (porções)" e dá à porção o nome "1 porção"
+  Então a porção "1 porção (122,64 g)" tem 173 kcal
+  E "1 porção" vira a medida padrão do alimento
+
+Cenário: Registrar uma porção no diário
+  Dado o alimento composto "Carne moída refogada", que rende 5 porções
+  Quando "Guilherme" registra 1 porção dele no diário
+  Então o diário soma 173 kcal, e não as 865 kcal da panela inteira
+
+Cenário: Uma porção quando nada é informado
+  Quando "Marina" cadastra um alimento composto sem mexer em "Rende (porções)"
+  Então o campo está com 1
+  E a porção é a soma dos ingredientes
+
+Cenário: Mudar as porções de um alimento que já existe
+  Dado o alimento composto "Carne moída refogada", cadastrado com 1 porção e já registrado no diário
+  Quando "Marina" edita o alimento e informa 5 em "Rende (porções)"
+  Então a porção passa a ter 122,64 g e 173 kcal
+  E os registros do diário já feitos ficam como estavam
+
+Cenário: Número de porções inválido
+  Dado que "Marina" está cadastrando um alimento composto
+  Quando ela informa 0, 51 ou 2,5 em "Rende (porções)" e toca em "Salvar"
+  Então vê "Informe de 1 a 50 porções." no campo
+  E o alimento não é salvo
+
+Cenário: Só a parte da porção na lista de compras
+  Dado "Carne moída refogada", que rende 5 porções e leva 454 g de carne moída
+  Quando o cardápio aprovado usa 2 porções dela
+  Então a lista de compras conta dois quintos da carne moída
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Panela dividida em porções | ali | — | and, ios, web | and, ios, web |
+| C02 Registrar uma porção no diário | ali | — | — | and, ios, web |
+| C03 Uma porção quando nada é informado | ali | — | and, ios, web | — |
+| C04 Mudar as porções de um alimento que já existe | ali | — | — | and, ios, web |
+| C05 Número de porções inválido | ali | — | and, ios, web | and, ios, web |
+| C06 Só a parte da porção na lista de compras | ali | — | — | — |

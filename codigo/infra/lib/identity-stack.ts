@@ -23,6 +23,8 @@ import { retainInProd } from './removal.ts';
 export interface IdentityStackProps extends StackProps {
   readonly key: kms.IKey;
   readonly readTable: dynamodb.ITableV2;
+  /** Receives the sign-ins, where the environment has a backoffice. */
+  readonly timelineTable?: dynamodb.ITableV2 | undefined;
   readonly writeTable: dynamodb.ITableV2;
   /** Feature flags of the environment, read by the triggers (ADR-0066, ADR-0071). */
   readonly flags: FlagsAccess;
@@ -121,6 +123,13 @@ export class IdentityStack extends Stack {
       }),
     );
     const preToken = triggerFunction('PreToken', 'index.preTokenGeneration');
+    // Keeps the last use of each app for the backoffice (RF-BKO-VISAO-002): only puts items.
+    props.readTable.grant(preToken, 'dynamodb:PutItem');
+    if (props.timelineTable) {
+      preToken.addEnvironment('TIMELINE_TABLE', props.timelineTable.tableName);
+      props.timelineTable.grant(preToken, 'dynamodb:PutItem', 'dynamodb:ConditionCheckItem');
+    }
+    props.key.grantEncrypt(preToken);
     // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).
     const preAuthentication = triggerFunction('PreAuth', 'index.preAuthentication');
     const customMessage = triggerFunction('CustomMessage', 'index.customMessage');

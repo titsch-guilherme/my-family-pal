@@ -1,0 +1,58 @@
+appId: ${APP_ID}
+name: "trocar o número de um campo"
+---
+# env: CAMPO (o rótulo, em regex), VALOR (vazio só apaga) e ESQUERDA ("sim" quando o número fica à esquerda e o rótulo é
+# um texto à parte: o toque é no fim do campo).
+# No iPhone o toque duplo em cima do número, à direita do campo, o seleciona, e apagar tira a seleção.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          index: 1
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof ESQUERDA !== 'undefined'}
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          index: 1
+          point: "95%,50%"
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof ESQUERDA === 'undefined'}
+      notVisible: "${CAMPO}, .+"
+    commands:
+      - tapOn: ${CAMPO}
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "84%,50%"
+      - eraseText: 10
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "84%,50%"
+# Com a unidade dentro do campo ("Quanto?, g"), o número encosta no fim dele, antes da unidade.
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof ESQUERDA === 'undefined'}
+      visible: "${CAMPO}, .+"
+    commands:
+      - tapOn: "${CAMPO}, .+"
+      - doubleTapOn:
+          text: "${CAMPO}, .+"
+          point: "97%,50%"
+      - eraseText: 10
+      - doubleTapOn:
+          text: "${CAMPO}, .+"
+          point: "97%,50%"
+- eraseText: 10
+- runFlow:
+    when:
+      true: ${VALOR != ""}
+    commands:
+      - inputText: ${VALOR}
+- runFlow: fechar-teclado.yaml

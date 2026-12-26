@@ -3,13 +3,14 @@ name: "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-AL
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 01 — O catálogo de alimentos da família (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
-# teste vazia cria a família, busca no catálogo base (USDA, em inglês), lê um item verificado, adiciona-o à família,
+# Jornada 01 — O catálogo de alimentos da família (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia cria a família, busca no catálogo base (USDA, nomes em pt-BR), lê um item verificado, adiciona-o à família,
 # cadastra alimentos próprios (por 100 g, por porção do rótulo, um líquido), acrescenta uma medida, filtra por categoria
-# e exclui um alimento. Nada é simulado. Porte da jornada web 02/01; usa "Yogurt, plain, nonfat" onde os cenários falam
+# e exclui um alimento. Nada é simulado. Porte da jornada web 02/01; usa "Iogurte, natural, desnatado" onde os cenários falam
 # de "Iogurte natural integral".
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
@@ -59,7 +60,7 @@ onFlowComplete:
 - inputText: "y"
 - waitForAnimationToEnd
 - assertVisible: "A família ainda não cadastrou alimentos"
-- assertNotVisible: ".*Yogurt.*"
+- assertNotVisible: ".*Iogurte.*"
 - eraseText: 3
 - inputText: "xyzw"
 - extendedWaitUntil:
@@ -75,15 +76,15 @@ onFlowComplete:
 # Item verificado do catálogo base: selo na busca e no detalhe, valores por 100 g, distribuição e nada de edição
 # (ALIMENTO-015 C01, ALIMENTO-003 C01, ALIMENTO-014 C01, ALIMENTO-013 C02, ALIMENTO-006 C02).
 - eraseText: 6
-- inputText: "yogurt"
+- inputText: "iogurte natural desnatado"
 - extendedWaitUntil:
-    visible: "Yogurt, plain, nonfat"
+    visible: "Iogurte, natural, desnatado"
     timeout: 15000
 - assertVisible:
     text: "Verificado"
-    below: "Yogurt, plain, nonfat"
+    below: "Iogurte, natural, desnatado"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Yogurt, plain, nonfat"
+- tapOn: "Iogurte, natural, desnatado"
 - extendedWaitUntil:
     visible: "Leite e derivados.·.catálogo base.*"
     timeout: 15000
@@ -108,7 +109,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Adicionar ao catálogo da família"
 - extendedWaitUntil:
-    visible: "Yogurt, plain, nonfat agora é da família."
+    visible: "Iogurte, natural, desnatado agora é da família."
     timeout: 15000
 - extendedWaitUntil:
     visible: "Da família \\(1\\)"
@@ -127,21 +128,43 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Digite o nome do alimento, até 80 caracteres."
     direction: UP
+# O foco vai para "Nome" e abre o teclado; no formulário de uma coluna os macros ficam abaixo.
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Informe o valor em gramas."
+    direction: DOWN
 - assertVisible: "Informe o valor em gramas."
 - assertVisible: "Cadastrar alimento"
 
 # Macros acima de 100 g a cada 100 g são recusados com o limite (ALIMENTO-005 C03).
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Pão da padaria da esquina"
-- tapOn: "Carboidrato, g"
-- inputText: "80"
-- tapOn: "Proteína, g"
-- inputText: "30"
-- tapOn: "Gordura, g"
-- inputText: "3"
-- runFlow: ../../subflows/fechar-teclado.yaml
+# O teclado ainda abrindo faria a rolagem parar antes da hora e cobriria o próximo campo.
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "80"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "30"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "3"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -153,27 +176,17 @@ onFlowComplete:
 
 # Cadastro válido sem calorias: o app calcula pelos macros, e a família vem antes do base na busca, sem selo
 # (ALIMENTO-005 C01, ALIMENTO-001 C01, ALIMENTO-015 C02); a categoria é escolhida no cadastro (ALIMENTO-012 C01).
-# Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
-- tapOn: "Carboidrato, g"
-- repeat:
-    times: 6
-    commands:
-      - pressKey: Remote Dpad Right
-- eraseText: 6
-- inputText: "50"
-# Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
-- tapOn: "Proteína, g"
-- repeat:
-    times: 6
-    commands:
-      - pressKey: Remote Dpad Right
-- eraseText: 6
-- inputText: "8"
-- runFlow: ../../subflows/fechar-teclado.yaml
-- scrollUntilVisible:
-    element: "Categoria.*"
-    direction: UP
-- tapOn: "Categoria.*"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "50"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "8"
+- runFlow: ../../subflows/abrir-categoria-do-alimento.yaml
 - tapOn: "Pães e panificados"
 - scrollUntilVisible:
     element: "Salvar"
@@ -187,25 +200,32 @@ onFlowComplete:
     text: ".*100 g · 259 kcal.*"
     below: "Pão da padaria da esquina"
 - tapOn: "Buscar alimento"
-- inputText: "yogurt"
+- inputText: "iogurte natural desnatado"
 - extendedWaitUntil:
     visible: "Catálogo base"
     timeout: 15000
+- runFlow: ../../subflows/fechar-teclado.yaml
 - assertVisible:
-    text: "Yogurt, plain, nonfat"
+    text: "Iogurte, natural, desnatado"
     below: "Da família.*"
 - assertVisible:
-    text: "Yogurt, Greek, plain, lowfat"
+    text: "Iogurte, grego, natural, desnatado"
     below: "Catálogo base"
-- runFlow: ../../subflows/fechar-teclado.yaml
 - takeScreenshot: and-e2e-02-01-familia-antes-do-base
 
 # Sem sódio informado, o detalhe não mostra sódio; e uma medida nova aparece no alimento (ALIMENTO-013 C02,
 # ALIMENTO-010 C03).
-- tapOn: "Buscar alimento"
-- eraseText: 10
+- tapOn:
+    text: "Buscar alimento"
+    point: "87%,50%"
+- eraseText: 30
 - inputText: "pão da padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# A lista da busca anterior fica na tela até a nova chegar, e o alimento muda de lugar.
+- extendedWaitUntil:
+    notVisible: "Iogurte, grego, natural, desnatado"
+    timeout: 15000
+- waitForAnimationToEnd
 - tapOn: "Pão da padaria da esquina"
 - extendedWaitUntil:
     visible: "Informação nutricional.*"
@@ -219,11 +239,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Medidas do .*"
     timeout: 15000
-- tapOn: "Medida: .*"
+# O campo diz a medida escolhida: no Android junto do rótulo, no iPhone como valor.
+- tapOn: "Medida: .*|porção padrão"
 - tapOn: "fatia"
-- tapOn: "Equivale a, g"
-- inputText: "40"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Equivale a, g"
+      VALOR: "40"
 - tapOn: "Adicionar medida"
 - extendedWaitUntil:
     visible: "Medida adicionada."
@@ -243,21 +266,31 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Filé de frango"
-- tapOn: "Carboidrato, g"
-- inputText: "0"
-- tapOn: "Proteína, g"
-- inputText: "23"
-- tapOn: "Gordura, g"
-- inputText: "2"
-- runFlow: ../../subflows/fechar-teclado.yaml
-- scrollUntilVisible:
-    element: "Categoria.*"
-    direction: UP
-- tapOn: "Categoria.*"
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "0"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "23"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "2"
+- runFlow: ../../subflows/abrir-categoria-do-alimento.yaml
 - scrollUntilVisible:
     element: "Aves"
     direction: DOWN
@@ -265,9 +298,11 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Sódio, mg"
     direction: DOWN
-- tapOn: "Sódio, mg"
-- inputText: "70"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Sódio, mg"
+      VALOR: "70"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -304,21 +339,45 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Suco de laranja integral"
-- tapOn: "Carboidrato, g"
-- inputText: "10"
-- tapOn: "Proteína, g"
-- inputText: "0,7"
-- tapOn: "Gordura, g"
-- inputText: "0,2"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/fechar-teclado-da-folha.yaml
+# "Líquido (mL)" fica acima dos valores: é escolhido antes deles, e a marca é conferida.
 - scrollUntilVisible:
     element: "Líquido \\(mL\\)"
     direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Líquido \\(mL\\)"
+# No Android a marca de selecionado fica em outro elemento.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          text: "Líquido \\(mL\\)"
+          selected: true
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "10"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "0,7"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "0,2"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -344,26 +403,62 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Biscoito de aveia"
 - tapOn: "Por porção do rótulo"
-- tapOn: "Porção do rótulo, g"
-- inputText: "30"
-- tapOn:
-    text: "Nome da porção.*"
-    index: 1
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Porção do rótulo, g"
+      VALOR: "30"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "135"
+      NOVO: "sim"
+# No iPhone o campo seguinte pode ficar atrás do teclado, e o toque não o alcança.
+- scrollUntilVisible:
+    element: "Carboidrato, g"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "20"
+      NOVO: "sim"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "3"
+      NOVO: "sim"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "5"
+      NOVO: "sim"
+# O nome da porção vai por último: com o teclado de texto aberto, o Salvar sobe até o campo Calorias e recebe o toque dele.
+- scrollUntilVisible:
+    element: "Nome da porção.*"
+    direction: UP
+    centerElement: true
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção.*"
 - inputText: "3 biscoitos"
-- tapOn: "Calorias, kcal"
-- inputText: "135"
-- tapOn: "Carboidrato, g"
-- inputText: "20"
-- tapOn: "Proteína, g"
-- inputText: "3"
-- tapOn: "Gordura, g"
-- inputText: "5"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “3 biscoitos = 30 g”."
+    direction: DOWN
 - assertVisible: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “3 biscoitos = 30 g”."
 - scrollUntilVisible:
     element: "Salvar"

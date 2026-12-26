@@ -15,6 +15,8 @@ import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { BackofficeWebStack, backofficeApiParameter, backofficeClientParameter } from '../lib/backoffice-web-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
+import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
+import { CiRunnersStack } from '../lib/ci-runners-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
@@ -25,14 +27,17 @@ import { acknowledgeNagFindings } from '../lib/nag.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
 import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
-import { AgenteDataStack } from '../lib/services/agente-data-stack.ts';
+import { AgenteDataStack, photoOrigin } from '../lib/services/agente-data-stack.ts';
 import { AgenteStack, agentApiParameter } from '../lib/services/agente-stack.ts';
 import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
 import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
+import type { ManagementAccess } from '../lib/services/management-access.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
+import { TarefasECalendarioDataStack } from '../lib/services/tarefas-e-calendario-data-stack.ts';
+import { TarefasECalendarioStack } from '../lib/services/tarefas-e-calendario-stack.ts';
 import { ListaDeEsperaDataStack } from '../lib/services/lista-de-espera-data-stack.ts';
 import { ListaDeEsperaStack } from '../lib/services/lista-de-espera-stack.ts';
 
@@ -83,31 +88,44 @@ const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade
 // Operational feature flags (ADR-0013): AWS AppConfig, with the values of `codigo/contratos/flags/flags.json`.
 const flags = stack('flags', 'service', 'platform', 'internal', (id) => new FlagsStack(app, id, config, { env }));
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
-  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
+  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, timelineTable: svcData.timelineTable, flags }),
 );
+let managementAccess: ManagementAccess | undefined;
+let backofficeWeb: BackofficeWebStack | undefined;
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
-  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
+  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) =>
+    new BackofficeDataStack(app, id, config, data.key, { env, alarms: observability.alarms }),
+  );
   const management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
     new BackofficeStack(app, id, config, backoffice, {
       env,
       key: data.key,
       userPool: operators.userPool,
       webClient: operators.webClient,
+      mcpClients: operators.mcpClients,
       controlTable: backofficeData.controlTable,
       auditTable: backofficeData.auditTable,
+      exportBucket: backofficeData.exportBucket,
       version,
     }),
+  );
+  const mcp = stack('mcp-backoffice', 'service', 'mcp-backoffice', 'personal', (id) =>
+    new McpBackofficeStack(app, id, config, backoffice, { env, management: management.management, version }),
   );
   const web = stack('backoffice-web', 'edge', 'web-admin-app', 'public', (id) =>
     new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version }),
   );
+  managementAccess = management.management;
   // Order only, no export: it reads both ids from SSM at deploy.
   new ssm.StringParameter(management, 'ApiIdParameter', { parameterName: backofficeApiParameter(config.name), stringValue: management.api.apiId });
   new ssm.StringParameter(operators, 'WebClientIdParameter', { parameterName: backofficeClientParameter(config.name), stringValue: operators.webClient.userPoolClientId });
   web.addStackDependency(management);
+  // Its rules send `/mcp` to a route that has to exist.
+  web.addStackDependency(mcp);
   web.addStackDependency(operators);
+  backofficeWeb = web;
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
@@ -118,6 +136,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     key: data.key,
     writeTable: svcData.writeTable,
     readTable: svcData.readTable,
+    timelineTable: svcData.timelineTable,
     bus: messaging.bus,
     api: api.api,
     authorizer: api.authorizer,
@@ -127,6 +146,8 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     userPool: identity.userPool,
     webAppClient: identity.clients['web-app'],
     managedLoginDomain: identity.domainUrl,
+    devices: { android: identity.clients.android, ios: identity.clients.ios, web: identity.clients['web-app'] },
+    management: managementAccess && svcData.exports && { ...managementAccess, exports: svcData.exports },
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -139,10 +160,12 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     writeTable: saudeData.writeTable,
     readTable: saudeData.readTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     api: api.api,
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    management: managementAccess,
   }),
 );
 
@@ -167,17 +190,41 @@ stack('svc-lista-de-espera', 'service', 'servico-lista-de-espera', 'personal', (
 const svcAlimentacaoData = stack('svc-alimentacao-data', 'data', 'servico-alimentacao', 'personal', (id) =>
   new AlimentacaoDataStack(app, id, config, data.key, { env }),
 );
-stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
+const svcAlimentacao = stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
   new AlimentacaoStack(app, id, config, {
     env,
     key: data.key,
     writeTable: svcAlimentacaoData.writeTable,
     readTable: svcAlimentacaoData.readTable,
+    brandedTable: svcAlimentacaoData.brandedTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     alarms: observability.alarms,
     api: api.api,
     authorizer: api.authorizer,
     version,
+    management: managementAccess,
+  }),
+);
+// It reads the bucket of the catalog batches from SSM at deploy.
+backofficeWeb?.addStackDependency(svcAlimentacao);
+
+// Tasks and calendar service (module 08).
+const plannerData = stack('svc-tarefas-e-calendario-data', 'data', 'servico-tarefas-e-calendario', 'personal', (id) =>
+  new TarefasECalendarioDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'personal', (id) =>
+  new TarefasECalendarioStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: plannerData.writeTable,
+    readTable: plannerData.readTable,
+    bus: messaging.bus,
+    exports: svcData.exports,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+    alarms: observability.alarms,
   }),
 );
 
@@ -191,19 +238,29 @@ const agentStack = agent
         env,
         key: data.key,
         table: agent.data.table,
+        sharedTable: agent.data.sharedTable,
+        photos: agent.data.photos,
         userPool: identity.userPool,
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,
         bus: messaging.bus,
+        exports: svcData.exports,
         alarms: observability.alarms,
         version,
         settings: agent.settings,
+        management: managementAccess,
       }),
     )
   : undefined;
 // Read at deploy time, like the values below: the preview stack has no cross-stack export of the assistant.
 const agentOrigin = (scope: Construct): string =>
   `https://${ssm.StringParameter.valueForStringParameter(scope, agentApiParameter(config.name))}.execute-api.${config.region}.amazonaws.com`;
+
+// GitHub Actions runners (DEC-1652): in a network of their own, with no access to the other stacks.
+if (config.ciRunners) {
+  const { ciRunners } = config;
+  stack('ci-runners', 'service', 'platform', 'internal', (id) => new CiRunnersStack(app, id, config, ciRunners, { env }));
+}
 
 // Values the stacks deployed by hand (preview) read at deploy time, so they need no cross-stack export that a
 // pipeline deploy without them would try to remove.
@@ -299,7 +356,7 @@ if (config.preview && (config.preview.inPipeline || flag('preview'))) {
       version,
       webApp: config.preview?.webApp ?? false,
       runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope), agentStack ? agentOrigin(scope) : ''),
-      ...(agentStack ? { agentOrigin } : {}),
+      ...(agentStack ? { agentOrigin, photoOrigin: photoOrigin(config, agentStack.account) } : {}),
       // dev serves its own zone from Amplify (approved 2026-12-13); prod's zone is the apex of mfp-shared.
       ...(dns ? { domain: host } : config.apexZone ? { apexDomain: config.apexZone } : {}),
     }),

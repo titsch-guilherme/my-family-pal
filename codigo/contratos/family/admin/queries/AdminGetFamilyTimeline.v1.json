@@ -213,6 +213,53 @@
                     "type": "null"
                   }
                 ]
+              },
+              "subjectName": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Nome do membro de `subjectMemberId`, enquanto ele está na família."
+              },
+              "reason": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "support",
+                          "privacy",
+                          "abuse",
+                          "data-correction",
+                          "other"
+                        ],
+                        "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+                      }
+                    },
+                    "required": [
+                      "category",
+                      "text"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [

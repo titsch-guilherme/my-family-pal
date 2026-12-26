@@ -3,6 +3,7 @@ import { useConfig } from '@mfp/web-config/react';
 import { NavLink, Outlet } from 'react-router';
 import { roleNames } from '../modules/operator-access/index.ts';
 import { ADMIN_MODULES, adminNavEntries, type AdminModuleRegistration } from './admin-modules.ts';
+import { ACCOUNT_PATH } from './AccountPage.tsx';
 import './admin-layout.css';
 import { useOperator, useSignOut } from './OperatorGate.tsx';
 import { t } from './texts.ts';
@@ -33,12 +34,14 @@ export function AdminLayout(props: { readonly modules?: readonly AdminModuleRegi
           </NavLink>
         ))}
         <div className="mfp-nav-rail__footer admin-shell__operator">
-          <Avatar name={operator.name} size="sm" />
-          <span className="admin-shell__operator-text">
-            <b>{operator.name}</b>
-            <br />
-            {roleNames(operator.roles)}
-          </span>
+          <NavLink to={ACCOUNT_PATH} className="admin-shell__account" aria-label={t.opsAccount.open(operator.name)}>
+            <Avatar name={operator.name} size="sm" />
+            <span className="admin-shell__operator-text">
+              <b>{operator.name}</b>
+              <br />
+              {roleNames(operator.roles)}
+            </span>
+          </NavLink>
           <Button variant="text" size="sm" onClick={() => void signOut()}>
             {t.ops.signOut}
           </Button>
@@ -49,7 +52,7 @@ export function AdminLayout(props: { readonly modules?: readonly AdminModuleRegi
           {t.ops.narrowBody}
         </Banner>
         <SnackbarProvider>
-          <Outlet />
+          <Outlet context={operator} />
         </SnackbarProvider>
       </main>
     </div>

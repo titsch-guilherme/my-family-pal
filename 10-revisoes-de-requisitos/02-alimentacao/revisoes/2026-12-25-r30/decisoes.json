@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-25-r30",
+  "gerado_em": "2026-12-25T19:25:32",
+  "exportado_em": "2026-12-25T19:49:57Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Definir porções no alimento composto\" em 2026-12-25 19:49 UTC (\"r30 aprovado\"). Arquivo montado pela thread a partir dessa aprovação, com os quatro itens para decidir da rodada.",
+  "itens": {
+    "RF:RF-ALI-ALIMENTO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cf7595c9731f5728",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-021",
+      "titulo": "Dividir o alimento composto em porções"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "be69ac06a825e2bb",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "CT:RF-ALI-ALIMENTO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6964fe9c49c689a9",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-021 · casos de teste",
+      "titulo": "Dividir o alimento composto em porções"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fa94ae5e082c454e",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    }
+  }
+}

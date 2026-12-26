@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-API-009-servico-saude
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar a API de gestão por módulo no backoffice
 rf: RF-BKO-API-009
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-saude]
-base: 1cf7eb61f7dd33f6
-atualizado: 2026-12-23
+base: 5a9ecd209b06fb23
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-API-009 · servico-saude — Gerir treinos e objetivos de um membro pela API
@@ -84,7 +84,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-009.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-009 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-API-009.md](../../../../06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-009.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-009 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -101,15 +101,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminCreateGoal.v1.json` | `8c258a9e52d82645` |
-| Contrato | `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` | `7bc8d92b1677ce84` |
+| Contrato | `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` | `764049b2f0267eaa` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminDeleteGoal.v1.json` | `19ebb0033b3908b4` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminDeleteWorkout.v1.json` | `2f0ab8135ebd40ff` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminSetWorkoutPlan.v1.json` | `67e67377888a6ee4` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminUpdateGoal.v1.json` | `ccf54778c39d4cfa` |
-| Contrato | `codigo/contratos/health/admin/commands/AdminUpdateWorkout.v1.json` | `cf7e063a298056cc` |
+| Contrato | `codigo/contratos/health/admin/commands/AdminUpdateWorkout.v1.json` | `bd3c544c1f71bc7f` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetGoal.v1.json` | `436f196c9b57c07c` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` | `09005a99ea10667e` |
-| Contrato | `codigo/contratos/health/admin/queries/AdminGetWorkout.v1.json` | `854f6a7910f01fd3` |
+| Contrato | `codigo/contratos/health/admin/queries/AdminGetWorkout.v1.json` | `d0b56bdcdb8e8d79` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` | `aaede4bb58edf37d` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminListBodyAssessments.v1.json` | `2b8af2e90ff5230c` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminListGoals.v1.json` | `f46fffdcb768b7d4` |
@@ -119,7 +119,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Mesmo desenho do serviço de alimentação: `admin-mirror.ts` roda o caso de uso do app como a equipe, `whileRevealed` guarda os commands e `revealed` as consultas. Valores de saúde fora da prévia e da trilha (DEC-1505). Sessões só para leitura.
 <!-- manual:fim -->
 
 ## Histórico
@@ -128,3 +128,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` (b8f3cfd2→7bc8d92b) |
+| 2026-12-24 | status a fazer → implementada | Implementar a API de gestão por módulo no backoffice |
+| 2026-12-25 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` (7bc8d92b→764049b2); Contrato `codigo/contratos/health/admin/commands/AdminUpdateWorkout.v1.json` (cf7e063a→bd3c544c); Contrato `codigo/contratos/health/admin/queries/AdminGetWorkout.v1.json` (854f6a79→d0b56bdc) |

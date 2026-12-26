@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-ALIMENTO-009
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-22
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-ALIMENTO-009 — Catálogo base somente leitura para a família
@@ -17,7 +17,7 @@ Requisito: [RF-ALI-ALIMENTO-009](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

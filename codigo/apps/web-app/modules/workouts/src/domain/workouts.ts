@@ -6,6 +6,15 @@ export type Muscle =
   | 'chest' | 'back' | 'shoulders' | 'biceps' | 'triceps' | 'forearms' | 'abs' | 'lower_back' | 'glutes' | 'quadriceps' | 'hamstrings' | 'calves' | 'full_body' | 'cardio';
 export type Equipment = 'barbell' | 'dumbbell_pair' | 'dumbbell_single' | 'machine' | 'cable' | 'kettlebell' | 'band' | 'bodyweight' | 'other';
 export type LogType = 'weight_reps' | 'reps' | 'duration' | 'distance_duration';
+/** How the time of an exercise done by time is counted (RN-SAU-EXERCICIO-010). */
+export type TimerMode = 'countdown' | 'stopwatch';
+
+/**
+ * The timer mode of an exercise: none when it is not done by time, always the stopwatch for distance and time, and the
+ * countdown for the ones by duration saved before the mode existed (RN-SAU-EXERCICIO-010).
+ */
+export const timerModeOf = (e: { readonly logType: LogType; readonly timerMode?: TimerMode }): TimerMode | null =>
+  e.logType === 'distance_duration' ? 'stopwatch' : e.logType === 'duration' ? (e.timerMode ?? 'countdown') : null;
 export type ExerciseOrigin = 'base' | 'family';
 export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 export type RecordKind = 'max_load' | 'max_estimated_1rm' | 'max_reps' | 'max_session_volume';
@@ -48,6 +57,8 @@ export interface ExerciseSummary {
   readonly secondaryMuscles?: ReadonlyArray<Muscle>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** Only in the ones done by time; read it with `timerModeOf`. */
+  readonly timerMode?: TimerMode;
   readonly lastUsedAt?: string | null;
   /** Synonyms in the app's language and the curated flag (ADR-0076): the text search ranks with them. */
   readonly synonyms?: ReadonlyArray<string>;
@@ -60,6 +71,16 @@ export interface Exercise extends ExerciseSummary {
   readonly illustration?: string | null;
   readonly status: 'active' | 'inactive';
   readonly createdBy?: string | null;
+  /** The family's video of the exercise; null or absent without one (RF-SAU-EXERCICIO-007). */
+  readonly video?: ExerciseVideo | null;
+}
+
+/** A YouTube link the family keeps in an exercise, the library's or its own (RN-SAU-EXERCICIO-009). */
+export interface ExerciseVideo {
+  readonly url: string;
+  /** Member who added or changed it. */
+  readonly addedBy: string;
+  readonly addedAt: string;
 }
 
 export interface ExerciseSearch {
@@ -78,6 +99,7 @@ export interface NewCustomExercise {
   readonly secondaryMuscles: ReadonlyArray<Muscle>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
   readonly duplicatedFrom?: string;
 }
 
@@ -103,12 +125,16 @@ export interface DoneSet {
 /** Epley estimate of the one-repetition maximum, shown always as "estimated" (RN-SAU-EXERCICIO-005). */
 export const estimatedOneRepMax = (loadKg: number, reps: number): number => (reps <= 1 ? loadKg : Math.round(loadKg * (1 + reps / 30) * 10) / 10);
 
+/** Orders two ISO instants. They may come with different offsets, so their text does not tell which one is first. */
+export const compareInstants = (a: string, b: string): number => Date.parse(a) - Date.parse(b);
+
 /* ------------------------------------------------------------------------------------------ workouts */
 
 export interface WorkoutExercise {
   readonly exerciseId: string;
   readonly exerciseName: string;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
   readonly equipment: Equipment;
   readonly sets: ReadonlyArray<SetTarget>;
   readonly restSeconds: number;
@@ -151,9 +177,12 @@ export interface Plan {
   readonly days?: ReadonlyArray<PlanDay>;
   /** Structure model (RF-SAU-TREINO-010): positions in order, null = rest. */
   readonly cycle?: ReadonlyArray<{ readonly workoutId: string | null }>;
-  /** Who built the plan ("montado por Guilherme" for a dependent's plan); not in QRY-GetWorkoutPlan v1. */
+  /** Who built the plan ("montado por Guilherme" for a dependent's plan): a member id, or `TEAM_AUTHOR`. */
   readonly createdBy?: string | null;
 }
+
+/** The author the service gives, by name instead of a member id, for a plan the team built (RN-BKO-API-004). */
+export const TEAM_AUTHOR = 'Equipe My Family Pal';
 
 export interface PlanView {
   readonly active: Plan | null;

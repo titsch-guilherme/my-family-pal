@@ -304,6 +304,7 @@ public struct WorkoutsUseCases: Sendable {
     /// treino de quem saiu à próxima conta. A fila de envio fica.
     public func signedOut() async {
         for s in await store.open() { await ended(s) }
+        await gateway.signedOut()
     }
 
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.

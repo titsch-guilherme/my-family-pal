@@ -84,6 +84,25 @@ private struct WebFoodsData: Decodable {
     let diaryEntries: [WebEntry], aboveTargetEntries: [WebEntry]
     let plannedToday: [PlannedMeal], plannedTodayLia: [PlannedMeal], plannedTomorrow: [PlannedMeal]
     let favorites: [String: [WebQuick]], targets: [String: WebMemberTargets], restrictions: [String: WebRestrictions], diaryRecipes: [WebRecipe]
+    let health: [String: FakeHealth], staleWeights: [FakeHealth.Weight]
+}
+
+/// What the health area knows of a member, for the suggested target (prototype MetaNutricional `sugerida`, DEC-744).
+public struct FakeHealth: Decodable, Sendable, Equatable {
+    public struct Profile: Decodable, Sendable, Equatable {
+        public var sex: String?, birthDate: String?, heightCm: Double?, activityLevel: String?, restingKcal: Double?
+        public init() {}
+    }
+    public struct Weight: Decodable, Sendable, Equatable {
+        public let date: String, createdAt: String, kg: Double
+        public init(date: String, createdAt: String, kg: Double) { self.date = date; self.createdAt = createdAt; self.kg = kg }
+    }
+    public var profile: Profile, weights: [Weight], goalTargetKg: Double?, goalTitle: String?
+    public init(profile: Profile, weights: [Weight], goalTargetKg: Double?, goalTitle: String?) {
+        self.profile = profile; self.weights = weights; self.goalTargetKg = goalTargetKg; self.goalTitle = goalTitle
+    }
+    /// The latest weight record (by date, then by when it was made).
+    public var latest: Weight? { weights.max { ($0.date + $0.createdAt) < ($1.date + $1.createdAt) } }
 }
 
 /// The example data, decoded once.
@@ -107,6 +126,9 @@ public enum FakeFoodsData {
     public static var plannedTomorrow: [PlannedMeal] { web.plannedTomorrow }
     public static var favorites: [String: [QuickItem]] { web.favorites.mapValues { $0.map(\.item) } }
     public static var targets: [String: FakeTargets] { web.targets.mapValues(\.fake) }
+    public static var health: [String: FakeHealth] { web.health }
+    /// MetaNutricional `antiga`: the suggestion used 84 kg on 20 Nov; today's record is 81,4 kg (RF-ALI-MACRO-012).
+    public static var staleWeights: [FakeHealth.Weight] { web.staleWeights }
     public static var restrictions: [String: DietaryRestrictions] {
         web.restrictions.mapValues { DietaryRestrictions(diet: $0.diet, restrictions: $0.restrictions, excludedAllergens: $0.excludedAllergens) }
     }

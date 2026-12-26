@@ -17,8 +17,8 @@ import { useLibraryUseCases, useProtoState, useProtoTyped, useSessionUseCases } 
 import { cycleAfterLog, type QuickLog } from '../../../domain/quick-log.ts';
 import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutInput, workoutMuscles } from '../../../domain/plan.ts';
 import { MAX_CYCLE_DAYS, firstPlan, placementOf, placementParam } from '../../../domain/new-workout.ts';
-import { doneExerciseCount, type ActiveSession } from '../../../domain/session.ts';
-import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
+import { doneExerciseCount, type SessionProgress } from '../../../domain/session.ts';
+import { TEAM_AUTHOR, type ExerciseSummary, type Household, type Member, type Plan, type PlanDay, type Weekday, type Workout, type WorkoutExercise } from '../../../domain/workouts.ts';
 import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
 import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetSheet, SwapSheet } from './plan-sheets.tsx';
@@ -56,7 +56,7 @@ const PLACE_REFUSED: ReadonlySet<string> = new Set(['plan-placement-invalid', 'p
 const timeOf = (iso: string) => new Intl.DateTimeFormat(uiLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
 /** "Puxar 1 · 3 de 7 exercícios · começou às 7:42". */
-export const ongoingText = (s: ActiveSession): string => t.workouts.ongoingMeta(s.workoutName ?? t.workouts.freeWorkout, doneExerciseCount(s), s.exercises.length, timeOf(s.startedAt));
+export const ongoingText = (s: SessionProgress): string => t.workouts.ongoingMeta(s.workoutName ?? t.workouts.freeWorkout, doneExerciseCount(s), s.exercises.length, timeOf(s.startedAt));
 
 /** The most common rest of a workout ("descanso padrão 1:30"). */
 const usualRest = (w: Workout): number => {
@@ -66,18 +66,18 @@ const usualRest = (w: Workout): number => {
 };
 
 function planMeta(plan: Plan, view: PlanOverview, household: Household, member: Member, weeklyNext: ReturnType<typeof nextInWeek>): string {
-  const builtBy = plan.createdBy && plan.createdBy !== member.memberId ? household.members.find((m) => m.memberId === plan.createdBy) : undefined;
+  const builtBy = plan.createdBy === TEAM_AUTHOR ? TEAM_AUTHOR : plan.createdBy === member.memberId ? undefined : household.members.find((m) => m.memberId === plan.createdBy)?.displayName;
   if (plan.model === 'cycle') {
     const c = cycleCount(plan.cycle ?? []);
     const workouts = countText(c.workouts, t.workouts.countWorkoutsOne, t.workouts.countWorkouts);
     const rests = countText(c.rests, t.workouts.countRestsOne, t.workouts.countRests);
     const next = view.view.next;
     const nextRef = next && next.position != null ? t.workouts.nextRef(t.workouts.dayWithName(next.position + 1, next.workoutName)) : null;
-    if (builtBy) return dot(t.workouts.workoutPlanByStructure, t.workouts.workoutsAndRests(workouts, rests), t.workouts.builtBy(builtBy.displayName), nextRef);
+    if (builtBy) return dot(t.workouts.workoutPlanByStructure, t.workouts.workoutsAndRests(workouts, rests), t.workouts.builtBy(builtBy), nextRef);
     return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(c.days, workouts, rests), nextRef);
   }
   const n = (plan.days ?? []).filter((d) => d.workoutId).length;
-  return dot(t.workouts.planByWeekday, countText(n, t.workouts.countWorkoutsOne, t.workouts.countWorkouts), builtBy ? t.workouts.builtBy(builtBy.displayName) : null, weeklyNext ? t.workouts.nextRef(weeklyWhen(weeklyNext)) : null);
+  return dot(t.workouts.planByWeekday, countText(n, t.workouts.countWorkoutsOne, t.workouts.countWorkouts), builtBy ? t.workouts.builtBy(builtBy) : null, weeklyNext ? t.workouts.nextRef(weeklyWhen(weeklyNext)) : null);
 }
 
 /** "amanhã 18:00", "hoje 7:00", "quarta 18:00" (RF-SAU-TREINO-006). */
@@ -102,7 +102,7 @@ export function PlanPage() {
   const uc = useLibraryUseCases();
   // Back at the root of Treinos, the workout that was being created is over (saved or given up).
   useEffect(() => {
-    newWorkoutDraft = null;
+    forgetNewWorkoutDraft();
   }, []);
   const sessions = useSessionUseCases();
   const proto = useProtoState();
@@ -111,12 +111,13 @@ export function PlanPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
+  const onScreen = useOnScreen();
   const protoMember = proto === 'dependente' && hh ? hh.members.find((m) => m.kind === 'dependent') : undefined;
   const member = useMember(hh, params.get('member') ? undefined : protoMember);
   const memberId = member?.memberId ?? '';
   const overview = useQuery({ retry: retryLateMember, queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
-  const ongoing = useQuery({ retry: retryLateMember, queryKey: keys.session(memberId), queryFn: ({ signal }) => sessions.getActiveSession(memberId, { signal }), enabled: !!member && askSession });
+  const ongoing = useQuery({ retry: retryLateMember, queryKey: keys.session(memberId), queryFn: ({ signal }) => sessions.getSessionProgress(memberId, { signal }), enabled: !!member && askSession });
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [draft, setDraft] = useState<{ readonly workoutId: string; readonly exercises: WorkoutExercise[]; readonly since: string } | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
@@ -260,7 +261,7 @@ export function PlanPage() {
       throw e;
     }
     snackbar({ text: t.workouts.removedFromPlan(workout.name) });
-    setParams(keep);
+    if (onScreen.current) setParams(keep);
   };
   // The guided session of this workout is open: it goes on from there, and there is no quick log (RF-SAU-TREINO-007 C06).
   const ongoingHere = !!session && !!workout && session.workoutId === workout.workoutId;
@@ -282,7 +283,7 @@ export function PlanPage() {
     close();
     await archive.mutateAsync([plan.planId]);
     snackbar({ text: t.workouts.archived(plan.name) });
-    setParams(keep);
+    if (onScreen.current) setParams(keep);
   };
   const plansHref = withParams(`${ROOT}/plans`, keep);
   const compactDay = dayLike;
@@ -690,7 +691,7 @@ export function PlanPage() {
                 if (!workout) return;
                 close();
                 await remove.mutateAsync([workout.workoutId]);
-                setParams(keep);
+                if (onScreen.current) setParams(keep);
               }}
             >
               {t.common.delete}
@@ -774,7 +775,7 @@ export function PlanPage() {
                 if (!session) return;
                 close();
                 await sessions.discard(session);
-                if (startWorkoutId) navigate(sessionHref(startWorkoutId));
+                if (startWorkoutId && onScreen.current) navigate(sessionHref(startWorkoutId));
               }}
             >
               {t.workouts.discardAndStart}
@@ -795,7 +796,7 @@ export function PlanPage() {
               today={today}
               onChoose={(name, placement) => {
                 // A new one starts clean, whatever was left from another (RF-SAU-TREINO-003 C05).
-                newWorkoutDraft = null;
+                forgetNewWorkoutDraft();
                 navigate(libraryHref({ add: 'new', name, place: placementParam(placement) ?? '', plan: overlay.newPlan?.name ?? '' }));
               }}
               onExisting={!overlay.newPlan && plan && data.summaries.length ? () => setOverlay({ kind: plan.model === 'weekly' ? 'weekly' : 'addToPlan' }) : undefined}
@@ -1124,10 +1125,10 @@ function CreatePlanDialog(props: { readonly open: boolean; readonly onClose: () 
   );
 }
 
-/** Members whose plan can be copied: the others the viewer sees, not a plan the viewer built himself (RF-SAU-TREINO-016). */
+/** Members whose plan can be copied: the other adults of the family, the viewer among them for a dependent (RF-SAU-TREINO-016). */
 function copySources(household: Household, member: Member): Member[] {
   if (household.viewerKind === 'dependent') return [];
-  return household.members.filter((m) => m.memberId !== member.memberId);
+  return household.members.filter((m) => m.memberId !== member.memberId && m.kind === 'adult');
 }
 
 /** "Copiar de alguém da família": the plan of another visible member becomes this member's. */
@@ -1137,7 +1138,7 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
   const snackbar = useSnackbar();
   const sources = copySources(props.household, props.member);
   const plans = useQuery({ queryKey: keys.plan(`from-${props.member.memberId}`), queryFn: async ({ signal }) => Promise.all(sources.map(async (m) => ({ member: m, view: await uc.planOverview(m.memberId, { signal }) }))), enabled: props.open });
-  const shown = (plans.data ?? []).filter((p) => p.view.view.active && p.view.view.active.createdBy !== props.household.viewerMemberId);
+  const shown = (plans.data ?? []).filter((p) => p.view.view.active);
   return (
     <Sheet open={props.open} title={t.workouts.copyFromFamily} onClose={props.onClose} closeLabel={t.common.close}>
       <ul className="mfp-list tp-sheet-list">
@@ -1170,10 +1171,37 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
  * (E2E journey 05 against dev, 2026-12-14). In memory only: it is a draft of this visit, and of one member: it is never
  * used for another member (or another account in the same tab), whose new workout starts clean.
  *
- * `createdId`: the workout was saved, but the plan being created with it was not. Saving again changes that workout,
- * also after a visit to the library, instead of making a second one.
+ * `createdId`: the workout was already saved, by whoever left before the answer or when only its plan failed. Saving
+ * again changes that workout, also after a visit to the library, instead of making a second one. `planSaved` is the same
+ * for the plan created with it, and `saving` is the save on its way, which the next one waits for.
+ *
+ * One object per workout, changed in place: a save that ends late writes in its own draft, never in the next one.
  */
-let newWorkoutDraft: { readonly memberId: string; readonly exercises: ReadonlyArray<WorkoutExercise>; readonly createdId?: string } | null = null;
+interface NewWorkoutDraft {
+  readonly memberId: string;
+  /** As typed in the editor: the address keeps only the one the workout started with (RN-APP-NAV-004). */
+  name: string;
+  exercises: ReadonlyArray<WorkoutExercise>;
+  createdId?: string;
+  planSaved?: boolean;
+  saving?: Promise<void>;
+}
+let newWorkoutDraft: NewWorkoutDraft | null = null;
+
+/** The next workout starts clean: at the root of Treinos, at a new workout, and in each app a test renders. */
+export const forgetNewWorkoutDraft = (): void => {
+  newWorkoutDraft = null;
+};
+
+/** Who leaves with a command still on its way stays where they went: ask before navigating after it. */
+function useOnScreen() {
+  const onScreen = useRef(false);
+  useEffect(() => {
+    onScreen.current = true;
+    return () => void (onScreen.current = false);
+  }, []);
+  return onScreen;
+}
 
 export function WorkoutEditPage() {
   // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
@@ -1188,6 +1216,8 @@ export function WorkoutEditPage() {
   const editing = useQuery({ queryKey: keys.workout(workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(workoutId!, { signal }), enabled: !!workoutId });
   const chosenIds = useMemo(() => (params.get('ex') ?? '').split(',').filter(Boolean), [params]);
   const chosen = useQuery({ queryKey: keys.search({ ids: chosenIds }), queryFn: ({ signal }) => Promise.all(chosenIds.map((id) => uc.getExercise(id, { signal }))), enabled: !workoutId && chosenIds.length > 0 });
+  // Of the owner of the workout, whoever builds it (RF-SAU-TREINO-019). Not kept after the screen: Preferências changes them.
+  const defaults = useQuery({ queryKey: keys.trainingDefaults(member?.memberId ?? ''), queryFn: ({ signal }) => uc.trainingDefaults(member!.memberId, { signal }), enabled: !workoutId && !!member && chosenIds.length > 0, gcTime: 0 });
   const [name, setName] = useState(params.get('name') ?? '');
   // The place in the plan chosen with the name, before the exercises (RN-SAU-TREINO-017).
   const askedPlace = params.get('place');
@@ -1202,9 +1232,11 @@ export function WorkoutEditPage() {
   const create = useCommand(uc.createWorkout);
   const createPlan = useCommand(uc.setPlan);
   const [failed, setFailed] = useState(false);
+  const [saving, setSaving] = useState(false);
   const save = useCommand(uc.saveExercises);
   const remove = useCommand(uc.deleteWorkout);
   const proto = useProtoState();
+  const onScreen = useOnScreen();
 
   useEffect(() => {
     if (proto === 'excluirTreino' && workoutId) setOverlay({ kind: 'deleteWorkout' });
@@ -1216,21 +1248,23 @@ export function WorkoutEditPage() {
     }
   }, [editing.data, exercises]);
   useEffect(() => {
-    if (!workoutId && exercises === null && member && (chosenIds.length === 0 || chosen.data)) {
+    if (!workoutId && exercises === null && member && (chosenIds.length === 0 || (chosen.data && defaults.data))) {
       // Coming back from the library: what was already set in the exercises of the workout being created stays.
-      const kept = newWorkoutDraft && member && newWorkoutDraft.memberId === member.memberId ? [...newWorkoutDraft.exercises] : [];
+      const own = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft : null;
+      if (own) setName(own.name);
+      const kept = [...(own?.exercises ?? [])];
       const take = (id: string) => {
         const i = kept.findIndex((x) => x.exerciseId === id);
         return i < 0 ? undefined : kept.splice(i, 1)[0];
       };
-      setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary)));
+      setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary, defaults.data!)));
     }
-  }, [workoutId, chosen.data, chosenIds.length, exercises, member]);
+  }, [workoutId, chosen.data, defaults.data, chosenIds.length, exercises, member]);
   useEffect(() => {
     if (workoutId || exercises === null || !member) return;
-    const createdId = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft.createdId : undefined;
-    newWorkoutDraft = { memberId: member.memberId, exercises, ...(createdId ? { createdId } : {}) };
-  }, [workoutId, exercises, member]);
+    if (newWorkoutDraft?.memberId === member.memberId) Object.assign(newWorkoutDraft, { name, exercises });
+    else newWorkoutDraft = { memberId: member.memberId, name, exercises };
+  }, [workoutId, name, exercises, member]);
   // Another member in the same editor (the address changed): his workout is built again from the address.
   const draftOf = useRef(member?.memberId);
   useEffect(() => {
@@ -1239,41 +1273,55 @@ export function WorkoutEditPage() {
   }, [member, workoutId]);
 
   if (hh && member && !workoutId && !params.has('name') && chosenIds.length === 0) return <Navigate replace to={withParams(ROOT, { ...memberParam(hh, member), new: '1' })} />;
-  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen]} />;
+  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen, defaults]} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };
-  const saving = save.isPending || create.isPending || createPlan.isPending;
   const saveAll = async () => {
     const bad = { name: name.trim().length < 1 || name.trim().length > 60, exercises: list_.length === 0 };
     setErrors(bad);
     if (bad.name || bad.exercises || saving) return;
     if (editing.data) {
       await save.mutateAsync([{ ...editing.data, name: name.trim() }, list_]);
-      navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
+      if (onScreen.current) navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
-      const placement = placementOf(place);
-      const input = workoutInput({ ...base, name: name.trim() }, list_);
-      let id = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft.createdId : undefined;
-      if (id) {
-        await save.mutateAsync([{ ...base, workoutId: id, name: name.trim() }, list_]);
-      } else {
-        id = (await create.mutateAsync([member.memberId, input, newPlan ? null : placement])).workoutId;
-        newWorkoutDraft = { memberId: member.memberId, exercises: list_, createdId: id };
-      }
-      if (newPlan && placement) await createPlan.mutateAsync([member.memberId, firstPlan(newPlan, placement, id)]);
-      newWorkoutDraft = null;
-      navigate(withParams(ROOT, { ...keep, workout: id }));
+      // Kept also when the save comes before the effect that starts the draft: the next save must find what this one created.
+      if (newWorkoutDraft?.memberId !== member.memberId) newWorkoutDraft = { memberId: member.memberId, name, exercises: list_ };
+      const draft = newWorkoutDraft as NewWorkoutDraft;
+      const before = draft.saving;
+      const now = (async () => {
+        // Its own editor showed the failure, if it was still there; this save tries again what is missing.
+        await before?.catch(() => undefined);
+        await saveNew(draft);
+      })();
+      draft.saving = now;
+      await now;
+      if (onScreen.current) navigate(withParams(ROOT, { ...keep, workout: draft.createdId }));
+    }
+  };
+  const saveNew = async (draft: NewWorkoutDraft) => {
+    const placement = placementOf(place);
+    if (draft.createdId) {
+      await save.mutateAsync([{ ...base, workoutId: draft.createdId, name: name.trim() }, list_]);
+    } else {
+      draft.createdId = (await create.mutateAsync([member.memberId, workoutInput({ ...base, name: name.trim() }, list_), newPlan ? null : placement])).workoutId;
+    }
+    if (newPlan && placement && !draft.planSaved) {
+      await createPlan.mutateAsync([member.memberId, firstPlan(newPlan, placement, draft.createdId)]);
+      draft.planSaved = true;
     }
   };
   const submit = async () => {
     setFailed(false);
+    setSaving(true);
     try {
       await saveAll();
     } catch (e) {
       // What was typed stays on the screen, to save again (FL-SAU-TREINO-02, E2).
       if (PLACE_REFUSED.has(problemCode(e) ?? '')) setPlaceRefused(true);
       setFailed(true);
+    } finally {
+      setSaving(false);
     }
   };
   const addHref = withParams(`${ROOT}/exercises`, { ...keep, add: workoutId ?? 'new', ...(workoutId ? {} : { ex: list_.map((e) => e.exerciseId).join(','), name, place, plan: newPlan }) });
@@ -1405,7 +1453,7 @@ export function WorkoutEditPage() {
                 if (!workoutId) return;
                 close();
                 await remove.mutateAsync([workoutId]);
-                navigate(withParams(ROOT, keep));
+                if (onScreen.current) navigate(withParams(ROOT, keep));
               }}
             >
               {t.common.delete}

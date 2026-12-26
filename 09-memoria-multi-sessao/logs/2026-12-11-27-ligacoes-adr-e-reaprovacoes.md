@@ -6,6 +6,7 @@ data: 2026-12-11
 executado_por: agente (Claude Opus 5.5)
 pedido: pedidos do responsável na thread do projeto (2026-12-11), sem prompt bruto em 98-prompt
 atualizado: 2026-12-11
+resumo: "Ligações RF → ADR (`_ligacoes-adr` r01: 39 RFs; `n/a (decidido em …)` aceito pela auditoria); ADR-0042 aprovado; reaprovação dos itens invalidados no 00 (r04, módulo aprovado), 01 (r05, 44/44 prontos) e 07 (r04)"
 ---
 
 # Iteração 27 — Ligações RF → ADR e reaprovação dos itens invalidados (00, 01, 07)

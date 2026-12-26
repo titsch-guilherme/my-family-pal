@@ -10,7 +10,7 @@
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const OWN = 'Café com leite';
-const BASE = 'Bananas, raw';
+const BASE = 'Bananas, cruas';
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const main = (page) => page.getByRole('main');
 const onTheMenu = (page) => page.getByRole('region', { name: 'No cardápio' });
@@ -61,6 +61,8 @@ test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio', asyn
     await page.getByRole('button', { name: 'Aceitar e criar conta' }).click();
     await page.getByRole('button', { name: 'Criar família' }).click();
     await expect(page.getByRole('heading', { name: 'Criar sua família' })).toBeHidden();
+    // The consent banner covers the last items of the navigation until it is answered.
+    await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await page.goto(`${env.appUrl}foods/new`);
     await page.getByLabel('Nome', { exact: true }).fill(OWN);
     await page.getByRole('radio', { name: 'Por porção do rótulo' }).check();

@@ -1,8 +1,12 @@
 import { EmptyState, SheetTextsProvider, SnackbarProvider, ThemeProvider } from '@mfp/ui';
 import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } from '@mfp/web-navigation';
+import { SessionContextProvider, useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { useTelemetry } from '@mfp/web-telemetry/react';
-import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
+import { forgettingOnSignOut } from '../auth/device-data.ts';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
 import { AppLayout } from '../layout/AppLayout.tsx';
 import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
@@ -72,20 +76,27 @@ export function App(props: {
 }) {
   // The account's language (RF-IDF-MEMBRO-011): a change renders the routes again, so every text follows it at once.
   const language = useAccountLanguage(props.locale);
+  const blocked = useSession().status === 'blocked';
+  const provider = useSessionProvider();
+  const queryClient = useQueryClient();
+  const session = useMemo(() => forgettingOnSignOut(provider, queryClient), [provider, queryClient]);
   const [consentDecided, setConsentDecided] = useState(() => props.consentStore.read() !== null);
   return (
-    <ThemeProvider>
-      <SheetTextsProvider value={t.sheet}>
-        <RemoteRegistryProvider registry={props.registry}>
-          <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
-            <PageViewTracker />
-            <MemberPreferencesSync />
-            <AppRoutes key={language} />
-            <OnboardingHost canOpen={consentDecided} />
-            <ConsentNotice store={props.consentStore} locale={language} onDecided={() => setConsentDecided(true)} />
-          </BrowserRouter>
-        </RemoteRegistryProvider>
-      </SheetTextsProvider>
-    </ThemeProvider>
+    <SessionContextProvider provider={session}>
+      <ThemeProvider>
+        <SheetTextsProvider value={t.sheet}>
+          <RemoteRegistryProvider registry={props.registry}>
+            <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
+              <PageViewTracker />
+              <MemberPreferencesSync />
+              {/* RF-IDF-AUTH-012: a blocked account takes the place of the whole app, whatever the address. */}
+              {blocked ? <BlockedAccountPage key={language} /> : <AppRoutes key={language} />}
+              <OnboardingHost canOpen={consentDecided} />
+              <ConsentNotice store={props.consentStore} locale={language} onDecided={() => setConsentDecided(true)} />
+            </BrowserRouter>
+          </RemoteRegistryProvider>
+        </SheetTextsProvider>
+      </ThemeProvider>
+    </SessionContextProvider>
   );
 }

@@ -3,7 +3,7 @@ id: HU-IDF-AUTH
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — autenticacao-google
@@ -351,3 +351,64 @@ Cenário: Nova versão dos termos
 | C02 Não aceita | — | web | — | and, ios, web | — |
 | C03 Nova versão dos termos | id-fam | and, web | — | — | exige publicar outra versão dos termos, fora do E2E; estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
+### RF-IDF-AUTH-012 — Conta bloqueada
+
+**Como** pessoa com a conta bloqueada, **quero** entender que o acesso está bloqueado e a quem recorrer, **para** não achar que o app quebrou nem ficar tentando entrar sem saber por quê.
+
+- Origem: (decidido em 2026-12-13, BKO-P-23; PQ-309); `RN-BKO-ACAO-003`. Regras: `RN-IDF-AUTH-013`, `RN-IDF-AUTH-014`, `RN-IDF-AUTH-015`. Fluxo: `FL-IDF-AUTH-06`.
+- Componentes: app-android, app-ios, web-app.
+
+```gherkin
+Cenário: Bloqueio durante o uso
+  Dado que o usuário está usando o app
+  E a conta dele foi bloqueada no backoffice
+  Quando o app recebe de qualquer serviço a recusa por conta bloqueada
+  Então a tela "Sua conta está bloqueada" ocupa o lugar do app inteiro, sem navegação
+  E nenhum dado da família continua visível nem guardado no dispositivo
+
+Cenário: Entrar com a conta bloqueada
+  Dado que a conta do visitante está bloqueada
+  Quando ele conclui o login, com Google ou com e-mail e senha corretos
+  Então o app mostra a tela "Sua conta está bloqueada", e não uma falha de login
+  E nenhuma sessão é criada
+
+Cenário: Família bloqueada
+  Dado que a família do usuário foi bloqueada, e não só a conta dele
+  Quando o app recebe a recusa por conta bloqueada
+  Então ele vê a mesma tela, com o mesmo texto
+  E a tela não diz se o bloqueio é da conta ou da família, nem o motivo
+
+Cenário: Falar com o suporte
+  Dado que o usuário está na tela "Sua conta está bloqueada"
+  Então ele vê o endereço support@my-family-pal.com e pode copiá-lo
+  Quando ele escolhe "Escrever para o suporte"
+  Então o app de e-mail abre com esse endereço como destinatário
+
+Cenário: Voltar para o login
+  Dado que o usuário está na tela "Sua conta está bloqueada"
+  Quando ele escolhe "Voltar para o login"
+  Então o app mostra a tela de introdução
+  E ele pode entrar com outra conta
+
+Cenário: Depois do desbloqueio
+  Dado que a conta do usuário foi desbloqueada
+  Quando ele entra de novo
+  Então o app o leva ao destino definido em RF-IDF-AUTH-005, com os mesmos dados e o mesmo papel de antes
+
+Cenário: Outras recusas não mostram esta tela
+  Dado que o usuário está usando o app com a conta ativa
+  Quando um serviço recusa uma ação por falta de permissão
+  Então o app mostra a mensagem dessa ação, e o usuário continua onde estava
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Bloqueio durante o uso | and, ios, web | and, ios, web | and, ios, web | — | bloquear exige um operador do backoffice, fora do alcance das jornadas dos apps |
+| C02 Entrar com a conta bloqueada | and, ios, web | and, ios, web | — | — | idem C01 |
+| C03 Família bloqueada | and, ios, web | — | — | — | o código da recusa é o mesmo (`RN-BKO-ACAO-003`) e a tela é a de C01 |
+| C04 Falar com o suporte | — | and, ios, web | and, ios, web | — | idem C01 |
+| C05 Voltar para o login | — | and, ios, web | — | — | idem C01 |
+| C06 Depois do desbloqueio | and, ios, web | — | — | — | idem C01 |
+| C07 Outras recusas não mostram esta tela | and, ios, web | — | — | — | idem C01 |

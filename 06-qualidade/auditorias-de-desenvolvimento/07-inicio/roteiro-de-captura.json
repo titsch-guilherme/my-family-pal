@@ -762,6 +762,43 @@
       "como_chegar": "Início sem conexão → Gerar cardápio"
     },
     {
+      "id": "painel-abrir-assistente",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-005"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-005:C01"
+      ],
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=andamento",
+        "passos": [
+          {
+            "clicar": "Peça algo ao assistente…"
+          },
+          {
+            "esperar": "Como posso ajudar hoje?"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Início → \"Peça algo ao assistente…\""
+    },
+    {
       "id": "inicio",
       "tela": "Inicio",
       "estado": "inicio",
@@ -784,7 +821,7 @@
         "RF-INI-RESUMO-004:C01",
         "RF-INI-RESUMO-008:C01",
         "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02"
+        "RF-INI-ATALHO-003:C02", "RF-INI-PASSOS-001:C03"
       ],
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "plataformas": [
@@ -846,7 +883,7 @@
         "RF-INI-PASSOS-003"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
+        "RF-INI-PASSOS-001:C01", "RF-INI-PASSOS-001:C02",
         "RF-INI-RESUMO-001:C01",
         "RF-INI-RESUMO-003:C08",
         "RF-INI-RESUMO-004:C02"

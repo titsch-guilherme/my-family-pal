@@ -36,6 +36,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     var plans: [String: WorkoutPlan]
     /// The family's saved plans, with when each one was saved.
     public private(set) var savedPlans: [(plan: WorkoutPlan, savedAt: Date)] = []
+    /// Padrões de série por membro; quem não tem recebe os do app (RF-SAU-TREINO-019).
+    var defaults: [String: TrainingDefaults] = [:]
+    /// A leitura dos padrões falha (sem rede), e só ela.
+    var defaultsFail = false
     var histories: [String: [String: [ExerciseHistoryEntry]]]
     var recent: [String: [String]]
     public private(set) var finished: [WorkoutSession] = []
@@ -69,6 +73,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
+    public func setTrainingDefaults(memberId: String, _ d: TrainingDefaults) { defaults[memberId] = d }
+    public func setDefaultsFail(_ value: Bool) { defaultsFail = value }
     public func setHistory(memberId: String, exerciseId: String, _ entries: [ExerciseHistoryEntry]) {
         histories[memberId, default: [:]][exerciseId] = entries
     }
@@ -223,6 +229,12 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             p.model = .cycle(p.cycle.filter { $0.workoutId != id })
             plans[w.memberId] = p
         }
+    }
+
+    public func trainingDefaults(memberId: String) async throws -> TrainingDefaults {
+        try check()
+        if defaultsFail { throw WorkoutsError(.network) }
+        return defaults[memberId] ?? .app
     }
 
     public func plan(memberId: String) async throws -> WorkoutPlan? { try check(); return plans[memberId] }

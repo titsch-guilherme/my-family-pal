@@ -165,10 +165,11 @@ enum Fmt {
         return list(names)
     }
 
-    /// Alvo curto do exercício (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "3 × 0:45".
-    static func target(_ sets: [SetTarget]) -> String {
+    /// Alvo curto do exercício (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "4 × 45 s"; com
+    /// cronômetro, "1 × 20:00" (RF-SAU-TREINO-019).
+    static func target(_ sets: [SetTarget], stopwatch: Bool = false) -> String {
         guard !sets.isEmpty else { return "" }
-        let values = sets.map { s in s.durationSeconds.map { clock($0) } ?? s.reps.map(String.init) ?? "–" }
+        let values = sets.map { s in s.durationSeconds.map { stopwatch ? clock($0) : T.sessionSeconds($0) } ?? s.reps.map(String.init) ?? "–" }
         let reps = Set(values).count == 1 ? values[0] : values.joined(separator: ", ")
         let loads = sets.compactMap(\.loadKg)
         guard let lo = loads.min(), let hi = loads.max() else { return T.workoutsTargetShort("\(sets.count)", reps) }
