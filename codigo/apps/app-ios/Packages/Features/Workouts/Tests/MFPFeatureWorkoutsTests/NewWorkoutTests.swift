@@ -73,7 +73,7 @@ import ViewInspector
         m.openNewWorkout()
         m.newWorkout?.name = "Braços"
         let l = library(w, m, try #require(m.chooseExercises()))
-        await w.gateway.loseNextWorkoutAnswer()
+        await w.gateway.loseNextWriteAnswer()
         #expect(await !l.createWorkout(in: m))
         #expect(l.createFailure == .notSaved)
         #expect(await l.createWorkout(in: m))
@@ -89,7 +89,7 @@ import ViewInspector
         m.openNewWorkout()
         m.newWorkout?.name = "Braços"
         let l = library(w, m, try #require(m.chooseExercises()))
-        await w.gateway.loseNextWorkoutAnswer()
+        await w.gateway.loseNextWriteAnswer()
         #expect(await !l.createWorkout(in: m))
         l.toggle("dumbbell-pullover")
         #expect(await l.createWorkout(in: m), "the service would refuse the same key with other content")
@@ -210,6 +210,54 @@ import ViewInspector
         await m.addRest()
         let cycle = try #require(await w.gateway.planOf(World.g)).cycle
         #expect(cycle.count == 10 && cycle[8].workoutId == "w-pull2" && cycle[9].workoutId == nil)
+    }
+
+    @Test("[RF-SAU-TREINO-003] Adicionar folga de novo depois de uma resposta perdida não repete o dia que já entrou (DIV-2155)")
+    func restIsNotAddedTwice() async throws {
+        let w = await World()
+        let m = await training(w)
+        let days = try #require(m.data?.days.count)
+        await w.gateway.loseNextWriteAnswer()
+        await m.addRest()
+        #expect(m.flow.flash == .notSaved)
+        await m.refresh()
+        #expect(m.data?.days.count == days + 1)
+        await m.addRest()
+        #expect(await w.gateway.planOf(World.g)?.cycle.count == days + 1)
+        // Answered, another one is another day.
+        await m.addRest()
+        #expect(await w.gateway.planOf(World.g)?.cycle.count == days + 2)
+    }
+
+    @Test("[RF-SAU-TREINO-003] Adicionar folga de novo depois de uma falha sem conexão adiciona o dia (DIV-2155)")
+    func restNotTakenIsAdded() async throws {
+        let w = await World()
+        let m = await training(w)
+        let days = try #require(m.data?.days.count)
+        await w.gateway.setOffline(true)
+        await m.addRest()
+        await w.gateway.setOffline(false)
+        await m.addRest()
+        #expect(await w.gateway.planOf(World.g)?.cycle.count == days + 1)
+    }
+
+    @Test("[RF-SAU-TREINO-004] \"Adicionar 1 ao Dia 1\" de novo depois de uma resposta perdida não repete o exercício (DIV-2155)")
+    func exercisesAreNotAddedTwice() async throws {
+        let w = await World()
+        let m = await training(w)
+        let before = try #require(m.data?.day(at: 0)?.workout)
+        let l = LibraryModel(purpose: .addToDay(position: 0), useCases: w.uc, flow: m.flow)
+        l.toggle("plank")
+        await w.gateway.loseNextWriteAnswer()
+        #expect(await !l.addSelected(to: m))
+        await m.refresh()
+        #expect(await l.addSelected(to: m))
+        #expect(l.selected.isEmpty)
+        #expect(await w.workout(before.id).items.map(\.exercise.id) == before.items.map(\.exercise.id) + ["plank"])
+        // Answered, choosing it again adds it again.
+        l.toggle("plank")
+        #expect(await l.addSelected(to: m))
+        #expect(await w.workout(before.id).items.count == before.items.count + 2)
     }
 
     @Test("[RF-SAU-TREINO-003] C05 A próxima letra livre")

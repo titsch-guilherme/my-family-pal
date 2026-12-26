@@ -380,13 +380,19 @@ public final class TrainingModel {
 
     /// A command that changes the active plan: closes what is open and says when it was not saved.
     @discardableResult
-    private func changePlan(_ block: (TrainingOverview) async throws -> Void) async -> Bool {
+    /// `done`: the change is already in the plan, so there is nothing to send.
+    private func changePlan(done: (TrainingOverview) -> Bool = { _ in false }, _ block: (TrainingOverview) async throws -> Void) async -> Bool {
         guard let asked = data else { return false }
         sheet = nil
         await takeTurn()
         actionError = nil
         defer { endTurn() }
         let d = await latest(asked)
+        if done(d) {
+            openedDay = nil
+            tab = .overview
+            return true
+        }
         do { try await block(d) } catch {
             let e = asWorkoutsError(error)
             actionError = e
@@ -619,10 +625,21 @@ public final class TrainingModel {
 
     /// "Adicionar folga" no fim do ciclo.
     public func addRest() async { await append(.rest) }
+    /// The day whose adding had no answer, and the plan as it was: the service may have taken it, and it is not added twice (DIV-2155).
+    @ObservationIgnored private var unansweredDay: (slot: CycleSlot, plan: WorkoutPlan)?
+
     private func append(_ slot: CycleSlot) async {
-        await changePlan { d in
+        let before = unansweredDay
+        unansweredDay = nil
+        await changePlan(done: { d in
+            guard let before, before.slot == slot, let plan = d.plan, plan.id == before.plan.id else { return false }
+            return plan.cycle == before.plan.cycle + [slot]
+        }) { d in
             guard let plan = d.plan else { return }
-            try await useCases.append(slot, to: plan, member: d.member, viewer: d.viewer)
+            do { try await useCases.append(slot, to: plan, member: d.member, viewer: d.viewer) } catch {
+                if asWorkoutsError(error).kind == .network { unansweredDay = (slot, plan) }
+                throw error
+            }
         }
     }
 
@@ -858,11 +875,21 @@ public final class LibraryModel {
         }
     }
 
+    /// The workout as it was when adding exercises to it had no answer, and which ones: the service may have taken them (DIV-2155).
+    private var unansweredAdding: (before: Workout, exercises: [String])?
+
     /// "Adicionar N ao Dia 3": entram no fim do dia, com os padrões de série do dono do treino.
     public func addSelected(to training: TrainingModel) async -> Bool {
         guard case .addToDay(let position) = purpose, let d = training.data,
               let w = d.day(at: position)?.workout else { return false }
         let picked = await selectedExercises
+        if let unansweredAdding, unansweredAdding.before.id == w.id, unansweredAdding.exercises == picked.map(\.id),
+           w.items.map(\.exercise.id) == unansweredAdding.before.items.map(\.exercise.id) + unansweredAdding.exercises {
+            self.unansweredAdding = nil
+            selected = []
+            return true
+        }
+        unansweredAdding = nil
         var updated = w
         let ids = useCases.ids
         do {
@@ -875,7 +902,12 @@ public final class LibraryModel {
             training.remember(updated)
             await training.refresh()
             return true
-        } catch { actionError = asWorkoutsError(error); return false }
+        } catch {
+            let e = asWorkoutsError(error)
+            if e.kind == .network { unansweredAdding = (w, picked.map(\.id)) }
+            actionError = e
+            return false
+        }
     }
 
     private struct NewWorkoutContent: Equatable {

@@ -10,6 +10,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let locale: String
     private let encoder = JSONEncoder()
     private var context: Viewer?
+    /// The keys of the creations whose answer was lost, for when the person tries again (DIV-2155).
+    private var creations = CreationKeys()
     /// Goes up when a person leaves the account: an answer asked before that is not kept for the next one (DIV-1617).
     private var account = 0
     private var exerciseCache: [String: Exercise] = [:]
@@ -59,7 +61,18 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     @discardableResult
     private func command<B: Encodable>(_ path: String, _ body: B, idempotencyKey: String? = nil) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
+        let answer = try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
+        creations.answered()
+        return answer
+    }
+
+    /// A command that creates something: sent again after a lost answer, it does not create twice.
+    private func creating<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
+        let key = try creations.key(path, body)
+        do { return try await command(path, body, idempotencyKey: key) } catch {
+            try creations.lost(path, body, key: key)
+            throw error
+        }
     }
 
     private func familyId() async throws -> String { try await viewer().familyId }
@@ -147,6 +160,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         context = nil
         exerciseCache = [:]
         libraryCache = [:]
+        creations = CreationKeys()
     }
 
     public func members() async throws -> [HealthMember] {
@@ -347,13 +361,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     @discardableResult
-    public func savePlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: p.id, key: nil) }
+    public func savePlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: p.id) }
 
     /// The service gives the id: a `planId` it does not know is refused with `plan-not-found`.
     @discardableResult
-    public func createPlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: nil, key: p.id) }
+    public func createPlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: nil) }
 
-    private func setPlan(_ p: WorkoutPlan, planId: String?, key: String?) async throws -> String {
+    private func setPlan(_ p: WorkoutPlan, planId: String?) async throws -> String {
         let fid = try await familyId()
         let body: WorkoutPlanBodyDTO = switch p.model {
         case .cycle(let c): WorkoutPlanBodyDTO(name: p.name, model: "cycle", days: nil, cycle: c.map { PlanCycleSlotDTO(workoutId: $0.workoutId) })
@@ -361,9 +375,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                 days: Weekday.allCases.map { PlanDayDTO(weekday: $0.rawValue, workoutId: d[$0]?.workoutId, time: d[$0]?.time) },
                                                 cycle: nil)
         }
-        return try Self.aggregateId(try await command(HealthWorkoutsContracts.setWorkoutPlanPath,
-                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: planId, plan: body),
-                                                      idempotencyKey: key))
+        let request = SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: planId, plan: body)
+        return try Self.aggregateId(planId == nil ? await creating(HealthWorkoutsContracts.setWorkoutPlanPath, request)
+                                                  : await command(HealthWorkoutsContracts.setWorkoutPlanPath, request))
     }
 
     public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
@@ -404,15 +418,15 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     @discardableResult
     public func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy {
         let fid = try await familyId()
-        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
-                                                     CopyWorkoutRequest(familyId: fid, scope: "plan", sourceId: planId, targetMemberId: memberId)))
+        return try Self.copyResult(try await creating(HealthWorkoutsContracts.copyWorkoutPath,
+                                                      CopyWorkoutRequest(familyId: fid, scope: "plan", sourceId: planId, targetMemberId: memberId)))
     }
 
     @discardableResult
     public func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy {
         let fid = try await familyId()
-        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
-                                                     CopyWorkoutRequest(familyId: fid, scope: "workout", sourceId: workoutId, targetMemberId: memberId)))
+        return try Self.copyResult(try await creating(HealthWorkoutsContracts.copyWorkoutPath,
+                                                      CopyWorkoutRequest(familyId: fid, scope: "workout", sourceId: workoutId, targetMemberId: memberId)))
     }
 
     // MARK: Sessões

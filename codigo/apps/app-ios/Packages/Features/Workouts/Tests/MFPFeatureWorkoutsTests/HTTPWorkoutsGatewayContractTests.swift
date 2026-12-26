@@ -122,6 +122,55 @@ import Testing
                             "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
     }
 
+    /// Answers everything, but the first call of `lost` arrives at the service and its answer does not come back.
+    final class LosingTransport: HTTPTransport, @unchecked Sendable {
+        private let inner = RoutedTransport(HTTPWorkoutsGatewayContractTests.routes())
+        private let lock = NSLock()
+        private var lost: String?
+        init(_ lost: String) { self.lost = lost }
+        func keys(_ command: String) -> [String?] {
+            inner.requests.filter { $0.url!.lastPathComponent == command }.map { $0.value(forHTTPHeaderField: "Idempotency-Key") }
+        }
+        func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            let answer = try await inner.send(request)
+            let loses = lock.withLock { () -> Bool in
+                guard request.url!.lastPathComponent == lost else { return false }
+                lost = nil
+                return true
+            }
+            if loses { throw URLError(.timedOut) }
+            return answer
+        }
+    }
+
+    @Test("[RF-SAU-TREINO-010] C09 O plano novo sem resposta vai de novo com a mesma chave (DIV-2155)")
+    func planKeepsItsKey() async throws {
+        let t = LosingTransport("SetWorkoutPlan")
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()]))
+        // The app makes another provisional id each time: what is sent is the same.
+        func plan(_ id: String) -> WorkoutPlan { WorkoutPlan(id: id, memberId: "m-guilherme", name: "P", model: .cycle([.workout("w-1")]), createdBy: nil) }
+        await #expect(throws: WorkoutsError.self) { try await gw.createPlan(plan("a")) }
+        try await gw.createPlan(plan("b"))
+        try await gw.createPlan(plan("c"))
+        let keys = t.keys("SetWorkoutPlan")
+        #expect(keys.count == 3 && keys[0] != nil)
+        #expect(keys[0] == keys[1])
+        #expect(keys[2] != keys[1], "answered, the same plan again is another plan")
+    }
+
+    @Test("[RF-SAU-TREINO-016] A cópia sem resposta vai de novo com a mesma chave (DIV-2155)")
+    func copyKeepsItsKey() async throws {
+        let t = LosingTransport("CopyWorkout")
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()]))
+        await #expect(throws: WorkoutsError.self) { try await gw.copyWorkout("w-1", to: "m-guilherme") }
+        try await gw.copyWorkout("w-1", to: "m-guilherme")
+        try await gw.copyWorkout("w-1", to: "m-guilherme")
+        try await gw.copyPlan("w-1", to: "m-guilherme")
+        let keys = t.keys("CopyWorkout")
+        #expect(keys[0] != nil && keys[0] == keys[1])
+        #expect(Set(keys).count == 3)
+    }
+
     @Test("[RF-SAU-TREINO-018] C01 ListWorkoutPlans: active, saved and free workouts")
     func plansAreRead() async throws {
         var routes = Self.routes()
@@ -161,7 +210,7 @@ import Testing
     @Test("B4 by default the header is TimeZone.current")
     func timeZoneDefault() async throws {
         let t = RoutedTransport(Self.routes())
-        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t))
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()]))
         _ = try await gw.exercises()
         let health = try #require(t.requests.first { $0.url!.path.hasPrefix("/api/health/") })
         #expect(health.value(forHTTPHeaderField: "X-Time-Zone") == TimeZone.current.identifier)

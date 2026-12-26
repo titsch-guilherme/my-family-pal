@@ -45,7 +45,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var finished: [WorkoutSession] = []
     public private(set) var discarded: [String] = []
     var offline = false
-    var losesWorkoutAnswer = false
+    var losesWriteAnswer = false
     var createdWorkouts: [String: Workout] = [:]
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
@@ -73,8 +73,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     // MARK: Ajustes de teste
 
     public func setOffline(_ value: Bool) { offline = value }
-    /// The next workout is created, but its answer does not arrive.
-    public func loseNextWorkoutAnswer() { losesWorkoutAnswer = true }
+    /// The next workout or plan is saved, but its answer does not arrive.
+    public func loseNextWriteAnswer() { losesWriteAnswer = true }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
@@ -213,7 +213,12 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         try check()
         if workoutsById[w.id] == nil { workoutOrder.append(w.id) }
         workoutsById[w.id] = w
+        try answer()
         return w.id
+    }
+
+    private func answer() throws {
+        if losesWriteAnswer { losesWriteAnswer = false; throw WorkoutsError(.network) }
     }
 
     @discardableResult
@@ -238,9 +243,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             plans[w.memberId] = p
         }
         createdWorkouts[w.id] = w
-        let id = try await saveWorkout(w)
-        if losesWorkoutAnswer { losesWorkoutAnswer = false; throw WorkoutsError(.network) }
-        return id
+        return try await saveWorkout(w)
     }
 
     public func deleteWorkout(id: String) async throws {
@@ -281,6 +284,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         if heldPlans != nil { await withCheckedContinuation { heldPlans?.append($0) } }
         try check()
         plans[p.memberId] = p
+        try answer()
         return p.id
     }
 
