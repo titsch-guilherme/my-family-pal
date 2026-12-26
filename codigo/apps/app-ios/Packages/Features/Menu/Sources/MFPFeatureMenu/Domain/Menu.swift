@@ -191,6 +191,14 @@ public enum MenuWarning: Equatable, Sendable {
     case repeatedRecipes
     case restrictions([String])
     case low(memberId: String, date: MenuDay, macro: String, percent: Double)
+
+    /// Whom the warning is about, when it is about one member.
+    var memberId: String? {
+        switch self {
+        case let .targetsChanged(id), let .low(id, _, _, _): id
+        default: nil
+        }
+    }
 }
 
 /// "Contém leite: atenção à intolerância à lactose de Guilherme" and the diet conflicts, per member (RN-ALI-RESTRICAO-006).

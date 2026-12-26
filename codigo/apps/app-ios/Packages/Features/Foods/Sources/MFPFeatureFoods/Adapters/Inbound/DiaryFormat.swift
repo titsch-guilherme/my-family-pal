@@ -7,9 +7,15 @@ import MFPDesignSystem
 // summary values (RN-ALI-DIARIO-003).
 
 enum DiaryFmt {
-    /// "você" or the member who logged the entry.
-    @MainActor static func who(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String {
-        entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.memberNames[entry.recordedBy] ?? entry.recordedBy
+    /// "você" or the member who logged the entry; none when they left the family (DIV-2121).
+    @MainActor static func who(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String? {
+        entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.authorName(entry.recordedBy)
+    }
+
+    /// "Café da manhã · registrado por você às 7:42", or the meal and the time without the author.
+    static func entryLine(_ entry: DiaryEntry, who: String?) -> String {
+        let time = timeOf(entry.recordedAt)
+        return who.map { T.diaryEntryLoggedBy(mealName(entry.meal), $0, time) } ?? "\(mealName(entry.meal)) · \(time)"
     }
 
     static func mealName(_ meal: Meal) -> String {
