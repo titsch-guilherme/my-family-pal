@@ -78,8 +78,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-14 | `5eb217e1d` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E4 | 2026-12-14 | `5eb217e1d` | Local (JVM, Gradle; swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; camada mockado nativa; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E5 | 2026-12-14 | `5eb217e1d` | Local (JVM, Gradle; swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; camada mockado nativa; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
-| E6 | 2026-12-26 | `89fcd6c7e` | Local (swift test, macOS) | passou | branch `local/inicio-div1616`, PR a abrir; o Início espera a versão da conta logo depois de criar a família (DIV-1616): Home 58, e o teste novo falha sem a correção. Causa lida no código, demora não medida no aparelho |
-| E7 | 2026-12-26 | `f440ffcb4` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `local/inicio-div1616`, PR a abrir; Home 60 testes e 11 de captura (88 imagens). A captura do C02 mostra os passos antes do toque; o destino de cada um está no teste mockado |
+| E6 | 2026-12-26 | `89fcd6c7e` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#818; o Início espera a versão da conta logo depois de criar a família (DIV-1616): Home 58, e o teste novo falha sem a correção. Causa lida no código, demora não medida no aparelho |
+| E7 | 2026-12-26 | `f440ffcb4` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | PR titsch-guilherme/my-family-pal#818; Home 60 testes e 11 de captura (88 imagens). A captura do C02 mostra os passos antes do toque; o destino de cada um está no teste mockado |
 
 ## 3. RNF verificados junto
 
