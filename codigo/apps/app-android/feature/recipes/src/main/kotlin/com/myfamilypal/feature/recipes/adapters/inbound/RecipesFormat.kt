@@ -111,6 +111,12 @@ internal object RecipesFormat {
         }
     }
 
+    /**
+     * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
+     * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
+     */
+    private fun wholeWord(name: String) = Regex(if (pt()) "\\p{L}{3,}[aeiouáéíóúrzl]" else "\\p{L}{4,}", RegexOption.IGNORE_CASE).matches(name)
+
     /** Name of a measure in a line: "xícara", "colheres de sopa"; universal ones by their catalog name. */
     fun measureLabel(measureName: String?, quantity: Double): String {
         if (measureName.isNullOrEmpty()) return ""
@@ -119,9 +125,8 @@ internal object RecipesFormat {
         val name = universal?.let { lower(it.name(locale())) } ?: kind?.let { lower(it.name(locale())) } ?: measureName
         // The language decides where the plural starts: 2 in pt-BR, anything but 1 in en-US (DIV-215).
         val one = if (pt()) quantity < 2 else quantity == 1.0
-        // A name the family made up stays as written ("2 un"), as in the diary and the menu.
         val known = NutritionNames.universalMeasures.any { lower(it.name(locale())) == lower(name) } || NutritionNames.measureKinds.any { lower(it.name(locale())) == lower(name) }
-        return if (one || !known) name else plural(name)
+        return if (one || !(known || wholeWord(name))) name else plural(name)
     }
 
     /** "500 g", "1 xícara · 185 g"; "17,6 oz" in the US units. */

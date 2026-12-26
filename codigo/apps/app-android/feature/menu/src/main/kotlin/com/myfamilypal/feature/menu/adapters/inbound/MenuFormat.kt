@@ -113,13 +113,21 @@ internal object MenuFormat {
             }
             return "${num(FoodUnits.shown(s.quantity, liquid))} $unit"
         }
-        val q = num(s.quantity)
-        // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
+        return measureText(s.quantity, s.measureName)
+    }
+
+    /**
+     * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
+     * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
+     */
+    private fun wholeWord(name: String) = Regex(if (locale().language == "pt") "\\p{L}{3,}[aeiouáéíóúrzl]" else "\\p{L}{4,}", RegexOption.IGNORE_CASE).matches(name)
+
+    /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
+    private fun measureText(quantity: Double, measureName: String): String {
         val known = NutritionNames.measureKinds.associate { it.id to lower(it.name(locale())) } + NutritionNames.universalMeasures.associate { it.id to lower(it.name(locale())) }
-        val name = known[s.measureName] ?: s.measureName
-        // A name the family made up stays as written; the rest takes the plural, as in the diary (DIV-2034).
-        val one = if (locale().language == "pt") s.quantity < 2 else s.quantity == 1.0
-        return "$q ${if (one || lower(name) !in known.values) name else plural(name)}"
+        val name = known[measureName] ?: measureName
+        val one = if (locale().language == "pt") quantity < 2 else quantity == 1.0
+        return "${num(quantity)} ${if (one || !(lower(name) in known.values || wholeWord(name))) name else plural(name)}"
     }
 
     /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
@@ -150,11 +158,7 @@ internal object MenuFormat {
      * [us] units of the preferences.
      */
     fun shoppingAmount(res: Resources, amount: ShoppingAmount, us: Boolean): String {
-        amount.measure?.let { m ->
-            val quantity = upTo(m.quantity, 1.0)
-            val name = NutritionNames.measureKinds.firstOrNull { it.id == m.measureName }?.let { lower(it.name(locale())) } ?: m.measureName
-            return "${num(quantity)} ${if (quantity == 1.0) name else plural(name)}"
-        }
+        amount.measure?.let { return measureText(upTo(it.quantity, 1.0), it.measureName) }
         if (us) {
             val shown = UnitConversion.fromSi(amount.value, if (amount.liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz)
             return "${num(upTo(shown, 0.1), 1)} ${res.getString(if (amount.liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz)}"

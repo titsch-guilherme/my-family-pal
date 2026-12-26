@@ -56,5 +56,7 @@ class RfAliCompras002Test : MenuScreenTest() {
         assertEquals("1 grande", measure(1.0, "large"))
         assertEquals("3 unidades", measure(2.1, "unit"))
         assertEquals("2 caixinhas", measure(1.2, "caixinha"))
+        // An abbreviation stays as written (DIV-2035).
+        assertEquals("2 un", measure(2.0, "un"))
     }
 }

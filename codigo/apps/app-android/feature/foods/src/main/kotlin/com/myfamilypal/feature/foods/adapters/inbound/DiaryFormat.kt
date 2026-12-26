@@ -90,6 +90,12 @@ internal object DiaryFormat {
         else -> "${name}s"
     }
 
+    /**
+     * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
+     * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
+     */
+    private fun wholeWord(name: String) = Regex(if (pt()) "\\p{L}{3,}[aeiouáéíóúrzl]" else "\\p{L}{4,}", RegexOption.IGNORE_CASE).matches(name)
+
     /** Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara"). */
     fun measureLabel(res: Resources, measureName: String?, quantity: Double?): String {
         if (measureName.isNullOrEmpty()) return ""
@@ -109,7 +115,7 @@ internal object DiaryFormat {
         // A food names its own measures; one written as a known measure ("colher de chá") takes the plural as it does.
         val known = NutritionNames.universalMeasures.any { it.name(locale()).equals(measureName, ignoreCase = true) } ||
             NutritionNames.measureKinds.any { it.name(locale()).equals(measureName, ignoreCase = true) }
-        return if (many && known) plural(measureName) else measureName
+        return if (many && (known || wholeWord(measureName))) plural(measureName) else measureName
     }
 
     /** "2 fatias", "80 g" or "2,8 oz": a kept quantity in its measure, plain amounts in the unit of the preferences. */

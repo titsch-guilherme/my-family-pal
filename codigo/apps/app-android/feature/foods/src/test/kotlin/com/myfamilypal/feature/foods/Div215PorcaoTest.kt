@@ -47,6 +47,8 @@ class Div215PorcaoTest {
         assertEquals("colheres de chá", DiaryFormat.measureLabel(r, "teaspoon", 2.0))
         // A name the family made up stays as written.
         assertEquals("pote da vó", DiaryFormat.measureLabel(r, "pote da vó", 2.0))
+        // A whole word takes the plural and an abbreviation does not (DIV-2035).
+        assertEquals(listOf("escumadeiras", "un"), listOf("escumadeira", "un").map { DiaryFormat.measureLabel(r, it, 2.0) })
     }
 
     @Test @Config(qualifiers = "pt-rBR")
