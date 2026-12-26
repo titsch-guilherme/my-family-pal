@@ -82,4 +82,73 @@ import Testing
         #expect(names(m) == before)
         #expect(m.data?.plan?.isCycle == false)
     }
+
+    /// Starts a change and waits until it is asked, so the next one is made after it.
+    private func ask(_ change: @escaping @MainActor () async -> Void) async -> Task<Void, Never> {
+        let task = Task { await change() }
+        for _ in 0..<20 { await Task.yield() }
+        return task
+    }
+
+    /// Holds the first change on its way until the others are asked.
+    private func overlapping(_ w: World, _ changes: [@MainActor () async -> Void]) async {
+        await w.gateway.holdPlans()
+        var tasks: [Task<Void, Never>] = []
+        for (i, change) in changes.enumerated() {
+            tasks.append(await ask(change))
+            if i == 0 { while await w.gateway.plansOnTheWay == 0 { await Task.yield() } }
+        }
+        await w.gateway.releasePlans()
+        for t in tasks { await t.value }
+    }
+
+    @Test("[RF-SAU-TREINO-010] C07 Mudanças feitas enquanto outra é gravada valem todas (DIV-2151)")
+    func changesWhileSaving() async throws {
+        let w = await World()
+        let m = await training(w)
+        // A folga vai para a 2, o plano ganha uma folga no fim e, sem esperar, o Puxar 1 volta para a 2.
+        await overlapping(w, [{ await m.moveDay(from: 3, to: 1) }, { await m.addRest() }, { await m.moveDay(from: 2, to: 1) }])
+        let expected = ["Empurrar 1", "Puxar 1", "Folga", "Pernas 1", "Empurrar 2", "Puxar 2", "Pernas 2", "Folga", "Folga"]
+        #expect(names(m) == expected)
+        #expect(try await w.uc.overview(memberId: nil).days.map { $0.workout?.name ?? "Folga" } == expected)
+        #expect(m.flow.flash == nil && !m.busy)
+    }
+
+    @Test("[RF-SAU-TREINO-017] C01 \"Tirar do plano\" durante outra mudança tira o treino escolhido, não o dia que ficou no lugar (DIV-2151)")
+    func removeWhileMoving() async throws {
+        let w = await World()
+        let m = await training(w)
+        let push2 = try #require(m.data?.days.firstIndex { $0.workout?.name == "Empurrar 2" })
+        await overlapping(w, [{ await m.useStructure() }, { await m.moveDay(from: push2, to: 0) }, { await m.removeFromPlan(position: 0) }])
+        #expect(names(m) == ["Empurrar 1", "Puxar 1", "Pernas 1", "Folga", "Puxar 2", "Pernas 2", "Folga"])
+    }
+
+    @Test("[RF-SAU-TREINO-010] C07 Duas mudanças sem conexão voltam à última ordem guardada (DIV-2151)")
+    func notSavedInARow() async throws {
+        let w = await World()
+        let m = await training(w)
+        let before = names(m)
+        await w.gateway.holdPlans()
+        let first = await ask { await m.moveDay(from: 3, to: 1) }
+        let second = await ask { await m.moveDay(from: 0, to: 2) }
+        await w.gateway.setOffline(true)
+        await w.gateway.releasePlans()
+        await first.value
+        await second.value
+        #expect(names(m) == before)
+        #expect(m.flow.flash == .notSaved && !m.busy)
+    }
+
+    @Test("[RF-SAU-TREINO-011] C01 \"Desfazer\" traz o exercício de volta sem perder o nome mudado depois (DIV-2151)")
+    func undoKeepsLaterChanges() async throws {
+        let w = await World()
+        let m = await training(w)
+        m.tab = .day(2)
+        let legs = try #require(m.selectedDay?.workout)
+        await m.remove(itemId: legs.items[1].id)
+        #expect(await m.rename(workoutId: legs.id, to: "Pernas pesado"))
+        await m.undoRemove()
+        let saved = try #require(await w.gateway.workout(legs.id))
+        #expect(saved.items == legs.items && saved.name == "Pernas pesado")
+    }
 }

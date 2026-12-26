@@ -48,6 +48,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
     private var heldHistory: [CheckedContinuation<Void, Never>]?
+    private var heldPlans: [CheckedContinuation<Void, Never>]?
     var nextId = 1
 
     public init(viewer: String = FakeWorkoutsGateway.guilherme, seed: Seed = .prototype) {
@@ -162,6 +163,15 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         return workoutsById.values.filter { $0.items.contains { $0.exercise.id == exerciseId } }.count
     }
 
+    /// The next plans saved stay on their way until `releasePlans`.
+    public func holdPlans() { heldPlans = [] }
+    public var plansOnTheWay: Int { heldPlans?.count ?? 0 }
+    public func releasePlans() {
+        let waiting = heldPlans ?? []
+        heldPlans = nil
+        for c in waiting { c.resume() }
+    }
+
     /// Segura o histórico, como uma rede lenta, até `releaseHistory`.
     public func holdHistory() { heldHistory = [] }
     public func releaseHistory() {
@@ -255,7 +265,12 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         laggingPlanReads = reads
     }
     @discardableResult
-    public func savePlan(_ p: WorkoutPlan) async throws -> String { try check(); plans[p.memberId] = p; return p.id }
+    public func savePlan(_ p: WorkoutPlan) async throws -> String {
+        if heldPlans != nil { await withCheckedContinuation { heldPlans?.append($0) } }
+        try check()
+        plans[p.memberId] = p
+        return p.id
+    }
 
     @discardableResult
     public func createPlan(_ p: WorkoutPlan) async throws -> String {

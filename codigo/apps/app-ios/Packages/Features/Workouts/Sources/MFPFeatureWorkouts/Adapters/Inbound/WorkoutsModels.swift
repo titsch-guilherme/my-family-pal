@@ -232,7 +232,7 @@ public final class TrainingModel {
     public private(set) var busy = false
     public var actionError: WorkoutsError?
     /// Para "Desfazer" a remoção.
-    private var undo: (workout: Workout, member: HealthMember)?
+    private var undo: (item: WorkoutItem, index: Int, workoutId: String)?
     public let useCases: WorkoutsUseCases
     public let flow: WorkoutsFlow
 
@@ -335,10 +335,29 @@ public final class TrainingModel {
 
     public func item(_ id: String) -> WorkoutItem? { selectedDay?.workout?.items.first { $0.id == id } }
 
+    @ObservationIgnored private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    /// The commands go one at a time, in the order they were made: one made while another is on its way waits for it, and
+    /// starts from what it left, instead of being lost (DIV-2105, DIV-2151).
+    private func takeTurn() async {
+        if busy { await withCheckedContinuation { waiting.append($0) } } else { busy = true }
+    }
+
+    private func endTurn() {
+        if waiting.isEmpty { busy = false } else { waiting.removeFirst().resume() }
+    }
+
+    /// What a command made over `asked` starts from when its turn comes: always the same member, even with another one
+    /// chosen meanwhile.
+    private func latest(_ asked: TrainingOverview) async -> TrainingOverview {
+        if let d = data, d.member.id == asked.member.id { return d }
+        return (try? await useCases.overview(memberId: asked.member.id, calendar: Fmt.calendar)) ?? asked
+    }
+
     private func act(_ block: () async throws -> Void) async -> Bool {
-        guard !busy else { return false }
-        busy = true; actionError = nil
-        defer { busy = false }
+        await takeTurn()
+        actionError = nil
+        defer { endTurn() }
         do { try await block(); await refresh(); return true } catch { actionError = asWorkoutsError(error); return false }
     }
 
@@ -354,6 +373,7 @@ public final class TrainingModel {
     /// Reads until the plan is no longer `before`, and goes back to the overview: the days may have moved.
     func planChanged(from before: WorkoutPlan?, member: String) async {
         await settle { $0.member.id != member || $0.plan != before }
+        guard data?.member.id == member else { return }
         openedDay = nil
         tab = .overview
     }
@@ -361,10 +381,12 @@ public final class TrainingModel {
     /// A command that changes the active plan: closes what is open and says when it was not saved.
     @discardableResult
     private func changePlan(_ block: (TrainingOverview) async throws -> Void) async -> Bool {
-        guard let d = data, !busy else { return false }
+        guard let asked = data else { return false }
         sheet = nil
-        busy = true; actionError = nil
-        defer { busy = false }
+        await takeTurn()
+        actionError = nil
+        defer { endTurn() }
+        let d = await latest(asked)
         do { try await block(d) } catch {
             let e = asWorkoutsError(error)
             actionError = e
@@ -376,32 +398,36 @@ public final class TrainingModel {
     }
 
     private func update(_ change: (inout Workout) -> Void) async -> Bool {
-        guard let d = data, var w = selectedDay?.workout else { return false }
-        change(&w)
-        let saved = w
+        guard let id = selectedDay?.workout?.id else { return false }
+        return await update(id, change)
+    }
+
+    private func update(_ workoutId: String, _ change: (inout Workout) -> Void) async -> Bool {
+        guard let asked = data else { return false }
         return await act {
-            try await useCases.updateWorkout(saved, member: d.member, viewer: d.viewer)
-            remember(saved)
+            guard var w = await latest(asked).workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
+            change(&w)
+            try await useCases.updateWorkout(w, member: asked.member, viewer: asked.viewer)
+            remember(w)
         }
     }
 
     public func remove(itemId: String) async {
-        guard let d = data, let w = selectedDay?.workout, let day = selectedDay, let it = item(itemId) else { return }
+        guard let day = selectedDay, let w = day.workout, let i = w.items.firstIndex(where: { $0.id == itemId }) else { return }
+        let it = w.items[i]
         sheet = nil
         if await update({ $0.items.removeAll { $0.id == itemId } }) {
-            undo = (w, d.member)
+            undo = (it, i, w.id)
             flow.flash = .removed(exercise: it.exercise.name(flow.language), day: day.position + 1)
         }
     }
 
     public func undoRemove() async {
-        guard let u = undo, let d = data else { return }
+        guard let u = undo else { return }
         undo = nil
         flow.flash = nil
-        _ = await act {
-            try await useCases.updateWorkout(u.workout, member: u.member, viewer: d.viewer)
-            remember(u.workout)
-        }
+        // Only the exercise comes back: what was changed after it left stays.
+        _ = await update(u.workoutId) { $0.items.insert(u.item, at: min(u.index, $0.items.count)) }
     }
 
     public func move(itemId: String, by delta: Int) async {
@@ -416,7 +442,9 @@ public final class TrainingModel {
         guard items != w.items else { return }
         w.items = items
         state = .ready(d.replacing(w))
-        if !(await update { $0.items = items }) { await refresh() }
+        // Only the order: what another change did to the items stays.
+        let order = Dictionary(items.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a })
+        if !(await update { w in w.items.sort { (order[$0.id] ?? items.count) < (order[$1.id] ?? items.count) } }) { await refresh() }
     }
 
     public func move(itemId: String, before targetId: String) async {
@@ -486,15 +514,9 @@ public final class TrainingModel {
     /// "Salvar" de "Editar treino": o nome novo (os exercícios e as séries já são salvos ao mudar).
     @discardableResult
     public func rename(workoutId: String, to name: String) async -> Bool {
-        guard let d = data, var w = workout(workoutId) else { return false }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return false }
-        w.name = trimmed
-        let saved = w
-        return await act {
-            try await useCases.updateWorkout(saved, member: d.member, viewer: d.viewer)
-            remember(saved)
-        }
+        guard workout(workoutId) != nil, !trimmed.isEmpty else { return false }
+        return await update(workoutId) { $0.name = trimmed }
     }
 
     /// "Excluir treino" confirmado: sai do plano; as sessões registradas ficam (RF-SAU-TREINO-005).
@@ -555,24 +577,45 @@ public final class TrainingModel {
     public func addToPlan(_ workoutId: String) async { await append(.workout(workoutId)) }
     /// A day of the cycle dragged, or moved by its accessibility actions, to another position (RF-SAU-TREINO-010 C07). The list
     /// changes at once, and the day that was open goes with its workout.
+    /// Another day can be moved before the last one is saved.
     public func moveDay(from: Int, to: Int) async {
-        guard let d = data, let plan = d.plan, plan.isCycle, !busy else { return }
+        guard let d = data, let plan = d.plan, plan.isCycle else { return }
         let moved = PlanRules.movingDay(from, to: to, in: plan)
         guard moved != plan else { return }
-        let opened = openedDay
-        openedDay = opened.map { $0 < d.days.count ? PlanRules.position($0, movingDay: from, to: to) : $0 }
+        if savedOrder == nil { savedOrder = (plan, openedDay) }
+        let opened = openedDay.map { $0 < d.days.count ? PlanRules.position($0, movingDay: from, to: to) : $0 }
+        openedDay = opened
+        // Written before it is saved: a read in the middle does not bring back the order from before.
+        let earlier = writtenPlan.flatMap { $0.plan.id == plan.id ? $0.before : nil } ?? []
+        writtenPlan = (earlier + [plan], moved, useCases.now)
         state = .ready(d.reordered(moved))
+        moves += 1
+        let mine = moves
         let ok = await act {
-            try await useCases.savePlan(moved, member: d.member, viewer: d.viewer)
-            let earlier = writtenPlan.flatMap { $0.plan.id == plan.id ? $0.before : nil } ?? []
-            writtenPlan = (earlier + [plan], moved, useCases.now)
+            guard let now = await latest(d).plan, now.id == plan.id, now.isCycle else { throw WorkoutsError(.conflict) }
+            let order = PlanRules.ordering(now, like: moved)
+            try await useCases.savePlan(order, member: d.member, viewer: d.viewer)
+            savedOrder = (order, opened)
+            // A later move shows its own order, which has this one.
+            if mine == moves { writtenPlan = ((writtenPlan?.before ?? earlier + [plan]) + (now.model == order.model ? [] : [now]), order, useCases.now) }
         }
+        guard mine == moves else { return }
+        let last = savedOrder
+        savedOrder = nil
         if !ok {
-            openedDay = opened
-            state = .ready(d)
+            writtenPlan = nil
+            if let last, let shown = data, shown.plan?.id == plan.id {
+                openedDay = last.opened
+                state = .ready(shown.reordered(last.plan))
+            }
             flow.flash = .notSaved
+            await refresh()
         }
     }
+
+    @ObservationIgnored private var moves = 0
+    /// The last order the service took while days are being moved, and the day open in it: what comes back if a move fails.
+    @ObservationIgnored private var savedOrder: (plan: WorkoutPlan, opened: Int?)?
 
     /// "Adicionar folga" no fim do ciclo.
     public func addRest() async { await append(.rest) }
@@ -621,9 +664,13 @@ public final class TrainingModel {
     }
 
     public func removeFromPlan(position: Int) async {
-        guard let name = data?.day(at: position)?.workout?.name else { return }
+        guard let removed = data?.day(at: position)?.workout else { return }
+        let name = removed.name
         let ok = await changePlan { d in
             guard let plan = d.plan else { return }
+            // A change that was on its way may have moved the day.
+            let same = d.day(at: position)?.workout?.id == removed.id
+            guard let position = same ? position : d.days.first(where: { $0.workout?.id == removed.id })?.position else { throw WorkoutsError(.notFound) }
             try await useCases.removeFromPlan(plan, position: position, member: d.member, viewer: d.viewer)
         }
         if ok { flow.flash = .removedFromPlan(workout: name) }
@@ -657,7 +704,7 @@ public final class TrainingModel {
     /// "Iniciar treino": o próximo (overview) ou o dia aberto. Havendo sessão em andamento, pergunta.
     @discardableResult
     public func start(replacing: Bool = false) async -> Bool {
-        guard let d = data, !busy else { return false }
+        guard let d = data else { return false }
         // Na visão geral começa o próximo; no dia, o dia aberto.
         let workout = tab == .overview ? d.next?.workout : selectedDay?.workout
         return await begin(workout, member: d.member, viewer: d.viewer, replacing: replacing)
@@ -668,9 +715,15 @@ public final class TrainingModel {
         return await begin(nil, member: d.member, viewer: d.viewer, replacing: false)
     }
 
+    @ObservationIgnored private var starting = false
+
     private func begin(_ workout: Workout?, member: HealthMember, viewer: Viewer, replacing: Bool) async -> Bool {
-        busy = true
-        defer { busy = false }
+        guard !starting else { return false }
+        starting = true
+        await takeTurn()
+        defer { starting = false; endTurn() }
+        // With the changes that were still being saved.
+        let workout = workout.map { w in data?.workouts.first { $0.id == w.id } ?? w }
         do {
             let s = try await useCases.start(workout: workout, member: member, viewer: viewer, freeName: flow.freeWorkoutName, replacing: replacing)
             sheet = nil

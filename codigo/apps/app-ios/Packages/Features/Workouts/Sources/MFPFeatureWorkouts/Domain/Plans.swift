@@ -109,6 +109,23 @@ public enum PlanRules {
         return p
     }
 
+    /// `plan` in the order of `other`, which may have been made before `plan` changed: its new days stay at the end, and the
+    /// ones it no longer has stay out.
+    public static func ordering(_ plan: WorkoutPlan, like other: WorkoutPlan) -> WorkoutPlan {
+        var left = plan.cycle
+        var order: [CycleSlot] = []
+        var done: Int?
+        for (i, slot) in other.cycle.enumerated() {
+            guard let at = left.firstIndex(of: slot) else { continue }
+            if i == other.lastDonePosition { done = order.count }
+            order.append(left.remove(at: at))
+        }
+        var p = plan
+        p.model = .cycle(order + left)
+        p.lastDonePosition = done
+        return p
+    }
+
     /// Where the day at `position` ends up when the day `from` goes to `to`.
     public static func position(_ position: Int, movingDay from: Int, to: Int) -> Int {
         if position == from { return to }
