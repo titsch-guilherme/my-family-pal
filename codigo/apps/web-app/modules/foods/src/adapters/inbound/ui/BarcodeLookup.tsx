@@ -4,7 +4,7 @@
 // (`digitarCodigo`, `naoEncontrado`) and Alimentos (`digitarCodigoIngrediente`, `naoEncontradoIngrediente`).
 
 import { ActionDock, Button, EmptyState, Field, Screen } from '@mfp/ui';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { isBarcode, type FoodsContext } from '../../../domain/food.ts';
 import { commandErrorText } from './error-text.ts';
@@ -28,6 +28,14 @@ export function BarcodeLookup(props: {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
   const [notFound, setNotFound] = useState<{ readonly code: string; readonly canCreate: boolean } | null>(null);
+  // Who leaves while the code is being looked up is not pulled back by the late answer.
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+    };
+  }, []);
   const trimmed = code.trim();
   const invalid = !isBarcode(trimmed);
 
@@ -38,6 +46,7 @@ export function BarcodeLookup(props: {
     setError(undefined);
     try {
       const found = await gateway.lookupFoodByBarcode(context.familyId, trimmed);
+      if (!open.current) return;
       if (found.foodId) props.onFound(found.foodId);
       else setNotFound({ code: trimmed, canCreate: found.canCreate && context.canEdit });
     } catch (e) {

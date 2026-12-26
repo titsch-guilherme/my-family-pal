@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The web has no camera reader: the code is typed (ADR-0048, DEC-741).
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { button, click, family, formReady, heading, renderFoods, type } from './harness.tsx';
 
@@ -99,6 +99,19 @@ describe('RF-ALI-ALIMENTO-022 Escolher o ingrediente do alimento composto pelo c
     await heading('Escolha o ingrediente');
     await click('Voltar');
     await kept();
+  });
+
+  it('[RF-ALI-ALIMENTO-022] C04 Desistir do código: a resposta que chega depois de "Voltar" não abre a quantidade', async () => {
+    let answer!: (found: { foodId: string | null; canCreate: boolean }) => void;
+    const h = await renderFoods('/foods/new', { gateway: { lookupFoodByBarcode: () => new Promise((resolve) => (answer = resolve)) } });
+    await formReady();
+    fireEvent.click(screen.getByRole('radio', { name: 'Pelos ingredientes' }));
+    await openCode();
+    await look(YOGURT);
+    await click('Voltar');
+    await heading('Escolha o ingrediente');
+    await act(async () => answer({ foodId: h.state.family[0]!.foodId, canCreate: false }));
+    expect(screen.getByRole('heading', { name: 'Escolha o ingrediente' })).toBeTruthy();
   });
 
   it('[RF-ALI-ALIMENTO-022] os alimentos do dia a dia continuam só com a busca pelo nome (DEC-2220)', async () => {

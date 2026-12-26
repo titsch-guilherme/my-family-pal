@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The web has no camera reader: the code is typed (ADR-0048, DEC-741).
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { addIngredient } from './form-steps.ts';
 import { click, renderRecipes, type } from './harness.tsx';
@@ -98,6 +98,17 @@ describe('RF-ALI-RECEITA-013 Escolher o ingrediente pelo código de barras', () 
     await chooser();
     await click('Voltar');
     expect(await name()).toBe('Curry de grão-de-bico');
+  });
+
+  it('[RF-ALI-RECEITA-013] C05 Desistir do código: a resposta que chega depois de "Voltar" não abre a quantidade', async () => {
+    let answer!: (found: { foodId: string | null; canCreate: boolean }) => void;
+    await renderRecipes('/recipes/new', { gateway: { lookupFoodByBarcode: () => new Promise((resolve) => (answer = resolve)) } });
+    await openCode();
+    await look(COCONUT_MILK);
+    await click('Voltar');
+    await chooser();
+    await act(async () => answer({ foodId: 'alimento-leite-de-coco', canCreate: false }));
+    expect(await chooser()).toBeTruthy();
   });
 
   it('[RF-ALI-RECEITA-013] C05 Desistir do código: quem desiste do cadastro volta a "Escolha o ingrediente"', async () => {
