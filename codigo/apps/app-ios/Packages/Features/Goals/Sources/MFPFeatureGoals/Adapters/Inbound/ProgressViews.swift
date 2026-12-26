@@ -205,6 +205,14 @@ public struct ProgressDetailView: View {
                 MfpButton(T.commonNotNow, variant: .text, size: .small) { model.suggestionDismissed = true }
             }
         }
+        if model.emptyMeasure {
+            Text(T.goalsMeasurementsEmpty).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+        } else {
+            series(d, wide: wide)
+        }
+    }
+
+    private func series(_ d: MemberHealth, wide: Bool) -> some View {
         SplitColumns(wide: wide) {
             stats(d)
             if let g = model.goal, model.history.count > 1 || model.showTable {

@@ -293,8 +293,24 @@ public final class GoalFormModel: GoalsActionModel {
 
     public func next() {
         guard canContinue, let s = Step(rawValue: step.rawValue + 1) else { return }
-        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(GoalsFormat.shown(l.value, l.unit, m), minDecimals: m.measureId == nil ? 0 : 1) }
         step = s
+        if s == .values { suggestInitial() }
+    }
+
+    /// "Criar objetivo de peso" opens straight on the values, before the entries are read: the suggestion comes with the
+    /// first read (RF-SAU-PROGRESSO-005 C02), and only then, so it never comes back over what the person cleared.
+    @ObservationIgnored private var suggestedOnLoad = false
+
+    override func didLoad(_ data: MemberHealth) {
+        guard !suggestedOnLoad else { return }
+        suggestedOnLoad = true
+        if step == .values { suggestInitial() }
+    }
+
+    /// The starting value suggested: the latest entry of the measure (RN-SAU-PROGRESSO-008).
+    private func suggestInitial() {
+        guard editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) else { return }
+        initialText = GoalsFormat.number(GoalsFormat.shown(l.value, l.unit, m), minDecimals: m.measureId == nil ? 0 : 1)
     }
 
     public func back() -> Bool {
@@ -382,6 +398,9 @@ public final class ProgressModel: GoalsActionModel {
     }
     public var unit: String { goal?.unit ?? history.first?.unit ?? measure?.measureId.flatMap { useCases.catalog.measure($0)?.unit } ?? "" }
 
+    /// A measure page before the first entry.
+    public var emptyMeasure: Bool { if case .measure = subject { history.isEmpty } else { false } }
+
     public var history: [ProgressEntry] {
         guard let d = data else { return [] }
         if let g = goal { return d.history(of: g) }
@@ -392,8 +411,8 @@ public final class ProgressModel: GoalsActionModel {
     public var chartPoints: [ProgressEntry] { data.map { ProgressRules.chartPoints(history, period: period, today: $0.today) } ?? [] }
     public var current: ProgressEntry? { ProgressRules.current(history) }
     public var initialEntry: ProgressEntry? { history.first { $0.isGoalInitial } }
-    /// Sem objetivo ativo da medida: sugere criar.
-    public var suggestsGoal: Bool { goal == nil && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
+    /// Medida com registro e sem objetivo ativo: sugere criar (RF-SAU-PROGRESSO-005 C01).
+    public var suggestsGoal: Bool { goal == nil && !history.isEmpty && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
 
     public func openNew() {
         guard let d = data else { return }
