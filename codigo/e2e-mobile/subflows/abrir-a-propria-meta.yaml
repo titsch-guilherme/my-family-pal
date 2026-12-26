@@ -2,7 +2,9 @@ appId: ${APP_ID}
 name: "abrir a própria meta pelo Diário"
 ---
 # De qualquer aba, com a meta já definida: abre Alimentação > Diário e a tela da meta.
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - scrollUntilVisible:
     element: "Diário"
     direction: UP

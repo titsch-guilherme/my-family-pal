@@ -60,6 +60,10 @@ fun MfpSetupGuide(
     dismissText: String? = null,
     onDismiss: (() -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
+    /** Title in the display font, on the Home. */
+    displayTitle: Boolean = false,
+    /** SegmentedControl between the header and the progress, when the guide has one part per module. */
+    tabs: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
     val done = steps.count { it.done }
@@ -70,13 +74,14 @@ fun MfpSetupGuide(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     MfpCardOverline(overline)
-                    MfpCardTitle(title, Modifier.semantics { heading() })
+                    MfpCardTitle(title, Modifier.semantics { heading() }, display = displayTitle)
                 }
                 if (dismissText != null && onDismiss != null) {
                     MfpButton(dismissText, onDismiss, Modifier.pillHeight(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 }
             }
             if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.3.sp), color = c.textSecondary)
+            tabs?.invoke()
             Column(Modifier.padding(bottom = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val progress = progressText(done, total)
                 MfpProgressBar(progress, value = if (total == 0) 0f else done.toFloat() / total, showLabel = false)

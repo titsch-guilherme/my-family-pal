@@ -53,7 +53,9 @@ onFlowComplete:
 - evalScript: ${output.linkGuilherme = output.link}
 
 # A meta da Marina: 225 g de carboidrato, 120 g de proteína e 60 g de gordura.
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Definir meta"
@@ -148,7 +150,9 @@ onFlowComplete:
       LINK: ${output.linkGuilherme}
       BOTAO: "Aceitar convite"
       AREA: "Alimentação"
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
