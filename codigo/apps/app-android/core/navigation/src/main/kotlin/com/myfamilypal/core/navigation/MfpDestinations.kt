@@ -63,10 +63,12 @@ enum class MfpDestination {
 
         /**
          * The section a route opens: Receitas with a meal group (the menu guide's "Adicionar") is still the Receitas section,
-         * and Objetivos with the creation open is still Objetivos.
+         * the diary of another member or day ("Ver diário") is still the Diário section (DIV-1628), and Objetivos with the
+         * creation open is still Objetivos.
          */
         fun sectionOf(route: NavKey?): NavKey? = when (route) {
             is MfpRoute.Recipes -> MfpRoute.Recipes()
+            is MfpRoute.Diary -> MfpRoute.Diary()
             MfpRoute.GoalCreate -> MfpRoute.Goals
             else -> route
         }
