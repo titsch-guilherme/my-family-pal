@@ -109,7 +109,7 @@ private val BarsIcon by lazy { mfpStrokeIcon("WidgetBars", "M4 20V10M10 20V4M16 
 private val GoalIcon by lazy { mfpStrokeIcon("WidgetGoal", "M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 12h.01") }
 
 @Composable
-private fun appLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+private fun appLocale(): Locale = LocalConfiguration.current.locales[0]
 
 /** "1.240" / "1,240": calories and counts, without decimals. */
 internal fun whole(n: Number, locale: Locale): String = NumberFormat.getIntegerInstance(locale).apply { roundingMode = java.math.RoundingMode.HALF_UP }.format(n)

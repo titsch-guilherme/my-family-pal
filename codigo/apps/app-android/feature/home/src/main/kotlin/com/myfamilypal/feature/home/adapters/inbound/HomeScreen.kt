@@ -211,7 +211,7 @@ private fun dataTime(context: Context, savedAt: Long?): String =
 @Composable
 fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: HomeActions, modifier: Modifier = Modifier, offlineMessage: Int = 0) {
     val context = LocalContext.current
-    val locale = context.resources.configuration.locales[0] ?: Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     val ctx = (state.context as? Load.Ready)?.value
     val name = firstName(ctx?.displayName ?: state.sessionName.orEmpty())
     val greeting = when {
@@ -223,6 +223,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
         }
     }
     val refreshLabel = stringResource(R.string.data_refresh)
+    val profileTitle = stringResource(R.string.profile_title)
     var announce by remember { mutableStateOf(false) }
     LaunchedEffect(state.refreshedTick) {
         if (state.refreshedTick > 0) {
@@ -264,7 +265,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
                 if (name.isNotEmpty()) {
                     Box(
                         Modifier.size(48.dp).clickable(role = Role.Button, onClickLabel = stringResource(R.string.profile_title)) { actions.navigate(MfpRoute.Account) }
-                            .semantics { contentDescription = context.getString(R.string.profile_title) },
+                            .semantics { contentDescription = profileTitle },
                         contentAlignment = Alignment.Center,
                     ) { MfpAvatar(name, size = MfpAvatarSize.Small) }
                 }
