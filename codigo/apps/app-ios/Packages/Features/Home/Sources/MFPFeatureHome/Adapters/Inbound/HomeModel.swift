@@ -50,6 +50,8 @@ public final class HomeModel {
     @ObservationIgnored private let clock: () -> LocalDateTime
     @ObservationIgnored private let wallClock: () -> Date
     @ObservationIgnored private var started = false
+    /// Grows when the account changes: a read that started before it is not shown (DIV-1995).
+    @ObservationIgnored private var account = 0
     @ObservationIgnored private var loadTask: Task<Void, Never>?
 
     public init(gateway: any HomeGateway, preferences: MemberPreferencesStore, connectivity: (any ConnectivityMonitor)? = nil,
@@ -98,6 +100,17 @@ public final class HomeModel {
         await load()
     }
 
+    /// The person left the account: nothing read for them is shown to the next one (RN-IDF-AUTH-007).
+    public func signedOut() {
+        account += 1
+        started = false
+        loadTask?.cancel()
+        context = .loading; menus = .loading; invites = .loading; plan = .loading; facts = .loading
+        refreshing = false
+        savedAt = nil
+        sessionName = nil
+    }
+
     /// Pull to refresh or "Atualizar". Offline the screen says it cannot (RF-APP-DADOS-003 C03), so this is not called.
     public func refresh() async {
         now = clock()
@@ -116,9 +129,12 @@ public final class HomeModel {
     private func load(user: Bool = false) async {
         let l = launched
         let at = clock()
+        let mine = account
         if context.isReady { refreshing = true } else { context = .loading }
-        defer { refreshing = false }
-        guard let ctx = try? await gateway.myContext() else {
+        defer { if mine == account { refreshing = false } }
+        let read = try? await gateway.myContext()
+        guard mine == account else { return }
+        guard let ctx = read else {
             if !context.isReady { context = .failed }
             return
         }
@@ -148,6 +164,7 @@ public final class HomeModel {
                              recipesLaunched: l.recipes, workoutsLaunched: l.workouts)
         }
         let (m, i, p, f) = await (menusR, invitesR, planR, factsR)
+        guard mine == account else { return }
         context = .ready(ctx)
         // A failed refresh keeps what was shown (RF-APP-DADOS-003); a first read that fails shows the card's error.
         menus = m.map(Load.ready) ?? (menus.isReady ? menus : .failed)

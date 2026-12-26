@@ -10,7 +10,7 @@ import SwiftUI
 public final class FamilyModule {
     public let useCases: FamilyUseCases
     private let session: any SessionProvider
-    private let flash = FamilyFlash()
+    let flash = FamilyFlash()
     let legal: LegalLinks
     /// Conexão e o último estado guardado no aparelho (RF-APP-DADOS-001 a -004).
     let data: FamilyDataEnvironment
@@ -33,6 +33,13 @@ public final class FamilyModule {
 
     public convenience init(client: APIClient, session: any SessionProvider, environment: AppEnvironment, data: FamilyDataEnvironment? = nil) {
         self.init(gateway: HTTPFamilyGateway(client: client), session: session, environment: environment, data: data)
+    }
+
+    /// The person left the account: the message still to show and the name of the family they left are not the next
+    /// account's (RN-IDF-AUTH-007). What waits for the read model stays: it ends by itself in seconds.
+    public func signedOut() {
+        flash.toast = nil
+        flash.leftFamily = nil
     }
 
     /// Aba Família: lista e, na pilha, perfis de membro e "Adicionar membro" (`path` vem do app); a partir de 840 pt de

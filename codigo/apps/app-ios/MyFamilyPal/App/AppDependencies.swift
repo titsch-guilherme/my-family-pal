@@ -38,6 +38,8 @@ struct FeatureModules {
 /// What sign-out erases besides the cache. The session provider is made before the modules, so they arrive here later.
 @MainActor private final class SignOutCleanup {
     var workouts: WorkoutsModule?
+    /// What the modules keep in memory while the app runs (DIV-1995).
+    var memory: @MainActor () -> Void = {}
 }
 
 /// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual). Cada variante
@@ -90,6 +92,7 @@ final class AppDependencies {
         let session = AppSession(inner: inner) {
             await cache.removeAll()
             await cleanup.workouts?.signedOut()
+            await cleanup.memory()
             await router.sessionEnded()
         }
         self.config = config
@@ -122,6 +125,13 @@ final class AppDependencies {
         cleanup.workouts = built.workouts
         goals = built.goals
         assistant = built.assistant
+        cleanup.memory = { [weak self] in
+            self?.homeModel.signedOut()
+            built.family.signedOut()
+            built.foods.signedOut()
+            built.recipes.signedOut()
+            built.menu.signedOut()
+        }
     }
 
     /// Primeira tela: introdução sem sessão; com sessão, o destino da conta (RF-IDF-AUTH-005/-006).
