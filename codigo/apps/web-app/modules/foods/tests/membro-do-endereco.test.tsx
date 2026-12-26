@@ -114,12 +114,11 @@ describe('DIV-2123 Pessoa pedida no endereço sem a lista de membros', () => {
 });
 
 describe('DIV-2148 Quem sai da família com a tela aberta', () => {
-  /** Opens `path` for Lia, lets `prepare` touch the screen, then takes her out of the family and reads it again. */
-  const leaves = async (path: string, prepare: () => Promise<void>) => {
-    const state = createFakeFoodsState();
+  /** Opens `path` for `who`, lets `prepare` touch the screen, then takes them out of the family and reads it again. */
+  const leaves = async (path: string, prepare: () => Promise<void>, state = createFakeFoodsState(), who = 'lia') => {
     state.diary.targets['lia'] = state.diary.targets['guilherme']!;
     let gone = false;
-    const h = await renderFoods(path, { state, gateway: { getContext: async () => (gone ? { ...state.context!, members: state.context!.members!.filter((m) => m.memberId !== 'lia') } : state.context) } });
+    const h = await renderFoods(path, { state, gateway: { getContext: async () => (gone ? { ...state.context!, members: state.context!.members!.filter((m) => m.memberId !== who) } : state.context) } });
     await prepare();
     gone = true;
     await act(() => h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true }));
@@ -136,6 +135,36 @@ describe('DIV-2148 Quem sai da família com a tela aberta', () => {
     expect(await screen.findByRole('region', { name: 'Meta diária' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Salvar' })).toBeNull();
     expect(h.calls.setMemberMacroTargets).not.toHaveBeenCalled();
+  });
+
+  it('a meta sugerida fecha: a calculada para outro adulto não vira a de quem está usando', async () => {
+    const state = createFakeFoodsState();
+    state.diary.health['marina'] = {
+      profile: { sex: 'female', birthDate: '1991-03-20', heightCm: 165, activityLevel: 'moderate', restingKcal: null },
+      weights: [{ date: '2026-12-05', createdAt: '2026-12-05T08:00:00-03:00', kg: 72 }],
+      goalTargetKg: null,
+    };
+    const h = await leaves('/diary/targets/suggest?member=marina', async () => {
+      fireEvent.change(await screen.findByLabelText(/^Peso alvo/), { target: { value: '68' } });
+      expect(await screen.findByRole('button', { name: 'Usar esta meta' })).toBeTruthy();
+    }, state, 'marina');
+    await ownChosen();
+    await screen.findByRole('region', { name: 'Meta diária' });
+    expect(screen.queryByRole('button', { name: 'Usar esta meta' })).toBeNull();
+    expect(h.calls.setMemberMacroTargets).not.toHaveBeenCalled();
+    expect(h.calls.writeSuggestionHealth).not.toHaveBeenCalled();
+  });
+
+  it('editar um registro fecha e volta para o Diário', async () => {
+    const state = createFakeFoodsState();
+    const entry = state.diary.entries.find((e) => e.memberId === 'lia')!;
+    const h = await leaves(`/diary/entry/${entry.entryId}?member=lia`, async () => {
+      expect(await screen.findByRole('button', { name: 'Salvar' })).toBeTruthy();
+    }, state);
+    await ownChosen();
+    await meal('Lanche da tarde');
+    expect(screen.queryByRole('button', { name: 'Salvar' })).toBeNull();
+    expect(h.calls.updateDiaryEntry).not.toHaveBeenCalled();
   });
 
   it('o diálogo de remover a meta fecha', async () => {
