@@ -1848,7 +1848,8 @@
       "cenario": "C02",
       "titulo": "Excluir em uso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-editar-e-excluir-exercicio"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",

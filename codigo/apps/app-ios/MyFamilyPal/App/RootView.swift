@@ -195,7 +195,7 @@ struct RootView: View {
                             meal: { if case .recipesOfGroup(let meal) = router.nutritionEntry { meal } else { nil } }(),
                             onDepthChange: { router.foodsDeep = $0 })
                     case .menu:
-                        dependencies.menu.makeRootView(sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
+                        dependencies.menu.makeRootView(connectivity: dependencies.connectivity, sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
                     default:
                         dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
                                                         initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
@@ -270,7 +270,7 @@ struct RootView: View {
 
     @ViewBuilder private func sectionView(_ route: MFPNavigation.Route) -> some View {
         switch route {
-        case .menu: dependencies.menu.makeRootView()
+        case .menu: dependencies.menu.makeRootView(connectivity: dependencies.connectivity)
         case .recipes: dependencies.recipes.makeRootView()
         case .diary: dependencies.foods.makeDiaryView(connectivity: dependencies.connectivity)
         case .foods: dependencies.foods.makeRootView()

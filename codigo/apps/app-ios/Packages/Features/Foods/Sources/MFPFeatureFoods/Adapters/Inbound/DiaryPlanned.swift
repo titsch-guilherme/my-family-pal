@@ -52,7 +52,7 @@ public final class PlannedLog {
         return l.plan.portion > 0 ? l.plan.kcal / l.plan.portion : 0
     }
     /// The quantity of a line as kept: a swapped food typed in oz or fl oz goes back to g or mL (RN-ALI-ALIMENTO-011).
-    func qty(_ l: Line) -> Double? { DiaryFmt.parseQuantity(l.quantity).map { l.swap != nil ? FoodUnits.storedQuantity($0, l.measureId) : $0 } }
+    func qty(_ l: Line) -> Double? { DiaryFmt.parseQuantity(l.quantity).flatMap { l.swap != nil ? FoodUnits.storedQuantity($0, l.measureId) : $0 } }
     func lineKcal(_ l: Line) -> Double { kcalPerUnit(l) * (qty(l) ?? 0) }
     /// RN-ALI-DIARIO-020: the planned recipe takes 0.25 to 3 servings in steps of 0.25; a swapped item any valid quantity.
     func invalid(_ l: Line) -> Bool {
@@ -70,7 +70,7 @@ public final class PlannedLog {
         let previous = lineKcal(lines[i])
         let fallback: Double = measureId == "gram" || measureId == "milliliter" ? 100 : 1
         let q = PlannedSwap.quantity(previousKcal: previous, kcalPerUnit: swap.kcalPer[measureId] ?? 0, step: PlannedSwap.step(measureId), fallback: fallback)
-        lines[i].swap = swap; lines[i].measureId = measureId; lines[i].quantity = Fmt.num(FoodUnits.typedQuantity(q, measureId), 2); lines[i].checked = true
+        lines[i].swap = swap; lines[i].measureId = measureId; lines[i].quantity = Fmt.typed(FoodUnits.typedQuantity(q, measureId)); lines[i].checked = true
         swapping = nil
     }
 

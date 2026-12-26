@@ -213,7 +213,7 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
             val measure = recordableMeasures(f).firstOrNull { it.measureId == i.measureId } ?: return null
             CompositeRules.ingredient(f.detail(FoodSource.Base), measure, i.quantity)
         }
-        val serving = CompositeRules.serving(ingredients)
+        val serving = CompositeRules.serving(ingredients, input.servings)
         fun per100(value: Double) = FoodRules.round2(value * 100 / serving.amount)
         return copy(
             name = input.name,
@@ -222,7 +222,7 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
             measures = listOf(Measure(servingId, "serving", input.servingName.replace(Regex("^1\\s+"), ""), serving.amount)) + measures.drop(1),
             allergens = foods.flatMap { it.allergens }.distinct(),
             notForDiets = foods.flatMap { it.notForDiets }.distinct(),
-            composition = Composition(input.servingName, serving.amount, ingredients),
+            composition = Composition(input.servingName, serving.amount, ingredients, input.servings),
         )
     }
 
