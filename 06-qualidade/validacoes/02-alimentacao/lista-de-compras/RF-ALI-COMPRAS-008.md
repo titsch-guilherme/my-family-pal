@@ -87,6 +87,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Voltar para a seção de origem | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Tela interna não mostra o ícone | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Tela interna não mostra o ícone | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ícone nas quatro seções | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
+| C02 Abrir a lista pelo Diário | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
+| C03 Voltar para a seção de origem | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
 
 ## 2. Execuções
 
@@ -96,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-26 | `df32c9c32` | Local (Vitest, Chromium) | passou | PR da branch `claude/project-thread-628hi2`; web-app: `foods` 301 de 301, `recipes` 80 de 80, `menu` 132 de 132 e `web-navigation` 84 de 84; capturas de Diário, Cardápio, Receitas e Alimentos em 4 tamanhos, de 98,1% a 99,8% |
 | E2 | 2026-12-26 | `27349f5e3` | Local (JVM, Gradle) | passou | PR da branch `claude/project-thread-628hi2`; suíte `unit-jvm` do 02 com 3092 testes; 88 capturas das telas tocadas, todas com 95% ou mais |
+| E3 | 2026-12-26 | `e33e6d462` | dev | passou | PR da branch `claude/project-thread-628hi2`; site de dev na entrega `504600570`: suíte web do 02, 26 de 26, com a jornada `14-lista-de-compras` |
 
 ## 3. RNF verificados junto
 
@@ -119,4 +123,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Faltam as jornadas E2E do web e do Android (C01, C02 e C03), depois do merge (DEC-673). O iPhone vem em PR próprio (DEC-2250).
+Falta a jornada E2E do Android (C01, C02 e C03), que vai com o iPhone (DEC-673). O iPhone vem em PR próprio (DEC-2250).
