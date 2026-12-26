@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-EXERCICIO-001 Buscar e filtrar exercícios da biblioteca
@@ -17,37 +17,37 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-EXERCICIO-001` | `390dccf08559bb2c` | E13 |
-| Cenário | `Buscar por nome` | `b2a612276a94b2aa` | E3 |
-| Cenário | `Filtrar por grupo muscular e equipamento` | `8856be35c026cf9d` | E2 |
-| Cenário | `Busca no idioma do app` | `9fda2640ce032131` | E2 |
-| Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` | E2 |
-| Cenário | `Escolher vários para o treino` | `a904beca20e3c2ee` | E2 |
-| Cenário | `Buscar com erro de digitação` | `44146b2e90e19f12` | E3 |
-| Cenário | `Filtros recolhidos (pedido de 2026-12-15, EXR-01)` | `aed21bebc558a30b` | E13 |
-| RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` | E2 |
-| RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` | E3 |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `544a27aede97781f` | E15 |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E15 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E13 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `45548f5420e11dbb` | E13 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E13 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E13 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E13 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E13 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-EXERCICIO-001` | `390dccf08559bb2c` | E13 | — |
+| Cenário | `Buscar por nome` | `b2a612276a94b2aa` | E3 | — |
+| Cenário | `Filtrar por grupo muscular e equipamento` | `8856be35c026cf9d` | E2 | — |
+| Cenário | `Busca no idioma do app` | `9fda2640ce032131` | E2 | — |
+| Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` | E2 | — |
+| Cenário | `Escolher vários para o treino` | `a904beca20e3c2ee` | E2 | — |
+| Cenário | `Buscar com erro de digitação` | `44146b2e90e19f12` | E3 | — |
+| Cenário | `Filtros recolhidos (pedido de 2026-12-15, EXR-01)` | `aed21bebc558a30b` | E13 | — |
+| RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` | E2 | — |
+| RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` | E3 | — |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `544a27aede97781f` | E15 | — |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `72a2dec65d1f4cec` | E20 | and, web |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E13 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E13 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E13 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E13 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E13 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E13 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -70,38 +70,38 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Escolher vários para o treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E18 | passou |
 | C05 Escolher vários para o treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E17 | passou |
 | C05 Escolher vários para o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E18 | passou |
-| C01 Buscar por nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C02 Filtrar por grupo muscular e equipamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C03 Busca no idioma do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C04 Nada encontrado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C05 Escolher vários para o treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Buscar por nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E20 | passou |
+| C02 Filtrar por grupo muscular e equipamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E20 | passou |
+| C03 Busca no idioma do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E20 | passou |
+| C04 Nada encontrado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E20 | passou |
+| C05 Escolher vários para o treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C06 Buscar com erro de digitação | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E18 | passou |
 | C06 Buscar com erro de digitação | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E17 | passou |
 | C06 Buscar com erro de digitação | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E18 | passou |
-| C06 Buscar com erro de digitação | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C06 Buscar com erro de digitação | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C01 Buscar por nome | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C01 Buscar por nome | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Buscar por nome | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C06 Buscar com erro de digitação | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C06 Buscar com erro de digitação | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C06 Buscar com erro de digitação | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C02 Filtrar por grupo muscular e equipamento | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C02 Filtrar por grupo muscular e equipamento | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Filtrar por grupo muscular e equipamento | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C03 Busca no idioma do app | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C04 Nada encontrado | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C04 Nada encontrado | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C04 Nada encontrado | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C05 Escolher vários para o treino | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C05 Escolher vários para o treino | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C05 Escolher vários para o treino | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C03 Busca no idioma do app | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E18 | passou |
 | C03 Busca no idioma do app | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E18 | passou |
 | C03 Busca no idioma do app | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C03 Busca no idioma do app | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
-| C03 Busca no idioma do app | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iOS) | E15 | passou |
+| C03 Busca no idioma do app | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
+| C03 Busca no idioma do app | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iOS) | E20 | passou |
 | C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | sau | N/A | N/A — sem camada do serviço na tabela de casos: é só da tela | — | — | — |
 | C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E17 | passou |
 | C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Roborazzi) | E17 | passou |
 | C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E18 | passou |
 | C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E18 | passou |
-| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 
 ## 2. Execuções
 
@@ -128,6 +128,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-24 | `bceb79991` | Local (JVM, Gradle; Roborazzi) | passou | [PR 547](https://github.com/titsch-guilherme/my-family-pal/pull/547); unit-jvm do 03: 791; telas da busca, dos filtros, da troca e da busca vazia de 96,7% a 99,3% do protótipo |
 | E18 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 | E19 | 2026-12-26 | `b0c2dabaf` | Local (swift test, macOS) | passou | branch `local/saude-ios`, PR a abrir; filtros recolhidos em "Filtros", com a folha e os chips que os tiram: Workouts 273. Captura `biblioteca-exercicios-filtros` e jornada 03/02 ainda por rodar no simulador |
+| E20 | 2026-12-26 | `97f08e208` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max em `141cd3779`) | passou | branch `local/saude-ios`, PR a abrir; Workouts 291. Capturas da biblioteca comparadas com o protótipo da DIV-2070; todas passam de 95%, com os filtros abertos |
 
 ## 3. RNF verificados junto
 
@@ -159,6 +160,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V17 | 2026-12-24 | só sau, web: Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` 4edc440f→544a27ae | C01, C02, C03, C04, C05, C06, C07 | — | E18 |
 | V18 | 2026-12-24 | só and: Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` falta em and, ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C04: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C05: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C06: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C07: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma | E17 |
 | V19 | 2026-12-24 | só ios: Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C04: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C05: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C06: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C07: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma | E15 |
+| V20 | 2026-12-25 | só ios: Tela `saude-e-exercicios/BibliotecaExercicios` 74642d7f→72a2dec6 | C01, C02, C03, C04, C05, C06, C07 | — | E20 |
 
 ## 5. Critérios retirados
 

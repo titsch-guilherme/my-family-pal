@@ -527,6 +527,19 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
       const { ids } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true }, { exerciseId: EX.squat, sets }, c!]);
       expect(ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
     });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e feito, com um adicionado e pulado ao lado: o app diz quem trocou quem (DIV-166)', async () => {
+      const swapped = (b: object) => ({ ...b, exerciseId: EX.oneArmRow, sets, replacesExerciseId: EX.row });
+      const added = { exerciseId: EX.squat, sets, skipped: true, replacesExerciseId: null };
+      expect((await after(([a, b, c]) => [a!, swapped(b!), added, c!])).ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+      expect((await after(([a, b, c]) => [a!, added, swapped(b!), c!])).ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e pulado com o que o app diz: volta o exercício do treino', async () => {
+      const { before, exercises } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true, replacesExerciseId: EX.row }, c!]);
+      expect(exercises[1]).toEqual(before[1]);
+      expect(exercises).toHaveLength(3);
+    });
   });
 
   describe('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: o pulado no que o Android e o iPhone enviam, só as séries feitas (DEC-566)', () => {
