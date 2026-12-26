@@ -10149,8 +10149,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
-      "sha": "8775b025b4",
-      "capturado_em": "2026-12-26T02:44:43",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:49",
       "origem": "playwright"
     },
     {
@@ -10199,8 +10199,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
-      "sha": "8775b025b4",
-      "capturado_em": "2026-12-26T02:44:46",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:53",
       "origem": "playwright"
     },
     {
@@ -10260,9 +10260,9 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
-      "sha": "f37f5d456",
-      "capturado_em": "2026-12-24T10:55:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:36",
       "origem": "playwright"
     },
     {
@@ -10322,9 +10322,9 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 32174)",
-      "sha": "f37f5d456",
-      "capturado_em": "2026-12-24T10:55:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:39",
       "origem": "playwright"
     },
     {
@@ -10397,9 +10397,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13962)",
-      "sha": "e10a96711c",
-      "capturado_em": "2026-12-25T19:24:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:08:56",
       "origem": "playwright"
     },
     {
@@ -10451,9 +10451,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13962)",
-      "sha": "e10a96711c",
-      "capturado_em": "2026-12-25T19:24:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:03",
       "origem": "playwright"
     },
     {
@@ -10505,9 +10505,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13962)",
-      "sha": "e10a96711c",
-      "capturado_em": "2026-12-25T19:24:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:07",
       "origem": "playwright"
     },
     {
@@ -10559,9 +10559,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13962)",
-      "sha": "e10a96711c",
-      "capturado_em": "2026-12-25T19:24:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:08:59",
       "origem": "playwright"
     },
     {
@@ -10685,9 +10685,9 @@
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:40:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:11",
       "origem": "playwright"
     },
     {
@@ -11362,9 +11362,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:40:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:15",
       "origem": "playwright"
     },
     {
@@ -11419,9 +11419,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:40:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:19",
       "origem": "playwright"
     },
     {
@@ -11494,8 +11494,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
-      "sha": "8775b025b4",
-      "capturado_em": "2026-12-26T02:43:37",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:43",
       "origem": "playwright"
     },
     {
@@ -11547,8 +11547,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
-      "sha": "8775b025b4",
-      "capturado_em": "2026-12-26T02:43:41",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:46",
       "origem": "playwright"
     },
     {
@@ -11609,9 +11609,9 @@
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:41:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:28",
       "origem": "playwright"
     },
     {
@@ -11630,9 +11630,9 @@
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:41:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:28",
       "origem": "playwright"
     },
     {
@@ -11672,9 +11672,9 @@
       "tema": "claro",
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7061)",
-      "sha": "734dc0473",
-      "capturado_em": "2026-12-23T23:41:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
+      "sha": "8c10e31dcf",
+      "capturado_em": "2026-12-26T03:09:32",
       "origem": "playwright"
     },
     {
