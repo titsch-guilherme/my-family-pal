@@ -342,7 +342,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
             changes.withLock {
                 val fresh = sessions.session(id) ?: return@withLock
                 val ticked = sessions.tick(fresh)
-                edit { it.copy(context = it.context.copy(session = ticked), now = sessions.clock.instant()) }
+                // The clock may have logged its set meanwhile: the fields are of the set to do now, with what was typed in it.
+                val fields = fieldsOf(ticked)
+                edit {
+                    it.copy(
+                        context = it.context.copy(session = ticked), now = sessions.clock.instant(),
+                        load = fields.first, reps = fields.second, typed = fields != valuesOf(ticked),
+                    ).let { n -> n.copy(suggestion = suggestion(n)) }
+                }
             }
             syncTicker()
             followWorkout()
