@@ -212,6 +212,7 @@ function RecordSheet(props: {
   const [date, setDate] = useState(props.initial?.date ?? props.today);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const snackbar = useSnackbar();
   const [touched, setTouched] = useState(!!props.initial);
   useUnitsChange((changed) => {
     if (!changed(props.unit)) return;
@@ -237,6 +238,9 @@ function RecordSheet(props: {
           setBusy(true);
           try {
             await props.onSave(parsed, date, note.trim());
+          } catch {
+            // The sheet stays open with what was typed (DIV-2085).
+            snackbar({ text: t.workouts.saveFailed, tone: 'error' });
           } finally {
             setBusy(false);
           }
@@ -281,6 +285,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
     if (changed(entry.unit)) setValue(inputNumber(entry.value, entry.unit));
   });
   const [busy, setBusy] = useState(false);
+  const snackbar = useSnackbar();
   const start = !!entry.isGoalInitial && !!series.goal;
   const typed = parseDecimal(value);
   const parsed = typed === null ? null : toStored(typed, entry.unit);
@@ -298,6 +303,9 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
           setBusy(true);
           try {
             await props.onSave(entry, parsed, date, start ? null : note.trim() || null);
+          } catch {
+            // The sheet stays open with what was typed (DIV-2085).
+            snackbar({ text: t.workouts.saveFailed, tone: 'error' });
           } finally {
             setBusy(false);
           }
