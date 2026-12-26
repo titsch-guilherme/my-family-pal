@@ -7,8 +7,8 @@ rf: RF-IDF-SENHA-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 4865f4fc7bb793ea
-atualizado: 2026-12-14
+base: dafe983e68401ced
+atualizado: 2026-12-26
 ---
 
 # RF-IDF-SENHA-005 · app-ios — Regras de senha
@@ -55,7 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [CodigoEmail](../../../../05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/README.md) | `padrao`, `preenchido`, `confirmando`, `senhaNaoConfere`, `codigoErrado`, `codigoVencido`, `reenviado`, `limite`, `novaSenha`, `novaSenhaComum`, `salvandoSenha` | compact, medium, expanded, large | [CodigoEmail.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html) | 3-aprovado |
 | [CriarConta](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/README.md) | `preenchido`, `vazio`, `semAceite`, `digitando`, `criando`, `emailInvalido`, `senhaCurta`, `senhaIgualEmail`, `senhaComum`, `limite`, `erroRede`, `devRestrito` | compact, medium, expanded, large | [CriarConta.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/CriarConta.dc.html) | 3-aprovado |
-| [TrocarSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha/README.md) | `preenchido`, `salvando`, `atualErrada`, `senhaCurta`, `senhaComum`, `limite`, `trocada` | compact, medium, expanded, large | [TrocarSenha.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha/TrocarSenha.dc.html) | 3-aprovado |
+| [TrocarSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha/README.md) | `preenchido`, `salvando`, `atualErrada`, `senhaCurta`, `senhaComum`, `limite` | compact, medium, expanded, large | [TrocarSenha.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha/TrocarSenha.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -73,6 +73,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TrocarSenha | medium | sem navegação | 1 | — | — | o próprio |
 | TrocarSenha | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
 | TrocarSenha | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+
+- CodigoEmail: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- CriarConta: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- TrocarSenha: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -100,7 +104,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | CriarConta | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | CriarConta | `mfp-link` | — | `MfpLink` | falta |
 | CriarConta | `mfp-spinner` | — | `MfpSpinner` | falta |
-| TrocarSenha | `mfp-banner` | `success`, `warning` | `MfpBanner` | ✓ |
+| TrocarSenha | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
 | TrocarSenha | `mfp-button` | `block`, `lg`, `primary` | `MfpButton` | ✓ |
 | TrocarSenha | `mfp-field` | `error` | `MfpField` | ✓ |
 | TrocarSenha | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
@@ -117,6 +121,13 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - TrocarSenha: `.pw-head`: gap 16px
 - TrocarSenha: `.pw-center`: margin 0
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `criar-conta-digitando` | CriarConta `digitando` | compact | — |
+| `criar-conta-senha-curta` | CriarConta `senhaCurta` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
@@ -129,6 +140,9 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
+- **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-2047** (2026-12-26): **O PR 812 entra sem o resultado da suíte `app-ios/e2e` e sem a captura iOS `meta-nutricional-dia-a-dia` no portão.** A correção do achado 1 da revisão muda o `UnbalancedSplit` em `MemberSettingsViews.swift`, e por isso o portão passa a contar RF-ALI-MACRO-009 como tocado e a cobrar a capacidade 02/macros-por-membro… _(vigente, a revisar pelo Guilherme)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -162,7 +176,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/autenticacao-email-senha/RF-IDF-SENHA-005.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-SENHA-005 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-SENHA-005.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/autenticacao-email-senha/RF-IDF-SENHA-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-SENHA-005 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -183,9 +197,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/commands/ChangePassword.v1.json` | `f72f7049722544c7` |
 | Contrato | `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` | `a629aaa612d50392` |
 | Contrato | `codigo/contratos/family/commands/SignUpWithPassword.v1.json` | `9567335747e8b558` |
-| Tela | `identidade-e-familia/CodigoEmail` | `f2a4c098c5e770ff` |
-| Tela | `identidade-e-familia/CriarConta` | `745131750beb544f` |
-| Tela | `identidade-e-familia/TrocarSenha` | `1f41efc2dce10731` |
+| Tela | `identidade-e-familia/CodigoEmail` | `a66051b2c0f252c4` |
+| Tela | `identidade-e-familia/CriarConta` | `2a395cd168e3219f` |
+| Tela | `identidade-e-familia/TrocarSenha` | `1812b654d9fbb234` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
@@ -206,3 +220,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | base alterada | Componente `Banner` (novo); Componente `Button` (novo); Componente `Checkbox` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Contrato `codigo/contratos/family/commands/ChangePassword.v1.json` (novo); Contrato `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` (novo); Contrato `codigo/contratos/family/commands/SignUpWithPassword.v1.json` (novo); Tela `identidade-e-familia/CodigoEmail` (novo); Tela `identidade-e-familia/CriarConta` (novo); Tela `identidade-e-familia/TrocarSenha` (novo) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` (a0c8b7d8→a629aaa6) |
+| 2026-12-26 | base alterada | Tela `identidade-e-familia/CodigoEmail` (f2a4c098→a66051b2); Tela `identidade-e-familia/CriarConta` (74513175→2a395cd1); Tela `identidade-e-familia/TrocarSenha` (1f41efc2→1812b654) |

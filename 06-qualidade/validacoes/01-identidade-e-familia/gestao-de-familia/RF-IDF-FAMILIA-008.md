@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-FAMILIA-011` | `0671181a6632a238` | E2 |
 | Contrato | `codigo/contratos/family/commands/LeaveFamily.v1.json` | `fbc1f421ad05e4ad` | E2 |
 | Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` | E9 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `28a209a29a222f34` | E10 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -50,21 +50,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Membro sai | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Membro sai | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E9 | passou |
+| C01 Membro sai | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Membro sai | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Membro sai | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C01 Membro sai | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E10 | passou |
 | C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E9 | passou |
+| C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E10 | passou |
 | C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E9 | passou |
+| C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E10 | passou |
 | C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E8 | passou |
 
@@ -83,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-18 | `cbdadb5db` | Local macOS: swift test e capturas no simulador (iOS), Gradle JVM, Roborazzi e Maestro no emulador Android contra dev, teclado do web no Playwright | passou | PR do aviso a membro removido (branch `claude/project-thread-vhlxng`, DEC-619), com a `main` de 2026-12-18 e o logo novo do PR 259; iOS família 216 e 115 capturas; Android 2.035 JVM e 4 jornadas Maestro do módulo 01 (a jornada 03 falhou uma vez esperando "Rui (você)" e passou na rodada seguinte, sem mudança); web teclado 16/16. No iOS, cada teste novo do C01 foi visto falhar com o aviso tirado do app |
 | E8 | 2026-12-23 | `6fc314770` | Local macOS: Gradle JVM (Android) e swift test (iOS) | passou | a mesma execução da E9 do RF-IDF-AUTH-005, no [PR 463](https://github.com/titsch-guilherme/my-family-pal/pull/463): Android família 356; iOS família 232. É posterior à "Zona de perigo" do perfil, e desde então o protótipo só mudou de texto no README (r34, DEC-1662) |
 | E9 | 2026-12-26 | `8c10e31dc` | Local Linux (nuvem): Vitest (web-app), teclado e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#813 (branch `claude/sair-da-familia-web`, DIV-2122); web: família 201, conta 24, shell 160, web-runtime 7 e teclado 16; 16 capturas do módulo, a menor em 96,7% do protótipo |
+| E10 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
 
 ## 3. RNF verificados junto
 
@@ -101,6 +102,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01, C02, C03, C04 | — | E6 |
 | V5 | 2026-12-26 | só and, ios: Tela `identidade-e-familia/PerfilAdulto` cef4b6dc→9b3085db; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` 44ea7df8→4bf12c46 | C01, C02, C03, C04 | — | E8 |
 | V6 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` falta em web; Componente `Card` falta em web; Componente `ListItem` falta em web; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` falta em web | C01, C02, C03, C04 | — | E9 |
+| V7 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` 9b3085db→28a209a2 | C01, C02, C03, C04 | — | E10 |
+| V8 | 2026-12-26 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C04: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E10 |
+| V9 | 2026-12-26 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C04: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E10 |
 
 ## 5. Critérios retirados
 

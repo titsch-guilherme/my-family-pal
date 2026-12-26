@@ -22,13 +22,15 @@ export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   readonly unit?: string;
   /** Leading icon inside the input (`mfp-field--leading`), e.g. the search glass. */
   readonly leading?: ReactNode;
+  /** Control at the end of the input, e.g. the eye of a password (see `PasswordField`). */
+  readonly trailing?: ReactNode;
   /** Label kept for screen readers only (a search field whose placeholder says the same). */
   readonly hideLabel?: boolean;
   readonly className?: string;
   readonly ref?: Ref<HTMLInputElement>;
 }
 
-export function Field({ label, help, error, optionalLabel, unit, leading, hideLabel, className, id, ...input }: FieldProps) {
+export function Field({ label, help, error, optionalLabel, unit, leading, trailing, hideLabel, className, id, ...input }: FieldProps) {
   const generated = useId();
   const inputId = id ?? generated;
   const describedBy = [error ? `${inputId}-error` : help ? `${inputId}-help` : null, unit ? `${inputId}-unit` : null]
@@ -49,12 +51,15 @@ export function Field({ label, help, error, optionalLabel, unit, leading, hideLa
         {label}
         {optionalLabel ? <span className="mfp-field__optional"> {optionalLabel}</span> : null}
       </label>
-      {leading ? (
+      {leading || trailing ? (
         <div className="mfp-field__control">
-          <span className="mfp-field__leading" aria-hidden="true">
-            {leading}
-          </span>
+          {leading ? (
+            <span className="mfp-field__leading" aria-hidden="true">
+              {leading}
+            </span>
+          ) : null}
           {control}
+          {trailing}
         </div>
       ) : unit ? (
         <div className="mfp-field__control">
@@ -77,6 +82,33 @@ export function Field({ label, help, error, optionalLabel, unit, leading, hideLa
         </p>
       ) : null}
     </div>
+  );
+}
+
+export interface PasswordFieldProps extends Omit<FieldProps, 'type' | 'trailing' | 'unit' | 'leading'> {
+  /** Accessible names of the eye button: "Mostrar senha" and "Ocultar senha". */
+  readonly revealLabels: { readonly show: string; readonly hide: string };
+}
+
+/** Password with the eye that shows it until it is tapped again (RF-IDF-SENHA-003 C05). Starts hidden. */
+export function PasswordField({ revealLabels, ...field }: PasswordFieldProps) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <Field
+      {...field}
+      type={visible ? 'text' : 'password'}
+      autoCapitalize="none"
+      spellCheck={false}
+      trailing={
+        <button type="button" className="mfp-icon-button mfp-field__reveal" aria-label={visible ? revealLabels.hide : revealLabels.show} disabled={field.disabled} onClick={() => setVisible(!visible)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+            {visible ? <path d="M4 4l16 16" /> : null}
+          </svg>
+        </button>
+      }
+    />
   );
 }
 

@@ -775,7 +775,7 @@
     "TEXTO:opsUsage.saved": "90ec59afbaa6bb8d",
     "TEXTO:opsUsage.savedInPart": "2dec92f182eb3e89",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
-    "TEXTO:profile.passwordAccount": "196b9391325020a8",
+    "TEXTO:profile.passwordAccount": "eb1040f79aee0776",
     "TEXTO:ops.openRecord": "1d48ddd5ace07bd6",
     "TEXTO:ops.openRecordBody": "38c980d7db8fb939",
     "TEXTO:ops.openRecordTitle": "aac37b5aaf8cc46f",
@@ -6666,6 +6666,15 @@
       "sha": "05c7555794",
       "de": "eed74b80f3e5393e",
       "para": "3e3dc381bd3074e1"
+    },
+    {
+      "item": "TEXTO:profile.passwordAccount",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:33",
+      "sha": "ee67a33826",
+      "de": "196b9391325020a8",
+      "para": "eb1040f79aee0776"
     }
   ]
 }

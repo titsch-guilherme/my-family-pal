@@ -2,3 +2,4 @@
 import type { SessionProvider } from '@mfp/web-auth';
 
 export const localDevSession: (() => SessionProvider) | undefined = undefined;
+export const localPasswordSignIn: (() => boolean) | undefined = undefined;

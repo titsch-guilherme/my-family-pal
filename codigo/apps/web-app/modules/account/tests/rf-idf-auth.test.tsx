@@ -67,6 +67,22 @@ describe('RF-IDF-AUTH-005 Destino após o login', () => {
   });
 });
 
+describe('[RF-IDF-SENHA-001] C02 termos aceitos em "Criar conta"', () => {
+  const start = { pathname: '/account/start', state: { termsAccepted: true } };
+
+  it('[RF-IDF-SENHA-001] C02 a conta é registrada com a versão em vigor, sem pedir os termos de novo', async () => {
+    const { state } = await renderAccount(start, createFakeAccountState(null));
+    expect(await where()).toBe('/family/create');
+    expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
+    expect((await screen.findByTestId('where')).getAttribute('data-state')).toBe('{"accountCreated":true}');
+  });
+
+  it('[RF-IDF-SENHA-001] C02 se o registro falhar, a tela de termos aparece para tentar de novo', async () => {
+    await renderAccount(start, createFakeAccountState(null), { registerUserAccount: async () => Promise.reject(new HttpError({ kind: 'http', status: 503, correlationId: 'test' })) });
+    expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
+  });
+});
+
 describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
   it('[RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita', async () => {
     const { state } = await renderAccount('/account/terms', createFakeAccountState(null));
@@ -89,6 +105,7 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
         registered = true;
       },
       deleteUserAccount: async () => undefined,
+      changePassword: async () => undefined,
     };
     const waits: number[] = [];
     const next = await createAccountUseCases(gateway, async (ms) => void waits.push(ms)).acceptTerms();
@@ -111,6 +128,15 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     expect(await screen.findByText('Conta não criada')).toBeTruthy();
     expect(state.account).toBeNull();
     expect(session.getSnapshot().status).toBe('anonymous');
+  });
+
+  it('[RF-IDF-AUTH-011] C02 "Voltar ao início" leva à entrada, onde quem usa senha também pode entrar', async () => {
+    const { session } = await renderAccount('/account/terms', createFakeAccountState(null));
+    const signIn = vi.spyOn(session, 'signIn');
+    fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Voltar ao início' }));
+    expect(await where()).toBe('/auth/sign-in');
+    expect(signIn).not.toHaveBeenCalled();
   });
 
   it('[RF-IDF-AUTH-011] C02 a marca da recusa fica na aba para a volta do logout do Cognito, e a tela a apaga', async () => {

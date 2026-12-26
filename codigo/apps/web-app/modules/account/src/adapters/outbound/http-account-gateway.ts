@@ -15,5 +15,8 @@ export function createHttpAccountGateway(http: HttpClient): AccountGateway {
     },
     registerUserAccount: async (termsVersion) => void (await command(http, { service: 'family', name: 'RegisterUserAccount', body: { termsVersion } })),
     deleteUserAccount: async () => void (await command(http, { service: 'family', name: 'DeleteUserAccount', body: {} })),
+    // No Idempotency-Key: the service keeps nothing of this command (ChangePassword.v1).
+    changePassword: async (currentPassword, newPassword) =>
+      void (await http.request({ method: 'POST', path: '/api/family/v1/commands/ChangePassword', body: { currentPassword, newPassword } })),
   };
 }

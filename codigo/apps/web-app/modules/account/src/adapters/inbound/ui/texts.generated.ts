@@ -48,6 +48,7 @@ export const PT_BR = {
     email: 'E-mail',
     family: 'Família',
     googleAccount: 'Conta Google',
+    passwordAccount: 'E-mail e senha',
   },
   start: {
     retry: 'Tentar de novo',
@@ -82,6 +83,8 @@ export const PT_BR = {
     saving: 'Salvando…',
     changed: 'Senha trocada. Saímos da sua conta nos outros aparelhos.',
     profileItem: 'Trocar senha',
+    lengthOk: 'De 10 a 64 caracteres · tamanho certo',
+    lengthMissing: (count: string) => `De 10 a 64 caracteres · faltam ${count}`,
   },
 };
 
@@ -134,6 +137,7 @@ export const EN_US: Texts = {
     email: 'Email',
     family: 'Family',
     googleAccount: 'Google account',
+    passwordAccount: 'E-mail and password',
   },
   start: {
     retry: 'Try again',
@@ -168,5 +172,7 @@ export const EN_US: Texts = {
     saving: 'Saving…',
     changed: 'Password changed. We signed you out on your other devices.',
     profileItem: 'Change password',
+    lengthOk: '10 to 64 characters · right length',
+    lengthMissing: (count: string) => `10 to 64 characters · ${count} to go`,
   },
 };
