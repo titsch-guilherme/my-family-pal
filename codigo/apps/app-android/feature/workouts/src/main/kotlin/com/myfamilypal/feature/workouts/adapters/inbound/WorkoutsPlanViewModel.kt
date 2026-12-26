@@ -402,8 +402,12 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** The plan as it was when adding a day to it failed: the answer may have been lost, and the day is not added twice (DIV-2099). */
     private var planBeforeFailure: WorkoutPlan? = null
 
-    private suspend fun addingDay(s: PlanUi, add: suspend (seen: WorkoutPlan?) -> MfpResult<WorkoutPlan>): MfpResult<WorkoutPlan> =
-        add(planBeforeFailure).also { planBeforeFailure = if (it is MfpResult.Failure) planBeforeFailure ?: s.overview.plan else null }
+    private suspend fun addingDay(s: PlanUi, add: suspend (seen: WorkoutPlan?) -> MfpResult<WorkoutPlan>): MfpResult<WorkoutPlan> {
+        val shown = s.overview.plan
+        // Read again since, or of another member: the person sees the day of that attempt, and one more is a new wish.
+        val seen = planBeforeFailure?.takeIf { it.id == shown?.id && it.cycle == shown.cycle }
+        return add(seen).also { planBeforeFailure = if (it is MfpResult.Failure) shown else null }
+    }
 
     fun addToPlan(workoutId: String) = command { s -> addingDay(s) { workouts.addToCycle(s.overview.member.id, workoutId, it) } }
 

@@ -191,6 +191,9 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseCreate(name = s.query.trim().ifEmpty { null }, workoutId = s.workout?.id)))
     }
 
+    /** The workout as it was when adding to it failed: coming back from an exercise reads it again, maybe already with what was chosen (DIV-2099). */
+    private var addingTo: Workout? = null
+
     /**
      * "Adicionar 2 ao Dia 3": the chosen exercises go to the end of the workout (RF-SAU-EXERCICIO-001 C05). Without a
      * workout ("Novo treino"), they make a new one with the name and the place chosen before; [defaultName] when there is none.
@@ -200,7 +203,8 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         val workout = s.workout
         viewModelScope.launch {
             edit { it.copy(busy = true, failure = null) }
-            val result = if (workout != null) workouts.addExercises(workout.id, s.selected, seen = workout) else workouts.create(s.data.memberId, s.newName ?: defaultName, s.selected, s.placement, s.planName)
+            val result = if (workout != null) workouts.addExercises(workout.id, s.selected, seen = addingTo ?: workout) else workouts.create(s.data.memberId, s.newName ?: defaultName, s.selected, s.placement, s.planName)
+            addingTo = if (result is MfpResult.Failure) addingTo ?: workout else null
             when (result) {
                 is MfpResult.Success -> {
                     if (workout != null) (result.value as? Workout)?.let(workouts::changedFromLibrary)

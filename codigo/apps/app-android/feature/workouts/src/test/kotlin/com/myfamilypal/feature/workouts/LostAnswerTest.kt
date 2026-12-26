@@ -7,6 +7,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewMode
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -79,6 +80,59 @@ class LostAnswerTest {
         vm.addToPlan(PULL1)
         advanceUntilIdle()
         assertEquals(before + PULL1, cycle())
+    }
+
+    @Test
+    fun `DIV-2099 Adicionar 2 ao treino depois de abrir um exercicio e voltar nao repete os exercicios`() = runTest(main.dispatcher) {
+        val before = world.workout(PULL1).exercises.map { it.exerciseId }
+        val route = MfpRoute.ExerciseLibrary(mode = "pick", workoutId = PULL1, memberId = GUILHERME)
+        val vm = ExerciseLibraryViewModel(world.exercises, world.workouts)
+        vm.load(route)
+        advanceUntilIdle()
+        listOf("face-pull", "plank").forEach(vm::toggle)
+        world.answersLost = true
+        vm.addSelected()
+        advanceUntilIdle()
+        world.answersLost = false
+        vm.load(route)
+        advanceUntilIdle()
+        vm.addSelected()
+        advanceUntilIdle()
+        assertEquals(before + listOf("face-pull", "plank"), world.workout(PULL1).exercises.map { it.exerciseId })
+    }
+
+    @Test
+    fun `DIV-2099 com a folga da tentativa perdida ja na tela, Adicionar folga poe outra`() = runTest(main.dispatcher) {
+        val before = cycle()
+        val vm = plan()
+        world.answersLost = true
+        vm.addRest()
+        advanceUntilIdle()
+        world.answersLost = false
+        vm.load()
+        advanceUntilIdle()
+        vm.addRest()
+        advanceUntilIdle()
+        assertEquals(before + listOf(null, null), cycle())
+    }
+
+    @Test
+    fun `DIV-2099 uma falha no plano de outra pessoa nao atrapalha, a folga repetida continua uma so`() = runTest(main.dispatcher) {
+        val theo = THEO
+        world.store.plans[theo] = world.store.plans.getValue(GUILHERME).copy(id = "plan-theo", memberId = theo)
+        val before = world.store.plans.getValue(theo).cycle
+        val vm = plan()
+        world.answersLost = true
+        vm.addRest()
+        advanceUntilIdle()
+        vm.selectMember(theo)
+        advanceUntilIdle()
+        vm.addRest()
+        advanceUntilIdle()
+        world.answersLost = false
+        vm.addRest()
+        advanceUntilIdle()
+        assertEquals(before + null, world.store.plans.getValue(theo).cycle)
     }
 
     private fun kotlinx.coroutines.test.TestScope.plan() = WorkoutsPlanViewModel(world.workouts, world.exercises).also {
