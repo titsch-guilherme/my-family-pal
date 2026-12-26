@@ -3,7 +3,7 @@
 // again: it never shows, or changes, the data of the person who is looking in its place (DIV-2123).
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 import { createHttpFoodsGateway } from '../src/adapters/outbound/http-foods-gateway.ts';
 import { renderFoods } from './harness.tsx';
@@ -16,6 +16,9 @@ const late = (failures: number) => {
   return { state, gateway: { getContext: async () => (++reads <= failures ? without : state.context) } };
 };
 const LIA = 'Meta da Lia.';
+
+// A screen left open keeps reading the list every 3 seconds, even after the test environment is gone.
+afterEach(cleanup);
 
 describe('DIV-2123 Pessoa pedida no endereço sem a lista de membros', () => {
   it('a meta espera a lista e mostra a da pessoa pedida, nunca a de quem está usando', async () => {
