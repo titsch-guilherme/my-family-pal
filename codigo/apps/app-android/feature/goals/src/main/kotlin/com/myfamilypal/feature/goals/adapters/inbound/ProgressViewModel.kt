@@ -76,6 +76,8 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     private val _justRecorded = MutableStateFlow<String?>(null)
     val justRecorded: StateFlow<String?> = _justRecorded.asStateFlow()
 
+    override val asked: String? get() = memberParam
+
     fun startGoal(goalId: String, memberId: String?) {
         if (started) return
         started = true
@@ -263,6 +265,9 @@ class MeasurementsViewModel @Inject constructor(useCases: HealthUseCases) : Heal
     val memberId: StateFlow<String?> = _memberId.asStateFlow()
     private var started = false
 
+    override val asked: String? get() = _memberId.value
+    override val hasSelector: Boolean get() = true
+
     fun start(memberId: String?) {
         // Back on the screen (from an assessment, a goal or another section): read again, what changed there shows here.
         if (started) return refresh()
@@ -270,13 +275,18 @@ class MeasurementsViewModel @Inject constructor(useCases: HealthUseCases) : Heal
         // RN-APP-NAV-008: the member chosen in another section of Saúde is the one shown here.
         if (memberId != null) MfpDestinationMember.select(memberId)
         _memberId.value = memberId ?: MfpDestinationMember.selected.value
-        viewModelScope.launch { MfpDestinationMember.selected.collect { id -> if (id != null) _memberId.value = id } }
+        viewModelScope.launch { MfpDestinationMember.selected.collect { id -> if (id != null && id != _memberId.value) show(id) } }
         refresh()
     }
 
     fun selectMember(id: String) {
         MfpDestinationMember.select(id)
+        show(id)
+    }
+
+    private fun show(id: String) {
         _memberId.value = id
+        readAgainIfUnknown()
     }
 
     fun member(s: HealthSnapshot): HealthMember = s.member(_memberId.value ?: s.viewerId) ?: s.viewer

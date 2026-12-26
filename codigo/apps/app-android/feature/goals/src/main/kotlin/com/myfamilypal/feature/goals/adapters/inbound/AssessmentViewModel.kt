@@ -64,6 +64,8 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
     private val _form = MutableStateFlow(AssessmentForm())
     val form: StateFlow<AssessmentForm> = _form.asStateFlow()
 
+    override val asked: String? get() = memberParam
+
     fun start(memberId: String?) {
         if (started) return
         started = true

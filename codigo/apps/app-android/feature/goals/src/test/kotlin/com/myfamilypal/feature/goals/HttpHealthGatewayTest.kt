@@ -86,6 +86,9 @@ class HttpHealthGatewayTest {
     private val assessments = """{"items":[{"assessmentId":"a-1","date":"2026-12-08","protocolId":"jackson-pollock-3-male","measureCount":3,"estimatedBodyFatPercent":14.9}]}"""
     private val profile = """{"memberId":"m-gui","sex":"male","birthDate":"1996-03-14","heightCm":null,"activityLevel":null,"restingEnergyKcal":null,"updatedAt":"2026-11-03T10:00:00Z"}"""
 
+    /** The family list is not read, although the context of whoever uses the app is. */
+    private var familyRefused = false
+
     private fun engine() = MockEngine { request ->
         val path = request.url.encodedPath
         val name = path.substringAfterLast('/')
@@ -94,6 +97,7 @@ class HttpHealthGatewayTest {
         val q = request.url.parameters
         when {
             name == "GetMyContext" -> respond(context, HttpStatusCode.OK, json)
+            name == "ListFamilyMembers" && familyRefused -> respond("""{"title":"Too many requests","status":429}""", HttpStatusCode.TooManyRequests, problem)
             name == "ListFamilyMembers" -> respond(members, HttpStatusCode.OK, json)
             request.method == HttpMethod.Post -> commandAnswer().let { (text, status) -> respond(text, status, if (status.value >= 400) problem else json) }
             name == "ListGoals" -> respond(if (q["memberId"] == "m-gui") goals.replace("[", "[$olderGoals") else """{"items":[]}""", HttpStatusCode.OK, json)
@@ -230,6 +234,13 @@ class HttpHealthGatewayTest {
             val params = c.request.url.parameters.names().associateWith { c.request.url.parameters[it]!! }
             assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", c.name, params), "${c.name} $params")
         }
+    }
+
+    @Test
+    fun `DIV-2095 without the family list there is no snapshot, instead of one with only whoever uses the app`() = runTest {
+        familyRefused = true
+        assertIs<MfpResult.Failure>(gateway().snapshot())
+        assertTrue(calls.isEmpty(), "no health data is asked for")
     }
 
     @Test
