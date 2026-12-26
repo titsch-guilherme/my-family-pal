@@ -41,6 +41,21 @@ describe('DIV-2123 Pessoa pedida no endereço sem a lista de membros', () => {
     expect((await screen.findByRole('link', { name: 'Voltar' })).getAttribute('href')).toBe('/diary?member=lia');
   });
 
+  it('a pessoa que acabou de entrar na família não está na última lista: a tela espera a nova, sem mostrar quem está usando', async () => {
+    const state = createFakeFoodsState();
+    const all = state.context!;
+    let reads = 0;
+    const getContext = async () => (++reads <= 1 ? { ...all, members: all.members!.filter((m) => m.memberId !== 'lia'), membersStale: true as const } : all);
+    const h = await renderFoods('/diary/targets?member=lia', { state, gateway: { getContext } });
+    expect(await screen.findByText(LIA, { exact: false }, { timeout: 6000 })).toBeTruthy();
+    expect(h.calls.getMemberMacroTargets.mock.calls.map((c) => c[1])).not.toContain('guilherme');
+  }, 10_000);
+
+  it('quem não é da família, com a lista em dia, continua abrindo a própria tela', async () => {
+    await renderFoods('/diary/targets?member=outra-pessoa', { state: createFakeFoodsState() });
+    expect(await screen.findByRole('region', { name: 'Meta diária' })).toBeTruthy();
+  });
+
   it('sem pessoa no endereço, a tela abre mesmo sem a lista', async () => {
     await renderFoods('/diary/targets', late(Infinity));
     expect(await screen.findByRole('region', { name: 'Meta diária' })).toBeTruthy();
@@ -68,9 +83,10 @@ describe('DIV-2123 Leitura do contexto da família', () => {
   it('depois de lida uma vez, a última lista vale enquanto a leitura falha', async () => {
     let list: () => object = () => page;
     const gateway = createHttpFoodsGateway(http(() => list()));
-    await gateway.getContext();
+    expect((await gateway.getContext())?.membersStale).toBeUndefined();
     list = failing;
     const context = await gateway.getContext();
+    expect(context?.membersStale).toBe(true);
     expect(context?.members?.map((m) => m.displayName)).toEqual(['Guilherme', 'Lia']);
     expect(context?.memberNames.m2).toBe('Lia');
   });

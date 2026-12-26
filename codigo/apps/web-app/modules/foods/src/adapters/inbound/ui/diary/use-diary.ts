@@ -38,9 +38,9 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
   const now = useNow()();
   const today = localDate(now);
   const asked = params.get('member');
-  // Without the member list nobody knows if `asked` can be opened: the screen waits for the list instead of showing, or
+  // Without the member list, or with an old one that does not have `asked`, nobody knows if `asked` can be opened: the screen waits for the list instead of showing, or
   // changing, the viewer's own data in place of that person's (DIV-2123).
-  const unknown = !!asked && !!read.data && asked !== read.data.memberId && !read.data.members;
+  const unknown = !!asked && !!read.data && asked !== read.data.memberId && (!read.data.members || (!!read.data.membersStale && !read.data.members.some((m) => m.memberId === asked)));
   const contextQuery = unknown ? ({ ...read, data: undefined, isPending: true } as unknown as typeof read) : read;
   const context = contextQuery.data;
   const members = context?.members ?? [];
