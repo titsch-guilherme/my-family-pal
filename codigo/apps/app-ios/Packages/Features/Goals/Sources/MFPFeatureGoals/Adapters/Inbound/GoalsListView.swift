@@ -85,7 +85,10 @@ public struct GoalsListView: View {
                 MfpEmptyState(T.goalsEmptyTitle, message: T.goalsEmptyBody, glyph: "M4 20V10M10 20V4M16 20v-7M22 20H2", tone: .neutral)
                     .frame(maxWidth: .infinity)
             } else {
-                if !dependentOther {
+                // The status tabs appear when the member has closed goals to browse, whoever the member is (DIV-2114).
+                let hasClosed = d.goals.contains { $0.status != .active }
+                let status: GoalStatus = hasClosed ? model.status : .active
+                if hasClosed {
                     MfpSectionNav(label: T.goalsStatusLabel, sections: [
                         (T.goalsTabActive, model.status == .active),
                         (T.goalsTabCompleted, model.status == .completed),
@@ -93,11 +96,11 @@ public struct GoalsListView: View {
                     ]) { i in model.status = [GoalStatus.active, .completed, .archived][i] }
                 }
                 GoalsGrid {
-                    ForEach(dependentOther ? d.goals(.active) : model.goals) { g in
+                    ForEach(d.goals(status)) { g in
                         GoalCard(goal: g) { onOpen(g) }
                     }
                 }
-                if model.status == .archived && !dependentOther {
+                if status == .archived {
                     Text(T.goalsArchivedHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                 }
             }
