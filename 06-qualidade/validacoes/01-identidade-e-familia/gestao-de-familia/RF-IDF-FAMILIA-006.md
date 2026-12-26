@@ -30,18 +30,19 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-FAMILIA-011` | `0671181a6632a238` | E2 |
 | Contrato | `codigo/contratos/family/events/MemberRemoved.v1.json` | `c6c9f3e88a6daaef` | E2 |
 | Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `4f1085ed8b7373c0` | E3 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `cef4b6dc3e53e052` | E6 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` | E11 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E11 |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E11 |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E6 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E6 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` | E2 |
+| Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `4bf12c461788c266` | E11 |
 
 ## 1. Critérios de aceite → testes
 
@@ -107,6 +108,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-13 | RN `RN-IDF-FAMILIA-006` bc3896f4→25968bf7; Contrato `codigo/contratos/family/commands/RemoveMember.v1.json` 294d5a83→4f1085ed; Tela `identidade-e-familia/PerfilAdulto` 232bcbdb→2efc7bd7; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 | C01, C02, C03, C04 | — | E3 |
 | V3 | 2026-12-17 | só ios, web: Tela `identidade-e-familia/PerfilAdulto` 2efc7bd7→cef4b6dc; Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C02, C03, C04 | C01: já estava falho e segue assim (DEC-617). A confirmação foi reexecutada e passa, e a mudança das telas não mexe no aviso que falta a quem foi removido | E5 |
 | V4 | 2026-12-17 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01, C02, C03, C04 | — | E6 |
+| V5 | 2026-12-26 | só and, ios: Tela `identidade-e-familia/PerfilAdulto` cef4b6dc→9b3085db; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` 44ea7df8→4bf12c46 | C02, C03, C04 | C01: os testes locais foram refeitos e passam nesta execução, e as jornadas contra dev continuam sendo as da E9, porque a mudança da tela (Zona de perigo e item Preferências) é no próprio perfil e a remoção acontece no perfil da outra pessoa | E10 |
+| V6 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` falta em web; Componente `Card` falta em web; Componente `ListItem` falta em web; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` falta em web | C02, C03, C04 | C01: os testes locais foram refeitos e passam nesta execução, e as jornadas contra dev continuam sendo as da E9, porque a mudança da tela (Zona de perigo e item Preferências) é no próprio perfil e a remoção acontece no perfil da outra pessoa | E11 |
 
 ## 5. Critérios retirados
 
