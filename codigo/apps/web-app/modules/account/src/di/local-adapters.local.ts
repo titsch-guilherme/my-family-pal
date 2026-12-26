@@ -3,7 +3,7 @@
 // personas and fictitious data never reach a published bundle. Inside the local build the `dev.fakeAdapters` flag of
 // config.json still picks fake (memory profile) or HTTP (full profile).
 import { useFlag } from '@mfp/web-config/react';
-import { createFakeAccountGateway } from '../adapters/outbound/fake-account-gateway.ts';
+import { createFakeAccountGateway, createFakeAccountState } from '../adapters/outbound/fake-account-gateway.ts';
 import type { AccountGateway } from '../domain/account-gateway.ts';
 
 export interface LocalAdapters {
@@ -13,7 +13,13 @@ export interface LocalAdapters {
 
 let fake: AccountGateway | undefined;
 
-const adapters: LocalAdapters = { gateway: () => (fake ??= createFakeAccountGateway(undefined, 150)) };
+/** `?terms=old` on the first page: the account accepted a version before the one in force, to look at "Os termos mudaram". */
+const askedOldTerms = () => new URLSearchParams(globalThis.location?.search ?? '').get('terms') === 'old';
+
+const localState = () =>
+  createFakeAccountState(askedOldTerms() ? { userId: 'u-guilherme', displayName: 'Guilherme', family: null, termsAcceptedVersion: 'terms-0.0+privacy-0.0' } : undefined);
+
+const adapters: LocalAdapters = { gateway: () => (fake ??= createFakeAccountGateway(localState(), 150)) };
 
 /** The local adapters when config.json turns `dev.fakeAdapters` on (memory profile); `undefined` otherwise. */
 export const useLocalAdapters = (): LocalAdapters | undefined => (useFlag('dev.fakeAdapters', false) ? adapters : undefined);

@@ -3333,6 +3333,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8e8304c384f8a8a0"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados",
+          "divergencias": [
+            "DIV-2190"
+          ],
+          "hash": "37c68950fc9cd51e",
+          "hash_anterior": "8e8304c384f8a8a0",
+          "feedback": "correção mecânica (DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados); DIV-2190"
         }
       ],
       "decisao": "aprovado",
@@ -3340,7 +3354,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8e8304c384f8a8a0",
+      "hash": "37c68950fc9cd51e",
       "rfs_hash": {
         "RF-IDF-CONVITE-004": "9fafb291f4777a71",
         "RF-IDF-CONVITE-009": "5b2c6477431605d4",
@@ -3615,6 +3629,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c992c05b7a94ade2"
+        },
+        {
+          "rodada": "2026-12-13-r21",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados",
+          "divergencias": [
+            "DIV-2190"
+          ],
+          "hash": "316ea26f902e08a8",
+          "hash_anterior": "c992c05b7a94ade2",
+          "feedback": "correção mecânica (DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados); DIV-2190"
         }
       ],
       "decisao": "aprovado",
@@ -3622,8 +3650,10 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c992c05b7a94ade2",
+      "hash": "316ea26f902e08a8",
       "rfs_hash": {
+        "RF-APP-DADOS-002": null,
+        "RF-APP-NAV-006": null,
         "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
         "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
@@ -3737,6 +3767,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e75006b08aa89a2d"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados",
+          "divergencias": [
+            "DIV-2190"
+          ],
+          "hash": "79d664624b35df89",
+          "hash_anterior": "e75006b08aa89a2d",
+          "feedback": "correção mecânica (DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados); DIV-2190"
         }
       ],
       "decisao": "aprovado",
@@ -3744,8 +3788,10 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e75006b08aa89a2d",
+      "hash": "79d664624b35df89",
       "rfs_hash": {
+        "RF-APP-DADOS-002": null,
+        "RF-APP-NAV-006": null,
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
         "RF-IDF-SOBRE-001": "1251bf011d860e52"
       }
@@ -4295,6 +4341,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5f5d500e766ab616"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados",
+          "divergencias": [
+            "DIV-2190"
+          ],
+          "hash": "66bb3c7aae84c2a9",
+          "hash_anterior": "5f5d500e766ab616",
+          "feedback": "correção mecânica (DEC-054: vale o catálogo, o componente e o protótipo irmão aprovados); DIV-2190"
         }
       ],
       "decisao": "aprovado",
@@ -4302,7 +4362,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5f5d500e766ab616",
+      "hash": "66bb3c7aae84c2a9",
       "rfs_hash": {
         "RF-IDF-CONVITE-014": "2d3affcc89ac0d87",
         "RF-IDF-FAMILIA-007": "1cd8dd722e264637",
@@ -4312,7 +4372,8 @@
         "RF-IDF-MEMBRO-004": "29326104c78e8a25",
         "RF-IDF-MEMBRO-006": "598ccdf43462b1cb",
         "RF-IDF-MEMBRO-007": "1198f131cb5bb909",
-        "RF-IDF-MEMBRO-009": "ab379d2b12269178"
+        "RF-IDF-MEMBRO-009": "ab379d2b12269178",
+        "RF-SAU-TREINO-019": null
       }
     },
     "TELA:identidade-e-familia/InicioDependente": {
@@ -4793,6 +4854,34 @@
           "hash": "5afaa83e7f9483a7",
           "hash_anterior": "008647adf73ed597",
           "feedback": "correção mecânica (DEC-054: só os destinos mudam; nenhum texto novo nem alterado); DIV-2050"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo Termos aprovado (novaVersao)",
+          "divergencias": [
+            "DIV-2191"
+          ],
+          "hash": "6d9d6f2b8d9f9c18",
+          "hash_anterior": "008647adf73ed597",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo Termos aprovado (novaVersao)); DIV-2191"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo Termos aprovado (novaVersao); junção com os textos que entraram na main",
+          "divergencias": [
+            "DIV-2191"
+          ],
+          "hash": "cb19660583b47c8b",
+          "hash_anterior": "5afaa83e7f9483a7",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo Termos aprovado (novaVersao); junção com os textos que entraram na main); DIV-2191"
         }
       ],
       "decisao": "aprovado",
@@ -4800,7 +4889,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5afaa83e7f9483a7"
+      "hash": "cb19660583b47c8b"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

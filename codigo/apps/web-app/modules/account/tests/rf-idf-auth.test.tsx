@@ -2,7 +2,8 @@
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { HttpError } from '@mfp/web-networking';
-import { afterEach, describe, expect, it } from 'vitest';
+import { termsRefused } from '@mfp/web-runtime/device-storage';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { createAccountUseCases } from '../src/application/account-use-cases.ts';
 import { CURRENT_TERMS_VERSION, type AccountContext } from '../src/domain/account.ts';
@@ -10,7 +11,12 @@ import type { AccountGateway } from '../src/domain/account-gateway.ts';
 import accountModule from '../src/module.tsx';
 import { renderAccount } from './harness.tsx';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  // The simulated session keeps the sign-out: without this, every test after one that signs out runs signed out.
+  sessionStorage.clear();
+  localStorage.clear();
+});
 const where = async () => (await screen.findByTestId('where')).textContent;
 const withFamily = () => createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: { familyId: 'f-1', name: 'Família de Guilherme', memberId: 'm-1' } });
 
@@ -100,10 +106,30 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
 
   it('[RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada', async () => {
     const { state, session } = await renderAccount('/account/terms', createFakeAccountState(null));
+    expect(session.getSnapshot().status).toBe('authenticated');
     fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));
     expect(await screen.findByText('Conta não criada')).toBeTruthy();
     expect(state.account).toBeNull();
     expect(session.getSnapshot().status).toBe('anonymous');
+  });
+
+  it('[RF-IDF-AUTH-011] C02 a marca da recusa fica na aba para a volta do logout do Cognito, e a tela a apaga', async () => {
+    const { session } = await renderAccount('/account/terms', createFakeAccountState(null));
+    let marked = false;
+    const signOut = session.signOut;
+    vi.spyOn(session, 'signOut').mockImplementation(async () => {
+      marked = termsRefused.marked();
+      await signOut();
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));
+    await screen.findByText('Conta não criada');
+    expect(marked).toBe(true);
+    expect(termsRefused.marked()).toBe(true);
+    // The page left for the logout and opened again, signed out, where the shell brings it.
+    cleanup();
+    await renderAccount({ pathname: '/account/terms', state: { signedOut: true } }, createFakeAccountState(null));
+    expect(await screen.findByText('Conta não criada')).toBeTruthy();
+    expect(termsRefused.marked()).toBe(false);
   });
 });
 
@@ -190,9 +216,11 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
   it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: ao abrir o app, precisa aceitar a nova versão para continuar', async () => {
     const state = olderTerms(true);
     await renderAccount('/account/start', state);
-    expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
+    // Who already has an account is not told that it is about to be created (Termos `novaVersao`).
+    expect(await screen.findByRole('heading', { name: 'Os termos mudaram' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Antes de começar' })).toBeNull();
     expect(screen.queryByTestId('where')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e continuar' }));
     // Accepted: the version in force is recorded and the person goes on to the family they already have.
     expect(await where()).toBe('/home');
     expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
@@ -202,8 +230,11 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
   it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: recusar não deixa continuar', async () => {
     const state = olderTerms(false);
     const { session } = await renderAccount('/account/start', state);
-    fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));
-    expect(await screen.findByText('Conta não criada')).toBeTruthy();
+    expect(session.getSnapshot().status).toBe('authenticated');
+    fireEvent.click(await screen.findByRole('button', { name: 'Agora não (sair da conta)' }));
+    // The account exists: back to the sign-in, without "Conta não criada".
+    expect(await where()).toBe('/auth/sign-in');
+    expect(screen.queryByText('Conta não criada')).toBeNull();
     expect(session.getSnapshot().status).toBe('anonymous');
     expect(state.account?.termsAcceptedVersion).toBe('terms-0.0+privacy-0.0');
   });
@@ -223,7 +254,7 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
       currentTermsVersion: 'terms-0.2+privacy-0.2',
     });
     await renderAccount('/account/start', state);
-    fireEvent.click(await screen.findByRole('button', { name: 'Aceitar e criar conta' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Aceitar e continuar' }));
     expect(await where()).toBe('/home');
     expect(state.acceptedTerms).toBe('terms-0.2+privacy-0.2');
   });

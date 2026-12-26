@@ -152,6 +152,8 @@ async function passo(page, p, base) {
   if (p.sessao) return page.evaluate((v) => { for (const [k, x] of Object.entries(v)) sessionStorage.setItem(k, String(x)); }, p.sessao);
   // `{"zoom": {"percentual": 200, "janela": [640, 1136]}}`: o zoom do navegador, que deixa menos px para a página (RNF-USAB-005).
   if (p.zoom) return page.setViewportSize({ width: Math.round(p.zoom.janela[0] * 100 / p.zoom.percentual), height: Math.round(p.zoom.janela[1] * 100 / p.zoom.percentual) });
+  // `{"bloquear_copia": true}`: o navegador recusa escrever na área de transferência (RF-IDF-CONVITE-015).
+  if (p.bloquear_copia) return page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('blocked', 'NotAllowedError')); });
   // `{"tocar": "Texto"}`: toca também no controle indisponível (`aria-disabled`), que responde com um aviso.
   if (p.tocar) return (await localizar(page, p.tocar)).click({ force: true });
   // `{"puxar": "Texto na tela"}`: puxa a lista para atualizar, com o dedo sobre esse texto.

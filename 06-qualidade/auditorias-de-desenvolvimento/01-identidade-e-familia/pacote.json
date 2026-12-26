@@ -3,7 +3,7 @@
   "carimbado_em": "2026-12-25T02:25:13",
   "sha": "3629e2b9c1",
   "itens": {
-    "TELA:AceitarConvite": "2afdb0cd774a4d9c",
+    "TELA:AceitarConvite": "977ffbc154dc889a",
     "TELA:CodigoEmail": "63bd435be639637d",
     "TELA:Compartilhar": "53a8b069af7a5003",
     "TELA:ContaBloqueada": "89fac528de053e9f",
@@ -11,10 +11,10 @@
     "TELA:ConviteWeb": "e3da4d6974a6d917",
     "TELA:CriarConta": "0f4b497380e82488",
     "TELA:CriarFamilia": "c848188070e2cd54",
-    "TELA:Dependente": "07a2769fb91d2788",
+    "TELA:Dependente": "05d7c98f096dd6c2",
     "TELA:EsqueciSenha": "c99ab760850a4fdb",
-    "TELA:Familia": "f40109da1289ed56",
-    "TELA:FamiliaAdaptativa": "fa766047a0ca5341",
+    "TELA:Familia": "03ed32c4b107281b",
+    "TELA:FamiliaAdaptativa": "271ed102c31a8d45",
     "TELA:InicioDependente": "a57c64f1e5793837",
     "TELA:Login": "320b0647ca63f6dc",
     "TELA:LoginComSenha": "5b0af13c7987fa19",
@@ -505,7 +505,7 @@
     "TEXTO:terms.title": "9eafbb8b9374ed11",
     "TEXTO:terms.version": "fda9b5d4b261fce4",
     "DADOS": "2bdc43ecf004e14d",
-    "ROTEIRO": "5b1ac66c230c67ba",
+    "ROTEIRO": "a1cdc49e3a85bed3",
     "TEXTO:about.offOpenCopyBody": "b8c2e99c481045ad",
     "TEXTO:about.openDataLink": "78740450c4041c1f",
     "TEXTO:preferences.restSound": "56a2bfadfb7a8b84",
@@ -513,7 +513,13 @@
     "TEXTO:preferences.restSoundClassic": "e3e0aa5c49d792e4",
     "TEXTO:preferences.restSoundClassicDetail": "c20e8e44961a4e2b",
     "TEXTO:preferences.restSoundLow": "a0cc6cc89439a515",
-    "TEXTO:preferences.restSoundLowDetail": "edbc5cd7fc3ff262"
+    "TEXTO:preferences.restSoundLowDetail": "edbc5cd7fc3ff262",
+    "TEXTO:terms.newAccept": "ae22602f61611699",
+    "TEXTO:terms.newHello": "9831830c8c253cf7",
+    "TEXTO:terms.newLead": "773916bee5f94ee7",
+    "TEXTO:terms.newRefuse": "a44d156067888e29",
+    "TEXTO:terms.newTitle": "6560f21927caebae",
+    "TEXTO:terms.newVersion": "1aa4624085153057"
   },
   "mudancas": [
     {
@@ -623,6 +629,114 @@
       "sha": "69482ee5b5",
       "de": "",
       "para": "edbc5cd7fc3ff262"
+    },
+    {
+      "item": "TELA:AceitarConvite",
+      "classe": "mecanica",
+      "ref": "DIV-2190",
+      "em": "2026-12-26T14:23:18",
+      "sha": "6b6319e9c8",
+      "de": "2afdb0cd774a4d9c",
+      "para": "977ffbc154dc889a"
+    },
+    {
+      "item": "TELA:Dependente",
+      "classe": "mecanica",
+      "ref": "DIV-2190",
+      "em": "2026-12-26T14:23:19",
+      "sha": "6b6319e9c8",
+      "de": "07a2769fb91d2788",
+      "para": "05d7c98f096dd6c2"
+    },
+    {
+      "item": "TELA:Familia",
+      "classe": "mecanica",
+      "ref": "DIV-2190",
+      "em": "2026-12-26T14:23:21",
+      "sha": "6b6319e9c8",
+      "de": "f40109da1289ed56",
+      "para": "03ed32c4b107281b"
+    },
+    {
+      "item": "TELA:FamiliaAdaptativa",
+      "classe": "mecanica",
+      "ref": "DIV-2190",
+      "em": "2026-12-26T14:23:23",
+      "sha": "6b6319e9c8",
+      "de": "fa766047a0ca5341",
+      "para": "271ed102c31a8d45"
+    },
+    {
+      "item": "TEXTO:terms.newAccept",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T14:23:25",
+      "sha": "6b6319e9c8",
+      "de": "",
+      "para": "ae22602f61611699"
+    },
+    {
+      "item": "TEXTO:terms.newHello",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T14:23:25",
+      "sha": "6b6319e9c8",
+      "de": "",
+      "para": "9831830c8c253cf7"
+    },
+    {
+      "item": "TEXTO:terms.newLead",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T14:23:25",
+      "sha": "6b6319e9c8",
+      "de": "",
+      "para": "773916bee5f94ee7"
+    },
+    {
+      "item": "TEXTO:terms.newRefuse",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T14:23:25",
+      "sha": "6b6319e9c8",
+      "de": "",
+      "para": "a44d156067888e29"
+    },
+    {
+      "item": "TEXTO:terms.newTitle",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T14:23:25",
+      "sha": "6b6319e9c8",
+      "de": "",
+      "para": "6560f21927caebae"
+    },
+    {
+      "item": "TEXTO:terms.newVersion",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T14:23:25",
+      "sha": "6b6319e9c8",
+      "de": "",
+      "para": "1aa4624085153057"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1661",
+      "em": "2026-12-26T14:23:27",
+      "sha": "6b6319e9c8",
+      "de": "5b1ac66c230c67ba",
+      "para": "092944b6bd9bc3e7"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1661",
+      "em": "2026-12-26T14:39:26",
+      "sha": "6b6319e9c8",
+      "de": "092944b6bd9bc3e7",
+      "para": "a1cdc49e3a85bed3"
     }
   ]
 }

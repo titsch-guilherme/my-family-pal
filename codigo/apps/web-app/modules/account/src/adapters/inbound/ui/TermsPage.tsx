@@ -1,13 +1,15 @@
 // Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011). Accepting creates the account
-// with the accepted version (or records a newer version for an existing account, C03); refusing signs out and nothing
-// is created.
-import { Banner, BrandLogo, Button, EntryScreen, ListItem, ListItemIcon } from '@mfp/ui';
+// with the accepted version; refusing signs out and nothing is created. An account that accepted an older version sees
+// "Os termos mudaram" (Termos `novaVersao`, C03) and, refusing, goes back to the sign-in: its account stays.
+import { Banner, BrandLogo, Button, EntryScreen, ListItem, ListItemIcon, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
-import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import { firstName } from '../../../domain/account.ts';
+import { retryThrottled } from '@mfp/web-networking';
+import { termsRefused } from '@mfp/web-runtime/device-storage';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { firstName, needsNewAcceptance } from '../../../domain/account.ts';
 import { useAccountUseCases } from '../../../di/account-dependencies.tsx';
 import { t } from './texts.ts';
 
@@ -19,8 +21,26 @@ export function TermsPage() {
   const client = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [refused, setRefused] = useState(false);
+  const older = useRef(false);
+  // Kept in the history entry: signing out renders the whole session again, and the shell lets this screen stay
+  // without a session only when the entry says so (`RequireSession`).
+  const { state } = useLocation();
+  const signedOutHere = (state as { signedOut?: boolean } | null)?.signedOut === true;
+  const refused = !current && signedOutHere;
+  const [refusing, setRefusing] = useState(false);
+  // The router commits the new entry in a transition: signing out before it lands would send the person to the login.
+  useEffect(() => {
+    if (!refusing || !signedOutHere) return;
+    termsRefused.mark();
+    void session.signOut();
+  }, [refusing, signedOutHere, session]);
+  // Opened again after the logout: said once. The page that signs out keeps the mark, because it is about to leave.
+  useEffect(() => {
+    if (refused && !refusing) termsRefused.clear();
+  }, [refused, refusing]);
   const name = firstName(current?.user.name ?? '');
+  // Signed out, there is no account to read: "Conta não criada" is on the screen.
+  const context = useQuery({ queryKey: ['account', 'context'], queryFn: ({ signal }) => useCases.myContext({ signal }), retry: retryThrottled, enabled: !!current });
 
   if (refused) {
     return (
@@ -42,7 +62,21 @@ export function TermsPage() {
     );
   }
 
+  // Asking for the first acceptance of who already has an account, even for a moment, would say that it does not exist.
+  if (context.isLoading) {
+    return (
+      <EntryScreen top={<BrandLogo />}>
+        <ProgressBar label={t.start.loading} />
+      </EntryScreen>
+    );
+  }
+  // Once seen, it stays: accepting reads the account again just before the screen is left.
+  if (context.data && needsNewAcceptance(context.data)) older.current = true;
+  const changed = older.current;
+  const version = changed ? t.terms.newVersion : t.terms.version;
+
   const accept = async () => {
+    if (busy) return;
     setBusy(true);
     setFailed(false);
     try {
@@ -64,20 +98,20 @@ export function TermsPage() {
         <>
           <BrandLogo name={t.terms.brand} />
           <div>
-            {name ? <p className="mfp-text-label mfp-text-secondary">{t.terms.hello(name)}</p> : null}
+            {name ? <p className="mfp-text-label mfp-text-secondary">{changed ? t.terms.newHello(name) : t.terms.hello(name)}</p> : null}
             <h1 className="mfp-text-h1" style={{ marginTop: 6 }}>
-              {t.terms.title}
+              {changed ? t.terms.newTitle : t.terms.title}
             </h1>
             <p className="mfp-text-body mfp-text-secondary" style={{ marginTop: 10 }}>
-              {t.terms.lead}
+              {changed ? t.terms.newLead : t.terms.lead}
             </p>
           </div>
           <ul className="mfp-list mfp-list--divided" aria-label={t.terms.documents}>
             <li>
-              <ListItem as="a" href={legalHref('terms', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.terms} meta={t.terms.version} chevron />
+              <ListItem as="a" href={legalHref('terms', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.terms} meta={version} chevron />
             </li>
             <li>
-              <ListItem as="a" href={legalHref('privacy', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.policy} meta={t.terms.version} chevron />
+              <ListItem as="a" href={legalHref('privacy', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.policy} meta={version} chevron />
             </li>
           </ul>
           {/* Termos: the note keeps the paragraph margin of the prototype (14 px above the documents). */}
@@ -90,22 +124,27 @@ export function TermsPage() {
         <>
           {failed ? (
             <Banner tone="danger" role="alert">
-              {t.terms.error}
+              {changed ? t.profile.error : t.terms.error}
             </Banner>
           ) : null}
-          <Button size="lg" block busy={busy} disabled={busy} onClick={() => void accept()}>
-            {busy ? t.terms.accepting : t.terms.accept}
+          <Button size="lg" block busy={busy} onClick={() => void accept()}>
+            {changed ? t.terms.newAccept : busy ? t.terms.accepting : t.terms.accept}
           </Button>
           <Button
             variant="text"
             block
-            disabled={busy}
+            disabled={busy || refusing}
             onClick={async () => {
+              if (!changed) {
+                setRefusing(true);
+                navigate(routes.account.terms(), { replace: true, state: { signedOut: true } });
+                return;
+              }
               await session.signOut();
-              setRefused(true);
+              navigate(routes.auth.signIn(), { replace: true });
             }}
           >
-            {t.terms.refuse}
+            {changed ? t.terms.newRefuse : t.terms.refuse}
           </Button>
         </>
       }
