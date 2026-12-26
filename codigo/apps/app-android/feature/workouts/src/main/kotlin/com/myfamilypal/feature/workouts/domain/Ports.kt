@@ -24,6 +24,12 @@ interface ExerciseRepository {
     /** Removes it from every workout that uses it (RN-SAU-EXERCICIO-005). The command answers with the envelope only (DEC-050). */
     suspend fun deleteCustom(exerciseId: String): MfpResult<Unit>
 
+    /** The family's video of the exercise, or null without one (RF-SAU-EXERCICIO-007). */
+    suspend fun video(exerciseId: String): MfpResult<ExerciseVideo?>
+
+    /** Keeps [url] as the family's video, or takes it away (null); answers what the exercise is left with. */
+    suspend fun setVideo(exerciseId: String, url: String?): MfpResult<ExerciseVideo?>
+
     /** How many workouts of the family use the exercise (the warning before deleting). */
     suspend fun workoutsUsing(exerciseId: String): MfpResult<Int>
 }
@@ -55,6 +61,9 @@ enum class CopyScope { Workout, Plan }
 
 /** Who is looking and their family (outbound port, from the identity service). */
 fun interface HealthMembers {
+    /** The session ended: what is kept in memory for the account goes with it (ADR-0038, DIV-2090). */
+    fun signedOut() = Unit
+
     /** `refresh`: reads the family again instead of answering with what was read before (a member added since then shows). */
     suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer>
 

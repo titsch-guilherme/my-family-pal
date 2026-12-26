@@ -18,6 +18,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseQuery
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.VideoLink
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -217,6 +218,9 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
 
 // ------------------------------------------------------------------------------------------------ Detail
 
+/** The sheet "Vídeo de execução" (RF-SAU-EXERCICIO-007): [invalid] and [failed] go away when the link changes. */
+data class VideoSheetUi(val link: String = "", val invalid: Boolean = false, val failed: Boolean = false)
+
 @HiltViewModel
 class ExerciseDetailViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
     private val _state = MutableStateFlow<Load<ExerciseOverview>>(Load.Loading)
@@ -225,6 +229,13 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     val effect = effects.receiveAsFlow()
     /** Workouts that would lose the exercise (delete dialog), or null when the dialog is closed. */
     val deleting = MutableStateFlow<Int?>(null)
+    /** The sheet that adds or changes the family's video, or null when it is closed. */
+    val videoSheet = MutableStateFlow<VideoSheetUi?>(null)
+    /** The video is being saved or taken away. */
+    val videoBusy = MutableStateFlow(false)
+    private val videoFailures = Channel<Unit>(Channel.BUFFERED)
+    /** Taking the video away failed: with no sheet open, the screen says it in a snackbar. */
+    val videoFailed = videoFailures.receiveAsFlow()
     private val countFailures = Channel<Unit>(Channel.BUFFERED)
     /** The workouts could not be counted: the dialog stays closed, since "em nenhum treino" would be a guess (DIV-2019). */
     val countFailed = countFailures.receiveAsFlow()
@@ -263,6 +274,36 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         val id = ready?.exercise?.id ?: return
         viewModelScope.launch {
             if (exercises.delete(id) is MfpResult.Success) { deleting.value = null; effects.send(HealthEffect.Back) }
+        }
+    }
+
+    fun editVideo() { if (ready?.video?.canChange == true && !videoBusy.value) videoSheet.value = VideoSheetUi() }
+
+    fun closeVideo() { videoSheet.value = null }
+
+    fun typeVideoLink(link: String) = videoSheet.update { it?.copy(link = link, invalid = false, failed = false) }
+
+    /** "Salvar": a link that is not of YouTube stays in the field with the error, and nothing is sent (C03). */
+    fun saveVideo() {
+        val sheet = videoSheet.value ?: return
+        if (VideoLink.normalize(sheet.link) == null) { videoSheet.value = sheet.copy(invalid = true, failed = false); return }
+        changeVideo(sheet.link) { ok -> videoSheet.update { if (ok) null else it?.copy(failed = true) } }
+    }
+
+    fun removeVideo() = changeVideo(null) { ok -> if (!ok) videoFailures.trySend(Unit) }
+
+    private fun changeVideo(link: String?, done: (Boolean) -> Unit) {
+        val id = ready?.exercise?.id ?: return
+        if (videoBusy.value) return
+        videoBusy.value = true
+        viewModelScope.launch {
+            val r = exercises.setVideo(id, link)
+            if (r is MfpResult.Success) _state.update { s ->
+                // The same link again changes nothing in the service: who added it and when stay.
+                if (s !is Load.Ready || (link != null && s.value.video?.video?.url == r.value?.video?.url)) s else Load.Ready(s.value.copy(video = r.value))
+            }
+            videoBusy.value = false
+            done(r is MfpResult.Success)
         }
     }
 

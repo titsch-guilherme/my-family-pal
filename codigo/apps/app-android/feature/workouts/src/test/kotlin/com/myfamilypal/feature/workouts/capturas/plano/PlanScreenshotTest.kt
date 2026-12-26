@@ -43,6 +43,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import java.time.LocalDate
 import java.util.Locale
@@ -194,6 +195,11 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanScreen({ ExerciseLibraryRoute(route, vm) }, { vm.act(w) })
         }
 
+        private fun videoSheet(link: String, save: Boolean = false): (HealthWorld) -> PlanScreen = { w ->
+            val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
+            PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) }, { vm.editVideo(); vm.typeVideoLink(link); if (save) vm.saveVideo() })
+        }
+
         private val pickDay3 = MfpRoute.ExerciseLibrary(mode = "pick", workoutId = LEGS1, memberId = GUILHERME)
 
         private fun ExerciseLibraryViewModel.rowSearch() {
@@ -253,6 +259,12 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
                 PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
             }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-detalhe-video", { w ->
+                val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
+                PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
+            }, prepare = { w -> w.store.videos[PULLOVER] = ExerciseVideo("https://youtu.be/abc123XYZ_0", GUILHERME, LocalDate.of(2026, 12, 15)) }, scenario = "C01 Adicionar o vídeo"),
+            PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-adicionar-video", videoSheet("https://youtu.be/abc123XYZ_0"), scenario = "C01 Adicionar o vídeo"),
+            PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-video-invalido", videoSheet("https://example.com/video", save = true), scenario = "C03 Link que não é do YouTube"),
             PlanCase(listOf("RF-SAU-EXERCICIO-005", "RF-SAU-EXERCICIO-006"), "biblioteca-exercicios-historico", { w ->
                 val vm = ExerciseHistoryViewModel(w.exercises)
                 PlanScreen({ ExerciseHistoryRoute(MfpRoute.ExerciseHistory(PULLOVER, GUILHERME), vm) })
