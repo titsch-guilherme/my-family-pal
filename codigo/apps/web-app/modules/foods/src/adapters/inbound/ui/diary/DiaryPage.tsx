@@ -21,7 +21,7 @@ import {
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal, type PlannedMeal } from '../../../../domain/diary.ts';
@@ -146,6 +146,14 @@ export function DiaryPage() {
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const [plannedOpen, setPlannedOpen] = useState<Meal | null>(null);
+  // Who left the family with a sheet open gave place to the user: it would change the wrong person's data (DIV-2148).
+  useEffect(() => {
+    setAddOpen(false);
+    setMoreOpen(false);
+    setItemOpen(null);
+    setCopyTo(null);
+    setPlannedOpen(null);
+  }, [params.gone]);
   const dateInput = useRef<HTMLInputElement>(null);
   // RN-ALI-DIARIO-019: offline the diary is read only, with the days already on this device; changing it says so and
   // nothing is queued.

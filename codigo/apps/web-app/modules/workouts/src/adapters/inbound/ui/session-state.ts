@@ -32,7 +32,9 @@ export function useSessionData() {
     (async () => {
       try {
         const household = await uc.getHousehold({ signal: controller.signal });
-        const member = household.members.find((m) => m.memberId === (memberParam ?? household.viewerMemberId)) ?? household.members.find((m) => m.memberId === household.viewerMemberId)!;
+        // Someone the family does not have is an error, never the viewer: the sets would go to the wrong person (DIV-2144).
+        const member = household.members.find((m) => m.memberId === (memberParam || household.viewerMemberId));
+        if (!member) throw new Error('member_not_found');
         const session = await uc.getActiveSession(member.memberId, { signal: controller.signal });
         if (alive) setState({ status: 'ready', data: { household, member, session } });
       } catch {

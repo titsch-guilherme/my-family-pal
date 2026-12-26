@@ -87,6 +87,29 @@ describe('DIV-166 the session says what was swapped and what was added today', (
     expect(sent[0]).not.toHaveProperty('replacesExerciseId');
     expect(sent.slice(1).map((e) => e.replacesExerciseId)).toEqual(['barbell-bent-over-row', null]);
   });
+
+  it('[RF-SAU-EXECUCAO-005] C09 a swap after some sets goes to the service, and another browser reads it back', async () => {
+    const { http, calls } = fakeHttp({ ...context, UpdateWorkoutSessionDraft: { status: 'completed', aggregateId: 's-1' } });
+    const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
+    const [own] = session.exercises;
+    const taker = { ...own!, exerciseId: 'one-arm-dumbbell-row', swappedFrom: { exerciseId: own!.exerciseId, exerciseName: own!.exerciseName }, extraSet: true };
+    const saved = { ...session, exercises: [{ ...own!, replaced: true }, taker] };
+    await gateway.saveDraft(saved);
+    const { exercises } = calls.at(-1)!.body as { exercises: ReadonlyArray<object> };
+    expect(exercises).toMatchObject([{ replaced: true }, { replacesExerciseId: own!.exerciseId }]);
+    // The set it got only to have something to do (C10) is known after a reload, for the swap back (C11).
+    expect(JSON.parse(localStorage.getItem(`mfp.workouts.session.${session.sessionId}`)!).changed).toEqual([{}, { extraSet: true }]);
+    localStorage.clear();
+    const { http: other } = fakeHttp({
+      ...context,
+      ListPersonalRecords: { items: [] },
+      GetExerciseHistory: { items: [] },
+      GetExercise: () => { throw new TypeError('not read'); },
+      GetActiveWorkoutSession: { session: { ...session, exercises } },
+    });
+    const read = await createHttpSessionGateway(other, createHttpHousehold(other)).getActiveSession(session.memberId);
+    expect(read!.exercises.map((e) => [e.replaced ?? false, e.swappedFrom?.exerciseId])).toEqual([[true, undefined], [false, own!.exerciseId]]);
+  });
 });
 
 describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {

@@ -9,6 +9,8 @@ import type { NavItem } from '../nav-item.ts';
 import type { ShortcutOption } from '../shortcuts.ts';
 import { MODULE_MOUNTS, type ModuleId } from '../modules.ts';
 
+export { useAskedMember, type AskedMemberOptions, type FamilyRead } from './asked-member.ts';
+
 /**
  * What a domain module hands to the app that hosts it.
  *

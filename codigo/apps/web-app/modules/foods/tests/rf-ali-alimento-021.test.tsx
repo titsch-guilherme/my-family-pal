@@ -114,5 +114,7 @@ describe('RF-ALI-ALIMENTO-021 Dividir o alimento composto em porções', () => {
     // Grams and millilitres are symbols, and a name the family made up stays as written.
     expect(measureLabel('gram', 200)).toBe('g');
     expect(measureLabel('pote da vó', 2)).toBe('pote da vó');
+    // A whole word takes the plural and an abbreviation does not (DIV-2035).
+    expect(['escumadeira', 'un', 'pct'].map((m) => measureLabel(m, 2))).toEqual(['escumadeiras', 'un', 'pct']);
   });
 });

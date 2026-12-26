@@ -221,6 +221,19 @@ class AccountTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-010) C02 reautenticação que falha mostra o aviso e nada é excluído (DIV-2140)`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(noFamily, recentSignIn = false)
+        val session = FakeSessionProvider().apply { nextSignIn = SignInOutcome.Failed }
+        val vm = ProfileViewModel(AccountUseCases(gateway), session)
+        advanceUntilIdle()
+        vm.reauthenticate()
+        advanceUntilIdle()
+        assertEquals(1, session.reauthentications)
+        assertTrue(vm.error.value)
+        assertEquals(noFamily, gateway.context)
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-007) C02 falha de rede ou do provedor mostra o aviso, permite tentar de novo e não cria conta`() = runTest(main.dispatcher) {
         val gateway = FakeAccountGateway(null)
         val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Failed }

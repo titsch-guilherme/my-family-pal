@@ -24,7 +24,7 @@ export interface Harness {
 
 export async function renderGoals(
   path: string,
-  options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void; readonly keepDrafts?: boolean; readonly gateway?: (real: HealthGateway) => Partial<HealthGateway> } = {},
+  options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void; readonly keepDrafts?: boolean; readonly gateway?: (real: HealthGateway) => Partial<HealthGateway>; /** What an earlier screen read a moment ago. */ readonly cached?: { readonly household: unknown } } = {},
 ): Promise<Harness> {
   if (!options.keepDrafts) forgetFormDrafts();
   const state = options.state ?? createFakeState(options.variant ?? 'default');
@@ -35,6 +35,7 @@ export async function renderGoals(
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
   await runtime.session.initialize();
+  if (options.cached) runtime.queryClient.setQueryData(['health-goals', 'household'], options.cached.household, { updatedAt: Date.now() - 1 });
   render(
     <WebRuntimeProvider runtime={runtime}>
       <GoalsDependenciesProvider gateway={gateway} protoStates={options.protoStates ?? true}>
