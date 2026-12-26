@@ -11,8 +11,10 @@ import kotlinx.serialization.json.JsonObject
  * it made, instead of making another one (DIV-2099). Another body is another action and gets its own key (the service
  * refuses a known key with another body).
  *
- * The keys are forgotten on the first command that is answered ([answered]): from there on, the same body is a new
- * wish, such as copying the same workout again. Kept in memory only, one per signed-in account.
+ * The key is forgotten when the creation is answered: from there on, the same body is a new wish, such as copying the
+ * same workout again. It is also forgotten when a command that may undo what was made is answered ([answered]). The
+ * other commands leave it: one save may send several, such as the profile before the body assessment. Kept in memory
+ * only, one per signed-in account.
  */
 class CreationKeys(private val ids: IdGenerator = RandomUuidGenerator) {
     private val unanswered = mutableMapOf<Pair<String, JsonObject>, String>()
@@ -22,11 +24,18 @@ class CreationKeys(private val ids: IdGenerator = RandomUuidGenerator) {
         val creation = command to body
         val key = synchronized(unanswered) { unanswered.getOrPut(creation) { newKey } }
         return send(key).also {
-            // Kept before sending, for who leaves the screen meanwhile; and again here, if another command was answered since.
-            if (it is MfpResult.Failure) synchronized(unanswered) { unanswered[creation] = key }
+            // Kept before sending, for who leaves the screen meanwhile; and again here, if it was forgotten since.
+            synchronized(unanswered) { if (it is MfpResult.Failure) unanswered[creation] = key else unanswered.remove(creation) }
         }
     }
 
-    /** A command was answered. */
-    fun answered() = synchronized(unanswered) { unanswered.clear() }
+    /** [command] was answered: after a deletion, or another plan in use, making the same thing again is a new wish. */
+    fun answered(command: String) {
+        if (UNDOES.any(command::startsWith)) synchronized(unanswered) { unanswered.clear() }
+    }
+
+    private companion object {
+        /** Takes away what was made, or puts another plan in the place of the one that was made. */
+        val UNDOES = listOf("Delete", "Remove", "Archive", "Choose", "Set", "Copy")
+    }
 }

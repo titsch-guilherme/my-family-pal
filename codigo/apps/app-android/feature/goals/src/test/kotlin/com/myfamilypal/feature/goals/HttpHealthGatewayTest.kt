@@ -315,6 +315,22 @@ class HttpHealthGatewayTest {
     }
 
     @Test
+    fun `DIV-2099 the profile saved again before the assessment does not make it another one`() = runTest {
+        val g = gateway()
+        val answered = commandAnswer
+        suspend fun save(assessmentAnswered: Boolean): MfpResult<String> {
+            g.updateHealthProfile(UpdateHealthProfileCommand("m-gui", sex = Sex.Male)).ok()
+            if (!assessmentAnswered) commandAnswer = { throw java.io.IOException("the answer was lost") }
+            return g.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).also { commandAnswer = answered }
+        }
+        assertIs<MfpResult.Failure>(save(assessmentAnswered = false))
+        save(assessmentAnswered = true).ok()
+        val sent = calls.filter { it.name == "RecordBodyAssessment" }
+        assertEquals(2, sent.size)
+        assertEquals(1, sent.map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] to it.body }.toSet().size)
+    }
+
+    @Test
     fun `DIV-2090 depois de sair, o que e registrado vai para a familia de quem entrou`() = runTest {
         val g = gateway()
         val useCases = com.myfamilypal.feature.goals.application.HealthUseCases(g)

@@ -147,7 +147,7 @@ class HttpHealthGateway(
 
     private suspend fun send(name: String, body: JsonObject, key: String? = null): MfpResult<CommandAcceptedDto> =
         api.command<JsonObject, CommandAcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key).mapError().also {
-            if (it is MfpResult.Success) kept.creations.answered()
+            if (it is MfpResult.Success) kept.creations.answered(name)
         }
 
     /** A command that creates something: sent again after a lost answer, it does not create twice. */

@@ -17,7 +17,7 @@ class CreationKeysTest {
     private suspend fun create(name: String, answered: Boolean, command: String = "CreateWorkout") =
         keys.creating<Unit>(command, body(name)) { key ->
             sent += key
-            if (answered) MfpResult.Success(Unit).also { keys.answered() } else MfpResult.Failure(MfpError.Network())
+            if (answered) MfpResult.Success(Unit) else MfpResult.Failure(MfpError.Network())
         }
 
     @Test
@@ -43,5 +43,17 @@ class CreationKeysTest {
         create("A", answered = true)
         assertEquals(sent[0], sent[1])
         assertEquals(2, sent.toSet().size)
+    }
+
+    @Test
+    fun `DIV-2099 only a command that may undo the creation makes the same body a new one`() = runTest {
+        create("A", answered = false)
+        create("B", answered = true)
+        keys.answered("UpdateHealthProfile")
+        create("A", answered = false)
+        assertEquals(sent[0], sent[2])
+        keys.answered("DeleteWorkout")
+        create("A", answered = false)
+        assertEquals(3, sent.toSet().size)
     }
 }

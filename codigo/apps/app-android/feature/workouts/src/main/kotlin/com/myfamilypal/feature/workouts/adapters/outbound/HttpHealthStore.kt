@@ -191,7 +191,7 @@ class HttpHealthStore(
         api.command<JsonObject, AcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key).also {
             if (it is MfpResult.Success) {
                 versions.record(it.value.versions)
-                kept.creations.answered()
+                kept.creations.answered(name)
             }
         }
 
