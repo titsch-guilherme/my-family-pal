@@ -231,6 +231,21 @@ private struct Spying: HomeGateway {
 
     // MARK: RF-INI-PASSOS Primeiros passos
 
+    @Test("[RF-INI-PASSOS-001] C01 família recém-criada vê os quatro passos na tela")
+    func newFamilySteps() async throws {
+        let (v, _) = await screen("familiaNova")
+        #expect(has(v, HomeTags.steps))
+        let steps = [T.homeStepAddMembers, T.homeStepFirstRecipe, T.homeStepFirstWorkout, T.homeStepTalkToAssistant]
+        #expect(try texts(v).filter(steps.contains) == steps)
+    }
+
+    @Test("[RF-INI-PASSOS-001] C03 quem entra numa família já organizada não vê os primeiros passos")
+    func organizedFamily() async throws {
+        let (v, m) = await screen()
+        #expect(m.context.value != nil && !has(v, HomeTags.steps))
+        #expect(try !texts(v).contains(T.homeStepsTitle))
+    }
+
     @Test("[RF-INI-PASSOS-001] C02 cada passo leva à tela certa")
     func stepRoutes() async throws {
         let (v, _) = await screen("familiaNova")
