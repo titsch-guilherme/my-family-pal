@@ -33,22 +33,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Som padrão | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Som padrão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Som padrão | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Som padrão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Som padrão | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Som padrão | ios |  |  |  |  |  |
-| C01 Som padrão | web |  |  |  |  |  |
+| C01 Som padrão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014-unidades.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Som padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Som padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Escolher o som grave | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Escolher o som grave | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Escolher o som grave | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Escolher o som grave | ios |  |  |  |  |  |
-| C02 Escolher o som grave | web |  |  |  |  |  |
+| C02 Escolher o som grave | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Escolher o som grave | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Escolher o som grave | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 A escolha vale em todos os aparelhos | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C03 A escolha vale em todos os aparelhos | and |  |  |  |  |  |
 | C03 A escolha vale em todos os aparelhos | ios |  |  |  |  |  |
-| C03 A escolha vale em todos os aparelhos | web |  |  |  |  |  |
+| C03 A escolha vale em todos os aparelhos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Som desligado na execução | id-fam | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C04 Som desligado na execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Som desligado na execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C04 Som desligado na execução | ios |  |  |  |  |  |
-| C04 Som desligado na execução | web |  |  |  |  |  |
+| C04 Som desligado na execução | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014-unidades.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Som desligado na execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -57,7 +62,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-26 | `5a0d2bc419` | Local (Vitest) | passou | [PR 825](https://github.com/titsch-guilherme/my-family-pal/pull/825); servico-identidade-familia: command-side 246, query-side 160 |
-| E2 | 2026-12-26 | `3ec85950b` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836); app-android unit-jvm 916 no 03 e 3027 no 01; 28 capturas de Preferências comparadas com o protótipo |
+| E2 | 2026-12-26 | `1b9fa150bf` | Local (Vitest e Chromium) | passou | https://github.com/titsch-guilherme/my-family-pal/pull/831 |
+| E3 | 2026-12-26 | `3ec85950b` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836); app-android unit-jvm 916 no 03 e 3027 no 01; 28 capturas de Preferências comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -80,6 +86,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O campo da conta, no serviço, entra antes dos aplicativos: o serviço sem ele recusa o pedido inteiro. O web, o Android e o iPhone preenchem as linhas deles nos próprios PRs.
+O campo da conta, no serviço, entra antes dos aplicativos: o serviço sem ele recusa o pedido inteiro. O Android e o iPhone preenchem as linhas deles nos próprios PRs.
 
-Os seis textos `preferences.restSound*` do catálogo, com o carimbo da DIV-524, entram com o PR do som no web (dona: thread "Fechar o web e o serviço da Saúde"), só com o destino do web. O Android (PR 618) e o iPhone (frente 3, com a troca do `rest-countdown.wav`) acrescentam o destino deles.
+Os seis textos `preferences.restSound*` do catálogo entraram com o som no web, com o carimbo da DIV-524, só com o destino do web. O Android (PR 618) e o iPhone (frente 3, com a troca do `rest-countdown.wav`) acrescentam o destino deles.
