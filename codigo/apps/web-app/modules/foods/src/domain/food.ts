@@ -131,6 +131,9 @@ export interface FoodsContext {
   readonly members?: ReadonlyArray<FamilyMember>;
 }
 
+/** Name of who recorded something; none once they left the family, when only their id is known (DIV-2121). */
+export const authorName = (context: Pick<FoodsContext, 'memberNames'>, id: string): string | undefined => context.memberNames[id] || undefined;
+
 export interface FamilyMember {
   readonly memberId: string;
   readonly displayName: string;
