@@ -2,6 +2,7 @@ package com.myfamilypal.feature.goals
 
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.domain.EntrySource
 import com.myfamilypal.feature.goals.domain.Sex
 import java.time.LocalDate
@@ -80,6 +81,14 @@ class RfSauProgresso008ScreenTest {
         app.tap("Ver medidas")
         app.follow()
         app.sees("Medidas", "Saúde · Theo", "12,0 mm")
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos - Ver medidas takes the saved assessment out of the stack (DIV-1627)`() {
+        val app = assess()
+        app.tap("Calcular e salvar")
+        app.tap("Ver medidas")
+        assertEquals(listOf<MfpRoute>(MfpRoute.Measurements), app.replaced)
     }
 
     @Test

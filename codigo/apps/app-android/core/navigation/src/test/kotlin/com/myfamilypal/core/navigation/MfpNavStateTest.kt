@@ -135,6 +135,17 @@ class MfpNavStateTest {
     }
 
     @Test
+    fun `replacing the saved assessment with Medidas leaves no assessment in the stack (DIV-1627)`() {
+        val nav = app()
+        nav.select(Health)
+        nav.navigate(MfpRoute.Measurements)
+        nav.navigate(MfpRoute.BodyAssessment())
+        nav.replace(MfpRoute.Measurements)
+        assertEquals(MfpRoute.Measurements, nav.top)
+        assertFalse(nav.backStack.any { it is MfpRoute.BodyAssessment })
+    }
+
+    @Test
     fun `rota de outro destino troca o destino atual`() {
         val nav = app()
         nav.navigate(MfpRoute.Goals)
