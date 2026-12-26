@@ -303,6 +303,20 @@ const followedPosition = (before: Cycle, last: number | null, after: Cycle): num
   while (tail < until - head && same(before.length - 1 - tail, after.length - 1 - tail)) tail += 1;
   if (last >= before.length - tail) return last + shift;
 
+  // One position changed (what the apps save each time): what happened to it is known, even when the workout repeats.
+  const from = before.slice(head, before.length - tail);
+  const to = after.slice(head, after.length - tail);
+  if (to.length === 0) return head === 0 ? after.length - 1 : head - 1;
+  if (from.length === 1 && to.length === 1) return last;
+  if (from.length === to.length) {
+    const size = from.length;
+    const at = last - head;
+    const movedToEnd = from.every((p, i) => p.workoutId === to[(i + size - 1) % size]?.workoutId);
+    const movedToStart = from.every((p, i) => p.workoutId === to[(i + 1) % size]?.workoutId);
+    if (movedToEnd !== movedToStart) return head + ((at + (movedToEnd ? size - 1 : 1)) % size);
+  }
+
+  // Several changes at once, or a move that can be read both ways: by the workout and its turn.
   const turnsOf = (workoutId: string): number[] => after.flatMap((p, i) => (p.workoutId === workoutId ? [i] : []));
   for (let step = 0; step < before.length; step += 1) {
     const at = (last - step + before.length) % before.length;

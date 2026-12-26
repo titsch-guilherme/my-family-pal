@@ -422,6 +422,11 @@ describe('RF-SAU-TREINO-010 Plano por estrutura (ciclo)', () => {
     ['trocar o treino feito por outro no lugar', 'abc', 1, 'adc', 1],
     ['nenhum treino do ciclo antigo', 'ab', 1, 'c', null],
     ['nada muda no ciclo', 'abca', 3, 'abca', 3],
+    ['levar para o fim o treino feito que se repete', 'abac', 0, 'baca', 3],
+    ['trazer para o começo o treino feito que se repete', 'abac', 2, 'aabc', 1],
+    ['trocar no lugar o treino feito que se repete', 'abac', 2, 'abdc', 2],
+    ['tirar a segunda vez do treino feito passa ao anterior', 'abac', 2, 'abc', 1],
+    ['tirar a primeira vez do treino feito passa ao último', 'abac', 0, 'bac', 2],
   ])('[RF-SAU-TREINO-010] C07 Reordenar o ciclo: a última posição feita acompanha o treino (%s)', async (_, before, last, after, expected) => {
     const h = await makeHarness();
     const ids: Record<string, string | null> = { ...(await abc(h)), d: await h.simpleWorkout('guilherme', 'Treino D', EX.bench), '-': null };
