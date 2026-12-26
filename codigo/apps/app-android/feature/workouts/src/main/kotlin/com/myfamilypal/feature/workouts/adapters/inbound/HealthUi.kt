@@ -6,6 +6,7 @@ import android.icu.text.NumberFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -29,6 +31,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -314,6 +323,45 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
     }
 }
 
+@Composable
+private fun frameMargin(): Dp = if (mfpCompactWindow()) 16.dp else 24.dp
+
+/** The room around the body of a [HealthFrame]. */
+@Composable
+internal fun framePadding(): PaddingValues = frameMargin().let { PaddingValues(start = it, end = it, top = 8.dp, bottom = 24.dp) }
+
+/**
+ * One row of a divided list drawn row by row, for a list too long to compose whole: the rows together look like
+ * `MfpDividedList` (one card, 1 dp border, corners of 16 dp, a divider between the rows).
+ */
+@Composable
+internal fun DividedRow(first: Boolean, last: Boolean, content: @Composable () -> Unit) {
+    val c = MfpTheme.colors
+    val top = if (first) 16.dp else 0.dp
+    val bottom = if (last) 16.dp else 0.dp
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
+            .background(c.bgSurface)
+            .drawWithContent {
+                drawContent()
+                // The border of the whole card, of which this row shows its slice: the ends that are not its own fall outside.
+                val line = 1.dp.toPx()
+                val out = 32.dp.toPx()
+                val y0 = if (first) line / 2 else -out
+                val y1 = if (last) size.height - line / 2 else size.height + out
+                clipRect {
+                    drawRoundRect(c.borderDefault, Offset(line / 2, y0), Size(size.width - line, y1 - y0), CornerRadius(16.dp.toPx() - line / 2), Stroke(line))
+                }
+            }
+            .padding(horizontal = 1.dp),
+    ) {
+        if (!first) HorizontalDivider(color = c.borderDefault)
+        content()
+    }
+}
+
 /**
  * Frame of the workouts screens: top bar, the scrolling body centred up to 720 dp (proto-center) with the prototypes'
  * margins (16 compact, 24 from medium), an optional dock and the snackbar.
@@ -331,6 +379,8 @@ internal fun HealthFrame(
     gap: Dp = 16.dp,
     maxWidth: Dp = 720.dp,
     scroll: Boolean = true,
+    /** false: the content brings its own list, which scrolls from edge to edge with [framePadding] inside. */
+    padded: Boolean = true,
     scrim: Boolean = false,
     /** TreinosPlano: the snackbar sits above the dock instead of over it (copiado, removido). */
     snackbarAboveDock: Boolean = false,
@@ -368,13 +418,13 @@ internal fun HealthFrame(
         snackbarHost = { if (snackbar != null && dock == null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 6.dp)) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+            val margin = frameMargin()
             Column(
                 Modifier
                     .widthIn(max = maxWidth + margin * 2)
                     .fillMaxWidth()
                     .then(if (scroll) Modifier.verticalScroll(rememberDestinationScrollState()) else Modifier)
-                    .padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                    .then(if (padded) Modifier.padding(framePadding()) else Modifier),
                 verticalArrangement = Arrangement.spacedBy(gap),
                 content = content,
             )

@@ -14,6 +14,9 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -21,7 +24,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
@@ -112,7 +115,12 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     }
     fun tapLabel(l: String) { label(l).performClick(); compose.waitForIdle() }
     /** Marks an exercise of the library, wherever it is in the list. */
-    fun pick(name: String) { label("Escolher $name").performScrollTo().performClick(); compose.waitForIdle() }
+    fun pick(name: String) {
+        // The list composes only the rows on screen.
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasAnyDescendant(hasContentDescription("Escolher $name")) or hasContentDescription("Escolher $name"))
+        label("Escolher $name").performClick()
+        compose.waitForIdle()
+    }
     fun type(field: String, value: String) { label(field).performTextReplacement(value); compose.waitForIdle() }
 
     /** Types in a Field, found by its visible label. */
