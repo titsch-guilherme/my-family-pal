@@ -25,14 +25,14 @@ export const DELETE_ACCOUNT: Localized<DeleteAccountContent> = {
       items: [
         ['Open My Family Pal', 'and tap your photo to go to your Profile.'],
         ['Tap Delete account', 'at the bottom of the screen.'],
-        ['Sign in with Google again', 'to confirm it’s you, read what will be deleted and confirm. You’ll be signed out right away.'],
+        ['Read what will be deleted', 'and confirm it’s you: sign in with Google again or, if you use an email and password, enter your current password. You’ll be signed out right away.'],
       ],
       web: 'No app on this device? The same steps work at my-family-pal.com/app.',
       cta: 'Delete in your browser',
     },
     help: {
       title: 'Can’t sign in?',
-      body: 'Email us from the address of the Google account you use with My Family Pal and ask us to delete it. We’ll confirm by email when it’s done.',
+      body: 'Email us from the address of your My Family Pal account and ask us to delete it. We’ll confirm by email when it’s done.',
       subject: 'Delete my account',
     },
     lastAdult: {
@@ -43,7 +43,7 @@ export const DELETE_ACCOUNT: Localized<DeleteAccountContent> = {
       title: 'Deleting a child’s data',
       body: 'A dependent’s profile is removed by an administrator on the Family screen. A dependent with a linked Google account doesn’t delete their own account: an administrator removes the profile.',
     },
-    deleted: { title: 'What is deleted', items: ['Your account and sign-in with Google', 'Your goals, workouts, weight and measurements', 'Your messages with the assistant', 'Your membership in the family'] },
+    deleted: { title: 'What is deleted', items: ['Your account and your sign-in', 'Your goals, workouts, weight and measurements', 'Your messages with the assistant', 'Your membership in the family'] },
     kept: { title: 'What may be kept', items: ['Recipes and menus you created stay with the family', 'Records the law requires, only for the required time', 'Anonymous usage statistics that don’t identify you'] },
     deadline: 'How long deletion takes is set out in the Privacy Policy.',
     policyLink: 'Account deletion and retention',
@@ -56,14 +56,14 @@ export const DELETE_ACCOUNT: Localized<DeleteAccountContent> = {
       items: [
         ['Abra o My Family Pal', 'e toque na sua foto para ir ao seu Perfil.'],
         ['Toque em Excluir conta', 'no fim da tela.'],
-        ['Entre de novo com o Google', 'para confirmar que é você, leia o que será excluído e confirme. Você sai da conta na hora.'],
+        ['Leia o que será excluído', 'e confirme que é você: entre de novo com o Google ou, se você entra com e-mail e senha, digite a sua senha atual. Você sai da conta na hora.'],
       ],
       web: 'Sem o app neste aparelho? Os mesmos passos valem em my-family-pal.com/app.',
       cta: 'Excluir pelo navegador',
     },
     help: {
       title: 'Não consegue entrar?',
-      body: 'Escreva para nós a partir do e-mail da conta Google que você usa no My Family Pal e peça a exclusão. Confirmamos por e-mail quando terminar.',
+      body: 'Escreva para nós a partir do e-mail da sua conta do My Family Pal e peça a exclusão. Confirmamos por e-mail quando terminar.',
       subject: 'Excluir minha conta',
     },
     lastAdult: {
@@ -74,7 +74,7 @@ export const DELETE_ACCOUNT: Localized<DeleteAccountContent> = {
       title: 'Excluir os dados de uma criança',
       body: 'O perfil de um dependente é removido por um administrador na tela Família. Um dependente com conta Google vinculada não exclui a própria conta: um administrador remove o perfil.',
     },
-    deleted: { title: 'O que é excluído', items: ['Sua conta e o acesso com Google', 'Suas metas, treinos, peso e medidas', 'Suas conversas com o assistente', 'Sua participação na família'] },
+    deleted: { title: 'O que é excluído', items: ['Sua conta e o seu acesso', 'Suas metas, treinos, peso e medidas', 'Suas conversas com o assistente', 'Sua participação na família'] },
     kept: { title: 'O que pode ser mantido', items: ['Receitas e cardápios que você criou continuam com a família', 'Registros exigidos por lei, só pelo prazo exigido', 'Estatísticas de uso anônimas, que não identificam você'] },
     deadline: 'O prazo da exclusão está na Política de privacidade.',
     policyLink: 'Exclusão da conta e retenção',
