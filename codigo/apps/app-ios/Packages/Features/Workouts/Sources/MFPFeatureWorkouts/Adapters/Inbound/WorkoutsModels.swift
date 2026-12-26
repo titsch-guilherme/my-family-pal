@@ -582,10 +582,11 @@ public final class LibraryModel {
         } catch { actionError = asWorkoutsError(error); return false }
     }
 
-    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?) async -> Exercise? {
+    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()
-            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType, createdBy: viewer.memberId)
+            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
+                                                               stopwatch: stopwatch, createdBy: viewer.memberId)
             selected.append(e.id)
             creating = false
             await refresh()

@@ -42,4 +42,34 @@ import Testing
         let summary = SessionSummary(s, endedAt: w.clock.now)
         #expect(summary.primary.isEmpty && summary.secondary.isEmpty)
     }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 Exercício por tempo: a escolha guarda o modo e decide as séries")
+    func timedExercise() async throws {
+        let w = await World()
+        func create(_ name: String, _ c: LogChoice) async throws -> Exercise {
+            try await w.uc.createCustomExercise(name: name, primary: [], equipment: .bodyweight, logType: c.logType,
+                                                stopwatch: c.usesStopwatch, createdBy: World.g)
+        }
+        let countdown = try await create("Cadeirinha na parede", .countdown)
+        #expect(countdown.logType == .duration && !countdown.usesStopwatch && LogChoice(countdown) == .countdown)
+        #expect(TrainingDefaults.app.sets(of: countdown).map(\.durationSeconds) == [60, 60, 60])
+        let stopwatch = try await create("Corrida na areia", .stopwatch)
+        #expect(stopwatch.logType == .duration && stopwatch.usesStopwatch && LogChoice(stopwatch) == .stopwatch)
+        #expect(TrainingDefaults.app.sets(of: stopwatch).map(\.durationSeconds) == [1_200])
+        // A copy counts the same way.
+        #expect(try await w.uc.duplicateAsFamily(stopwatch, language: .ptBR, createdBy: World.g).usesStopwatch)
+        #expect(LogChoice.weightReps.usesStopwatch == nil && LogChoice.distance.usesStopwatch == true)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 Exercício por tempo: o modo vai no comando e volta nas leituras")
+    func timerModeOnTheWire() throws {
+        var e = Exercise(id: "x", names: .init("Cadeirinha"), primary: [], equipment: .bodyweight, logType: .duration, origin: .family, stopwatch: false)
+        #expect(HTTPWorkoutsGateway.timerMode(e) == "countdown")
+        e.stopwatch = true
+        #expect(HTTPWorkoutsGateway.timerMode(e) == "stopwatch")
+        e.logType = .reps
+        #expect(HTTPWorkoutsGateway.timerMode(e) == nil)
+        #expect(HTTPWorkoutsGateway.stopwatch("stopwatch") == true && HTTPWorkoutsGateway.stopwatch("countdown") == false)
+        #expect(HTTPWorkoutsGateway.stopwatch(nil) == nil)
+    }
 }

@@ -236,7 +236,7 @@ import UIKit
     }
 
     private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil,
-                                  tamanhos: [Tamanho] = Tamanho.allCases) async throws {
+                                  tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases) async throws {
         try await Captura.gravar(id, tamanhos: tamanhos) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
     }
 
@@ -311,6 +311,15 @@ import UIKit
         let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Subida no caixote com mochila") { $0.creating = true }
         try await Captura.gravar("biblioteca-exercicios-criar") {
             LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, draftName: "Subida no caixote com mochila")
+        }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] biblioteca-exercicios-criar-tempo")
+    func bibliotecaCriarTempo() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Cadeirinha na parede") { $0.creating = true }
+        try await Captura.gravar("biblioteca-exercicios-criar-tempo") {
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, draftName: "Cadeirinha na parede", draftLog: .countdown)
         }
     }
 

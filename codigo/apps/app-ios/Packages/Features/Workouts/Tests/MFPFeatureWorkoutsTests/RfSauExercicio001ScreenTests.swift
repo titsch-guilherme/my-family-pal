@@ -142,7 +142,7 @@ import ViewInspector
         try tap(view, model.results.count == 1 ? "Ver 1 exercício" : "Ver \(model.results.count) exercícios")
         #expect(!model.filtersOpen)
         #expect(try texts(view).contains("2"))
-        #expect(try labels(view).contains("Filtros, 2 ativos"))
+        #expect(try view.inspect().findAll(MfpButton.self).contains { (try? $0.accessibilityLabel().string()) == "Filtros, 2 ativos" })
         #expect(try labels(view).filter { $0.hasPrefix("Tirar o filtro") } == ["Tirar o filtro Costas", "Tirar o filtro Halteres"])
         try takeOff(view, "Tirar o filtro Costas")
         await until { model.activeFilters == 1 }
@@ -175,6 +175,29 @@ import ViewInspector
         try tap(view, "Criar exercício da família")
         #expect(model.creating)
         #expect(try view.inspect().findAll(ViewType.TextField.self).compactMap { try? $0.input() }.contains("remada"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 Exercício por tempo na tela: as cinco formas de registrar e o que cada uma quer dizer")
+    func timedChoices() async throws {
+        let w = await World()
+        func form(_ log: LogChoice) async -> (LibraryModel, LibraryView) {
+            let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+            model.creating = true
+            return (model, LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {},
+                                       draftName: "Cadeirinha na parede", draftLog: log))
+        }
+        let (model, view) = await form(.countdown)
+        let shown = try texts(view)
+        for name in ["Carga e repetições", "Só repetições", "Tempo com contagem regressiva", "Tempo com cronômetro", "Distância e tempo (cronômetro)"] {
+            #expect(shown.contains(name))
+        }
+        #expect(shown.contains("O tempo é a meta: conta para baixo e avisa no fim, como a prancha."))
+        #expect(try texts(await form(.stopwatch).1).contains("O tempo é o resultado: conta para cima até você parar, como a corrida."))
+        #expect(try !texts(await form(.reps).1).contains { $0.hasPrefix("O tempo é") })
+        try tap(view, "Salvar e adicionar")
+        await until { !model.creating }
+        let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Cadeirinha na parede" })
+        #expect(created.logType == .duration && created.stopwatch == false)
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C07 Na troca o grupo já vem escolhido, sem o atalho de criar")

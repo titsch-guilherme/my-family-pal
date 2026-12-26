@@ -19,12 +19,12 @@ public struct LibraryView: View {
 
     /// Rascunho do personalizado: até 3 músculos principais (RF-SAU-EXERCICIO-003); começa com Glúteos e Quadríceps, como
     /// o protótipo (r11), e com Carga e repetições.
-    struct Draft { var name = ""; var primary: [MuscleGroup] = [.glutes, .quadriceps]; var equipment: Equipment = .other; var logType: LogType = .weightReps }
+    struct Draft { var name = ""; var primary: [MuscleGroup] = [.glutes, .quadriceps]; var equipment: Equipment = .other; var log: LogChoice = .weightReps }
 
     public init(model: LibraryModel, training: TrainingModel?, onBack: @escaping () -> Void, onOpen: @escaping (String) -> Void,
-                onDone: @escaping () -> Void, draftName: String? = nil, swapChoice: String? = nil) {
+                onDone: @escaping () -> Void, draftName: String? = nil, draftLog: LogChoice = .weightReps, swapChoice: String? = nil) {
         self.model = model; self.training = training; self.onBack = onBack; self.onOpen = onOpen; self.onDone = onDone
-        _draft = State(initialValue: Draft(name: draftName ?? model.query))
+        _draft = State(initialValue: Draft(name: draftName ?? model.query, log: draftLog))
         _swapChoice = State(initialValue: swapChoice)
     }
 
@@ -326,9 +326,9 @@ public struct LibraryView: View {
                 }
             }
             // "Como registrar" é um campo de escolha, como o Equipamento (r11).
-            selectField(T.exercisesHowToLog, value: MuscleNames.name(draft.logType)) {
-                ForEach([LogType.weightReps, .reps, .duration, .distanceDuration], id: \.self) { t in
-                    Button(MuscleNames.name(t)) { draft.logType = t }
+            selectField(T.exercisesHowToLog, value: draft.log.name, help: draft.log.hint) {
+                ForEach(LogChoice.allCases, id: \.self) { c in
+                    Button(c.name) { draft.log = c }
                 }
             }
             MfpParagraph(T.exercisesCreateHelp, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary)
@@ -349,7 +349,8 @@ public struct LibraryView: View {
     }
 
     /// Campo de escolha (`select.mfp-field__input`): rótulo em cima e o valor no campo; o menu lista as opções.
-    private func selectField<Options: View>(_ label: String, value: String, @ViewBuilder options: () -> Options) -> some View {
+    private func selectField<Options: View>(_ label: String, value: String, help: String? = nil,
+                                            @ViewBuilder options: () -> Options) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
             Menu { options() } label: {
@@ -364,6 +365,8 @@ public struct LibraryView: View {
             }
             .accessibilityLabel(label)
             .accessibilityValue(value)
+            .accessibilityHint(help ?? "")
+            if let help { MfpFieldMessage(help) }
         }
     }
 
@@ -381,7 +384,7 @@ public struct LibraryView: View {
                 MfpButton(T.exercisesSaveAndAdd, large: true) {
                     Task {
                         _ = await model.create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
-                                               logType: draft.logType)
+                                               logType: draft.log.logType, stopwatch: draft.log.usesStopwatch)
                     }
                 }
             }
