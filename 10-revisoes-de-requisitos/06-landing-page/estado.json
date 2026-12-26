@@ -4895,6 +4895,12 @@
       "aprovados": 42,
       "rejeitados": 0,
       "pendentes": 1
+    },
+    {
+      "rodada": "2026-12-26-r06",
+      "gerada_em": "2026-12-26T19:34:43",
+      "itens": 151,
+      "registrada_em": null
     }
   ],
   "auditorias": [
