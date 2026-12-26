@@ -81,7 +81,7 @@ class RfSauTreino019ScreenTest {
         add(LEGS1, GUILHERME, "Remada curvada com barra", "Prancha")
         val added = world.workout(LEGS1).exercises.takeLast(2)
         assertEquals(List(3) { SetTarget(reps = 12) }, added[0].sets)
-        assertEquals(1, x.count("3 × 1:00"))
+        assertEquals(1, x.count("3 × 60 s"))
         assertEquals(listOf(90, 90), added.map { it.restSeconds })
     }
 
@@ -105,7 +105,7 @@ class RfSauTreino019ScreenTest {
     fun `(RF-SAU-TREINO-019) C05 Responsavel define os do dependente na tela - o treino do Theo entra com 2 series`() {
         world.store.trainingDefaults[THEO] = TrainingDefaults.App.copy(sets = 2)
         add(workoutOf(THEO), THEO, "Prancha")
-        assertEquals(1, x.count("2 × 1:00"))
+        assertEquals(1, x.count("2 × 60 s"))
     }
 
     @Test

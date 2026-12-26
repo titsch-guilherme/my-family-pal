@@ -67,6 +67,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.TargetSummary
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.Workouts
@@ -209,13 +210,14 @@ private const val MUSCLE_NAMES = 3
 @Composable
 internal fun setTime(seconds: Int): String = setTime(LocalResources.current, seconds)
 
-/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "3 × 30 s". */
+/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "3 × 60 s"; with a stopwatch, "1 × 20:00" (RF-SAU-TREINO-019 C03, C08). */
 @Composable
 internal fun targetText(exercise: WorkoutExercise): String {
     val s = Workouts.summary(exercise)
+    val time: @Composable (Int) -> String = { if (exercise.timer == TimerMode.Stopwatch) setTime(it) else stringResource(R.string.session_seconds, it.toString()) }
     val reps = when (s) {
-        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { setTime(it) }) ?: ""
-        is TargetSummary.PerSet -> s.values.map { v -> if (v == null) "–" else if (s.byDuration) setTime(v) else v.toString() }.joinToString(", ")
+        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { time(it) }) ?: ""
+        is TargetSummary.PerSet -> s.values.map { v -> if (v == null) "–" else if (s.byDuration) time(v) else v.toString() }.joinToString(", ")
     }
     val min = s.minLoadKg
     val max = s.maxLoadKg
