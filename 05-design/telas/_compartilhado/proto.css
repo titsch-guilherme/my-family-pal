@@ -198,3 +198,10 @@ a { color: inherit; }
 @container proto (min-width: 600px) {
   .proto-center { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); }
 }
+
+/* Texto centrado no campo (DEC-2400): os 22,4 px de linha do Field (16 × 1,4) deixam sobra fracionada, e o
+   navegador arredonda a linha de base 1 px para cima. Uma linha inteira e ímpar, dentro dos 45 ou 46 px livres,
+   deixa as maiúsculas no meio do campo. Só campos de uma linha: o `textarea` mantém a altura de linha dele. */
+input.mfp-field__input,
+select.mfp-field__input,
+button.mfp-date-field__button { line-height: 23px; }
