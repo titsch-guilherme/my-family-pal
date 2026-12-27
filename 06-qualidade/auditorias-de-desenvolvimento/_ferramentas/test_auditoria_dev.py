@@ -674,6 +674,62 @@ class AttemptLogTest(unittest.TestCase):
         self.assertEqual({(l["aparelho"], l["build_s"], l["sha"]) for l in linhas}, {("emulator-5554", 95, "abc")})
 
 
+class KeptFailureTest(unittest.TestCase):
+    """DEC-2384: running a journey again does not erase the proof of why it failed before."""
+
+    def test_only_a_failed_run_is_kept_and_the_oldest_go(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.object(ad, "FALHAS_GUARDADAS", 2):
+            saida, xml = Path(pasta, "out"), os.path.join(pasta, "s.xml")
+            saida.mkdir()
+            for f in ("tela.png", "video.mp4"):
+                (saida / f).write_bytes(b"x")
+
+            def keep(corpo, saiu, hora):
+                Path(xml).write_text(f"<testsuites><testsuite><testcase name='a'>{corpo}</testcase></testsuite></testsuites>", encoding="utf-8")
+                return ad.guardar_falha(xml, str(saida), {"sha": "abcdef0123", "data": f"2026-12-27T21:0{hora}:00", "codigo_saida": saiu}, "app-ios")
+
+            self.assertEqual(keep("", 0, 0), "")
+            ficou = [keep("<failure/>", 1, h) for h in (1, 2, 3)]
+            self.assertEqual(sorted(os.listdir(ficou[2])), ["resultado.xml", "tela.png"])
+            self.assertEqual([os.path.isdir(f) for f in ficou], [False, True, True])
+
+
+class JourneyWarningTest(unittest.TestCase):
+    """DEC-2385: a journey that went on without the keyboard says so in its result, not only in the log."""
+    XML = '<testsuites><testsuite><testcase name="[RF-A] 01 x: y" time="1"/><testcase name="b" time="2"/></testsuite></testsuites>'
+
+    def mark(self, pasta, *capturas):
+        xml = os.path.join(pasta, "s.xml")
+        Path(xml).write_text(self.XML, encoding="utf-8")
+        for c in capturas:
+            p = Path(pasta, "out/2026/[RF-A] 01 x_ y/takeScreenshot", c)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"")
+        return xml, ad.marcar_avisos(xml, os.path.join(pasta, "out"))
+
+    def test_the_warning_goes_with_the_result_of_that_journey(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            xml, avisos = self.mark(pasta, "aviso-sem-teclado-Nome.png", "ios-tela.png")
+            a, b = ad.casos_junit(xml)
+            self.assertEqual((len(avisos), a["status"], b.get("avisos")), (1, "passou", None))
+            self.assertIn("RF-APP-TELA-001 C02", a["avisos"][0])
+            self.assertIn("campo Nome", a["avisos"][0])
+            meta = {"sha": "abc", "data": "d", "codigo_saida": 0}   # it stays when another journey runs alone afterwards
+            antes = (Path(xml).read_text(encoding="utf-8"), meta)
+            Path(xml).write_text('<testsuites><testsuite><testcase name="b"/></testsuite></testsuites>', encoding="utf-8")
+            ad.juntar_rodada_parcial(antes, xml, meta, {"b"})
+            casos = ad.casos_junit(xml)
+        self.assertEqual([len(c.get("avisos", [])) for c in casos], [1, 0])
+        lidos = ad.avisos_das_jornadas([("app-ios", "00")], lambda mod: {"casos_de_jornada": {"app-ios": casos}})
+        self.assertEqual(len(lidos), 1)
+
+    def test_a_run_with_the_keyboard_has_no_warning(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            xml, avisos = self.mark(pasta, "ios-tela.png")
+            self.assertEqual((avisos, Path(xml).read_text(encoding="utf-8")), ([], self.XML))
+
+
 class PartialRunTest(unittest.TestCase):
     """DEC-2020: a run of some journeys joins the result of the suite, and never passes for the whole suite."""
 

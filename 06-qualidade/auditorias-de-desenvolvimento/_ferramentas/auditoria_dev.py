@@ -288,9 +288,13 @@ def cmd_testes(a) -> None:
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
             if titulos and na_pasta(s["pasta"], JORNADAS_MOBILE):   # antes da junção: só o que rodou agora
+                for x in marcar_avisos(saida, pasta_saida):
+                    print(f"  AVISO: {x}")
                 try:
                     n = registrar_tentativas(saida, meta, s["componente"], {titulos[j] for j in pedidas or titulos})
                     print(f"  tentativas registradas: {n} em {os.path.join(raiz_imagens(), TENTATIVAS)}")
+                    if (onde := guardar_falha(saida, pasta_saida, meta, s["componente"])):
+                        print(f"  falha guardada em {onde}")
                 except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
                     print(f"  AVISO: tentativas não registradas ({e})")
             if pedidas:
@@ -339,6 +343,11 @@ def juntar_junit(arquivos: list[str], saida: str) -> None:
     ET.ElementTree(raiz_xml).write(saida, encoding="utf-8", xml_declaration=True)
 
 
+def avisos_do_caso(tc) -> list[str]:
+    """Os avisos que `marcar_avisos` pôs na jornada."""
+    return [l[len("AVISO: "):] for s in tc.findall("system-out") for l in (s.text or "").splitlines() if l.startswith("AVISO: ")]
+
+
 def casos_junit(arq: str) -> list[dict]:
     try:
         r = ET.parse(arq).getroot()
@@ -354,7 +363,8 @@ def casos_junit(arq: str) -> list[dict]:
             st = "passou"
         nome = tc.get("name", "")
         classe = tc.get("classname", "")
-        out.append({"nome": nome, "classe": classe, "status": st, "tempo": tc.get("time", "")})
+        avisos = avisos_do_caso(tc)
+        out.append({"nome": nome, "classe": classe, "status": st, "tempo": tc.get("time", ""), **({"avisos": avisos} if avisos else {})})
     return out
 
 
@@ -2031,6 +2041,61 @@ SIMULADOS = {"and": (f"{RAIZ_COMP['app-android']}/app/src/mock", f"{RAIZ_COMP['a
 TENTATIVAS = "tentativas-das-jornadas.jsonl"   # na pasta das imagens, fora do repositório: sobrevive à worktree
 
 
+FALHAS, FALHAS_GUARDADAS = "falhas-das-jornadas", 40   # rodadas com falha que ficam em cada Mac
+
+
+def guardar_falha(xml: str, pasta: str, meta: dict, comp: str) -> str:
+    """Copia o JUnit, as capturas e os registros de uma rodada que falhou para fora da worktree; devolve a pasta, ou "".
+
+    A rodada seguinte apaga a pasta da suíte (DEC-2384). Os vídeos não vão, e só ficam as últimas `FALHAS_GUARDADAS`.
+    """
+    if not meta["codigo_saida"] and not resumo_junit([xml])["falhou"]:
+        return ""
+    raiz_f = os.path.join(raiz_imagens(), FALHAS)
+    destino = os.path.join(raiz_f, f"{re.sub(r'[^0-9T]', '', meta['data'])}-{comp}-{meta['sha'][:9]}-{os.getpid()}")
+    if os.path.isdir(pasta):
+        shutil.copytree(pasta, destino, ignore=shutil.ignore_patterns("*.mp4", "*.mov"))
+    os.makedirs(destino, exist_ok=True)
+    if os.path.exists(xml):
+        shutil.copy2(xml, os.path.join(destino, "resultado.xml"))
+    for velha in sorted(os.listdir(raiz_f))[:-FALHAS_GUARDADAS]:
+        shutil.rmtree(os.path.join(raiz_f, velha), ignore_errors=True)
+    return destino
+
+
+# A jornada que seguiu por um contorno grava a captura `aviso-<nome>-<campo>`: passou, mas não prova o caso do contorno.
+AVISOS_DA_JORNADA = {"sem-teclado": "seguiu sem o teclado do simulador no campo {campo}: esta rodada não prova a ação acima do teclado "
+                                    "(RF-APP-TELA-001 C02), que no iPhone fica com o KeyboardAndSheetUITests (DEC-2385)"}
+
+
+def marcar_avisos(xml: str, pasta: str) -> list[str]:
+    """Põe no JUnit (`system-out` da jornada) os avisos que a rodada deixou em `pasta`, para irem com o resultado (DEC-2385)."""
+    achados: dict[str, set[str]] = {}
+    for p in sorted(Path(pasta).rglob("aviso-*.png")):
+        nome = next((n for n in AVISOS_DA_JORNADA if p.stem.startswith(f"aviso-{n}")), None)
+        if nome:   # <pasta>/<data>/<nome do fluxo>/takeScreenshot/<captura>.png
+            fluxo = p.parent.parent.name if p.parent.name == "takeScreenshot" else p.parent.name
+            achados.setdefault(fluxo, set()).add(AVISOS_DA_JORNADA[nome].format(campo=p.stem[len(f"aviso-{nome}-"):] or "?"))
+    if not achados or not casos_junit(xml):
+        return []
+    chave, arvore, out = (lambda s: re.sub(r"[\W_]", "", s)), ET.parse(xml), []
+    casos = list(arvore.getroot().iter("testcase"))
+    for fluxo, avisos in achados.items():
+        dele = [tc for tc in casos if chave(tc.get("name", "")) == chave(fluxo)] or casos   # sem saber de qual é, vale para todas
+        for tc in dele:
+            ET.SubElement(tc, "system-out").text = "\n".join(f"AVISO: {a}" for a in sorted(avisos))
+            out += [f"{tc.get('name', '')}: {a}" for a in sorted(avisos)]
+    arvore.write(xml, encoding="utf-8", xml_declaration=True)
+    return out
+
+
+def avisos_das_jornadas(jornadas: list[tuple[str, str]], resultados=None) -> list[str]:
+    """Os avisos guardados com o resultado das jornadas pedidas: (componente, módulo)."""
+    resultados = resultados or carregar_testes
+    return [f"jornada {c['nome']} em {ROTULO_COMP[comp]}: {a}" for comp, mod in jornadas
+            for c in resultados(mod)["casos_de_jornada"].get(comp, []) for a in c.get("avisos", [])]
+
+
 def registrar_tentativas(xml: str, meta: dict, comp: str, titulos: set[str]) -> int:
     """Acrescenta uma linha por jornada rodada, com o resultado, o tempo e o motivo da falha (DEC-2384); devolve quantas.
 
@@ -2050,9 +2115,9 @@ def registrar_tentativas(xml: str, meta: dict, comp: str, titulos: set[str]) -> 
         falha = next((f for f in (tc.find("failure"), tc.find("error")) if f is not None), None)
         motivo = "" if falha is None else (falha.get("message") or falha.text or "sem mensagem").strip()[:300]
         linhas.append({**base, "jornada": tc.get("name", ""), "resultado": "passou" if falha is None else "falhou",
-                       "tempo_s": float(tc.get("time") or 0), "motivo": motivo})
+                       "tempo_s": float(tc.get("time") or 0), "motivo": motivo, "avisos": avisos_do_caso(tc)})
     for t in sorted(titulos - {l["jornada"] for l in linhas}):
-        linhas.append({**base, "jornada": t, "resultado": "sem resultado", "tempo_s": 0.0, "motivo": f"o comando saiu com {meta['codigo_saida']}"})
+        linhas.append({**base, "jornada": t, "resultado": "sem resultado", "tempo_s": 0.0, "avisos": [], "motivo": f"o comando saiu com {meta['codigo_saida']}"})
     destino = os.path.join(raiz_imagens(), TENTATIVAS)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     with open(destino, "a", encoding="utf-8") as f:   # uma escrita só: threads do mesmo Mac gravam no mesmo arquivo
@@ -2723,6 +2788,7 @@ def portao_de_codigo(a) -> None:
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
     bloqueios += jornadas_do_portao(alterados, tocados, mapa)
+    avisos += avisos_das_jornadas([(COMP_DA_JORNADA[p][0], m) for p in ("and", "ios") for m in mods])
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
     # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
     for rid in sorted(val.rfs_mudados(base)):
