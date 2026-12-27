@@ -311,8 +311,13 @@ public struct MfpSetRow: View {
     /// Nil while the clock of the set runs: the row only shows its target (RF-SAU-EXECUCAO-016).
     let onCheck: (() -> Void)?
     let editor: Editor?
+    /// The values of a set already done open its correction (RF-SAU-EXECUCAO-002 C07).
+    let editLabel: String
+    let onEdit: (() -> Void)?
     public init(index: Int, state: State, load: String?, reps: String, hint: String? = nil, recordLabel: String? = nil,
-                checkLabel: String?, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, onCheck: (() -> Void)?) {
+                checkLabel: String?, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, editLabel: String = "",
+                onEdit: (() -> Void)? = nil, onCheck: (() -> Void)?) {
+        self.editLabel = editLabel; self.onEdit = onEdit
         self.index = index; self.state = state; self.load = load; self.reps = reps; self.hint = hint; self.recordLabel = recordLabel
         self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck; self.editor = editor
     }
@@ -320,8 +325,16 @@ public struct MfpSetRow: View {
     public var body: some View {
         HStack(spacing: 8) {
             Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
-            if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
-            cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
+            HStack(spacing: 8) {
+                if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
+                cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
+            }
+            .overlay {
+                if state == .done, let onEdit {
+                    Button(action: onEdit) { Color.clear.frame(minHeight: 44).contentShape(.rect) }
+                        .buttonStyle(.plain).accessibilityLabel(editLabel)
+                }
+            }
             if let checkLabel {
                 Group {
                     if let onCheck { Button(action: onCheck) { check }.buttonStyle(.plain) } else { check }
