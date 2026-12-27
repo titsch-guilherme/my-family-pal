@@ -29,8 +29,8 @@
    "per100": {
     "kcal": 362,
     "proteinG": 7,
-    "carbsG": 78,
-    "fatG": 0.6
+    "carbsG": 80,
+    "fatG": 0.5
    },
    "nutrientsPer100": {
     "fiber": 1.6,
@@ -45,7 +45,7 @@
      "baseAmount": 185
     }
    ],
-   "defaultMeasureId": null,
+   "defaultMeasureId": "medida-xicara-arroz",
    "allergens": [],
    "verified": true
   },
