@@ -226,6 +226,39 @@
       "aderencia": 0.9487,
       "regioes": [],
       "regra": "métrica da fonte DM Sans no iOS: a linha \"Costas, bíceps · peso corporal · 1RM não se aplica\" quebra uma palavra antes do protótipo, sem correção local"
+    },
+    {
+      "arquivo": "ios-avaliacao-corporal-protocolo-expanded-escuro-nativo.png",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "decisao": "DEC-2110",
+      "prototipo_hash": "08c6207630e4114e",
+      "aderencia": 0.947,
+      "regioes": [],
+      "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
+    },
+    {
+      "arquivo": "ios-treinos-plano-novo-treino-semanal-medium-nativo.png",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemanal",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "17e3ff6063a73260",
+      "aderencia": 0.9516,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0255,
+          "x": 0.237,
+          "y": 0.494,
+          "w": 0.665,
+          "h": 0.048
+        }
+      ],
+      "regra": "borda de 1,5 do chip, que o Chromium desenha com 1 no protótipo"
     }
   ],
   "telas_por_plataforma": [],
@@ -261,132 +294,6 @@
       "decisao": "DEC-654",
       "gatilho": "etapa B da execução e histórico no iPhone",
       "motivo": "O iPhone ainda não mostra a primeira vez de um exercício sem \"Recorde\" na execução (captura execucao-treino-primeira-vez, RF-SAU-EXERCICIO-006:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-001",
-      "telas": [
-        "BibliotecaExercicios"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "casos": [
-        "C07"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-812",
-      "gatilho": "PR da biblioteca da r31",
-      "motivo": "C07 (filtros recolhidos) entrou com a r31 depois que o PR 383 (tela de treinos do iPhone) já estava pronto; a biblioteca da r31 é o PR seguinte da thread da tela de treinos. Aprovado pelo Guilherme em 2026-12-20."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-001",
-      "telas": [
-        "BibliotecaExercicios"
-      ],
-      "verificacoes": [
-        "design"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-812",
-      "gatilho": "PR da biblioteca da r31",
-      "motivo": "A r31 redesenhou a BibliotecaExercicios (filtros recolhidos); o iPhone ainda mostra a versão anterior até o PR da biblioteca da r31, e as capturas ficam entre 62% e 76% de aderência. As capturas continuam sendo feitas. Extensão aprovada pelo Guilherme em 2026-12-20."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-004",
-      "componentes": [
-        "app-ios"
-      ],
-      "casos": [
-        "C07",
-        "C11",
-        "C12"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios",
-        "base"
-      ],
-      "decisao": "DEC-653",
-      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
-      "motivo": "O som dos últimos segundos do descanso no iPhone (C07), com o aparelho no silencioso (C11) e desligado (C12) entra com o PR do som do fim do descanso, que muda esse som nas três plataformas (aprovado pelo Guilherme em 2026-12-20 00:31 UTC, \"Pode seguir com A\")."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-007",
-      "componentes": [
-        "app-ios"
-      ],
-      "casos": [
-        "C06"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "decisao": "DEC-655",
-      "gatilho": "PR do resumo do treino no iPhone, logo depois do PR 384",
-      "motivo": "Corrigir uma série no resumo do iPhone, com o recálculo de volume e recordes, entra no PR próprio do resumo no iPhone, que abre na main depois do merge do PR 384 (aprovado pelo Guilherme em 2026-12-20 02:06 UTC, \"A\")."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-007",
-      "componentes": [
-        "app-ios"
-      ],
-      "telas": [
-        "ResumoTreino",
-        "ExecucaoTreino"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-655",
-      "gatilho": "PR do resumo do treino no iPhone, logo depois do PR 384",
-      "motivo": "As capturas do iPhone do último exercício (execucao-treino-ultimo), do resumo com séries por fazer (resumo-treino-por-fazer) e da correção no resumo (resumo-treino-corrigir) entram com o PR do resumo no iPhone (aprovado pelo Guilherme em 2026-12-20 02:06 UTC, \"A\")."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-005",
-      "componentes": [
-        "app-ios"
-      ],
-      "telas": [
-        "ExecucaoTreino"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-656",
-      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
-      "motivo": "O menu do exercício no iPhone ainda não tem a linha \"Som do fim do descanso\", que entra com o PR do som (DEC-653); as capturas do menu voltam a ser cobradas nele."
-    },
-    {
-      "rf": "RF-SAU-TREINO-012",
-      "componentes": [
-        "app-android"
-      ],
-      "verificacoes": [
-        "base"
-      ],
-      "decisao": "DEC-2290",
-      "gatilho": "PR 908",
-      "motivo": "O PR 908 revalida este registro nos quatro componentes. Os testes do Android passam no PR 886; revalidar só o Android nele não fecha o registro, porque a DEC-933 cobra também o iPhone, que muda no PR 908."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-008",
-      "componentes": [
-        "app-android"
-      ],
-      "verificacoes": [
-        "base"
-      ],
-      "decisao": "DEC-2290",
-      "gatilho": "PR 908",
-      "motivo": "O PR 908 revalida este registro nos quatro componentes e traz o C06 do iPhone. Os testes do Android passam no PR 886; revalidar só o Android nele não fecha o registro, porque a DEC-933 cobra também o iPhone."
     }
   ],
   "contrato": "health",

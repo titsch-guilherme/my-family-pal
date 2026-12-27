@@ -94,7 +94,16 @@ public final class AppRouter: Navigator {
     }
 
     /// RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto; o rail e a gaveta ficam sempre.
-    public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && atRoot && !keyboardOpen }
+    public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && onMainScreen(keyboardOpen: keyboardOpen) }
+
+    /// Tela principal, em qualquer forma da navegação, com o teclado fechado.
+    private func onMainScreen(keyboardOpen: Bool) -> Bool { atRoot && !keyboardOpen }
+
+    /// Onde o cartão do treino em andamento aparece (RF-SAU-EXECUCAO-015 C01 e C02): nas telas principais, menos em
+    /// Treinos, que já mostra o treino no próprio aviso.
+    public func showsSessionBar(keyboardOpen: Bool) -> Bool {
+        onMainScreen(keyboardOpen: keyboardOpen) && !(selectedTab == .health && section(of: .health) == .workouts)
+    }
 
     public func go(to route: Route) {
         launched = true
