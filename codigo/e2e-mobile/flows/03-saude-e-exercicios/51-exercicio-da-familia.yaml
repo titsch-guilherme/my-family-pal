@@ -137,7 +137,12 @@ onFlowComplete:
 - tapOn: "Escolher Supino reto com barra"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
-    visible: "2 exercícios.· .*"
+    visible: "Treinos do Leo.*"
+    timeout: 30000
+# O aviso do responsável empurra a lista: o treino novo pode ficar abaixo da dobra.
+- scrollUntilVisible:
+    element: "2 exercícios.· .*"
+    direction: DOWN
     timeout: 30000
 
 # Excluir em uso: a confirmação diz de quantos treinos ele sai (EXERCICIO-004 C02).

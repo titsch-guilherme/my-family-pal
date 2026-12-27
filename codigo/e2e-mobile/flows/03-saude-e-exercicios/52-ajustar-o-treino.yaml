@@ -175,6 +175,14 @@ onFlowComplete:
 - assertVisible:
     text: "Tríceps corda"
     below: "Rosca direta"
+# No iPhone a última linha pode parar embaixo do "Iniciar este treino", que é fixo: a lista vai até o fim.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scroll
+      - scroll
+      - waitForAnimationToEnd
 - tapOn: "Ações de Tríceps corda"
 - waitForAnimationToEnd
 - tapOn: "Mover para cima"
