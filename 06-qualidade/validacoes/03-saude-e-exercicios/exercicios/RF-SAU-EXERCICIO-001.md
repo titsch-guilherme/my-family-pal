@@ -128,7 +128,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-23 | `67d4207ed` | Local Linux (nuvem): Vitest (serviço: command-side 241, query-side 100; web-app: workouts 285, goals 115, ui-web 92), teclado e capturas no Chromium | passou | branch `claude/biblioteca-de-exercicios` (EXR-01 e EXR-02 no web); PR a abrir |
 | E17 | 2026-12-24 | `bceb79991` | Local (JVM, Gradle; Roborazzi) | passou | [PR 547](https://github.com/titsch-guilherme/my-family-pal/pull/547); unit-jvm do 03: 791; telas da busca, dos filtros, da troca e da busca vazia de 96,7% a 99,3% do protótipo |
 | E18 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
-| E19 | 2026-12-26 | `22949f707` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 850](https://github.com/titsch-guilherme/my-family-pal/pull/850); app-ios workouts 277, snapshots 94, core 131, goals 105 |
+| E19 | 2026-12-26 | `fc7ffb407` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 850](https://github.com/titsch-guilherme/my-family-pal/pull/850); app-ios workouts 278, snapshots 94, core 131, goals 105 |
 
 ## 3. RNF verificados junto
 
