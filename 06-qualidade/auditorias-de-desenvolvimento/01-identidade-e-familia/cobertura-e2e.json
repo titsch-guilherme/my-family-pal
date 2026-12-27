@@ -22,7 +22,8 @@
       "cenario": "C01",
       "titulo": "Entrada para criar conta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-trocar-a-senha"
     },
     {
       "rf": "RF-IDF-SENHA-001",
@@ -139,7 +140,8 @@
       "cenario": "C07",
       "titulo": "Entrar a partir do convite",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-convite-com-senha"
     },
     {
       "rf": "RF-IDF-SENHA-003",
@@ -160,7 +162,8 @@
       "cenario": "C01",
       "titulo": "Item no perfil",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-trocar-a-senha"
     },
     {
       "rf": "RF-IDF-SENHA-007",
@@ -181,7 +184,8 @@
       "cenario": "C03",
       "titulo": "Trocar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-trocar-a-senha"
     },
     {
       "rf": "RF-IDF-SENHA-007",
@@ -202,7 +206,8 @@
       "cenario": "C04",
       "titulo": "Senha atual errada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-trocar-a-senha"
     },
     {
       "rf": "RF-IDF-SENHA-007",
