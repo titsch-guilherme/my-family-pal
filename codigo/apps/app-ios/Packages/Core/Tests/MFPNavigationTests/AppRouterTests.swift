@@ -175,6 +175,20 @@ import Testing
         #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
+    @Test("[RF-IDF-AUTH-008] C01 (DIV-1995) a tela da Alimentação que a pessoa abriu por outra seção não abre para a próxima conta",
+          arguments: [Route.intro, .accountBlocked, .familyCreate])
+    func nutritionScreenLeavesWithThePerson(leavingTo: Route) {
+        let r = router()
+        r.go(to: .diaryLogRecipe(recipeId: "receita-x"))
+        r.select(.home)
+        switch leavingTo {
+        case .intro: r.sessionEnded()
+        case .accountBlocked: r.sessionBlocked()
+        default: r.go(to: leavingTo)
+        }
+        #expect(r.nutritionEntry == nil)
+    }
+
     @Test("(DIV-2101) Entrar em outra família por convite refaz a área principal e volta à própria pessoa")
     func familyChanged() async {
         let r = router()
