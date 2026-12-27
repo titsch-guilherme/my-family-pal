@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Atualizar carga | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino004Test.kt` | Local (JVM, Gradle) | E9 | passou |
 | C01 Atualizar carga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-004.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Atualizar carga | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino004Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Atualizar carga | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Atualizar carga | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreinoPlanStatesTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C01 Atualizar carga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E9 | passou |
 
@@ -72,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 | E8 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E9 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E10 | 2026-12-26 | `4ec01b8a08` | Local (swift test, macOS) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911): Workouts 497 testes, 0 falhas; os casos na tela em `RfSauTreinoEditScreenTests` |
 
 ## 3. RNF verificados junto
 

@@ -67,6 +67,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Séries diferentes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Séries iguais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C03 Ajuste em lote | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C01 Séries diferentes | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C02 Séries iguais | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C03 Ajuste em lote | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C01 Séries diferentes | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 Séries iguais | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Ajuste em lote | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
@@ -91,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-27 | `e63f23939e` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#907; workouts 491, ui-web 135, teclado 25; a mudança que falha avisa (DIV-2180); 7 capturas refeitas, ≥ 97,8% |
 | E13 | 2026-12-27 | `18495538bf` | CI ci-app-android (JVM, na `main`) | passou | [run 52036698685](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52036698685), todos os módulos; o app Android não mudou depois |
 | E14 | 2026-12-26 | `b90174b65` | Local (swift test, macOS) | passou | [PR 805](https://github.com/titsch-guilherme/my-family-pal/pull/805): pacote Workouts, 269 testes; depois dela, no pacote só entrou a chave de um texto novo (r40) |
+| E15 | 2026-12-26 | `4ec01b8a08` | Local (swift test, macOS) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911): Workouts 497 testes, 0 falhas; os casos na tela em `RfSauTreinoEditScreenTests` |
 
 ## 3. RNF verificados junto
 
