@@ -183,6 +183,10 @@ onFlowComplete:
       TEXTO: ".*hoje"
 - assertVisible: "(.*, )?Corpo todo(, .*)?"
 - assertVisible: "(.*, )?Treino do Theo(, .*)?"
+# A linha do segundo treino pode ficar atrás da barra de baixo: rola até o que vem depois da lista.
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
 - assertVisible:
     text: "1 exercício.·.cerca de .* min.*"
     index: 1
