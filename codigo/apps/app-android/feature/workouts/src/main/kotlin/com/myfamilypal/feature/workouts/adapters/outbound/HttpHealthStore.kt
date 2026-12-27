@@ -377,6 +377,12 @@ class HttpHealthStore(
         return map { x -> x.copy(id = "$workoutId-${x.exerciseId}-${seen.merge(x.exerciseId, 1, Int::plus)}") }
     }
 
+    /** The exercises that were sent, as the next read gives them: also with the numbers the service has for the supersets (DIV-2297). */
+    private fun List<WorkoutExercise>.asRead(workoutId: String): List<WorkoutExercise> {
+        val groups = supersetNumbers(map { it.supersetGroup })
+        return identified(workoutId).mapIndexed { i, x -> x.copy(supersetGroup = groups[i]) }
+    }
+
     private fun Kept.toDomain(w: WorkoutDto): Workout = with(w) {
         knownWorkouts += workoutId
         Workout(
@@ -454,7 +460,7 @@ class HttpHealthStore(
             if (exists) {
                 send("UpdateWorkout", buildJsonObject { put("familyId", familyId); put("workoutId", workout.id); workoutBody(workout) }).map {
                     lastSessions[workout.id] = workout.lastSessionOn
-                    workout.copy(exercises = workout.exercises.identified(workout.id))
+                    workout.copy(exercises = workout.exercises.asRead(workout.id))
                 }
             } else {
                 create(workout, null)
@@ -477,7 +483,7 @@ class HttpHealthStore(
                 val id = a.aggregateId ?: workout.id
                 knownWorkouts += id
                 lastSessions[id] = workout.lastSessionOn
-                workout.copy(id = id, exercises = workout.exercises.identified(id))
+                workout.copy(id = id, exercises = workout.exercises.asRead(id))
             }
         }
 
