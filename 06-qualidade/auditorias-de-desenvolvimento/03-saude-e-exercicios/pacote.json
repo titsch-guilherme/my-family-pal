@@ -720,7 +720,7 @@
     "TEXTO:summary.bringToWorkout": "d3afa5f4911939dd",
     "TEXTO:summary.saveNewAction": "a5432b2324aa45af",
     "TEXTO:summary.updateAction": "6c1747640cfb7fff",
-    "TEXTO:summary.workoutChanged": "f4be414914a4f52e",
+    "TEXTO:summary.workoutChanged": "effd1b69573c6551",
     "TEXTO:summary.workoutUpdated": "e21eca8b033c29fc",
     "TEXTO:exercises.logTypeCountdown": "824792b6a814466a",
     "TEXTO:exercises.logTypeCountdownHint": "2ad2a1295025443a",
@@ -755,8 +755,9 @@
     "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
     "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0",
     "TEXTO:exercises.deleteOnlyExercise": "6eb6561895bbe1a7",
-    "TEXTO:goals.updated": "3092f49c7e5db718",
-    "TEXTO:progress.entryDeleted": "4527244d0e32e76d"
+    "TEXTO:goals.updated": "125a8095a170f24f",
+    "TEXTO:progress.entryDeleted": "9eca2c6c6670110c",
+    "TEXTO:summary.workoutEdited": "aca3fe863337128c"
   },
   "mudancas": [
     {
@@ -9893,6 +9894,42 @@
       "sha": "c1b5444251",
       "de": "988faacd82dd54f3",
       "para": "63aeca82dc8ffc68"
+    },
+    {
+      "item": "TEXTO:goals.updated",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T18:55:33",
+      "sha": "fedf5e46e7",
+      "de": "3092f49c7e5db718",
+      "para": "125a8095a170f24f"
+    },
+    {
+      "item": "TEXTO:progress.entryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T18:55:35",
+      "sha": "fedf5e46e7",
+      "de": "4527244d0e32e76d",
+      "para": "9eca2c6c6670110c"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T18:55:37",
+      "sha": "fedf5e46e7",
+      "de": "f4be414914a4f52e",
+      "para": "effd1b69573c6551"
+    },
+    {
+      "item": "TEXTO:summary.workoutEdited",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T18:55:39",
+      "sha": "fedf5e46e7",
+      "de": "",
+      "para": "aca3fe863337128c"
     }
   ]
 }

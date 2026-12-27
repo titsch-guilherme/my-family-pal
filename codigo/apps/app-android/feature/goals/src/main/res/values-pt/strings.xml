@@ -109,7 +109,6 @@
     <string name="goals_previous_entries">Os %1$s registros anteriores de %2$s aparecem no histórico do objetivo.</string>
     <string name="goals_create">Criar objetivo</string>
     <string name="goals_created">Objetivo criado: %1$s.</string>
-    <string name="goals_updated">Objetivo atualizado.</string>
     <string name="goals_edit_title">Editar objetivo</string>
     <string name="goals_action_edit">Editar nome, alvo ou prazo</string>
     <string name="goals_complete">Concluir</string>
@@ -195,7 +194,6 @@
     <string name="progress_delete_body">%1$s sai do histórico, e o andamento do objetivo é recalculado.</string>
     <string name="progress_recorded">Registro salvo. Faltam %1$s para o alvo.</string>
     <string name="progress_recorded_no_goal">Registro salvo.</string>
-    <string name="progress_entry_deleted">Registro excluído.</string>
     <string name="progress_goal_overline">Objetivo · %1$s</string>
 
     <string name="assessment_new">Nova avaliação</string>
