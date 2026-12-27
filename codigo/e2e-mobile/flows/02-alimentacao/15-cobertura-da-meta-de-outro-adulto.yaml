@@ -115,8 +115,6 @@ onFlowComplete:
     element: "Gerar cardápio"
     direction: DOWN
     timeout: 30000
-    # Longe da barra de baixo: no iPhone o botão pode parar atrás dela, e o toque cairia numa aba.
-    centerElement: true
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
