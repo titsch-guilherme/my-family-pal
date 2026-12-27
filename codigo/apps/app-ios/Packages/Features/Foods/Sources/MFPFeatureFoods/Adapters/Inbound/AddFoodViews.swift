@@ -366,20 +366,24 @@ private struct HowMuchPage: View {
                 let name = Fmt.lower(Fmt.allergenName(a))
                 return T.addFoodRecipeSubtitle(String(n), name, restrictionOf(a, s.restrictions).map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
             }
-            return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
+            return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.branded ? f.brand : nil, f.branded ? f.barcode.map { T.foodsBarcodeLine($0) } : nil,
+                                       f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
         }()
         func next() -> Chosen { h.chosen }
         return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, spacing: MfpSpace.s3, snackbar: snackbar) {
             HStack(spacing: 6) {
-                Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                    if let food, food.branded, food.allergens.isEmpty { Note(T.nutritionAllergensMissing) }
+                }
                 if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
                 Spacer(minLength: MfpSpace.s2)
                 Button { Task { await model.setFavorite(item, !favorite) } } label: {
                     // Marked: the filled heart in a tonal circle (prototype AdicionarAlimento `detalhe`).
                     ZStack {
-                        if favorite { Circle().fill(MfpColor.actionSecondaryBg).frame(width: 52, height: 52) }
-                        if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 24, height: 24) }
-                        MfpStrokeIcon(FoodGlyph.heart, size: 24, lineWidth: 2)
+                        if favorite { Circle().fill(MfpColor.actionSecondaryBg).frame(width: 44, height: 44) }
+                        if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 22, height: 22) }
+                        MfpStrokeIcon(FoodGlyph.heart, size: 22, lineWidth: 22 / 12)
                     }
                     .foregroundStyle(favorite ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
                 }
@@ -414,7 +418,8 @@ private struct HowMuchPage: View {
             if let f = food {
                 Panel {
                     PanelHeading(T.nutritionFactsPer(Fmt.basis(Fmt.unit(f.liquid))))
-                    MfpNutritionFacts(factsRows(f), note: f.source == .base ? (f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase) : nil)
+                    MfpNutritionFacts(factsRows(f))
+                    if let source = sourceLine(f) { Note(source) }
                 }
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
@@ -451,11 +456,8 @@ private struct HowMuchCalories: View {
     let line: String
     var body: some View {
         Panel {
-            HStack(alignment: .lastTextBaseline) {
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
-                }
+            HStack {
+                BigCalories(value: DiaryFmt.kcal(values.kcal))
                 Spacer(minLength: MfpSpace.s2)
                 Text(line).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
             }
