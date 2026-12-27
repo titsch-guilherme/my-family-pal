@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: "trocar o número de um campo do objetivo"
+---
+# O número vem alinhado à direita, e o toque no meio do campo põe o cursor antes dele. No Android as setas o levam ao fim;
+# no iPhone o toque duplo no número o seleciona (ver preencher-numero).
+# env: CAMPO (a descrição do campo, em regex, como "Alvo, kg") e VALOR.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: ${CAMPO}
+      - repeat:
+          times: 8
+          commands:
+            - pressKey: Remote Dpad Right
+      - eraseText: 10
+      - inputText: ${VALOR}
+      - runFlow: fechar-teclado.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: preencher-numero.yaml
+          env:
+            CAMPO: ${CAMPO}
+            VALOR: ${VALOR}

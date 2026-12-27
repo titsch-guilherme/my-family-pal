@@ -93,7 +93,7 @@ class HttpHealthStoreTest {
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"admin","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-theo","displayName":"Theo","kind":"dependent","status":"active","isGuardianOf":false}],"nextToken":null}"""
-    private val workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
+    private var workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
         "exercises":[{"exerciseId":"pull-up","sets":[{"reps":8},{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"Barra fixa","logType":"reps","equipment":"bodyweight"}],
         "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
     private var plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
@@ -194,6 +194,37 @@ class HttpHealthStoreTest {
         assertNull(e.setVideo("fam-1", null).ok())
         assertValid("SetExerciseVideo")
         assertEquals(JsonNull, command("SetExerciseVideo").body!!.jsonObject["url"])
+    }
+
+    /** What the service answers for w-1 with the exercises in [order]: it keeps their order and no id for them. */
+    private fun workoutOf(vararg order: String) = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
+        "exercises":[${order.joinToString { """{"exerciseId":"$it","sets":[{"reps":12}],"restSeconds":90,"supersetGroup":null,"exerciseName":"$it","logType":"weight_reps","equipment":"barbell"}""" }}],
+        "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 Mover para cima e depois para baixo mexe no mesmo exercicio (DIV-2293)`() = runTest {
+        val r = store.workoutRepository
+        workout = workoutOf("row", "curl", "pushdown")
+        val before = r.get("w-1").ok()
+        val curl = before.exercises[1].id
+        val up = r.save(before.copy(exercises = Workouts.move(before.exercises, curl, up = true))).ok()
+        assertEquals(listOf("curl", "row", "pushdown"), up.exercises.map { it.exerciseId })
+
+        workout = workoutOf("curl", "row", "pushdown")
+        val read = r.get("w-1").ok()
+        assertEquals(up.exercises.map { it.id }, read.exercises.map { it.id }, "the service reads the same ids the screen kept")
+        assertEquals(listOf("row", "curl", "pushdown"), Workouts.move(read.exercises, up.exercises.first().id, up = false).map { it.exerciseId })
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 O mesmo exercicio duas vezes no treino tem um id para cada vez (DIV-2293)`() = runTest {
+        val r = store.workoutRepository
+        workout = workoutOf("curl", "row", "curl")
+        val before = r.get("w-1").ok()
+        assertEquals(3, before.exercises.map { it.id }.toSet().size)
+        val moved = r.save(before.copy(exercises = Workouts.move(before.exercises, before.exercises[2].id, up = true))).ok()
+        workout = workoutOf("curl", "curl", "row")
+        assertEquals(r.get("w-1").ok().exercises.map { it.id }, moved.exercises.map { it.id })
     }
 
     @Test

@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+name: "registrar um valor no objetivo aberto (Android)"
+---
+# No detalhe de um objetivo de peso: registra VALOR com a data de DIAS dias atrás e espera a folha fechar.
+# env: VALOR; DIAS (0 fica com hoje).
+- scrollUntilVisible:
+    element: "Registrar peso"
+    direction: DOWN
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: ${VALOR}
+- waitForAnimationToEnd
+- hideKeyboard
+- runFlow:
+    when:
+      true: ${DIAS != '0'}
+    commands:
+      - tapOn: "Data, .*"
+      - tapOn: "Usar o modo de entrada de texto"
+      - eraseText: 12
+      - inputText: ${var d = new Date(); d.setDate(d.getDate() - Number(DIAS)); ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear()}
+      - tapOn: "OK"
+- waitForAnimationToEnd
+- repeat:
+    times: 2
+    while:
+      visible: "Salvar registro"
+    commands:
+      - tapOn:
+          text: "Salvar registro"
+          optional: true
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Salvar registro"
+    timeout: 15000

@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "criar um treino de um exercício e abrir"
+---
+# Dos Treinos vazios: cria um treino livre, com o nome sugerido e um exercício (3 séries de 12) e termina no detalhe dele.
+# env: BUSCA (parte do nome) e EXERCICIO (nome inteiro).
+- runFlow: abrir-novo-treino.yaml
+- runFlow:
+    file: escolher-exercicio.yaml
+    env:
+      BUSCA: ${BUSCA}
+      EXERCICIO: ${EXERCICIO}
+- tapOn: "Adicionar 1"
+- runFlow:
+    file: sessao-abrir-treino.yaml
+    env:
+      CARTAO: "1 exercício.*"
