@@ -68,6 +68,8 @@ data class SessionScreenUi(
     val load: String = "",
     val reps: String = "",
     val overlay: SessionOverlay? = null,
+    /** The exercise the open sheet is about: a set's clock may end meanwhile and take the screen to another one (DIV-2296). */
+    val sheetItemId: String? = null,
     val catalog: ExerciseCatalog? = null,
     /** Read when the picker opens, for the order of its search. */
     val lastUsed: Map<String, Instant>? = null,
@@ -87,6 +89,10 @@ data class SessionScreenUi(
     /** The clock of the set in progress as it reads now, on whichever exercise it counts. */
     val clock: TimerReading? by lazy { session.timer?.let { SetTimers.read(it, now) } }
     val session: WorkoutSession get() = context.session
+    /** The place of the exercise of the open sheet; without a sheet, of the one on screen. */
+    val sheetIndex: Int
+        get() = session.exercises.indexOfFirst { overlay != null && it.item.id == sheetItemId }.takeIf { it >= 0 } ?: session.current
+    val sheetExercise: SessionExercise? get() = session.exercises.getOrNull(sheetIndex)
 }
 
 sealed interface SessionLoad {
@@ -303,7 +309,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     private fun edit(change: (SessionScreenUi) -> SessionScreenUi) = _state.update { s -> if (s is SessionLoad.Ready) SessionLoad.Ready(change(s.ui)) else s }
 
     /** Applies a session change and refreshes the screen (the fields follow the new current set). */
-    private fun apply(overlay: SessionOverlay? = null, keepFields: Boolean = false, then: (WorkoutSession) -> Unit = {}, change: suspend (WorkoutSession) -> WorkoutSession) {
+    private fun apply(overlay: SessionOverlay? = null, keepOverlay: Boolean = false, keepFields: Boolean = false, then: (WorkoutSession) -> Unit = {}, change: suspend (WorkoutSession) -> WorkoutSession) {
         // The workout not started has nothing to change.
         if (ui?.preview != false) return
         viewModelScope.launch {
@@ -312,7 +318,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
                 val fields = fieldsOf(next)
                 edit {
                     it.copy(
-                        context = it.context.copy(session = next), now = sessions.clock.instant(), overlay = overlay,
+                        context = it.context.copy(session = next), now = sessions.clock.instant(), overlay = if (keepOverlay) it.overlay else overlay,
                         load = if (keepFields) it.load else fields.first, reps = if (keepFields) it.reps else fields.second,
                         typed = if (keepFields) it.typed else fields != valuesOf(next), focusFields = false,
                     ).let { n -> n.copy(suggestion = suggestion(n)) }
@@ -320,6 +326,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
             }
             syncTicker()
             ui?.session?.let(then)
+            summaryAfterSheet()
             // An exercise swapped in or added, or a history that could not be read before.
             ui?.session?.let { if (sessions.withoutHistory(it).isNotEmpty()) readHistories() }
         }
@@ -541,9 +548,9 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     /** The clock of the workout: pauses or resumes it, with the rest (RF-SAU-EXECUCAO-011). */
     fun toggleWorkout() = apply(keepFields = true) { sessions.toggleWorkout(it) }
 
-    fun openRest() = edit { it.copy(overlay = SessionOverlay.Rest) }
-    fun changeRest(delta: Int) = apply(overlay = SessionOverlay.Rest, keepFields = true) { s ->
-        s.currentExercise?.let { sessions.setExerciseRest(s, s.current, it.item.restSeconds + delta) } ?: s
+    fun openRest() = openSheet { SessionOverlay.Rest }
+    fun changeRest(delta: Int) = onSheet(overlay = SessionOverlay.Rest) { s, exercise ->
+        s.exercises.getOrNull(exercise)?.let { sessions.setExerciseRest(s, exercise, it.item.restSeconds + delta) } ?: s
     }
 
     /** "Som do fim do descanso": the vibration goes on (RN-SAU-EXECUCAO-013). */
@@ -565,7 +572,11 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         if (inFront && timer != null && SetTimers.read(timer, now).finished != null) {
             // Zero: the set is logged by itself and the rest starts (C02); after the last set, the summary.
             val done = TimeUp(timer.set + 1, u.session.exercises[timer.exercise].item.name)
-            return apply(overlay = u.overlay, then = { edit { x -> x.copy(timeUp = done) }; if (it.allDone) openSummary() }) { sessions.tick(it) }
+            return apply(keepOverlay = true, then = {
+                edit { x -> x.copy(timeUp = done) }
+                // With a sheet open, what is being written there comes first: the summary opens when it closes.
+                if (it.allDone) if (ui?.overlay == null) openSummary() else summaryDue = true
+            }) { sessions.tick(it) }
         }
         if (rest != null && rest.remainingSeconds(now) in 1..3 && countdownFor != rest.endsAt) {
             countdownFor = rest.endsAt
@@ -576,7 +587,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
                 finishedFor = rest.endsAt
                 sessions.alerts.restFinished()
             }
-            apply(overlay = u.overlay, keepFields = true) { sessions.tick(it) }
+            apply(keepOverlay = true, keepFields = true) { sessions.tick(it) }
         } else edit { it.copy(now = now) }
     }
 
@@ -635,21 +646,46 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         _effects.trySend(SessionEffect.Navigate(MfpRoute.ExerciseDetail(e.item.exerciseId, s.memberId)))
     }
 
-    fun openMenu() = edit { it.copy(overlay = SessionOverlay.Menu) }
-    fun close() = edit { it.copy(overlay = null) }
+    /** Opens a sheet about the exercise on screen; from "Mais ações", about the one its menu was opened for. */
+    private fun openSheet(sheet: (SessionScreenUi) -> SessionOverlay) = edit { u ->
+        val over = if (u.overlay == null) u.copy(sheetItemId = u.session.currentExercise?.item?.id) else u
+        over.copy(overlay = sheet(over))
+    }
+
+    /** A change made in a sheet: to the exercise it was opened for, whichever is on screen now. */
+    private fun onSheet(overlay: SessionOverlay? = null, change: suspend (WorkoutSession, Int) -> WorkoutSession) {
+        val exercise = ui?.sheetIndex ?: return
+        apply(overlay = overlay, keepFields = true) { change(it, exercise) }
+    }
+
+    /** The last set ended with a sheet open: the summary waits for it (RF-SAU-EXECUCAO-016 C02). */
+    private var summaryDue = false
+
+    private fun summaryAfterSheet() {
+        val u = ui ?: return
+        if (!summaryDue || u.overlay != null) return
+        summaryDue = false
+        if (u.session.allDone) openSummary()
+    }
+
+    fun openMenu() = openSheet { SessionOverlay.Menu }
+    fun close() {
+        edit { it.copy(overlay = null) }
+        summaryAfterSheet()
+    }
 
     fun openHistory() {
         val u = ui ?: return
-        val e = u.session.currentExercise ?: return
+        val e = u.sheetExercise ?: return
         viewModelScope.launch {
             val list = sessions.history(u.session.memberId, e.item.exerciseId).filter { it.sessionId != u.session.id }
-            edit { it.copy(overlay = SessionOverlay.History(list)) }
+            edit { it.copy(overlay = SessionOverlay.History(list), sheetItemId = e.item.id) }
         }
     }
 
     fun fullHistory() {
         val u = ui ?: return
-        val e = u.session.currentExercise ?: return
+        val e = u.sheetExercise ?: return
         close()
         _effects.trySend(SessionEffect.Navigate(MfpRoute.ExerciseHistory(e.item.exerciseId, u.session.memberId)))
     }
@@ -661,11 +697,11 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         apply(then = { if (it.allDone) openSummary() }) { sessions.skip(it, s.current) }
     }
 
-    fun toggleSuperset() = apply(keepFields = true) { sessions.toggleSuperset(it, it.current) }
+    fun toggleSuperset() = onSheet { s, exercise -> sessions.toggleSuperset(s, exercise) }
 
     fun openPicker(swap: Boolean) {
         val u = ui ?: return
-        edit { it.copy(overlay = SessionOverlay.Picker(swap)) }
+        openSheet { SessionOverlay.Picker(swap) }
         if (u.lastUsed == null) viewModelScope.launch {
             val used = sessions.lastUsed(u.session.memberId)
             edit { it.copy(lastUsed = used) }
@@ -678,16 +714,16 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun pick(exercise: Exercise) {
         val u = ui ?: return
         val o = u.overlay as? SessionOverlay.Picker ?: return
-        if (o.swap && u.session.currentExercise != null) apply { forgetTyped(it.exercises[u.session.current].item.id); sessions.swap(it, u.session.current, exercise) }
-        else apply { s -> sessions.addAfter(s, s.current, exercise); sessions.session(s.id) ?: s }
+        val at = u.sheetIndex
+        if (o.swap && at in u.session.exercises.indices) apply { forgetTyped(it.exercises[at].item.id); sessions.swap(it, at, exercise) }
+        else apply { s -> sessions.addAfter(s, at, exercise); sessions.session(s.id) ?: s }
     }
 
-    fun openNote() = edit { u -> u.copy(overlay = SessionOverlay.Note(u.session.currentExercise?.note.orEmpty())) }
+    fun openNote() = openSheet { SessionOverlay.Note(it.sheetExercise?.note.orEmpty()) }
     fun editNote(text: String) = edit { u -> u.copy(overlay = SessionOverlay.Note(text.take(500))) }
     fun saveNote() {
         val o = ui?.overlay as? SessionOverlay.Note ?: return
-        val u = ui ?: return
-        apply(keepFields = true) { sessions.exerciseNote(it, u.session.current, o.text) }
+        onSheet { s, exercise -> sessions.exerciseNote(s, exercise, o.text) }
     }
 
     /** "Concluir treino", the last page and "Concluir com o que foi registrado": the summary, over the session as it is. */
