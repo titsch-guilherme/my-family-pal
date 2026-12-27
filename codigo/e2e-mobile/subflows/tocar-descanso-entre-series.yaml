@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "tocar no descanso entre séries"
+---
+# Na folha das séries. O toque no rótulo não abre o campo: no Android ele tem a unidade na descrição; no iPhone, o mesmo
+# texto do rótulo. O número fica à direita: o toque é no fim dele, para
+# apagar o valor inteiro.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "Descanso entre séries, min"
+          point: "88%,50%"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Descanso entre séries"
+          index: 1
+          point: "99%,50%"
+      - waitForAnimationToEnd

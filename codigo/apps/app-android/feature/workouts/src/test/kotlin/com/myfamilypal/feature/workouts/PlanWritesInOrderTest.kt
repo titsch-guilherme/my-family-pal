@@ -16,8 +16,11 @@ import com.myfamilypal.feature.workouts.domain.Workouts
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.test.Test
@@ -102,6 +105,48 @@ class PlanWritesInOrderTest {
         advanceUntilIdle()
         val second = Workouts.moveBlock(before, 2, 3).map { it.id }
         assertEquals(second to second, ids(world.workout(PULL1)) to ids(shown().day))
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 Mover para cima, a leitura que comecou antes nao traz a ordem antiga (DIV-2292)`() = runTest(main.dispatcher) {
+        val before = opened().day!!.exercises
+        first.complete(true)
+        // The read takes the workouts, then waits for the plan while the exercise moves.
+        val read = CompletableDeferred<Unit>().also { slowRead = it }
+        vm.load()
+        runCurrent()
+        vm.move(before[1].id, up = true)
+        runCurrent()
+        val moved = Workouts.move(before, before[1].id, up = true).map { it.id }
+        assertEquals(moved, ids(shown().day), "the move shows at once")
+
+        val seen = mutableListOf<List<String>>()
+        val watch = launch { vm.state.collect { seen += ids((it as Load.Ready).value.day) } }
+        slowRead = null
+        read.complete(Unit)
+        advanceUntilIdle()
+        watch.cancel()
+        assertEquals(setOf(moved), seen.toSet(), "the old order never comes back")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 Mover duas vezes, a espera pela primeira ordem nao a traz de volta (DIV-2292)`() = runTest(main.dispatcher) {
+        val before = opened().day!!.exercises
+        first.complete(true)
+        vm.move(before[1].id, up = true)
+        runCurrent()
+        // The read that waits for the first order has it, and is answered after the second is saved.
+        val read = CompletableDeferred<Unit>().also { slowRead = it }
+        advanceTimeBy(301)
+        slowRead = null
+        vm.move(before[1].id, up = false)
+        runCurrent()
+        val seen = mutableListOf<List<String>>()
+        val watch = launch { vm.state.collect { seen += ids((it as Load.Ready).value.day) } }
+        read.complete(Unit)
+        advanceUntilIdle()
+        watch.cancel()
+        assertEquals(setOf(before.map { it.id }), seen.toSet())
     }
 
     @Test

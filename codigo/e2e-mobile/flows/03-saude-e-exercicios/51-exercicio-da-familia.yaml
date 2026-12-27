@@ -1,0 +1,173 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004] 51 exercício da família"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Ana tem um dependente, o Leo. Ela busca exercícios pelo nome e por um sinônimo, cria um exercício da família e o usa
+# no próprio treino. Nos treinos do Leo o mesmo exercício aparece na busca, depois dos que começam com o termo, e entra
+# no treino dele. Por fim ela exclui o exercício: a confirmação cita os dois treinos, e ele sai dos dois.
+# Cobre (requisito · caso):
+#   RF-SAU-EXERCICIO-001 · C01 Buscar por nome
+#   RF-SAU-EXERCICIO-003 · C01 Criar
+#   RF-SAU-EXERCICIO-004 · C02 Excluir em uso
+# Fora desta jornada: EXERCICIO-003 C02 (os apps não destacam o campo vazio) e C03 (o mapa muscular do resumo é um
+# desenho, sem texto para conferir).
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Leo"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Busca por nome e por sinônimo ("serrote" é a remada unilateral com halter), só com o que casa (EXERCICIO-001 C01).
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- tapOn: "Buscar por nome"
+- inputText: "remada"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    notVisible: "Supino reto com barra"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Remada .*"
+    timeout: 20000
+- assertNotVisible: "Agachamento livre"
+- tapOn: "remada"
+- eraseText: 20
+- inputText: "serrote"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Escolher Remada unilateral com halter"
+    timeout: 20000
+
+# Cria o exercício da família a partir da busca vazia, com o nome já preenchido (EXERCICIO-003 C01).
+- tapOn: "serrote"
+- eraseText: 20
+- inputText: "Subida com remada renegada"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Nenhum exercício com esse nome"
+    timeout: 20000
+- tapOn: "Criar exercício da família"
+- extendedWaitUntil:
+    visible: "Novo exercício da família"
+    timeout: 20000
+- assertVisible: "Subida com remada renegada"
+- tapOn: "Quadríceps"
+# Nada vem escolhido em "Como registrar" (EXERCICIO-003 C02).
+- tapOn: "Como registrar"
+- waitForAnimationToEnd
+- tapOn: "Carga e repetições"
+- tapOn: "Salvar e adicionar"
+- extendedWaitUntil:
+    visible: "Adicionar 1"
+    timeout: 20000
+- assertVisible: "Da família"
+- tapOn: "Buscar por nome"
+- eraseText: 40
+- inputText: "supino reto com"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Escolher Supino reto com barra"
+    timeout: 20000
+- tapOn: "Escolher Supino reto com barra"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: "2 exercícios · .*"
+    timeout: 30000
+
+# Nos treinos do Leo: o exercício está disponível, com o selo, e vem depois dos que começam com o termo buscado.
+- scrollUntilVisible:
+    element: "Leo"
+    direction: UP
+- tapOn: "Leo"
+- extendedWaitUntil:
+    visible: "Treinos do Leo.*"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+    centerElement: true
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- tapOn: "Buscar por nome"
+- inputText: "remada renegada"
+- waitForAnimationToEnd
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Subida com remada renegada"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    text: "Escolher Subida com remada renegada"
+    below: "Escolher Remada renegada com halteres"
+- assertVisible: "Da família"
+- takeScreenshot: ${PLAT}-e2e-03-51-exercicio-na-biblioteca-do-leo
+- tapOn: "Escolher Subida com remada renegada"
+- tapOn: "remada renegada"
+- eraseText: 30
+- inputText: "supino reto com"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Escolher Supino reto com barra"
+    timeout: 20000
+- tapOn: "Escolher Supino reto com barra"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: "2 exercícios · .*"
+    timeout: 30000
+
+# Excluir em uso: a confirmação diz de quantos treinos ele sai (EXERCICIO-004 C02).
+- runFlow:
+    when:
+      notVisible: "Biblioteca de exercícios"
+    commands:
+      - tapOn: "Voltar"
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "subida com rem"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Subida com remada renegada.*"
+    timeout: 20000
+- tapOn: "Subida com remada renegada.*"
+- extendedWaitUntil:
+    visible: "Exercício da família"
+    timeout: 20000
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Ele sai de 2 treinos\\. As sessões já registradas ficam\\."
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-51-excluir-em-uso
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Exercícios"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Nenhum exercício com esse nome"
+    timeout: 20000
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "1 exercício · .*"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-03-51-treino-sem-o-exercicio

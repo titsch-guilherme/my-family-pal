@@ -1,0 +1,227 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-006][RF-SAU-TREINO-010] 46 plano por dia da semana"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 46 — Plano por dia da semana (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta vazia cria um
+# plano por estrutura e três treinos, muda o plano para os dias da semana com A na segunda, B na quarta e C na sexta e,
+# depois, deixa hoje de folga e o treino B para amanhã às 18:00. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-006 · C01 Montar o plano; C02 Próximo treino; C03 Folga
+#   RF-SAU-TREINO-010 · C08 Trocar o modelo do plano
+#
+# No Gherkin do C02 hoje é terça; aqui vale o dia em que a jornada roda: hoje sem treino e amanhã com o B.
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+
+# O plano por estrutura com o treino A, e mais dois treinos. A faixa da semana mostra a primeira letra do nome.
+- runFlow:
+    file: ../../subflows/plano-criar-plano.yaml
+    env:
+      PLANO: "Minha semana"
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+      NOME: "A costas"
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+- tapOn: "Adicionar treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "flexão de braços"
+      EXERCICIO: "Flexão de braços"
+      NOME: "B peito"
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: UP
+- tapOn: "Adicionar treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "agachamento livre"
+      EXERCICIO: "Agachamento livre"
+      NOME: "C pernas"
+
+# "Por dia da semana" pede um treino, ou folga, para cada dia, já com os três dias do ciclo a partir da segunda
+# (TREINO-010 C08).
+- runFlow: ../../subflows/plano-abrir-semana.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: "Segunda: A costas"
+      - assertVisible: "Terça: B peito"
+      - assertVisible: "Quarta: C pernas"
+      - assertVisible: "Quinta: Folga"
+- runFlow:
+    file: ../../subflows/plano-treino-no-dia.yaml
+    env:
+      DIA: "Terça"
+      TREINO: "Folga"
+- runFlow:
+    file: ../../subflows/plano-treino-no-dia.yaml
+    env:
+      DIA: "Quarta"
+      TREINO: "B peito"
+- runFlow:
+    file: ../../subflows/plano-treino-no-dia.yaml
+    env:
+      DIA: "Sexta"
+      TREINO: "C pernas"
+- takeScreenshot: ${PLAT}-e2e-03-46-treino-de-cada-dia
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Segunda: .*|Horário de Segunda"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por dia da semana.·.3 treinos.*"
+
+# A faixa da semana: A, –, B, –, C, –, – (TREINO-006 C01).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "C"
+          timeout: 10000
+      - assertVisible:
+          text: "A"
+          below: "Seg"
+          leftOf: "Ter"
+      - assertVisible:
+          text: "B"
+          rightOf: "Ter"
+          leftOf: "Qui"
+      - assertVisible:
+          text: "C"
+          rightOf: "Qui"
+          leftOf: "Sáb"
+      - assertVisible:
+          text: "–"
+          rightOf: "A"
+          leftOf: "B"
+      - assertVisible:
+          text: "–"
+          rightOf: "B"
+          leftOf: "C"
+      - assertVisible:
+          text: "–"
+          index: 3
+      - assertNotVisible:
+          text: "–"
+          index: 4
+# No iPhone cada dia da faixa é lido inteiro.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Segunda.·.A costas"
+      - assertVisible: "Terça.·.Folga"
+      - assertVisible: "Quarta.·.B peito"
+      - assertVisible: "Quinta.·.Folga"
+      - assertVisible: "Sexta.·.C pernas"
+      - assertVisible: "Sábado.·.Folga"
+      - assertVisible: "Domingo.·.Folga"
+- takeScreenshot: ${PLAT}-e2e-03-46-faixa-da-semana
+
+# Os três treinos continuam no plano (TREINO-010 C08), e o domingo aparece como folga (TREINO-006 C03).
+- scrollUntilVisible:
+    element: "(.*, )?A costas(, .*)?"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "(.*, )?B peito(, .*)?"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "(.*, )?C pernas(, .*)?"
+    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Domingo"
+          direction: DOWN
+      - assertVisible:
+          text: "Folga"
+          above: "Domingo"
+          below: "Sábado"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Folga, Domingo"
+          direction: DOWN
+
+# De volta à estrutura, a semana vira um ciclo de sete dias; de novo por dia da semana, hoje fica de folga e o B vai para
+# amanhã às 18:00. No domingo, amanhã é a primeira linha da folha: ela vem antes, para a folha só rolar para baixo.
+- scrollUntilVisible:
+    element: "Ações do plano de treino"
+    direction: UP
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: "Por estrutura"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Por estrutura"
+- extendedWaitUntil:
+    notVisible: "Copiar para…"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de 7 dias.·.3 treinos, 4 folgas.*"
+- runFlow: ../../subflows/plano-abrir-semana.yaml
+- evalScript: ${var dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']; var n = new Date().getDay(); output.hoje = dias[n]; output.amanha = dias[(n + 1) % 7]}
+- runFlow:
+    when:
+      true: ${output.hoje != 'Domingo'}
+    commands:
+      - runFlow:
+          file: ../../subflows/plano-treino-no-dia.yaml
+          env:
+            DIA: ${output.hoje}
+            TREINO: "Folga"
+- runFlow:
+    file: ../../subflows/plano-treino-no-dia.yaml
+    env:
+      DIA: ${output.amanha}
+      TREINO: "B peito"
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Horário de ${output.amanha}"
+- inputText: "18:00"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      true: ${output.hoje == 'Domingo'}
+    commands:
+      - runFlow:
+          file: ../../subflows/plano-treino-no-dia.yaml
+          env:
+            DIA: ${output.hoje}
+            TREINO: "Folga"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Horário de .*"
+    timeout: 20000
+
+# "Próximo treino · amanhã 18:00", com o treino B (TREINO-006 C02).
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Próximo treino.·.amanhã 18:00.·.B peito"
+- assertVisible: "Por dia da semana.*próximo: amanhã 18:00"
+- takeScreenshot: ${PLAT}-e2e-03-46-proximo-treino
