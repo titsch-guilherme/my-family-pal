@@ -66,10 +66,11 @@ import com.myfamilypal.core.common.MfpResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.core.testing.FakeSessionProvider
-import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.Reauthentication
+import com.myfamilypal.core.auth.PasswordChange
 import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.feature.family.adapters.inbound.loadFamily
 import com.myfamilypal.feature.family.adapters.inbound.toSnapshot
@@ -203,7 +204,7 @@ class FamilyScreenshotTest(private val v: Variante) {
         /** `logado = false`: who opens the link has no session yet (AceitarConvite · valido, "Entrar com Google e aceitar"). */
         private fun convite(token: String, logado: Boolean = true): (World) -> @Composable () -> Unit = { w ->
             val session = if (logado) w.session else com.myfamilypal.core.testing.FakeSessionProvider(session = null, token = null)
-            val tela: @Composable () -> Unit = { InviteRoute(token, InviteViewModel(w.useCases, session, testConfig)) }
+            val tela: @Composable () -> Unit = { InviteRoute(token, viewModel = InviteViewModel(w.useCases, session, testConfig)) }
             tela
         }
         private fun adicionar(w: World): @Composable () -> Unit = { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
@@ -248,14 +249,21 @@ class FamilyScreenshotTest(private val v: Variante) {
         private fun reautenticar(resposta: PasswordConfirmation? = PasswordConfirmation.Confirmed, comSenha: Boolean = true, comGoogle: Boolean = false): (World) -> @Composable () -> Unit = { w ->
             val conta = FakeSessionProvider(Session("u-guilherme", null, null, email = "guilherme@example.test", hasPassword = comSenha, hasGoogle = comGoogle))
             conta.nextSignIn = w.session.nextSignIn
-            val senhas = object : TestSignIn {
+            val senhas = object : PasswordLogin {
                 override val available = MutableStateFlow(true)
-                override suspend fun signIn(email: String, password: String) = SignInOutcome.Failed
-                override suspend fun confirm(password: String) = resposta ?: awaitCancellation()
+                override suspend fun confirmPassword(password: String) = resposta ?: awaitCancellation()
             }
-            val vm = MemberViewModel(w.useCases, conta, w.data, Reauthentication(conta, senhas))
+            val vm = MemberViewModel(w.useCases, conta, w.data, Reauthentication(conta, senhas), PasswordChange(conta, senhas))
             val tela: @Composable () -> Unit = { MemberRoute("m-guilherme", vm) }
             tela
+        }
+
+        /** PerfilAdulto · proprioComSenha: "Trocar senha" in the own profile of an account with a password. */
+        private fun comSenha(w: World): @Composable () -> Unit {
+            val conta = FakeSessionProvider(Session("u-guilherme", null, null, email = "guilherme@example.test", hasPassword = true))
+            val senhas = object : PasswordLogin { override val available = MutableStateFlow(true) }
+            val vm = MemberViewModel(w.useCases, conta, w.data, passwordChange = PasswordChange(conta, senhas))
+            return { MemberRoute("m-guilherme", vm) }
         }
 
         private fun ComposeContentTestRule.assentar() = repeat(3) {
@@ -350,6 +358,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
             // Seu perfil with a family, as its only admin (PerfilAdulto · proprioUltimoAdmin); "Avatar/Seu perfil".
             Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme"), detalhe = true),
+            Caso(listOf("RF-IDF-SENHA-007"), "perfil-com-senha", ::comSenha, detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), detalhe = true),
             // "Confirme que é você" after the reinforced confirmation (PerfilAdulto · reautenticar*, RF-IDF-AUTH-010 C05 to C08).
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-senha", reautenticar(), pedirSenha(), detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),

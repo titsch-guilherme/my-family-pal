@@ -14,6 +14,11 @@ val mfpNavKeys = SerializersModule {
     polymorphic(NavKey::class) {
         subclass(MfpRoute.Home::class)
         subclass(MfpRoute.Intro::class)
+        subclass(MfpRoute.PasswordCreateAccount::class)
+        subclass(MfpRoute.PasswordConfirmEmail::class)
+        subclass(MfpRoute.PasswordForgot::class)
+        subclass(MfpRoute.PasswordNew::class)
+        subclass(MfpRoute.AccountPassword::class)
         subclass(MfpRoute.AccountBlocked::class)
         subclass(MfpRoute.AccountStart::class)
         subclass(MfpRoute.AccountTerms::class)
@@ -80,6 +85,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.NavigationSettings::class)
         subclass(MfpRoute.Assistant::class)
         subclass(MfpRoute.Invite::class)
+        subclass(MfpRoute.InviteSignIn::class)
     }
 }
 
