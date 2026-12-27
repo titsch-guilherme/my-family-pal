@@ -54,6 +54,8 @@ export function PlansPage() {
   const choose = useCommand(uc.choosePlan);
   const remove = useCommand(uc.deletePlan);
   const seeded = useRef(false);
+  /** The sheet closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const data = plans.data;
 
   useEffect(() => {
@@ -148,7 +150,11 @@ export function PlansPage() {
               onClick={async () => {
                 if (!shown) return;
                 close();
-                await archive.mutateAsync([shown.planId]);
+                try {
+                  await archive.mutateAsync([shown.planId]);
+                } catch {
+                  return notSaved();
+                }
                 snackbar({ text: t.workouts.archived(shown.name) });
                 navigate(back);
               }}
@@ -191,7 +197,11 @@ export function PlansPage() {
                 className="mfp-button mfp-button--primary mfp-button--lg"
                 onClick={async () => {
                   close();
-                  await choose.mutateAsync([member.memberId, shown.planId]);
+                  try {
+                    await choose.mutateAsync([member.memberId, shown.planId]);
+                  } catch {
+                    return notSaved();
+                  }
                   navigate(back);
                 }}
               >
@@ -222,7 +232,7 @@ export function PlansPage() {
               onClick={async () => {
                 if (!shown) return;
                 close();
-                await remove.mutateAsync([shown.planId]);
+                await remove.mutateAsync([shown.planId]).catch(notSaved);
               }}
             >
               {t.common.delete}

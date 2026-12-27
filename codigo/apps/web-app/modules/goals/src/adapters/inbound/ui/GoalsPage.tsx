@@ -79,6 +79,8 @@ export function GoalsPage() {
   const navigate = useNavigate();
   const uc = useGoalsUseCases();
   const snackbar = useSnackbar();
+  /** The confirmation closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [understood, setUnderstood] = useState(false);
   const update = useUpdateGoal();
@@ -131,7 +133,11 @@ export function GoalsPage() {
 
   const setStatus = async (goal: Goal, next: GoalStatus) => {
     close();
-    await update.mutateAsync([goal.goalId, { status: next }]);
+    try {
+      await update.mutateAsync([goal.goalId, { status: next }]);
+    } catch {
+      return notSaved();
+    }
     navigate(statusHref(next));
   };
 
@@ -209,7 +215,7 @@ export function GoalsPage() {
         onArchive={(goal) => void setStatus(goal, 'archived')}
         onDelete={async (goal) => {
           close();
-          await remove.mutateAsync([goal.goalId]);
+          await remove.mutateAsync([goal.goalId]).catch(notSaved);
         }}
       />
       <Dialog

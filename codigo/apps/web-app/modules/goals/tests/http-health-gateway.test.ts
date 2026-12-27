@@ -2,6 +2,7 @@
 // assessments come from QRY-ListBodyAssessments, goals and entries carry UTC instants that the screens show in local
 // time, every command body follows its JSON Schema (contract test, code review of PR 68), and every health call
 // carries the device's time zone in `X-Time-Zone` (DEC-120).
+import { HttpError } from '@mfp/web-networking';
 import { describe, expect, it } from 'vitest';
 import { createHttpHealthGateway } from '../src/adapters/outbound/http-health-gateway.ts';
 import { deviceTimeZone, localToday } from '../src/adapters/outbound/local-date.ts';
@@ -139,6 +140,24 @@ describe('HTTP health gateway follows the health contract', () => {
     expect(keys[0]).toBeTruthy();
     expect(keys[1]).toBe(keys[0]);
     expect(keys[2]).not.toBe(keys[0]);
+  });
+
+  it.each([
+    ['DeleteGoal', 'goal-not-found', (g) => g.deleteGoal('g-9')],
+    ['DeleteProgressEntry', 'entry-not-found', (g) => g.deleteProgressEntry('e-2')],
+    ['DeleteBodyAssessment', 'assessment-not-found', (g) => g.deleteBodyAssessment('a-1')],
+  ] as ReadonlyArray<readonly [string, string, (g: ReturnType<typeof createHttpHealthGateway>) => Promise<unknown>]>)('%s of what the service no longer has is done; another refusal is not (DIV-2180)', async (name, notFound, erase) => {
+    const { http } = recordingHttp(everyAnswer);
+    let code = notFound;
+    const gateway = createHttpHealthGateway({
+      request: async (request) => {
+        if (request.path.endsWith(`/${name}`)) throw new HttpError({ kind: 'http', correlationId: 'c', status: 404, problem: { type: 'about:blank', title: 'x', status: 404, code } });
+        return http.request<never>(request);
+      },
+    });
+    await expect(erase(gateway)).resolves.toBeUndefined();
+    code = 'family-not-found';
+    await expect(erase(gateway)).rejects.toThrow();
   });
 
   it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-120)', async () => {

@@ -156,7 +156,7 @@ describe('RF-SAU-TREINO-010', () => {
     expect((await days()).getAllByRole('listitem')[0]!.textContent).toContain('Folga');
     await waitFor(() => expect(calls).toHaveLength(1));
     calls[0]!.answer(false);
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     await waitFor(async () => expect((await days()).getAllByRole('listitem')[0]!.textContent).toContain('Empurrar 1'));
     expect(cycleOf(fake)).toEqual(before);
   });

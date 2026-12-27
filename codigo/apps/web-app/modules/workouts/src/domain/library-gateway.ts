@@ -80,8 +80,8 @@ export interface LibraryGateway {
   setWorkoutPlan(memberId: string, plan: PlanInput, planId?: string): Promise<void>;
   /** RF-SAU-TREINO-018: active plan, the family's saved plans and the member's free workouts. */
   listWorkoutPlans(memberId: string, call?: Call): Promise<PlansView>;
-  /** RF-SAU-TREINO-017: the cycle position (0-based) or the weekday leaves the active plan; the workout stays. */
-  removeWorkoutFromPlan(planId: string, at: { readonly position: number } | { readonly weekday: Weekday }): Promise<void>;
+  /** RF-SAU-TREINO-017: the cycle position (0-based) or the weekday leaves the active plan; the workout stays. `shown`: the days on screen, which tell a second try from the next day in the same position. */
+  removeWorkoutFromPlan(planId: string, at: { readonly position: number } | { readonly weekday: Weekday }, shown?: ReadonlyArray<unknown>): Promise<void>;
   archiveWorkoutPlan(planId: string): Promise<void>;
   /** The member's own saved plan comes back; someone else's becomes a copy (`copied`). */
   chooseWorkoutPlan(memberId: string, planId: string): Promise<{ readonly planId: string; readonly copied: boolean }>;

@@ -34,6 +34,16 @@ describe('createCreationKeys', () => {
     expect(new Set(sent).size).toBe(3);
   });
 
+  it('gives its own key to the same body over another list', async () => {
+    const { keys } = keysFor();
+    const sent: string[] = [];
+    const take = (shown: string[]) => keys.creating('CreateA', { position: 0 }, async (key) => { sent.push(key); throw new Error('lost'); }, shown).catch(() => undefined);
+    await take(['x', 'y']);
+    await take(['x', 'y']);
+    await take(['y']);
+    expect(sent).toEqual(['key-1', 'key-1', 'key-2']);
+  });
+
   it('forgets the key only after a command that may have changed what was made', async () => {
     const { keys, sent, create } = keysFor();
     await create('CreateA', { name: 'x' }, false);

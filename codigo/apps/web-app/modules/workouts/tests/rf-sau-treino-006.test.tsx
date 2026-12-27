@@ -59,4 +59,35 @@ describe('RF-SAU-TREINO-006', () => {
     expect(Object.keys(fake)).not.toContain('notifications');
     expect(screen.queryByText(/lembrete/i)).toBeNull();
   });
+
+  it('[RF-SAU-TREINO-006] a second tap on "Por estrutura" while the first is on its way asks for the same cycle, and says no failure (DIV-2180)', async () => {
+    const asked: unknown[] = [];
+    let answer = () => {};
+    const fake = await renderWorkouts('/workouts', {
+      edit: (f) => {
+        weekly(f);
+        const library = f.library as { setWorkoutPlan: typeof f.library.setWorkoutPlan };
+        const real = library.setWorkoutPlan;
+        library.setWorkoutPlan = async (memberId, plan, planId) => {
+          asked.push(plan.cycle);
+          if (asked.length === 1) await new Promise<void>((resolve) => (answer = resolve));
+          await real(memberId, plan, planId);
+        };
+      },
+    });
+    for (let tap = 0; tap < 2; tap++) {
+      fireEvent.click(await button('Ações do plano de treino'));
+      const choice = await button(/Por estrutura/);
+      fireEvent.click(choice);
+      // The menu closes with the tap: one more on it does nothing.
+      fireEvent.click(choice);
+    }
+    await waitFor(() => expect(asked).toHaveLength(1));
+    answer();
+    await waitFor(() => expect(asked).toHaveLength(2));
+    expect(asked[1]).toEqual(asked[0]);
+    await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.cycle!.filter((d) => d.workoutId)).toHaveLength(3));
+    expect(await screen.findByText(/Por estrutura · Ciclo de 7 dias/)).toBeTruthy();
+    expect(screen.queryByText('Não foi possível salvar. Tente de novo.')).toBeNull();
+  });
 });
