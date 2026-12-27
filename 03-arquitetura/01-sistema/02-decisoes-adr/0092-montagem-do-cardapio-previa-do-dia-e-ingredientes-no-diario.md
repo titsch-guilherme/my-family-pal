@@ -1,6 +1,6 @@
 ---
 id: ADR-0092
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao (RF-ALI-CARDAPIO-015, -016, -017; RF-ALI-DIARIO-018, -019; RN-ALI-CARDAPIO-019 a -022; RN-ALI-DIARIO-021, -022), ADR-0050, ADR-0017, ADR-0042]
 afeta: [servico-alimentacao, api-agente, codigo/contratos/nutrition, app-android, app-ios, web-app]
 atualizado: 2026-12-27
@@ -15,7 +15,7 @@ atualizado: 2026-12-27
 - O registro do diário guarda só o total do prato. O cardápio guarda a quantidade dos ingredientes flexíveis, mas a consulta não devolve as calorias e os macros de cada um.
 - A receita com ingrediente flexível deixa de mudar a porção (`RN-ALI-CARDAPIO-019`), o que muda o item 2 do ADR-0050.
 
-## Decisão (proposta)
+## Decisão
 
 1. **O cálculo continua num lugar só, o serviço.** Escolher sugestões, porções e flexíveis é da mesma função que gera a semana. Os apps não copiam o algoritmo.
 2. **Prévia do dia sem gravar.** Uma consulta nova, `PreviewMenuDay`, recebe as escolhas do dia e o que já está na semana e devolve, para cada refeição, as sugestões e as quantidades de cada membro, mais a cobertura do dia. Não grava nada e não publica evento. Vai por `POST`, porque leva a lista de escolhas no corpo. Meta de tempo: 300 ms no p95, com o catálogo de receitas em memória.
@@ -50,4 +50,4 @@ atualizado: 2026-12-27
 
 ## Perguntas em aberto
 
-ALI-P-58, ALI-P-59, ALI-P-60 e ALI-P-64.
+Nenhuma: ALI-P-58, ALI-P-59, ALI-P-60 e ALI-P-64 foram decididas em 2026-12-27 (`DEC-2360`).

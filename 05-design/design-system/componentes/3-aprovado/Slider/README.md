@@ -1,14 +1,15 @@
 ---
 id: DS-COMP-SLIDER
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/design-system/componentes/3-aprovado/ProgressBar/README, 01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal (RN-ALI-CARDAPIO-020), 01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar (RN-ALI-DIARIO-022)]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-27
+aprovado_em: 2026-12-27
 ---
 
 # Slider
 
-**Barra de ajuste compacta** para mudar uma quantidade arrastando: a porção de um prato ou os gramas de um ingrediente flexível. Tem a mesma barra de 8 px do [ProgressBar](../../3-aprovado/ProgressBar/README.md), com um pegador. A diferença é o papel: o ProgressBar **mostra** quanto foi feito; o Slider **muda** um valor, por isso usa a cor de ação.
+**Barra de ajuste compacta** para mudar uma quantidade arrastando: a porção de um prato ou os gramas de um ingrediente flexível. Tem a mesma barra de 8 px do [ProgressBar](../ProgressBar/README.md), com um pegador. A diferença é o papel: o ProgressBar **mostra** quanto foi feito; o Slider **muda** um valor, por isso usa a cor de ação.
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes `mfp-slider`, `__head`, `__label`, `__value`, `__number`, `__control`, `__input`, `__mark`, `__hint` em [`../../mfp-components.css`](../../mfp-components.css), seção "Alimentação".
 
@@ -32,7 +33,7 @@ Na receita: 46 g                       290 kcal   de onde partiu e o efeito
 | Ingrediente em g ou mL | 0 a 3 vezes a receita | 5 |
 | Ingrediente em unidades | 0 a 3 vezes a receita | 0,25 |
 
-Não usar para escolher entre poucas opções ([SegmentedControl](../../3-aprovado/SegmentedControl/README.md)) nem para número sem faixa conhecida ([Field](../../3-aprovado/Field/README.md)).
+Não usar para escolher entre poucas opções ([SegmentedControl](../SegmentedControl/README.md)) nem para número sem faixa conhecida ([Field](../Field/README.md)).
 
 ## Estados
 
