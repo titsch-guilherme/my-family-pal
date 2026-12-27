@@ -539,14 +539,20 @@ public final class MfpSnackbarCenter {
     public private(set) var current: MfpSnackbarMessage?
     private var action: (() -> Void)?
     private var timer: Task<Void, Never>?
+    /// What tells VoiceOver about a message; the tests listen here.
+    static var announce: (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
 
     public init() {}
+
+    /// A screen that opens with `message` already in place. Showing the same message when the screen appears tells VoiceOver
+    /// about it and starts its time; nothing is told for a screen that is built and never appears.
+    public init(arriving message: MfpSnackbarMessage?) { current = message }
 
     public func show(_ message: MfpSnackbarMessage, action: (() -> Void)? = nil) {
         timer?.cancel()
         current = message
         self.action = action
-        AccessibilityNotification.Announcement(message.text).post()
+        Self.announce(message.text)
         let sticky = message.actionLabel != nil && (message.error || Self.voiceOverRunning)
         guard !sticky else { return }
         let seconds: Double = message.actionLabel == nil ? 4 : 10
