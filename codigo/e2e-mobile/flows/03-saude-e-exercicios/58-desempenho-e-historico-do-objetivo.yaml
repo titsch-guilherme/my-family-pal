@@ -246,11 +246,11 @@ onFlowComplete:
     visible: "Peso: de 86,0 kg em .* a 79,0 kg em .*; alvo 78(,0)? kg"
     timeout: 20000
 - takeScreenshot: ${PLAT}-e2e-03-58-grafico
-# Nove: a partida, seis semanas, a partida do "Reta final" (conta para os dois objetivos) e o de hoje.
+# Oito: a partida, seis semanas e o de hoje. A partida do "Reta final" repete o último registro e é só dele (RN-SAU-PROGRESSO-008).
 - scrollUntilVisible:
-    element: "Ver os 9 registros"
+    element: "Ver os 8 registros"
     direction: DOWN
-- tapOn: "Ver os 9 registros"
+- tapOn: "Ver os 8 registros"
 - scrollUntilVisible:
     element: ".*nota: Depois da corrida"
     direction: UP
