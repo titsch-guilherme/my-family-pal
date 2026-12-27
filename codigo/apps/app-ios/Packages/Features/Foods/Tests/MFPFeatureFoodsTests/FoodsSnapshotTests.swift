@@ -644,6 +644,41 @@ import UIKit
         try await leitorDaReceita("receitas-ingrediente-nao-encontrado") { await $0.scanned(unknownCode, format: .ean13) }
     }
 
+    // The reader over "Escolha o ingrediente" of a composite food (RF-ALI-ALIMENTO-022).
+
+    private func ingredienteDoComposto(_ id: String, _ prepare: (FoodPickerModel) async throws -> Void = { _ in }) async throws {
+        let m = await FoodsWorld().form()
+        m.edit { $0.basis = .ingredients }
+        m.pickIngredient()
+        try await prepare(try #require(m.picker))
+        try await gravar(id, secao: 3) { FoodFormView(model: m, onBack: {}) }
+    }
+
+    private func leitorDoComposto(_ id: String, _ prepare: @escaping (FoodBarcodeModel) async -> Void = { _ in }) async throws {
+        try await ingredienteDoComposto(id) { p in
+            p.readBarcode()
+            let reader = try #require(p.reader)
+            await reader.load()
+            await prepare(reader)
+        }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-escolher-ingrediente")
+    func alimentosEscolherIngrediente() async throws { try await ingredienteDoComposto("alimentos-escolher-ingrediente") }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente-leitor")
+    func alimentosIngredienteLeitor() async throws { try await leitorDoComposto("alimentos-ingrediente-leitor") }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente-digitar-codigo")
+    func alimentosIngredienteDigitarCodigo() async throws {
+        try await leitorDoComposto("alimentos-ingrediente-digitar-codigo") { $0.typeCode(); $0.setCode(unknownCode) }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente-nao-encontrado")
+    func alimentosIngredienteNaoEncontrado() async throws {
+        try await leitorDoComposto("alimentos-ingrediente-nao-encontrado") { await $0.scanned(unknownCode, format: .ean13) }
+    }
+
     @Test("[RF-ALI-ALIMENTO-010] alimentos-medidas")
     func alimentosMedidas() async throws {
         let m = await FoodsWorld().family(paoDeQueijo)

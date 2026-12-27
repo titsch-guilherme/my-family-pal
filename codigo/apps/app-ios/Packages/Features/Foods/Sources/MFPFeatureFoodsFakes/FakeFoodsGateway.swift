@@ -25,8 +25,6 @@ public struct FakeFoodsState: Sendable {
     public var nextId = 1
     /// How long the diary read waits, for the tests of what the screen does while the day is read again.
     public var diaryDelay: Duration = .zero
-    /// Time a barcode and the food it finds take to answer.
-    public var lookupDelay: Duration = .zero
     /// Time the favorites take to answer.
     public var favoritesDelay: Duration = .zero
 
@@ -138,6 +136,16 @@ public actor FakeFoodsGateway: FoodsGateway {
     public private(set) var diaryReads = 0
     /// Searches by barcode that reached the service, answered or not.
     public private(set) var lookups = 0
+    private var lookupsHeld = false
+    private var heldLookups: [CheckedContinuation<Void, Never>] = []
+    /// The searches by barcode wait for `answerLookups`.
+    public func holdLookups() { lookupsHeld = true }
+    public func answerLookups() {
+        lookupsHeld = false
+        let waiting = heldLookups
+        heldLookups = []
+        waiting.forEach { $0.resume() }
+    }
     private var searchHangs = false
     public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
     /// A search is waiting for the answer that does not come.
@@ -191,7 +199,7 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {
         lookups += 1
-        if state.lookupDelay > .zero { try await Task.sleep(for: state.lookupDelay) }
+        if lookupsHeld { await withCheckedContinuation { heldLookups.append($0) } }
         try check()
         if let f = state.family.first(where: { $0.barcode == barcode }) { return BarcodeLookup(foodId: f.foodId, canCreate: false) }
         if let b = state.base.first(where: { $0.active && $0.barcode == barcode }) { return BarcodeLookup(foodId: b.foodId, canCreate: false) }

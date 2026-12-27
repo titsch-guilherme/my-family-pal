@@ -545,7 +545,8 @@ public final class FoodFormModel: FoodsCommandModel {
     /// The food being edited is not offered as its own ingredient (RN-ALI-ALIMENTO-020).
     public func pickIngredient() {
         guard let c = content else { return }
-        picker = FoodPickerModel(context: c.context, exclude: c.foodId, taken: Set(c.form.ingredients.map(\.foodId)), useCases: useCases) { [weak self] ingredient in
+        picker = FoodPickerModel(context: c.context, exclude: c.foodId, taken: Set(c.form.ingredients.map(\.foodId)), useCases: useCases,
+                                 changes: changes) { [weak self] ingredient in
             if let ingredient { self?.edit { $0.ingredients.append(ingredient) } }
             self?.picker = nil
         }
