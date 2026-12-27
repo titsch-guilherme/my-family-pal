@@ -932,6 +932,573 @@
       "jornada": "18-ingrediente-flexivel"
     },
     {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C01",
+      "titulo": "Ver o impacto enquanto arrasta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C01",
+      "titulo": "Ver o impacto enquanto arrasta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C01",
+      "titulo": "Ver o impacto enquanto arrasta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C02",
+      "titulo": "Trocar de pessoa sem perder o ajuste",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C02",
+      "titulo": "Trocar de pessoa sem perder o ajuste",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C02",
+      "titulo": "Trocar de pessoa sem perder o ajuste",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C03",
+      "titulo": "Ajustar a porção pela barra",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C03",
+      "titulo": "Ajustar a porção pela barra",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C03",
+      "titulo": "Ajustar a porção pela barra",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C04",
+      "titulo": "Digitar o valor",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C04",
+      "titulo": "Digitar o valor",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C04",
+      "titulo": "Digitar o valor",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C05",
+      "titulo": "Pessoa sem meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C05",
+      "titulo": "Pessoa sem meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C05",
+      "titulo": "Pessoa sem meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C06",
+      "titulo": "Voltar ao calculado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C06",
+      "titulo": "Voltar ao calculado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-015",
+      "cenario": "C06",
+      "titulo": "Voltar ao calculado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C01",
+      "titulo": "Começar pelo passo a passo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C01",
+      "titulo": "Começar pelo passo a passo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C01",
+      "titulo": "Começar pelo passo a passo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C02",
+      "titulo": "Gerar direto, sem o passo a passo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C02",
+      "titulo": "Gerar direto, sem o passo a passo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C02",
+      "titulo": "Gerar direto, sem o passo a passo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C03",
+      "titulo": "Escolher as refeições de um dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C03",
+      "titulo": "Escolher as refeições de um dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C03",
+      "titulo": "Escolher as refeições de um dia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C04",
+      "titulo": "Proporções calculadas a cada escolha",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C04",
+      "titulo": "Proporções calculadas a cada escolha",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C04",
+      "titulo": "Proporções calculadas a cada escolha",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C05",
+      "titulo": "Sugestões respeitam as restrições",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C05",
+      "titulo": "Sugestões respeitam as restrições",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C05",
+      "titulo": "Sugestões respeitam as restrições",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C06",
+      "titulo": "Repetir em outros dias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C06",
+      "titulo": "Repetir em outros dias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C06",
+      "titulo": "Repetir em outros dias",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C07",
+      "titulo": "Completar com o app",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C07",
+      "titulo": "Completar com o app",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C07",
+      "titulo": "Completar com o app",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C08",
+      "titulo": "Criar o rascunho",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C08",
+      "titulo": "Criar o rascunho",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C08",
+      "titulo": "Criar o rascunho",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C09",
+      "titulo": "Semana que já tem cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C09",
+      "titulo": "Semana que já tem cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C09",
+      "titulo": "Semana que já tem cardápio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C10",
+      "titulo": "Deixar uma refeição sem planejar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C10",
+      "titulo": "Deixar uma refeição sem planejar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C10",
+      "titulo": "Deixar uma refeição sem planejar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C11",
+      "titulo": "Parar e continuar depois",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C11",
+      "titulo": "Parar e continuar depois",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C11",
+      "titulo": "Parar e continuar depois",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C12",
+      "titulo": "Receita excluída enquanto a montagem estava parada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C12",
+      "titulo": "Receita excluída enquanto a montagem estava parada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C12",
+      "titulo": "Receita excluída enquanto a montagem estava parada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C13",
+      "titulo": "Sem permissão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C13",
+      "titulo": "Sem permissão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C13",
+      "titulo": "Sem permissão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C14",
+      "titulo": "Copiar o jantar de ontem no almoço",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C14",
+      "titulo": "Copiar o jantar de ontem no almoço",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C14",
+      "titulo": "Copiar o jantar de ontem no almoço",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C15",
+      "titulo": "Copiar no primeiro dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C15",
+      "titulo": "Copiar no primeiro dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C15",
+      "titulo": "Copiar no primeiro dia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C16",
+      "titulo": "Copiar o dia inteiro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C16",
+      "titulo": "Copiar o dia inteiro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-016",
+      "cenario": "C16",
+      "titulo": "Copiar o dia inteiro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "cenario": "C01",
+      "titulo": "Receita com flexível fica em 1 porção",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "cenario": "C01",
+      "titulo": "Receita com flexível fica em 1 porção",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "cenario": "C01",
+      "titulo": "Receita com flexível fica em 1 porção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "cenario": "C04",
+      "titulo": "Trocar por uma receita com flexível",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "cenario": "C04",
+      "titulo": "Trocar por uma receita com flexível",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-017",
+      "cenario": "C04",
+      "titulo": "Trocar por uma receita com flexível",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C02",
+      "titulo": "O cardápio fica pronto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C02",
+      "titulo": "O cardápio fica pronto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C02",
+      "titulo": "O cardápio fica pronto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C03",
+      "titulo": "Pronto antes da terceira frase",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C03",
+      "titulo": "Pronto antes da terceira frase",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C03",
+      "titulo": "Pronto antes da terceira frase",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C08",
+      "titulo": "Completar com o app",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C08",
+      "titulo": "Completar com o app",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-018",
+      "cenario": "C08",
+      "titulo": "Completar com o app",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-ALI-ALIMENTO-001",
       "cenario": "C01",
       "titulo": "Busca encontra itens do catálogo base e da família",
@@ -4388,6 +4955,321 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "20-codigo-de-barras-e-medidas"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C01",
+      "titulo": "Receita registrada mostra os ingredientes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C01",
+      "titulo": "Receita registrada mostra os ingredientes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C01",
+      "titulo": "Receita registrada mostra os ingredientes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C02",
+      "titulo": "Abrir a lista inteira",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C02",
+      "titulo": "Abrir a lista inteira",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C02",
+      "titulo": "Abrir a lista inteira",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C03",
+      "titulo": "Alimento composto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C03",
+      "titulo": "Alimento composto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C03",
+      "titulo": "Alimento composto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C05",
+      "titulo": "A receita muda depois",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C05",
+      "titulo": "A receita muda depois",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C05",
+      "titulo": "A receita muda depois",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C07",
+      "titulo": "Copiar e remover o prato",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C07",
+      "titulo": "Copiar e remover o prato",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-018",
+      "cenario": "C07",
+      "titulo": "Copiar e remover o prato",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C01",
+      "titulo": "Comi o planejado, com ajuste",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C01",
+      "titulo": "Comi o planejado, com ajuste",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C01",
+      "titulo": "Comi o planejado, com ajuste",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C02",
+      "titulo": "Registrar uma receita com flexíveis",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C02",
+      "titulo": "Registrar uma receita com flexíveis",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C02",
+      "titulo": "Registrar uma receita com flexíveis",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C03",
+      "titulo": "Mudar a porção depois do ajuste",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C03",
+      "titulo": "Mudar a porção depois do ajuste",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C03",
+      "titulo": "Mudar a porção depois do ajuste",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C04",
+      "titulo": "Não comeu o ingrediente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C04",
+      "titulo": "Não comeu o ingrediente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C04",
+      "titulo": "Não comeu o ingrediente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C06",
+      "titulo": "Alterar depois de registrar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C06",
+      "titulo": "Alterar depois de registrar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C06",
+      "titulo": "Alterar depois de registrar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C08",
+      "titulo": "Registro rápido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C08",
+      "titulo": "Registro rápido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C08",
+      "titulo": "Registro rápido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C09",
+      "titulo": "Tirar um ingrediente que não usei",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C09",
+      "titulo": "Tirar um ingrediente que não usei",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C09",
+      "titulo": "Tirar um ingrediente que não usei",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C10",
+      "titulo": "Mudar a quantidade de um ingrediente não flexível",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C10",
+      "titulo": "Mudar a quantidade de um ingrediente não flexível",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C10",
+      "titulo": "Mudar a quantidade de um ingrediente não flexível",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C11",
+      "titulo": "Tirar um ingrediente do alimento composto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C11",
+      "titulo": "Tirar um ingrediente do alimento composto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C11",
+      "titulo": "Tirar um ingrediente do alimento composto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C12",
+      "titulo": "Pôr de volta ao alterar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C12",
+      "titulo": "Pôr de volta ao alterar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-019",
+      "cenario": "C12",
+      "titulo": "Pôr de volta ao alterar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",

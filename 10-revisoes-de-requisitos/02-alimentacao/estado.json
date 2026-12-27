@@ -9298,6 +9298,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "95362ea76272adc8"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "f969678b6a9a1ba8",
+          "hash_anterior": "95362ea76272adc8",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9305,7 +9319,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "95362ea76272adc8"
+      "hash": "f969678b6a9a1ba8"
     },
     "PQ:ALI-P-59": {
       "tipo": "PQ",
@@ -9319,6 +9333,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "caa3cfd57c2f41fb"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "e183489ac3120298",
+          "hash_anterior": "caa3cfd57c2f41fb",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9326,7 +9354,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "caa3cfd57c2f41fb"
+      "hash": "e183489ac3120298"
     },
     "PQ:ALI-P-60": {
       "tipo": "PQ",
@@ -9340,6 +9368,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3744169ee4590c0e"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "6a205bc62c42fb64",
+          "hash_anterior": "3744169ee4590c0e",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9347,7 +9389,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3744169ee4590c0e"
+      "hash": "6a205bc62c42fb64"
     },
     "PQ:ALI-P-61": {
       "tipo": "PQ",
@@ -9382,6 +9424,20 @@
           "decisao": "aprovado",
           "feedback": "ao passar no dia adicionar uma \"copiar do dia anterior\" para copiar no almoco a refeição que foi feita na janta pr exemplo, no primeiro dia ele pega do cardapio anterior se houver",
           "hash": "60b9e6dbd15004b6"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "c31ddeb05fb21338",
+          "hash_anterior": "60b9e6dbd15004b6",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9389,7 +9445,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "ao passar no dia adicionar uma \"copiar do dia anterior\" para copiar no almoco a refeição que foi feita na janta pr exemplo, no primeiro dia ele pega do cardapio anterior se houver",
-      "hash": "60b9e6dbd15004b6"
+      "hash": "c31ddeb05fb21338"
     },
     "PQ:ALI-P-63": {
       "tipo": "PQ",
@@ -9403,6 +9459,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2976569f79e89afb"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "81b78071f1438c7f",
+          "hash_anterior": "2976569f79e89afb",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9410,7 +9480,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2976569f79e89afb"
+      "hash": "81b78071f1438c7f"
     },
     "PQ:ALI-P-64": {
       "tipo": "PQ",
@@ -9424,6 +9494,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3b5ce5c1b8b56fc9"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "c8bdc1694f75b43b",
+          "hash_anterior": "3b5ce5c1b8b56fc9",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9431,7 +9515,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3b5ce5c1b8b56fc9"
+      "hash": "c8bdc1694f75b43b"
     },
     "PQ:ALI-P-65": {
       "tipo": "PQ",
@@ -9445,6 +9529,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b8411ba6372006d1"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "91245c67254e54af",
+          "hash_anterior": "b8411ba6372006d1",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9452,7 +9550,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b8411ba6372006d1"
+      "hash": "91245c67254e54af"
     },
     "ADR:ADR-0092": {
       "tipo": "ADR",
@@ -9634,6 +9732,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1825b492cca23e67"
+        },
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2360: registra na linha a decisão já aprovada",
+          "divergencias": [
+            "DIV-2360"
+          ],
+          "hash": "d5f2c9cc92ed789f",
+          "hash_anterior": "1825b492cca23e67",
+          "feedback": "correção mecânica (DEC-2360: registra na linha a decisão já aprovada); DIV-2360"
         }
       ],
       "decisao": "aprovado",
@@ -9641,7 +9753,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1825b492cca23e67"
+      "hash": "d5f2c9cc92ed789f"
     },
     "RF:RF-ALI-CARDAPIO-016": {
       "tipo": "RF",
