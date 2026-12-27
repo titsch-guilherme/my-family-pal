@@ -142,9 +142,11 @@ onFlowComplete:
 - assertVisible: "SUPERSET.*"
 - takeScreenshot: ${PLAT}-e2e-03-42-superset-movido
 
-# Fechado e aberto de novo, o treino continua na ordem nova.
-- tapOn: "Visão geral"
-- waitForAnimationToEnd
+# O voltar do Android fecha o treino e mostra a visão geral (DIV-2177). Aberto de novo, ele continua na ordem nova.
+- back
+- extendedWaitUntil:
+    visible: "Adicionar treino|Criar plano de treino"
+    timeout: 20000
 - repeat:
     times: 3
     while:

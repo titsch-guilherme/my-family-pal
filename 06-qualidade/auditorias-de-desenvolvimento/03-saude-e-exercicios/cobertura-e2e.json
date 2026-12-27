@@ -1775,7 +1775,8 @@
       "cenario": "C03",
       "titulo": "Como o tempo é contado (proposta, 2026-12-24)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-002",

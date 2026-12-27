@@ -164,4 +164,14 @@ class MfpNavStateTest {
         nav.navigate(MfpRoute.WorkoutSession(memberId = "m-1"))
         assertEquals(listOf<Any>(MfpRoute.Workouts, MfpRoute.WorkoutSession(memberId = "m-1")), nav.stackOf(Health))
     }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-015) C01 Voltar ao treino do Início não deixa duas execuções do mesmo treino na pilha`() {
+        val nav = app()
+        nav.navigate(MfpRoute.Workouts)
+        nav.navigate(MfpRoute.WorkoutSession(workoutId = "w-1", memberId = "m-1"))
+        nav.select(Home)
+        nav.navigate(MfpRoute.WorkoutSession(workoutId = "w-1"))
+        assertEquals(listOf<Any>(MfpRoute.Workouts, MfpRoute.WorkoutSession(workoutId = "w-1")), nav.stackOf(Health))
+    }
 }
