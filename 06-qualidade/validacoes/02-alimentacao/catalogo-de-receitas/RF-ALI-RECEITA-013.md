@@ -60,14 +60,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Produto encontrado pela câmera | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliReceita013ReaderTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Produto encontrado pela câmera | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita013Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Código digitado | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Código digitado | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/26-ingrediente-pelo-codigo-de-barras.spec.mjs` | dev | E3 | passou |
 | C02 Código digitado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliReceita013ReaderTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Código digitado | and | mockado | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/IngredientBarcodeMockedTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Código não encontrado | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Código não encontrado | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/26-ingrediente-pelo-codigo-de-barras.spec.mjs` | dev | E3 | passou |
 | C03 Código não encontrado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliReceita013ReaderTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Código não encontrado | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita013Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Produto que já está na receita | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Produto que já está na receita | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita013Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C05 Desistir do código | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Desistir do código | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/26-ingrediente-pelo-codigo-de-barras.spec.mjs` | dev | E3 | passou |
 | C05 Desistir do código | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliReceita013ReaderTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C05 Desistir do código | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita013Test.kt` | Local (JVM, Gradle) | E2 | passou |
 
@@ -79,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-26 | `0a44956de` | Local (Vitest) | passou | PR do web do RF-ALI-RECEITA-013 e do RF-ALI-ALIMENTO-022 (branch `claude/project-thread-hh46n3`); módulos `foods` (296 testes) e `recipes` (77) do web-app; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-26 | `03a755026` | Local (JVM, Gradle) | passou | PR do Android do RF-ALI-RECEITA-013 e do RF-ALI-ALIMENTO-022 (branch `claude/project-thread-hh46n3`); suítes de `core:navigation`, `feature:foods`, `feature:recipes` e `app` (mock e dev); a câmera é simulada nos testes |
+| E3 | 2026-12-27 | `da3d306bf` | dev (Playwright, web-app publicado) | passou | Jornada web `26-ingrediente-pelo-codigo-de-barras`, da nuvem contra dev: C02, C03 e C05 |
 
 ## 3. RNF verificados junto
 

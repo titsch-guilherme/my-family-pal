@@ -128,6 +128,27 @@ describe('RF-SAU-EXERCICIO-001', () => {
     });
   });
 
+  for (const [answer, arrived] of [['chegou ao serviço', true], ['não chegou ao serviço', false]] as const) {
+    it(`[RF-SAU-EXERCICIO-001] C05 tentar de novo sem resposta, quando o pedido ${answer}: os exercícios entram uma vez só (DIV-2084)`, async () => {
+      const fake = await renderWorkouts('/workouts/exercises?add=w-legs-1&day=3');
+      const before = fake.state.library.workouts.get('w-legs-1')!.exercises.map((e) => e.exerciseId);
+      const update = fake.library.updateWorkout.bind(fake.library);
+      let lost = 1;
+      fake.library.updateWorkout = async (...a) => {
+        if (lost-- <= 0) return update(...a);
+        if (arrived) await update(...a);
+        throw new Error('no answer');
+      };
+      await search('remada');
+      fireEvent.click(await waitFor(async () => (await results()).getByRole('checkbox', { name: 'Escolher Remada curvada com barra' })));
+      fireEvent.click(await button('Adicionar 1 ao Dia 3'));
+      expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+      fireEvent.click(await button('Adicionar 1 ao Dia 3'));
+      await waitFor(() => expect(screen.queryByRole('button', { name: 'Adicionar 1 ao Dia 3' })).toBeNull());
+      expect(fake.state.library.workouts.get('w-legs-1')!.exercises.map((e) => e.exerciseId)).toEqual([...before, 'barbell-bent-over-row']);
+    });
+  }
+
   it('[RF-SAU-EXERCICIO-001] C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01)', async () => {
     await renderWorkouts('/workouts/exercises?add=w-legs-1&day=3');
     const button = await screen.findByRole('button', { name: 'Filtros' });
