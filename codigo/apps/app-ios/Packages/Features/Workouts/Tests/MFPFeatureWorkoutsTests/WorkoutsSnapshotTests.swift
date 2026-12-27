@@ -83,7 +83,7 @@ import UIKit
 
     /// Sessão do Puxar 1 em andamento há 32:14, no Pullover (exercício 4 de 7), com os três primeiros feitos.
     private func sessaoPullover(_ w: World, member: String = World.g, workout: String = "w-pull1", current: Int = 3,
-                                logFirst: Bool = false, elapsed: TimeInterval = 32 * 60 + 14) async throws -> WorkoutsFlow {
+                                logFirst: Bool = false, lastTimes: Int = 2, elapsed: TimeInterval = 32 * 60 + 14) async throws -> WorkoutsFlow {
         w.clock.advance(-elapsed)
         var s = try await w.start(workout, member: member)
         w.clock.advance(elapsed)
@@ -97,7 +97,7 @@ import UIKit
         }
         s.lastActivityAt = w.clock.now
         // Como o protótipo e o Android: sem a indicação de carga fora do estado `sugestaoCarga` (só as 2 últimas sessões).
-        s.exercises[current].history = Array(s.exercises[current].history.sorted { $0.date > $1.date }.prefix(2))
+        s.exercises[current].history = Array(s.exercises[current].history.sorted { $0.date > $1.date }.prefix(lastTimes))
         await w.store.save(s)
         let f = flow(w, member: member)
         f.session = s
@@ -739,7 +739,8 @@ import UIKit
     @Test("[RF-SAU-EXERCICIO-005] execucao-treino-historico")
     func execucaoHistorico() async throws {
         let w = await World()
-        try await gravarSessao("execucao-treino-historico", w, try await sessaoPullover(w, logFirst: true)) { $0.sheet = .history }
+        // As 6 últimas vezes no gráfico, como o protótipo; com a série 1 feita, não há indicação de carga.
+        try await gravarSessao("execucao-treino-historico", w, try await sessaoPullover(w, logFirst: true, lastTimes: 6)) { $0.sheet = .history }
     }
 
     @Test("[RF-SAU-EXECUCAO-010] execucao-treino-dependente")
