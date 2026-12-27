@@ -83,6 +83,7 @@ internal fun FoodsScreen(
         back = false,
         large = true,
         gap = 16.dp,
+        actions = { ShoppingListButton() },
         fab = if (canEdit && ready?.emptyFamily == false) ({ MfpFab(addLabel, onCreate) }) else null,
     ) {
         SectionNav()

@@ -5138,6 +5138,34 @@
           "hash": "3f98fb9a808545c5",
           "hash_anterior": "315765263285263c",
           "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-2221"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado (RF-ALI-COMPRAS-008), nenhum texto mudou",
+          "divergencias": [
+            "DIV-2231"
+          ],
+          "hash": "7f972eb78e0e66c6",
+          "hash_anterior": "78269fafb8d1a350",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-ALI-COMPRAS-008), nenhum texto mudou); DIV-2231"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado (RF-ALI-COMPRAS-008), nenhum texto mudou",
+          "divergencias": [
+            "DIV-2231"
+          ],
+          "hash": "ee838f7c586c4446",
+          "hash_anterior": "3f98fb9a808545c5",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-ALI-COMPRAS-008), nenhum texto mudou); DIV-2231"
         }
       ],
       "decisao": "aprovado",
@@ -5145,7 +5173,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3f98fb9a808545c5"
+      "hash": "ee838f7c586c4446"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

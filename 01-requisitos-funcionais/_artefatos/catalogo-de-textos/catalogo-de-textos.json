@@ -15752,6 +15752,8 @@
       "pt-BR": "Lista de compras",
       "destinos": [
         "android:menu",
+        "android:foods",
+        "android:recipes",
         "web:menu",
         "web:foods",
         "web:recipes",
