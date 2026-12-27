@@ -317,7 +317,7 @@ public struct LibraryView: View {
             }
         } else if case .addToDay(let position) = model.purpose, !model.selected.isEmpty {
             MfpActionDock {
-                MfpButton(T.exercisesAddCountToDay(model.selected.count, T.workoutsDayN(position + 1)), large: true) {
+                MfpButton(T.exercisesAddCountToDay(model.selected.count, T.workoutsDayN(position + 1)), busy: model.savingWorkout, large: true) {
                     adding { await model.addSelected(to: $0) }
                 }
             }
