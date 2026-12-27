@@ -58,14 +58,20 @@ onFlowComplete:
     timeout: 15000
 
 # Um treino com o supino, sem alvo de carga e sem sessão anterior.
+# Preferências não tem a barra de navegação no iPhone: volta até ela aparecer.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      notVisible: "Saúde"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - waitForAnimationToEnd
 - tapOn: "Saúde"
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "supino reto com barra"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -189,6 +195,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".*Internacional \\(kg, cm, g\\)"
     timeout: 15000
+# Preferências não tem a barra de navegação no iPhone: volta até ela aparecer.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      notVisible: "Saúde"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - waitForAnimationToEnd
 - tapOn: "Saúde"
 - extendedWaitUntil:
     visible: ".*61,2[0-9]? × 12.*"
