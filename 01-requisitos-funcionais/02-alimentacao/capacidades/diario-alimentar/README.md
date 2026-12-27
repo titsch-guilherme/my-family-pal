@@ -42,7 +42,7 @@ Membro adulto (o próprio diário e, pela regra de adultos, o de outro adulto (d
 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | referência Lifesum (detalhe da refeição) | aprovado |
 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | referência Lifesum (itens escolhidos) | aprovado |
 | RF-ALI-DIARIO-018 | Ver no diário os ingredientes de cada prato | pedido do responsável em 2026-12-27 | proposto |
-| RF-ALI-DIARIO-019 | Ajustar os ingredientes flexíveis ao registrar | pedido do responsável em 2026-12-27 | proposto |
+| RF-ALI-DIARIO-019 | Ajustar os ingredientes ao registrar | pedido do responsável em 2026-12-27 | proposto |
 
 ## Backlog
 

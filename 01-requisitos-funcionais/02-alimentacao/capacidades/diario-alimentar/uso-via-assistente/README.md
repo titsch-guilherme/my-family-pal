@@ -17,4 +17,4 @@ As ferramentas, os exemplos de pedido e os cenários que estavam aqui continuam 
 | Requisito | Pelo assistente |
 |---|---|
 | RF-ALI-DIARIO-018 | "O que eu comi no almoço?" responde com o prato e os ingredientes, porque a consulta do diário passa a trazê-los. |
-| RF-ALI-DIARIO-019 | "Comi o almoço do cardápio, mas com 60 g de arroz": a ferramenta de registrar recebe a quantidade de cada ingrediente citado (`log_planned_meal`, `log_food`), e a resposta lista os ingredientes registrados. A barra é só da tela. |
+| RF-ALI-DIARIO-019 | "Comi o almoço do cardápio, mas com 60 g de arroz e sem creme de leite": a ferramenta de registrar recebe a quantidade de cada ingrediente citado (`log_planned_meal`, `log_food`), e a resposta lista os ingredientes registrados. Quantidade zero tira o ingrediente só do registro. A barra é só da tela. |

@@ -18,7 +18,7 @@ atualizado: 2026-12-27
 **Caminho feliz**
 1. O app mostra a semana alvo e as opções (refeições a planejar).
 2. O usuário confirma.
-3. O app monta o cardápio (`RN-ALI-CARDAPIO-004` a `-007`) e o abre em **Rascunho**, com a cobertura por membro e por dia.
+3. O app mostra a cena e as frases enquanto monta o cardápio (`RN-ALI-CARDAPIO-023`, `-004` a `-007`) e o abre em **Rascunho**, com a cobertura por membro e por dia.
 
 **Caminhos alternativos**
 - A1 — no passo 1, a semana já tem cardápio: o app avisa que será substituído e pede confirmação simples (`RF-ALI-CARDAPIO-006`).
@@ -93,6 +93,7 @@ Removido em 2026-12-12 (revisão r02 do módulo 02): o fluxo dependia do assiste
 - A5 — no passo 5, tocar num dia volta a ele.
 - A6 — no passo 5, a semana já tem cardápio: confirmação antes de substituir.
 - A7 — sai no meio: a montagem fica guardada no aparelho e o Cardápio oferece "Continuar" (`RN-ALI-CARDAPIO-022`).
+- A8 — no passo 3, "Copiar de <dia anterior>" traz uma refeição do dia anterior, também de outra refeição (o jantar de ontem no almoço de hoje); no primeiro dia, traz do cardápio da semana anterior, se houver.
 
 **Erros**
 - E1 — sem receitas elegíveis para uma refeição: o app explica e leva a "Nova receita"; dá para seguir com "Não planejar".

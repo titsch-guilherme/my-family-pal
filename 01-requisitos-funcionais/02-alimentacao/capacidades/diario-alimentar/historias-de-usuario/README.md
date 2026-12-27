@@ -670,11 +670,11 @@ Cenário: Copiar e remover o prato
 | C06 Registro de antes da mudança | ali, and, ios, web | — | — | — |
 | C07 Copiar e remover o prato | ali | — | — | and, ios, web |
 
-### RF-ALI-DIARIO-019 — Ajustar os ingredientes flexíveis ao registrar
+### RF-ALI-DIARIO-019 — Ajustar os ingredientes ao registrar
 
-**Como** membro, **quero** ajustar cada ingrediente flexível numa barra na hora de registrar, **para** o diário ter o que comi sem eu ter que editar depois.
+**Como** membro, **quero** ajustar cada ingrediente flexível numa barra e tirar ou mudar qualquer outro ingrediente na hora de registrar, **para** o diário ter o que comi de verdade, mesmo quando faltou algo em casa.
 
-- Origem: pedido do responsável em 2026-12-27: "quando for fazer o log de uma refeição que tem alimentos flexíveis quero fazer o ajuste nas quantidades de cada ingrediente flexível por uma progressbar (com visual compacto) diretamente no log". Regras: `RN-ALI-DIARIO-022`; `RN-ALI-DIARIO-007`, `-021`; `RN-ALI-CARDAPIO-018`; `RN-ALI-RECEITA-014`. Componente: `Slider`. Telas: `Diario` (estados `registrarFlexivel`, `editarFlexivel`), `AdicionarAlimento` (estado `receitaFlexivel`).
+- Origem: pedido do responsável em 2026-12-27: "quando for fazer o log de uma refeição que tem alimentos flexíveis quero fazer o ajuste nas quantidades de cada ingrediente flexível por uma progressbar (com visual compacto) diretamente no log"; e na revisão r33: "eu posso não ter um ingrediente e não ter usado no dia, não deve impactar o cardápio, apenas o log no diário". Regras: `RN-ALI-DIARIO-022`; `RN-ALI-DIARIO-007`, `-021`; `RN-ALI-CARDAPIO-018`; `RN-ALI-RECEITA-014`. Componente: `Slider`. Telas: `Diario` (estados `registrarFlexivel`, `registrarOutros`, `registrarSemIngrediente`, `editarFlexivel`), `AdicionarAlimento` (estado `receitaFlexivel`).
 
 ```gherkin
 Cenário: Comi o planejado, com ajuste
@@ -702,7 +702,7 @@ Cenário: Não comeu o ingrediente
 Cenário: Receita sem flexíveis
   Dado que "Omelete de legumes" não tem ingrediente flexível
   Quando "Guilherme" a registra
-  Então vê só a quantidade em porções, sem barras de ingrediente
+  Então vê a quantidade em porções e "Ingredientes", fechado, sem barras
 
 Cenário: Alterar depois de registrar
   Dado o almoço registrado com 60 g de arroz
@@ -717,6 +717,34 @@ Cenário: O ajuste é só meu
 Cenário: Registro rápido
   Quando "Guilherme" toca em "Comi o planejado" e em "Registrar tudo", sem mexer nas barras
   Então o prato entra com as quantidades do cardápio, em dois toques
+
+Cenário: Tirar um ingrediente que não usei
+  Dado que "Guilherme" fez o almoço sem creme de leite, porque não tinha em casa
+  Quando abre "Outros ingredientes" em "Registrar almoço" e desmarca o creme de leite
+  Então o prato passa de 743 para 643 kcal, antes de registrar
+  E, ao registrar, o diário mostra o prato sem o creme de leite
+  E o cardápio, a receita e a lista de compras continuam com ele
+
+Cenário: Mudar a quantidade de um ingrediente não flexível
+  Dado "Outros ingredientes" aberto, com o leite de coco em 50 mL
+  Quando "Guilherme" digita 100
+  Então o prato passa de 743 para 838 kcal
+  E os outros ingredientes não mudam
+
+Cenário: Tirar um ingrediente do alimento composto
+  Dado o alimento composto "Café com leite", com café coado, leite integral e açúcar
+  Quando "Marina" o registra e desmarca o açúcar
+  Então o diário mostra "Café com leite" com 34 kcal, só com o café e o leite
+  E o alimento composto continua com o açúcar para a próxima vez
+
+Cenário: Pôr de volta ao alterar
+  Dado o almoço registrado sem o creme de leite
+  Quando "Guilherme" toca em "Alterar" e marca o creme de leite de novo
+  Então ele volta com 50 g, a quantidade da receita, e o prato volta a 743 kcal
+
+Cenário: Tirar todos os ingredientes
+  Dado que só falta desmarcar o último ingrediente do prato
+  Então o app não deixa desmarcar e explica que, para não registrar o prato, é só desmarcá-lo
 ```
 
 **Casos de teste**
@@ -731,3 +759,8 @@ Cenário: Registro rápido
 | C06 Alterar depois de registrar | ali | — | and, ios, web | and, ios, web |
 | C07 O ajuste é só meu | ali | — | — | — |
 | C08 Registro rápido | — | — | — | and, ios, web |
+| C09 Tirar um ingrediente que não usei | ali, and, ios, web | — | and, ios, web | and, ios, web |
+| C10 Mudar a quantidade de um ingrediente não flexível | ali, and, ios, web | — | and, ios, web | and, ios, web |
+| C11 Tirar um ingrediente do alimento composto | ali | — | — | and, ios, web |
+| C12 Pôr de volta ao alterar | ali | — | — | and, ios, web |
+| C13 Tirar todos os ingredientes | ali, and, ios, web | — | — | — |

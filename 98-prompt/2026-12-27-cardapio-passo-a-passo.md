@@ -15,3 +15,11 @@ Mensagem do Guilherme no chat do projeto (12:48 UTC):
 > O botão de "gerar cardapio" atual vira um atalho para pular o wizard
 
 Tarefa passada pelo coordenador: uma rodada de requisitos, casos de teste, protótipos e ADR, para o Guilherme aprovar antes de qualquer código. Faixa 2360 a 2379.
+
+Resposta do Guilherme à r33 (13:18 UTC), com o `decisoes.json` exportado (cópia em `10-revisoes-de-requisitos/02-alimentacao/revisoes/2026-12-27-r33/decisoes.json`):
+
+> ALI-P-61: no caso do diário é possivel sim, eu posso não ter um ingrediente e nao ter usado no dia, nao deve impactar o cardapio, apenas o log no diario
+>
+> ALI-P-62: ao passar no dia adicionar uma "copiar do dia anterior" para copiar no almoco a refeição que foi feita na janta pr exemplo, no primeiro dia ele pega do cardapio anterior se houver
+>
+> Tela Cardápio: No "gerando" vamos melhorar a UX usando o mesmo conceito de animação do onboarding, e também vamos fazer uma visão como no "The Sims" que tinha exibia varias frazes do que estava sendo feito para dar a sensação de progresso

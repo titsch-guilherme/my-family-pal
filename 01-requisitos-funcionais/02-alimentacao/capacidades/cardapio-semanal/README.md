@@ -36,6 +36,7 @@ Administrador e membro adulto (geram, ajustam, aprovam (decidido em 2026-12-12, 
 | RF-ALI-CARDAPIO-015 | Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa | pedido do responsável em 2026-12-27 | proposto |
 | RF-ALI-CARDAPIO-016 | Montar o cardápio passo a passo | pedido do responsável em 2026-12-27 | proposto |
 | RF-ALI-CARDAPIO-017 | Mudar os ingredientes flexíveis no lugar da porção | pedido do responsável em 2026-12-27 | proposto |
+| RF-ALI-CARDAPIO-018 | Acompanhar a geração do cardápio | revisão r33, 2026-12-27 | proposto |
 
 ## Backlog
 

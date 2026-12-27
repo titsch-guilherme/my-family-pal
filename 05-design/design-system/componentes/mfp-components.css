@@ -2000,6 +2000,38 @@ a.mfp-month-grid__day:hover { background-image: linear-gradient(var(--mfp-state-
 .mfp-module-scene[data-scene="assistant"] .mfp-module-scene__d2 { x: 92px; y: 151px; width: 18px; height: 18px; rx: 9px; fill: var(--mfp-scene-paper); }
 .mfp-module-scene[data-scene="assistant"] .mfp-module-scene__d3 { x: 121px; y: 151px; width: 18px; height: 18px; rx: 9px; fill: var(--mfp-scene-paper); }
 .mfp-module-scene[data-scene="assistant"] .mfp-module-scene__d4 { x: 150px; y: 151px; width: 18px; height: 18px; rx: 9px; fill: var(--mfp-scene-paper); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__n { x: 34px; y: 48px; width: 252px; height: 184px; rx: 24px; fill: var(--mfp-scene-nogueira); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__d1 { x: 48px; y: 62px; width: 108px; height: 156px; rx: 14px; fill: var(--mfp-scene-paper); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__a { x: 62px; y: 78px; width: 80px; height: 58px; rx: 16px; fill: var(--mfp-scene-salvia); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__c { x: 62px; y: 152px; width: 80px; height: 14px; rx: 7px; fill: var(--mfp-scene-abeto); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__b { x: 62px; y: 180px; width: 50px; height: 14px; rx: 7px; fill: var(--mfp-scene-rose); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__d2 { x: 164px; y: 62px; width: 108px; height: 156px; rx: 14px; fill: var(--mfp-scene-paper); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__d3 { x: 178px; y: 82px; width: 80px; height: 14px; rx: 7px; fill: var(--mfp-scene-salvia-soft); }
+.mfp-module-scene[data-scene="menu-recipes"] .mfp-module-scene__d4 { x: 178px; y: 110px; width: 54px; height: 14px; rx: 7px; fill: var(--mfp-scene-nogueira-soft); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__n { x: 52px; y: 152px; width: 216px; height: 20px; rx: 10px; fill: var(--mfp-scene-nogueira); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__d1 { x: 72px; y: 244px; width: 176px; height: 14px; rx: 7px; fill: var(--mfp-scene-nogueira); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__a { x: 72px; y: 106px; width: 176px; height: 24px; rx: 12px; fill: var(--mfp-scene-salvia); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__c { x: 84px; y: 132px; width: 152px; height: 102px; rx: 30px; fill: var(--mfp-scene-abeto); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__b { x: 145px; y: 80px; width: 30px; height: 30px; rx: 15px; fill: var(--mfp-scene-rose); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__d2 { x: 110px; y: 24px; width: 14px; height: 46px; rx: 7px; fill: var(--mfp-scene-salvia-soft); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__d3 { x: 153px; y: 12px; width: 14px; height: 52px; rx: 7px; fill: var(--mfp-scene-salvia-soft); }
+.mfp-module-scene[data-scene="menu-pot"] .mfp-module-scene__d4 { x: 196px; y: 24px; width: 14px; height: 46px; rx: 7px; fill: var(--mfp-scene-salvia-soft); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__n { x: 92px; y: 136px; width: 136px; height: 112px; rx: 32px; fill: var(--mfp-scene-nogueira); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__d1 { x: 128px; y: 156px; width: 64px; height: 64px; rx: 32px; fill: var(--mfp-scene-paper); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__a { x: 48px; y: 108px; width: 224px; height: 22px; rx: 11px; fill: var(--mfp-scene-salvia); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__c { x: 172px; y: 62px; width: 48px; height: 44px; rx: 14px; fill: var(--mfp-scene-abeto); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__b { x: 108px; y: 54px; width: 54px; height: 54px; rx: 27px; fill: var(--mfp-scene-rose); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__d2 { x: 156px; y: 166px; width: 8px; height: 28px; rx: 4px; fill: var(--mfp-scene-nogueira); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__d3 { x: 128px; y: 42px; width: 16px; height: 18px; rx: 8px; fill: var(--mfp-scene-abeto-soft); }
+.mfp-module-scene[data-scene="menu-scale"] .mfp-module-scene__d4 { x: 188px; y: 46px; width: 16px; height: 18px; rx: 8px; fill: var(--mfp-scene-abeto-soft); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__n { x: 28px; y: 44px; width: 264px; height: 192px; rx: 32px; fill: var(--mfp-scene-nogueira); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__d1 { x: 48px; y: 146px; width: 66px; height: 70px; rx: 18px; fill: var(--mfp-scene-paper); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__a { x: 48px; y: 64px; width: 66px; height: 70px; rx: 18px; fill: var(--mfp-scene-salvia); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__c { x: 127px; y: 64px; width: 66px; height: 70px; rx: 18px; fill: var(--mfp-scene-abeto); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__b { x: 206px; y: 64px; width: 66px; height: 70px; rx: 18px; fill: var(--mfp-scene-rose); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__d2 { x: 127px; y: 146px; width: 66px; height: 70px; rx: 18px; fill: var(--mfp-scene-nogueira-soft); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__d3 { x: 206px; y: 146px; width: 66px; height: 70px; rx: 18px; fill: var(--mfp-scene-salvia-soft); }
+.mfp-module-scene[data-scene="menu-week"] .mfp-module-scene__d4 { x: 148px; y: 22px; width: 24px; height: 40px; rx: 12px; fill: var(--mfp-scene-nogueira); }
 /* ModuleScene:end */
 .mfp-module-scene--still rect { transition: none; }
 @media (prefers-reduced-motion: reduce) { .mfp-module-scene rect { transition: none; } }

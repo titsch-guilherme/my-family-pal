@@ -532,7 +532,7 @@ Cenário: Barra com leitor de tela e teclado
 
 **Como** membro adulto, **quero** escolher as refeições de cada período, dia a dia, com sugestões do app, **para** montar uma semana do nosso jeito enquanto ele calcula as quantidades de cada um.
 
-- Origem: pedido do responsável em 2026-12-27: "gerar o cardápio [...] como um wizard em que com o auxílio do app possa escolher as refeições de cada período, dia a dia, e ele automaticamente calcula as proporções" e "o botão de gerar cardápio atual vira um atalho para pular o wizard". Regras: `RN-ALI-CARDAPIO-021`, `RN-ALI-CARDAPIO-022`; `RN-ALI-CARDAPIO-002`, `-003`, `-006`, `-019`; `RN-ALI-RESTRICAO-004`. Fluxo: `FL-ALI-CARDAPIO-05`. Componente: `StepProgress`. Tela: `Cardapio` (estados `vazio`, `guia`, `montarInicio`, `montarDia`, `montarDiaPronto`, `montarTodas`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar`).
+- Origem: pedido do responsável em 2026-12-27: "gerar o cardápio [...] como um wizard em que com o auxílio do app possa escolher as refeições de cada período, dia a dia, e ele automaticamente calcula as proporções" e "o botão de gerar cardápio atual vira um atalho para pular o wizard". Regras: `RN-ALI-CARDAPIO-021`, `RN-ALI-CARDAPIO-022`; `RN-ALI-CARDAPIO-002`, `-003`, `-006`, `-019`; `RN-ALI-RESTRICAO-004`. Fluxo: `FL-ALI-CARDAPIO-05`. Componente: `StepProgress`. Tela: `Cardapio` (estados `vazio`, `guia`, `montarInicio`, `montarDia`, `montarDiaPronto`, `montarTodas`, `montarRepetir`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarResumo`, `montarSubstituir`, `montarContinuar`).
 
 ```gherkin
 Cenário: Começar pelo passo a passo
@@ -604,6 +604,28 @@ Cenário: Receita excluída enquanto a montagem estava parada
 Cenário: Sem permissão
   Dado que o usuário é dependente com conta vinculada
   Então "Montar passo a passo" não é oferecido
+
+Cenário: Copiar o jantar de ontem no almoço
+  Dado a segunda pronta, com "Omelete de legumes" no jantar, e o almoço de terça aberto
+  Quando "Guilherme" toca em "Copiar de segunda" e escolhe "Omelete de legumes"
+  Então o almoço de terça fica com "Omelete de legumes", com as quantidades calculadas para a terça
+  E o jantar de segunda não muda
+
+Cenário: Copiar no primeiro dia
+  Dado que o domingo, 13, do cardápio da semana anterior tem "Sopa de lentilha" no jantar
+  Quando "Guilherme" toca em "Copiar de domingo, 13" no almoço da segunda, 14, o primeiro dia da montagem
+  Então vê as refeições daquele domingo e pode escolher "Sopa de lentilha"
+
+Cenário: Copiar o dia inteiro
+  Dado a segunda pronta e a terça só com o café da manhã escolhido
+  Quando "Guilherme" toca em "Copiar o dia inteiro"
+  Então o almoço, o lanche da tarde e o jantar de terça ficam iguais aos de segunda
+  E o café da manhã que ele já tinha escolhido não muda
+
+Cenário: Sem dia anterior
+  Dado que não há cardápio na semana anterior
+  Quando "Guilherme" começa a montagem pela segunda
+  Então "Copiar de" não aparece nesse dia, e aparece a partir da terça
 ```
 
 **Casos de teste**
@@ -623,6 +645,10 @@ Cenário: Sem permissão
 | C11 Parar e continuar depois | and, ios, web | — | and, ios, web | and, ios, web |
 | C12 Receita excluída enquanto a montagem estava parada | and, ios, web | — | — | and, ios, web |
 | C13 Sem permissão | ali | — | — | and, ios, web |
+| C14 Copiar o jantar de ontem no almoço | and, ios, web | — | and, ios, web | and, ios, web |
+| C15 Copiar no primeiro dia | and, ios, web | — | and, ios, web | and, ios, web |
+| C16 Copiar o dia inteiro | and, ios, web | — | — | and, ios, web |
+| C17 Sem dia anterior | and, ios, web | — | — | — |
 
 ### RF-ALI-CARDAPIO-017 — Mudar os ingredientes flexíveis no lugar da porção
 
@@ -676,3 +702,62 @@ Cenário: Cardápio de antes da mudança
 | C04 Trocar por uma receita com flexível | ali | — | — | and, ios, web |
 | C05 Porção mudada à mão | ali | — | — | — |
 | C06 Cardápio de antes da mudança | ali | — | — | — |
+
+### RF-ALI-CARDAPIO-018 — Acompanhar a geração do cardápio
+
+**Como** membro adulto, **quero** ver uma animação e frases sobre o que está sendo feito enquanto o cardápio é gerado, **para** a espera ser gostosa e eu sentir que está andando.
+
+- Origem: revisão r33, tela `Cardapio`: "no gerando vamos melhorar a UX usando o mesmo conceito de animação do onboarding, e também vamos fazer uma visão como no The Sims, que exibia várias frases do que estava sendo feito para dar a sensação de progresso". Regras: `RN-ALI-CARDAPIO-023`; `RN-ALI-CARDAPIO-002`. Fluxos: `FL-ALI-CARDAPIO-01`, `FL-ALI-CARDAPIO-05`. Componentes: `ModuleScene`, `ProgressBar`. Tela: `Cardapio` (estados `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`).
+
+```gherkin
+Cenário: Cena e frases enquanto gera
+  Quando "Guilherme" toca em "Gerar"
+  Então vê a cena animada com a frase "Abrindo o caderno de receitas"
+  E a cada 1,6 segundo a frase muda, a cena se rearruma e a barra avança
+  E nenhuma frase se repete antes de todas aparecerem
+
+Cenário: O cardápio fica pronto
+  Dado que já apareceram três frases
+  Quando o serviço devolve o cardápio
+  Então a barra se completa e o cardápio abre em Rascunho
+
+Cenário: Pronto antes da terceira frase
+  Dado que o serviço devolveu o cardápio em menos de 1 segundo
+  Então a tela continua até a terceira frase e oferece "Ver agora"
+  E "Ver agora" abre o cardápio na hora
+
+Cenário: Demora maior que o normal
+  Dado que a geração passou de 15 segundos
+  Então a frase vira "Está demorando mais que o normal. Ainda estamos montando."
+
+Cenário: Falha ao gerar
+  Quando a geração falha
+  Então a animação para, o app mostra a mensagem com "Tentar de novo"
+  E o cardápio que existia na semana continua como estava
+
+Cenário: Movimento reduzido
+  Dado que o aparelho está com o movimento reduzido
+  Então a cena aparece parada, as frases trocam sem animação e não há tempo mínimo
+
+Cenário: Leitor de tela
+  Dado que o leitor de tela está ligado
+  Então ele diz "Gerando o cardápio" uma vez e "Cardápio pronto" no fim, sem ler cada frase
+
+Cenário: Completar com o app
+  Dado a montagem passo a passo com dias sem escolha
+  Quando "Guilherme" toca em "Completar com o app"
+  Então vê a mesma cena e as mesmas frases até o resumo da semana abrir
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cena e frases enquanto gera | and, ios, web | — | and, ios, web | — |
+| C02 O cardápio fica pronto | and, ios, web | — | — | and, ios, web |
+| C03 Pronto antes da terceira frase | and, ios, web | — | — | and, ios, web |
+| C04 Demora maior que o normal | and, ios, web | — | and, ios, web | — |
+| C05 Falha ao gerar | and, ios, web | — | — | — |
+| C06 Movimento reduzido | and, ios, web | — | and, ios, web | — |
+| C07 Leitor de tela | and, ios, web | — | — | — |
+| C08 Completar com o app | and, ios, web | — | — | and, ios, web |

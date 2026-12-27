@@ -89,7 +89,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-016 Detalhe da refeição | Diario `refeicao` |
 | RF-ALI-DIARIO-017 Vários itens | AdicionarAlimento `escolhidos`, `descartar` |
 | RF-ALI-DIARIO-018 Ingredientes no diário | Diario `hoje`, `ingredientes`, `ingredientesAbertos` |
-| RF-ALI-DIARIO-019 Ajustar os flexíveis ao registrar | Diario `registrarFlexivel`, `editarFlexivel`; AdicionarAlimento `receitaFlexivel` |
+| RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar | Diario `registrarFlexivel`, `registrarOutros`, `registrarSemIngrediente`, `ingredientesSemUm`, `editarFlexivel`; AdicionarAlimento `receita`, `receitaFlexivel` |
 | RF-ALI-ALIMENTO-001 a -016 | Alimentos (todos os estados); AdicionarAlimento `resultados`, `detalhe`, `liquido`, `naoEncontrado` |
 | RF-ALI-RECEITA-001 a -009 | Receitas (todos os estados) |
 | RF-ALI-RECEITA-012 Ingrediente flexível | Receitas `ingrediente`, `ingredienteFlexivel`, `detalheFlexivel` |
@@ -97,8 +97,9 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-CARDAPIO-001 a -012 | Cardapio (todos os estados) |
 | RF-ALI-CARDAPIO-014 Ajuste dos ingredientes flexíveis | Cardapio `semanaFlexivel`, `refeicaoFlexivel`, `hojeFlexivel` |
 | RF-ALI-CARDAPIO-015 Ajustar pela barra, com o impacto no dia | Cardapio `refeicao`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita` |
-| RF-ALI-CARDAPIO-016 Montar passo a passo | Cardapio `vazio`, `guia`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar` |
+| RF-ALI-CARDAPIO-016 Montar passo a passo | Cardapio `vazio`, `guia`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar` |
 | RF-ALI-CARDAPIO-017 Flexíveis no lugar da porção | Cardapio `semanaFlexivel`, `hojeFlexivel` |
+| RF-ALI-CARDAPIO-018 Acompanhar a geração | Cardapio `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `montarCompletando` |
 | RF-ALI-COMPRAS-001 a -007 | ListaDeCompras (todos os estados); Cardapio `semana`, `aprovado` (`-001`, `-002`) |
 | RF-ALI-COMPRAS-008 | Diario, Cardapio, Receitas e Alimentos (estados com o seletor de seção); ListaDeCompras `lista` |
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |

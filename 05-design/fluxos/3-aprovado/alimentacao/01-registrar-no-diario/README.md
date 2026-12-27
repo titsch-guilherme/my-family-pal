@@ -23,6 +23,7 @@ Alimentação (seletor de seção: Diário | Cardápio | Receitas | Alimentos; a
    [Diario `hoje`] resumo do dia (consumido, restante, meta, macros) + 5 refeições com faixa e situação
      ├─ refeição vazia com cardápio ──▶ "Comi o planejado" ──▶ folha [`registrarPlanejado`] ──▶ [`comiPlanejado`] Snackbar com Desfazer
      │        └─ prato com ingrediente flexível ──▶ [`registrarFlexivel`] uma barra para cada um ──▶ [`ingredientes`] prato com os ingredientes
+     │                 └─ faltou um ingrediente ──▶ "Outros ingredientes" [`registrarOutros`] ──▶ desmarcar [`registrarSemIngrediente`] ──▶ [`ingredientesSemUm`]
      ├─ toca no cabeçalho da refeição ──▶ [`refeicao`] total, faixa, distribuição, itens e nutrientes
      ├─ toca num item ──▶ [`itemAcoes`] ──▶ Alterar [`editar`] ou, com flexíveis, [`editarFlexivel`] | Remover [`removido`] (Desfazer)
      ├─ "Copiar de outro dia" ──▶ [`copiarRefeicao`] ──▶ [`copiado`]

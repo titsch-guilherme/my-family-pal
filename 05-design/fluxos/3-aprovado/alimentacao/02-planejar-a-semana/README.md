@@ -14,8 +14,8 @@ aprovado_em: 2026-12-12
 | | |
 |---|---|
 | Módulo | Alimentação (cardápio e receitas) |
-| Telas | [Cardapio](../../../../telas/3-aprovado/alimentacao/Cardapio/README.md) (`semana`, `vazio`, `montarInicio`, `montarDia`, `montarTodas`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`), [Receitas](../../../../telas/3-aprovado/alimentacao/Receitas/README.md) (`lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida`) |
-| Requisitos | FL-ALI-CARDAPIO-01 a FL-ALI-CARDAPIO-05, FL-ALI-RECEITA-01 a FL-ALI-RECEITA-03; RF-ALI-CARDAPIO-001 a -017; RF-ALI-RECEITA-001 a -009; RF-ALI-RESTRICAO-004, -005; RF-ALI-MACRO-007 |
+| Telas | [Cardapio](../../../../telas/3-aprovado/alimentacao/Cardapio/README.md) (`semana`, `vazio`, `montarInicio`, `montarDia`, `montarTodas`, `montarCopiar`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`), [Receitas](../../../../telas/3-aprovado/alimentacao/Receitas/README.md) (`lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida`) |
+| Requisitos | FL-ALI-CARDAPIO-01 a FL-ALI-CARDAPIO-05, FL-ALI-RECEITA-01 a FL-ALI-RECEITA-03; RF-ALI-CARDAPIO-001 a -018; RF-ALI-RECEITA-001 a -009; RF-ALI-RESTRICAO-004, -005; RF-ALI-MACRO-007 |
 
 ```
 Alimentação > Cardápio (abre aqui)   ‹ semana ›
@@ -28,8 +28,9 @@ Alimentação > Cardápio (abre aqui)   ‹ semana ›
             │                 └─ montagem parada ──▶ [`montarContinuar`] Continuar | Descartar
             ├─ Montar passo a passo ──▶ [`montarInicio`] ──▶ [`montarDia`] segunda a domingo ──▶ [`montarResumo`] ──▶ "Criar cardápio" ──▶ [`rascunho`]
             │                 │              ├─ Ver todas ──▶ [`montarTodas`]              └─ já tem cardápio ──▶ [`montarSubstituir`]
+            │                 │              ├─ Copiar do dia anterior ──▶ [`montarCopiar`]
             │                 │              └─ Repetir em outros dias ──▶ [`montarRepetir`]
-            │                 └─ em qualquer dia, "Completar com o app" ──▶ [`montarResumo`]
+            │                 └─ em qualquer dia, "Completar com o app" ──▶ [`montarCompletando`] ──▶ [`montarResumo`]
             ▼ Gerar cardápio
        [`gerar`] lanche da noite, substituir rascunho
             ▼

@@ -21,3 +21,4 @@ As ferramentas do cardápio já existem no catálogo do módulo 04, geradas dos 
 | RF-ALI-CARDAPIO-015 | "Aumenta o arroz da Marina no almoço de sábado para 80 g": a ferramenta de ajustar refeição (`update_menu_meal`) recebe a quantidade do ingrediente e a resposta diz como ficaram as calorias do dia dela. A barra é só da tela. |
 | RF-ALI-CARDAPIO-016 | O passo a passo é só da tela: a conversa já é um passo a passo. "Quero panqueca na segunda e o resto você escolhe" usa a ferramenta de gerar (`generate_weekly_menu`) com as escolhas da pessoa, e o app completa o resto. |
 | RF-ALI-CARDAPIO-017 | Nada a pedir: a regra vale para todo cardápio gerado, também pelo assistente. |
+| RF-ALI-CARDAPIO-018 | Nada a pedir: a animação é só da tela. A conversa segue com o andamento que o assistente já mostra. |
