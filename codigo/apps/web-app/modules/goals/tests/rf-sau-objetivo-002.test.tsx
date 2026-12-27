@@ -97,4 +97,67 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(await screen.findByRole('heading', { name: 'Novo objetivo' })).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+
+  /** The weight recorded a moment ago, which the read of the history on its way brings and the one on screen lacks. */
+  const weightOnItsWay = async (target: string) => {
+    let arrive = () => {};
+    const arrived = new Promise<void>((resolve) => (arrive = resolve));
+    const { state } = await renderGoals('/goals/new?measure=body-weight', {
+      edit: (s) => {
+        s.viewerMemberId = MARINA;
+        s.entries.push({ entryId: 'e-now', memberId: MARINA, measureId: 'body-weight', performanceName: null, value: 86, unit: 'kg', date: s.today, source: 'manual', createdBy: MARINA, createdAt: `${s.today}T10:00:00Z`, editedAt: null });
+      },
+      gateway: (real) => ({ getProgressHistory: async (query) => (await arrived, real.getProgressHistory(query)) }),
+    });
+    await screen.findByLabelText('Alvo');
+    type('Alvo', target);
+    expect((screen.getByLabelText('Valor de partida') as HTMLInputElement).value).toBe('');
+    await click('Criar objetivo');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(state.goals.some((g) => g.memberId === MARINA)).toBe(false);
+    arrive();
+    return state;
+  };
+
+  it('[RF-SAU-OBJETIVO-002] C01 "Criar objetivo" antes de o último peso chegar espera por ele e cria (DIV-2085)', async () => {
+    const state = await weightOnItsWay('78');
+    expect(await screen.findByText('Objetivo criado: Chegar a 78 kg.')).toBeTruthy();
+    expect(state.goals.filter((g) => g.memberId === MARINA)).toHaveLength(1);
+    expect(state.entries.filter((e) => e.memberId === MARINA).map((e) => e.value)).toEqual([86]);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C04 o último peso que chega depois do toque é igual ao alvo: recusa e explica (DIV-2085)', async () => {
+    const state = await weightOnItsWay('86');
+    expect(await screen.findByText('O alvo precisa ser diferente do valor de partida.')).toBeTruthy();
+    expect(state.goals.some((g) => g.memberId === MARINA)).toBe(false);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] o serviço não responde: avisa, e o que foi digitado fica (DIV-2085)', async () => {
+    let fails = true;
+    const { state } = await renderGoals('/goals/new', {
+      edit: (s) => (s.viewerMemberId = MARINA),
+      gateway: (real) => ({ createGoal: async (goal) => (fails ? Promise.reject(new Error('network')) : real.createGoal(goal)) }),
+    });
+    await click('Continuar');
+    type('Valor de partida', '86');
+    type('Alvo', '78');
+    await click('Criar objetivo');
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect((screen.getByLabelText('Alvo') as HTMLInputElement).value).toBe('78');
+    fails = false;
+    await click('Criar objetivo');
+    await waitFor(() => expect(state.goals.filter((g) => g.memberId === MARINA)).toHaveLength(1));
+  });
+
+  it('[RF-SAU-OBJETIVO-002] sem valor de partida nem alvo, diz o que falta em vez de não fazer nada (DIV-2085)', async () => {
+    const { state } = await renderGoals('/goals/new?measure=body-weight', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await screen.findByLabelText('Alvo');
+    await click('Criar objetivo');
+    await waitFor(() => expect(screen.getAllByText('Informe um valor maior que 0.')).toHaveLength(2));
+    type('Alvo', '78');
+    type('Valor de partida', '86');
+    expect(screen.queryByText('Informe um valor maior que 0.')).toBeNull();
+    await click('Criar objetivo');
+    await waitFor(() => expect(state.goals.filter((g) => g.memberId === MARINA)).toHaveLength(1));
+  });
 });

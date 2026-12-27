@@ -20,7 +20,7 @@ object SessionPause {
         (Duration.between(s.startedAt, at).toMillis() - pausedMillis(s, at)).coerceAtLeast(0)
 
     fun pause(s: WorkoutSession, now: Instant): WorkoutSession =
-        if (s.pausedAt != null) s else s.copy(pausedAt = now, rest = s.rest?.let { hold(it, withWorkout = true, now) }, lastActivityAt = now)
+        if (s.pausedAt != null) s else s.copy(pausedAt = now, rest = s.rest?.let { hold(it, withWorkout = true, now) }, timer = s.timer?.let { SetTimers.hold(it, withWorkout = true, now) }, lastActivityAt = now)
 
     /** Resumes the workout; a rest the person had paused by itself stays paused. */
     fun resume(s: WorkoutSession, now: Instant): WorkoutSession {
@@ -29,6 +29,7 @@ object SessionPause {
             pausedMillis = pausedMillis(s, now),
             pausedAt = null,
             rest = s.rest?.let { if (it.paused?.withWorkout == true) release(it, now) else it },
+            timer = s.timer?.let { if (it.paused?.withWorkout == true) SetTimers.release(it, now) else it },
             lastActivityAt = now,
         )
     }

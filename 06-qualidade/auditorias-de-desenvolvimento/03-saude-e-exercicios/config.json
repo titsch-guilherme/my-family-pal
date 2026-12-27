@@ -363,6 +363,30 @@
       "decisao": "DEC-656",
       "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
       "motivo": "O menu do exercício no iPhone ainda não tem a linha \"Som do fim do descanso\", que entra com o PR do som (DEC-653); as capturas do menu voltam a ser cobradas nele."
+    },
+    {
+      "rf": "RF-SAU-TREINO-012",
+      "componentes": [
+        "app-android"
+      ],
+      "verificacoes": [
+        "base"
+      ],
+      "decisao": "DEC-2290",
+      "gatilho": "PR 908",
+      "motivo": "O PR 908 revalida este registro nos quatro componentes. Os testes do Android passam no PR 886; revalidar só o Android nele não fecha o registro, porque a DEC-933 cobra também o iPhone, que muda no PR 908."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-008",
+      "componentes": [
+        "app-android"
+      ],
+      "verificacoes": [
+        "base"
+      ],
+      "decisao": "DEC-2290",
+      "gatilho": "PR 908",
+      "motivo": "O PR 908 revalida este registro nos quatro componentes e traz o C06 do iPhone. Os testes do Android passam no PR 886; revalidar só o Android nele não fecha o registro, porque a DEC-933 cobra também o iPhone."
     }
   ],
   "contrato": "health",

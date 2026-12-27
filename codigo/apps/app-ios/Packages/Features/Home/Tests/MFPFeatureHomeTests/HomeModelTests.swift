@@ -94,6 +94,55 @@ import Testing
         #expect(m.steps.value??.map(\.step) == [.addMembers, .firstWorkout])
     }
 
+    /// Answers with the family of the moment, and holds the first read until told to go on.
+    private actor Families: HomeGateway {
+        let inner = FakeHomeGateway()
+        var name = "Antes"
+        var held: CheckedContinuation<Void, Never>?
+        var holdNext = false
+        func hold() { holdNext = true }
+        func change(to other: String) { name = other }
+        func release() { held?.resume(); held = nil }
+        var waiting: Bool { held != nil }
+        func myContext() async throws -> HomeContext {
+            let c = HomeContext(displayName: name, familyId: "F-SILVA", memberId: "M-GUILHERME", isAdmin: true)
+            if holdNext { holdNext = false; await withCheckedContinuation { held = $0 } }
+            return c
+        }
+        func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? { try await inner.weekMenu(familyId: familyId, weekStart: weekStart) }
+        func failedInvites(familyId: String) async throws -> [FailedInvite] { try await inner.failedInvites(familyId: familyId) }
+        func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? { try await inner.workoutPlan(familyId: familyId, memberId: memberId) }
+        func otherMembers(familyId: String, memberId: String) async throws -> Int { try await inner.otherMembers(familyId: familyId, memberId: memberId) }
+        func recipes(familyId: String) async throws -> Int { try await inner.recipes(familyId: familyId) }
+        func ownWorkouts(familyId: String, memberId: String) async throws -> Int { try await inner.ownWorkouts(familyId: familyId, memberId: memberId) }
+        func ownConversations() async throws -> Int? { try await inner.ownConversations() }
+    }
+
+    @Test("(DIV-2100, DIV-2101) outra pessoa ou outra família: o Início esquece o que mostrava e lê de novo ao abrir")
+    func resetForgetsAndReadsAgain() async {
+        let gateway = Families()
+        let m = await model(gateway: gateway)
+        #expect(m.context.value?.displayName == "Antes")
+        await gateway.change(to: "Depois")
+        m.reset()
+        #expect(!m.context.isReady && !m.notices.isReady && !m.meal.isReady && !m.workout.isReady && !m.steps.isReady && m.savedAt == nil)
+        await m.start(HomeLaunched())
+        #expect(m.context.value?.displayName == "Depois")
+    }
+
+    @Test("(DIV-2100, DIV-2101) a leitura que começou antes da troca não volta a mostrar a pessoa ou a família anterior")
+    func readUnderWayIsThrownAway() async {
+        let gateway = Families()
+        await gateway.hold()
+        let m = HomeModel(gateway: gateway, preferences: MemberPreferencesStore(), clock: { FakeHomeGateway.timeOf(nil) })
+        let old = Task { await m.start(HomeLaunched()) }
+        while await !gateway.waiting { await Task.yield() }
+        m.reset()
+        await gateway.release()
+        await old.value
+        #expect(!m.context.isReady && m.savedAt == nil)
+    }
+
     @Test("[RF-INI-RESUMO-001] enquanto o contexto carrega, a saudação usa o nome da sessão")
     func loadingUsesSessionName() async {
         let m = HomeModel(gateway: FakeHomeGateway(state: "carregando"), preferences: MemberPreferencesStore(),
