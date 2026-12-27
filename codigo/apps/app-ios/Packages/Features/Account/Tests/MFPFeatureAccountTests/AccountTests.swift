@@ -34,6 +34,8 @@ private struct Transport: HTTPTransport {
 private struct NoNavigator: Navigator { func go(to route: Route) {} }
 
 @MainActor @Suite struct AccountTests {
+    init() { A.portuguese = true }
+
     let noFamily = AccountContext(userId: "u-1", displayName: "Casey Lima", familyName: nil)
 
     private func start(_ context: AccountContext?) async -> Route? {
