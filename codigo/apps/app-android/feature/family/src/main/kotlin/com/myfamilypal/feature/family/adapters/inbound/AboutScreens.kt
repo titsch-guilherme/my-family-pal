@@ -221,7 +221,7 @@ private val FAQ_TEXTS: Map<FaqTopic, Pair<List<Int>, List<Int>>> = mapOf(
     FaqTopic.Assistant to (listOf(R.string.about_faq_assistant_questions_item1, R.string.about_faq_assistant_questions_item2) to
         listOf(R.string.about_faq_assistant_answers_item1, R.string.about_faq_assistant_answers_item2)),
     FaqTopic.Account to (listOf(R.string.about_faq_account_questions_item1, R.string.about_faq_account_questions_item2) to
-        listOf(R.string.about_faq_account_answers_item1, R.string.about_faq_account_answers_item2)),
+        listOf(R.string.about_faq_account_answers_with_password_item1, R.string.about_faq_account_answers_with_password_item2)),
 )
 
 private val TOPIC_NAMES = mapOf(

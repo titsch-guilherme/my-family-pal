@@ -115,6 +115,16 @@ onFlowComplete:
     element: "Gerar cardápio"
     direction: DOWN
     timeout: 30000
+# No iPhone o botão pode parar atrás da barra das abas, e o toque caía na aba Saúde (2026-12-27): leva-o ao meio da tela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          timeout: 30000
+          centerElement: true
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"

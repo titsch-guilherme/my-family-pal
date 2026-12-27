@@ -125,6 +125,17 @@ interface VersionedReply { val versions: List<AggregateVersion> }
 @Serializable data class AcceptInviteBody(val inviteToken: String, val leaveCurrentFamily: Boolean? = null)
 @Serializable data class AcceptInviteResult(val familyId: String, val memberId: String)
 @Serializable data class RegisterUserAccountBody(val termsVersion: String)
+/** E-mail and password account (ADR-0071). The generated `toString` would print the password: never in a log. */
+@Serializable data class SignUpWithPasswordBody(val email: String, val password: String, val displayName: String, val locale: String) {
+    override fun toString() = "SignUpWithPasswordBody"
+}
+@Serializable data class EmailBody(val email: String)
+@Serializable data class ConfirmPasswordResetBody(val email: String, val code: String, val password: String) {
+    override fun toString() = "ConfirmPasswordResetBody"
+}
+@Serializable data class ChangePasswordBody(val currentPassword: String, val newPassword: String) {
+    override fun toString() = "ChangePasswordBody"
+}
 @Serializable class EmptyBody
 
 /** Command response without a result of interest: the aggregate and the versions it wrote (ADR-0078). */
@@ -159,4 +170,11 @@ object FamilyContracts {
     val acceptInvite = c("AcceptInvite")
     val registerUserAccount = c("RegisterUserAccount")
     val deleteUserAccount = c("DeleteUserAccount")
+    val signUpWithPassword = c("SignUpWithPassword")
+    val resendSignUpCode = c("ResendSignUpCode")
+    val requestPasswordCode = c("RequestPasswordCode")
+    val confirmPasswordReset = c("ConfirmPasswordReset")
+
+    /** With the session: "Trocar senha". */
+    val changePassword = c("ChangePassword")
 }

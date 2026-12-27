@@ -91,13 +91,6 @@ internal object RecipesFormat {
         return if (m == 0) res.getString(R.string.recipes_hours, h.toString()) else res.getString(R.string.recipes_hours_minutes, h.toString(), m.toString())
     }
 
-    private fun plural(name: String): String = when {
-        !pt() -> if (name.endsWith("s")) name else "${name}s"
-        Regex("[aeiouáéíóú]$", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "${name}s"
-        Regex("[rsz]$", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "${name}es"
-        else -> name
-    }
-
     /** Name of a measure in a line: "xícara", "colheres de sopa"; universal ones by their catalog name. */
     fun measureLabel(res: Resources, measureName: String?, quantity: Double): String {
         if (measureName.isNullOrEmpty()) return ""
@@ -109,10 +102,10 @@ internal object RecipesFormat {
         val universal = NutritionNames.universalMeasures.firstOrNull { it.id == measureName }
         val kind = NutritionNames.measureKinds.firstOrNull { it.id == measureName }
         val name = universal?.let { lower(it.name(locale())) } ?: kind?.let { lower(it.name(locale())) } ?: measureName
-        if (quantity < 2) return name
-        // "colher de sopa" -> "colheres de sopa": the first word takes the plural.
-        val words = name.split(' ')
-        return (listOf(plural(words.first())) + words.drop(1)).joinToString(" ")
+        // The language decides where the plural starts: 2 in pt-BR, anything but 1 in en-US (DIV-215).
+        val one = if (pt()) quantity < 2 else quantity == 1.0
+        val known = NutritionNames.universalMeasures.any { lower(it.name(locale())) == lower(name) } || NutritionNames.measureKinds.any { lower(it.name(locale())) == lower(name) }
+        return if (one || !(known || MeasurePlural.applies(name, pt()))) name else MeasurePlural.of(name, pt())
     }
 
     /** "500 g", "1 xícara · 185 g"; "17,6 oz" in the US units. */

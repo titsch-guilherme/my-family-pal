@@ -44,20 +44,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Bloqueio temporário | infra |  |  |  |  |  |
 | C01 Bloqueio temporário | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C01 Bloqueio temporário | and |  |  |  |  |  |
 | C01 Bloqueio temporário | ios |  |  |  |  |  |
 | C02 Fim do bloqueio | infra |  |  |  |  |  |
 | C02 Fim do bloqueio | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
+| C02 Fim do bloqueio | and | — | N/A — comportamento do Cognito, conferido em dev; o app só mostra a mensagem da recusa | — | — | — |
 | C03 Bloqueio não revela a conta | infra |  |  |  |  |  |
 | C03 Bloqueio não revela a conta | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
+| C03 Bloqueio não revela a conta | and | — | N/A — comportamento do Cognito, conferido em dev; o app só mostra a mensagem da recusa | — | — | — |
 | C04 Google não é afetado | infra |  |  |  |  |  |
 | C04 Google não é afetado | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
+| C04 Google não é afetado | and | — | N/A — comportamento do Cognito, conferido em dev; o app só mostra a mensagem da recusa | — | — | — |
 | C05 Limite de envio de códigos | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C05 Limite de envio de códigos | id-fam | unitário (Vitest, gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C05 Limite de envio de códigos | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C05 Limite de envio de códigos | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C05 Limite de envio de códigos | and |  |  |  |  |  |
 | C05 Limite de envio de códigos | ios |  |  |  |  |  |
+| C01 Bloqueio temporário | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Limite de envio de códigos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
+| E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
