@@ -59,6 +59,18 @@ class TokenRefreshFailureTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-006) C01 an expired token without a connection keeps the session (DIV-2210)`() = runTest {
+        // A port that was just closed: nobody answers.
+        val port = ServerSocket(0, 1, InetAddress.getLoopbackAddress()).use { it.localPort }
+        val store = MemoryStore(expired)
+        val config = CognitoConfig("http://127.0.0.1:$port", "client-1", "app:/oauth2redirect")
+        val provider = CognitoSessionProvider(config, HttpTokenEndpoint(config), store, {}, now = { 10_000 })
+        assertNull(provider.accessToken())
+        assertNotNull(provider.session.value)
+        assertEquals(expired, store.value)
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-006) C02 a refresh token that Cognito refuses ends the session`() = runTest {
         refreshing(400, """{"error":"invalid_grant"}""") { provider, store ->
             assertNull(provider.accessToken())
