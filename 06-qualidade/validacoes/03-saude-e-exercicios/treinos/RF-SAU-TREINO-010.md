@@ -85,21 +85,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Trocar o modelo do plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C08 Trocar o modelo do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Plano por estrutura com folgas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C01 Plano por estrutura com folgas | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C02 Exemplos de estrutura | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C02 Exemplos de estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C03 ciclo de <tamanho> dias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C03 ciclo de <tamanho> dias | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C04 Próximo treino pula a folga | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C04 Próximo treino pula a folga | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C05 Dias livres | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C05 Dias livres | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C06 Volta ao início | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C06 Volta ao início | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C07 Reordenar o ciclo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C07 Reordenar o ciclo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C08 Trocar o modelo do plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E17 | passou |
+| C01 Plano por estrutura com folgas | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C02 Exemplos de estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C03 ciclo de <tamanho> dias | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C04 Próximo treino pula a folga | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C05 Dias livres | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C06 Volta ao início | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C07 Reordenar o ciclo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C08 Trocar o modelo do plano | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C01 Plano por estrutura com folgas | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C02 Exemplos de estrutura | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C03 ciclo de <tamanho> dias | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
@@ -112,7 +113,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | and | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
 | C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
-| C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 
 ## 2. Execuções
 
@@ -137,9 +137,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-26 | `538b50a1d` | Local (swift test, macOS) | passou | [PR 797](https://github.com/titsch-guilherme/my-family-pal/pull/797): pacote Workouts, 267 testes; depois dela, nos contratos deste RF só entrou o campo opcional do autor do plano (PR 801), que o app ainda não lê; o pacote não mudou |
 | E16 | 2026-12-26 | `0e22830d11` | Local (Vitest, nuvem) | passou | [PR 855](https://github.com/titsch-guilherme/my-family-pal/pull/855): Vitest do servico-saude, 324 e 183 testes, na revisão; C07 com a correção do treino que se repete no ciclo |
 | E17 | 2026-12-26 | `567e81c57` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 319 testes e 240 capturas da tela de treinos |
-| E18 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); servico-saude command-side 304 e query-side 182; o serviço não muda no PR |
-| E19 | 2026-12-26 | `1b46050ab` | Local (Vitest; captura no Chromium) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); web-app workouts 418 e ui-web 135, captura do Criar plano refeita no Chromium, 99,7% do protótipo; o web não muda no PR |
-| E20 | 2026-12-26 | `1b46050ab` | Local (JVM, Gradle) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-android unit-jvm 825; o Android não muda no PR |
 
 ## 3. RNF verificados junto
 
@@ -167,6 +164,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V13 | 2026-12-26 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, ios, web; Componente `Snackbar` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E14 |
 | V14 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em ios, web; Componente `Snackbar` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E15 |
 | V15 | 2026-12-26 | só web: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em web; Componente `Snackbar` falta em web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E13 |
+| V16 | 2026-12-26 | só ios: a base não mudou; o iPhone passa a ter os testes de tela, o C07 de reordenar e o C09, no PR 839 | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E17 |
 
 ## 5. Critérios retirados
 
