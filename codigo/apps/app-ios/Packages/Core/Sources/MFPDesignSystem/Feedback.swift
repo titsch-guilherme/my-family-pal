@@ -87,10 +87,13 @@ public struct MfpBanner<Actions: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             if let onDismiss {
-                Button(action: onDismiss) { Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)) }
-                    .buttonStyle(.plain).foregroundStyle(tone.foreground)
-                    .frame(width: 44, height: 44).padding(.top, -12).padding(.trailing, -10)
-                    .accessibilityLabel(dismissLabel)
+                // The 44 pt are part of the button: around it, they take the space but only the cross takes the touch.
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).frame(width: 44, height: 44).contentShape(.rect)
+                }
+                .buttonStyle(.plain).foregroundStyle(tone.foreground)
+                .accessibilityLabel(dismissLabel)
+                .padding(.top, -12).padding(.trailing, -10)
             }
         }
         .padding(.top, 14).padding(.bottom, tight ? 15 : 14)
@@ -605,8 +608,8 @@ struct MfpSnackbarView: View {
                     .padding(.horizontal, MfpSpace.s3).frame(minHeight: 44)
             }
             if message.error && message.actionLabel != nil {
-                Button { center.dismiss() } label: { Image(systemName: "xmark") }
-                    .frame(width: 44, height: 44).accessibilityLabel("Fechar")
+                Button { center.dismiss() } label: { Image(systemName: "xmark").frame(width: 44, height: 44).contentShape(.rect) }
+                    .accessibilityLabel("Fechar")
             }
         }
         .foregroundStyle(MfpColor.textInverse)
