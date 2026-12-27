@@ -3,6 +3,9 @@ import Foundation
 import MFPAuth
 import MFPNavigation
 import Observation
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// App launch (RF-IDF-AUTH-001/-006). The splash is the system default (empty `UILaunchScreen` in Info.plist, with the
 /// app icon); when it ends, without a valid session comes the intro, and with a session (kept between launches and
@@ -45,7 +48,11 @@ public final class IntroModel {
         testFailed = false
         let result = await testSignIn.signIn(email: email, password: password)
         testBusy = false
-        if result == .success { next = .accountStart } else { testFailed = true }
+        switch result {
+        case .success: next = .accountStart
+        case .blocked: next = .accountBlocked
+        default: testFailed = true
+        }
     }
 
     public func signIn() async {
@@ -57,9 +64,39 @@ public final class IntroModel {
         busy = false
         switch result {
         case .success: next = .accountStart
+        case .blocked: next = .accountBlocked
         case .cancelled: break
         case .failed, .restricted: outcome = result
         }
+    }
+}
+
+/// "Sua conta está bloqueada" (RF-IDF-AUTH-012): leaving it goes back to the intro, to sign in with another account.
+@Observable @MainActor
+public final class BlockedAccountModel {
+    public private(set) var next: Route?
+    private let session: any SessionProvider
+    private let pasteboard: @MainActor (String) -> Void
+
+    /// Address of the support, the recipient of "Escrever para o suporte".
+    public var supportMail: URL { URL(string: "mailto:\(A.blockedEmail)")! }
+
+    public init(session: any SessionProvider, pasteboard: @escaping @MainActor (String) -> Void = BlockedAccountModel.systemPasteboard) {
+        self.session = session
+        self.pasteboard = pasteboard
+    }
+
+    public func copyAddress() { pasteboard(A.blockedEmail) }
+
+    public func backToSignIn() async {
+        await session.signOut()
+        next = .intro
+    }
+
+    public static func systemPasteboard(_ text: String) {
+        #if canImport(UIKit)
+        UIPasteboard.general.string = text
+        #endif
     }
 }
 

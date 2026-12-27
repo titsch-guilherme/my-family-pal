@@ -40,6 +40,9 @@ public final class WorkoutsModule: Sendable {
     /// sessions on the device stay, because they may still have sets to send.
     public func leftFamily() async { await useCases.leftFamily() }
 
+    /// A conta foi bloqueada: também sai o que ainda não tinha sido enviado (RN-IDF-AUTH-015).
+    public func accountBlocked() async { await useCases.accountBlocked() }
+
     /// Raiz de Saúde → Treinos; `sectionNav` é o seletor de seção do destino Saúde (o app o desenha) e `onDepthChange`
     /// avisa quando a tela sai da raiz (para esconder a TabBar no celular).
     @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
