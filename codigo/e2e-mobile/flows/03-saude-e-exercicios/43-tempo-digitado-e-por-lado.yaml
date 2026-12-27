@@ -171,11 +171,12 @@ onFlowComplete:
     visible: "Prancha lateral, Troque de lado, [0-9]"
     timeout: 80000
 - assertNotVisible: "Feita"
+# O Maestro conta o prazo desde o último toque ("Iniciar contagem"), não desde este passo.
 - extendedWaitUntil:
     visible: "Parar e registrar"
-    timeout: 10000
+    timeout: 100000
 - assertNotVisible: "Feita"
 - extendedWaitUntil:
     visible: "Feita"
-    timeout: 80000
+    timeout: 180000
 - takeScreenshot: ${PLAT}-e2e-03-43-dois-lados
