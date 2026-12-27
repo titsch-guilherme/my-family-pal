@@ -81,6 +81,29 @@ import Testing
         #expect(await saved(w).map(\.exercise.id) == Array(before.dropFirst()))
     }
 
+    @Test("[RF-SAU-TREINO-014] Desfazer o superset vale também quando os treinos são lidos de novo entre a tela e o toque (DIV-2332)")
+    func ungroupAfterReading() async throws {
+        let w = await World()
+        let m = await legs(w)
+        for x in m.selectedDay?.workout?.items.compactMap(\.supersetId) ?? [] { await m.ungroup(x) }
+        #expect(await saved(w).allSatisfy { $0.supersetId == nil })
+        // A late read: the superset on the screen is still the one of this device, with its id.
+        await w.gateway.lagReads(1)
+        await m.superset(itemId: try item(m, "back-squat").id)
+        let onScreen = try #require(try item(m, "back-squat").supersetId)
+        await readLater(w, m)
+        await m.ungroup(onScreen)
+        #expect(await saved(w).allSatisfy { $0.supersetId == nil })
+    }
+
+    @Test("O superset guarda o id da tela, e um novo não repete o de outro")
+    func keepingSupersets() {
+        func it(_ id: String, _ e: String, _ s: String?) -> WorkoutItem { WorkoutItem(id: id, exercise: ex(e), sets: [], supersetId: s) }
+        let shown = [it("a", "push-up", nil), it("b", "crunch", nil), it("c", "back-squat", "ss-1"), it("d", "leg-press-45", "ss-1")]
+        let read = [it("w-0", "push-up", "ss-1"), it("w-1", "crunch", "ss-1"), it("w-2", "back-squat", "ss-2"), it("w-3", "leg-press-45", "ss-2")]
+        #expect(WorkoutRules.keepingIds(read, of: shown).map(\.supersetId) == ["ss-1+", "ss-1+", "ss-1", "ss-1"])
+    }
+
     @Test("Os ids seguem o exercício, também repetido no treino, e um novo nunca repete um id")
     func keepingIds() {
         func it(_ id: String, _ e: String) -> WorkoutItem { WorkoutItem(id: id, exercise: ex(e), sets: []) }

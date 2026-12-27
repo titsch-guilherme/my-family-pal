@@ -252,8 +252,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         if namesItemsByPlace {
             for w in answer.indices {
                 let id = answer[w].id
+                var groups: [String] = []
+                for g in answer[w].items.compactMap(\.supersetId) where !groups.contains(g) { groups.append(g) }
                 answer[w].items = answer[w].items.enumerated().map { i, x in
-                    WorkoutItem(id: "\(id)-\(i)", exercise: x.exercise, sets: x.sets, restSeconds: x.restSeconds, supersetId: x.supersetId)
+                    WorkoutItem(id: "\(id)-\(i)", exercise: x.exercise, sets: x.sets, restSeconds: x.restSeconds,
+                                supersetId: x.supersetId.flatMap { groups.firstIndex(of: $0) }.map { "ss-\($0 + 1)" })
                 }
             }
         }
@@ -265,7 +268,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     }
 
     private var namesItemsByPlace = false
-    /// The reads name each item by its place in the workout, as `HTTPWorkoutsGateway` does.
+    /// The reads name each item and each superset by its place in the workout, as `HTTPWorkoutsGateway` does.
     public func nameItemsByPlace() { namesItemsByPlace = true }
 
     private var holdsNextRead = false

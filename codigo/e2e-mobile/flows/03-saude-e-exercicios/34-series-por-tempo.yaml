@@ -73,8 +73,8 @@ onFlowComplete:
     timeout: 20000
 
 # O treino, na ordem em que a pessoa escolhe.
-- tapOn: "cadeirinha da varanda"
-- eraseText: 30
+# Criado o exercício, a busca volta vazia (DIV-2330).
+- tapOn: "Buscar por nome"
 - inputText: "prancha"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
