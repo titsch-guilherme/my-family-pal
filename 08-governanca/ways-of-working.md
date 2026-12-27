@@ -111,7 +111,7 @@ As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas 
    - As jornadas saem de uma fila, a mais longa primeiro.
    - Diga sempre qual é o aparelho: `MFP_ANDROID_DEVICE` ou `MFP_IOS_DEVICE`. Dois Maestros no mesmo aparelho derrubam o driver.
    - Se uma jornada falhar por carga sem build rodando, o Air desliga um simulador.
-   - O telefone entra na fila quando o `rodar.sh` souber rodar nele. Cada instalação pede um toque em "Instalar" na tela dele.
+   - O telefone roda com `sh scripts/telefone-android.sh <serial>` na frente do comando (`codigo/e2e-mobile/README.md`, "Telefone Android"). Cada instalação pede um toque em "Instalar" na tela dele.
 3. **Nunca abra um segundo emulador Android no mesmo Mac.** Nem por pouco tempo. O Gradle Managed Devices também abre um emulador: ele só roda na vez dada pelo coordenador e com o `emulator-5554` desligado.
 4. **Limpe ao terminar qualquer atividade Android (`DEC-671`).** Em `codigo/apps/app-android`, veja primeiro se há daemon em uso:
    ```sh

@@ -519,8 +519,10 @@ class JourneysOfThePrTest(unittest.TestCase):
     def test_the_real_journeys_count_the_modules_they_read(self):
         ad.modulos_que_citam.cache_clear()
         e2e = Path(ad.raiz(), ad.JORNADAS_MOBILE)
-        for plat, jornada, modulo in (("and", "17-", "menu"), ("ios", "17-", "menu"), ("and", "28-", "menu"), ("and", "30-", "menu"), ("and", "05-", "recipes")):
-            arq = next((e2e / "flows/02-alimentacao").glob(f"{jornada}*.yaml")).resolve()
+        for plat, jornada, modulo in (("and", "17-", "menu"), ("ios", "17-", "menu"), ("and", "28-", "menu"), ("and", "30-", "menu"), ("and", "05-", "recipes"),
+                                      ("and", "../01-identidade-e-familia/08-", "workouts"), ("and", "../07-inicio/01-", "workouts"), ("and", "../07-inicio/01-", "goals")):
+            pasta, _, prefixo = jornada.rpartition("/")
+            arq = next((e2e / "flows/02-alimentacao" / pasta).glob(f"{prefixo}*.yaml")).resolve()
             abre = ad.modulos_das_secoes(jornadas_do_pr.percurso(arq, plat)[0], plat, jornadas_do_pr.linhas_da_plataforma)
             self.assertIn(ad.MODULOS_PLAT[plat].format(m=modulo, M=modulo.capitalize()), abre, jornada)
         for plat in ("and", "ios"):
@@ -612,6 +614,25 @@ class BatchOfPullRequestsTest(unittest.TestCase):
             self.assertFalse(outdated())
             commit("a/two.txt", "fixed after the run")
             self.assertTrue(outdated())
+
+
+class AttemptLogTest(unittest.TestCase):
+    """DEC-2384: every attempt of a journey is kept, with the reason of the failure."""
+
+    def test_each_run_adds_one_line_per_journey_that_was_asked(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.dict(os.environ, {"MFP_ANDROID_DEVICE": "emulator-5554", "MFP_BUILD_S": "95"}):
+            xml = os.path.join(pasta, "s.xml")
+            Path(xml).write_text('<testsuites><testsuite><testcase name="a" time="61.5"/><testcase name="b" time="9"><failure>Element not found: Salvar'
+                                 '</failure></testcase></testsuite></testsuites>', encoding="utf-8")
+            meta = {"sha": "abc", "data": "d", "codigo_saida": 1}
+            self.assertEqual(ad.registrar_tentativas(xml, meta, "app-android", {"a", "b", "c"}), 3)
+            self.assertEqual(ad.registrar_tentativas(os.path.join(pasta, "none.xml"), meta, "app-android", {"a"}), 1)
+            linhas = [json.loads(l) for l in Path(pasta, "shots", ad.TENTATIVAS).read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([(l["jornada"], l["resultado"], l["tempo_s"], l["motivo"]) for l in linhas],
+                         [("a", "passou", 61.5, ""), ("b", "falhou", 9.0, "Element not found: Salvar"),
+                          ("c", "sem resultado", 0.0, "o comando saiu com 1"), ("a", "sem resultado", 0.0, "o comando saiu com 1")])
+        self.assertEqual({(l["aparelho"], l["build_s"], l["sha"]) for l in linhas}, {("emulator-5554", 95, "abc")})
 
 
 class PartialRunTest(unittest.TestCase):
@@ -1351,6 +1372,22 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual({c["nome"] for c in ad.casos_junit(str(resultado))}, {"a", "b"})
             meta = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))
             self.assertEqual((meta["jornadas"]["a"]["sha"], meta["jornadas"]["b"]["sha"]), ("old", "new"))
+
+    def test_a_run_is_kept_even_when_its_attempts_cannot_be_logged(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a"}), \
+                mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "file", "shots")), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, "file").touch()   # a file where the folder should be: the log cannot be written
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE,
+                     "comando": """echo '<testsuite><testcase name="a"/></testsuite>' > "{saida}\""""}
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas="01-a"))
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+            self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
+            self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
 
 class PastaImagensTest(unittest.TestCase):
