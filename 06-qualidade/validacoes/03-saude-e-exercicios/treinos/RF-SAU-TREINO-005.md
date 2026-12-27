@@ -57,7 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Exclusão | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C01 Exclusão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreinoPlanStatesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Exclusão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Exclusão | and | unitário (JVM, modelo da tela + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao001ReopenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C01 Exclusão | and | unitário (JVM, modelo da tela + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao001ReopenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C01 Exclusão | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/59-sessao-do-treino-excluido.yaml` | dev | E15 | passou |
 
 ## 2. Execuções
@@ -81,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-26 | `4ec01b8a08` | Local (swift test, macOS) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911): Workouts 497 testes, 0 falhas; os casos na tela em `RfSauTreinoEditScreenTests` |
 | E14 | 2026-12-27 | `d2f1852924` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#873, DIV-1615; `:feature:workouts`, `:feature:goals` e `:core:designsystem`, 1.171 testes, nenhum falhou; capturas das telas tocadas refeitas |
 | E15 | 2026-12-27 | `c3d8772ca3` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#873; jornada `03/59-sessao-do-treino-excluido` |
+| E16 | 2026-12-27 | `479bcecff5` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#873, com a correção da revisão (o dia aberto fecha quando o plano é arquivado ou trocado); `:feature:workouts`, `:feature:goals` e `:core:designsystem`, 1.173 testes, nenhum falhou; capturas das telas tocadas refeitas |
 
 ## 3. RNF verificados junto
 
