@@ -123,6 +123,49 @@ import Testing
         #expect(await w.uc.ongoing(memberId: World.g) == nil)
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: o resumo não oferece atualizar e salva só a sessão")
+    @MainActor func changedDuringSession() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-pull1") { SessionRules.addSet(&$0, exercise: 0); SessionRules.logCurrentSet(&$0, at: w.clock.now) }
+        await m.load()
+        #expect(m.structureChanged && !m.workoutChanged)
+        let started = try #require(m.flow.session?.startedAt)
+        await w.gateway.edit("w-pull1", name: "Puxar A", at: started.addingTimeInterval(1))
+        await m.load()
+        #expect(m.workoutChanged && !m.structureChanged)
+        #expect(await m.save())
+        #expect(await w.gateway.finished.count == 1)
+        #expect(await w.gateway.finishOptions.values.first == SaveOptions())
+        #expect(await w.workout("w-pull1").name == "Puxar A")
+        // Nothing was asked, so there is nothing to tell besides the saved session.
+        guard case .saved? = m.flow.flash else { Issue.record("sem o aviso de salvo"); return }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 O treino mudou antes da sessão: as opções continuam")
+    @MainActor func changedBeforeSession() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-pull1") { SessionRules.addSet(&$0, exercise: 0) }
+        await w.gateway.edit("w-pull1", name: "Puxar A", at: try #require(m.flow.session?.startedAt).addingTimeInterval(-1))
+        await m.load()
+        #expect(m.structureChanged && !m.workoutChanged)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 A edição chega com a opção já marcada: a sessão é salva, o treino não muda e o app avisa", arguments: [true, false])
+    @MainActor func changedWithOptionMarked(known: Bool) async throws {
+        let w = await World()
+        let m = try await summary(w, "w-pull1") { SessionRules.addSet(&$0, exercise: 0); SessionRules.logCurrentSet(&$0, at: w.clock.now) }
+        await m.load()
+        m.updateWorkout = true
+        let sets = await w.workout("w-pull1").items[0].sets.count
+        await w.gateway.edit("w-pull1", name: "Puxar A", at: try #require(m.flow.session?.startedAt).addingTimeInterval(1))
+        // Read again with the summary open, or found out only by the service.
+        if known { await m.load() }
+        #expect(await m.save())
+        #expect(await w.gateway.finished.count == 1)
+        #expect(await w.workout("w-pull1").items[0].sets.count == sets)
+        #expect(m.flow.flash == .savedWorkoutChanged && m.flow.taken == nil)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças na tela")
     @MainActor func updateWorkoutScreen() async throws {
         let w = await World()

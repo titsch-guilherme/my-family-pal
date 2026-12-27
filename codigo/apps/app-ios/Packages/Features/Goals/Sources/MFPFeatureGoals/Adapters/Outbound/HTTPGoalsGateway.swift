@@ -59,6 +59,8 @@ struct ProgressEntryDTO: Codable, Equatable, Sendable {
     let source: String?
     let assessmentId: String?
     let isGoalInitial: Bool?
+    /// The start of a goal other than the one asked: it cannot be deleted either. Absent in an older service.
+    let isOtherGoalInitial: Bool?
     let createdBy: String
     let editedBy: String?
     /// Instantes UTC (ISO 8601): criação (não muda) e última edição (`nil` se nunca editado), DEC-050.
@@ -204,7 +206,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
         return Goal(goalId: d.goalId, memberId: d.memberId, type: GoalType(rawValue: d.type) ?? .performance, measure: measure, unit: d.unit,
                     title: d.title ?? "", initialValue: d.initialValue, targetValue: d.targetValue, currentValue: d.currentValue,
                     deadline: d.deadline.flatMap(Day.init(iso:)), status: status, entryCount: d.entryCount ?? 1,
-                    createdOn: instant(d.createdAt).map { Day($0, timeZone: timeZone) } ?? today, statusChangedOn: changed)
+                    createdOn: instant(d.createdAt).map { Day($0, timeZone: timeZone) } ?? today, createdAt: instant(d.createdAt), statusChangedOn: changed)
     }
 
     static func entry(_ d: ProgressEntryDTO, memberId: String, order: Int) -> ProgressEntry {
@@ -212,7 +214,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
         // `createdAt` dá a hora de "1 dez, 7:42" e desempata o mesmo dia; sem ele, a ordem da resposta (mais recente primeiro).
         return ProgressEntry(entryId: d.entryId, memberId: memberId, measure: measure, value: d.value, unit: d.unit,
                              date: Day(iso: d.date) ?? Day(1970, 1, 1), note: d.note, source: EntrySource(rawValue: d.source ?? "") ?? .manual,
-                             assessmentId: d.assessmentId, initialOfGoalId: d.isGoalInitial == true ? "" : nil, createdBy: d.createdBy,
+                             assessmentId: d.assessmentId, initialOfGoalId: d.isGoalInitial == true || d.isOtherGoalInitial == true ? "" : nil, createdBy: d.createdBy,
                              createdAt: instant(d.createdAt) ?? Date(timeIntervalSince1970: TimeInterval(-order)), editedBy: d.editedBy,
                              editedAt: instant(d.editedAt))
     }

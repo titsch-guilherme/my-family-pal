@@ -433,7 +433,9 @@ public struct WorkoutsUseCases: Sendable {
         return (try? await gateway.workouts(memberId: s.memberId))?.first { $0.id == id }?.items
     }
 
-    public enum SaveResult: Sendable, Equatable { case saved, savedOffline }
+    /// `savedWorkoutChanged`: the session was saved, but the workout changed after it started and kept its own version, though
+    /// an option to update it was marked (RF-SAU-EXECUCAO-008 C07).
+    public enum SaveResult: Sendable, Equatable { case saved, savedWorkoutChanged, savedOffline }
 
     /// Salva a sessão (RF-SAU-EXECUCAO-008): exige ao menos uma série feita; sem rede, fica "Não sincronizada" no
     /// aparelho e é enviada depois sem duplicar (RF-SAU-EXECUCAO-009). A sessão entra na fila antes do envio e só sai
@@ -449,10 +451,11 @@ public struct WorkoutsUseCases: Sendable {
         done.savedBy = await currentUser()
         await store.enqueueUpload(done)
         do {
-            try await gateway.finishSession(done, options: options)
+            let finish = try await gateway.finishSession(done, options: options)
             await store.removeUpload(id: done.id)
             await ended(s)
-            return .saved
+            let asked = s.workoutId != nil && (options.updateWorkout || options.useTodayLoads)
+            return asked && finish.workoutUpdated == false ? .savedWorkoutChanged : .saved
         } catch let e as WorkoutsError where e.kind == .network {
             await ended(s)
             return .savedOffline

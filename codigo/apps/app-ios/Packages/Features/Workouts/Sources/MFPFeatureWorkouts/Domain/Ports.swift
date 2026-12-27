@@ -109,8 +109,10 @@ public protocol WorkoutsGateway: Sendable {
 public struct SessionFinish: Sendable, Equatable {
     public let nextWorkoutId: String?
     public let createdWorkoutId: String?
-    public init(nextWorkoutId: String? = nil, createdWorkoutId: String? = nil) {
-        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId
+    /// Whether the workout took what was asked with the session; nil when the service did not say.
+    public let workoutUpdated: Bool?
+    public init(nextWorkoutId: String? = nil, createdWorkoutId: String? = nil, workoutUpdated: Bool? = nil) {
+        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId; self.workoutUpdated = workoutUpdated
     }
 }
 

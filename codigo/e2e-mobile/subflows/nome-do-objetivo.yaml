@@ -6,13 +6,13 @@ name: levar o foco ao nome do objetivo pelo "Próximo" do teclado (iPhone)
 # "Próximo" bar now: it takes the focus from the target to the next field, the name, the way a person moves on.
 - tapOn: "Próximo"
 - waitForAnimationToEnd
-# If "Próximo" stopped at the deadline first, one more takes it to the name.
+# If "Próximo" stopped at the deadline first, one more takes it to the name. The keyboard of the simulator may leave the
+# screen with the focus already on the name (2026-12-27, journey 03/58): then there is no "Próximo" to touch, and the
+# text still goes in. Who calls this checks the name after typing it.
 - runFlow:
     when:
+      visible: "Próximo"
       notVisible: "space|espaço|Espaço"
     commands:
       - tapOn: "Próximo"
       - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "space|espaço|Espaço"
-    timeout: 5000

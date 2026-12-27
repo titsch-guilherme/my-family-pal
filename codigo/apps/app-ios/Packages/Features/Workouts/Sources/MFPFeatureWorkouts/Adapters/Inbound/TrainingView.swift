@@ -923,6 +923,7 @@ public struct TrainingView: View {
         case .copied(let member): snackbar.show(MfpSnackbarMessage(T.workoutsWorkoutPlanCopied(member)))
         case .saved(let n, let name):
             if let n, let name { snackbar.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name)))) }
+        case .savedWorkoutChanged: snackbar.show(MfpSnackbarMessage("\(T.summarySavedPlain) \(T.summaryWorkoutChanged)"))
         case .logged(let name, let at, let next):
             let when = Fmt.lastDone(at, now: model.useCases.now) ?? ""
             snackbar.show(MfpSnackbarMessage(next.map { T.workoutsLoggedNext(name, when, T.workoutsDayN($0)) } ?? T.workoutsLogged(name, when)))
