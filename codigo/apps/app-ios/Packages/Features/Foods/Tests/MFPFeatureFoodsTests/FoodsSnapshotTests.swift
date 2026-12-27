@@ -621,6 +621,29 @@ import UIKit
         try await gravar("alimentos-criar-porcao", secao: 3) { FoodFormView(model: m, onBack: {}) }
     }
 
+    // The reader opened by a recipe is this module's screen, under Receitas (RF-ALI-RECEITA-013).
+
+    private func leitorDaReceita(_ id: String, _ prepare: (FoodBarcodeModel) async -> Void = { _ in }) async throws {
+        let w = FoodsWorld()
+        let m = FoodBarcodeModel(useCases: w.useCases, changes: w.changes)
+        await m.load()
+        await prepare(m)
+        try await gravar(id, secao: 2) { FoodBarcodeView(model: m, snackbar: snackbar, onBack: {}, onReplace: { _ in }) }
+    }
+
+    @Test("[RF-ALI-RECEITA-013] receitas-ingrediente-leitor")
+    func receitasIngredienteLeitor() async throws { try await leitorDaReceita("receitas-ingrediente-leitor") }
+
+    @Test("[RF-ALI-RECEITA-013] receitas-ingrediente-digitar-codigo")
+    func receitasIngredienteDigitarCodigo() async throws {
+        try await leitorDaReceita("receitas-ingrediente-digitar-codigo") { $0.typeCode(); $0.setCode(unknownCode) }
+    }
+
+    @Test("[RF-ALI-RECEITA-013] receitas-ingrediente-nao-encontrado")
+    func receitasIngredienteNaoEncontrado() async throws {
+        try await leitorDaReceita("receitas-ingrediente-nao-encontrado") { await $0.scanned(unknownCode, format: .ean13) }
+    }
+
     @Test("[RF-ALI-ALIMENTO-010] alimentos-medidas")
     func alimentosMedidas() async throws {
         let m = await FoodsWorld().family(paoDeQueijo)

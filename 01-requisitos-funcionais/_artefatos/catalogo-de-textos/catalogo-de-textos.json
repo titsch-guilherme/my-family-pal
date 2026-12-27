@@ -6184,6 +6184,7 @@
       "destinos": [
         "android:foods",
         "ios:foods",
+        "ios:recipes",
         "web:foods",
         "web:recipes"
       ]

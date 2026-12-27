@@ -25,6 +25,8 @@ public final class FoodBarcodeModel: FoodsCommandModel, BarcodeScanning {
     public private(set) var scan: Scan = .camera
     /// Where to go once: back to the list ("Buscar por nome") or the food found.
     public var outcome: Outcome?
+    /// Counts the steps opened and closed: an answer asked in an earlier one is late (DIV-2222).
+    private var step = 0
 
     override init(useCases: FoodsUseCases, changes: FoodsChanges) { super.init(useCases: useCases, changes: changes) }
 
@@ -34,10 +36,10 @@ public final class FoodBarcodeModel: FoodsCommandModel, BarcodeScanning {
         do { context = .ready(try await useCases.context()) } catch { context = .failed(asFoodsError(error)) }
     }
 
-    public func openScanner() { clearError(); scan = .camera }
-    public func typeCode() { clearError(); scan = .typing(text: "", tried: false) }
+    public func openScanner() { step += 1; clearError(); scan = .camera }
+    public func typeCode() { step += 1; clearError(); scan = .typing(text: "", tried: false) }
     /// "Buscar por nome" goes back to the list, where the search field is.
-    public func closeScanner() { clearError(); outcome = .list }
+    public func closeScanner() { step += 1; clearError(); outcome = .list }
 
     public func setCode(_ text: String) {
         if case .typing(_, let tried) = scan { scan = .typing(text: text, tried: tried) } else { scan = .typing(text: text, tried: false) }
@@ -56,8 +58,11 @@ public final class FoodBarcodeModel: FoodsCommandModel, BarcodeScanning {
 
     private func lookup(_ code: String) async {
         guard let c = context.value else { return }
+        let asked = step
         var result: BarcodeLookup?
-        guard await run({ result = try await useCases.lookup(c, barcode: code) }), let r = result else { return }
+        // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again.
+        guard await run({ result = try await useCases.lookup(c, barcode: code) }, handled: { _ in step != asked }),
+              step == asked, let r = result else { return }
         if let id = r.foodId { outcome = .food(id) } else { scan = .notFound(code: code, canCreate: r.canCreate) }
     }
 }
