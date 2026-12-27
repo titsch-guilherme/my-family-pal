@@ -4147,8 +4147,7 @@
       "cenario": "C02",
       "titulo": "Reordenar sem arrastar (acessibilidade)",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "42-reordenar-exercicios"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-TREINO-012",
@@ -4170,8 +4169,7 @@
       "cenario": "C03",
       "titulo": "Superset se move junto",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "42-reordenar-exercicios"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-TREINO-012",
