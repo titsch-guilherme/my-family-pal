@@ -59,6 +59,25 @@ import Testing
         #expect(await w.workout("w-legs1").items.map(\.id) == shown)
     }
 
+    @Test("[RF-SAU-TREINO-012] C01 Dois arrastos seguidos recusados: a tela volta à ordem gravada, não à do primeiro")
+    func twoRefusedDrags() async throws {
+        let w = await World()
+        let m = await legs(w)
+        let old = try #require(ids(m))
+        await w.gateway.refuseSaves(WorkoutsError(.validation, "refused"))
+        await w.gateway.holdNextSave()
+        let first = Task { await m.moveBlock(from: 0, to: 2) }
+        try await until { await w.gateway.saveIsHeld }
+        let second = Task { await m.moveBlock(from: 0, to: 1) }
+        let once = ids(m)
+        try await until { ids(m) != once }
+        await w.gateway.releaseSave()
+        _ = await (first.value, second.value)
+        #expect(await w.workout("w-legs1").items.map(\.id) == old)
+        #expect(ids(m) == old)
+        #expect(m.flow.flash == .failed)
+    }
+
     @Test("[RF-SAU-TREINO-008] A leitura de quem estava na tela não volta depois de escolher outra pessoa")
     func readOfThePreviousMember() async throws {
         let w = await World()

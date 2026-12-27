@@ -294,6 +294,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         laggingReads = reads
     }
 
+    private var saveRefusal: WorkoutsError?
+    /// Every change of a workout is refused with `error`; the reads go on.
+    public func refuseSaves(_ error: WorkoutsError?) { saveRefusal = error }
+
     @discardableResult
     public func saveWorkout(_ w: Workout) async throws -> String {
         if holdsNextSave {
@@ -301,6 +305,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             await withCheckedContinuation { heldSave = $0 }
         }
         try check()
+        if let saveRefusal { throw saveRefusal }
         if workoutsById[w.id] == nil { workoutOrder.append(w.id) }
         workoutsById[w.id] = w
         try answer()
