@@ -260,11 +260,23 @@ private let planStructures: [(String, Int)] = [("A B C folga A B C folga", 8), (
     @Test("[RF-SAU-TREINO-016] C04 Sem permissão na tela: quem é dependente só copia para si")
     func dependentCopies() async throws {
         let w = await World(viewer: World.lia, withLia: true)
+        let own = try await w.uc.createWorkout(name: "Meu treino", items: [WorkoutRules.newItem(id: "a", exercise: ex("push-up"))],
+                                               for: w.member(World.lia), viewer: w.viewer())
+        _ = try await w.gateway.savePlan(WorkoutPlan(id: "p-lia", memberId: World.lia, name: "Meu plano", model: .cycle([.workout(own.id)])))
         let m = await training(w, member: World.lia)
-        #expect(m.copyTargets.allSatisfy { $0.id == World.lia })
-        m.sheet = .copy
+        m.tab = .day(0)
+        m.sheet = .copyWorkout
+        // Over her own workout the dialog had nobody in it, and "Copiar" did nothing (DIV-2290).
         let shown = try texts(screen(m).copyDialog)
+        #expect(shown.contains("Lia"))
         for name in ["Guilherme", "Marina", "Theo"] { #expect(!shown.contains(name), "\(name)") }
+        try tap(screen(m).copyDialog, T.workoutsCopy)
+        var copies = 1
+        for _ in 0..<200 where copies < 2 {
+            try await Task.sleep(for: .milliseconds(10))
+            copies = try await w.gateway.workouts(memberId: World.lia).count
+        }
+        #expect(copies == 2)
     }
 
     // MARK: RF-SAU-TREINO-017
