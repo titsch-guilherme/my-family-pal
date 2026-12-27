@@ -84,7 +84,7 @@ class CognitoSessionProviderTest {
         val other = jwt("""{"sub":"s-2","mfp:uid":"u-bia","exp":4102444800}""")
         val endpoint = FakeEndpoint(TokenResponse(other, null, "refresh-bia", 3600))
         val (outcome, provider) = reauthenticated(endpoint, store)
-        assertEquals(SignInOutcome.Failed, outcome)
+        assertEquals(SignInOutcome.Refused, outcome)
         assertEquals("u-ana", provider.session.value?.userId)
         assertEquals(ana.accessToken, provider.accessToken())
         assertEquals(ana, store.value)
@@ -288,14 +288,14 @@ class CognitoSessionProviderTest {
         val first = async { byRedirect.reauthenticate() }
         yield()
         AuthRedirects.deliver("x:/oauth2redirect?error=invalid_request&error_description=${blockedText.replace(' ', '+')}&state=${stateOf(opened)}")
-        assertEquals(SignInOutcome.Failed, first.await())
+        assertEquals(SignInOutcome.Refused, first.await())
 
         val byTokenStore = MemoryStore(live)
         val byToken = CognitoSessionProvider(config, BlockedEndpoint(), byTokenStore, { opened = it })
         val second = async { byToken.reauthenticate() }
         yield()
         AuthRedirects.deliver("x:/oauth2redirect?code=abc&state=${stateOf(opened)}")
-        assertEquals(SignInOutcome.Failed, second.await())
+        assertEquals(SignInOutcome.Refused, second.await())
 
         for ((provider, store) in listOf(byRedirect to byRedirectStore, byToken to byTokenStore)) {
             assertTrue(!provider.blocked.value)
@@ -358,5 +358,82 @@ class CognitoSessionProviderTest {
         assertTrue(AccountBlockedException.isRefusal("""{"__type":"UserLambdaValidationException","message":"$blockedText"}"""))
         assertTrue(!AccountBlockedException.isRefusal("""{"error":"invalid_grant"}"""))
         assertTrue(!AccountBlockedException.isRefusal("PreSignUp failed with error This Google account was not invited"))
+    }
+
+    private val live010 = Tokens(
+        jwt("""{"sub":"s-1","mfp:uid":"u-ana","exp":4102444800}"""),
+        jwt("""{"email":"ana@example.test","cognito:username":"ana","identities":[{"providerName":"Google"}]}"""),
+        "refresh-ana",
+        Long.MAX_VALUE,
+    )
+
+    private class AnswersPassword(val answer: () -> TokenResponse?) : PasswordAuthApi {
+        val signIns = mutableListOf<Pair<String, String>>()
+        override suspend fun signIn(email: String, password: String): TokenResponse? = answer().also { signIns += email to password }
+        override suspend fun refresh(refreshToken: String): TokenResponse? = null
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C05 the right current password renews the session of the same account`() = runTest {
+        val fresh = jwt("""{"sub":"s-1","mfp:uid":"u-ana","exp":4102444800,"auth_time":2}""")
+        val store = MemoryStore(live010)
+        val api = AnswersPassword { TokenResponse(fresh, live010.idToken, "refresh-new", 3600) }
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), store, {}, passwords = api)
+        assertEquals(PasswordConfirmation.Confirmed, provider.confirmPassword("a-certa"))
+        assertEquals(listOf("ana@example.test" to "a-certa"), api.signIns.toList())
+        assertEquals(fresh, provider.accessToken())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C06 a password that does not confirm keeps the session, and says why`() = runTest {
+        val bia = jwt("""{"sub":"s-2","mfp:uid":"u-bia","exp":4102444800}""")
+        val cases = listOf<Pair<PasswordConfirmation, () -> TokenResponse?>>(
+            PasswordConfirmation.Wrong to { null },
+            PasswordConfirmation.TooManyAttempts to { throw PasswordNotCheckedException(tooManyAttempts = true) },
+            PasswordConfirmation.Failed to { throw PasswordNotCheckedException(tooManyAttempts = false) },
+            PasswordConfirmation.Failed to { throw java.io.IOException("offline") },
+            PasswordConfirmation.Refused to { throw AccountBlockedException() },
+            PasswordConfirmation.Refused to { TokenResponse(bia, null, "refresh-bia", 3600) },
+        )
+        for ((expected, answer) in cases) {
+            val store = MemoryStore(live010)
+            val provider = CognitoSessionProvider(config, FakeEndpoint(null), store, {}, passwords = AnswersPassword(answer))
+            assertEquals(expected, provider.confirmPassword("x"))
+            assertEquals(live010, store.value)
+            assertEquals("u-ana", provider.session.value?.userId)
+            assertTrue(!provider.blocked.value)
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C06 the refusals of Cognito are told apart`() {
+        fun of(type: String, message: String = "") = PasswordNotCheckedException.of("""{"__type":"$type","message":"$message"}""")
+        assertNull(of("NotAuthorizedException", "Incorrect username or password."))
+        assertNull(of("UserNotFoundException"))
+        assertEquals(true, of("NotAuthorizedException", "Password attempts exceeded")?.tooManyAttempts)
+        assertEquals(true, of("com.amazonaws#TooManyRequestsException")?.tooManyAttempts)
+        assertEquals(false, of("UserLambdaValidationException", "sign-in disabled")?.tooManyAttempts)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C07 the ID token says whether the account has a password and Google`() {
+        val access = live010.accessToken
+        fun flags(idClaims: String) = Claims.session(access, jwt(idClaims)).let { it.hasPassword to it.hasGoogle }
+        assertEquals(false to false, flags("""{"cognito:username":"Google_123","identities":[{"providerName":"Google"}]}"""))
+        assertEquals(true to false, flags("""{"cognito:username":"ana"}"""))
+        assertEquals(true to true, flags("""{"cognito:username":"ana","identities":[{"providerName":"Google"}]}"""))
+        assertEquals(true to true, flags("""{"cognito:username":"ana","identities":"[{\"providerName\":\"Google\"}]"}"""))
+        assertEquals(false to false, flags("{}"))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C08 a reauthentication refused at Google keeps the session and is not a network failure`() = runTest {
+        var opened = ""
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(live010), { opened = it })
+        val outcome = async { provider.reauthenticate() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?error=access_denied&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Refused, outcome.await())
+        assertEquals("u-ana", provider.session.value?.userId)
     }
 }

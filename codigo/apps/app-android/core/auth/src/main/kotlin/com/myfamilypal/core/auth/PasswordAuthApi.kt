@@ -15,9 +15,10 @@ import java.net.URL
 
 /**
  * `InitiateAuth` of the Cognito API, for E2E test accounts (ADR-0066): public call, no AWS credentials. Tokens issued
- * here are refreshed here too. `null` for every refusal (wrong password, unknown e-mail, toggle off, challenge),
+ * here are refreshed here too. `null` for a wrong password, an unknown e-mail, a challenge or a refused refresh,
  * but a blocked account, which Cognito only tells after the right password: [AccountBlockedException].
- * A passing failure of Cognito throws [TokenEndpointUnavailableException].
+ * A passing failure of Cognito throws [TokenEndpointUnavailableException]; a password that was not checked,
+ * [PasswordNotCheckedException].
  */
 interface PasswordAuthApi {
     suspend fun signIn(email: String, password: String): TokenResponse?
@@ -29,7 +30,7 @@ class HttpPasswordAuthApi(private val config: CognitoConfig) : PasswordAuthApi {
     private val endpoint: String? = regionOf(config.domain)?.let { "https://cognito-idp.$it.amazonaws.com/" }
 
     override suspend fun signIn(email: String, password: String): TokenResponse? =
-        initiate("USER_PASSWORD_AUTH", mapOf("USERNAME" to email.trim(), "PASSWORD" to password))
+        initiate(PASSWORD_FLOW, mapOf("USERNAME" to email.trim(), "PASSWORD" to password))
 
     override suspend fun refresh(refreshToken: String): TokenResponse? = initiate("REFRESH_TOKEN_AUTH", mapOf("REFRESH_TOKEN" to refreshToken))
 
@@ -52,6 +53,7 @@ class HttpPasswordAuthApi(private val config: CognitoConfig) : PasswordAuthApi {
             if (connection.responseCode !in 200..299) {
                 val refusal = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
                 if (AccountBlockedException.isRefusal(refusal)) throw AccountBlockedException()
+                if (flow == PASSWORD_FLOW && connection.responseCode == 400) PasswordNotCheckedException.of(refusal)?.let { throw it }
                 if (!TokenEndpointUnavailableException.isRefusal(connection.responseCode, refusal)) throw TokenEndpointUnavailableException(connection.responseCode)
                 return@withContext null
             }
@@ -62,6 +64,8 @@ class HttpPasswordAuthApi(private val config: CognitoConfig) : PasswordAuthApi {
     }
 
     companion object {
+        private const val PASSWORD_FLOW = "USER_PASSWORD_AUTH"
+
         /** Region of a Cognito prefix domain (`https://<prefix>.auth.<region>.amazoncognito.com`); `null` for any other. */
         fun regionOf(domain: String): String? = Regex("""\.auth\.([a-z0-9-]+)\.amazoncognito\.com$""").find(domain.substringAfter("://").substringBefore('/'))?.groupValues?.get(1)
 
