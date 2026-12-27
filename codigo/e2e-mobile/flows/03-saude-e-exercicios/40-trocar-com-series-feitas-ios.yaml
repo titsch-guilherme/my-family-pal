@@ -196,14 +196,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Iniciar este treino"
     timeout: 20000
-# DIV-2301: logo depois de salvar, o iPhone ainda mostra o treino sem a troca; ela aparece ao sair e voltar.
-- tapOn: "Início"
-- extendedWaitUntil:
-    visible: "(Bom|Boa) .*"
-    timeout: 10000
-- tapOn:
-    text: "Saúde"
-    index: -1
+# Sem sair da tela: o treino já aparece com a troca (DIV-2301).
 - extendedWaitUntil:
     visible: "Puxada na polia"
     timeout: 20000
