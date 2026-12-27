@@ -1307,13 +1307,14 @@ public final class SessionModel {
     public func nextOfClock() {
         guard let r = clockReading else { return }
         let t = now
-        if r.timer.phase != .run {
-            mutate { SetTimerRules.skipPrepare(&$0, at: t) }
+        if r.finished != nil {
+            logEnded(r)
+        } else if r.timer.phase != .run {
+            mutate(behindPreview: true) { SetTimerRules.skipPrepare(&$0, at: t) }
         } else if r.timer.onFirstSide {
-            mutate { SetTimerRules.endFirstSide(&$0, at: t) }
+            mutate(behindPreview: true) { SetTimerRules.endFirstSide(&$0, at: t) }
         } else {
-            mutate { SetTimerRules.log(&$0, seconds: r.secondsToLog, at: t) }
-            logged()
+            logClock(seconds: r.secondsToLog, at: t)
             return
         }
         tick()
@@ -1322,18 +1323,44 @@ public final class SessionModel {
     /// The action of the Live Activity. It says what the clock was doing when it was last drawn, so with the side changed
     /// since then, or still taking position, it does nothing.
     public func nextOfClockOutside() {
-        guard let shown = session?.timer, let r = clockReading, r.timer.phase == .run, r.timer.firstSide == shown.firstSide else { tick(); return }
+        guard let shown = flow.session?.timer, let r = clockReading, r.timer.phase == .run, r.timer.firstSide == shown.firstSide else { tick(); return }
         nextOfClock()
     }
 
-    public func toggleClock() { let t = now; mutate { SetTimerRules.toggle(&$0, at: t) }; tick() }
+    public func toggleClock() {
+        guard let r = clockReading else { return }
+        let t = now
+        // Already at zero, there is nothing left to pause: the set is logged.
+        if r.finished != nil { logEnded(r) } else { mutate(behindPreview: true) { SetTimerRules.toggle(&$0, at: t) } }
+        tick()
+    }
     /// "Cancelar": nothing is logged and the set goes back to its target.
     public func cancelClock() { mutate { $0.timer = nil }; said = nil; sounded = nil }
 
-    private var clockReading: SetTimerReading? { session?.timer.map { SetTimerRules.read($0, at: now) } }
+    /// The clock is always the one of the workout in progress, also with another workout on screen (Live Activity).
+    private var clockReading: SetTimerReading? { flow.session?.timer.map { SetTimerRules.read($0, at: now) } }
+
+    private var inSummary: Bool { flow.screen == .summary }
+
+    /// A countdown that got to zero where nothing follows it: behind another workout or the summary. On its own screen,
+    /// `tick` logs it and says so.
+    private func logEnded(_ r: SetTimerReading) {
+        guard isPreview || inSummary, let f = r.finished else { return }
+        logClock(seconds: f.seconds, at: f.at, activity: false)
+    }
+
+    private func logClock(seconds: Int, at when: Date, activity: Bool = true) {
+        let summary = inSummary
+        mutate(activity: activity, behindPreview: true) {
+            if summary { SetTimerRules.logInSummary(&$0, seconds: seconds, at: when) } else { SetTimerRules.log(&$0, seconds: seconds, at: when) }
+        }
+        logged()
+    }
 
     private func logged() {
         said = nil; sounded = nil
+        // From the Live Activity, the person may be on another workout or already on the summary: they stay there.
+        guard !isPreview, !inSummary else { return }
         Task { await askPermissionIfNeeded() }
         finishIfComplete()
     }
@@ -1349,8 +1376,7 @@ public final class SessionModel {
         defer { flow.clockTicking = false }
         if let f = r.finished {
             announce(T.sessionSetTimeUpNotification(t.set + 1, s.exercises[t.exercise].exercise.name(flow.language)))
-            mutate(activity: false) { SetTimerRules.log(&$0, seconds: f.seconds, at: f.at) }
-            logged()
+            logClock(seconds: f.seconds, at: f.at, activity: false)
             return
         }
         // The new phase is kept, so the store and the Live Activity follow it.
@@ -1396,7 +1422,6 @@ public final class SessionModel {
 
     /// O que o serviço aceita numa série (FinishWorkoutSession): fora disso, o treino inteiro seria recusado ao salvar.
     static let repsAccepted = 1...200
-    static let durationAccepted = 1...7200
     static let loadAccepted = 0.0...999.0
 
     /// Os valores dos campos da série atual; nil com um campo vazio, que não é número ou que o serviço não aceita.
@@ -1687,6 +1712,31 @@ public final class SummaryModel {
         flow.session.map { SessionSummary($0, endedAt: $0.endedAt ?? useCases.now) }
     }
 
+    // MARK: The clock of a set still running (RF-SAU-EXECUCAO-016)
+
+    /// What the end of the set gets here; the tests listen.
+    var signal: @MainActor () -> Void = { RestSoundPlayer.signal(.end, soundOn: false) }
+    var announce: @MainActor (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
+
+    public var clockRunning: Bool { flow.session?.timer != nil && canCorrect }
+
+    /// The summary opened with the countdown of a set running: at zero the set enters the numbers and what is saved, as
+    /// the alert outside the app says. Called while the summary is on screen and before saving.
+    public func followClock() {
+        guard clockRunning, var s = flow.session, let t = s.timer, s.exercises.indices.contains(t.exercise) else { return }
+        let time = useCases.now
+        guard let f = SetTimerRules.read(t, at: time).finished else { return }
+        let fresh = SetTimerRules.cue(t, at: time) == .end
+        SetTimerRules.logInSummary(&s, seconds: f.seconds, at: f.at)
+        flow.clockTicking = true
+        flow.session = s
+        flow.clockTicking = false
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+        if fresh { signal() }
+        announce(T.sessionSetTimeUpNotification(t.set + 1, s.exercises[t.exercise].exercise.name(flow.language)))
+    }
+
     /// Mostra "Atualizar o treino com essas mudanças" só quando a estrutura mudou.
     public var structureChanged: Bool {
         guard let s = flow.session else { return false }
@@ -1696,6 +1746,7 @@ public final class SummaryModel {
     /// "Salvar treino" com séries faltando pergunta antes: "Concluir com 18 de 24 séries?" (RF-SAU-EXECUCAO-007 C03). Devolve
     /// true quando salvou; com a pergunta na tela, false.
     public func requestSave() async -> Bool {
+        followClock()
         if !busy, !discarding, !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) {
             dialog = .incomplete(done: p.done, total: p.total)
             return false
@@ -1716,16 +1767,20 @@ public final class SummaryModel {
         guard canCorrect, let e = flow.session?.exercises.first(where: { $0.id == exerciseId }), e.sets.indices.contains(set), e.sets[set].done else { return }
         if edit?.exerciseId == exerciseId, edit?.set == set { edit = nil; return }
         let v = e.sets[set].value
-        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.loadField) ?? "", reps: (v.durationSeconds ?? v.reps).map(String.init) ?? "")
+        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.loadField) ?? "", reps: v.durationSeconds.map(Fmt.setTime) ?? v.reps.map(String.init) ?? "")
     }
 
     /// Os valores digitados; nil com um campo vazio ou que não serve ("Pronto" fica indisponível).
     public var editedValue: LoggedSet? {
         guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }), e.sets.indices.contains(x.set),
-              let count = Int(x.reps.trimmingCharacters(in: .whitespaces)),
-              (e.exercise.logType.hasDuration ? SessionModel.durationAccepted : SessionModel.repsAccepted).contains(count) else { return nil }
+              let count = e.exercise.logType.hasDuration ? Fmt.parseSetTime(x.reps) : Int(x.reps.trimmingCharacters(in: .whitespaces)) else { return nil }
         var v = e.sets[x.set].value
-        if e.exercise.logType.hasDuration { v.durationSeconds = count } else { v.reps = count }
+        if e.exercise.logType.hasDuration {
+            v.durationSeconds = count
+        } else {
+            guard SessionModel.repsAccepted.contains(count) else { return nil }
+            v.reps = count
+        }
         // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
         if e.exercise.logType.hasLoad, x.load != v.loadKg.map(Fmt.loadField) ?? "" {
             guard let typed = SessionModel.load(x.load) else { return nil }
@@ -1780,6 +1835,7 @@ public final class SummaryModel {
     }
 
     public func save() async -> Bool {
+        followClock()
         guard var s = flow.session, !busy, !discarding else { return false }
         busy = true; actionError = nil; dialog = nil
         // Salvo no aparelho, o treino já não muda: os campos da correção não ficam na tela sem efeito.

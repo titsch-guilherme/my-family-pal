@@ -165,7 +165,9 @@ struct SummaryNumbers: View {
                          text: Binding(get: { model.edit?.load ?? "" }, set: { model.edit?.load = $0 }), kind: .decimal, maxLength: 7, onSubmit: model.finishEdit)
             }
             MfpField(e.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps,
-                     text: Binding(get: { model.edit?.reps ?? "" }, set: { model.edit?.reps = $0 }), kind: .integer, maxLength: 4, onSubmit: model.finishEdit)
+                     text: Binding(get: { model.edit?.reps ?? "" }, set: { model.edit?.reps = $0 }),
+                     // "1:05:00": the time is typed as it is shown (RN-SAU-EXECUCAO-017).
+                     kind: e.exercise.logType.hasDuration ? .time : .integer, maxLength: e.exercise.logType.hasDuration ? 7 : 4, onSubmit: model.finishEdit)
             MfpButton(T.summaryEditDone) { model.finishEdit() }
                 .disabled(model.editedValue == nil)
                 .fixedSize()

@@ -165,6 +165,14 @@ public enum SetTimerRules {
         s.timer = nil
     }
 
+    /// The set ends with the summary already open: no rest starts, and the workout lasts until the end of that set.
+    static func logInSummary(_ s: inout WorkoutSession, seconds: Int, at when: Date) {
+        log(&s, seconds: seconds, at: when)
+        s.rest = nil
+        s.endedAt = s.endedAt.map { max($0, when) }
+        s.lastActivityAt = max(s.lastActivityAt, when)
+    }
+
     /// "Pausar" and "Retomar" of the clock of the set. With the workout paused, resuming it resumes the workout.
     public static func toggle(_ s: inout WorkoutSession, at now: Date) {
         guard var t = s.timer else { return }

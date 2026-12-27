@@ -57,6 +57,13 @@ public struct SummaryView: View {
         .task {
             await model.load()
         }
+        // The countdown of a set may end with the summary open: the set enters the numbers here (RF-SAU-EXECUCAO-016).
+        .task(id: model.clockRunning) {
+            while model.clockRunning, !Task.isCancelled {
+                model.followClock()
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+        }
     }
 
     @ViewBuilder private func content(_ s: WorkoutSession, _ sum: SessionSummary, wide: Bool, regular: Bool) -> some View {

@@ -389,6 +389,110 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
         #expect(heard.sound == [false, false] && cancelled == 0)
     }
 
+    /// The last set of the workout counting down, and the summary opened over it.
+    private func summaryOver(_ gone: Int) async throws -> (World, SessionModel, SummaryModel, Heard) {
+        let w = await World()
+        var s = try await w.cardio(current: side)
+        SessionRules.logSet(&s, exercise: side, set: 0, at: w.clock.now)
+        s.rest = nil
+        let (m, heard) = model(w, s)
+        #expect(m.startClock() == .started)
+        pass(w, m, gone)
+        m.finish()
+        let sum = SummaryModel(useCases: w.uc, flow: m.flow)
+        sum.signal = { heard.cues.append(.end) }
+        sum.announce = { heard.said.append($0) }
+        return (w, m, sum, heard)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C02 A contagem chega ao fim com o resumo aberto: a série entra nos números e no que é salvo")
+    func endInSummary() async throws {
+        // Two sides of 30 s, with 5 s before each: 70 s.
+        let (w, m, sum, heard) = try await summaryOver(60)
+        let sets = try #require(sum.summary).sets
+        w.clock.advance(9)
+        sum.followClock()
+        #expect(sum.clockRunning && sum.summary?.sets == sets)
+        w.clock.advance(1)
+        sum.followClock()
+        #expect(!sum.clockRunning && sum.summary?.sets == sets + 1 && logged(m, side) == [30, 30])
+        #expect(m.session?.rest == nil && m.session?.endedAt == w.clock.now && m.flow.stack == [.session, .summary])
+        #expect(heard.cues.last == .end && heard.said.last == "Tempo! Série 2 de Prancha lateral registrada.")
+        await m.flow.settled()
+        #expect(await w.store.load(memberId: World.g)?.exercises[side].doneCount == 2)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C12 Salvar treino leva a série que terminou com o app fechado, com a hora do fim")
+    func saveAfterEnd() async throws {
+        let (w, m, sum, heard) = try await summaryOver(60)
+        let end = w.clock.now.addingTimeInterval(10)
+        w.clock.advance(120)
+        await w.gateway.setOffline(true)
+        #expect(!(await sum.requestSave()) && sum.dialog == nil && sum.savedOffline)
+        #expect(logged(m, side) == [30, 30] && m.session?.endedAt == end && !heard.cues.contains(.end))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C11 Parar e registrar fora do app, com o resumo aberto, não abre outro resumo nem descanso")
+    func outsideInSummary() async throws {
+        let (_, m, sum, _) = try await summaryOver(60)
+        m.nextOfClockOutside()
+        #expect(logged(m, side) == [30, 20] && m.session?.rest == nil && m.flow.stack == [.session, .summary] && !sum.clockRunning)
+    }
+
+    /// The countdown of the plank, and another workout on screen.
+    private func previewOver(_ w: World) async throws -> SessionModel {
+        let (m, _) = model(w, try await w.cardio(current: plank))
+        #expect(m.startClock() == .started)
+        pass(w, m, 15)
+        let other = try await World().start("w-pull1")
+        m.flow.preview = WorkoutPreview(session: other, workout: Workout(id: "w-pull1", memberId: World.g, name: "Puxar 1", items: []),
+                                        member: try await w.member(World.g), viewer: try await w.viewer())
+        #expect(m.isPreview && m.session?.timer == nil)
+        return m
+    }
+    private func plankSets(_ m: SessionModel) -> [Int?] { m.flow.session?.exercises[plank].sets.map { $0.done ? $0.value.durationSeconds : nil } ?? [] }
+
+    @Test("[RF-SAU-EXECUCAO-016] C11 Com outro treino à mostra, os botões fora do app valem para o relógio em andamento")
+    func outsideBehindPreview() async throws {
+        let w = await World(), m = try await previewOver(w), shown = m.session
+        m.toggleClock()
+        #expect(m.flow.session?.timer?.isPaused == true)
+        w.clock.advance(60)
+        m.toggleClock()
+        #expect(m.flow.session?.timer?.isPaused == false)
+        w.clock.advance(2)
+        m.nextOfClockOutside()
+        #expect(plankSets(m) == [12, nil, nil] && m.flow.session?.timer == nil && m.flow.session?.rest != nil)
+        #expect(m.isPreview && m.session == shown && m.sheet == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C11 Com outro treino à mostra e a contagem já no zero, o botão registra a série na hora do fim")
+    func endedBehindPreview() async throws {
+        for press in [{ $0.toggleClock() }, { $0.nextOfClockOutside() }] as [@MainActor (SessionModel) -> Void] {
+            let w = await World(), m = try await previewOver(w)
+            w.clock.advance(25)
+            press(m)
+            // 40 s gone of 35: the rest of 60 s began 5 s ago.
+            #expect(plankSets(m) == [30, nil, nil] && m.flow.session?.rest?.remaining(at: w.clock.now) == 55)
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C09 Corrigir o tempo no resumo: como aparece e até 6 h")
+    func correctTime() async throws {
+        let w = await World()
+        var s = try await w.cardio(current: plank)
+        s.exercises[run].sets[0].value.durationSeconds = 1421
+        let (m, _) = model(w, s)
+        m.finish()
+        let sum = SummaryModel(useCases: w.uc, flow: m.flow), id = s.exercises[run].id
+        sum.editSet(id, 0)
+        #expect(sum.edit?.reps == "23:41" && sum.editedValue?.durationSeconds == 1421)
+        for wrong in ["", "1:75", "6:00:01"] { sum.edit?.reps = wrong; #expect(sum.editedValue == nil, "\(wrong)") }
+        sum.edit?.reps = "2:05:00"
+        sum.finishEdit()
+        #expect(sum.edit == nil && logged(m, run) == [7500])
+    }
+
     @Test("[RF-SAU-EXECUCAO-016] C09 Trocar outro exercício só hoje: o relógio segue no que está correndo")
     func swapElsewhere() async throws {
         var s = try await RfSauExecucao016Tests.begin(side)
