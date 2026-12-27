@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Escolhe as jornadas do Maestro que um PR precisa rodar, pelo que ele muda (DEC-2020).
+
+Entram, por plataforma:
+
+- **RF**: as jornadas que a matriz (`cobertura-e2e.json`) liga aos RFs que o PR toca, quando ele muda o app da plataforma;
+- **jornada**: a que o próprio PR escreve ou muda;
+- **peça**: para cada subflow ou script que ele muda, a jornada mais curta que passa por ele, se nenhuma das escolhidas já
+  passa. Uma prova que a peça funciona; as outras jornadas que a usam ficam para a rodada completa da noite.
+
+A lista é o que rodar durante o trabalho. O que o portão exige está no `auditoria_dev.py gate`.
+
+Uso (a partir da raiz do repositório; só biblioteca padrão):
+
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/jornadas_do_pr.py [--base origin/main] [--rfs RF-...] [--json]
+
+Os minutos são estimativa pelo número de passos: 1,5 s por passo nos dois apps, a média das suítes medidas em 2026-12-25.
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # o -I tira a pasta do script do caminho
+import auditoria_dev as ad  # noqa: E402
+import cobertura_e2e as cob  # noqa: E402
+
+COMPONENTE = {"and": "app-android", "ios": "app-ios"}
+SISTEMA = {"and": "android", "ios": "ios"}
+SEGUNDOS_POR_PASSO = 1.5
+REFERENCIA = re.compile(r"^\s*(?:-\s+)?(?:runFlow|runScript|file):\s*[\"']?([^\s\"']+\.(?:ya?ml|js))")
+# Peças que as jornadas não citam: o que as executa, e quem depende de cada uma.
+DE_TODAS = ("config.yaml", "scripts/rodar.sh")
+DO_CONVITE = "scripts/link-do-convite.sh"
+
+
+def _recuo(linha: str) -> int:
+    return len(linha) - len(linha.lstrip())
+
+
+def linhas_da_plataforma(texto: str, plat: str) -> list[str]:
+    """As linhas do fluxo que valem na plataforma: sai o bloco `runFlow` cujo `when` pede a outra."""
+    linhas = [l for l in texto.splitlines() if l.strip() and not l.lstrip().startswith("#")]
+    out, i = [], 0
+    while i < len(linhas):
+        if re.match(r"\s*- runFlow:\s*$", linhas[i]):
+            fim = i + 1
+            while fim < len(linhas) and _recuo(linhas[fim]) > _recuo(linhas[i]):
+                fim += 1
+            bloco = linhas[i + 1:fim]
+            filho = min((_recuo(l) for l in bloco), default=0)
+            pede, no_when = "", False
+            for l in bloco:
+                if _recuo(l) == filho:
+                    no_when = l.strip() == "when:"
+                elif no_when and (m := re.match(r"\s*platform:\s*[\"']?(\w+)", l)):
+                    pede = m[1].lower()
+            if pede and pede != SISTEMA[plat]:
+                i = fim
+                continue
+        out.append(linhas[i])
+        i += 1
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def percurso(arquivo: Path, plat: str) -> tuple[frozenset[Path], int]:
+    """(arquivos por que o fluxo passa na plataforma, com ele; passos que ele dá, com os dos subflows a cada chamada)."""
+    if not arquivo.is_file():
+        return frozenset(), 0
+    if arquivo.suffix == ".js":
+        return frozenset({arquivo}), 0
+    arquivos, passos, no_corpo = {arquivo}, 0, False
+    for l in linhas_da_plataforma(arquivo.read_text(encoding="utf-8"), plat):
+        if l.startswith("---"):
+            no_corpo = True
+        elif m := REFERENCIA.match(l):
+            dele, n = percurso((arquivo.parent / m[1]).resolve(), plat)
+            arquivos |= dele
+            passos += n
+        elif no_corpo and l.lstrip().startswith("- ") and "runFlow:" not in l:
+            passos += 1
+    return frozenset(arquivos), passos
+
+
+def jornadas(e2e: Path, plat: str) -> dict[tuple[str, str], Path]:
+    """(módulo, jornada) → arquivo, das que têm a tag da plataforma. Os fluxos antigos, sem número na pasta, ficam de fora."""
+    return {(p.parent.name, p.stem): p for p in sorted((e2e / "flows").glob("[0-9][0-9]-*/*.yaml")) if cob.plataformas_da_jornada(p, plat)}
+
+
+def _usa_link(arquivos: frozenset[Path]) -> bool:
+    return any("openLink" in a.read_text(encoding="utf-8") for a in arquivos if a.suffix != ".js")
+
+
+def escolher(e2e: Path, plat: str, alterados: set[str], tocados: set[str], matriz: list[dict], muda_app: bool) -> tuple[dict, list[str]]:
+    """({(módulo, jornada): motivos}, RFs tocados sem jornada na plataforma).
+
+    `alterados`: caminhos relativos a `e2e`. `matriz`: linhas de todos os módulos, com `modulo`. `muda_app`: o PR muda o
+    código do app da plataforma; sem isso, o RF tocado não pede jornada nela.
+    """
+    todas = jornadas(e2e, plat)
+    escolhidas: dict[tuple[str, str], list[str]] = {}
+    sem_jornada = []
+    for rf in sorted(tocados) if muda_app else []:
+        linhas = [l for l in matriz if l["rf"] == rf and l["plataforma"] == plat]
+        dele = {(l["modulo"], l.get("jornada")) for l in linhas if l["situacao"] == "coberto"} & set(todas)
+        for j in sorted(dele):
+            escolhidas.setdefault(j, []).append(rf)
+        if linhas and not dele:
+            sem_jornada.append(rf)
+    for j, arq in todas.items():
+        if str(arq.relative_to(e2e)) in alterados:
+            escolhidas.setdefault(j, []).append("a jornada mudou")
+
+    raiz = e2e.resolve()
+    passa = {j: percurso(arq.resolve(), plat) for j, arq in todas.items()}
+    usam: dict[str, set] = {}
+    for f in sorted(alterados):
+        if f in DE_TODAS:
+            usam[f] = set(todas)
+        elif f == DO_CONVITE:
+            usam[f] = {j for j, (arqs, _) in passa.items() if _usa_link(arqs)} if plat == "and" else set()
+        elif f.startswith(("subflows/", "scripts/")):
+            usam[f] = {j for j, (arqs, _) in passa.items() if raiz / f in arqs}
+    faltam = {f for f, js in usam.items() if js and not js & set(escolhidas)}
+    while faltam:
+        # A que cobre mais peças por passo; no empate, o nome, para a lista não variar.
+        melhor = max(sorted(passa), key=lambda j: sum(j in usam[f] for f in faltam) / max(passa[j][1], 1))
+        dela = sorted(f for f in faltam if melhor in usam[f])
+        escolhidas[melhor] = [f"passa por `{f}`" for f in dela]
+        faltam -= set(dela)
+    return dict(sorted(escolhidas.items())), sem_jornada
+
+
+def minutos(e2e: Path, plat: str, js) -> int:
+    todas = jornadas(e2e, plat)
+    return round(sum(percurso(todas[j].resolve(), plat)[1] for j in js) * SEGUNDOS_POR_PASSO / 60)
+
+
+def matriz_completa() -> list[dict]:
+    return [{**l, "modulo": m} for m in cob.modulos() for l in (cob.ler(m) or {}).get("linhas", [])]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--base", default="origin/main", help="ref de comparação (padrão origin/main)")
+    ap.add_argument("--rfs", help="RFs que o PR muda e o código não cita (somam aos achados)")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    ad.R = ad.raiz()
+    ad.carregar_modulos()
+    base = ad.git("merge-base", a.base, "HEAD").strip()
+    if not base:
+        sys.exit(f"O git não acha {a.base}: rode `git fetch origin main`.")
+    alterados, _, citados = ad.mudancas_do_pr(base)
+    mapa = ad.mapa_de_capacidades()
+    tocados = (citados & set(mapa)) | ad.rfs_pedidos(a.rfs, mapa)
+    e2e, matriz = Path(ad.R, ad.JORNADAS_MOBILE), matriz_completa()
+    das_jornadas = {os.path.relpath(f, ad.JORNADAS_MOBILE) for f in alterados if ad.na_pasta(f, ad.JORNADAS_MOBILE)}
+    saida = {}
+    for plat, comp in COMPONENTE.items():
+        muda_app = any(ad.na_pasta(f, ad.RAIZ_COMP[comp]) for f in alterados)
+        js, sem = escolher(e2e, plat, das_jornadas, tocados, matriz, muda_app)
+        saida[plat] = {"jornadas": [{"modulo": m, "jornada": j, "motivos": mot} for (m, j), mot in js.items()],
+                       "rfs_sem_jornada": sem, "minutos": minutos(e2e, plat, js), "minutos_de_todas": minutos(e2e, plat, jornadas(e2e, plat))}
+    if a.json:
+        print(json.dumps({"rfs_tocados": sorted(tocados), **saida}, ensure_ascii=False, indent=2))
+        return 0
+    print(f"RFs que o PR toca: {', '.join(sorted(tocados)) or 'nenhum'}")
+    for plat, comp in COMPONENTE.items():
+        d = saida[plat]
+        print(f"\n{ad.ROTULO_PLAT[plat]}: {len(d['jornadas'])} jornada(s), cerca de {d['minutos']} min (todas: {d['minutos_de_todas']} min)")
+        por_mod: dict[str, list[str]] = {}
+        for x in d["jornadas"]:
+            print(f"  {x['modulo']}/{x['jornada']} — {'; '.join(x['motivos'])}")
+            por_mod.setdefault(x["modulo"], []).append(x["jornada"])
+        if d["rfs_sem_jornada"]:
+            print(f"  sem jornada na matriz: {', '.join(d['rfs_sem_jornada'])}")
+        for mod, js in por_mod.items():
+            print(f"  $ python3 -I {os.path.relpath(ad.__file__, ad.R)} testes {mod} --executar --componentes {comp} --jornadas {','.join(js)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

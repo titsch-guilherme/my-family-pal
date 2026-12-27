@@ -18,6 +18,16 @@ private final class FakeEndpoint: TokenEndpoint, @unchecked Sendable {
     func revoke(refreshToken: String) async { revoked.append(refreshToken) }
 }
 
+private struct NoNetwork: TokenEndpoint {
+    func token(_ form: [String: String]) async throws -> TokenResponse? { throw TokenEndpointUnavailable() }
+    func revoke(refreshToken: String) async {}
+}
+
+private actor Ended {
+    private(set) var count = 0
+    func add() { count += 1 }
+}
+
 /// Returns the callback URL built from the login URL (to copy the `state`).
 private struct FakeBrowser: WebAuthenticator {
     let reply: @Sendable (URLComponents) -> URL?
@@ -74,6 +84,47 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(seen.ephemeral == [false, true])
     }
 
+    /// Reauthenticates a session of `u-ana` and gets the tokens with these claims.
+    private func reauthenticated(_ claims: String) async -> (SignInOutcome, MemoryStore, FakeEndpoint, CognitoSessionProvider) {
+        let current = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
+        let store = MemoryStore(current)
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: jwt(claims), idToken: nil, refreshToken: "r-new", expiresIn: 3600))
+        let browser = FakeBrowser { login in URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=\(state(login))") }
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: browser)
+        return (await provider.reauthenticate(), store, endpoint, provider)
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticar com outra conta falha: a sessão continua a mesma e o token recebido é revogado")
+    func reauthenticationWithAnotherAccount() async {
+        let (outcome, store, endpoint, provider) = await reauthenticated(#"{"sub":"s-leo","mfp:uid":"u-leo","exp":4102444800}"#)
+        #expect(outcome == .failed)
+        #expect(await provider.currentSession()?.userId == "u-ana")
+        #expect(store.value?.refreshToken == "r-ana")
+        #expect(endpoint.revoked == ["r-new"])
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação recusada pelo serviço de login, como a de uma conta bloqueada, falha e mantém a sessão atual")
+    func refusedReauthenticationKeepsTheSession() async {
+        let current = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
+        for query in ["code=abc", "error=invalid_request&error_description=PreAuthentication%20failed%20account-blocked"] {
+            let store = MemoryStore(current)
+            let browser = FakeBrowser { login in URL(string: "com.myfamilypal.app.dev:/oauth2redirect?\(query)&state=\(state(login))") }
+            let provider = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: store, authenticator: browser)
+            #expect(await provider.reauthenticate() == .failed)
+            #expect(await provider.currentSession()?.userId == "u-ana")
+            #expect(store.value?.refreshToken == "r-ana")
+        }
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) a mesma conta é aceita pelo `mfp:uid` ou, num token sem ele, pelo `sub`",
+          arguments: [#"{"sub":"s-other","mfp:uid":"u-ana","exp":4102444800}"#, #"{"sub":"s-ana","exp":4102444800}"#])
+    func reauthenticationWithTheSameAccount(claims: String) async {
+        let (outcome, store, endpoint, _) = await reauthenticated(claims)
+        #expect(outcome == .success)
+        #expect(store.value?.refreshToken == "r-new")
+        #expect(endpoint.revoked.isEmpty)
+    }
+
     @Test func cancelAndNotInvited() async {
         let cancelled = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: MemoryStore(), authenticator: FakeBrowser { _ in nil })
         #expect(await cancelled.signIn() == .cancelled)
@@ -99,6 +150,59 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         let refused = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: refusedStore, authenticator: FakeBrowser { _ in nil })
         #expect(await refused.accessToken() == nil)
         #expect(refusedStore.value == nil)
+    }
+
+    /// Counts the notices of the app session over a real provider whose token has expired.
+    private func appSession(_ endpoint: any TokenEndpoint) -> (AppSession, Ended) {
+        let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(old), authenticator: FakeBrowser { _ in nil })
+        let ended = Ended()
+        return (AppSession(inner: provider) { await ended.add() }, ended)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C02 (DIV-2100) a refused refresh tells the app that the session ended, once")
+    func refusedRefreshTellsTheApp() async {
+        let (session, ended) = appSession(FakeEndpoint(nil))
+        #expect(await session.accessToken() == nil)
+        #expect(await ended.count == 1)
+        #expect(await session.currentSession() == nil)
+        #expect(await session.accessToken() == nil)
+        #expect(await ended.count == 1)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2100) without network, or with the token renewed, the session goes on and the app is not told")
+    func sessionThatGoesOn() async {
+        let (offline, offlineEnded) = appSession(NoNetwork())
+        #expect(await offline.accessToken() == nil)
+        #expect(await offline.currentSession() != nil)
+        #expect(await offlineEnded.count == 0)
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let (renewed, renewedEnded) = appSession(FakeEndpoint(TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600)))
+        #expect(await renewed.accessToken() == fresh)
+        #expect(await renewedEnded.count == 0)
+    }
+
+    @Test("leaving the account still tells the app")
+    func signOutTellsTheApp() async {
+        let (session, ended) = appSession(FakeEndpoint(nil))
+        await session.signOut()
+        #expect(await ended.count == 1)
+        #expect(await session.currentSession() == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2100) only 400 and 401 are a refusal of the sign-in service; the rest may pass")
+    func onlyARefusalEndsTheSession() throws {
+        for status in [400, 401] { #expect(try TokenAnswer.read(status, nil) == nil) }
+        for status in [0, 200, 302, 403, 404, 408, 429, 500, 503] {
+            #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(status, nil) }
+        }
+        // InitiateAuth: the limit of requests comes with 400, and a challenge with 200.
+        #expect(throws: TokenEndpointUnavailable.self) {
+            try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"TooManyRequestsException"}"#.utf8))
+        }
+        #expect(try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"NotAuthorizedException"}"#.utf8)) == nil)
+        #expect(try HTTPPasswordAuthAPI.answer(200, Data(#"{"ChallengeName":"NEW_PASSWORD_REQUIRED"}"#.utf8)) == nil)
+        #expect(throws: TokenEndpointUnavailable.self) { try HTTPPasswordAuthAPI.answer(500, Data()) }
     }
 
     @Test func signOutRevokesTheRefreshToken() async {
