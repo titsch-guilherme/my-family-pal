@@ -96,7 +96,7 @@ onFlowComplete:
 - tapOn: "Escolher Supino reto com barra"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
-    visible: "2 exercícios · .*"
+    visible: "2 exercícios.· .*"
     timeout: 30000
 
 # Nos treinos do Leo: o exercício está disponível, com o selo, e vem depois dos que começam com o termo buscado.
@@ -137,7 +137,7 @@ onFlowComplete:
 - tapOn: "Escolher Supino reto com barra"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
-    visible: "2 exercícios · .*"
+    visible: "2 exercícios.· .*"
     timeout: 30000
 
 # Excluir em uso: a confirmação diz de quantos treinos ele sai (EXERCICIO-004 C02).
@@ -175,6 +175,6 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Voltar"
 - extendedWaitUntil:
-    visible: "1 exercício · .*"
+    visible: "1 exercício.· .*"
     timeout: 30000
 - takeScreenshot: ${PLAT}-e2e-03-51-treino-sem-o-exercicio

@@ -62,7 +62,7 @@ onFlowComplete:
 - repeat:
     times: 5
     while:
-      notVisible: "(.*, )?1 exercício · .*"
+      notVisible: "(.*, )?1 exercício.· .*"
     commands:
       - runFlow: ../../subflows/sessao-reler-treinos.yaml
       - scroll
@@ -70,7 +70,7 @@ onFlowComplete:
 - runFlow:
     file: ../../subflows/sessao-abrir-treino.yaml
     env:
-      CARTAO: "2 exercícios · .*"
+      CARTAO: "2 exercícios.· .*"
 
 # O toque no segundo exercício abre a execução dele sem começar: sem relógio e sem registrar. "Iniciar treino" começa
 # pelo primeiro (EXECUCAO-001 C05).
@@ -152,7 +152,7 @@ onFlowComplete:
           while:
             visible: "Criar plano de treino"
           commands:
-            - tapOn: "2 exercícios · .*"
+            - tapOn: "2 exercícios.· .*"
             - waitForAnimationToEnd
       - extendedWaitUntil:
           visible: "Ações de Agachamento livre"
@@ -173,7 +173,7 @@ onFlowComplete:
 - assertVisible: "Treino em andamento"
 # No iPhone a linha do treino é um elemento só, com o nome.
 - scrollUntilVisible:
-    element: "(.*, )?1 exercício · .*"
+    element: "(.*, )?1 exercício.· .*"
     direction: DOWN
 - waitForAnimationToEnd
 - repeat:
@@ -181,7 +181,11 @@ onFlowComplete:
     while:
       visible: "Criar plano de treino"
     commands:
-      - tapOn: "(.*, )?1 exercício · .*"
+      # O aviso "Treino em andamento" empurra a lista: o segundo treino pode ficar abaixo da dobra.
+      - scrollUntilVisible:
+          element: "(.*, )?1 exercício.· .*"
+          direction: DOWN
+      - tapOn: "(.*, )?1 exercício.· .*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Ações de Rosca direta"
@@ -254,7 +258,7 @@ onFlowComplete:
 - runFlow:
     file: ../../subflows/sessao-abrir-treino.yaml
     env:
-      CARTAO: "2 exercícios · .*"
+      CARTAO: "2 exercícios.· .*"
 - tapOn: "Iniciar este treino"
 - extendedWaitUntil:
     visible: "Nota da última vez: Banco no furo tres"

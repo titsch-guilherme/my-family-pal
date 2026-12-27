@@ -44,15 +44,15 @@ onFlowComplete:
     timeout: 30000
 - waitForAnimationToEnd
 # A lista mostra a duração estimada (TREINO-015 C02).
-- assertVisible: "5 exercícios · cerca de .* min.*"
-- tapOn: "5 exercícios · .*"
+- assertVisible: "5 exercícios.· cerca de .* min.*"
+- tapOn: "5 exercícios.· .*"
 - extendedWaitUntil:
     visible: "Iniciar este treino"
     timeout: 20000
 - extendedWaitUntil:
-    visible: "Cerca de .* · 5 exercícios · descanso padrão 1:30"
+    visible: "Cerca de .*·.5 exercícios.· descanso padrão 1:30"
     timeout: 20000
-- copyTextFrom: "Cerca de .* · 5 exercícios.*"
+- copyTextFrom: "Cerca de .*·.5 exercícios.*"
 - evalScript: ${output.duracao = maestro.copiedText}
 
 # A prancha é por tempo: entra com 3 × 60 s, sem repetições, e aceita 45 segundos (TREINO-003 C02). O descanso começa
@@ -90,9 +90,9 @@ onFlowComplete:
     timeout: 20000
 # Três descansos de mais 1:30 e três séries de menos 15 s: a estimativa sobe (TREINO-015 C02).
 - scrollUntilVisible:
-    element: "Cerca de .* · 5 exercícios.*"
+    element: "Cerca de .*·.5 exercícios.*"
     direction: UP
-- copyTextFrom: "Cerca de .* · 5 exercícios.*"
+- copyTextFrom: "Cerca de .*·.5 exercícios.*"
 - assertTrue: ${maestro.copiedText != output.duracao}
 - runFlow:
     file: ../../subflows/abrir-series.yaml
@@ -132,7 +132,7 @@ onFlowComplete:
     when:
       platform: Android
     commands:
-      - copyTextFrom: "Cerca de .* · 5 exercícios.*"
+      - copyTextFrom: "Cerca de .*·.5 exercícios.*"
       - evalScript: ${output.antesDeArrastar = maestro.copiedText}
       - swipe: { start: "6%, 46%", end: "6%, 36%", duration: 1200 }
       - extendedWaitUntil:
@@ -140,7 +140,7 @@ onFlowComplete:
             text: "Supino reto com barra"
             below: "Prancha"
           timeout: 20000
-      - copyTextFrom: "Cerca de .* · 5 exercícios.*"
+      - copyTextFrom: "Cerca de .*·.5 exercícios.*"
       - assertTrue: ${maestro.copiedText.split(" · ")[0] == output.antesDeArrastar.split(" · ")[0]}
       - takeScreenshot: ${PLAT}-e2e-03-52-arrastado
       - extendedWaitUntil:
@@ -255,7 +255,7 @@ onFlowComplete:
     when:
       notVisible: "Iniciar este treino"
     commands:
-      - tapOn: "5 exercícios · .*"
+      - tapOn: "5 exercícios.· .*"
 - extendedWaitUntil:
     visible: "Iniciar este treino"
     timeout: 20000
