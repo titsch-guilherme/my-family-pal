@@ -273,6 +273,266 @@
       "aderencia": 0.9488,
       "regioes": [],
       "regra": "rasterização do texto do Android no tema escuro (medidas, cores e quebras de linha iguais ao protótipo; o tema claro fica em 95,7%)"
+    },
+    {
+      "arquivo": "and-preferencias-compact-escuro-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.8251,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1262,
+          "x": 0.082,
+          "y": 0.341,
+          "w": 0.862,
+          "h": 0.19
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-compact-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.8338,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1334,
+          "x": 0.062,
+          "y": 0.341,
+          "w": 0.923,
+          "h": 0.18
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-dependente-compact-escuro-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.8515,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0479,
+          "x": 0.082,
+          "y": 0.427,
+          "w": 0.841,
+          "h": 0.085
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-dependente-compact-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.8424,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0493,
+          "x": 0.062,
+          "y": 0.427,
+          "w": 0.882,
+          "h": 0.085
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-dependente-medium-escuro-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.861,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0672,
+          "x": 0.154,
+          "y": 0.342,
+          "w": 0.807,
+          "h": 0.152
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-dependente-medium-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.8351,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0725,
+          "x": 0.142,
+          "y": 0.342,
+          "w": 0.831,
+          "h": 0.152
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-idioma-compact-escuro-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "idioma",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.9308,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0356,
+          "x": 0.082,
+          "y": 0.436,
+          "w": 0.677,
+          "h": 0.076
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0266,
+          "x": 0.082,
+          "y": 0.37,
+          "w": 0.554,
+          "h": 0.066
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-idioma-compact-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "idioma",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.9063,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0628,
+          "x": 0.082,
+          "y": 0.37,
+          "w": 0.677,
+          "h": 0.142
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-idioma-medium-escuro-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "idioma",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.9424,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0417,
+          "x": 0.142,
+          "y": 0.371,
+          "w": 0.427,
+          "h": 0.143
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-idioma-medium-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "idioma",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.92,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0394,
+          "x": 0.154,
+          "y": 0.371,
+          "w": 0.415,
+          "h": 0.143
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-medium-escuro-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.8717,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1161,
+          "x": 0.154,
+          "y": 0.342,
+          "w": 0.807,
+          "h": 0.181
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
+    },
+    {
+      "arquivo": "and-preferencias-medium-nativo.png",
+      "decisao": "DEC-2211",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "aba89e33aac1370d",
+      "aderencia": 0.8658,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1273,
+          "x": 0.142,
+          "y": 0.342,
+          "w": 0.831,
+          "h": 0.181
+        }
+      ],
+      "dono": "thread \"Trazer à main as correções esquecidas do Android\", até os PRs 836 e 540 entrarem"
     }
   ],
   "telas_por_plataforma": [

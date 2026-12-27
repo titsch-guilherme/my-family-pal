@@ -11,7 +11,7 @@ import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/wo
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, compareInstants, timerModeOf, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
-import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, problemCode, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { forgetNewExerciseDraft, keepNewExerciseDraft, loadNewExerciseDraft } from './new-exercise-draft.ts';
@@ -149,6 +149,7 @@ export function LibraryPage() {
     setPicked((p) => (p.includes(e.exerciseId) ? p.filter((x) => x !== e.exerciseId) : [...p, e.exerciseId]));
     setPickedOnes((p) => (p.some((x) => x.exerciseId === e.exerciseId) ? p.filter((x) => x.exerciseId !== e.exerciseId) : [...p, e]));
   };
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const confirmAdd = async () => {
     if (!ctx.add || chosen.length === 0) return;
     if (ctx.add === 'new') {
@@ -197,7 +198,7 @@ export function LibraryPage() {
         ctx.add ? (
           <ActionDock aria-label={t.common.mainAction} role="group">
             <div className="tp-dock">
-              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={chosen.length === 0} onClick={() => void confirmAdd()}>
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={chosen.length === 0} onClick={() => void confirmAdd().catch(notSaved)}>
                 {dayName ? t.exercises.addCountToDay(chosen.length, dayName) : t.exercises.addCount(chosen.length)}
               </button>
             </div>
@@ -403,6 +404,7 @@ export function ExerciseCreatePage() {
   const snackbar = useSnackbar();
   const [loaded, setLoaded] = useState(false);
   const create = useCommand(uc.createExercise);
+  const made = useRef<{ readonly content: string; readonly exerciseId: string } | null>(null);
   const update = useCommand(uc.updateExercise);
   const remove = useCommand(uc.deleteExercise);
   const add = useCommand(uc.addExercises);
@@ -454,6 +456,7 @@ export function ExerciseCreatePage() {
   if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const submit = async () => {
     const bad = { name: name.trim().length < 1 || name.trim().length > 80, log: !log };
     setErrors(bad);
@@ -464,7 +467,10 @@ export function ExerciseCreatePage() {
       navigate(withParams(`${LIB}/${editId}`, { ...keep, ...contextParams(ctx) }));
       return;
     }
-    const { exerciseId } = await create.mutateAsync([input]);
+    // Made by a try whose "Adicionar ao treino" failed: only what is missing goes again (DIV-2084).
+    const content = JSON.stringify(input);
+    const exerciseId = made.current?.content === content ? made.current.exerciseId : (await create.mutateAsync([input])).exerciseId;
+    made.current = { content, exerciseId };
     setSaved(true);
     forgetNewExerciseDraft();
     const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, ...FORM_LOG[log]! };
@@ -486,7 +492,7 @@ export function ExerciseCreatePage() {
         confirm ? undefined : (
           <ActionDock aria-label={t.common.mainAction} role="group">
             <div className="tp-dock">
-              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void submit()}>
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void submit().catch(notSaved)}>
                 {ctx.add && !editId ? t.exercises.saveAndAdd : t.common.save}
               </button>
             </div>
@@ -574,7 +580,14 @@ export function ExerciseCreatePage() {
               className="mfp-button mfp-button--danger"
               onClick={async () => {
                 setConfirm(false);
-                await remove.mutateAsync([editId!]);
+                try {
+                  await remove.mutateAsync([editId!]);
+                } catch (e) {
+                  // The workout would be left without exercises: it is edited or deleted first (RF-SAU-EXERCICIO-004 C04).
+                  if (problemCode(e) === 'exercise-is-only-exercise-of-workout') snackbar({ text: t.exercises.deleteOnlyExercise(base.data?.name ?? name), tone: 'error' });
+                  else notSaved();
+                  return;
+                }
                 navigate(withParams(LIB, keep));
               }}
             >
@@ -624,11 +637,13 @@ export function ExerciseDetailPage() {
   });
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
+  const snackbar = useSnackbar();
   if (!household.data || !member || !exercise.data) return <LoadState of={[familyRead, exercise]} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
   const family = x.origin === 'family';
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const addToWorkout = async () => {
     if (!ctx.add) return;
     if (ctx.add === 'new') {
@@ -661,7 +676,7 @@ export function ExerciseDetailPage() {
         ctx.add ? (
           <ActionDock aria-label={t.common.mainAction} role="group">
             <div className="tp-dock">
-              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void addToWorkout()}>
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void addToWorkout().catch(notSaved)}>
                 {t.exercises.addToWorkout}
               </button>
             </div>

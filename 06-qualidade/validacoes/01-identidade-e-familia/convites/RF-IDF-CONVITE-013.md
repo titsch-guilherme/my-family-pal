@@ -50,6 +50,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Trocar de família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Trocar de família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Trocar de família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C02 Trocar de família | ios | integração (app montado, adaptadores em memória, no simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/PersonChangeTests.swift` | Local (simulador iPhone, macOS) | E14 | passou |
 | C03 Saída bloqueada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Saída bloqueada | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C03 Saída bloqueada | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E12 | passou |
@@ -75,7 +76,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-26 | `118ea2497` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#876 (DIV-2190, DIV-2191 e DIV-2192); web: conta 25, família 217, shell 164; capturas do módulo a partir de 95% do protótipo |
 | E12 | 2026-12-26 | `59538cff1` | CI `ci-app-android` (JVM, app inteiro) | passou | [execução 51957471283](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51957471283), na `main` |
 | E13 | 2026-12-25 | `6dbcc1250` | Local macOS (swift test, snapshots) | passou | suíte `family` do iPhone no PR da cópia aberta, posterior às mudanças do `Card`, do `Snackbar` e do perfil; o PR 876 não muda o iPhone, e as mudanças da DIV-2190 nos protótipos são de texto ou de estados fora destes casos |
-| E14 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Family` 250 de 250. C02: quem troca de família deixa de ter no aparelho os dados da anterior |
+| E14 | 2026-12-26 | `b90174b65` | Local (swift test e simulador iPhone, macOS) | passou | PR titsch-guilherme/my-family-pal#805, com as correções da revisão: a troca de família limpa o Início e o que o aparelho guarda, e relê o selo de Família (`DIV-2101`); Core 136, conta 31, família 248, Início 62, Treinos 269, capturas 130 do módulo 01 e 11 do Início, Core no simulador 32, app montado 3 |
+| E15 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Family` 250 de 250. C02: quem troca de família deixa de ter no aparelho os dados da anterior |
 
 ## 3. RNF verificados junto
 

@@ -89,7 +89,8 @@ public final class AccountStartModel {
     }
 }
 
-/// Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011).
+/// Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011). An account that accepted an older version sees
+/// "Os termos mudaram" (Termos `novaVersao`, C03) and, refusing, goes back to the intro: its account stays.
 @Observable @MainActor
 public final class TermsModel {
     public private(set) var busy = false
@@ -98,6 +99,9 @@ public final class TermsModel {
     public private(set) var next: Route?
     /// First name of the Google account, for the greeting ("Olá, Guilherme"); without a name, the greeting does not show.
     public private(set) var firstName: String?
+    /// Whether this is a new version for who already has an account; `nil` until the account is read. Asking for the first
+    /// acceptance of who already has an account, even for a moment, would say that it does not exist.
+    public private(set) var newVersion: Bool?
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
@@ -108,6 +112,11 @@ public final class TermsModel {
 
     public func load() async {
         if let name = await session.currentSession()?.name { firstName = AccountRules.firstName(name) }
+        // Once seen, it stays: the screen comes back from the browser with the documents.
+        guard newVersion == nil else { return }
+        let context = (try? await useCases.gateway.getMyContext()) ?? nil
+        if Task.isCancelled { return }
+        newVersion = context.map(AccountRules.needsNewAcceptance) ?? false
     }
 
     public func accept() async {
@@ -117,14 +126,18 @@ public final class TermsModel {
         defer { busy = false }
         do {
             newAccountOwner(await session.currentSession()?.userId)
-            try await useCases.acceptTerms()
-            next = .familyCreate
+            next = try await useCases.acceptTerms() == .home ? .home : .familyCreate
         } catch {
             self.error = true
         }
     }
 
-    /// Refusing does not create an account; the session ends and the person goes back to the intro.
+    /// Refusing does not create an account ("Conta não criada"); a new version refused signs out, and the account stays.
+    public func refuse() async {
+        if newVersion == true { await backToStart() } else { refused = true }
+    }
+
+    /// The session ends and the person goes back to the intro.
     public func backToStart() async {
         await session.signOut()
         next = .intro
@@ -194,6 +207,9 @@ public final class ProfileModel {
 
     public func reauthenticate() async {
         needsReauth = false
-        _ = await session.reauthenticate()
+        error = false
+        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        let outcome = await session.reauthenticate()
+        error = outcome == .failed || outcome == .restricted
     }
 }

@@ -53,6 +53,39 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         #expect(AccountRules.startDestination(current) == .createFamily)
     }
 
+    // DIV-2191: "Os termos mudaram" is for who already has an account; "Antes de começar", for who does not.
+    @Test("[RF-IDF-AUTH-011] C03 a tela só diz que os termos mudaram a quem já tem conta, e aceitar leva quem tem família ao início")
+    func newVersionScreen() async {
+        let old = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1", termsAcceptedVersion: "terms-0.0+privacy-0.0")
+        let again = TermsModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: old)), session: FakeSessionProvider())
+        again.newAccountOwner = { _ in }
+        #expect(again.newVersion == nil)
+        await again.load()
+        #expect(again.newVersion == true)
+        await again.accept()
+        #expect(again.next == .home)
+        // The screen comes back from the documents: the text stays, even with the account already up to date.
+        await again.load()
+        #expect(again.newVersion == true)
+        let first = TermsModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: nil)), session: FakeSessionProvider())
+        await first.load()
+        #expect(first.newVersion == false)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 recusar a versão nova sai da conta sem apagá-la")
+    func refusesNewVersion() async {
+        let old = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1", termsAcceptedVersion: "terms-0.0+privacy-0.0")
+        let gateway = FakeAccountGateway(context: old)
+        let session = FakeSessionProvider()
+        let model = TermsModel(useCases: AccountUseCases(gateway: gateway), session: session)
+        await model.load()
+        await model.refuse()
+        #expect(!model.refused)
+        #expect(await session.signOuts == 1)
+        #expect(await gateway.context == old)
+        #expect(model.next == .intro)
+    }
+
     // cr01 IDF-003: the service says which version is in force; this build's constant is only a fallback.
     @Test("[RF-IDF-AUTH-011] C03 a versão em vigor vem do serviço: pede o aceite e envia a versão do serviço")
     func servedTermsVersion() async throws {
@@ -137,7 +170,9 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         let gateway = FakeAccountGateway(context: nil)
         let session = FakeSessionProvider()
         let model = TermsModel(useCases: AccountUseCases(gateway: gateway), session: session)
-        model.refused = true
+        await model.load()
+        await model.refuse()
+        #expect(model.refused)
         await model.backToStart()
         #expect(await gateway.context == nil)
         #expect(await session.signOuts == 1)
@@ -233,6 +268,22 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         await model.deleteAccount()
         #expect(await gateway.context == nil)
         #expect(await session.signOuts == 1)
+    }
+
+    private struct Reauthentication: SessionProvider {
+        let outcome: SignInOutcome
+        func accessToken() async -> String? { nil }
+        func signIn() async -> SignInOutcome { .success }
+        func reauthenticate() async -> SignInOutcome { outcome }
+        func signOut() async {}
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação que falha, como a de outra conta, mostra o aviso; fechar o navegador não muda nada",
+          arguments: [(SignInOutcome.failed, true), (.restricted, true), (.cancelled, false), (.success, false)])
+    func reauthenticationOutcome(outcome: SignInOutcome, warned: Bool) async {
+        let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway()), session: Reauthentication(outcome: outcome))
+        await model.reauthenticate()
+        #expect(model.error == warned)
     }
 
     @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")

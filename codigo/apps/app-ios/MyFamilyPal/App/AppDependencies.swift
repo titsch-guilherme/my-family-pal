@@ -35,10 +35,10 @@ struct FeatureModules {
     let assistant: AssistantModule
 }
 
-/// What sign-out erases besides the cache. The session provider is made before the modules, so they arrive here later.
+/// What the end of the session erases besides the cache. The session provider is made before the modules, so they arrive here later.
 @MainActor private final class SignOutCleanup {
     var workouts: WorkoutsModule?
-    /// What the modules keep in memory while the app runs (DIV-1995).
+    /// What the modules keep in memory while the app runs (DIV-1995, DIV-2100).
     var memory: @MainActor () -> Void = {}
 }
 
@@ -130,11 +130,19 @@ final class AppDependencies {
         goals = built.goals
         assistant = built.assistant
         cleanup.memory = { [weak self] in
-            self?.homeModel.signedOut()
+            self?.homeModel.reset()
+            self?.homeModel.sessionName = nil
             built.family.signedOut()
             built.foods.signedOut()
             built.recipes.signedOut()
             built.menu.signedOut()
+        }
+        // Another family on the same account (DIV-2101): neither the modules nor the device keep the previous one (ADR-0038).
+        router.onFamilyChange = { [weak self] in
+            await cache.removeAll()
+            guard let self else { return }
+            await leftMainArea()
+            Task { await self.family.refreshBadge() }
         }
     }
 
@@ -165,7 +173,7 @@ final class AppDependencies {
     /// Nothing the modules keep of that family is shown in the next one (DIV-1998). Family keeps the name of the family
     /// that was left, which that screen shows.
     func leftMainArea() async {
-        homeModel.signedOut()
+        homeModel.reset()
         foods.signedOut()
         recipes.signedOut()
         menu.signedOut()

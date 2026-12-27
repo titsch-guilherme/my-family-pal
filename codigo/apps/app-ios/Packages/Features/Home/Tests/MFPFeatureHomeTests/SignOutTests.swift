@@ -50,8 +50,8 @@ import Testing
     func nextAccount() async {
         let (m, accounts) = await home()
         #expect(m.context.value?.displayName == "Guilherme" && m.notices.value?.isEmpty == false)
-        m.signedOut()
-        #expect(m.context.value == nil && m.meal.value == nil && m.savedAt == nil && m.sessionName == nil)
+        m.reset()
+        #expect(m.context.value == nil && m.meal.value == nil && m.savedAt == nil)
         await accounts.enter("Marina")
         await m.start(HomeLaunched())
         #expect(m.context.value?.displayName == "Marina" && m.notices.value?.contains { $0.key.hasPrefix("failed-invite") } == false)
@@ -60,7 +60,7 @@ import Testing
     @Test("[RF-IDF-FAMILIA-008] C01 quem saiu da família e criou outra vê o Início da nova, e não o da anterior (DIV-1998)")
     func nextFamily() async {
         let (m, accounts) = await home()
-        m.signedOut()
+        m.reset()
         await accounts.enter("Guilherme", family: "F-nova")
         await m.start(HomeLaunched())
         #expect(m.context.value?.displayName == "Guilherme" && m.context.value?.familyId == "F-nova")
@@ -70,7 +70,7 @@ import Testing
     @Test("[RF-IDF-AUTH-008] C01 sem conexão na próxima conta, o Início mostra a falha, e não os dados de quem saiu (DIV-1995)")
     func nextAccountOffline() async {
         let (m, accounts) = await home()
-        m.signedOut()
+        m.reset()
         await accounts.enter("Marina", down: true)
         await m.start(HomeLaunched())
         if case .failed = m.context {} else { Issue.record("the Home of the previous account is still there") }
@@ -82,7 +82,7 @@ import Testing
         await accounts.hold()
         let late = Task { await m.refresh() }
         while !(await accounts.waits) { await Task.yield() }
-        m.signedOut()
+        m.reset()
         await accounts.release()
         await late.value
         #expect(m.context.value == nil && m.savedAt == nil && m.refreshedCount == 0)

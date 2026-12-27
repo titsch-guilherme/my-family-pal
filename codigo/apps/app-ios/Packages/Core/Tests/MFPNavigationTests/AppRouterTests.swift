@@ -161,6 +161,24 @@ import Testing
         #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
+    @Test("(DIV-2101) Entrar em outra família por convite refaz a área principal e volta à própria pessoa")
+    func familyChanged() async {
+        let r = router()
+        r.go(to: .familyMember(id: "m-old"))
+        r.workoutsDeep = true
+        DestinationMember.shared.memberId = "m-old"
+        // The app erases what it kept before the main area is built again, or a screen would read the old cache.
+        var erasedAt: [Int] = []
+        r.onFamilyChange = { erasedAt.append(r.familyChanges) }
+        await r.familyChanged()
+        #expect(erasedAt == [0])
+        r.go(to: .home)
+        #expect(r.familyChanges == 1)
+        #expect(r.familyPath.isEmpty && !r.workoutsDeep)
+        #expect(DestinationMember.shared.memberId == nil)
+        #expect(r.entry == nil && r.selectedTab == .home)
+    }
+
     @Test("[RF-APP-NAV-010] C05 current destination inside More: More shows as current")
     func currentInsideMore() {
         let seven = ["home", "nutrition", "health", "assistant", "family", "calendar", "shopping"]

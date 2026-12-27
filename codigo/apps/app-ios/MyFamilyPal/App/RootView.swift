@@ -29,7 +29,7 @@ struct RootView: View {
             } else if let entry = router.entry {
                 entryView(entry).background(MfpColor.bgApp)
             } else {
-                shell
+                shell.id(router.familyChanges)
             }
         }
         .task { await dependencies.launch() }
