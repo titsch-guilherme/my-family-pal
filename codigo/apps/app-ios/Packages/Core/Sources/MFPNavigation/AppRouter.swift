@@ -128,6 +128,7 @@ public final class AppRouter: Navigator {
             // The main area is left behind (signed out, or no family any more): its stacks pointed at screens of the
             // previous family and must not come back when the person enters again.
             familyPath = []
+            nutritionEntry = nil
             selectedTab = .home
             if route == .accountBlocked {
                 pendingInviteToken = nil

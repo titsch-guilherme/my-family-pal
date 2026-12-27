@@ -578,9 +578,9 @@ private struct CameraReader<Model: BarcodeScanning>: View {
             } actions: {
                 // The flashlight is offered when it is dark, never turned on by itself (RF-ALI-DIARIO-004 C02, ADR-0048 item 5).
                 if offered {
-                    MfpButton(torch ? T.addFoodFlashlightOff : T.addFoodFlashlight, variant: .outline, glyph: FoodGlyph.flash, fullWidth: false) { torch.toggle() }
+                    MfpButton(torch ? T.addFoodFlashlightOff : T.addFoodFlashlight, variant: .outline, glyph: FoodGlyph.flash) { torch.toggle() }
                 }
-                MfpButton(T.addFoodTypeCode, variant: .outline, glyph: FoodGlyph.keypad, fullWidth: false) { model.typeCode() }
+                MfpButton(T.addFoodTypeCode, variant: .outline, glyph: FoodGlyph.keypad) { model.typeCode() }
             }
         case .notAsked:
             MfpEmptyState(T.addFoodCameraTitle, message: T.addFoodCameraBody, glyph: FoodGlyph.barcode) {

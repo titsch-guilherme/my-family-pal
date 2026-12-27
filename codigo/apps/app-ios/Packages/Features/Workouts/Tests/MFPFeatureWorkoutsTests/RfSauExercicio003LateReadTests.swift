@@ -81,7 +81,9 @@ import Testing
         await m.refresh()
         #expect(m.nothingFound)
         #expect(await m.create(name: "Cadeirinha da varanda", primary: [], equipment: .other, logType: .duration, stopwatch: false)?.id == "x-new")
-        #expect(!m.nothingFound && m.picked.map(\.id) == ["x-new"] && m.results.map(\.id) == ["x-new"])
+        // The search is over once the exercise is created (DIV-2330), and the list shows the new one with the others.
+        #expect(!m.nothingFound && m.picked.map(\.id) == ["x-new"] && m.query.isEmpty)
+        #expect(Set(m.results.map(\.id)) == ["x-1", "x-new"])
         #expect(await m.selectedExercises.map(\.id) == ["x-new"])
         // Without a connection the chosen ones are still the chosen ones.
         await useCases.signedOut()

@@ -124,7 +124,12 @@ onFlowComplete:
     timeout: 10000
 - assertNotVisible: "Meta de proteína de Marina Teste não atendida"
 
-# Marina fecha o aviso da proteína: some para ela, também ao abrir a tela de novo (CARDAPIO-009 C05).
+# Marina fecha o aviso da proteína: some para ela, também ao abrir a tela de novo (CARDAPIO-009 C05). Recolhida a lista, no
+# iPhone o botão pode ficar atrás do cabeçalho: volta ao meio da tela antes do toque.
+- scrollUntilVisible:
+    element: "Mais \\d+ avisos"
+    direction: UP
+    centerElement: true
 - tapOn: "Mais \\d+ avisos"
 - scrollUntilVisible:
     element: "Meta de proteína de Marina Teste não atendida"

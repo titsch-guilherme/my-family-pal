@@ -22,6 +22,21 @@ import ViewInspector
         try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
     }
 
+    #if !canImport(UIKit)
+    // On the iPhone these texts are drawn by a `UILabel` (`MfpParagraph`), which ViewInspector does not read; on the Mac
+    // they are a `Text`. The same screen is drawn in both, and the capture `conta-bloqueada` shows it on the iPhone.
+    @Test("[RF-IDF-AUTH-012] C01 Bloqueio durante o uso: the screen says the account is blocked, that the data is saved and how to ask")
+    func saysTheAccountIsBlocked() throws {
+        let model = BlockedAccountModel(session: FakeSessionProvider(signedIn: false)) { _ in }
+        let drawn = try texts(BlockedAccountView(model: model, navigator: NoNavigation()))
+        for text in ["Sua conta está bloqueada",
+                     "Você não pode usar o My Family Pal com esta conta agora. Seus dados continuam guardados.",
+                     "Para saber o motivo ou pedir o desbloqueio, escreva para o suporte. Você também pode pedir uma cópia dos seus dados ou a exclusão da conta."] {
+            #expect(drawn.contains(text), "\(drawn)")
+        }
+    }
+    #endif
+
     @Test("[RF-IDF-AUTH-012] C02 Entrar com a conta bloqueada: Continuar com Google leads to the blocked screen, not to a failed login")
     func blockedSignIn() async throws {
         let session = FakeSessionProvider(signedIn: false)

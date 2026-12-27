@@ -33,6 +33,7 @@ import Testing
     func anotherFamily() async {
         let d = await openedHome()
         #expect(d.homeModel.context.isReady)
+        await d.family.rememberFamily(true)  // as the accepted invite does
         await d.router.familyChanged()
         #expect(!d.homeModel.context.isReady)
         #expect(await d.cache.value(forKey: "old") == nil)
