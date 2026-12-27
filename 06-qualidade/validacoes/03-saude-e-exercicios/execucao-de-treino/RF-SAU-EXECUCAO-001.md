@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-SAU-EXECUCAO-001 Iniciar sessão guiada
@@ -98,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Já há uma sessão em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI ci-app-android (JVM) | E25 | passou |
 | C05 Abrir o treino sem iniciar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI ci-app-android (JVM) | E25 | passou |
 | C06 Tocar num exercício com o treino em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI ci-app-android (JVM) | E25 | passou |
+| C06 Tocar num exercício com o treino em andamento | and | unitário (JVM, modelo da tela + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao001ReopenTest.kt` | Local (JVM, Gradle) | E26 | passou |
 
 ## 2. Execuções
 
@@ -130,6 +131,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-27 | `636925fbe` | CI ci-web-app (Vitest) | passou | [run 52034957508](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52034957508), no PR 894, com todos os módulos |
 | E24 | 2026-12-27 | `636925fbe` | CI ci-servicos (Vitest) | passou | [run 52034957538](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52034957538), no PR 894; inclui os dois lados do servico-saude |
 | E25 | 2026-12-27 | `636925fbe` | CI ci-app-android (JVM) | passou | [run 52034957657](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52034957657), no PR 894 |
+| E26 | 2026-12-27 | `d2f1852924` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#873, DIV-1615; `:feature:workouts`, `:feature:goals` e `:core:designsystem`, 1.171 testes, nenhum falhou; capturas das telas tocadas refeitas |
 
 ## 3. RNF verificados junto
 
