@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "trocar a receita do jantar de um dia do cardápio"
+---
+# env: DIA, de 0 (segunda) a 6 (domingo); RECEITA; MESMO_ASSIM ("sim" quando a categoria dela não combina com o jantar).
+- runFlow:
+    file: abrir-dia-do-cardapio.yaml
+    env:
+      DIA: ${DIA}
+- runFlow: ajustar-ultima-refeicao.yaml
+- runFlow:
+    file: escolher-receita-da-refeicao.yaml
+    env:
+      RECEITA: ${RECEITA}
+      MESMO_ASSIM: "${typeof MESMO_ASSIM === 'undefined' ? '' : MESMO_ASSIM}"

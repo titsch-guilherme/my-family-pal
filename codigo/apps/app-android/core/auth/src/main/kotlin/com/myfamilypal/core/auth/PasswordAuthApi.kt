@@ -17,6 +17,7 @@ import java.net.URL
  * `InitiateAuth` of the Cognito API, for E2E test accounts (ADR-0066): public call, no AWS credentials. Tokens issued
  * here are refreshed here too. `null` for every refusal (wrong password, unknown e-mail, toggle off, challenge),
  * but a blocked account, which Cognito only tells after the right password: [AccountBlockedException].
+ * A passing failure of Cognito throws [TokenEndpointUnavailableException].
  */
 interface PasswordAuthApi {
     suspend fun signIn(email: String, password: String): TokenResponse?
@@ -51,6 +52,7 @@ class HttpPasswordAuthApi(private val config: CognitoConfig) : PasswordAuthApi {
             if (connection.responseCode !in 200..299) {
                 val refusal = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
                 if (AccountBlockedException.isRefusal(refusal)) throw AccountBlockedException()
+                if (!TokenEndpointUnavailableException.isRefusal(connection.responseCode, refusal)) throw TokenEndpointUnavailableException(connection.responseCode)
                 return@withContext null
             }
             parse(connection.inputStream.bufferedReader().use { it.readText() })

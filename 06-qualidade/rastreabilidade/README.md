@@ -295,6 +295,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | and, ios, web, ali | CMD-SetFoodMenuMeals, QRY-GetFood, CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu, QRY-GetFoodDiary, EVT-FoodMenuMealsSet | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047, ADR-0078 | R1 Alimentos |
 | RF-ALI-ALIMENTO-020 | Usar um produto de marca do Open Food Facts | and, ios, web, ali | QRY-LookupFoodByBarcode, QRY-GetFood, QRY-SearchFoods, CMD-AddFoodToFamilyCatalog | RNF-CQRS-DESEMP-001, RNF-DESEMP-009 | ADR-0046, ADR-0047, ADR-0074, ADR-0075 | R1 Alimentos |
 | RF-ALI-ALIMENTO-021 | Dividir o alimento composto em porções | and, ios, web, ali | CMD-CreateCompositeFood, CMD-UpdateCompositeFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos |
+| RF-ALI-ALIMENTO-022 | Escolher o ingrediente do alimento composto pelo código de barras | and, ios, web | QRY-LookupFoodByBarcode, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047, ADR-0048 | R1 Alimentos |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 
@@ -311,6 +312,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | and, ios, web, ali | QRY-SearchBaseRecipes, QRY-GetBaseRecipe, CMD-AddRecipeToFamily, EVT-RecipeCreated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0047 | R1 Receitas |
 | RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | ali | — | RNF-CQRS-DESEMP-001 | ADR-0047, ADR-0074 | — |
 | RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe, QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
+| RF-ALI-RECEITA-013 | Escolher o ingrediente pelo código de barras | and, ios, web | QRY-LookupFoodByBarcode, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047, ADR-0048 | R1 Receitas |
 
 #### Macros por membro (`macros-por-membro`)
 
@@ -359,6 +361,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | and, ios, web, ali | CMD-SetShoppingItemsChecked, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras |
 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | and, ios, web, ali | CMD-UpdateShoppingItem, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002, RNF-USAB-011 | ADR-0018 | R1 ListaDeCompras |
 | RF-ALI-COMPRAS-007 | Limpar os comprados | and, ios, web, ali | CMD-ClearCheckedShoppingItems, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-008 | Abrir a lista de qualquer seção da Alimentação | and, ios, web | QRY-GetShoppingList | RNF-USAB-004, RNF-USAB-006 | ADR-0032 | R1 Diario, Cardapio, Receitas, Alimentos, ListaDeCompras |
 
 #### Diário alimentar (`diario-alimentar`)
 
@@ -461,6 +464,8 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | and, ios, web | sem contrato próprio (o serviço só guarda kg; a unidade é da preferência de quem usa o app) | RNF-I18N-008 | ADR-0082 | R1 ExecucaoTreino, ResumoTreino, TreinosPlano |
+| RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | and, ios, web, id-fam | CMD-UpdateMyPreferences, QRY-GetMyPreferences, EVT-UserPreferencesUpdated | RNF-USAB-010 | ADR-0070 | R1 Preferencias `somDescanso` |
 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | and, ios, web | QRY-GetActiveWorkoutSession | RNF-USAB-001 | ADR-0028 | R1 Objetivos `treinoEmAndamento`, `treinoDescanso`, `treinoPausado`, `treinoDoTheo` |
 | RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, QRY-GetExercise | RNF-USAB-010, RNF-DISP-007 | ADR-0038, ADR-0039 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-017 | Atualizar o treino pelo resumo de um treino já salvo | and, ios, web, sau | CMD-UpdateWorkoutFromSession, QRY-GetWorkoutSessionSummary, EVT-WorkoutUpdated, EVT-WorkoutCreated | RNF-CQRS-CONS-001 | ADR-0038, ADR-0065 | R1 ResumoTreino |
@@ -477,6 +482,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Progresso |
 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded, QRY-ListBodyAssessments | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | R1 AvaliacaoCorporal |
 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded, QRY-ListBodyAssessments | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 AvaliacaoCorporal |
+| RF-SAU-PROGRESSO-009 | Peso e medidas na unidade do usuário | and, ios, web | sem contrato próprio (o serviço só guarda kg e cm; a unidade é da preferência de quem usa o app) | RNF-I18N-008 | ADR-0082 | R1 Objetivos, Progresso, AvaliacaoCorporal |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 

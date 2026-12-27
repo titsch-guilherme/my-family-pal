@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-COMPRAS-001
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-COMPRAS-001 — Ver a lista de compras da família
@@ -18,8 +18,8 @@ Requisito: [RF-ALI-COMPRAS-001](../../../../01-requisitos-funcionais/02-alimenta
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

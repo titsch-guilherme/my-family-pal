@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "gerar outra vez o cardápio da semana na tela"
+---
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 15000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    notVisible: "Gerar"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 60000

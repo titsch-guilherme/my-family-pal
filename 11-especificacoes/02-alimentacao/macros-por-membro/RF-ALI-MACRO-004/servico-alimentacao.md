@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: c34b751f3573873e
-atualizado: 2026-12-25
+base: badd285bb40b7bd2
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-004 · servico-alimentacao — Alterar meta de macros
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-MACRO-009` | Alterar a meta não modifica cardápios aprovados (guardam a cobertura da aprovação). O cardápio em rascunho recalcula a cobertura com a meta vigente e avisa que o planejamento pode ser refeito. |
+| `RN-ALI-MACRO-009` | Alterar a meta não modifica cardápios aprovados (guardam a cobertura da aprovação). O cardápio em rascunho recalcula a cobertura com a meta vigente e avisa que o planejamento pode ser refeito: um aviso por membro que teve a meta definida, alterada ou removida depois que o rascunho foi gerado, com o botão "Gerar cardápio". O aviso sai quando o adulto o fecha, quando o cardápio é gerado de novo ou quando é aprovado. O dependente com conta só vê o aviso da própria meta. |
 | `RN-ALI-MACRO-010` | Cada alteração gera uma **versão** com data, valores, autor e **origem** (manual ou calculada; a calculada guarda os dados usados na conta). O histórico é visível ao dono da meta, aos demais adultos e ao responsável (no caso do dependente). Retenção: privacidade. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/regras-de-negocio/README.md).
@@ -65,6 +65,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Alteração | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` |
+| C02 Rascunho avisa que a meta mudou | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-MACRO-004] <título do cenário>`, para `grep -r RF-ALI-MACRO-004 codigo/` achar todos.
 
@@ -82,7 +83,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-ALI-MACRO-004` | `8fb55a8574987423` |
 | Cenário | `Alteração` | `80145cedf0134ca1` |
-| RN | `RN-ALI-MACRO-009` | `aa0c6ed7b4799084` |
+| Cenário | `Rascunho avisa que a meta mudou` | `1f1bbf6c9b12c847` |
+| RN | `RN-ALI-MACRO-009` | `9c55d144fccc9f9b` |
 | RN | `RN-ALI-MACRO-010` | `5be9b09ff5e38516` |
 | Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 | Contrato | `codigo/contratos/nutrition/events/MacroTargetsSet.v1.json` | `8e40950a16d0fe7f` |
@@ -103,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` (b4d8d4a6→b1c6ed0f) |
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-25 | status em implementação → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Cenário `Rascunho avisa que a meta mudou` (novo); RN `RN-ALI-MACRO-009` (aa0c6ed7→9c55d144) |
+| 2026-12-26 | status a atualizar → implementada |  |

@@ -1081,7 +1081,7 @@ def coletar(mod: str) -> dict:
                         continue
                     # A captura vale para a tela com que foi comparada (`design_por_tamanho`, ex.: Família em
                     # expanded/large é o FamiliaAdaptativa, DEC-002).
-                    if not any(c["plataforma"] == plat and t in (c["tela"], comp_por_arq.get(c["arquivo"], {}).get("tela")) for c in caps):
+                    if not any(c["plataforma"] == plat and t in (nome_da_tela(c["tela"]), nome_da_tela(comp_por_arq.get(c["arquivo"], {}).get("tela"))) for c in caps):
                         faltando.append(f"{t} ({ROTULO_PLAT[plat]})")
             elif not any(adiamento_cobre(x, "visual", plataforma=plat) for x in adi_vis) and not any(c["plataforma"] == plat for c in caps):
                 faltando.append(f"qualquer tela ({ROTULO_PLAT[plat]})")
@@ -1671,7 +1671,7 @@ MODULOS_PLAT = {"web": "codigo/apps/web-app/modules/{m}", "and": "codigo/apps/ap
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=R, capture_output=True, text=True).stdout
+    return subprocess.run(["git", *args], cwd=R, capture_output=True, encoding="utf-8", errors="replace").stdout
 
 
 def pastas_comp(cfg: dict) -> dict[str, set[str]]:
@@ -1970,7 +1970,8 @@ def areas_da_suite(s: dict) -> set[str] | None:
     """Pastas do repositório que a suíte testa, lidas do comando dela; None quando ela roda a pasta inteira.
 
     Gradle: `:feature:foods:testDebugUnitTest` testa `feature/foods`; tarefa sem módulo (`testDebugUnitTest`) roda todos.
-    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script.
+    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script. `Core` é
+    `Packages/Core`, cujos testes com UIKit só rodam no simulador.
     """
     cmd, raiz = s.get("comando", ""), s["pasta"].rstrip("/")
     if "gradlew" in cmd:
@@ -1984,8 +1985,22 @@ def areas_da_suite(s: dict) -> set[str] | None:
             or re.search(padrao, rr.ler(f"{raiz}/scripts/snapshots.sh"))
         if m:
             return {f"{raiz}/{x}" for pac in m.group(1).split()
-                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App" else (f"Packages/Features/{pac}",))}
+                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App"
+                              else ("Packages/Core",) if pac == "Core" else (f"Packages/Features/{pac}",))}
     return None
+
+
+def jornada_de_outra_plataforma(f: str, componente: str) -> bool:
+    """Se o fluxo do Maestro só tem as etiquetas (`and`, `ios`) de outra plataforma: mudá-lo não envelhece esta suíte.
+
+    Fluxo sem etiqueta de plataforma, apagado ou que perdeu a etiqueta neste PR continua cobrado, pela versão da base.
+    """
+    if not na_pasta(f, f"{JORNADAS_MOBILE}/flows") or not f.endswith(".yaml") or not os.path.isfile(os.path.join(R, f)):
+        return False
+    etiquetas = lambda t: set(re.findall(r"^\s*-\s*(and|ios)\s*$", t.split("\n---", 1)[0], re.M))
+    agora = etiquetas(rr.ler(f))
+    antes = etiquetas(git("show", f"{BASE_DO_PR}:{f}")) if BASE_DO_PR else set()
+    return bool(agora) and PLATAFORMAS_UI.get(componente) not in agora | antes
 
 
 def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: set[str], alterados: set[str],
@@ -2012,7 +2027,8 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
                 and not na_pasta(s["pasta"], JORNADAS_CANAIS)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
-                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
+                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) and not jornada_de_outra_plataforma(f, s["componente"])
+                              for f in alterados)
             elif falhou:
                 cobrada = True
             if cobrada:
@@ -2437,6 +2453,18 @@ def _prototipo_da_tela(mod: str, tela: str) -> str:
     return " ".join(txt.split())
 
 
+def nome_da_tela(tela) -> str:
+    """Nome da tela sem o módulo de design: o roteiro escreve `compartilhado/NavegacaoPrincipal` quando a tela é de
+    outro módulo (como o comparar-design.cjs lê), e o README da tela diz só `NavegacaoPrincipal`."""
+    return (tela or "").rsplit("/", 1)[-1]
+
+
+def itens_da_tela(itens: list[dict], rid: str, tela: str, plat: str) -> list[dict]:
+    """Itens do roteiro que provam o RF nesta tela e plataforma, também pela tela de outro tamanho."""
+    return [i for i in itens if rid in i.get("rfs", []) and plat in i.get("plataformas", [])
+            and tela in {nome_da_tela(x) for x in [i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()]}]
+
+
 def roteiro_cobrado(rid: str, tela: str, plat: str, regras: dict, adiadas) -> bool:
     """O RF precisa de um item do roteiro nesta tela e plataforma? Não, se a tela é só de outra plataforma, se está
     adiada, ou se o RF foi decidido como sem evidência visual (`sem_visual`: gesto, foco, ordem de leitura)."""
@@ -2473,9 +2501,7 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
             for p in plats:
                 if not roteiro_cobrado(rid, t, p, regras, adiadas):
                     continue
-                itens = [i for i in rot if rid in i.get("rfs", []) and p in i.get("plataformas", [])
-                         and t in ([i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()])]
-                if not itens:
+                if not itens_da_tela(rot, rid, t, p):
                     grupos["roteiro"].append(f"{rid}: sem item no roteiro para a tela {t} em {ROTULO_PLAT[p]} "
                                              f"(acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)")
 

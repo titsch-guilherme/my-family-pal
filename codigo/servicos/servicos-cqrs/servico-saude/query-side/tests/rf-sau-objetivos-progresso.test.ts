@@ -179,6 +179,17 @@ describe('RF-SAU-PROGRESSO (leitura)', () => {
     ]);
   });
 
+  it('[RF-SAU-OBJETIVO-006] a contagem é a dos registros que a exclusão apaga: sem os da avaliação e os de outro objetivo (DIV-2080)', async () => {
+    const h = await makeHarness();
+    await weightGoal(h, [[84, '2026-11-01']]);
+    await h.save(
+      entry('A1-E1', 'guilherme', 83, '2026-11-15', { source: 'assessment', assessmentId: 'A1', goalIds: ['G1'] }),
+      entry('G2-E1', 'guilherme', 82, '2026-12-01', { goalIds: ['G1', 'G2'] }),
+    );
+    // The latest entry still counts for the progress, whoever it belongs to.
+    expect(await getGoal(h)).toMatchObject({ currentValue: 82, entryCount: 2 });
+  });
+
   it('[RF-SAU-PROGRESSO-005] Só o membro: todos os registros (visão das medidas do web, DEC-193)', async () => {
     const h = await makeHarness();
     await h.save(entry('E1', 'guilherme', 78.1, '2026-12-01'), entry('E2', 'guilherme', 77.4, '2026-12-05'), entry('ET', THEO, 54.2, '2026-12-08'));

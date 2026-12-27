@@ -8,7 +8,19 @@ import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbou
 import type { MyContext } from '../src/domain/family.ts';
 import { NOW, button, dialog, family, member, renderFamily } from './harness.tsx';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  sessionStorage.clear();
+});
+
+/** A recipe draft, a workout not sent yet and a choice of the browser itself. */
+const keepOnTheDevice = () => {
+  sessionStorage.setItem('mfp.recipes.draft.new', '{"name":"Bolo"}');
+  localStorage.setItem('mfp.workouts.session.s1', '{"revision":3}');
+  localStorage.setItem('mfp.onboarding.seen', '{"v":1}');
+};
+const onTheDevice = () => [...Object.keys(sessionStorage), ...Object.keys(localStorage)].sort();
 
 describe('remote family', () => {
   it('cumpre o contrato FeatureModule (inclui a montagem /invite)', () => {
@@ -125,6 +137,16 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     await renderFamily('/family/create', { as: 'u-casey' });
     fireEvent.change(await screen.findByLabelText('Nome da família'), { target: { value: '   ' } });
     expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('[RF-IDF-FAMILIA-001] C01 enquanto cria, o botão fica ocupado e um segundo clique não cria outra família', async () => {
+    let calls = 0;
+    await renderFamily('/family/create', { as: 'u-casey', gateway: { createFamily: () => { calls += 1; return new Promise(() => undefined); } } });
+    fireEvent.click(await button('Criar família'));
+    const busy = (await button('Criando…')) as HTMLButtonElement;
+    expect([busy.getAttribute('aria-busy'), busy.disabled]).toEqual(['true', false]);
+    fireEvent.click(busy);
+    expect(calls).toBe(1);
   });
 
   it('[RF-IDF-FAMILIA-001] C02 a família criada vale na hora, mesmo com o contexto do servidor atrasado', async () => {
@@ -384,6 +406,17 @@ describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
     expect(screen.getByRole('heading', { name: 'Criar sua família' })).toBeTruthy();
   });
 
+  it('[RF-IDF-FAMILIA-006] C01 o que o navegador guardava da família sai dele (DIV-2122)', async () => {
+    keepOnTheDevice();
+    const state = createFakeState(() => NOW);
+    state.currentUserId = 'u-marina';
+    await marinaRemoved(state);
+    await renderFamily('/family', { state });
+    await screen.findByText(NOTICE);
+    // The page erases right after it shows the notice.
+    await waitFor(() => expect(onTheDevice()).toEqual(['mfp.onboarding.seen']));
+  });
+
   it('[RF-IDF-FAMILIA-006] C01 na próxima ação, com o app já aberto na lista, quem foi removido vê o aviso', async () => {
     const { state } = await renderFamily('/family', { as: 'u-marina' });
     await screen.findByText('Marina (você)');
@@ -416,6 +449,17 @@ describe('RF-IDF-FAMILIA-008 Sair da família', () => {
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Sair da família' }));
     expect(await screen.findByText('Você não faz mais parte da família Família de Guilherme.')).toBeTruthy();
     expect(member(state, 'm-marina1')).toBeUndefined();
+  });
+
+  it('[RF-IDF-FAMILIA-008] C01 o que o navegador guardava da família sai dele (ADR-0038, DIV-2122)', async () => {
+    keepOnTheDevice();
+    await renderFamily('/family/members/m-marina1', { as: 'u-marina' });
+    fireEvent.click(await button('Sair da família'));
+    expect(onTheDevice()).toHaveLength(3); // not before the confirmation
+    fireEvent.click(within(await dialog()).getByRole('button', { name: 'Sair da família' }));
+    await screen.findByText('Você não faz mais parte da família Família de Guilherme.');
+    // The page erases right after it shows the notice.
+    await waitFor(() => expect(onTheDevice()).toEqual(['mfp.onboarding.seen']));
   });
 
   it('[RF-IDF-FAMILIA-008] C03 único administrador é orientado a escolher outro antes', async () => {

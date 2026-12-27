@@ -10,6 +10,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let locale: String
     private let encoder = JSONEncoder()
     private var context: Viewer?
+    /// Goes up when a person leaves the account: an answer asked before that is not kept for the next one (DIV-1617).
+    private var account = 0
     private var exerciseCache: [String: Exercise] = [:]
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
@@ -132,11 +134,19 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func viewer() async throws -> Viewer {
         if let context { return context }
+        let asked = account
         let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
-        context = v
+        if asked == account { context = v }
         return v
+    }
+
+    public func signedOut() {
+        account += 1
+        context = nil
+        exerciseCache = [:]
+        libraryCache = [:]
     }
 
     public func members() async throws -> [HealthMember] {
@@ -160,8 +170,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     // MARK: Biblioteca
 
     public func exercises() async throws -> [Exercise] {
+        let asked = account
         let out = try await library(memberId: nil).map(exercise)
-        for e in out { exerciseCache[e.id] = e }
+        if asked == account { for e in out { exerciseCache[e.id] = e } }
         return out
     }
 
@@ -203,6 +214,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
+        let asked = account
         let fid = try await familyId()
         let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
@@ -211,7 +223,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         var created = e
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy)
-        exerciseCache[id] = created
+        if asked == account { exerciseCache[id] = created }
         libraryCache = [:]
         return created
     }

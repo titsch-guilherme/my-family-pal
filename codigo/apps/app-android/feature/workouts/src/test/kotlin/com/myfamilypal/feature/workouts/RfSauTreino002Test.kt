@@ -21,4 +21,13 @@ class RfSauTreino002Test {
         assertEquals(150.0, press.minLoadKg)
         // "Iniciar treino" is the dock of the day and the edits are in each exercise's actions (WorkoutsPlanScreen).
     }
+
+    @Test
+    fun `(RF-SAU-TREINO-002) C01 The day header shows the most common rest, not the one of the first exercise`() = runTest {
+        val items = HealthWorld().workouts.workout(LEGS1).ok().exercises.take(3)
+        fun rests(vararg seconds: Int) = items.zip(seconds.toList()) { e, r -> e.copy(restSeconds = r) }
+        assertEquals(120, Workouts.usualRest(rests(90, 120, 120)))
+        assertEquals(90, Workouts.usualRest(rests(90, 120, 60)), "in a tie, the first one")
+        assertEquals(Workouts.DEFAULT_REST_SECONDS, Workouts.usualRest(emptyList()))
+    }
 }

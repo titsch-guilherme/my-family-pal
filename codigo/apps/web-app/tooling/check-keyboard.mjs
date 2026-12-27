@@ -176,6 +176,46 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
   await picture(page, 'tab-bar-200');
 }
 
+// --- Design system in narrow columns (DIV-2124)
+for (const [route, width] of [['diary/targets', 1280], ['diary/targets', 360], ['diary/targets', 320], ['diary/meal/lunch', 840]]) {
+  const page = await open(route, { width, height: 720 });
+  const legend = page.locator('.mfp-macro-split__legend').first();
+  await legend.waitFor();
+  const ran = await legend.evaluate((el) =>
+    [...el.children].flatMap(({ children: [name, percent] }) => {
+      const text = document.createRange();
+      text.selectNodeContents(name);
+      const over = text.getBoundingClientRect().right - percent.getBoundingClientRect().left;
+      return over > 0 ? [`${name.textContent} +${Math.round(over)}px`] : [];
+    }),
+  );
+  check(`MacroSplit at ${width}px (${route}): no name runs over its percentage`, ran.length === 0, ran);
+  if (width === 360) {
+    // The legend shrinks before it goes under the donut.
+    const donut = await box(page.locator('.mfp-macro-split__donut').first());
+    const beside = await box(legend);
+    check('MacroSplit at 360px (diary/targets): the legend stays beside the donut', beside.top < donut.bottom, { donut, legend: beside });
+  }
+  await page.context().close();
+}
+
+// --- Entry screens in a short window (DIV-2240): centered only when they fit, so that the scroll reaches the top.
+for (const [width, height] of [[700, 480], [1000, 420], [700, 1200]]) {
+  const page = await open('auth/sign-in?session=password', { width, height });
+  const pane = page.locator('.mfp-entry__pane');
+  await pane.waitFor();
+  const seen = await pane.evaluate((el) => {
+    el.scrollTop = 0;
+    const drawn = [...el.children].map((child) => child.getBoundingClientRect()).filter((r) => r.height > 0);
+    return { pane: el.getBoundingClientRect().top, content: drawn[0].top, left: el.getBoundingClientRect().bottom - drawn.at(-1).bottom };
+  });
+  const above = seen.content - seen.pane;
+  check(`Entry screen on ${width} x ${height}: the top of the content is in reach`, above >= 0, seen);
+  // The drawing of the window it fits in does not change.
+  if (height === 1200) check(`Entry screen on ${width} x ${height}: the content is centered`, Math.abs(above - seen.left) <= 2, seen);
+  await page.context().close();
+}
+
 await browser.close();
 const failures = results.filter((r) => !r.ok);
 if (junit) {

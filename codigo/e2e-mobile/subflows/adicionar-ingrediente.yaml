@@ -13,6 +13,11 @@ name: "adicionar um ingrediente à receita em edição"
 - tapOn: "Buscar alimento"
 - inputText: ${BUSCA}
 - runFlow: fechar-teclado.yaml
+# A lista chega depois da busca: rolar antes dela deixa o item para trás, e a rolagem só procura para baixo.
+- extendedWaitUntil:
+    visible: ${ALIMENTO}
+    timeout: 8000
+    optional: true
 - scrollUntilVisible:
     element: ${ALIMENTO}
     direction: DOWN

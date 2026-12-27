@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: abrir a biblioteca de um treino novo
+---
+# "Novo treino" pede o nome e o lugar antes dos exercícios (RF-SAU-TREINO-003 C05). Aceita o nome sugerido e segue para a
+# biblioteca. Enquanto um dos dois apps ainda não tem a folha, ele abre a biblioteca direto.
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Escolher exercícios|Buscar por nome"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Escolher exercícios"
+    commands:
+      - tapOn: "Escolher exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000

@@ -107,6 +107,22 @@ class MemberPreferencesStoreTest {
         assertEquals(false, storage.data.containsKey(MemberPreferencesStore.sentEntry("u-1")))
     }
 
+    @Test fun `(RF-SAU-EXECUCAO-014) C03 o som aceito pelo serviço continua valendo ao abrir o app antes de a leitura mostrá-lo`() = runTest {
+        val storage = MemoryStorage()
+        val backend = LaggingBackend(MemberPreferences(restSound = Timed(RestSound.Classic, "2026-12-08T11:00:00Z")))
+        val before = MemberPreferencesStore(storage) { at }
+        before.configure(backend, member = "u-1")
+        before.update(restSound = MemberPreferencesStore.Change.Set(RestSound.Low))
+        val after = MemberPreferencesStore(storage) { at }
+        after.configure(backend, member = "u-1")
+        assertEquals(RestSound.Low, after.state.value.preferences.restSound?.value)
+        // Chosen later on another device: that one wins.
+        backend.remote = MemberPreferences(restSound = Timed(RestSound.Classic, "2026-12-08T13:00:00Z"))
+        after.refresh()
+        assertEquals(RestSound.Classic, after.state.value.preferences.restSound?.value)
+        assertEquals(false, storage.data.containsKey(MemberPreferencesStore.sentEntry("u-1")))
+    }
+
     @Test fun `RF-APP-NAV-010 C01 a ordem aceita guardada no aparelho perde para uma mudança mais nova de outro aparelho`() = runTest {
         val storage = MemoryStorage()
         val backend = LaggingBackend()
@@ -185,5 +201,21 @@ class MemberPreferencesStoreTest {
         phone.refresh()
         assertEquals(listOf("family"), service.kept.navigationOrder?.value)
         assertEquals(listOf("family"), phone.state.value.preferences.navigationOrder?.value)
+    }
+
+    @Test fun `RF-INI-PAINEL-008 C07 no recorde vale o maior, não o mais recente (INI-P-21)`() {
+        val phone = MemberPreferences(homeBestStreak = Timed(12, "2026-12-01T10:00:00Z"))
+        assertEquals(12, phone.apply(PreferencesUpdate(homeBestStreak = Timed(3, "2026-12-08T10:00:00Z"))).homeBestStreak?.value)
+        assertEquals(15, phone.apply(PreferencesUpdate(homeBestStreak = Timed(15, "2026-11-01T10:00:00Z"))).homeBestStreak?.value)
+    }
+
+    @Test fun `RF-INI-PAINEL-008 C07 o recorde é enviado, e o menor de outro aparelho não o derruba`() = runTest {
+        val store = MemberPreferencesStore { at }
+        val backend = SharedBackend().apply { next.complete(MemberPreferences(homeBestStreak = Timed(5, at.toString()))) }
+        store.configure(backend)
+        store.update(homeBestStreak = 9)
+        assertEquals(listOf(9), backend.saved.map { it.homeBestStreak?.value })
+        store.refresh()
+        assertEquals(9, store.state.value.preferences.homeBestStreak?.value)
     }
 }
