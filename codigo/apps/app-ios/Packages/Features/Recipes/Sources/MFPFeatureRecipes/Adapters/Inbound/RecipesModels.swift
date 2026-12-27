@@ -60,8 +60,9 @@ public final class RecipesChanges {
     /// The food registered from the recipe being written, or found by its barcode, until its form takes it
     /// (RF-ALI-RECEITA-003 C05 and RF-ALI-RECEITA-013, DIV-1167).
     @ObservationIgnored var createdFood: String?
-    /// What was typed in "Escolha o ingrediente" when the reader opened: without a food, the form comes back there (RF-ALI-RECEITA-013 C05).
-    @ObservationIgnored var choosing: String?
+    /// What was typed in "Escolha o ingrediente" when the reader opened: without a food, the form of that recipe comes back there
+    /// (RF-ALI-RECEITA-013 C05).
+    @ObservationIgnored var choosing: (draft: String, text: String)?
     /// The waits between reads of something this app just created, about 8 s in all.
     nonisolated static let createdDelays: [Duration] = [.seconds(1), .seconds(1), .seconds(2), .seconds(4)]
     nonisolated public init() {}
@@ -555,9 +556,9 @@ public final class RecipeFormModel: RecipesCommandModel {
         let choosing = changes.choosing
         changes.choosing = nil
         // Back from the reader: "Escolha o ingrediente" as it was, also under the quantity of the food.
-        if let choosing {
+        if let choosing, choosing.draft == draftId {
             openSearch()
-            if !choosing.isEmpty { setSearchText(choosing) }
+            if !choosing.text.isEmpty { setSearchText(choosing.text) }
         }
         // Back from registering the missing food, or with the one found: how much of it goes in the recipe.
         guard let foodId = changes.createdFood else { return }
@@ -703,7 +704,7 @@ public final class RecipeFormModel: RecipesCommandModel {
     /// "Código de barras": the form and the search are kept for the way back (RF-ALI-RECEITA-013).
     public func readBarcode() {
         createFood()
-        changes.choosing = searchText
+        changes.choosing = (draftId, searchText)
     }
 }
 

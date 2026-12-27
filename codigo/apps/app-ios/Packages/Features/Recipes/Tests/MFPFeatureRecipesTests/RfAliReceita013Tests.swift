@@ -102,4 +102,13 @@ import Testing
         // Only on the way back from the reader: another form opens on the recipe.
         #expect(await w.form().step == .form)
     }
+
+    @Test("[RF-ALI-RECEITA-013] C05 Desistir do código - outra receita aberta em vez da que pediu o leitor não abre em Escolha o ingrediente")
+    func anotherRecipeOpensOnItsForm() async {
+        let w = RecipesWorld()
+        _ = await reading(w, searched: "coco")
+        let other = await w.form(RecipesWorld.curry)
+        #expect(other.step == .form)
+        #expect(other.searchText.isEmpty)
+    }
 }
