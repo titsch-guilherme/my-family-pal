@@ -87,6 +87,10 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-58-desempenho
 
 # O peso, de 86 para 78 kg.
+# No iPhone o aviso "Objetivo criado" fica alguns segundos sobre o botão, e o toque só o fecharia.
+- extendedWaitUntil:
+    notVisible: "Objetivo criado.*"
+    timeout: 15000
 - waitForAnimationToEnd
 - tapOn: "Novo objetivo"
 - runFlow:

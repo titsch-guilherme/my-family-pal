@@ -231,6 +231,14 @@ private let g = FakeGoalsGateway.self
         #expect(asked && !m.healthNotice)
     }
 
+    @Test("[RF-SAU-OBJETIVO-007] C03 Dependente com conta vinculada: Novo objetivo vai direto ao formulário (DEC-643, DIV-2334)")
+    func ownDependentCreates() async throws {
+        let m = await list(World(viewer: g.theo))
+        var asked = false
+        try screenButton(GoalsListView(model: m, sectionNav: nav, onCreate: { asked = true }), T.goalsNew).tap()
+        #expect(asked && !m.healthNotice)
+    }
+
     @Test("[RF-SAU-OBJETIVO-007] C03 Dependente com conta vinculada: Theo vê e altera os objetivos dele")
     func ownDependent() async throws {
         let w = World(viewer: g.theo)

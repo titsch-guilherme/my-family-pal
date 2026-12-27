@@ -87,13 +87,19 @@ private let g = FakeGoalsGateway.self
         #expect(opened.goal?.title == "Cintura em 88 cm")
     }
 
-    @Test("[RF-SAU-OBJETIVO-007] C02 Aviso de saúde: objetivo de dependente pede o aviso")
+    @Test("[RF-SAU-OBJETIVO-007] C02 Aviso de saúde: vale para o responsável, uma vez por dependente, e não para o próprio dependente (DIV-2334)")
     func dependentNotice() async throws {
-        let form = GoalFormModel(useCases: World().useCases, session: GoalsSession(memberId: g.theo))
-        await form.refresh()
-        #expect(form.needsHealthNotice)
-        form.healthNoticeAccepted = true
-        #expect(!form.needsHealthNotice)
+        let notices = HealthNotices(), session = GoalsSession(notices: notices), theo = try await World().load(g.theo)
+        #expect(session.needsHealthNotice(theo))
+        #expect(!session.needsHealthNotice(try await World().load()))
+        #expect(!session.needsHealthNotice(try await World(viewer: g.theo).load()))
+        session.healthNoticeRead(theo)
+        #expect(!session.needsHealthNotice(theo))
+        // Objetivos and Medidas have a session each; the notice read in one is not asked in the other, until the app opens again.
+        #expect(!GoalsSession(notices: notices).needsHealthNotice(theo))
+        #expect(GoalsSession().needsHealthNotice(theo))
+        // Another guardian on the same device has not read it.
+        #expect(session.needsHealthNotice(try await World(viewer: g.marina).load(g.theo)))
     }
 
     @Test("[RF-SAU-OBJETIVO-005] C03 Reativar: a lista espera a leitura e o objetivo sai de Concluídos (DIV-213)")
