@@ -1,0 +1,87 @@
+{
+ "modulo": "decisoes",
+ "rodada": "2026-12-27-decisoes-pendentes",
+ "respondido_em": "2026-12-27T12:20:14Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Todas as demais aprovadas",
+ "itens": [
+  {
+   "id": "DEC-2340",
+   "titulo": "Fechar a Saúde no web com capturas que o portão não encontra (DIV-2088)",
+   "opcao": "Corrigir a ferramenta antes",
+   "feedback": ""
+  },
+  {
+   "id": "EXECUCAO-006 C02, EXECUCAO-017 C01/C02/C03/C08 e EXERCICIO-004 C01",
+   "titulo": "Três requisitos do Android que só fecham com o assistente",
+   "opcao": "Esperar o assistente nos três",
+   "feedback": ""
+  },
+  {
+   "id": "EXERCICIO-003 C03",
+   "titulo": "Como provar que o exercício sem grupo muscular não aparece no mapa",
+   "opcao": "Provar por teste de tela e captura no Android e no iPhone",
+   "feedback": ""
+  },
+  {
+   "id": "PR 618",
+   "titulo": "Fechar o PR do som do fim do descanso",
+   "opcao": "Fechar o PR",
+   "feedback": "O código do PR está stale? Não faz mais sentido ? Ou ainda tem feature a se implementar?"
+  },
+  {
+   "id": "DEC-2309",
+   "titulo": "O PR 908 entrou sem repetir 7 jornadas no Android",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "id": "DEC-2291",
+   "titulo": "O PR 886 entrou com resultados marcados como velhos",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "id": "DEC-2171",
+   "titulo": "Nove PRs da Saúde no Android entraram juntos no PR 886",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "id": "DEC-2101",
+   "titulo": "Jornadas do resumo do treino salvo no iPhone esperam o assistente",
+   "opcao": "Confirmar",
+   "feedback": ""
+  }
+ ],
+ "sem_opcao_marcada": [
+  "DEC-2102 e DIV-2107",
+  "PR 873, sem registro",
+  "PR 911, tamanho",
+  "DIV-2330",
+  "DIV-2185",
+  "DIV-2187",
+  "PQ-2290",
+  "PQ-1533",
+  "PQ-2291",
+  "Exceção das 10 capturas com senha (DIV-2194)",
+  "r38 do módulo 01 (DIV-2198)",
+  "PQ-215",
+  "DIV-2224",
+  "DEC-2133",
+  "DEC-2254",
+  "PQ-050 (ADI-009)",
+  "DIV-2125",
+  "Ordem dos merges, sem registro",
+  "21 textos do PR 588",
+  "PQ-1268",
+  "PQ-1264",
+  "PQ-1265",
+  "PQ-1266",
+  "DIV-1254",
+  "PQ-1267",
+  "PQ-1520",
+  "PQ-1531",
+  "PQ-349"
+ ]
+}
