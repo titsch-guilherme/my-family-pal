@@ -694,7 +694,9 @@ private fun bold(text: String, part: String) = buildAnnotatedString {
 private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
     val c = MfpTheme.colors
     val s = ui.session
-    val e = s.currentExercise
+    // Not the one on screen: it may change behind the sheet (DIV-2296).
+    val at = ui.sheetIndex
+    val e = ui.sheetExercise
     when (val o = ui.overlay) {
         null -> Unit
         is SessionOverlay.Permission -> ContainedSheet(null, { vm.answerPermission(false) }) {
@@ -713,11 +715,11 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!ui.preview) {
                     // One replaced today is over: it neither changes nor joins a superset (RF-SAU-EXECUCAO-005 C12).
-                    val replaced = SessionRules.replaced(s.exercises, s.current)
+                    val replaced = SessionRules.replaced(s.exercises, at)
                     if (!replaced) SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
                     SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
-                    val grouped = SessionRules.inSuperset(s, s.current)
-                    if (!replaced && (grouped || SessionRules.canLinkSuperset(s, s.current))) {
+                    val grouped = SessionRules.inSuperset(s, at)
+                    if (!replaced && (grouped || SessionRules.canLinkSuperset(s, at))) {
                         SheetAction(SessionGlyphs.Link, stringResource(if (grouped) R.string.workouts_undo_superset else R.string.session_superset_with_next), stringResource(R.string.session_superset_hint), onClick = vm::toggleSuperset)
                     }
                 }
@@ -808,7 +810,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             val catalog = ui.catalog
             val v = catalog?.vocabulary
             val all = catalog?.exercises.orEmpty()
-            val inWorkout = SessionRules.notOffered(s, o.swap)
+            val inWorkout = SessionRules.notOffered(s.copy(current = at), o.swap)
             val current = e?.let { x -> all.firstOrNull { it.id == x.item.exerciseId } }
             val body = if (o.swap) stringResource(R.string.session_swap_sheet_help) else e?.let { stringResource(R.string.session_add_after_help, it.item.name) }
             if (body != null) Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))

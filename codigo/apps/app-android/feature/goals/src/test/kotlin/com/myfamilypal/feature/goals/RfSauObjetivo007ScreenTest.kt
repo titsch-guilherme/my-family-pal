@@ -1,7 +1,9 @@
 package com.myfamilypal.feature.goals
 
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.goals.domain.GoalStatus
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -57,6 +59,37 @@ class RfSauObjetivo007ScreenTest {
         app.sees("Antes de criar um objetivo para o Theo")
         app.seesPart("não substitui a orientação")
     }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-007) C02 Aviso de saúde - also when the goal starts from a measure (DIV-2298)`() {
+        val app = withWaistOfTheo()
+        app.measure("circumference-waist", "theo")
+        app.tap("Criar objetivo de cintura")
+        app.follow()
+        app.sees("Antes de criar um objetivo para o Theo")
+        app.doesNotSee("Valor de partida")
+        app.tap("Entendi")
+        // The measure that was chosen is kept: the creation goes on from the values, with the latest entry.
+        app.field("Valor de partida").assertTextContains("70,5")
+        app.type("Alvo", "68")
+        app.tap("Criar objetivo")
+        assertEquals("theo", app.state.goals.single { it.target == 68.0 }.memberId)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-007) C02 Aviso de saúde - Cancelar from a measure creates nothing and stays on the list (DIV-2298)`() {
+        val app = withWaistOfTheo()
+        app.measure("circumference-waist", "theo")
+        app.tap("Criar objetivo de cintura")
+        app.follow()
+        app.tap("Cancelar")
+        app.doesNotSee("Antes de criar um objetivo", "Valor de partida")
+        app.sees("Novo objetivo para o Theo")
+    }
+
+    private fun withWaistOfTheo() = HealthScreens(compose, World {
+        entries += entries.first { it.metric == FakeState.WAIST }.copy(id = "e-theo-waist", memberId = "theo", value = 70.5)
+    })
 
     @Test
     fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta vinculada - Theo sees and changes his goals`() {

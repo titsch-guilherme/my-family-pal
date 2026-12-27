@@ -265,6 +265,7 @@ class HttpHealthStoreTest {
         val created = r.save(Workout("device-1", "m-mar", "Push A", listOf(item("barbell-bench-press", 7), item("dumbbell-fly", 7), item("push-up")), manualMinutes = 45)).ok()
         assertValid("CreateWorkout")
         assertEquals("agg-1", created.id)
+        assertEquals(listOf(1, 1, null), created.exercises.map { it.supersetGroup }, "the numbers the next read gives (DIV-2297)")
         assertEquals("device-1", command("CreateWorkout").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
         val groups = command("CreateWorkout").body!!.jsonObject["exercises"].toString()
         assertTrue("\"supersetGroup\":1" in groups && "\"loadKg\":22.25" in groups, groups)
