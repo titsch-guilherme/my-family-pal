@@ -173,7 +173,7 @@ public struct ProgressDetailView: View {
         }
         .mfpDialog(item: $model.reachedPrompt) { g in
             // O mesmo aviso da lista (RF-SAU-OBJETIVO-005 C01), logo depois de salvar o valor que atingiu o alvo.
-            MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit)), actions: [
+            MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit, g.measure)), actions: [
                 MfpDialogAction(T.commonNotNow) { model.skipReachedPrompt() },
                 MfpDialogAction(T.goalsCompleteGoal, variant: .primary) { model.skipReachedPrompt(); onGoalAction(.complete, g) },
             ], onDismiss: { model.skipReachedPrompt() }) {
@@ -205,6 +205,14 @@ public struct ProgressDetailView: View {
                 MfpButton(T.commonNotNow, variant: .text, size: .small) { model.suggestionDismissed = true }
             }
         }
+        if model.emptyMeasure {
+            Text(T.goalsMeasurementsEmpty).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+        } else {
+            series(d, wide: wide)
+        }
+    }
+
+    private func series(_ d: MemberHealth, wide: Bool) -> some View {
         SplitColumns(wide: wide) {
             stats(d)
             if let g = model.goal, model.history.count > 1 || model.showTable {
@@ -238,7 +246,7 @@ public struct ProgressDetailView: View {
                 .init(T.goalsTarget, value: GFmt.plain(g.targetValue, unit, g.measure)),
                 .init(T.progressRemaining, value: GFmt.plain(g.remaining, unit, g.measure)),
                 .init(T.goalsDeadline, value: g.deadline.map(GFmt.day) ?? T.goalsNoDeadline,
-                      meta: g.deadline.map { T.goalsDaysLeft(GoalRules.daysLeft($0, today: d.today)) }),
+                      meta: g.deadline.flatMap { Self.daysLeft(GoalRules.daysLeft($0, today: d.today)) }),
             ])
         } else if let cur = model.current {
             let first = model.history.last
@@ -249,6 +257,9 @@ public struct ProgressDetailView: View {
             ])
         }
     }
+
+    /// "faltam 113 dias" under the deadline (RF-SAU-OBJETIVO-003 C03); nothing once it has come, as on Android.
+    static func daysLeft(_ days: Int) -> String? { days < 1 ? nil : days == 1 ? T.goalsDaysLeftOne : T.goalsDaysLeft(days) }
 
     private func signed(_ v: Double, _ unit: String) -> String {
         let n = GFmt.number(GoalsFormat.shown(abs(v), unit, measure), min: measure.measureId == nil ? 0 : 1)
@@ -362,12 +373,12 @@ public struct ProgressDetailView: View {
         }
     }
 
-    private func entryMeta(_ e: ProgressEntry, _ d: MemberHealth) -> String {
+    func entryMeta(_ e: ProgressEntry, _ d: MemberHealth) -> String {
         var parts = [e.date == d.today ? T.progressToday(GFmt.day(e.date)) : GFmt.day(e.date)]
         if e.isGoalInitial {
             parts.append(model.history.count > 1 ? T.progressGoalStart : T.progressStartValueLower)
-        } else if e.createdBy != d.member.memberId {
-            parts.append(e.createdBy == d.viewer.memberId ? T.progressRecordedByYou : T.progressRecordedBy(d.name(of: e.createdBy) ?? ""))
+        } else if e.createdBy != d.member.memberId, let author = d.authorName(e.createdBy) {
+            parts.append(e.createdBy == d.viewer.memberId ? T.progressRecordedByYou : T.progressRecordedBy(author))
         }
         if let n = e.note, !n.isEmpty { parts.append(T.healthNoteRef(n)) }
         return parts.joined(separator: " · ")
@@ -386,7 +397,7 @@ public struct ProgressDetailView: View {
 
     // MARK: Folha de registro
 
-    @ViewBuilder private var formSheet: some View {
+    @ViewBuilder var formSheet: some View {
         if let f = model.form {
             let entry = f.entry
             let initial = entry?.isGoalInitial == true
@@ -398,8 +409,8 @@ public struct ProgressDetailView: View {
                             Text(T.progressStartEntryBody(model.goal?.title ?? "")).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                                 .mfpLineHeight(1.5, size: 14)  // mfp-text-body-sm: 14/1.5
                                 .fixedSize(horizontal: false, vertical: true)
-                        } else {
-                            Text(T.progressEntryMeta(e.createdBy == data?.viewer.memberId ? T.healthYouLower : (data?.name(of: e.createdBy) ?? ""),
+                        } else if let data, let author = data.authorName(e.createdBy) {
+                            Text(T.progressEntryMeta(e.createdBy == data.viewer.memberId ? T.healthYouLower : author,
                                                      GFmt.day(e.date), GFmt.time(e.createdAt)))
                                 .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                         }
@@ -440,7 +451,7 @@ public struct ProgressDetailView: View {
         }
     }
 
-    private func deleteDialog(_ e: ProgressEntry) -> some View {
+    func deleteDialog(_ e: ProgressEntry) -> some View {
         MfpDialog(T.progressDeleteTitle(GFmt.day(e.date)), actions: [
             MfpDialogAction(T.commonCancel) { model.deleting = nil },
             MfpDialogAction(T.commonDelete, variant: .danger) { model.deleting = nil; Task { _ = await model.delete(e) } },

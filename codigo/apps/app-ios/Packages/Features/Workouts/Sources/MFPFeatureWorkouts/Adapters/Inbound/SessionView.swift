@@ -69,8 +69,10 @@ public struct SessionView: View {
             }
             top(s)
             if s.exercises.isEmpty {
-                // Treino livre ainda vazio: só a linha "Treino livre · nenhum exercício ainda", sem segmentos.
-                MfpStepProgress(steps: [], label: T.healthJoinDot(s.workoutName, T.sessionNoExercisesYet))
+                // Treino livre ainda vazio: "Treino livre · nenhum exercício ainda" entre as setas, que ainda não têm destino,
+                // sem segmentos (RF-SAU-EXECUCAO-001 C03).
+                MfpStepProgress(steps: [], label: T.healthJoinDot(s.workoutName, T.sessionNoExercisesYet),
+                                nav: .init(previous: T.sessionPreviousExercise, next: T.sessionNextExercise, onPrevious: nil, onNext: nil))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, MfpSpace.s4).padding(.top, 4)
             } else {
@@ -126,7 +128,13 @@ public struct SessionView: View {
             VStack(spacing: 0) {
                 Text(guardian(s) ? T.healthJoinDot(s.workoutName, memberName(s) ?? "") : s.workoutName)
                     .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary)
-                clock(s)
+                if model.isPreview {
+                    // Sem iniciar, o resumo do treino no lugar do relógio.
+                    Text(T.healthJoinDot(Fmt.exercises(s.exercises.count), Fmt.sets(s.exercises.reduce(0) { $0 + $1.sets.count })))
+                        .font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                } else {
+                    clock(s)
+                }
             }
             .lineLimit(1)
             .frame(maxWidth: .infinity)
@@ -158,24 +166,31 @@ public struct SessionView: View {
         .accessibilityValue(text)
     }
 
-    private func progress(_ s: WorkoutSession) -> some View {
+    /// Um segmento por exercício da sessão; `page` é o exercício na tela, ou nil no resumo.
+    static func steps(_ s: WorkoutSession, page: Int?) -> [(MfpStepProgress.Step, String)] {
         let total = s.exercises.count
-        let steps: [(MfpStepProgress.Step, String)] = s.exercises.enumerated().map { i, e in
+        return s.exercises.enumerated().map { i, e in
             let name = e.exercise.name(Fmt.language)
-            if i == s.currentIndex { return (.current, T.sessionStepItemCurrent(i + 1, total, name)) }
+            if i == page { return (.current, T.sessionStepItemCurrent(i + 1, total, name)) }
             if e.skipped { return (.skipped, T.sessionStepItemSkipped(i + 1, total, name)) }
             if e.isComplete { return (.done, T.sessionStepItemDone(i + 1, total, name)) }
             if e.isPartial { return (.partial, "\(T.sessionStepItem(i + 1, total, name)) (\(T.sessionStepPartial(e.doneCount, e.sets.count)))") }
             return (.pending, T.sessionStepItem(i + 1, total, name))
         }
+    }
+
+    private func progress(_ s: WorkoutSession) -> some View {
+        let total = s.exercises.count
+        let steps = Self.steps(s, page: s.currentIndex)
         var label = T.sessionStep(s.currentIndex + 1, total)
         if s.currentIndex == 0, let e = s.current { label = T.healthJoinDot(label, e.exercise.name(Fmt.language)) }
         if let skipped = s.exercises.prefix(s.currentIndex).last(where: \.skipped) {
             label = T.healthJoinDot(label, T.sessionSkipped(skipped.exercise.name(Fmt.language)))
         }
         let nav = MfpStepProgress.Nav(previous: T.sessionPreviousExercise,
-                                      next: model.isLastExercise ? T.sessionSummaryPage : T.sessionNextExercise,
-                                      onPrevious: model.canGoPrevious ? { model.goPrevious() } : nil, onNext: { model.goNext() })
+                                      next: model.isLastExercise && !model.isPreview ? T.sessionSummaryPage : T.sessionNextExercise,
+                                      onPrevious: model.canGoPrevious ? { model.goPrevious() } : nil,
+                                      onNext: model.isPreview && model.isLastExercise ? nil : { model.goNext() })
         // Um grupo com nome: os segmentos, as setas e o rótulo continuam lidos um a um (o rótulo sozinho os apagava).
         // O último segmento é a última página, o resumo (RF-SAU-EXECUCAO-007 C05).
         let summary = MfpStepProgress.Summary(label: T.sessionSummaryPage, current: false, enabled: s.exercises.contains { $0.doneCount > 0 })
@@ -189,11 +204,14 @@ public struct SessionView: View {
         VStack(alignment: .leading, spacing: 0) {
             if let e = s.current {
                 let group = SessionRules.group(of: s.currentIndex, in: s)
-                if group.count > 1, let pos = group.firstIndex(of: s.currentIndex) {
-                    let next = s.exercises[group[(pos + 1) % group.count]].exercise.name(Fmt.language)
+                // Com todas as séries do grupo feitas, não há mais o que alternar.
+                if group.count > 1, let pos = group.firstIndex(of: s.currentIndex), group.contains(where: { !s.exercises[$0].isComplete }) {
+                    // No último do grupo, o anterior vem primeiro: o descanso começa sempre depois do último.
+                    let names = group.map { s.exercises[$0].exercise.name(Fmt.language) }
+                    let before = names[min(pos, names.count - 2)]
                     let rest = group.map { s.exercises[$0].restSeconds }.reduce(0, +)
-                    Text(Self.boldFirst(T.sessionSupersetBanner(pos + 1, group.count, e.exercise.name(Fmt.language), next, Fmt.clock(rest)),
-                                        e.exercise.name(Fmt.language)))
+                    Text(Self.boldFirst(T.sessionSupersetBanner(pos + 1, group.count, before, names[names.count - 1], Fmt.clock(rest)),
+                                        before))
                         .font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 10).padding(.horizontal, 12)
@@ -203,7 +221,7 @@ public struct SessionView: View {
                 }
                 head(e)
                 chips(e)
-                if let g = model.loadSuggestion { LoadTip(suggestion: g, onUse: model.suggestionUsable ? { model.useSuggestion() } : nil) }
+                if !model.isPreview, let g = model.loadSuggestion { LoadTip(suggestion: g, onUse: model.suggestionUsable ? { model.useSuggestion() } : nil) }
                 if let note = e.lastNote, !guardian(s) {
                     Text(Self.boldPrefix(T.sessionLastNote(note), T.sessionLastNoteLabel)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -271,17 +289,22 @@ public struct SessionView: View {
     private func chips(_ e: SessionExercise) -> some View {
         ChipFlow(spacing: MfpSpace.s2) {
             MfpChip(T.sessionRestChip(Fmt.clock(e.restSeconds)), action: {}) { MfpStrokeIcon(HealthGlyph.clock, size: 18) }
+                .disabled(model.isPreview)
             MfpChip(T.sessionHistory, action: { model.sheet = .history }) { MfpStrokeIcon(HealthGlyph.chart, size: 18) }
             MfpChip(T.healthNote, action: {}) { MfpStrokeIcon(HealthGlyph.note, size: 18) }
+                .disabled(model.isPreview)
             // "Pular exercício" também nos chips, como o protótipo (RF-SAU-EXECUCAO-005 C04).
-            MfpChip(T.sessionSkipExercise, action: { model.skipExercise() }) { MfpStrokeIcon(HealthGlyph.skipChip, size: 18) }
+            if !model.isPreview, !e.isReplaced {
+                MfpChip(T.sessionSkipExercise, action: { model.skipExercise() }) { MfpStrokeIcon(HealthGlyph.skipChip, size: 18) }
+            }
         }
         .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 4)
     }
 
     private func table(_ e: SessionExercise, index: Int) -> some View {
         let load = e.exercise.logType.hasLoad
-        let current = e.currentSetIndex
+        // Sem iniciar, nenhuma série é a atual: só os valores, sem campos e sem o que marcar (RF-SAU-EXECUCAO-001 C05).
+        let current = model.isPreview ? nil : e.currentSetIndex
         return VStack(spacing: 0) {
             HStack(spacing: 8) {
                 Text(T.healthColSet).frame(width: 44, alignment: .leading)
@@ -299,7 +322,7 @@ public struct SessionView: View {
                          reps: v.durationSeconds.map { Fmt.clock($0) } ?? v.reps.map(String.init) ?? "",
                          hint: state == .current && load && e.exercise.equipment == .dumbbellPair ? T.healthPerDumbbell : nil,
                          recordLabel: set.record ? T.healthRecordBadge : nil,
-                         checkLabel: state == .done ? T.sessionColDone : state == .current ? T.sessionLogSetN(i + 1) : T.healthSetN(i + 1),
+                         checkLabel: model.isPreview ? nil : state == .done ? T.sessionColDone : state == .current ? T.sessionLogSetN(i + 1) : T.healthSetN(i + 1),
                          loadLabel: T.healthWeightOfSet(i + 1), repsLabel: T.healthRepsOfSet(i + 1),
                          editor: state == .current && !e.exercise.logType.hasDuration && index == model.session?.currentIndex
                             ? .init(load: load ? $model.loadText : nil, reps: $model.repsText, focus: $field,
@@ -308,8 +331,9 @@ public struct SessionView: View {
                          onCheck: { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })
             }
             // "Adicionar série" e, ao lado, "Remover série" quando há uma série por fazer que pode sair (RF-SAU-EXECUCAO-003).
-            HStack(spacing: 0) {
-                setAction(HealthGlyph.plus, T.healthAddSet) { model.addSet() }
+            if !model.isPreview { HStack(spacing: 0) {
+                // O trocado hoje que ficou na sessão tem só as séries feitas (RF-SAU-EXECUCAO-005 C12).
+                if !e.isReplaced { setAction(HealthGlyph.plus, T.healthAddSet) { model.addSet() } }
                 if let r = e.removableSet, index == model.session?.currentIndex {
                     setAction(HealthGlyph.minus, T.sessionRemoveSet) {
                         model.removeSet(r)
@@ -317,7 +341,7 @@ public struct SessionView: View {
                     }
                 }
             }
-            .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+            .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.sessionSetsOf(e.exercise.name(Fmt.language)))
@@ -350,7 +374,7 @@ public struct SessionView: View {
                         Text(e.exercise.name(Fmt.language)).font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
                             .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
                         Spacer(minLength: MfpSpace.s2)
-                        Text(e.skipped ? T.sessionSideSkipped : T.sessionSetsDone(e.doneCount, e.sets.count)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                        Text(model.isPreview ? Fmt.sets(e.sets.count) : e.skipped ? T.sessionSideSkipped : T.sessionSetsDone(e.doneCount, e.sets.count)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     }
                     .padding(.vertical, 8).padding(.horizontal, 10)
                     .background(on ? MfpColor.actionSecondaryBg : .clear, in: .rect(cornerRadius: MfpRadius.md))
@@ -384,7 +408,6 @@ public struct SessionView: View {
     }
 
     @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
-        let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
         VStack(spacing: 0) {
             if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
                 let target = setTarget(e.sets[i].value, e)
@@ -399,22 +422,28 @@ public struct SessionView: View {
                              paused: held, actions: restActions(held))
                     // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
                     .onChange(of: remaining) { old, v in
-                        if v == 3 { RestSound.play() }
-                        if RestCues.finished(from: old, to: v) { RestSound.vibrate() }
+                        if RestCues.plays(remaining: v, soundOn: model.restSound) { RestSoundPlayer.play() }
+                        if RestCues.finished(from: old, to: v) { RestSoundPlayer.vibrate() }
                     }
             }
             HStack(spacing: 10) {
                 if regular { Spacer(minLength: 0) }
                 Button { if s.current != nil { Task { await model.openSwap() } } } label: { MfpStrokeIcon(HealthGlyph.swap) }
-                    .buttonStyle(.mfpIcon(.outline))
+                    .buttonStyle(.mfpIcon(.outline, large: true))
                     .frame(width: 56, height: 56)
+                    .disabled(model.isPreview)
                     .accessibilityLabel(T.exercisesSwapTitle)
+                    .disabled(s.current?.isReplaced == true)
                 Group {
-                    if resting {
-                        MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
-                    } else if s.current == nil {
-                        MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                    if model.isPreview {
+                        MfpButton(T.sessionStartWorkout, large: true) { Task { await model.startWorkout() } }
                     } else {
+                    switch model.mainAction {
+                    case .skipRest: MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
+                    case .addExercise: MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                    case .finish: MfpButton(T.sessionFinish, large: true) { model.finish() }
+                    case .nextExercise: MfpButton(T.sessionNextExercise, large: true) { model.goToPending() }
+                    case .logSet:
                         MfpButton(T.sessionLogSet, large: true) {
                             if s.current?.exercise.logType.hasDuration == true {
                                 model.logCurrentSet()
@@ -423,6 +452,7 @@ public struct SessionView: View {
                                 logTyped()
                             }
                         }
+                    }
                     }
                 }
                 .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
@@ -450,6 +480,7 @@ public struct SessionView: View {
             case .swap(let list)?: swap(e, list)
             case .add?: addSheet(e)
             case .permission?: permission(e, s)
+            case .conflict(let open)?: conflict(open, s)
             case nil: EmptyView()
             }
         } else if case .permission? = model.sheet, let s = model.session, let e = s.exercises.last {
@@ -457,19 +488,36 @@ public struct SessionView: View {
         }
     }
 
+    /// "Iniciar treino" com a sessão de outro treino em andamento, como em TreinosPlano (RF-SAU-EXECUCAO-001 C04).
+    private func conflict(_ open: WorkoutSession, _ s: WorkoutSession) -> some View {
+        MfpDialog(T.workoutsConflictTitle, actions: [
+            MfpDialogAction(T.workoutsDiscardAndStart, variant: .text) { Task { await model.discardAndStart() } },
+            MfpDialogAction(T.workoutsContinueSession, variant: .primary) { Task { await model.continueOpen() } },
+        ], onDismiss: { model.sheet = nil }) {
+            MfpDialogBody(T.workoutsConflictBody(T.workoutsOngoingMeta(open.workoutName, open.exercises.filter { $0.doneCount > 0 }.count,
+                                                                       open.exercises.count, Fmt.time(open.startedAt)), s.workoutName))
+        }
+    }
+
     private func menu(_ e: SessionExercise) -> some View {
         // Como o menu da etapa B (DEC-528, DEC-560): "Pular exercício" fica na tela e o treino se conclui pelo resumo,
-        // a última página; o som do fim do descanso entra com o PR do som (DEC-653).
+        // a última página.
         MfpContainedSheet(e.exercise.name(Fmt.language), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
-                HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
-                HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.openAdd() }
-                if model.inSuperset {
-                    HealthActionRow(glyph: HealthGlyph.superset, title: T.workoutsUndoSuperset) { model.toggleSuperset() }
-                } else if model.canSupersetNext {
-                    HealthActionRow(glyph: HealthGlyph.superset, title: T.sessionSupersetWithNext, meta: T.sessionSupersetHint) { model.toggleSuperset() }
+                // Sem iniciar, nada muda o treino de hoje: fica só o histórico, como no Android.
+                if !model.isPreview {
+                    if !e.isReplaced {
+                        HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
+                    }
+                    HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.openAdd() }
+                    if model.inSuperset {
+                        HealthActionRow(glyph: HealthGlyph.superset, title: T.workoutsUndoSuperset) { model.toggleSuperset() }
+                    } else if model.canSupersetNext {
+                        HealthActionRow(glyph: HealthGlyph.superset, title: T.sessionSupersetWithNext, meta: T.sessionSupersetHint) { model.toggleSuperset() }
+                    }
                 }
                 HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
+                HealthActionRow(glyph: HealthGlyph.sound, title: model.restSound ? T.sessionRestSoundOn : T.sessionRestSoundOff, meta: T.sessionRestSoundHint) { Task { await model.toggleRestSound() } }
             }
             // Alinhada ao cabeçalho da folha (20 pt), 7,5 abaixo dele como no protótipo (r12).
             .padding(.horizontal, MfpSpace.s5).padding(.top, 7.5)
@@ -565,12 +613,13 @@ public struct SessionView: View {
     /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
     /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
-        if list.count > 6 {
-            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+        // The box is of the visible area, closed at the bottom while the rows roll inside it. Over 20 rows never fit a sheet.
+        if list.count > 20 {
+            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
         } else if !list.isEmpty {
             ViewThatFits(in: .vertical) {
                 VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList()
-                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
             }
         }
     }
@@ -585,6 +634,8 @@ public struct SessionView: View {
                 } trailing: {
                     if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                 }
+                // The line between the rows takes its own point, as in the prototype.
+                .padding(.bottom, i < list.count - 1 ? 1 : 0)
                 .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
                 .contentShape(.rect)
             }

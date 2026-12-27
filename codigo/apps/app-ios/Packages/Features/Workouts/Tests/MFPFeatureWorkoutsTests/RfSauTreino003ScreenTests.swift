@@ -19,7 +19,7 @@ import ViewInspector
         let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await training.refresh()
         #expect(training.data?.workouts.isEmpty == true)
-        let model = LibraryModel(purpose: .newWorkout, useCases: w.uc, flow: WorkoutsFlow(memberId: member))
+        let model = LibraryModel(purpose: .newWorkout(NewWorkoutDraft(name: "Treino A")), useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await model.refresh()
         var done = false
         let view = LibraryView(model: model, training: training, onBack: {}, onOpen: { _ in }, onDone: { done = true })
@@ -41,7 +41,7 @@ import ViewInspector
         let (training, shown) = try await newWorkout(["barbell-bench-press", "push-up"])
         #expect(shown)
         let created = try #require(training.data?.workouts.first)
-        #expect(created.name == "Novo treino")
+        #expect(created.name == "Treino A")
         #expect(created.items.map(\.exercise.id) == ["barbell-bench-press", "push-up"])
     }
 
