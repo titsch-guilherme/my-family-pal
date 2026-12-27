@@ -25,6 +25,21 @@ name: "criar um treino de um exercício, com nome"
       - tapOn: "Treino livre"
       - waitForAnimationToEnd
 - tapOn: "Escolher exercícios"
+# No iPhone o botão se move com o teclado do simulador, que some e volta: se a biblioteca não abriu, toca de novo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - repeat:
+          times: 3
+          while:
+            notVisible: "Buscar por nome"
+          commands:
+            - tapOn:
+                text: "Escolher exercícios"
+                optional: true
+            - waitForAnimationToEnd
 - runFlow:
     file: escolher-exercicio.yaml
     env:
