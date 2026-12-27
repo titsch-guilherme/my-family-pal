@@ -29,7 +29,8 @@ export const allergenName = (id: string) => nameIn(ALLERGENS, id);
 export const dietName = (id: string) => nameIn(DIETS, id);
 export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id);
 export const nutrientName = (id: string) => nameIn(NUTRIENTS, id);
-export const measureKindName = (id: string) => nameIn(MEASURE_KINDS, id);
+/** The kind a food gets by default is "porção", as in the screens, and not the "Porção padrão" of the catalog (DIV-2224). */
+export const measureKindName = (id: string) => (id === 'serving' ? t.nutrition.serving : nameIn(MEASURE_KINDS, id));
 export const nutrientUnit = (id: string) => NUTRIENTS.find((n) => n.id === id)?.unit ?? 'g';
 export const nutrientParent = (id: string): string | null => NUTRIENTS.find((n) => n.id === id)?.parent ?? null;
 
