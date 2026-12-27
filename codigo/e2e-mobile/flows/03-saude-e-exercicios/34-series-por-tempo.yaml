@@ -114,10 +114,11 @@ onFlowComplete:
     visible: ".*4 exercícios.*"
     timeout: 30000
 - waitForAnimationToEnd
+# Sem plano, o iPhone mostra "Novo treino" na lista, e não "Adicionar treino".
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Novo treino"
     commands:
       - tapOn: ".*4 exercícios.*"
       - waitForAnimationToEnd
