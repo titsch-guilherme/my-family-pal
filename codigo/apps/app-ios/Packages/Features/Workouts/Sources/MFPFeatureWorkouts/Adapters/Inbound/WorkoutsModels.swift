@@ -336,6 +336,8 @@ public final class TrainingModel {
     /// even if it is not the one this device expected.
     private var written: [String: (workout: Workout, before: Workout?, at: Date)] = [:]
     private static let writtenWindow: TimeInterval = 15
+    /// The last of `written` that the service took: what stays when it refuses an order shown before it answered.
+    @ObservationIgnored private var taken: [String: (workout: Workout, before: Workout?, at: Date)] = [:]
     /// The same for the order of the days: `plan` is shown while the reading side still answers one of the orders `before` it.
     /// Two days moved in a row leave two of them.
     private var writtenPlan: (before: [WorkoutPlan], plan: WorkoutPlan, at: Date)?
@@ -348,6 +350,11 @@ public final class TrainingModel {
 
     /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
     public func remember(_ w: Workout, over before: Workout? = nil) {
+        show(w, over: before)
+        taken[w.id] = written[w.id]
+    }
+
+    private func show(_ w: Workout, over before: Workout? = nil) {
         written[w.id] = (w, before, useCases.now)
         changes += 1
     }
@@ -375,21 +382,27 @@ public final class TrainingModel {
         remember(w, over: before)
     }
 
-    /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
-    private func applyWritten(_ fetched: TrainingOverview) -> (TrainingOverview, behind: Bool) {
+    /// The workouts read, with the exercises named as in the ones `shown` (DIV-2293).
+    private static func keepingIds(_ fetched: TrainingOverview, of shown: (String) -> Workout?) -> TrainingOverview {
         var d = fetched
         for read in fetched.workouts {
-            guard let shown = written[read.id]?.workout ?? state.value?.workouts.first(where: { $0.id == read.id }) else { continue }
+            guard let known = shown(read.id) else { continue }
             var same = read
-            same.items = WorkoutRules.keepingIds(read.items, of: shown.items)
+            same.items = WorkoutRules.keepingIds(read.items, of: known.items)
             if same.items != read.items { d = d.replacing(same) }
         }
+        return d
+    }
+
+    /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
+    private func applyWritten(_ fetched: TrainingOverview) -> (TrainingOverview, behind: Bool) {
+        var d = Self.keepingIds(fetched) { id in written[id]?.workout ?? state.value?.workouts.first { $0.id == id } }
         var behind = false
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
             guard let read = d.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
             let caughtUp = Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
-            if caughtUp { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
+            if caughtUp { written[id] = nil; taken[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
         if let w = writtenPlan {
             // By the days alone: the last done position is a guess of this device until the service answers.
@@ -538,7 +551,9 @@ public final class TrainingModel {
     /// chosen meanwhile.
     private func latest(_ asked: TrainingOverview) async -> TrainingOverview {
         if let d = data, d.member.id == asked.member.id { return d }
-        return (try? await useCases.overview(memberId: asked.member.id, calendar: Fmt.calendar)) ?? asked
+        guard let read = try? await useCases.overview(memberId: asked.member.id, calendar: Fmt.calendar) else { return asked }
+        // The command names the exercises as the screen it was made on did (DIV-2293).
+        return Self.keepingIds(read) { id in asked.workouts.first { $0.id == id } }
     }
 
     @ObservationIgnored private var running: Set<String> = []
@@ -669,13 +684,12 @@ public final class TrainingModel {
         guard items != w.items else { return }
         w.items = items
         // On the screen already: a read that answers before the service has the new order does not take it back (DIV-2292).
-        let saved = written[w.id]
-        remember(w)
+        show(w)
         state = .ready(d.replacing(w))
         // Only the order: what another change did to the items stays.
         let order = Dictionary(items.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a })
         if !(await update { w in w.items.sort { (order[$0.id] ?? items.count) < (order[$1.id] ?? items.count) } }) {
-            if let kept = written[w.id], Self.same(kept.workout, w) { written[w.id] = saved }
+            if let kept = written[w.id], Self.same(kept.workout, w) { written[w.id] = taken[w.id] }
             await refresh()
         }
     }
