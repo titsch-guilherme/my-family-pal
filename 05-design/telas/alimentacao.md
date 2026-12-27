@@ -3,7 +3,7 @@ id: TELAS-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/design-system, 05-design/design-system/componentes, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-27
 ---
 
 # Telas de alimentação: cardápio, diário, receitas e alimentos
@@ -88,12 +88,17 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-015 Botão Adicionar | Diario `menuAdd` |
 | RF-ALI-DIARIO-016 Detalhe da refeição | Diario `refeicao` |
 | RF-ALI-DIARIO-017 Vários itens | AdicionarAlimento `escolhidos`, `descartar` |
+| RF-ALI-DIARIO-018 Ingredientes no diário | Diario `hoje`, `ingredientes`, `ingredientesAbertos` |
+| RF-ALI-DIARIO-019 Ajustar os flexíveis ao registrar | Diario `registrarFlexivel`, `editarFlexivel`; AdicionarAlimento `receitaFlexivel` |
 | RF-ALI-ALIMENTO-001 a -016 | Alimentos (todos os estados); AdicionarAlimento `resultados`, `detalhe`, `liquido`, `naoEncontrado` |
 | RF-ALI-RECEITA-001 a -009 | Receitas (todos os estados) |
 | RF-ALI-RECEITA-012 Ingrediente flexível | Receitas `ingrediente`, `ingredienteFlexivel`, `detalheFlexivel` |
 | RF-ALI-RECEITA-013 e RF-ALI-ALIMENTO-022 Ingrediente pelo código de barras | Receitas e Alimentos `escolherIngrediente`, `leitorIngrediente`, `digitarCodigoIngrediente`, `naoEncontradoIngrediente`, `ingrediente` |
 | RF-ALI-CARDAPIO-001 a -012 | Cardapio (todos os estados) |
 | RF-ALI-CARDAPIO-014 Ajuste dos ingredientes flexíveis | Cardapio `semanaFlexivel`, `refeicaoFlexivel`, `hojeFlexivel` |
+| RF-ALI-CARDAPIO-015 Ajustar pela barra, com o impacto no dia | Cardapio `refeicao`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita` |
+| RF-ALI-CARDAPIO-016 Montar passo a passo | Cardapio `vazio`, `guia`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar` |
+| RF-ALI-CARDAPIO-017 Flexíveis no lugar da porção | Cardapio `semanaFlexivel`, `hojeFlexivel` |
 | RF-ALI-COMPRAS-001 a -007 | ListaDeCompras (todos os estados); Cardapio `semana`, `aprovado` (`-001`, `-002`) |
 | RF-ALI-COMPRAS-008 | Diario, Cardapio, Receitas e Alimentos (estados com o seletor de seção); ListaDeCompras `lista` |
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |

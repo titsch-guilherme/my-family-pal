@@ -3,7 +3,7 @@ id: HU-ALI-DIARIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-27
 ---
 
 # historias-de-usuario — diario-alimentar
@@ -613,3 +613,121 @@ Cenário: Desistir
 | C01 Juntar e registrar | ali | — | and, ios, web | and, ios, web |
 | C02 Desistir | ali | — | — | and, ios, web |
 
+### RF-ALI-DIARIO-018 — Ver no diário os ingredientes de cada prato
+
+**Como** membro, **quero** ver no diário os ingredientes da receita ou do alimento composto que registrei, com a quantidade de cada um, **para** saber o que comi de verdade, e não só "1 porção".
+
+- Origem: pedido do responsável em 2026-12-27: "quando faço o log de uma refeição ou alimento composto quero os ingredientes que o compõem no diário e não só a porção". Regras: `RN-ALI-DIARIO-021`; `RN-ALI-DIARIO-001`, `-013`; `RN-ALI-ALIMENTO-020`. Componente: `MealLog`. Tela: `Diario` (estados `hoje`, `ingredientes`, `ingredientesAbertos`).
+
+```gherkin
+Cenário: Receita registrada mostra os ingredientes
+  Dado que "Guilherme" registrou no almoço 1 porção de "Frango ao curry com arroz", com 80 g de arroz
+  Quando abre o diário do dia
+  Então vê "Frango ao curry com arroz" com 743 kcal
+  E, abaixo dele, "Arroz branco cru · 80 g · 290 kcal", "Peito de frango · 125 g · 206 kcal", "Creme de leite · 50 g · 100 kcal" e "Leite de coco · 50 mL · 95 kcal"
+  E "Mais 3 ingredientes"
+
+Cenário: Abrir a lista inteira
+  Dado o almoço com "Mais 3 ingredientes"
+  Quando "Guilherme" toca em "Mais 3 ingredientes"
+  Então vê também o azeite, a cebola e o curry em pó, no próprio diário, e "Mostrar menos"
+
+Cenário: Alimento composto
+  Dado o alimento composto "Café com leite", com 150 mL de café coado, 50 mL de leite integral e 10 g de açúcar
+  Quando "Marina" registra 1 xícara no café da manhã
+  Então vê "Café com leite · 1 xícara" com 73 kcal e, abaixo, os três ingredientes com a quantidade de cada um
+
+Cenário: Alimento simples
+  Quando "Guilherme" registra "Maçã"
+  Então o diário mostra só a maçã, como antes
+
+Cenário: A receita muda depois
+  Dado o almoço de ontem registrado com os ingredientes
+  Quando "Marina" troca o creme de leite da receita por iogurte
+  Então o almoço de ontem continua com o creme de leite
+
+Cenário: Registro de antes da mudança
+  Dado um almoço registrado antes desta função existir
+  Quando "Guilherme" abre aquele dia
+  Então vê o prato só com a porção, sem lista de ingredientes e sem erro
+
+Cenário: Copiar e remover o prato
+  Dado o almoço de ontem com 80 g de arroz
+  Quando "Guilherme" copia esse almoço para hoje
+  Então o prato chega com os mesmos ingredientes e quantidades
+  E remover o prato remove os ingredientes dele junto, com "Desfazer"
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Receita registrada mostra os ingredientes | ali | — | and, ios, web | and, ios, web |
+| C02 Abrir a lista inteira | and, ios, web | — | and, ios, web | and, ios, web |
+| C03 Alimento composto | ali | — | and, ios, web | and, ios, web |
+| C04 Alimento simples | — | — | and, ios, web | — |
+| C05 A receita muda depois | ali | — | — | and, ios, web |
+| C06 Registro de antes da mudança | ali, and, ios, web | — | — | — |
+| C07 Copiar e remover o prato | ali | — | — | and, ios, web |
+
+### RF-ALI-DIARIO-019 — Ajustar os ingredientes flexíveis ao registrar
+
+**Como** membro, **quero** ajustar cada ingrediente flexível numa barra na hora de registrar, **para** o diário ter o que comi sem eu ter que editar depois.
+
+- Origem: pedido do responsável em 2026-12-27: "quando for fazer o log de uma refeição que tem alimentos flexíveis quero fazer o ajuste nas quantidades de cada ingrediente flexível por uma progressbar (com visual compacto) diretamente no log". Regras: `RN-ALI-DIARIO-022`; `RN-ALI-DIARIO-007`, `-021`; `RN-ALI-CARDAPIO-018`; `RN-ALI-RECEITA-014`. Componente: `Slider`. Telas: `Diario` (estados `registrarFlexivel`, `editarFlexivel`), `AdicionarAlimento` (estado `receitaFlexivel`).
+
+```gherkin
+Cenário: Comi o planejado, com ajuste
+  Dado que o almoço do cardápio é "Frango ao curry com arroz", com 80 g de arroz para "Guilherme"
+  Quando ele toca em "Comi o planejado"
+  Então a folha "Registrar almoço" traz o prato com uma barra para o arroz, em 80 g, e outra para o frango, em 125 g
+  Quando arrasta o arroz para 60 g
+  Então o prato passa de 743 para 671 kcal e o "Restam" do dia muda junto, antes de registrar
+  E, ao tocar em "Registrar tudo", o diário mostra o prato com 60 g de arroz
+
+Cenário: Registrar uma receita com flexíveis
+  Dado a receita "Frango ao curry com arroz", fora do cardápio do dia
+  Quando "Guilherme" a abre em "Adicionar alimento"
+  Então vê a barra do arroz em 46 g, a quantidade da receita, com a marca "Na receita: 46 g"
+
+Cenário: Mudar a porção depois do ajuste
+  Dado o arroz ajustado para 60 g, com 1 porção
+  Quando "Guilherme" muda a porção para 1,5
+  Então o arroz passa a 90 g e os outros ingredientes também são multiplicados por 1,5
+
+Cenário: Não comeu o ingrediente
+  Quando "Guilherme" leva a barra do arroz até 0
+  Então o arroz não entra no registro, e as calorias dele saem do prato
+
+Cenário: Receita sem flexíveis
+  Dado que "Omelete de legumes" não tem ingrediente flexível
+  Quando "Guilherme" a registra
+  Então vê só a quantidade em porções, sem barras de ingrediente
+
+Cenário: Alterar depois de registrar
+  Dado o almoço registrado com 60 g de arroz
+  Quando "Guilherme" abre o prato no diário e toca em "Alterar"
+  Então vê as mesmas barras, com o arroz em 60 g, e pode mudar
+
+Cenário: O ajuste é só meu
+  Dado o almoço do cardápio com 60 g de arroz para "Marina"
+  Quando "Guilherme" registra o dele com 60 g em vez de 80 g
+  Então o cardápio e o que está planejado para "Marina" não mudam
+
+Cenário: Registro rápido
+  Quando "Guilherme" toca em "Comi o planejado" e em "Registrar tudo", sem mexer nas barras
+  Então o prato entra com as quantidades do cardápio, em dois toques
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Comi o planejado, com ajuste | ali, and, ios, web | — | and, ios, web | and, ios, web |
+| C02 Registrar uma receita com flexíveis | ali | — | and, ios, web | and, ios, web |
+| C03 Mudar a porção depois do ajuste | ali, and, ios, web | — | — | and, ios, web |
+| C04 Não comeu o ingrediente | ali | — | — | and, ios, web |
+| C05 Receita sem flexíveis | — | — | and, ios, web | — |
+| C06 Alterar depois de registrar | ali | — | and, ios, web | and, ios, web |
+| C07 O ajuste é só meu | ali | — | — | — |
+| C08 Registro rápido | — | — | — | and, ios, web |
