@@ -170,6 +170,19 @@ import ViewInspector
         #expect(m.isPreview && m.session == shown)
     }
 
+    @Test("[RF-SAU-EXECUCAO-001] C05 Com outro treino à mostra, desligar o som vale para o descanso da sessão em andamento")
+    func soundBehindPreview() async throws {
+        let w = await World()
+        let (t, m) = try await previewOver(w)
+        await t.flow.settled()
+        let before = await w.alerts.updates.count
+        await m.toggleRestSound()
+        await t.flow.settled()
+        let updates = await w.alerts.updates
+        #expect(updates.count == before + 1 && updates.last?.id == t.flow.session?.id && updates.last?.rest != nil)
+        #expect(m.isPreview)
+    }
+
     @Test("[RF-SAU-EXECUCAO-001] C06 O toque logo depois de registrar não perde a série")
     func openRightAfterLogging() async throws {
         let w = await World()

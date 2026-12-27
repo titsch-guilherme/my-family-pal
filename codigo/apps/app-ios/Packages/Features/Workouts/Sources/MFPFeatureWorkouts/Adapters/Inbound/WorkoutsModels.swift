@@ -1177,7 +1177,8 @@ public final class SessionModel {
         restSound.toggle()
         await useCases.alerts.setSound(restSound)
         if !restSound { flow.cancelRestSound() }
-        guard let s = session, !closed else { return }
+        // Com outro treino à mostra, o aviso é do descanso da sessão em andamento.
+        guard let s = flow.session, !flow.closing else { return }
         // Na fila das gravações: um treino concluído logo depois não recebe o aviso de volta.
         let uc = useCases, lang = flow.language
         flow.write { await uc.alerts.sessionChanged(s, language: lang) }
