@@ -159,6 +159,8 @@ public final class WorkoutsFlow {
     @ObservationIgnored private var writing: Task<Void, Never>?
     /// Treino de onde a sessão veio (para "Atualizar o treino com essas mudanças").
     public var sessionWorkout: Workout?
+    /// What the session just saved took to its workout, for the plan to show before the reading side does (DIV-2301).
+    var taken: (session: WorkoutSession, options: SaveOptions, workout: Workout?)?
     /// O treino mostrado sem começar (RF-SAU-EXECUCAO-001 C05). Enquanto existe, a execução mostra ele, e não a sessão em
     /// andamento, e nada é guardado.
     public var preview: WorkoutPreview?
@@ -276,7 +278,9 @@ public final class TrainingModel {
     /// Treinos que este aparelho acabou de salvar. O lado de leitura do serviço atrasa o comando: por alguns segundos, a
     /// leitura pode devolver a versão anterior, e a tela voltaria sem os exercícios recém-adicionados (DIV-219). Enquanto a
     /// leitura não alcança, a tela mostra o que foi salvo e relê em 1, 2 e 4 s (o recuo por tempo do ADR-0078, item 5).
-    private var written: [String: (workout: Workout, at: Date)] = [:]
+    /// `before`: the workout as it was, when the service is the one that changes it. Any other answer already is the change,
+    /// even if it is not the one this device expected.
+    private var written: [String: (workout: Workout, before: Workout?, at: Date)] = [:]
     private static let writtenWindow: TimeInterval = 15
     /// The same for the order of the days: `plan` is shown while the reading side still answers one of the orders `before` it.
     /// Two days moved in a row leave two of them.
@@ -284,10 +288,29 @@ public final class TrainingModel {
     private var catchingUp = false
 
     /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
-    public func remember(_ w: Workout) { written[w.id] = (w, useCases.now) }
+    public func remember(_ w: Workout, over before: Workout? = nil) { written[w.id] = (w, before, useCases.now) }
 
+    /// The service has no id for an item: each read names them by place, so what counts is what the person sees.
     private static func same(_ a: Workout, _ b: Workout) -> Bool {
-        a.name == b.name && a.items == b.items && a.manualMinutes == b.manualMinutes
+        func supersets(_ w: Workout) -> [Int?] {
+            w.items.map { item in item.supersetId.flatMap { id in w.items.firstIndex { $0.supersetId == id } } }
+        }
+        return a.name == b.name && a.manualMinutes == b.manualMinutes && a.items.count == b.items.count
+            && zip(a.items, b.items).allSatisfy { $0.exercise.id == $1.exercise.id && $0.sets == $1.sets && $0.restSeconds == $1.restSeconds }
+            && supersets(a) == supersets(b)
+    }
+
+    /// "Atualizar o treino com essas mudanças" and "Usar as cargas de hoje como alvo": the service changes the workout with
+    /// the session, and the plan shows the change at once (RF-SAU-EXECUCAO-008 C02 and C03, DIV-2301).
+    private func rememberTaken() {
+        guard let taken = flow.taken else { return }
+        flow.taken = nil
+        guard let id = taken.session.workoutId,
+              let before = data?.workouts.first(where: { $0.id == id }) ?? taken.workout, before.id == id else { return }
+        var w = SessionRules.updatedWorkout(before, from: taken.session, applyChanges: taken.options.updateWorkout, useLoads: taken.options.useTodayLoads)
+        guard !w.items.isEmpty else { return }
+        w.lastSessionAt = taken.session.endedAt ?? taken.session.lastActivityAt
+        remember(w, over: before)
     }
 
     /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
@@ -297,7 +320,8 @@ public final class TrainingModel {
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
             guard let read = fetched.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
-            if Self.same(read, entry.workout) { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
+            let caughtUp = Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
+            if caughtUp { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
         if let w = writtenPlan {
             // By the days alone: the last done position is a guess of this device until the service answers.
@@ -328,6 +352,7 @@ public final class TrainingModel {
     public func refresh() async { await refresh(catchingUp: false) }
 
     private func refresh(catchingUp: Bool) async {
+        rememberTaken()
         do {
             // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
             let fetched = try await useCases.overview(memberId: flow.destination?.memberId ?? flow.memberId, calendar: Fmt.calendar)
@@ -1855,6 +1880,7 @@ public final class SummaryModel {
                 flow.session = s
                 return false
             }
+            if options.updateWorkout || options.useTodayLoads { flow.taken = (closing, options, flow.sessionWorkout) }
             // Salvo: a tela fecha já; o próximo treino do aviso vem depois, se a rede deixar.
             flow.session = nil
             flow.sessionWorkout = nil

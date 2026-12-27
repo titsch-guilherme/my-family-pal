@@ -193,3 +193,102 @@ import Testing
         #expect(await w.uc.ongoing(memberId: World.g) == nil)
     }
 }
+
+/// O treino levado pela sessão aparece no plano sem sair da tela, com a leitura do serviço ainda atrasada (DIV-2301).
+@MainActor @Suite struct RfSauExecucao008LateReadTests {
+    /// Plano aberto, sessão feita e resumo pronto para salvar. As duas leituras seguintes ainda trazem o treino antigo: a do
+    /// próximo treino, ao salvar, e a do plano, ao voltar.
+    private func plan(_ id: String, _ change: (inout WorkoutSession, Date) -> Void) async throws -> (World, TrainingModel, SummaryModel) {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        let training = TrainingModel(useCases: w.uc, flow: f)
+        await training.refresh()
+        var s = try await w.start(id)
+        change(&s, w.clock.now)
+        f.session = s
+        f.sessionWorkout = await w.workout(id)
+        f.stack = [.session, .summary]
+        await w.gateway.lagReads(2)
+        return (w, training, SummaryModel(useCases: w.uc, flow: f))
+    }
+
+    private func shown(_ m: TrainingModel, _ id: String) throws -> Workout { try #require(m.data?.workouts.first { $0.id == id }) }
+
+    @Test("[RF-SAU-EXECUCAO-008] C02 A troca levada para o treino aparece no plano ao voltar do resumo")
+    func swapShows() async throws {
+        let other = try #require(BaseExerciseCatalog.all.first { $0.names.pt == "Prancha" })
+        let (w, training, summary) = try await plan("w-pull1") { s, at in
+            SessionRules.swap(&s, to: other, history: nil)
+            SessionRules.logCurrentSet(&s, value: LoggedSet(durationSeconds: 30), at: at)
+        }
+        let old = try shown(training, "w-pull1").items[0].exercise.id
+        summary.updateWorkout = true
+        #expect(await summary.save())
+        await training.refresh()
+        #expect(old != other.id)
+        #expect(try shown(training, "w-pull1").items[0].exercise.id == other.id)
+        #expect(training.data?.days.first { $0.workout?.id == "w-pull1" }?.workout?.items[0].exercise.id == other.id)
+        // A leitura alcançou: vale o que o serviço responde.
+        await training.refresh()
+        let answered = await w.workout("w-pull1").items
+        #expect(try shown(training, "w-pull1").items == answered)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C03 As cargas de hoje aparecem no treino ao voltar do resumo")
+    func loadsShow() async throws {
+        let (_, training, summary) = try await plan("w-legs1") { s, at in
+            SessionRules.go(&s, to: 1)
+            SessionRules.logCurrentSet(&s, value: LoggedSet(loadKg: 160, reps: 12), at: at)
+        }
+        summary.useTodayLoads = true
+        #expect(await summary.save())
+        await training.refresh()
+        #expect(try shown(training, "w-legs1").items[1].sets.map(\.loadKg) == [160, 150, 150])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C02 Se o serviço levou outra coisa, vale o que ele responde")
+    func serviceWins() async throws {
+        let (w, training, summary) = try await plan("w-pull1") { s, at in
+            SessionRules.addSet(&s, exercise: 0)
+            SessionRules.logCurrentSet(&s, at: at)
+        }
+        summary.updateWorkout = true
+        #expect(await summary.save())
+        await training.refresh()
+        #expect(try shown(training, "w-pull1").items[0].sets.count == 4)
+        var answered = await w.workout("w-pull1")
+        answered.items.removeLast()
+        _ = try await w.gateway.saveWorkout(answered)
+        await training.refresh()
+        #expect(try shown(training, "w-pull1").items == answered.items)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C01 Sem opção marcada, o plano mostra o treino como está no serviço")
+    func nothingTaken() async throws {
+        let (_, training, summary) = try await plan("w-pull1") { s, at in
+            SessionRules.addSet(&s, exercise: 0)
+            SessionRules.logCurrentSet(&s, at: at)
+        }
+        let before = try shown(training, "w-pull1").items
+        #expect(await summary.save())
+        await training.refresh()
+        #expect(try shown(training, "w-pull1").items == before)
+    }
+
+    /// O serviço não tem id de item: cada leitura os nomeia de novo. Alcançada a leitura, o treino guardado sai do caminho.
+    @Test("[RF-SAU-EXERCICIO-001] C05 Os ids dos itens não prendem a tela no treino guardado (DIV-2301)")
+    func itemIdsDoNotHold() async throws {
+        let w = await World()
+        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await training.refresh()
+        var kept = await w.workout("w-pull1")
+        kept.items = kept.items.map { WorkoutItem(id: "local-\($0.id)", exercise: $0.exercise, sets: $0.sets, restSeconds: $0.restSeconds, supersetId: $0.supersetId.map { "local-\($0)" }) }
+        training.remember(kept)
+        await training.refresh()
+        var renamed = await w.workout("w-pull1")
+        renamed.name = "Costas"
+        _ = try await w.gateway.saveWorkout(renamed)
+        await training.refresh()
+        #expect(try shown(training, "w-pull1").name == "Costas")
+    }
+}
