@@ -73,3 +73,59 @@ import Testing
         #expect(m.data?.member.id == World.m && m.flow.memberId == World.m)
     }
 }
+
+/// DIV-2188: "Adicionar N ao Dia" waits for the change that is being saved and starts from what it left.
+@Suite("DIV-2188 Adicionar ao dia enquanto outra mudança é gravada") @MainActor struct AddingInTurnTests {
+    private func until(_ done: () async -> Bool) async throws {
+        for _ in 0..<500 {
+            if await done() { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        Issue.record("It did not happen in 5 seconds.")
+    }
+
+    private func legs(_ w: World) async -> (TrainingModel, LibraryModel) {
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await m.refresh()
+        m.tab = .day(2)
+        let library = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: m.flow)
+        library.toggle("plank")
+        return (m, library)
+    }
+
+    @Test("[RF-SAU-TREINO-004] Adicionar enquanto um exercício é removido guarda as duas mudanças")
+    func whileRemoving() async throws {
+        let w = await World()
+        let (m, library) = await legs(w)
+        let old = await w.workout("w-legs1").items.map(\.id)
+        await w.gateway.holdNextSave()
+        let removing = Task { await m.remove(itemId: old[0]) }
+        try await until { await w.gateway.saveIsHeld }
+        let adding = Task { await library.addSelected(to: m) }
+        // Time for the addition to reach the service, if it did not wait.
+        try await Task.sleep(for: .milliseconds(200))
+        await w.gateway.releaseSave()
+        await removing.value
+        #expect(await adding.value)
+        let items = await w.workout("w-legs1").items
+        #expect(Array(items.map(\.id).dropLast()) == Array(old.dropFirst()))
+        #expect(items.last?.exercise.id == "plank")
+        #expect(m.selectedDay?.workout?.items.map(\.id) == items.map(\.id))
+    }
+
+    @Test("[RF-SAU-TREINO-004] O segundo toque em \"Adicionar 1 ao Dia 3\" não repete o exercício")
+    func secondTap() async throws {
+        let w = await World()
+        let (m, library) = await legs(w)
+        let before = await w.workout("w-legs1").items.count
+        await w.gateway.holdNextSave()
+        let first = Task { await library.addSelected(to: m) }
+        try await until { await w.gateway.saveIsHeld }
+        #expect(library.savingWorkout, "the button shows it is busy")
+        #expect(await !library.addSelected(to: m))
+        await w.gateway.releaseSave()
+        #expect(await first.value)
+        #expect(!library.savingWorkout)
+        #expect(await w.workout("w-legs1").items.count == before + 1)
+    }
+}

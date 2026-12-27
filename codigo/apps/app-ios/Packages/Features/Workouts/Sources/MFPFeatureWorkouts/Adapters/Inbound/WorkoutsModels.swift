@@ -553,6 +553,22 @@ public final class TrainingModel {
         }
     }
 
+    /// A change of a workout asked from another screen, which shows the error itself: it waits its turn and starts from the
+    /// latest workout, like the others (DIV-2188). `block` gives the workout to save, or `nil` when there is nothing to do.
+    func change(_ workoutId: String, _ block: (Workout, TrainingOverview) async throws -> Workout?) async throws {
+        guard let asked = data else { throw WorkoutsError(.notFound) }
+        await takeTurn()
+        defer { endTurn() }
+        let d = await latest(asked)
+        guard let w = d.workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
+        guard let updated = try await block(w, d) else { return }
+        try await useCases.updateWorkout(updated, member: asked.member, viewer: asked.viewer)
+        // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
+        remember(updated)
+        if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(updated)) }
+        await refresh()
+    }
+
     public func remove(itemId: String) async {
         guard let day = selectedDay, let w = day.workout, let i = w.items.firstIndex(where: { $0.id == itemId }) else { return }
         let it = w.items[i]
@@ -1089,31 +1105,30 @@ public final class LibraryModel {
 
     /// "Adicionar N ao Dia 3": entram no fim do dia, com os padrões de série do dono do treino.
     public func addSelected(to training: TrainingModel) async -> Bool {
-        guard case .addToDay(let position) = purpose, let d = training.data,
-              let w = d.day(at: position)?.workout else { return false }
+        guard case .addToDay(let position) = purpose, !savingWorkout,
+              let id = training.data?.day(at: position)?.workout?.id else { return false }
+        savingWorkout = true
+        defer { savingWorkout = false }
         let picked = await selectedExercises
-        if let unansweredAdding, unansweredAdding.before.id == w.id, unansweredAdding.exercises == picked.map(\.id),
-           w.items.map(\.exercise.id) == unansweredAdding.before.items.map(\.exercise.id) + unansweredAdding.exercises {
-            self.unansweredAdding = nil
-            selected = []
-            return true
-        }
-        unansweredAdding = nil
-        var updated = w
         let ids = useCases.ids
+        var before: Workout?
         do {
-            // Os padrões são do dono do treino; sem conseguir lê-los, nada entra com outro valor (RN-SAU-TREINO-019).
-            let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
-            updated.items = WorkoutRules.append(picked, to: w.items, defaults: defaults) { _ in ids.uuid() }
-            try await useCases.updateWorkout(updated, member: d.member, viewer: d.viewer)
+            try await training.change(id) { w, d in
+                before = w
+                if let sent = unansweredAdding, sent.before.id == w.id, sent.exercises == picked.map(\.id),
+                   w.items.map(\.exercise.id) == sent.before.items.map(\.exercise.id) + sent.exercises { return nil }
+                // Os padrões são do dono do treino; sem conseguir lê-los, nada entra com outro valor (RN-SAU-TREINO-019).
+                let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
+                var updated = w
+                updated.items = WorkoutRules.append(picked, to: w.items, defaults: defaults) { _ in ids.uuid() }
+                return updated
+            }
+            unansweredAdding = nil
             selected = []
-            // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
-            training.remember(updated)
-            await training.refresh()
             return true
         } catch {
             let e = asWorkoutsError(error)
-            if e.kind == .network { unansweredAdding = (w, picked.map(\.id)) }
+            unansweredAdding = e.kind == .network ? before.map { ($0, picked.map(\.id)) } : nil
             actionError = e
             return false
         }
