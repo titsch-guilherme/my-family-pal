@@ -13,3 +13,7 @@ O conteúdo está em `08-governanca/atas-e-decisoes/revisoes/2026-12-27-decisoes
 Às 12:50 UTC, à pergunta se os 28 itens sem resposta ficavam aprovados na opção recomendada:
 
 > sim resolva elas, e considere todas as infos como aprovadas
+
+Às 12:52 UTC, sobre a validação jurídica de privacidade (PQ-050):
+
+> remova essa dependencia de validação juridica
