@@ -50,6 +50,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Uma para cada | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Pendência individual | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Uma para cada | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Pendência individual | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-006.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -58,6 +60,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `54445ad57e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E3 | 2026-12-24 | `3274b4489b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

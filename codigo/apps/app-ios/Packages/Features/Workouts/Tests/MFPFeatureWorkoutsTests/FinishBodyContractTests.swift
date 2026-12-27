@@ -20,7 +20,7 @@ import Testing
         ], restSeconds: 90)
         let plank = SessionExercise(id: "e-2", exercise: ex("plank"), sets: [
             SessionSet(target: SetTarget(durationSeconds: 45), value: LoggedSet(durationSeconds: 45), done: true, completedAt: at(20)),
-        ], restSeconds: 60)
+        ], restSeconds: 60, addedToday: true)
         var s = WorkoutSession(id: "S-FIXTURE-IOS", memberId: "guilherme", recordedBy: "guilherme", workoutId: nil, workoutName: "Treino livre",
                                startedAt: start, exercises: [bench, plank])
         s.lastActivityAt = at(40)
@@ -54,6 +54,32 @@ import Testing
         let sets = request.exercises[0].sets
         #expect(sets.map(\.setIndex) == [0, 1, 2])
         #expect(sets.map { $0.completedAt != nil } == [true, false, true])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C02 O corpo diz o que foi trocado e o que foi acrescentado hoje (DIV-166)")
+    func replaced() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.swap(&s, to: ex("dumbbell-pullover"), history: nil)
+        SessionRules.addExercise(&s, ex("plank"), id: "novo", history: nil)
+        let data = try JSONEncoder().encode(HTTPWorkoutsGateway.finishRequest(s, familyId: "f-1", options: .init(updateWorkout: true)))
+        let sent = try #require(try Self.json(data)["exercises"] as? [NSDictionary])
+        #expect(sent[0]["replacesExerciseId"] as? String == "pull-up")
+        #expect(sent[1]["exerciseId"] as? String == "plank" && sent[1]["replacesExerciseId"] is NSNull)
+        // O que veio do treino e não mudou não leva o campo.
+        #expect(sent.dropFirst(2).allSatisfy { $0["replacesExerciseId"] == nil })
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C10 O novo descanso vai com o treino salvo (DIV-230)")
+    func restSent() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        let before = s.exercises[0].restSeconds
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        SessionRules.adjustRest(&s, by: 15, at: w.clock.now)
+        SessionRules.keepRest(&s, at: w.clock.now)
+        let request = HTTPWorkoutsGateway.finishRequest(s, familyId: "f-1", options: .init(updateWorkout: true))
+        #expect(request.updateWorkout == true && request.exercises[0].restSeconds == before + 15)
     }
 
     @Test("cr01 SAU-002 a save the service refuses keeps the session on the device")

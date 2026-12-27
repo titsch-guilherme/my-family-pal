@@ -29,6 +29,8 @@ interface WireExercise {
   readonly supersetGroup?: number | null;
   readonly note?: string;
   readonly skipped?: boolean;
+  readonly replacesExerciseId?: string | null;
+  readonly replaced?: boolean;
 }
 interface WireSession {
   readonly sessionId: string;
@@ -101,7 +103,7 @@ interface DeviceState {
   readonly timer?: ActiveSession['timer'];
   readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
   /** What changed in each exercise during the session, offered to the workout when saving (RN-SAU-EXECUCAO-006). */
-  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged'>>;
+  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged' | 'extraSet'>>;
   readonly regrouped?: boolean;
 }
 
@@ -140,6 +142,9 @@ const wireExercises = (s: ActiveSession) =>
     supersetGroup: e.supersetGroup ?? null,
     ...(e.note ? { note: e.note } : {}),
     ...(e.skipped ? { skipped: true } : {}),
+    // What the service cannot tell from the order when a swap is next to an addition (DIV-166).
+    ...(e.swappedFrom?.exerciseId ? { replacesExerciseId: e.swappedFrom.exerciseId } : e.added ? { replacesExerciseId: null } : {}),
+    ...(e.replaced ? { replaced: true } : {}),
   }));
 
 const isStale = (e: unknown): boolean =>
@@ -172,10 +177,20 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   const get = <T>(name: string, params: Record<string, string>, call?: Call) => calls.get<T>(name, params, call);
   const send = async <T>(name: string, body: object) => (await calls.send<T>(name, body)) as unknown as { result?: T } & T;
 
+  // One read for each exercise and language. It is shared, so leaving the screen that asked first does not cancel it, and
+  // one that failed is not kept: the next read of the session asks again (DIV-2086).
   const details = new Map<string, Promise<WireExerciseDetail | null>>();
-  const detail = (exerciseId: string, call?: Call) => {
-    if (!details.has(exerciseId)) details.set(exerciseId, get<WireExerciseDetail>('GetExercise', { exerciseId, locale: uiLocale() }, call).catch(() => null));
-    return details.get(exerciseId)!;
+  const detail = (exerciseId: string): Promise<WireExerciseDetail | null> => {
+    const locale = uiLocale();
+    const key = `${locale}|${exerciseId}`;
+    const known = details.get(key);
+    if (known) return known;
+    const read = get<WireExerciseDetail>('GetExercise', { exerciseId, locale }).catch(() => {
+      details.delete(key);
+      return null;
+    });
+    details.set(key, read);
+    return read;
   };
 
   async function bests(memberId: string, call?: Call): Promise<Map<string, PreviousBest>> {
@@ -242,7 +257,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
 
   /** An exercise of the service with what the screen needs of the library. */
   async function described(e: WireExercise, call?: Call): Promise<SessionExercise> {
-    const d = await detail(e.exerciseId, call);
+    const d = await detail(e.exerciseId);
     return {
       exerciseId: e.exerciseId,
       exerciseName: e.exerciseName ?? d?.name ?? e.exerciseId,
@@ -256,7 +271,17 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       supersetGroup: e.supersetGroup ?? null,
       ...(e.note ? { note: e.note } : {}),
       ...(e.skipped ? { skipped: true } : {}),
+      ...(e.replaced ? { replaced: true } : {}),
     };
+  }
+
+  /** What the exercise replaced or that it was added, as the service has it when the device does not know (another browser). */
+  async function placeOf(e: WireExercise, swapped: SessionExercise['swappedFrom']): Promise<Pick<SessionExercise, 'added' | 'swappedFrom'>> {
+    if (e.replacesExerciseId === null) return { added: true };
+    const exerciseId = swapped?.exerciseId || e.replacesExerciseId;
+    if (!exerciseId) return swapped ? { swappedFrom: swapped } : {};
+    // The device keeps the name of when it was swapped, which may be in another language (DIV-2086).
+    return { swappedFrom: { exerciseId, exerciseName: (await detail(exerciseId))?.name ?? swapped?.exerciseName ?? exerciseId } };
   }
 
   async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
@@ -265,10 +290,9 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     const exercises = await Promise.all(
       w.exercises.map(async (e, i): Promise<SessionExercise> => {
         const b = best.get(e.exerciseId);
-        const swapped = device.swapped?.[i];
         const exercise: SessionExercise = {
           ...(await described(e, call)),
-          ...(swapped ? { swappedFrom: swapped } : {}),
+          ...(await placeOf(e, device.swapped?.[i])),
           ...device.changed?.[i],
           ...(b ? { best: b } : {}),
           ...(b?.oneRmKg ? { oneRm: { kg: b.oneRmKg, fromLastSession: true } } : {}),
@@ -297,7 +321,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
     writeDevice(s.sessionId, {
       revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, ...(s.timer ? { timer: s.timer } : {}), swapped: s.exercises.map((e) => e.swappedFrom ?? null),
-      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
+      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.extraSet ? { extraSet: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
       ...(s.regrouped ? { regrouped: true } : {}),
       ...extra,
     });

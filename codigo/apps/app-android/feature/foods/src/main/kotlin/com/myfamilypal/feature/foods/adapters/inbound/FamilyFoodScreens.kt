@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,8 +32,10 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FoodRules
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
@@ -58,12 +62,11 @@ private fun FamilyFoodFrame(
     FoodsFrame(
         title = title,
         snackbar = snackbar,
-        gap = 16.dp,
-        maxWidth = 560.dp,
-        dock = if (state is Load.Ready) ({ MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
+        gap = 12.dp,
+        dock = if (state is Load.Ready) ({ MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
     ) {
         when (val s = state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> FoodsLoadError(null)
             is Load.Ready -> content(s.value, error)
         }
@@ -74,11 +77,14 @@ private fun FamilyFoodFrame(
 fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewModel()) {
     val snackbar = remember { SnackbarHostState() }
     var kind by rememberSaveable { mutableStateOf("serving") }
-    var equals by rememberSaveable { mutableStateOf("") }
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    var equals by rememberSaveable(FoodUnits.us) { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     var submitted by remember { mutableStateOf(false) }
     val amountFocus = remember { FocusRequester() }
     val nameFocus = remember { FocusRequester() }
+    // Typed in the unit of the preferences, kept in g or mL (RN-ALI-ALIMENTO-011).
+    val liquid = (viewModel.state.collectAsStateWithLifecycle().value as? Load.Ready)?.value?.food?.liquid == true
     val value = FoodRules.parseDecimal(equals)
     val amountInvalid = value == null || value.isNaN() || value <= 0
     val nameMissing = kind == "custom" && name.isBlank()
@@ -87,7 +93,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         when {
             amountInvalid -> runCatching { amountFocus.requestFocus() }
             nameMissing -> runCatching { nameFocus.requestFocus() }
-            else -> viewModel.addMeasure(kind, value!!, name) {
+            else -> viewModel.addMeasure(kind, FoodUnits.stored(value!!, liquid), name) {
                 equals = ""
                 name = ""
                 submitted = false
@@ -103,19 +109,20 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         dock = { busy -> MfpButton(stringResource(R.string.foods_add_measure), add, large = true, busy = busy) },
     ) { c, error ->
         val food = c.food
-        val unit = FoodsFormat.unit(food.liquid)
+        val res = LocalContext.current.resources
         Note(stringResource(R.string.foods_measures_of, food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         val listLabel = stringResource(R.string.foods_measures)
-        Column(Modifier.semantics { contentDescription = listLabel }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        MfpList(Modifier.semantics { contentDescription = listLabel }) {
             food.measures.forEach { m ->
-                MfpListItem(title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)), meta = FoodsFormat.amount(m.baseAmount, unit))
+                MfpListItem(title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)), meta = FoodsFormat.amount(res, m.baseAmount, food.liquid))
             }
         }
         Panel {
             PanelHeading(stringResource(R.string.foods_new_measure))
+            // .mfp-nutri-qty: the measure 120 dp wide, the amount takes the rest.
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.weight(1f)) {
+                Box(Modifier.width(120.dp)) {
                     PickerField(
                         label = stringResource(R.string.nutrition_measure),
                         value = kind,
@@ -129,7 +136,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
                         equals,
                         { equals = it },
                         Modifier.focusRequester(amountFocus),
-                        unit = unit,
+                        unit = FoodUnits.label(res, food.liquid),
                         kind = MfpFieldKind.Decimal,
                         error = if (submitted && amountInvalid) stringResource(R.string.foods_error_positive) else null,
                     )
@@ -170,14 +177,15 @@ fun FoodAllergensRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
     ) { c, error ->
         Note(stringResource(R.string.foods_allergens_hint, c.food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        GroupHeading(stringResource(R.string.foods_contains_heading))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // Fieldsets of the prototype: group label, then the 44 dp boxes 12 dp apart (56 dp a row).
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NutriGroup(stringResource(R.string.foods_contains_heading))
             FamilyFoodViewModel.ALLERGEN_IDS.forEach { id ->
                 MfpCheckbox(FoodsFormat.allergenName(id), id in allergens, { on -> allergens = if (on) allergens + id else allergens - id })
             }
         }
-        GroupHeading(stringResource(R.string.foods_fits_diets))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NutriGroup(stringResource(R.string.foods_fits_diets))
             NutritionNames.diets.forEach { d ->
                 val conflict = FamilyFoodViewModel.conflictingAllergens(d.id, allergens)
                 MfpCheckbox(
@@ -213,8 +221,8 @@ fun FoodMenuMealsRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
     ) { c, error ->
         Note(stringResource(R.string.foods_menu_meals_hint, c.food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        GroupHeading(stringResource(R.string.foods_menu_meals))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        NutriGroup(stringResource(R.string.foods_menu_meals))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             MenuMealGroup.entries.forEach { g ->
                 MfpCheckbox(FoodsFormat.menuGroupName(res, g), g in groups, { on -> groups = if (on) groups + g else groups - g })
             }

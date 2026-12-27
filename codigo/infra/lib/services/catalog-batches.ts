@@ -59,7 +59,7 @@ export const catalogBatches = (scope: Stack, { prefix, origins, alarms, service 
   dlqAlarm(scope, alarms, 'CatalogBatchDlqAlarm', dlq, `${service}-catalog-batch`);
   const allow = (fn: lambda.Function, actions: string[], resources: string[]) => void fn.addToRolePolicy(new iam.PolicyStatement({ actions, resources }));
   /** Files under a prefix of the bucket: their names have the id of the upload or of the batch. */
-  const allowFiles = (fn: lambda.Function, actions: string[], folder: 'uploads' | 'batches') => {
+  const allowFiles = (fn: lambda.Function, actions: string[], folder: 'uploads' | 'batches' | 'exports') => {
     allow(fn, actions, [bucket.arnForObjects(`${folder}/*`)]);
     Validations.of(fn).acknowledge({
       id: `AwsSolutions-IAM5[Resource::<${scope.getLogicalId(bucket.node.defaultChild as s3.CfnBucket)}.Arn>/${folder}/*]`,
@@ -74,6 +74,8 @@ export const catalogBatches = (scope: Stack, { prefix, origins, alarms, service 
     grantStart: (command) => {
       allowFiles(command, ['s3:PutObject', 's3:GetObject'], 'uploads');
       allowFiles(command, ['s3:PutObject'], 'batches');
+      // The address of an export is signed by the command that makes it.
+      allowFiles(command, ['s3:PutObject', 's3:GetObject'], 'exports');
       allowNotFound(command);
       queue.grantSendMessages(command);
     },

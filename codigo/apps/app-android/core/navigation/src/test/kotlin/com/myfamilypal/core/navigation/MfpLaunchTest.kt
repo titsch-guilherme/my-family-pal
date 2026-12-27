@@ -1,5 +1,6 @@
 package com.myfamilypal.core.navigation
 
+import kotlin.test.assertTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -29,5 +30,16 @@ class MfpLaunchTest {
     fun `(RF-IDF-CONVITE-009) opened from an invite link starts on the invite screen`() {
         assertEquals(MfpRoute.Invite("t"), MfpLaunch.start(signedIn = false, deepLink = MfpRoute.Invite("t")))
         assertEquals(MfpRoute.Invite("t"), MfpLaunch.start(signedIn = true, deepLink = MfpRoute.Invite("t")))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C01 the blocked account takes the place of any screen, also of an invite, and leaves to the intro`() {
+        for (top in listOf(MfpRoute.Home, MfpRoute.Invite("t"), MfpRoute.Intro, MfpRoute.Assistant)) {
+            assertEquals(MfpRoute.AccountBlocked, MfpLaunch.afterSessionChange(signedIn = false, top = top, blocked = true))
+        }
+        assertNull(MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.AccountBlocked, blocked = true))
+        assertEquals(MfpRoute.AccountBlocked, MfpLaunch.start(signedIn = false, deepLink = MfpRoute.Invite("t"), blocked = true))
+        assertEquals(MfpRoute.Intro, MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.AccountBlocked))
+        assertTrue(MfpRoute.isBare(MfpRoute.AccountBlocked), "no app navigation")
     }
 }

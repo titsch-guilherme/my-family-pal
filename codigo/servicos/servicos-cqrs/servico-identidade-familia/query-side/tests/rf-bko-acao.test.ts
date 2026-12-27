@@ -17,7 +17,7 @@ const setup = async () => {
     await h.sync();
   };
   const used: string[] = [];
-  const handler = createPreTokenHandler(h.views, async () => undefined, undefined, undefined, async (userId) => void used.push(userId));
+  const handler = createPreTokenHandler(h.views, async () => undefined, undefined, undefined, async ({ userId }) => void used.push(userId));
   const signIn = (sub: string) =>
     handler({ triggerSource: 'TokenGeneration_RefreshTokens', callerContext: { clientId: 'web' }, request: { userAttributes: { sub, email: 'x@example.test', identities: '[{"providerName":"Google"}]' } }, response: {} } as never);
   const records = createAdminRecords(h.views, h.commands.clock, { web: 'web' });

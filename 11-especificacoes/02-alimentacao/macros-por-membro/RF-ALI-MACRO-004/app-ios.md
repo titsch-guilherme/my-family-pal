@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 8a20dd4e0d5e6cee
-atualizado: 2026-12-22
+base: e57c98aadbb50192
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-004 · app-ios — Alterar meta de macros
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | MetaNutricional |
 | Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
@@ -61,7 +61,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | MetaNutricional | compact | sem navegação (1 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | MetaNutricional | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| MetaNutricional | expanded | NavigationRail (2 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| MetaNutricional | expanded | NavigationRail (3 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | MetaNutricional | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
@@ -159,6 +159,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-1674** (2026-12-24): **A linha "Alimentos do dia a dia" aparece também na meta de outro adulto e na meta sugerida que ficou antiga.** O protótipo `MetaNutricional` não a tinha nos estados `outroAdulto` e `antiga`; entra nos dois, no protótipo e no web, porque quem vê e altera a meta vê e altera a lista (`RN-ALI-MACRO-017`)
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -166,7 +167,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-MACRO-009` | Alterar a meta não modifica cardápios aprovados (guardam a cobertura da aprovação). O cardápio em rascunho recalcula a cobertura com a meta vigente e avisa que o planejamento pode ser refeito. |
+| `RN-ALI-MACRO-009` | Alterar a meta não modifica cardápios aprovados (guardam a cobertura da aprovação). O cardápio em rascunho recalcula a cobertura com a meta vigente e avisa que o planejamento pode ser refeito: um aviso por membro que teve a meta definida, alterada ou removida depois que o rascunho foi gerado, com o botão "Gerar cardápio". O aviso sai quando o adulto o fecha, quando o cardápio é gerado de novo ou quando é aprovado. O dependente com conta só vê o aviso da própria meta. |
 | `RN-ALI-MACRO-010` | Cada alteração gera uma **versão** com data, valores, autor e **origem** (manual ou calculada; a calculada guarda os dados usados na conta). O histórico é visível ao dono da meta, aos demais adultos e ao responsável (no caso do dependente). Retenção: privacidade. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/regras-de-negocio/README.md).
@@ -181,6 +182,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Alteração | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro004Tests.swift` |
+| C02 Rascunho avisa que a meta mudou | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro004Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-MACRO-004] <título do cenário>`, para `grep -r RF-ALI-MACRO-004 codigo/` achar todos.
 
@@ -198,11 +200,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-ALI-MACRO-004` | `8fb55a8574987423` |
 | Cenário | `Alteração` | `80145cedf0134ca1` |
-| RN | `RN-ALI-MACRO-009` | `aa0c6ed7b4799084` |
+| Cenário | `Rascunho avisa que a meta mudou` | `1f1bbf6c9b12c847` |
+| RN | `RN-ALI-MACRO-009` | `9c55d144fccc9f9b` |
 | RN | `RN-ALI-MACRO-010` | `5be9b09ff5e38516` |
 | Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 | Contrato | `codigo/contratos/nutrition/events/MacroTargetsSet.v1.json` | `8e40950a16d0fe7f` |
-| Tela | `alimentacao/MetaNutricional` | `f803fac3208f455d` |
+| Tela | `alimentacao/MetaNutricional` | `8159be00175bf881` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -243,3 +246,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (709ba323→1011dd1d) |
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1011dd1d→38dbbf3a) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/MetaNutricional` (38dbbf3a→f803fac3) |
+| 2026-12-24 | base alterada | Tela `alimentacao/MetaNutricional` (f803fac3→8159be00) |
+| 2026-12-26 | base alterada | Cenário `Rascunho avisa que a meta mudou` (novo); RN `RN-ALI-MACRO-009` (aa0c6ed7→9c55d144) |

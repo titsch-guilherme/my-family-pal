@@ -13,6 +13,9 @@ const GROUP_MEALS: Record<MealGroup, readonly Meal[]> = {
   snacks: ['afternoon_snack', 'late_snack'],
 };
 
+/** EAN/UPC as the contract takes it: 8 to 14 digits (QRY-LookupFoodByBarcode). */
+export const isBarcode = (text: string) => /^[0-9]{8,14}$/.test(text);
+
 export const mealsOfGroups = (groups: readonly MealGroup[]): Meal[] => MEALS.filter((m) => groups.some((g) => GROUP_MEALS[g].includes(m)));
 export const groupsOfMeals = (meals: readonly Meal[]): MealGroup[] => MEAL_GROUPS.filter((g) => GROUP_MEALS[g].some((m) => meals.includes(m)));
 /** The meal the search filters by for a chip (the service filters by one meal). */
@@ -35,9 +38,21 @@ export interface RecipeSummary {
   readonly allergens?: readonly string[];
 }
 
-export interface RecipePage {
-  readonly items: readonly RecipeSummary[];
-  readonly nextCursor: string | null;
+/** A recipe of the app (base recipe catalog, RN-ALI-RECEITA-011), as QRY-SearchBaseRecipes lists it. */
+export interface AppRecipeSummary {
+  readonly baseRecipeId: string;
+  readonly name: string;
+  readonly perServing: Macros;
+  readonly servings: number;
+  readonly meals: readonly Meal[];
+  readonly allergens: readonly string[];
+  /** The family recipe copied from it, while the family has one (RN-ALI-RECEITA-012). */
+  readonly familyRecipeId: string | null;
+}
+
+/** QRY-GetBaseRecipe: read only, no preparation (DEC-521). */
+export interface AppRecipeDetail extends AppRecipeSummary {
+  readonly ingredients: readonly RecipeIngredient[];
 }
 
 export interface RecipeIngredient {
@@ -51,6 +66,8 @@ export interface RecipeIngredient {
   readonly baseAmount?: number;
   readonly baseUnit?: 'g' | 'mL';
   readonly allergens?: readonly string[];
+  /** The menu may change its amount to reach each member's target (RN-ALI-RECEITA-014). */
+  readonly flexible?: boolean;
 }
 
 export interface RecipeDetail {
@@ -75,6 +92,7 @@ export interface IngredientInput {
   readonly foodId: string;
   readonly measureId: string;
   readonly quantity: number;
+  readonly flexible?: boolean;
 }
 
 export interface RecipeInput {
@@ -230,7 +248,7 @@ export function formInput(form: RecipeForm): RecipeInput {
     name: form.name.trim(),
     servings: integer(form.servings),
     meals: mealsOfGroups(form.groups),
-    ingredients: form.ingredients.map((i) => ({ foodId: i.foodId, measureId: i.measureId ?? (i.baseUnit === 'mL' ? 'milliliter' : 'gram'), quantity: i.quantity })),
+    ingredients: form.ingredients.map((i) => ({ foodId: i.foodId, measureId: i.measureId ?? (i.baseUnit === 'mL' ? 'milliliter' : 'gram'), quantity: i.quantity, flexible: i.flexible === true })),
     ...(instructions ? { instructions } : {}),
     ...(prep ? { prepMinutes: integer(prep) } : {}),
   };

@@ -14,6 +14,16 @@ import Testing
         #expect(texts.contains("Contém ovo"))
     }
 
+    @Test("[RF-ALI-RESTRICAO-005] C02 Receita - a lista volta a marcar o alérgeno depois de uma leitura interrompida")
+    func rfAliRestricao005C02ListAfterCutRead() async throws {
+        let m = await RecipesWorld { $0.restrictionsFailures = 1 }.list()
+        #expect(m.state.value?.excluded == [])
+        await m.load()  // back on the screen
+        let s = try #require(m.state.value)
+        let texts = s.items.flatMap { allergenBadgeTexts($0.allergens, excluded: s.excluded, member: s.context.displayName).map(\.text) }
+        #expect(texts.contains("Contém leite · Guilherme"))
+    }
+
     @Test("[RF-ALI-RESTRICAO-005] C02 Receita - no detalhe, o aviso cita o ingrediente e a restrição")
     func rfAliRestricao005C02Detail() async throws {
         let c = try #require(await RecipesWorld().detail().content)

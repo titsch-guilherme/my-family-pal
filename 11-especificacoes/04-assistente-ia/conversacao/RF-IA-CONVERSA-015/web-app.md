@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-IA-CONVERSA-015-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Enviar foto e ditar ao assistente
 rf: RF-IA-CONVERSA-015
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
@@ -310,3 +310,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (4291e92c→cb461d76) |
 | 2026-12-24 | base alterada | Cenário `Permissão negada` (24f77fee→bdf6e4ed); Tela `assistente-ia/Assistente` (cb461d76→d9702e49) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (e8af92d6→669d94fa); Tela `assistente-ia/Assistente` (d9702e49→532708e7) |
+| 2026-12-24 | status a fazer → em implementação | Enviar foto e ditar ao assistente |

@@ -1,15 +1,19 @@
 // Pieces the recipe screens share: the warning badges of a card, the calorie panel with the split, the facts.
 
-import { Badge, MacroSplit, type NutritionFactsRow } from '@mfp/ui';
-import { calorieSplit, type Macros, type RecipeDetail, type RecipeSummary } from '../../../domain/recipe.ts';
-import { allergenName, grams, kcal, lower, num, nutrientName, NUTRIENT_ORDER, nutrientParent, nutrientUnit, percent } from './format.ts';
+import { Badge, Banner, BannerIcon, MacroSplit, type NutritionFactsRow } from '@mfp/ui';
+import type { ReactNode } from 'react';
+import { calorieSplit, restrictionConflicts, type Macros, type MemberRestrictions, type RecipeDetail, type RecipeSummary } from '../../../domain/recipe.ts';
+import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { WARNING_PATH } from './icons.tsx';
+import { allergenName, grams, kcal, lower, num, nutrientName, NUTRIENT_ORDER, nutrientParent, nutrientUnit, percent, restrictionName } from './format.ts';
 import { t } from './texts.ts';
 
 /** RF-ALI-RESTRICAO-005 C02: "Contém leite · Guilherme" when the user excludes it, "Contém ovo" otherwise. */
-export function AllergenBadges({ allergens, excluded, member }: { readonly allergens: readonly string[]; readonly excluded: readonly string[]; readonly member: string }) {
-  if (allergens.length === 0) return null;
+export function AllergenBadges({ allergens, excluded, member, lead }: { readonly allergens: readonly string[]; readonly excluded: readonly string[]; readonly member: string; readonly lead?: ReactNode }) {
+  if (allergens.length === 0 && !lead) return null;
   return (
     <div className="mfp-nutri-chips">
+      {lead}
       {allergens.map((a) => (
         <Badge key={a} tone="warning">
           {excluded.includes(a) ? t.recipes.containsFor(lower(allergenName(a)), member) : t.nutrition.contains(lower(allergenName(a)))}
@@ -39,6 +43,39 @@ export function SplitOf({ values }: { readonly values: Macros }) {
       ]}
     />
   );
+}
+
+/** The calories of one serving with their split, and how many servings the recipe yields. */
+export function CaloriesPanel({ perServing, servings }: { readonly perServing: Macros; readonly servings: number }) {
+  return (
+    <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
+      <div className="mfp-nutri-row">
+        <p className="mfp-nutri-big">
+          {kcal(perServing.kcal)}
+          <small>{t.recipes.perServingUnit}</small>
+        </p>
+        <span className="mfp-nutri-note">{t.recipes.yieldsShort(String(servings))}</span>
+      </div>
+      <SplitOf values={perServing} />
+    </section>
+  );
+}
+
+/** The restriction of the member that excludes the allergen ("intolerância à lactose"). */
+const restrictionFor = (allergen: string, restrictions: readonly string[]) => restrictions.find((id) => (RESTRICTIONS.find((r) => r.id === id)?.allergens as readonly string[] | undefined)?.includes(allergen));
+
+/** RF-ALI-RESTRICAO-005 C01: one warning for each allergen of the recipe the member excludes. */
+export function RestrictionWarnings({ recipe, restrictions, member }: { readonly recipe: Parameters<typeof restrictionConflicts>[0]; readonly restrictions: MemberRestrictions | undefined; readonly member: string }) {
+  if (!restrictions) return null;
+  return restrictionConflicts(recipe, restrictions.excludedAllergens).map((c) => {
+    const restriction = restrictionFor(c.allergen, restrictions.restrictions);
+    const allergen = `${lower(allergenName(c.allergen))}${c.ingredients.length ? ` (${c.ingredients.map(lower).join(', ')})` : ''}`;
+    return (
+      <Banner key={c.allergen} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
+        {`${t.nutrition.restrictionWarning(allergen, restriction ? lower(restrictionName(restriction)) : lower(allergenName(c.allergen)), member)}.`}
+      </Banner>
+    );
+  });
 }
 
 const CORE = ['carbohydrate', 'protein', 'fat'] as const;

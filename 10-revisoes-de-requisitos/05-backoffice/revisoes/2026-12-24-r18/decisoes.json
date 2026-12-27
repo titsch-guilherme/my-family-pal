@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r18",
+  "gerado_em": "2026-12-24T14:09:30",
+  "exportado_em": "2026-12-24T14:09:10Z",
+  "revisor": "Coordenador do projeto, por delegação do Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador do projeto em 2026-12-24 14:09 UTC, por delegação do Guilherme (chat do projeto, 13:38 UTC: \"siga com todas as aprovações por mim\"). A revisar pelo Guilherme: o painel deixa de prometer a mensagem \"Convite vencido\" a quem foi convidado.",
+  "itens": {
+    "RF:RF-BKO-ACESSO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b10ff7f0d0b60952",
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-002",
+      "titulo": "Primeiro acesso: cadastrar passkey e método de reserva"
+    },
+    "CAP:acesso-de-operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2729ce2616f6770a",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores"
+    }
+  }
+}

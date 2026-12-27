@@ -20,4 +20,13 @@ import Testing
         #expect(form.state.value == nil)
         #expect(await w.detail("alimento-pao-de-queijo-da-vo").content?.family == true)
     }
+
+    @Test("[RF-ALI-ALIMENTO-006] abrir e salvar mantém os valores com três casas, sem ler a vírgula como milhar (DEC-2011)", arguments: [true, false])
+    func threeDecimalsAreKept(_ portuguese: Bool) throws {
+        let food = FoodDetail(foodId: "f", source: .family, name: "Pão", liquid: false, category: "bread", per100: Macros(100, 1.125, 20, 1.5),
+                              nutrientsPer100: ["fiber": 1.125], measures: [], split: Split(0, 0, 0), verified: false)
+        let input = try #require(FoodForm.from(food).validate(portuguese: portuguese).input)
+        #expect(input.values.proteinG == 1.1)
+        #expect(input.nutrients["fiber"] == 1.13)
+    }
 }

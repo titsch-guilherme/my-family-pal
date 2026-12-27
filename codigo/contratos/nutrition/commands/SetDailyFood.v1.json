@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/SetDailyFood.v1.json",
+  "title": "SetDailyFood",
+  "description": "Põe, altera ou tira um alimento do dia a dia de um membro com meta: o que ele come todo dia fora das refeições do cardápio, que o cardápio desconta da meta.",
+  "x-contract": {
+    "id": "CMD-SetDailyFood",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/SetDailyFood",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente)",
+    "events": [
+      "EVT-DailyFoodSet"
+    ],
+    "requirements": [
+      "RF-ALI-MACRO-013"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Põe, altera ou tira um alimento do dia a dia de um membro com meta: o que ele come todo dia fora das refeições do cardápio, que o cardápio desconta da meta."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "foodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+    },
+    "amount": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "measureId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+            },
+            "quantity": {
+              "type": "number",
+              "maximum": 9999,
+              "multipleOf": 0.01,
+              "exclusiveMinimum": 0,
+              "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+            }
+          },
+          "required": [
+            "measureId",
+            "quantity"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Quanto o membro come por dia; null tira o alimento da lista. Cada alimento aparece uma vez."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "foodId",
+    "amount"
+  ]
+}

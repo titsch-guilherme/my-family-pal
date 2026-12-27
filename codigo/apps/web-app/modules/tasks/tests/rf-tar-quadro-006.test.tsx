@@ -29,7 +29,7 @@ describe('RF-TAR-QUADRO-006 Pular uma vez', () => {
     fireEvent.click(option(await openTask(guilherme, 'Levar o lixo'), 'Pular desta vez'));
     await waitFor(() => expect(count(guilherme)).toBe('1 de 5'));
     const sheet = await openTask(guilherme, 'Levar o lixo');
-    expect(options(sheet)).toEqual(['Desfazer pulo']);
+    expect(options(sheet)).toEqual(['Desfazer pulo', 'Editar', 'Excluir']);
     fireEvent.click(option(sheet, 'Desfazer pulo'));
     await waitFor(() => expect(count(guilherme)).toBe('1 de 6'));
   });
@@ -38,7 +38,7 @@ describe('RF-TAR-QUADRO-006 Pular uma vez', () => {
     await renderTasks();
     const sheet = await openTask(await group('Guilherme'), 'Levar o carro à revisão');
     expect(within(sheet).getByText('Tarefa doméstica · Guilherme · pendente desde seg., 7 de dez.')).toBeTruthy();
-    expect(options(sheet)).toEqual(['Marcar como feita']);
+    expect(options(sheet)).toEqual(['Marcar como feita', 'Mudar a data', 'Passar para outra pessoa', 'Editar', 'Excluir']);
     expect(within(sheet).getByText('Conta no dia de hoje')).toBeTruthy();
   });
 
@@ -47,6 +47,6 @@ describe('RF-TAR-QUADRO-006 Pular uma vez', () => {
     const sheet = await openTask(await group('Guilherme'), 'Café');
     expect(within(sheet).getByText(/^Feita por Guilherme/).textContent).toMatch(/^Feita por GuilhermeMarcada por Marina, hoje às 7h12$/);
     expect(await within(sheet).findByText('Rotina · Guilherme · todo dia, de manhã')).toBeTruthy();
-    expect(options(sheet)).toEqual(['Desmarcar']);
+    expect(options(sheet)).toEqual(['Desmarcar', 'Editar', 'Excluir']);
   });
 });

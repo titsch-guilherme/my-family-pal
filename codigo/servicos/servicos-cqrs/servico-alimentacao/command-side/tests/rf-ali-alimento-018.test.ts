@@ -55,6 +55,21 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     for (const { meal } of uses) expect(['breakfast', ...SNACKS]).toContain(meal);
   });
 
+  it('[RF-ALI-ALIMENTO-018] C04 Entra no cardápio como alimento do dia a dia', async () => {
+    const { h, latte, view } = await setup();
+    await seedRecipes(h);
+    await exampleTargets(h);
+    await h.ok(PEOPLE.guilherme, 'SetDailyFood', { familyId: FAMILY, memberId: MEMBERS.guilherme, foodId: latte, amount: { measureId: view().defaultMeasureId, quantity: 8 } });
+    await generate(h);
+    // 8 cups are 582 of the 2,400 kcal: breakfast is 455 / 450 servings instead of 600 / 450, and the day counts the cups.
+    const { meals, coverage } = menuOf(h)!;
+    const of = (list: any[]) => list.find((s: any) => s.memberId === MEMBERS.guilherme);
+    const planned = meals.filter((m: any) => m.date === WEEK);
+    expect(of(planned[0].servings).servings).toBe(1);
+    const eaten = planned.reduce((sum: number, m: any) => sum + of(m.servings).servings * m.recipe.perServing.kcal, 0);
+    expect(of(coverage).percent.kcal).toBe(Math.round(((eaten + 582) / 2400) * 100));
+  });
+
   it('[RF-ALI-ALIMENTO-018] C05 Ingrediente editado', async () => {
     const { h, milk, latte, view, kcalOf, composite, fixMilk } = await setup();
     // A composite of the composite, and a recipe with it: all of them follow the milk.

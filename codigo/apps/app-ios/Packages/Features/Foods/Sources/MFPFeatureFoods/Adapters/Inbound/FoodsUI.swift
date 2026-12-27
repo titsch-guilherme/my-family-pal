@@ -15,9 +15,14 @@ enum FoodGlyph {
     static let flash = "M13 3L5 14h6l-1 7 8-11h-6z"
     static let keypad = "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10"
     static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+    /// The trash of a row (prototypes Alimentos `criarComposto` and MetaNutricional `diaADia`), a little wider at the base.
+    static let trashInRow = "M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"
     static let heart = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
     static let copy = "M9 9h11v11H9zM5 15H4V4h11v1"
+    static let calendar = "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"
+    /// "Trocar" of "Registrar <refeição>" (two opposite arrows, as the web).
+    static let swap = "M4 7h13l-3-3M20 17H7l3 3"
     static let target = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
 }
 
@@ -68,7 +73,9 @@ struct FoodsPage<Content: View, Dock: View>: View {
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .overlay(alignment: .bottomTrailing) {
-                if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
+                // The prototypes leave the FAB out while a snackbar shows (Diario `removido`, `comiPlanejado`): it would sit
+                // half behind the message; it comes back when the message goes.
+                if let fab, snackbar?.current == nil { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock: with the bare EmptyView the ScrollView lost its height and
@@ -81,14 +88,16 @@ struct FoodsPage<Content: View, Dock: View>: View {
             }
         }
         .background(MfpColor.bgApp)
+        // The food prototypes keep the snackbar 84 above the window's bottom edge, also beside the rail (DEC-751).
+        .environment(\.mfpSnackbarBottom, 84)
     }
 }
 
 extension FoodsPage where Dock == EmptyView {
-    init(title: String, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+    init(title: String, overline: String? = nil, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
          maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, fab: (label: String, action: () -> Void)? = nil,
          snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
+        self.init(title: title, overline: overline, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
                   fab: fab, snackbar: snackbar, content: content, dock: { EmptyView() })
     }
 }
@@ -98,14 +107,49 @@ struct FoodsDock: View {
     let title: String
     var busy = false
     let action: () -> Void
+    @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
-        MfpActionDock { MfpButton(title, busy: busy, large: true, action: action) }
+        // The food screens' dock button is at least 280 pt wide on regular widths (prototype `.sx-dock`).
+        MfpActionDock {
+            MfpButton(title, busy: busy, large: true, action: action)
+                .frame(minWidth: sizeClass == .regular ? 280 : nil)
+        }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.commonMainAction)
     }
 }
 
+/// First load of a food screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+/// RN-APP-DADOS-007). `what` names it for VoiceOver.
 struct FoodsLoading: View {
+    var shape: FoodsSkeleton.Shape = .list
+    var what: String = T.foodsTitle
+    var body: some View {
+        MfpFirstLoad { FoodsSkeleton(shape: shape, label: T.shellLoadingModule(what)) }
+    }
+}
+
+/// `list`: the rows of foods; `item`: the panel, the title and its lines; `day`: the day's summary and the meals.
+struct FoodsSkeleton: View {
+    enum Shape { case list, item, day }
+    let shape: Shape
+    let label: String
+
+    var body: some View {
+        switch shape {
+        case .list: MfpSkeleton(label: label) { ForEach(0..<5, id: \.self) { _ in MfpSkeletonCard() } }
+        case .item: MfpSkeletonDetail(label: label)
+        case .day:
+            MfpSkeleton(label: label) {
+                MfpSkeletonShapeView(.block, height: 180)
+                ForEach(0..<4, id: \.self) { _ in MfpSkeletonCard() }
+            }
+        }
+    }
+}
+
+/// An action in progress over content already on screen (the lookup of a scanned code).
+struct FoodsWorking: View {
     var body: some View {
         ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
             .frame(maxWidth: .infinity).padding(.vertical, 48)
@@ -140,7 +184,7 @@ struct Note: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
             .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -150,10 +194,23 @@ struct Panel<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }
-            .padding(MfpSpace.s4)
+            .padding(MfpSpace.s4 + 1)  // the padding and the border, which takes room in the CSS
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+    }
+}
+
+/// The big number of a panel and its unit (`.sx-big`): Fraunces 34/1.1, the unit in 14 pt.
+struct BigCalories: View {
+    let value: String
+    var unit = "kcal"
+    var body: some View {
+        HStack(alignment: .lastTextBaseline, spacing: 4) {
+            Text(value).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                .mfpLineHeight(1.1, size: 34, serif: true)
+            Text(unit).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
+        }
     }
 }
 
@@ -171,10 +228,12 @@ struct TapRow: View {
     var meta: String?
     var selected = false
     var chevron = false
+    /// The destructive option of a sheet, in `danger-fg` (prototype Diario, `itemAcoes`: "Remover").
+    var danger = false
     var action: (() -> Void)?
     var body: some View {
         if let action {
-            Button(action: action) { MfpListItem(title, meta: meta, selected: selected, chevron: chevron) }
+            Button(action: action) { MfpListItem(title, meta: meta, selected: selected, chevron: chevron, danger: danger) }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selected ? .isSelected : [])
         } else {
@@ -188,19 +247,23 @@ struct PickerField: View {
     let label: String
     let value: String
     let options: [(id: String, name: String)]
+    var chevron = true
     let open: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         let shown = options.first { $0.id == value }?.name ?? ""
         Button(action: open) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 HStack {
+                    // One line, as a `select`: a long name shrinks a little ("porção padrão" in 120 pt). Large text wraps.
                     Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
-                    MfpChevron().foregroundStyle(MfpColor.textSecondary)
+                    if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
                 }
                 .padding(.horizontal, 14)
-                .frame(minHeight: 52)
+                .frame(minHeight: 48)
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
                 .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl) }
             }
@@ -245,7 +308,12 @@ func commandErrorText(_ error: ActionError) -> String {
     case "concurrent-update": T.foodsErrorConcurrent
     case "barcode-in-family": T.foodsErrorBarcodeTaken
     case "food-in-recipe": T.foodsErrorInRecipes(Fmt.joinNames(error.details.map { "“\($0)”" }))
+    case "food-in-composite": T.foodsErrorInComposites(Fmt.joinNames(error.details.map { "“\($0)”" }))
+    case "composite-cycle": T.foodsErrorCompositeCycle
+    case "composite-food": T.foodsErrorCompositeFood
+    case "serving-too-large": T.foodsErrorServingTooLarge
     case "already-in-family": T.foodsAlreadyInFamily
+    case "too-many-daily-foods": T.targetsErrorTooManyDailyFoods
     default: T.foodsErrorGeneric
     }
 }
@@ -257,9 +325,10 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .deleted: T.foodsDeleted
     case .measureAdded: T.foodsMeasureAdded
     case .allergensSaved: T.foodsAllergensSaved
+    case .menuMealsSaved: T.foodsMenuMealsSaved
     case .itemRemoved: T.diaryItemRemoved
     case .entryRestored: T.diaryEntryRestored
-    case .plannedLogged(let meal, let recipe, let portion): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, DiaryFmt.plannedPortion(portion))
+    case .plannedLogged(let meal, let recipe, let amount): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, amount)
     case .targetsSaved: T.targetsSaved
     case .targetsRemoved: T.targetsRemoved
     case .restrictionsSaved: T.restrictionsSaved

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membr
 afeta: []
 rf: RF-ALI-MACRO-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-MACRO-004 Alterar meta de macros
@@ -49,10 +49,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Alteração | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Alteração | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Alteração | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Alteração | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Alteração | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro004Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Alteração | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Alteração | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliMacro004Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Alteração | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Rascunho avisa que a meta mudou | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-004.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Rascunho avisa que a meta mudou | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliMacro004Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Rascunho avisa que a meta mudou | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliMacro004Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Rascunho avisa que a meta mudou | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-macro-004.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Rascunho avisa que a meta mudou | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/13-avisos-do-cardapio.spec.mjs` | dev | E6 | passou |
 
 ## 2. Execuções
 
@@ -62,6 +68,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-25 | `0d5f638e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal; serviço com a cobertura do rascunho recalculada (DEC-1950) |
+| E4 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
+| E5 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
+| E6 | 2026-12-25 | `c0bda8295` | dev (Playwright, web-app publicado) | passou | Jornada web `13-avisos-do-cardapio`, na versão de `13008b6e9`. C02: mudar a meta mostra o aviso aos dois adultos e gerar pelo aviso o tira |
+| E7 | 2026-12-25 | `671c8f345` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; pacote `Menu` do app-ios 96 de 96 |
 
 ## 3. RNF verificados junto
 

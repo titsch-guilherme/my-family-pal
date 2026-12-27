@@ -23,8 +23,15 @@ describe('RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo 
   it('[RF-ALI-ALIMENTO-004] C02 Já adicionado', async () => {
     const h = await renderFoods('/foods/alimento-arroz-branco-cozido');
     await heading('Arroz branco cozido');
+    // Another adult copied it after this screen read the food: the refusal says so.
     await h.gateway.addFoodToFamilyCatalog('familia-guilherme', 'alimento-arroz-branco-cozido');
     await click('Adicionar ao catálogo da família');
+    expect(await screen.findByText('Já está no catálogo da família')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Adicionar ao catálogo da família' })).toBeNull();
+  });
+
+  it('[RF-ALI-ALIMENTO-004] C02 Já adicionado: the action is not offered when the family already has the copy', async () => {
+    await renderFoods('/foods/alimento-arroz-branco-cozido', { persona: 'alreadyInFamily' });
     expect(await screen.findByText('Já está no catálogo da família')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Adicionar ao catálogo da família' })).toBeNull();
   });

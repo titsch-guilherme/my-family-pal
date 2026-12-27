@@ -12,3 +12,4 @@ name: fechar o teclado
       platform: iOS
     commands:
       - pressKey: Enter
+      - waitForAnimationToEnd

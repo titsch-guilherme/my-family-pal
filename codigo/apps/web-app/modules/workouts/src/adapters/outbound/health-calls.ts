@@ -1,4 +1,4 @@
-// Calls to the health service shared by the library and the session gateways: X-Time-Zone on every call (DEC-120) and
+// Calls to the health service shared by the library and the session gateways: X-Time-Zone (DEC-120) and the app's language on every call, and
 // read-your-writes by document version (ADR-0078, DEC-900). A command answers `versions` as `<kind>/<id>`; each query
 // sends back, in `versions`, the pairs of the kinds it reads (`HEALTH_READ_SCOPES` of the contracts, the same table the
 // service waits by), and the service answers 409 `projection-behind` until its projection has them (`readMany` waits
@@ -9,12 +9,12 @@ import type { CommandAccepted } from '@mfp/contracts';
 import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
 import { command, query, readYourWritesOf, versionsParam, type AggregateVersion, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
-import { withTimeZone } from './health-http-client.ts';
+import { withDevice } from './health-http-client.ts';
 import type { HttpHousehold } from './http-household.ts';
 
 export interface HealthCalls {
   get<T>(name: string, params: Record<string, string>, call?: Call): Promise<T>;
-  send<T>(name: string, body: object): Promise<CommandAccepted<T>>;
+  send<T>(name: string, body: object, idempotencyKey?: string): Promise<CommandAccepted<T>>;
   /** Commands sent through this API client whose answer carried `versions` (the screens skip the waits by time after them). */
   versionedCommands(): number;
 }
@@ -31,7 +31,7 @@ const versionedOf = (client: HttpClient) => {
 };
 
 export function createHealthCalls(client: HttpClient, household: HttpHousehold): HealthCalls {
-  const http = withTimeZone(client);
+  const http = withDevice(client);
   const versions = readYourWritesOf(client);
   const versioned = versionedOf(client);
   return {
@@ -50,8 +50,8 @@ export function createHealthCalls(client: HttpClient, household: HttpHousehold):
         call?.signal,
       );
     },
-    async send<T>(name: string, body: object) {
-      const accepted = await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } });
+    async send<T>(name: string, body: object, idempotencyKey?: string) {
+      const accepted = await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body }, ...(idempotencyKey ? { idempotencyKey } : {}) });
       if (versions.record(accepted.versions)) versioned.count += 1;
       return accepted;
     },

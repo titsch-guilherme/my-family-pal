@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r51",
+  "gerado_em": "2026-12-24T11:56:53",
+  "exportado_em": "2026-12-24T11:57:36Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r51, na thread \"Implementar o servidor MCP do backoffice\", em 2026-12-24 11:57 UTC (\"Aprovar os 5 itens\").",
+  "itens": {
+    "RF:RF-BKO-MCP-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a26bacbf9a7f5054",
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-007",
+      "titulo": "Ver e desconectar clientes MCP"
+    },
+    "CAP:servidor-mcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "77549a06b1def4dd",
+      "tipo": "CAP",
+      "id": "CAP-BKO-MCP",
+      "titulo": "servidor-mcp"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0877e37b47c6409e",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67589f0a61ca931f",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:backoffice/MinhaConta": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "271d5a871d7e6978",
+      "tipo": "TELA",
+      "id": "backoffice/MinhaConta",
+      "titulo": "10. Minha conta"
+    }
+  }
+}

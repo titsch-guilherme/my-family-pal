@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal
 afeta: []
 rf: RF-ALI-CARDAPIO-009
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas
@@ -56,27 +56,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Cobertura baixa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Cobertura baixa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Cobertura baixa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Cobertura baixa | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C01 Cobertura baixa | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Ninguém tem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Ninguém tem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Ninguém tem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Ninguém tem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio009Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Ninguém tem meta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Poucas receitas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Poucas receitas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Poucas receitas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Poucas receitas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio009Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Poucas receitas | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Vários avisos viram um | ali | N/A | N/A — a pilha é só da tela; o serviço devolve todos os avisos | — | — | — |
-| C04 Vários avisos viram um | and | N/A | N/A — cenário novo da r19 (ALI-04), ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Vários avisos viram um | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C04 Vários avisos viram um | ios | N/A | N/A — cenário novo da r19 (ALI-04), ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Vários avisos viram um | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Dispensar um aviso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E3 | passou |
-| C05 Dispensar um aviso | and | N/A | N/A — cenário novo da r19 (ALI-04), ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Dispensar um aviso | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Dispensar um aviso | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/HttpMenuGatewayTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C05 Dispensar um aviso | ios | N/A | N/A — cenário novo da r19 (ALI-04), ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Dispensar um aviso | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E3 | passou |
 | C06 O aviso dispensado volta quando o cardápio muda | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E3 | passou |
-| C06 O aviso dispensado volta quando o cardápio muda | and | N/A | N/A — cenário novo da r19 (ALI-04), ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 O aviso dispensado volta quando o cardápio muda | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C06 O aviso dispensado volta quando o cardápio muda | ios | N/A | N/A — cenário novo da r19 (ALI-04), ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 O aviso dispensado volta quando o cardápio muda | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E3 | passou |
 
@@ -89,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-24 | `6eb03454` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do Fechar dos avisos); `servico-alimentacao` e módulo `menu` do web-app |
+| E4 | 2026-12-25 | `7a7fce277` | Nuvem (JVM, Gradle) | passou | PR do Cardápio no Android (branch `claude/project-thread-i6zw6f`); suíte `app-android/unit-jvm` do 02: 2.578 testes, nenhuma falha; pilha de avisos, "Fechar aviso" e a volta dele |
 
 ## 3. RNF verificados junto
 

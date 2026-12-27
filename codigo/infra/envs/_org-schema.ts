@@ -105,6 +105,11 @@ export interface OrgConfig {
     readonly alertEmail: string;
     readonly trailName: string;
     readonly auditLogRetentionDays: number;
+    /**
+     * Copy of the operators' trail of each environment (RN-BKO-AUDIT-004). In `COMPLIANCE` nobody deletes a record before the
+     * end, not even the root user of the account or AWS support; `GOVERNANCE` is for environments without real data.
+     */
+    readonly backofficeAudit: Readonly<Record<'dev' | 'prod', { readonly mode: 'COMPLIANCE' | 'GOVERNANCE'; readonly retentionDays: number }>>;
     /** GuardDuty protection plans beyond the foundational one: off by default for cost (RNF-CUSTOS-002). */
     readonly guardDutyExtraProtections: boolean;
   };
@@ -135,6 +140,8 @@ export const validateOrg = (config: OrgConfig): OrgConfig => {
   for (const email of [config.billing.alertEmail, config.security.alertEmail]) {
     if (!EMAIL.test(email)) throw new Error('Set MFP_BILLING_ALERT_EMAIL and MFP_SECURITY_ALERT_EMAIL.');
   }
+  const { prod: prodTrail } = config.security.backofficeAudit;
+  if (prodTrail.mode !== 'COMPLIANCE' || prodTrail.retentionDays < 731) throw new Error('The trail of prod is immutable for 2 years (RN-BKO-AUDIT-004).');
   if (config.guardrails.attachments['deny-all'].some((t) => t !== 'suspended')) throw new Error('deny-all only goes to Suspended.');
   if (config.guardrails.allowedRegions.length !== 1 || config.guardrails.allowedRegions[0] !== 'us-east-1') {
     throw new Error('Opening another region needs an ADR (ADR-0002).');

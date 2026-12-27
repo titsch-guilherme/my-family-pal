@@ -89,6 +89,7 @@ export const run = async <R>(deps: Pick<CommandDeps, 'repo' | 'clock' | 'ids'>, 
           traceparent: envelope.traceparent,
           causationId: envelope.idempotency.key,
           actorType: actor.type,
+          actorId: actor.userId,
         },
         idempotency: envelope.idempotency.recordFor(plan.stored ? plan.stored(output) : output),
       });

@@ -1,6 +1,6 @@
 import type { BoardContext, BoardDay, Occurrence } from './board.ts';
 import type { FoundTask } from './search.ts';
-import type { TaskDetail } from './task.ts';
+import type { NewChore, NewRoutine, TaskDeletion, TaskDetail, TaskUpdate } from './task.ts';
 
 export interface Call {
   readonly signal?: AbortSignal;
@@ -23,8 +23,12 @@ export interface MarkInput {
 
 export type OccurrenceInput = Omit<MarkInput, 'date'>;
 
-/** Why the service refused a task; the adapters translate their own errors to it. */
-export type TaskRefusal = 'gone';
+interface InFamily {
+  readonly familyId: string;
+}
+
+/** Why the service refused a change to a task; the adapters translate their own errors to it. */
+export type TaskRefusal = 'gone' | 'changed' | 'dateOutsideCycle' | 'tooMany';
 export class TaskRefusedError extends Error {
   readonly reason: TaskRefusal;
   constructor(reason: TaskRefusal, cause?: unknown) {
@@ -41,6 +45,11 @@ export interface TasksGateway {
   getBoard(period: BoardPeriod, call?: Call): Promise<ReadonlyArray<BoardDay>>;
   getTask(input: Omit<OccurrenceInput, 'occurrenceKey'> & { readonly seriesId: string; readonly occurrenceKey?: string }, call?: Call): Promise<TaskDetail>;
   search(input: { readonly familyId: string; readonly text: string; readonly today: string }, call?: Call): Promise<ReadonlyArray<FoundTask>>;
+  /** A month of a routine of one member. */
+  createRoutine(input: NewRoutine & InFamily): Promise<void>;
+  createChore(input: NewChore & InFamily): Promise<void>;
+  updateTask(input: TaskUpdate & InFamily): Promise<void>;
+  deleteTask(input: TaskDeletion & InFamily): Promise<void>;
   /** `completedBy`: who it counts for. On an open chore already done, it changes who did it. */
   complete(input: MarkInput & { readonly completedBy?: string }): Promise<void>;
   reopen(input: OccurrenceInput): Promise<void>;

@@ -3,27 +3,16 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAssistantMonitoring } from '../../../di/assistant-monitoring-dependencies.tsx';
 import { changedValues, inRange, LIMITS, SettingsRefusal, type ReasonKind, type SettingName, type SettingValues, type UsageSettings } from '../../../domain/settings.ts';
+import { failureText } from './failure.ts';
 import { cents, fullDate, parseSetting, settingRange, settingValue, whole } from './format.ts';
 import { LoadFailed } from './LoadFailed.tsx';
+import { PasskeyNote } from './PasskeyNote.tsx';
 import { SettingsHistory } from './SettingsHistory.tsx';
 import { SettingsPreview } from './SettingsPreview.tsx';
 import { limitName, t } from './texts.ts';
 import { CONFIRMED_PARAM, useConfirmChange, usePrepareChange, useResumeChange, useSettings } from './use-assistant-usage.ts';
 
 const NAMES: readonly SettingName[] = ['monthlyCap', ...LIMITS];
-
-const failureText = (error: unknown): string => {
-  switch (error instanceof SettingsRefusal ? error.reason : 'not-done') {
-    case 'role-not-allowed':
-      return t.ops.notAllowed;
-    case 'saved-in-part':
-      return t.opsUsage.savedInPart;
-    case 'outcome-unknown':
-      return t.opsUsage.outcomeUnknown;
-    default:
-      return t.ops.actionFailed;
-  }
-};
 
 const lastChange = (settings: UsageSettings, name: SettingName): string => {
   const change = settings.lastChanges[name];
@@ -68,16 +57,6 @@ function SettingsInForce({ settings }: { readonly settings: UsageSettings }) {
     </Card>
   );
 }
-
-const PasskeyNote = () => (
-  <p className="mfp-inline-confirm__passkey admin-usage__passkey">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <circle cx="8" cy="15" r="4" />
-      <path d="M10.8 12.2 20 3M17 6l3 3" />
-    </svg>
-    {t.opsUsage.saveNote}
-  </p>
-);
 
 /** What the operator typed over the value in force; a field that was not touched follows it. */
 type Draft = Partial<Readonly<Record<SettingName, string>>>;
@@ -228,7 +207,7 @@ function EditSettings({ settings }: { readonly settings: UsageSettings }) {
               {failureText(failure)}
             </Banner>
           ) : null}
-          <PasskeyNote />
+          <PasskeyNote className="admin-usage__passkey">{t.opsUsage.saveNote}</PasskeyNote>
           <div className="admin-usage__actions">
             <Button variant="text" disabled={busy} onClick={discard}>
               {t.ops.discard}

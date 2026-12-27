@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "abrir a lista de compras de novo até ela mostrar o que mudou"
+---
+# Na lista de compras, aberta pelo Cardápio: volta e abre de novo, como faz quem quer ver o que outra pessoa ou o
+# cardápio mudou. env: ESPERA (regex do que tem de aparecer).
+- repeat:
+    times: 6
+    while:
+      notVisible: ${ESPERA}
+    commands:
+      - runFlow: voltar.yaml
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible: "Lista de compras"
+          timeout: 15000
+      - tapOn: "Lista de compras"
+      - extendedWaitUntil:
+          visible: "Adicionar item"
+          timeout: 20000
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: ${ESPERA}
+    timeout: 10000

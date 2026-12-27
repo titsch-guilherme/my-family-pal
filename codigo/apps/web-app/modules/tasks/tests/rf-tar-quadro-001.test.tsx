@@ -86,6 +86,8 @@ describe('RF-TAR-QUADRO-001 Ver o dia de cada membro', () => {
     expect(await screen.findByRole('heading', { name: 'Comece pela primeira tarefa' })).toBeTruthy();
     expect(screen.getByText('rotina').tagName).toBe('STRONG');
     expect(screen.getByText('tarefa doméstica').tagName).toBe('STRONG');
+    expect(screen.getByRole('link', { name: 'Criar uma rotina' }).getAttribute('href')).toContain('/tasks/new?type=routine');
+    expect(screen.getByRole('link', { name: 'Criar uma tarefa doméstica' }).getAttribute('href')).toContain('/tasks/new?type=chore');
   });
 
   it('says it could not load and tries again', async () => {

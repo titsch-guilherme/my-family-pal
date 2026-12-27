@@ -133,6 +133,14 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     expect(screen.queryByText('Calcular uma meta sugerida')).toBeNull();
     expect(screen.queryByText('Calcular uma sugestão')).toBeNull();
   });
+
+  it('[RF-ALI-MACRO-010] C09 Dependente com conta não vê a sugestão na própria meta (RN-ALI-MACRO-004)', async () => {
+    const state = createFakeFoodsState('dependent');
+    state.diary.targets.lia = { targets: createFakeFoodsState().diary.targets.guilherme!.targets!, history: [] };
+    await renderFoods('/diary/targets', { state });
+    expect(await screen.findByText('Alterar a meta')).toBeTruthy();
+    expect(screen.queryByText('Calcular uma meta sugerida')).toBeNull();
+  });
 });
 
 describe('RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga', () => {

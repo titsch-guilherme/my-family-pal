@@ -33,6 +33,7 @@ export const buildApp = (container: Container, side: 'command' | 'query', extras
     operators,
     channels,
     calls: stores.calls,
+    connections: stores.connections,
     confirmations: stores.confirmations,
     trail,
     clock,

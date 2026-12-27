@@ -8,7 +8,7 @@ import Testing
         let c = try #require(await FoodsWorld().detail("alimento-pao-de-queijo-da-vo").content)
         #expect(c.food.name == "Pão de queijo da vó" && c.family && c.canEdit)
         #expect(Fmt.categoryName(c.food.category) == "Pães e panificados")
-        #expect(T.foodsCreatedBy("Marina", Fmt.shortDate(c.food.createdAt!)).hasPrefix("cadastrado por Marina em 3 de nov"))
+        #expect(T.foodsCreatedBy("Marina", Fmt.shortDate(c.food.createdAt!)).hasPrefix("cadastrado por Marina em 3 nov"))
         #expect(c.food.allergens.map { T.nutritionContains(Fmt.lower(Fmt.allergenName($0))) } == ["Contém leite", "Contém ovo"])
         #expect(FamilyFoodModel.fitsDiets(c.food).contains("vegetarian") && !FamilyFoodModel.fitsDiets(c.food).contains("vegan"))
     }

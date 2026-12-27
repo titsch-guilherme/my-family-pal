@@ -1,49 +1,70 @@
 // `/account/profile`: with a family, the profile is the member profile of the family module; without one,
 // this screen keeps "Sair da conta" (RF-IDF-AUTH-008) and "Excluir conta" (RF-IDF-AUTH-010) reachable.
 // Layout: PerfilAdulto, state `semFamilia` (05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto).
-import { Avatar, Banner, Button, Card, DangerZone, Dialog, EmptyState, ListItemContent, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass, listItemClass } from '@mfp/ui';
+import { Avatar, Banner, Button, Card, DangerZone, Dialog, EmptyState, ListItemContent, PasswordDialog, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass, listItemClass } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { isHttpError, retryThrottled } from '@mfp/web-networking';
+import { useCanChangePassword, useReauthentication, type PasswordConfirmationProblem } from '@mfp/web-runtime/react';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
 import { useAccountUseCases } from '../../../di/account-dependencies.tsx';
 import { t } from './texts.ts';
 
-type Step = null | 'sign-out' | 'delete' | 'reauth';
+type Step = null | 'sign-out' | 'delete' | 'reauth' | 'reauth-password';
 
 export function ProfilePage() {
   const useCases = useAccountUseCases();
   const session = useSessionProvider();
-  const email = useSession().session?.user.email;
+  const user = useSession().session?.user;
+  const email = user?.email;
+  const canChangePassword = useCanChangePassword() === true;
   const location = useLocation();
+  const came = location.state as { passwordChanged?: boolean; reauthRefused?: boolean } | null;
+  const passwordChanged = came?.passwordChanged === true;
+  const { byPassword, byGoogleToo, confirmPassword } = useReauthentication();
   const context = useQuery({ queryKey: ['account', 'context'], queryFn: ({ signal }) => useCases.myContext({ signal }), retry: retryThrottled });
   const [step, setStep] = useState<Step>(null);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // Back from Google with another account, or refused: nothing was deleted (RF-IDF-AUTH-010 C08).
+  const [failure, setFailure] = useState<string | undefined>(came?.reauthRefused ? t.profile.reauthRefused : undefined);
+  const [problem, setProblem] = useState<PasswordConfirmationProblem | null>(null);
 
   if (context.isPending) return <ProgressBar label={t.start.loading} />;
   if (context.data === null) return <Navigate to={routes.account.terms()} replace />;
-  if (context.data?.family) return <Navigate to={routes.family.member(context.data.family.memberId)} replace />;
+  if (context.data?.family) return <Navigate to={routes.family.member(context.data.family.memberId)} state={location.state} replace />;
   const name = context.data?.displayName ?? '';
 
   const remove = async () => {
     setBusy(true);
-    setFailed(false);
+    setFailure(undefined);
     try {
       await useCases.deleteAccount();
       setStep(null);
       await session.signOut();
     } catch (error) {
-      if (isHttpError(error) && error.kind === 'http' && error.problem?.code === 'reauthentication-required') setStep('reauth');
+      if (isHttpError(error) && error.kind === 'http' && error.problem?.code === 'reauthentication-required' && step === 'delete') {
+        setProblem(null);
+        setStep(byPassword ? 'reauth-password' : 'reauth');
+      }
       else {
         setStep(null);
-        setFailed(true);
+        setFailure(t.profile.error);
       }
     } finally {
       setBusy(false);
     }
+  };
+
+  const removeWithPassword = async (password: string) => {
+    setBusy(true);
+    const refusal = await confirmPassword(password);
+    if (!refusal) return remove();
+    setBusy(false);
+    if (refusal === 'wrong' || refusal === 'too-many') return setProblem(refusal);
+    setStep(null);
+    return setFailure(refusal === 'refused' ? t.profile.reauthRefused : t.profile.error);
   };
 
   const topBar = (
@@ -104,7 +125,7 @@ export function ProfilePage() {
               {name} {t.profile.you}
             </span>
             <span className="mfp-text-body-sm mfp-text-secondary" style={{ display: 'block' }}>
-              {t.profile.googleAccount}
+              {user?.hasPassword ? t.profile.passwordAccount : t.profile.googleAccount}
             </span>
           </span>
         </div>
@@ -119,9 +140,10 @@ export function ProfilePage() {
           <dd>{t.profile.familyNone}</dd>
         </dl>
       </Card>
-      {failed ? (
+      {passwordChanged ? <Banner tone="success">{t.password.changed}</Banner> : null}
+      {failure ? (
         <Banner tone="danger" role="alert">
-          {t.profile.error}
+          {failure}
         </Banner>
       ) : null}
       <div className="mfp-stack">
@@ -133,6 +155,11 @@ export function ProfilePage() {
       <Link to={routes.family.preferences()} className={listItemClass()}>
         <ListItemContent title={t.preferences.title} meta={t.preferences.entryMetaNoFamily} chevron />
       </Link>
+      {canChangePassword ? (
+        <Link to={routes.account.changePassword()} className={listItemClass()}>
+          <ListItemContent title={t.password.profileItem} chevron />
+        </Link>
+      ) : null}
       {/* Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03): "Excluir conta" in the last section, with what it deletes */}
       <DangerZone
         title={t.adult.dangerZone}
@@ -171,6 +198,35 @@ export function ProfilePage() {
           </>
         }
       />
+      {step === 'reauth-password' ? (
+        <PasswordDialog
+          title={t.profile.reauthTitle}
+          body={t.profile.reauthPasswordBody}
+          label={t.password.currentPassword}
+          revealLabels={{ show: t.password.showPassword, hide: t.password.hidePassword }}
+          error={problem === 'wrong' ? t.password.currentWrong : undefined}
+          locked={problem === 'too-many' ? t.password.tooMany : undefined}
+          links={
+            <>
+              <Link className="mfp-link" to={routes.auth.forgotPassword(location.pathname)} state={{ recovering: true }} style={{ alignSelf: 'flex-start' }}>
+                {t.password.forgot}
+              </Link>
+              {byGoogleToo ? (
+                <Button variant="outline" block disabled={busy} onClick={() => setStep('reauth')}>
+                  {t.profile.reauthWithGoogle}
+                </Button>
+              ) : null}
+            </>
+          }
+          cancel={t.profile.cancel}
+          confirm={t.profile.deleteConfirm}
+          busyLabel={t.profile.reauthDeleting}
+          busy={busy}
+          onEdit={() => setProblem(null)}
+          onSubmit={(password) => void removeWithPassword(password)}
+          onClose={() => setStep(null)}
+        />
+      ) : null}
     </Screen>
   );
 }

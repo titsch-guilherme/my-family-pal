@@ -50,6 +50,11 @@ export interface EnvConfig {
     readonly logouts: readonly string[];
     /** App clients of the MCP server (ADR-0062 §2): only these may authorize, each with its callbacks. `name` is what the operator reads. */
     readonly mcpClients: Readonly<Record<string, { readonly name: string; readonly callbacks: readonly string[] }>>;
+    /**
+     * Account with the immutable copy of the trail (RN-BKO-AUDIT-004), from `MFP_AWS_ACCOUNT_SECURITY`. Absent = no copy. Turn it
+     * on only after `mfp-security-audit` created the bucket of the environment.
+     */
+    readonly auditArchiveAccount?: string;
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
@@ -91,6 +96,8 @@ export interface EnvConfig {
       /** Options that only this model knows, such as how much it reasons. */
       readonly fields?: Readonly<Record<string, unknown>>;
     };
+    /** Dependents with an account also send photos to the assistant (RN-IA-CONVERSA-024). Never in prod before PQ-050. */
+    readonly dependentPhotos?: boolean;
   };
   /** Disposable GitHub Actions runners in EC2 (DEC-1652). Only in dev: jobs run the code of pull requests. */
   readonly ciRunners?: {
@@ -109,6 +116,11 @@ export interface EnvConfig {
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
    */
   readonly apexZone?: { readonly name: string; readonly writerRoleArn: string };
+  /**
+   * Branded products of Open Food Facts (RF-ALI-ALIMENTO-020), loaded from the bucket of `mfp-shared`. Left out, the
+   * environment has only the USDA catalog. Prod needs the open copy of the data online (RN-IDF-SOBRE-009, DEC-1714).
+   */
+  readonly brandedFoods?: { readonly bucket: string };
   readonly data: { readonly retainOnDelete: boolean; readonly pointInTimeRecovery: boolean; readonly deletionProtection: boolean };
   /** ADR-0010, ADR-0011, ADR-0012, ADR-0014 and 03-arquitetura/.../08-observabilidade-e-feature-toggles. */
   readonly observability: {
@@ -169,6 +181,11 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
     throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
   }
+  if (config.backoffice && (config.name === 'prod' || config.backoffice.auditArchiveAccount !== undefined) && !/^\d{12}$/.test(config.backoffice.auditArchiveAccount ?? '')) {
+    throw new Error(`The backoffice of ${config.name} copies its trail to the security account: set MFP_AWS_ACCOUNT_SECURITY (RN-BKO-AUDIT-004).`);
+  }
+  if (config.brandedFoods && !/-\d{12}$/.test(config.brandedFoods.bucket)) throw new Error('The load bucket is in mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
+  if (config.name === 'prod' && config.assistant?.dependentPhotos) throw new Error('prod does not take photos of dependents before the legal review of their data (RN-IA-CONVERSA-024, PQ-050).');
   const hidden = config.webApp?.hiddenModules ?? [];
   const unknown = hidden.filter((id) => !(WEB_APP_MODULES as readonly string[]).includes(id));
   if (unknown.length) throw new Error(`Unknown web-app modules in webApp.hiddenModules: ${unknown.join(', ')}.`);

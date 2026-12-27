@@ -7,6 +7,7 @@ import type { EnvConfig } from '../envs/_schema.ts';
 import { dev } from '../envs/dev.ts';
 import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
+import { ObservabilityStack } from '../lib/observability-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
@@ -21,7 +22,7 @@ const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
   const app = new App();
   const { key } = new DataStack(app, 'data', config, { env });
   const { userPool, webClient, mcpClients } = new BackofficeIdentityStack(app, 'identity', config, config.backoffice, { env });
-  const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
+  const tables = new BackofficeDataStack(app, 'tables', config, key, { env, alarms: new ObservabilityStack(app, 'observability', config, { env }).alarms });
   const api = new BackofficeStack(app, 'api', config, config.backoffice, {
     env, key, userPool, webClient, mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
@@ -102,15 +103,18 @@ describe('management API of the backoffice', () => {
 
   it('RF-BKO-MCP-004 C03 lets only the commands approve an action, and tells the operator which client asked', () => {
     expect(tableActions('Command', 'ControlTable')).toContain('dynamodb:UpdateItem');
-    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem']);
-    // The update of the queries reaches only the counters of the calls, never an action waiting for approval.
-    const updates = Object.entries(api.findResources('AWS::IAM::Policy'))
-      .filter(([id]) => id.startsWith('Query'))
-      .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: unknown }[])
-      .filter(({ Action }) => [Action].flat().includes('dynamodb:UpdateItem'));
-    expect(updates.map(({ Condition }) => Condition)).toEqual([{ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CALLS#*'] } }]);
+    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:UpdateItem', 'dynamodb:UpdateItem']);
+    // The update of the queries reaches only the counters of the calls, the open sessions and the last access of each operator, never an action waiting for approval.
+    const updateConditions = (side: string) =>
+      Object.entries(api.findResources('AWS::IAM::Policy'))
+        .filter(([id]) => id.startsWith(side))
+        .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: unknown }[])
+        .filter(({ Action }) => [Action].flat().includes('dynamodb:UpdateItem'))
+        .map(({ Condition }) => Condition);
+    expect(updateConditions('Query')).toEqual([['CALLS#*', 'CONNECTIONS#*'], ['ACTIVITY#*']].map((keys) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } })));
+    expect(updateConditions('Command')).toContain(undefined);
     const [fn] = Object.values(api.findResources('AWS::Lambda::Function'));
-    const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENT_NAMES);
+    const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENTS);
     expect([...names.matchAll(/:\\*"(Claude[^"\\]*)\\*"/g)].map(([, name]) => name).sort()).toEqual(['Claude', 'Claude Code']);
   });
 

@@ -1,0 +1,74 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-25-r34",
+  "gerado_em": "2026-12-25T01:26:53",
+  "exportado_em": "2026-12-25T01:29:35Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada por escrito no chat do projeto em 2026-12-25 01:29 UTC (\"Todas as revisões aprovadas\"), sem exportação da página; arquivo montado pelo agente com os hashes da rodada.",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6aeab85691c5fe29"
+    },
+    "CT:RF-IDF-SOBRE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-006 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ca650feee6f7f747"
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2e6579a83578f548"
+    },
+    "TELA:identidade-e-familia/Login": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Login",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fd5a2eef860b04b9"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9b3085dbc4bcba13"
+    },
+    "FLUXO:identidade-e-familia/01-entrada": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/01-entrada",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4ce184758e7f2cd7"
+    },
+    "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/02-adicionar-membro-e-convidar",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e301676c803ad211"
+    },
+    "FLUXO:identidade-e-familia/03-aceitar-convite": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/03-aceitar-convite",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "458ca73cf75cdfd9"
+    },
+    "FLUXO:identidade-e-familia/04-perfil-sair-e-excluir-conta": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/04-perfil-sair-e-excluir-conta",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4bf12c461788c266"
+    }
+  }
+}

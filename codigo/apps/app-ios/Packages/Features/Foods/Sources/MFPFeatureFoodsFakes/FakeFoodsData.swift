@@ -12,6 +12,10 @@ public struct FakeFood: Equatable, Sendable {
     /// Display preference of the example data ("3 colheres de sopa").
     public var defaultQuantity: Double?
     public var active: Bool
+    /// Only in a composite food (RF-ALI-ALIMENTO-018).
+    public var composition: Composition? = nil
+    /// From Open Food Facts (RF-ALI-ALIMENTO-020).
+    public var branded = false
 }
 
 /// An entry of the fake store: whose diary and which day.
@@ -33,12 +37,12 @@ private struct WebFood: Decodable {
     struct M: Decodable { let measureId: String; let kind: String; let name: String?; let baseAmount: Double }
     let foodId: String, name: String, brand: String?, barcode: String?, state: String, category: String?
     let per100: Macros, nutrientsPer100: [String: Double], measures: [M], allergens: [String], notForDiets: [String], verified: Bool
-    let createdBy: String?, createdAt: String?, fromBaseFoodId: String?, defaultQuantity: Double?, active: Bool?
+    let createdBy: String?, createdAt: String?, fromBaseFoodId: String?, defaultQuantity: Double?, active: Bool?, dataSource: String?
     var fake: FakeFood {
         FakeFood(foodId: foodId, name: name, brand: brand, barcode: barcode, liquid: state == "liquid", category: category, per100: per100,
                  nutrientsPer100: nutrientsPer100, measures: measures.map { Measure($0.measureId, kind: $0.kind, name: $0.name, baseAmount: $0.baseAmount) },
                  allergens: allergens, notForDiets: notForDiets, verified: verified, createdBy: createdBy, createdAt: createdAt,
-                 fromBaseFoodId: fromBaseFoodId, defaultQuantity: defaultQuantity, active: active ?? true)
+                 fromBaseFoodId: fromBaseFoodId, defaultQuantity: defaultQuantity, active: active ?? true, branded: dataSource == "open-food-facts")
     }
 }
 
@@ -84,6 +88,25 @@ private struct WebFoodsData: Decodable {
     let diaryEntries: [WebEntry], aboveTargetEntries: [WebEntry]
     let plannedToday: [PlannedMeal], plannedTodayLia: [PlannedMeal], plannedTomorrow: [PlannedMeal]
     let favorites: [String: [WebQuick]], targets: [String: WebMemberTargets], restrictions: [String: WebRestrictions], diaryRecipes: [WebRecipe]
+    let health: [String: FakeHealth], staleWeights: [FakeHealth.Weight]
+}
+
+/// What the health area knows of a member, for the suggested target (prototype MetaNutricional `sugerida`, DEC-744).
+public struct FakeHealth: Decodable, Sendable, Equatable {
+    public struct Profile: Decodable, Sendable, Equatable {
+        public var sex: String?, birthDate: String?, heightCm: Double?, activityLevel: String?, restingKcal: Double?
+        public init() {}
+    }
+    public struct Weight: Decodable, Sendable, Equatable {
+        public let date: String, createdAt: String, kg: Double
+        public init(date: String, createdAt: String, kg: Double) { self.date = date; self.createdAt = createdAt; self.kg = kg }
+    }
+    public var profile: Profile, weights: [Weight], goalTargetKg: Double?, goalTitle: String?
+    public init(profile: Profile, weights: [Weight], goalTargetKg: Double?, goalTitle: String?) {
+        self.profile = profile; self.weights = weights; self.goalTargetKg = goalTargetKg; self.goalTitle = goalTitle
+    }
+    /// The latest weight record (by date, then by when it was made).
+    public var latest: Weight? { weights.max { ($0.date + $0.createdAt) < ($1.date + $1.createdAt) } }
 }
 
 /// The example data, decoded once.
@@ -107,6 +130,9 @@ public enum FakeFoodsData {
     public static var plannedTomorrow: [PlannedMeal] { web.plannedTomorrow }
     public static var favorites: [String: [QuickItem]] { web.favorites.mapValues { $0.map(\.item) } }
     public static var targets: [String: FakeTargets] { web.targets.mapValues(\.fake) }
+    public static var health: [String: FakeHealth] { web.health }
+    /// MetaNutricional `antiga`: the suggestion used 84 kg on 20 Nov; today's record is 81,4 kg (RF-ALI-MACRO-012).
+    public static var staleWeights: [FakeHealth.Weight] { web.staleWeights }
     public static var restrictions: [String: DietaryRestrictions] {
         web.restrictions.mapValues { DietaryRestrictions(diet: $0.diet, restrictions: $0.restrictions, excludedAllergens: $0.excludedAllergens) }
     }

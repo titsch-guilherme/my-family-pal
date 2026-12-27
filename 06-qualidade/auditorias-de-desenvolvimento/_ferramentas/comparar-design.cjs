@@ -23,9 +23,11 @@
 'use strict';
 const { chromium } = require('playwright');
 const { spawnSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const servir = require('./servir-repositorio.cjs');
+const { rolarAte } = require('./rolagem.cjs');
 
 const AREA_MIN = 0.02;   // divergência localizada a partir de 2% da tela
 const PESOS = { estrutura: 0.5, layout: 0.3, cor: 0.2 };
@@ -274,7 +276,9 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     // O protótipo recebe a plataforma da captura (`plataforma=web|and|ios`): o que só uma plataforma desenha (ex.: o
     // botão "Atualizar" da TopBar larga, só no web-app, APP-P-09) aparece só na comparação dela. Protótipo que não lê o
     // parâmetro desenha igual para as três.
-    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}-${c.plataforma}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar ? `-${item.id}` : ''}`;
+    // The capture that opens the keyboard leaves the field focused; the prototype gets the same focus, by the same name.
+    const campoComFoco = c.plataforma === 'web' ? (item.web?.passos || []).findLast((p) => p.teclado)?.teclado : undefined;
+    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}-${c.plataforma}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar || campoComFoco || item.rolar_ate ? `-${item.id}` : ''}`;
     const pPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
       const protoPng = pPng;
@@ -296,6 +300,9 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       const el = page.locator('.proto-screen').first();
       if (await el.count()) {
         await el.waitFor({ timeout: 15000 });
+        if (campoComFoco) await el.getByRole('textbox', { name: campoComFoco, exact: true }).focus();
+        // `rolar_ate`: o protótipo para na mesma posição da captura.
+        if (item.rolar_ate) await rolarAte(el, item.rolar_ate);
         await page.waitForTimeout(400);
         await el.screenshot({ path: protoPng });
       } else if (cfg.web && cfg.web.pagina_inteira) {
@@ -321,6 +328,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
         }
         // `prototipo_ocultar` de novo: reabrir a página descarta o estilo aplicado acima.
         await page.addStyleTag({ content: `.proto-dock${ocultar ? ',' + ocultar : ''} { display: none !important; }` });
+        if (item.rolar_ate) await rolarAte(page.locator('body'), item.rolar_ate);
         await page.waitForTimeout(400);
         await page.screenshot({ path: protoPng });
       }
@@ -355,6 +363,16 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     console.log(`${aderencia >= limiar && !r.regioes.length ? '✓' : '✗'} ${c.arquivo}: ${(aderencia * 100).toFixed(1)}%${r.regioes.length ? ' · ' + r.regioes.map((g) => `${g.tipo} ${(g.area * 100).toFixed(0)}% em y=${(g.y * 100).toFixed(0)}%`).join(', ') : ''} (estrutura ${(r.ssim * 100).toFixed(1)}%, layout ${(r.layout * 100).toFixed(1)}%, cor ${(r.cor * 100).toFixed(1)}%, conteúdo ${(r.conteudo * 100).toFixed(0)}% da tela)`);
   }
   await browser.close(); servidor.close();
+  // Dois estados com a mesma imagem do protótipo: o que muda entre eles está abaixo da primeira dobra e a nota não o prova.
+  const porImagem = new Map();
+  for (const c of resultado.values()) {
+    const p = path.join(saida, c.prototipo_img);
+    if (![...cacheProto.values()].includes(p)) continue;
+    const chave = `${c.tela} ${c.tamanho} ${c.plataforma} ${createHash('sha256').update(fs.readFileSync(p)).digest('hex')}`;
+    porImagem.set(chave, new Map(porImagem.get(chave)).set(c.estado, c.roteiro));
+  }
+  const iguais = new Set([...porImagem.values()].filter((m) => m.size > 1).map((m) => [...m.values()].sort().join(', ')));
+  for (const g of iguais) console.log(`! protótipo igual na primeira dobra: ${g}. Use \`rolar_ate\` no roteiro para mostrar o que muda.`);
   const comparacoes = [...resultado.values()].filter((c) => man.some((m) => m.arquivo === c.arquivo))
     .sort((a, b) => a.arquivo.localeCompare(b.arquivo));
   fs.writeFileSync(jsonP, JSON.stringify({ modulo: mod, limiar, metodo: 'imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom', comparacoes }, null, 2) + '\n');

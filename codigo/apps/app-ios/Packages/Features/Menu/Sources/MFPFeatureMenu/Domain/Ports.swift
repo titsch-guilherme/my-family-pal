@@ -28,10 +28,15 @@ public protocol MenuGateway: Sendable {
     func duplicateWeek(familyId: String, sourceWeekStart: MenuDay, targetWeekStart: MenuDay, replaceExisting: Bool) async throws
     func listRecipes(familyId: String) async throws -> [RecipeOption]
     func recipe(familyId: String, recipeId: String) async throws -> RecipeInfo
+    /// QRY-GetFood of a food of the menu, for the warnings of "Ajustar refeição" (RF-ALI-ALIMENTO-019 C05).
+    func food(familyId: String, foodId: String) async throws -> RecipeInfo
     func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions?
     /// The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide).
     func setupGuide(familyId: String) async throws -> MenuGuide
     func dismissSetupGuide(familyId: String) async throws
+    /// Closes a warning of the menu for this member only, on all of their devices, until the menu changes
+    /// (CMD-DismissMenuWarnings, RN-ALI-CARDAPIO-015).
+    func dismissWarnings(familyId: String, menuId: String, codes: [String]) async throws
 }
 
 /// "Today" of the menu screens: fixed on 12/12/2026 in the Mock variant (the web's `FAKE_TODAY`), the device's date otherwise.

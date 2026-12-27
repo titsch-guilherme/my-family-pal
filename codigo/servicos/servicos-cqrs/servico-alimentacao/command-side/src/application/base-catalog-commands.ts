@@ -66,7 +66,9 @@ export const updateBaseFood = ({ catalog, clock, ids }: BaseCatalogDeps): TwoSte
     const stored = await catalog.find(baseFoodId);
     if (!stored) throw new NotFoundError('Item não encontrado no catálogo base.', 'base_food_not_found');
     if (stored.version !== expectedVersion) throw new ConflictError('O item mudou depois que você o abriu. Abra de novo.', 'version_conflict');
-    const revision = reviseItem(stored.item, changes, labelChecked, () => ids.next());
+    const { version } = stored;
+    const previous = changes.name === undefined ? undefined : [...(await catalog.entries([{ foodId: baseFoodId, version }])).values()][0]?.previous;
+    const revision = reviseItem(stored.item, changes, labelChecked, () => ids.next(), false, previous ?? undefined);
     if (!revision) throw new DomainError('no_changes', 'Nada muda no item.');
     const { barcode } = revision.item;
     if (barcode !== null && barcode !== stored.item.barcode) {

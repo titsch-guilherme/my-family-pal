@@ -60,6 +60,7 @@ const userView = (u: UserView): UserView => ({
   ...(u.memberId ? { memberId: u.memberId } : {}),
   ...(u.removedFromFamilyName ? { removedFromFamilyName: u.removedFromFamilyName } : {}),
   ...(u.preferences ? { preferences: u.preferences } : {}),
+  ...(u.dataExports ? { dataExports: u.dataExports } : {}),
   ...(u.sessionsEndedAt ? { sessionsEndedAt: u.sessionsEndedAt } : {}),
   version: u.version,
 });

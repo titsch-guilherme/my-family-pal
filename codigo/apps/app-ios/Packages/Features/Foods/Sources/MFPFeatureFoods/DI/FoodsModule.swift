@@ -18,10 +18,12 @@ public final class FoodsModule: Sendable {
     /// Real service: HTTP over the `nutrition` contracts.
     public convenience init(client: APIClient) { self.init(gateway: HTTPFoodsGateway(client: client)) }
 
-    /// Food → Alimentos (the catalog); `initial` opens screens over the list (Cadastrar alimento from a recipe).
+    /// Food → Alimentos (the catalog); `initial` opens screens over the list (Cadastrar alimento from a recipe), and
+    /// `onCreateDone` goes back to who opened the form, with the food registered.
     @MainActor public func makeRootView(sectionNav: AnyView? = nil, initial: [FoodsScreen] = [],
-                                        onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        FoodsRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, onDepthChange: onDepthChange)
+                                        onDepthChange: @escaping (Bool) -> Void = { _ in }, onCreateDone: ((String?) -> Void)? = nil) -> some View {
+        FoodsRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, onDepthChange: onDepthChange,
+                      onCreateDone: onCreateDone)
     }
 
     /// Food → Diário (the day of a member).

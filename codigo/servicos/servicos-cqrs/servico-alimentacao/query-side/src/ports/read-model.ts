@@ -1,3 +1,4 @@
+import type { BaseRecipeView } from '../domain/base-recipe-view.ts';
 import type { BaseFoodView, FamilyFoodView } from '../domain/food-view.ts';
 import type { MemberHealth } from '../domain/member-health.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
@@ -36,11 +37,19 @@ export interface BaseSearch {
 export interface BaseCatalogSource {
   search(q: BaseSearch): Promise<{ items: BaseFoodView[]; total: number }>;
   get(foodId: string): Promise<BaseFoodView | undefined>;
+  /** The items found, by id. */
+  getMany(foodIds: ReadonlyArray<string>): Promise<ReadonlyMap<string, BaseFoodView>>;
   byBarcode(barcode: string): Promise<BaseFoodView | undefined>;
 }
 
+/** The recipes of the app (base recipe catalog, RN-ALI-RECEITA-011), a few dozen, so they are read whole. */
+export interface BaseRecipeSource {
+  /** Active and inactive ones. */
+  list(): Promise<ReadonlyArray<BaseRecipeView>>;
+}
+
 /** Kinds of the command side's records mirrored as they are (a member's data). */
-export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide' | 'foodmeals' | 'menuwarnings' | 'shopping';
+export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide' | 'foodmeals' | 'dailyfoods' | 'menuwarnings' | 'shopping';
 
 /**
  * Version of the tombstone of an id that never comes back (a food, a recipe or a diary entry removed): above any

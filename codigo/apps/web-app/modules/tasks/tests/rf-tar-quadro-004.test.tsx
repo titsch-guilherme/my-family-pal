@@ -42,10 +42,13 @@ describe('RF-TAR-QUADRO-004 Buscar uma tarefa', () => {
     expect(location()).toBe('/tasks/search?q=regar');
   });
 
-  it('[RF-TAR-QUADRO-004] C02 says when nothing was found', async () => {
-    await renderTasks('/tasks/search?q=Lavar%20o%20carro');
+  it('[RF-TAR-QUADRO-004] C02 says when nothing was found and starts a task with the name that was typed', async () => {
+    const { location } = await renderTasks('/tasks/search?q=Lavar%20o%20carro');
     expect(await screen.findByText('Nada com esse nome')).toBeTruthy();
     expect(rows()).toEqual([]);
+    fireEvent.click(screen.getByRole('link', { name: /Lavar o carro/ }));
+    await waitFor(() => expect(location()).toBe('/tasks/new?type=chore&title=Lavar+o+carro'));
+    expect((await screen.findByDisplayValue('Lavar o carro')).tagName).toBe('INPUT');
   });
 
   it('[RF-TAR-QUADRO-004] asks from 2 characters on, and once when the typing pauses', async () => {

@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r19",
+  "gerado_em": "2026-12-24T21:52:01",
+  "exportado_em": "2026-12-25T01:29:35Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado pelo Guilherme em 2026-12-25 01:29 UTC, no projeto: \"Todas as revisões aprovadas\". A rodada só junta a r18 e a r50 na capacidade de acesso.",
+  "itens": {
+    "CAP:acesso-de-operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "26b1949516f20804",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores"
+    }
+  }
+}

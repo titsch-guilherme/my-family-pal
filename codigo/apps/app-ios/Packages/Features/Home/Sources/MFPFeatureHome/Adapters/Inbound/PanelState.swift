@@ -4,7 +4,7 @@ import Foundation
 public enum Load<Value> {
     case loading, failed, ready(Value)
     var value: Value? { if case .ready(let v) = self { v } else { nil } }
-    var isReady: Bool { value != nil }
+    public var isReady: Bool { value != nil }
     func map<R>(_ f: (Value) -> R) -> Load<R> {
         switch self {
         case .loading: .loading

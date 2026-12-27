@@ -4,14 +4,14 @@ status: gerado
 rf: RF-SAU-EXERCICIO-004
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-EXERCICIO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-004--editar-e-excluir-exercício-personalizado) · capacidade `exercicios` · revisão: aprovado em 2026-12-11-r07 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-004.md`
+Requisito: [RF-SAU-EXERCICIO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-004--editar-e-excluir-exercício-personalizado) · capacidade `exercicios` · revisão: aprovado em 2026-12-26-r40 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-004.md`
 
 ## Specs por componente
 

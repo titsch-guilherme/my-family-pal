@@ -63,8 +63,8 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
       return { items, nextCursor: next < total ? encodePageToken({ offset: next, search }) : null };
     },
 
-    /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015, -019). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
-    getFood: async (q: FoodQuery): Promise<FoodDetail> => {
+    /** QRY-GetFood (RF-ALI-ALIMENTO-003, -004 C02, -010, -011, -013, -014, -015, -019). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
+    getFood: async (q: FoodQuery): Promise<FoodDetail & { readonly inFamily?: boolean }> => {
       await mayRead(views, q.actor, q.familyId);
       const [family, marked] = await Promise.all([
         views.getFamilyFood(q.familyId, q.foodId),
@@ -72,15 +72,17 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
       ]);
       const menuMeals = marked?.meals ?? [];
       if (family) return foodDetail(family, 'family', menuMeals, family);
-      const item = await base.get(q.foodId);
+      const [item, own] = await Promise.all([base.get(q.foodId), views.listFamilyFoods(q.familyId)]);
       if (!item) throw new NotFoundError('Food not found.', 'food-not-found');
-      return foodDetail(item, 'base', menuMeals, undefined, q.locale);
+      return { ...foodDetail(item, 'base', menuMeals, undefined, q.locale), inFamily: own.some((f) => f.fromBaseFoodId === item.foodId) };
     },
 
     /** QRY-LookupFoodByBarcode (RF-ALI-ALIMENTO-002, -008; RN-ALI-ALIMENTO-006): the family's catalog first, then the base. */
     lookupFoodByBarcode: async (q: BarcodeQuery): Promise<{ foodId: string | null; canCreate: boolean }> => {
       const me = await memberOf(views, q.actor, q.familyId);
-      const family = (await views.listFamilyFoods(q.familyId)).find((f) => f.barcode === q.barcode);
+      // 12 digits (UPC-A) and 13 with a zero in front (EAN-13) are the same code: readers give one or the other.
+      const code = q.barcode.padStart(14, '0');
+      const family = (await views.listFamilyFoods(q.familyId)).find((f) => f.barcode?.padStart(14, '0') === code);
       if (family) return { foodId: family.foodId, canCreate: false };
       const item = await base.byBarcode(q.barcode);
       if (item) return { foodId: item.foodId, canCreate: false };

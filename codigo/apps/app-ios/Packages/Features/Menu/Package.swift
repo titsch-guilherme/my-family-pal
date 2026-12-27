@@ -14,6 +14,8 @@ let package = Package(
         .package(path: "../../Core"),
         // Só nos testes: capturas de tela nativas da auditoria de desenvolvimento (ADR-0044)
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
+        // Só nos testes: a tela montada com o modelo e os adaptadores simulados, lida e tocada (camada mockado, DEC-291)
+        .package(url: "https://github.com/nalexn/ViewInspector", exact: "0.10.5"),
     ],
     targets: [
         .target(
@@ -24,6 +26,7 @@ let package = Package(
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
                 .product(name: "MFPNetworking", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
             ]
         ),
         .target(
@@ -31,11 +34,12 @@ let package = Package(
             dependencies: [
                 "MFPFeatureMenu",
                 .product(name: "MFPCommon", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
             ]
         ),
         .testTarget(
             name: "MFPFeatureMenuTests",
-            dependencies: ["MFPFeatureMenu", "MFPFeatureMenuFakes", .product(name: "MFPTesting", package: "Core"), .product(name: "SnapshotTesting", package: "swift-snapshot-testing")]
+            dependencies: ["MFPFeatureMenu", "MFPFeatureMenuFakes", .product(name: "MFPTesting", package: "Core"), .product(name: "SnapshotTesting", package: "swift-snapshot-testing"), .product(name: "ViewInspector", package: "ViewInspector")]
         ),
     ],
     swiftLanguageModes: [.v6]

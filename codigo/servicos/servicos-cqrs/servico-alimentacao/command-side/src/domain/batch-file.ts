@@ -60,8 +60,8 @@ const listOf = (text: string): string[] => text.split('|').map((item) => item.tr
 /** `serving=30 | custom=170=Pote`: kind, grams or milliliters, and the name when it has one. */
 const measuresOf = (text: string, number: Read) =>
   listOf(text).map((item) => {
-    const [kind = '', amount = '', ...name] = item.split('=').map((part) => part.trim());
-    return { kind, baseAmount: number(amount), ...(name.length > 0 ? { name: name.join('=') } : {}) };
+    const [kind = '', amount = '', ...name] = item.split('=');
+    return { kind: kind.trim(), baseAmount: number(amount.trim()), ...(name.length > 0 ? { name: name.join('=').trim() } : {}) };
   });
 
 const pick = (row: Row, columns: ReadonlyArray<string>, read: Read = (text) => text): Record<string, unknown> =>

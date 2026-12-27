@@ -7,6 +7,8 @@ export interface EventMetadata {
   readonly traceparent: string;
   readonly causationId: string;
   readonly actorType: 'user' | 'assistant' | 'admin' | 'system';
+  /** Account of the person who did it, or for whom the assistant did. */
+  readonly actorId?: string | undefined;
 }
 
 /** A record of the write model: one aggregate (`FAMILY#<familyId>` / `<KIND>#<id>`) with its version. */
@@ -62,6 +64,11 @@ export interface WriteStore {
 /** Read-only reference data the operators keep (base food catalog, RN-ALI-ALIMENTO-001). */
 export interface BaseCatalog<T> {
   get(foodId: string): Promise<T | undefined>;
+}
+
+/** The recipes of the app (base recipe catalog, RN-ALI-RECEITA-011), read only like the foods. */
+export interface BaseRecipes<T> {
+  get(recipeId: string): Promise<T | undefined>;
 }
 
 /** A record changed between read and commit; the use case reads again and retries. */

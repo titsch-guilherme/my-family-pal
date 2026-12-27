@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-ACESSO-008-servico-backoffice
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-008
 componente: servico-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-backoffice]
-base: 8536ae3acdd2ad35
-atualizado: 2026-12-24
+base: 647e910ee56d897b
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-008 · servico-backoffice — Recuperar o acesso quando perde a passkey
@@ -24,9 +24,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r23 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
 **Pronta.**
 
@@ -42,13 +42,15 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Contrato | Papel neste componente | Schema | Catálogo |
 |---|---|---|---|
 | `CMD-AdminResetOperatorFactors` | trata no `command-side` (handler + agregado + outbox) | [AdminResetOperatorFactors.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `QRY-AdminListMyPasskeys` | responde no `query-side` (projeção) | [AdminListMyPasskeys.v1.json](../../../../codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `CMD-AdminRemoveMyPasskey` | trata no `command-side` (handler + agregado + outbox) | [AdminRemoveMyPasskey.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 
 ## 4. Regras de negócio
 
 | Regra | Texto |
 |---|---|
 | `RN-BKO-ACESSO-002` | **Fatores aceitos:** passkey com verificação do usuário (biometria ou PIN), que sozinha satisfaz o MFA, é a forma preferida; código de aplicativo autenticador (TOTP) é o método de reserva e é usado como segundo fator. Não há SMS, código por e-mail nem passkey sem verificação do usuário. Todo operador tem os dois métodos cadastrados. |
-| `RN-BKO-ACESSO-008` | **Recuperação:** com um dos dois métodos o operador troca o outro sozinho; sem nenhum, só um administrador da plataforma redefine (com motivo), o que gera um novo convite. Não existe recuperação por e-mail nem por senha. |
+| `RN-BKO-ACESSO-008` | **Recuperação:** com um dos dois métodos o operador troca o outro sozinho; sem nenhum, só um administrador da plataforma redefine (com motivo), o que gera um novo convite. Não existe recuperação por e-mail nem por senha. A passkey é trocada em Minha conta: a nova é cadastrada primeiro, e remover uma pede outra passkey usada nos últimos 5 minutos. A última nunca sai. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/regras-de-negocio/README.md).
 
@@ -61,9 +63,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Entrar com o método de reserva e trocar a passkey | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/rf-bko-acesso-008.test.ts` |
+| C01 Entrar com o método de reserva e trocar a passkey | cobre | Mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/rf-bko-acesso-008.test.ts` |
 | C02 Perdeu os dois métodos | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/rf-bko-acesso-008.test.ts` |
 | C03 Sem autoatendimento | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/rf-bko-acesso-008.test.ts` |
+| C04 A última passkey não sai | cobre | Mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/rf-bko-acesso-008.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-ACESSO-008] <título do cenário>`, para `grep -r RF-BKO-ACESSO-008 codigo/` achar todos.
 
@@ -80,12 +83,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-BKO-ACESSO-008` | `bf1fe926a6d6c9ac` |
+| Cenário | `A última passkey não sai` | `db47145dcb0140b9` |
 | Cenário | `Entrar com o método de reserva e trocar a passkey` | `7682f44e94f785ca` |
 | Cenário | `Perdeu os dois métodos` | `5a5b3dc9f35e4922` |
 | Cenário | `Sem autoatendimento` | `b30e6f4bdda858ea` |
 | RN | `RN-BKO-ACESSO-002` | `e3b80cfda8c9176a` |
-| RN | `RN-BKO-ACESSO-008` | `c6823c013ed9215f` |
+| RN | `RN-BKO-ACESSO-008` | `cc9491fda62a3126` |
+| Contrato | `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` | `d53fa7e39152a224` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json` | `c00b9e47613141e3` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` | `b94a64a45f6ebfc9` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +106,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-25 | base alterada; status em implementação → a atualizar | Cenário `A última passkey não sai` (novo); Contrato `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` (novo); Contrato `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` (novo); RN `RN-BKO-ACESSO-008` (c6823c01→cc9491fd) |
+| 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-25 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` (324fa473→d53fa7e3); Contrato `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` (6b0314d9→b94a64a4) |
+| 2026-12-25 | status a atualizar → implementada |  |

@@ -182,6 +182,18 @@ describe('RF-SAU-EXERCICIO-005 Histórico do exercício', () => {
     expect(summary.records).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'max_load', value: 16 })]));
   });
 
+  it('[RF-SAU-EXERCICIO-005] C01 Histórico: cada sessão diz o nome do treino quando foi feita; o treino livre não tem nome', async () => {
+    const h = await makeHarness();
+    const [first, last] = ['2026-12-06T10:00:00Z', '2026-12-08T10:00:00Z'] as const;
+    await h.save(
+      workout('W1', 'guilherme', 'Costas', [{ exerciseId: 'dumbbell-pullover' }]),
+      session('S-FREE', 'guilherme', last, [sessionExercise('dumbbell-pullover', sets(last, [16, 12]))]),
+      session('S-NAMED', 'guilherme', first, [sessionExercise('dumbbell-pullover', sets(first, [14, 12]))], { workoutId: 'W1', workoutName: 'Puxar 1' }),
+    );
+    const history = await h.ok<{ items: Array<{ sessionId: string; workoutName: string | null }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover' });
+    expect(history.items.map((i) => [i.sessionId, i.workoutName])).toEqual([['S-FREE', null], ['S-NAMED', 'Puxar 1']]);
+  });
+
   it('[RF-SAU-EXERCICIO-005] C02 Durante a execução', async () => {
     const h = await makeHarness();
     await sixSessions(h);
@@ -224,6 +236,18 @@ describe('RF-SAU-EXERCICIO-006 Recordes pessoais', () => {
     expect(byKind.max_estimated_1rm).toMatchObject({ value: 72, sessionId: 'M3' }); // 60 × (1 + 6/30) = 72 > 70 (50 × 12)
     expect(byKind.max_reps).toMatchObject({ value: 12, sessionId: 'M2', unit: 'reps' });
     expect(byKind.max_session_volume).toMatchObject({ value: 1080, sessionId: 'M3' });
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C02 Lista de recordes: a marca da primeira sessão que ninguém passou (DIV-220)', async () => {
+    const h = await makeHarness();
+    await h.save(
+      session('M1', 'marina', '2026-12-01T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-01T10:00:00.000Z', [60, 12]))]),
+      session('M2', 'marina', '2026-12-08T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-08T10:00:00.000Z', [62.5, 12]))]),
+    );
+    const { items } = await h.ok<{ items: Array<{ kind: string; value: number; sessionId: string }> }>(PEOPLE.marina, 'ListPersonalRecords', { memberId: 'marina', exerciseId: 'back-squat' });
+    const byKind = Object.fromEntries(items.map((r) => [r.kind, r]));
+    expect(byKind.max_reps).toMatchObject({ value: 12, sessionId: 'M1' });
+    expect(byKind.max_load).toMatchObject({ value: 62.5, sessionId: 'M2' });
   });
 
   it('[RF-SAU-EXERCICIO-006] C03 Primeira vez não é recorde', async () => {

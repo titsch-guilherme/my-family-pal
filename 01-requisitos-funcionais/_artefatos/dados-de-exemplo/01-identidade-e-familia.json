@@ -3,6 +3,19 @@
   "contrato": "family",
   "data_de_referencia": "2026-12-08",
   "observacao": "Dados sintéticos do módulo 01, na forma dos contratos: a família de Guilherme vista por cada pessoa. Os membros, as datas e os convites são os dos dados simulados do web-app.",
+  "nomes_dos_cenarios": [
+    "my-family-pal.com/invite/",
+    "my-family-pal.com/invite/k7Q2xR…",
+    "k7Q2xR",
+    "zz81Qa",
+    "marina@example.test",
+    "Fraunces",
+    "Hilt",
+    "Ktor",
+    "Lucide",
+    "Apache-2.0",
+    "OFL-1.1"
+  ],
   "respostas": {
     "GetFamily": [
       {

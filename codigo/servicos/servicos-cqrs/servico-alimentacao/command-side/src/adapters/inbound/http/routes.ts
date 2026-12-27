@@ -2,6 +2,7 @@ import CopyDiaryMeal from '@mfp/contracts/nutrition/commands/CopyDiaryMeal.v1.js
 import DeleteDiaryEntry from '@mfp/contracts/nutrition/commands/DeleteDiaryEntry.v1.json' with { type: 'json' };
 import DeleteMemberMacroTargets from '@mfp/contracts/nutrition/commands/DeleteMemberMacroTargets.v1.json' with { type: 'json' };
 import LogFood from '@mfp/contracts/nutrition/commands/LogFood.v1.json' with { type: 'json' };
+import SetDailyFood from '@mfp/contracts/nutrition/commands/SetDailyFood.v1.json' with { type: 'json' };
 import SetDietaryRestrictions from '@mfp/contracts/nutrition/commands/SetDietaryRestrictions.v1.json' with { type: 'json' };
 import SetFavoriteItem from '@mfp/contracts/nutrition/commands/SetFavoriteItem.v1.json' with { type: 'json' };
 import SetMemberMacroTargets from '@mfp/contracts/nutrition/commands/SetMemberMacroTargets.v1.json' with { type: 'json' };
@@ -23,6 +24,7 @@ import GenerateWeeklyMenu from '@mfp/contracts/nutrition/commands/GenerateWeekly
 import UpdateMenuMeal from '@mfp/contracts/nutrition/commands/UpdateMenuMeal.v1.json' with { type: 'json' };
 import LogPlannedMeal from '@mfp/contracts/nutrition/commands/LogPlannedMeal.v1.json' with { type: 'json' };
 import CreateRecipe from '@mfp/contracts/nutrition/commands/CreateRecipe.v1.json' with { type: 'json' };
+import AddRecipeToFamily from '@mfp/contracts/nutrition/commands/AddRecipeToFamily.v1.json' with { type: 'json' };
 import DeleteRecipe from '@mfp/contracts/nutrition/commands/DeleteRecipe.v1.json' with { type: 'json' };
 import UpdateRecipe from '@mfp/contracts/nutrition/commands/UpdateRecipe.v1.json' with { type: 'json' };
 import UpdateFood from '@mfp/contracts/nutrition/commands/UpdateFood.v1.json' with { type: 'json' };
@@ -47,8 +49,8 @@ import type {
   UpdateFoodBody,
 } from '../../../application/food-commands.ts';
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
-import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
-import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
+import type { MemberCommands, MemberRef, SetDailyFoodBody, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
+import type { AddRecipeToFamilyBody, CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
 import type { DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
 import type {
   AddShoppingItemsBody,
@@ -103,7 +105,9 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<SetFavoriteItemBody>('SetFavoriteItem', SetFavoriteItem, handlers.setFavoriteItem);
   command<SetMemberMacroTargetsBody>('SetMemberMacroTargets', SetMemberMacroTargets, handlers.setMemberMacroTargets);
   command<MemberRef>('DeleteMemberMacroTargets', DeleteMemberMacroTargets, handlers.deleteMemberMacroTargets);
+  command<SetDailyFoodBody>('SetDailyFood', SetDailyFood, handlers.setDailyFood);
   command<CreateRecipeBody>('CreateRecipe', CreateRecipe, handlers.createRecipe);
+  command<AddRecipeToFamilyBody>('AddRecipeToFamily', AddRecipeToFamily, handlers.addRecipeToFamily);
   command<UpdateRecipeBody>('UpdateRecipe', UpdateRecipe, handlers.updateRecipe);
   command<RecipeRef>('DeleteRecipe', DeleteRecipe, handlers.deleteRecipe);
   command<GenerateWeeklyMenuBody>('GenerateWeeklyMenu', GenerateWeeklyMenu, handlers.generateWeeklyMenu);

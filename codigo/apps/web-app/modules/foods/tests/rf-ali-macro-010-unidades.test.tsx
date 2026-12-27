@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Body weight of the Meta nutricional in the unit of the preferences (RN-IDF-MEMBRO-018 and -019, DIV-336): typed and
 // shown in lb for whoever uses lb; the health area keeps kg.
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 import { click, renderFoods } from './harness.tsx';
@@ -45,6 +45,14 @@ describe('RF-ALI-MACRO-010 e RF-ALI-MACRO-012 com o peso em lb (RN-IDF-MEMBRO-01
     await renderFoods('/diary/targets/suggest', { state: marina() });
     await screen.findByRole('radio', { name: /^Perder peso/ });
     expect(screen.getByLabelText(/^Peso alvo \(kg\)/)).toBeTruthy();
+  });
+
+  it('[RF-ALI-MACRO-010] a preferência que chega com a tela aberta limpa o peso digitado em kg', async () => {
+    await renderFoods('/diary/targets/suggest', { state: marina() });
+    await screen.findByRole('radio', { name: /^Perder peso/ });
+    type(/^Peso alvo/, '68');
+    await act(() => useUnits());
+    expect((screen.getByLabelText(/^Peso alvo \(lb\)/) as HTMLInputElement).value).toBe('');
   });
 
   it('[RF-ALI-MACRO-012] Aviso de peso mudou em lb', async () => {

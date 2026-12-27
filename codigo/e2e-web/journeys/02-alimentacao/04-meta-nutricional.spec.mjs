@@ -5,15 +5,15 @@
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-ALI-MACRO-001   · C01 Meta completa; C02 Meta parcial; C03 Valor inválido
-//   RF-ALI-MACRO-003   · C01 Ver a própria meta
+//   RF-ALI-MACRO-003   · C01 Ver a própria meta; C02 Sem meta
 //   RF-ALI-MACRO-008   · C01 Histórico
-//   RF-ALI-MACRO-009   · C03 Mudar só as calorias; C04 Trocar de modo
+//   RF-ALI-MACRO-009   · C01 Meta por calorias; C02 Soma diferente de 100%; C03 Mudar só as calorias; C04 Trocar de modo
 //   RF-ALI-MACRO-011   · C01 Restaurar
 //   RF-ALI-DIARIO-001  · C01 Dia com registros e meta completa; C02 Acima da meta
 //   RF-ALI-DIARIO-013  · C01 Faixa no jantar
 //   RF-ALI-DIARIO-014  · C01 Resumo com meta; C02 Ajustar a meta pelo resumo
-// Out of this list: the 105% of a split that does not add up (DIV-200), the text without a target (DIV-201), the kcal
-// of each macro (DIV-202), the menu after removing the target and the color of "Acima" (no journey checks them yet).
+// Out of this list: the menu
+// after removing the target and the color of "Acima" (no journey checks them yet).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -21,6 +21,8 @@ const main = (page) => page.getByRole('main');
 const summary = (page) => page.getByRole('region', { name: 'Resumo do dia' });
 const target = (page) => page.getByRole('region', { name: 'Meta diária' });
 const macro = (region, term) => region.getByRole('term').filter({ hasText: new RegExp(`^${term}$`) }).locator('xpath=following-sibling::*').last();
+
+const share = (region, term) => region.getByRole('term').filter({ hasText: new RegExp(`^${term}$`) }).locator('xpath=following-sibling::*').first();
 
 const openDiary = async (page) => {
   await nav(page).getByRole('link', { name: 'Diário' }).click();
@@ -43,7 +45,7 @@ const quickCalories = async (page, meal, { description, kcal, carbs, protein, fa
 };
 
 test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional', async ({ page, env, accounts }) => {
-  await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre a meta pelo diário', async () => {
+  await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre a meta pelo diário; sem meta, a tela explica para que ela serve (MACRO-003 C02)', async () => {
     const account = await accounts.create('Marina Teste');
     await openSignIn(page, env);
     await signInWithPassword(page, account);
@@ -57,6 +59,7 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await summary(page).getByRole('link', { name: 'Definir meta' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Meta nutricional' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Você ainda não tem meta' })).toBeVisible();
+    await expect(main(page)).toContainText('Com uma meta, o diário mostra quanto falta e o cardápio calcula as suas porções.');
     await main(page).getByRole('link', { name: 'Definir em gramas' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Alterar meta' })).toBeVisible();
   });
@@ -86,14 +89,16 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(target(page)).toContainText(/Última alteração: .+ · você/);
   });
 
-  await test.step('calorias e %: soma diferente de 100% trava o Salvar; 2.000 kcal em 50/20/30 vira 250/100/67 g', async () => {
+  await test.step('calorias e %: soma diferente de 100% trava o Salvar; 2.000 kcal em 50/20/30 vira 250/100/67 g (MACRO-009 C02 e C01)', async () => {
     await main(page).getByRole('link', { name: 'Alterar a meta' }).click();
     await page.getByRole('radio', { name: 'Calorias e %' }).check();
     await page.getByLabel('Calorias por dia').fill('2000');
     await page.getByRole('textbox', { name: 'Carboidrato', exact: true }).fill('50');
     await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('25');
     await page.getByRole('textbox', { name: 'Gordura', exact: true }).fill('30');
-    // No ring or total shows the 105% (DIV-200): MACRO-009 C02 stays out.
+    // The ring stays with the sum in its center and in its name (MACRO-009 C02).
+    await expect(main(page).getByRole('img', { name: '105%. Carboidrato 50%, proteína 25%, gordura 30% das calorias' })).toBeVisible();
+    await expect(main(page).getByText('105%', { exact: true })).toBeVisible();
     await expect(main(page)).toContainText('Ajuste para somar 100%');
     await expect(page.getByRole('button', { name: 'Salvar' })).toBeDisabled();
     await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('20');
@@ -104,7 +109,8 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(macro(target(page), 'Proteína')).toHaveText('100 g');
     await expect(macro(target(page), 'Gordura')).toHaveText('67 g');
     await expect(target(page).getByRole('img', { name: 'Carboidrato 50%, proteína 20%, gordura 30% das calorias' })).toBeVisible();
-    // The kcal of each macro are not shown (DIV-202): MACRO-009 C01 stays out.
+    // Each macro reads its share and its grams (MACRO-009 C01).
+    for (const [term, part] of [['Carboidrato', '50%'], ['Proteína', '20%'], ['Gordura', '30%']]) await expect(share(target(page), term)).toHaveText(part);
   });
 
   await test.step('mudar só as calorias mantém 50/20/30; voltar a Gramas mostra os gramas atuais (MACRO-009 C03 e C04)', async () => {
@@ -145,7 +151,8 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(versions).toHaveCount(3);
     await expect(versions.nth(0)).toHaveText(/1\.800 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
     await expect(versions.nth(1)).toHaveText(/2\.000 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
-    await expect(versions.nth(2)).toHaveText(/2\.470 kcal · 49\/26\/25\s*\d+ (de )?\S+ · você$/);
+    // The first target was typed in grams, so it reads as it was created.
+    await expect(versions.nth(2)).toHaveText(/^Meta criada: 300 g C · 160 g P · 70 g G\s*\d+ (de )?\S+ · você$/);
     await page.goBack();
   });
 

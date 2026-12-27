@@ -25,6 +25,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
@@ -266,6 +267,9 @@ fun MfpDateField(
     today: LocalDate? = null,
     todayLabel: String? = null,
     yesterdayLabel: String? = null,
+    /** First and last day the calendar takes; the others show disabled. */
+    min: LocalDate? = null,
+    max: LocalDate? = null,
 ) {
     val c = MfpTheme.colors
     var open by remember { mutableStateOf(false) }
@@ -319,7 +323,7 @@ fun MfpDateField(
         }
     }
     if (open) {
-        val state = rememberDatePickerState(initialSelectedDateMillis = value?.atStartOfDay(ZoneOffset.UTC)?.toInstant()?.toEpochMilli())
+        val state = rememberDatePickerState(initialSelectedDateMillis = value?.atStartOfDay(ZoneOffset.UTC)?.toInstant()?.toEpochMilli(), selectableDates = remember(min, max) { DaysBetween(min, max) })
         DatePickerDialog(
             onDismissRequest = { open = false },
             confirmButton = {
@@ -331,6 +335,17 @@ fun MfpDateField(
             dismissButton = { TextButton(onClick = { open = false }) { Text(dismissLabel, color = c.textPrimary) } },
         ) { DatePicker(state) }
     }
+}
+
+/** The days of the calendar from [min] to [max], both included; an open end has no limit. */
+@OptIn(ExperimentalMaterial3Api::class)
+private class DaysBetween(private val min: LocalDate?, private val max: LocalDate?) : SelectableDates {
+    override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+        val day = Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneOffset.UTC).toLocalDate()
+        return (min == null || day >= min) && (max == null || day <= max)
+    }
+
+    override fun isSelectableYear(year: Int): Boolean = (min == null || year >= min.year) && (max == null || year <= max.year)
 }
 
 /** The DatePicker field's date: the language's short date with the abbreviated month, no period ("8 dez 2026", "Dec 8, 2026"). */

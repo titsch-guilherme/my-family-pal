@@ -44,18 +44,31 @@ public func mfpSkeletonWait(_ delay: Duration = mfpSkeletonDelay) async -> Bool 
     return !Task.isCancelled
 }
 
-/// One shape of the skeleton.
+extension EnvironmentValues {
+    /// The captures of a loading state: the skeleton is already there, without the wait, and stands still.
+    @Entry public var mfpSkeletonPinned = false
+}
+
+/// One shape of the skeleton; `height`, `radius`, `width` (points) and `fraction` (of the space) replace the component's own
+/// when the real content has another size.
 public struct MfpSkeletonShapeView: View {
     let shape: MfpSkeletonShape
-    public init(_ shape: MfpSkeletonShape) { self.shape = shape }
+    let height: CGFloat?
+    let radius: CGFloat?
+    let width: CGFloat?
+    let fraction: CGFloat?
+    public init(_ shape: MfpSkeletonShape, height: CGFloat? = nil, radius: CGFloat? = nil, width: CGFloat? = nil, fraction: CGFloat? = nil) {
+        self.shape = shape; self.height = height; self.radius = radius; self.width = width; self.fraction = fraction
+    }
 
     public var body: some View {
         let s = shape.size
-        let bar = RoundedRectangle(cornerRadius: s.radius).fill(MfpColor.bgSubtle).frame(height: s.height)
-        if let fixed = s.fixed {
+        let height = height ?? s.height
+        let bar = RoundedRectangle(cornerRadius: radius ?? s.radius).fill(MfpColor.bgSubtle).frame(height: height)
+        if let fixed = width ?? (fraction == nil ? s.fixed : nil) {
             bar.frame(width: fixed)
         } else {
-            GeometryReader { geo in bar.frame(width: geo.size.width * (s.width ?? 1)) }.frame(height: s.height)
+            GeometryReader { geo in bar.frame(width: geo.size.width * (fraction ?? s.width ?? 1)) }.frame(height: height)
         }
     }
 }
@@ -91,12 +104,13 @@ public struct MfpSkeleton<Content: View>: View {
     let content: Content
     let forcedMotion: MfpSkeletonMotion?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.mfpSkeletonPinned) private var pinned
 
     public init(label: String, motion: MfpSkeletonMotion? = nil, @ViewBuilder content: () -> Content) {
         self.label = label; self.forcedMotion = motion; self.content = content()
     }
 
-    public var motion: MfpSkeletonMotion { forcedMotion ?? .of(reduceMotion: reduceMotion) }
+    public var motion: MfpSkeletonMotion { forcedMotion ?? .of(reduceMotion: reduceMotion || pinned) }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s3) { content }
@@ -110,26 +124,66 @@ public struct MfpSkeleton<Content: View>: View {
     }
 }
 
-/// A list of `rows` items: avatar, name, detail and a chip, as the lists of Família, Objetivos and Treinos.
+/// A list of `rows` items: avatar, name, detail and a chip, as the lists of Família, Objetivos and Treinos; without the
+/// avatar (`leading`) or the chip when the real rows have none.
 public struct MfpSkeletonList: View {
     let label: String
     let rows: Int
+    let leading: Bool
+    let chip: Bool
     let motion: MfpSkeletonMotion?
 
-    public init(label: String, rows: Int = 5, motion: MfpSkeletonMotion? = nil) { self.label = label; self.rows = rows; self.motion = motion }
+    public init(label: String, rows: Int = 5, leading: Bool = true, chip: Bool = true, motion: MfpSkeletonMotion? = nil) {
+        self.label = label; self.rows = rows; self.leading = leading; self.chip = chip; self.motion = motion
+    }
 
     public var body: some View {
         MfpSkeleton(label: label, motion: motion) {
             ForEach(0..<rows, id: \.self) { _ in
                 HStack(spacing: MfpSpace.s3) {
-                    MfpSkeletonShapeView(.circle)
+                    if leading { MfpSkeletonShapeView(.circle) }
                     VStack(alignment: .leading, spacing: MfpSpace.s2) {
                         MfpSkeletonShapeView(.text)
                         MfpSkeletonShapeView(.textSmall)
                     }
-                    MfpSkeletonShapeView(.chip)
+                    if chip { MfpSkeletonShapeView(.chip) }
                 }
                 .padding(.vertical, MfpSpace.s2)
+            }
+        }
+    }
+}
+
+/// A card of the screen (a recipe, a meal): its title and two lines, on the card's own surface.
+public struct MfpSkeletonCard: View {
+    public init() {}
+    public var body: some View {
+        MfpCard {
+            MfpSkeletonShapeView(.title)
+            MfpSkeletonShapeView(.text)
+            MfpSkeletonShapeView(.textSmall)
+        }
+    }
+}
+
+/// The detail of one item: the panel at the top (nutrition, summary), the title and its lines.
+public struct MfpSkeletonDetail: View {
+    let label: String
+    let rows: Int
+    let motion: MfpSkeletonMotion?
+
+    public init(label: String, rows: Int = 4, motion: MfpSkeletonMotion? = nil) { self.label = label; self.rows = rows; self.motion = motion }
+
+    public var body: some View {
+        MfpSkeleton(label: label, motion: motion) {
+            MfpSkeletonShapeView(.block, height: 180)
+            MfpSkeletonShapeView(.title)
+            ForEach(0..<rows, id: \.self) { _ in
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    MfpSkeletonShapeView(.text)
+                    MfpSkeletonShapeView(.textSmall)
+                }
+                .frame(minHeight: 48)
             }
         }
     }
@@ -142,6 +196,7 @@ public struct MfpFirstLoad<Skeleton: View>: View {
     let delay: Duration
     let skeleton: Skeleton
     @State private var shown: Bool
+    @Environment(\.mfpSkeletonPinned) private var pinned
 
     public init(loading: Bool = true, delay: Duration = mfpSkeletonDelay, @ViewBuilder skeleton: () -> Skeleton) {
         self.loading = loading; self.delay = delay; self.skeleton = skeleton()
@@ -150,7 +205,7 @@ public struct MfpFirstLoad<Skeleton: View>: View {
 
     public var body: some View {
         Group {
-            if loading && shown { skeleton } else { Color.clear.frame(height: 1).accessibilityHidden(true) }
+            if loading && (shown || pinned) { skeleton } else { Color.clear.frame(height: 1).accessibilityHidden(true) }
         }
         .task(id: loading) {
             guard loading else { shown = false; return }

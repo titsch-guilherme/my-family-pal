@@ -70,7 +70,7 @@ DEFS = {
 }
 DEFS["baseFood"]["properties"]["origin"] = DEFS["baseOrigin"]
 DEFS["baseFoodChanges"]["minProperties"] = 1
-# Names of the loaded sources go past the 80 characters of a family food; an operator's correction keeps the 80.
+# Names of the loaded sources go past the 80 characters of a family food; a new name an operator gives keeps the 80.
 DEFS["baseFood"]["properties"]["name"] = {"type": "string", "minLength": 1, "maxLength": 200}
 # Measures of the loaded sources: names up to 60 characters and a whole turkey of 5.7 kg. A family's own measure keeps 40 and 5,000.
 _BASE_MEASURES = json.loads(json.dumps(_FOOD_FIELDS["measures"]))
@@ -81,6 +81,10 @@ for _def in ("baseFood", "baseFoodChanges"):
 # `null` takes the brand or the barcode off the item.
 for _field in ("brand", "barcode"):
     DEFS["baseFoodChanges"]["properties"][_field] = {"oneOf": [_FOOD_FIELDS[_field], {"type": "null"}]}
+# A suggestion makes a new item: its name is a new one.
+DEFS["suggestionEdits"] = json.loads(json.dumps(DEFS["baseFoodChanges"]))
+# A line of a batch brings back the name the export wrote, whatever its size: the 80 are checked when the name changes.
+DEFS["baseFoodChanges"]["properties"]["name"] = dict(_FOOD_FIELDS["name"], maxLength=200, description="Nome novo: 1 a 80 caracteres, sem espaços nas pontas. O nome que o item já tem é aceito como está, até 200.")
 DEFS["batchLine"] = _o({"op": {"type": "string", "enum": ["create", "update", "deactivate", "reactivate", "verify"]},
                         "baseFoodId": _ID, "barcode": DEFS["barcode"], "origin": DEFS["baseOrigin"], "fields": DEFS["baseFoodChanges"]}, ["op"])
 DEFS["capException"] = _o({"familyId": _ID, "familyName": {"type": "string", "maxLength": 120}, "monthlyCapUsd": DEFS["usd"],
@@ -152,7 +156,7 @@ op(kind="Q", svc="family", name="AdminGetUser", desc="Ficha do usuário: conta, 
               "block": nullable(obj({"since": DT, "by": s(120), "reasonCategory": d("reasonCategory")})), "locale": s(20), "unitSystem": enum("metric", "imperial"),
               "family": nullable(obj({"familyId": ID, "name": s(120), "role": enum("admin", "member", "dependent"), "joinedAt": DT})),
               "sessions": arr(obj({"device": enum("android", "ios", "web"), "lastUsedAt": DT}), 50),
-              "openPrivacyRequests": arr(d("privacyRequest"), 20)}, ["userId", "name", "email", "loginProviders", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
+              "openPrivacyRequests": arr(obj({**d("privacyRequest")["properties"], "exportId": ID}, ["number", "receivedAt", "exportId"]), 20)}, ["userId", "name", "email", "loginProviders", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
    rfs=["RF-BKO-VISAO-002", "RF-BKO-API-002"])
 op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estado, membros (tipo, papel, situação, conta vinculada, responsáveis) e convites pendentes, sem o link.",
    roles=R_SAL, reason=True, cls="read", tool="get_family",
@@ -164,7 +168,7 @@ op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estad
 op(kind="Q", svc="family", name="AdminGetFamilyTimeline", desc="Linha do tempo da família e das contas: eventos dos três serviços e ações da equipe, do mais recente, sem valores sensíveis; últimos 12 meses.",
    roles=R_SAL, reason=True, cls="read", tool="get_family_timeline",
    params=obj({"familyId": ID, "userId": ID, "types": arr(enum("account", "family", "nutrition", "health", "team"), 5), "cursor": d("cursor")}, []),
-   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID)}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID), "subjectName": {**nullable(s(120)), "description": "Nome do membro de `subjectMemberId`, enquanto ele está na família."}, "reason": nullable(d("reason"))}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-VISAO-006"], extra_desc="`familyId` ou `userId` (um dos dois).")
 op(kind="C", svc="family", name="AdminRevealSensitiveData", desc="Revela por 30 minutos, para o operador, os dados sensíveis de um membro (saúde ou dependente), em todos os canais.",
    roles=R_SA, reason=True, cls="reversible", tool="reveal_sensitive_data",
@@ -183,7 +187,7 @@ op(kind="C", svc="family", name="AdminEndUserSessions", desc="Encerra todas as s
 op(kind="C", svc="family", name="AdminExportUserData", desc="Pedido do titular: gera o arquivo legível por máquina com os dados do usuário em todos os serviços, disponível por 7 dias só para quem o gerou.", roles=R_A, reason=True, cls="no-undo", tool="export_user_data",
    body=obj({"userId": ID, "privacyRequest": d("privacyRequest")}), result=obj({"exportId": ID, "status": enum("preparing")}), events=["EVT-UserDataExportRequested"], rfs=["RF-BKO-ACAO-007", "RF-BKO-API-006"])
 op(kind="Q", svc="family", name="AdminGetUserDataExport", desc="Estado da exportação e o link de download (só para quem a gerou, por 7 dias).", roles=R_A, reason=True, cls="read", tool="get_user_data_export",
-   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "agent"), "status": enum("pending", "ready", "failed")}), 4), "download": nullable(d("download"))}),
+   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "planner", "agent"), "status": enum("pending", "ready", "failed")}), 5), "download": nullable(d("download"))}),
    rfs=["RF-BKO-ACAO-007", "RF-BKO-MCP-006"])
 op(kind="C", svc="family", name="AdminRevokeInvite", desc="Cancela um convite pendente (o link deixa de valer).", roles=R_SA, reason=True, cls="reversible", tool="cancel_invite", mirrors="CMD-RevokeInvite",
    rfs=["RF-BKO-ACAO-004", "RF-BKO-API-006"])
@@ -292,7 +296,7 @@ op(kind="Q", svc="nutrition", name="AdminListFoodSuggestions", desc="Fila de pro
    result=obj({"items": arr(obj({"suggestionId": ID, "barcode": nullable(d("barcode")), "name": s(120), "brand": nullable(s(80)), "energyKcalPer100": {"type": "number", "minimum": 0}, "proteinGPer100": {"type": "number", "minimum": 0}, "carbsGPer100": {"type": "number", "minimum": 0}, "fatGPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "familiesCount": {"type": "integer", "minimum": 1}, "firstSeenAt": DT, "possibleDuplicateOf": nullable(ID)}, ["suggestionId", "name", "state", "familiesCount", "firstSeenAt", "possibleDuplicateOf"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-CATBASE-006"])
 op(kind="C", svc="nutrition", name="AdminReviewFoodSuggestions", desc="Aprova (cria item `sugestao-revisada`), rejeita (com motivo) ou junta com um item existente uma ou várias sugestões; várias de uma vez viram um lote.", roles=R_CA, reason=True, cls="no-undo", tool="review_food_suggestions",
-   body=obj({"decisions": arr(obj({"suggestionId": ID, "decision": enum("approve", "reject", "duplicate"), "duplicateOf": ID, "edits": d("baseFoodChanges")}, ["suggestionId", "decision"]), 1000, 1)}),
+   body=obj({"decisions": arr(obj({"suggestionId": ID, "decision": enum("approve", "reject", "duplicate"), "duplicateOf": ID, "edits": d("suggestionEdits")}, ["suggestionId", "decision"]), 1000, 1)}),
    result=obj({"approved": INT0, "rejected": INT0, "merged": INT0, "batchId": nullable(ID)}), events=["EVT-BaseFoodChanged"], rfs=["RF-BKO-CATBASE-006"])
 op(kind="E", svc="nutrition", name="BaseFoodChanged", desc="Item do catálogo base criado, corrigido, desativado, reativado ou verificado (nova versão); receitas que usam o item recalculam.", data=obj({"baseFoodId": ID, "version": {"type": "integer", "minimum": 1}, "change": enum("created", "updated", "deactivated", "reactivated", "verified"), "batchId": nullable(ID)}), rfs=["RF-BKO-CATBASE-005"])
 op(kind="E", svc="nutrition", name="CatalogBatchApplied", desc="Lote do catálogo base terminou de aplicar (inclui o lote inverso do desfazer).", data=obj({"batchId": ID, "kind": enum("change", "undo", "suggestions"), "applied": INT0, "skipped": INT0}), rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-007"])
@@ -309,8 +313,9 @@ op(kind="C", svc="agent", name="AdminSetAssistantMonthlyCap", desc="Altera o tet
    body=obj({"monthlyCapUsd": d("usd")}), result=obj({"previous": d("usd"), "current": d("usd"), "familiesOverCap": INT0}),
    preview_counts={"familiesLosing": "Famílias que ficam sem o assistente agora.", "familiesReturning": "Famílias que voltam a ter o assistente agora.",
                    "estimatedCostBeforeUsd": "Estimativa do custo do mês com o teto de hoje, em dólares inteiros.", "estimatedCostAfterUsd": "A mesma estimativa com o teto novo."}, events=[], rfs=["RF-BKO-USOIA-002"])
+LABEL = {"type": "string", "minLength": 1, "maxLength": 120, "description": "Nome que as listas do painel e a trilha mostram. Sem ele, mostram o id."}
 op(kind="C", svc="agent", name="AdminSetFamilyAssistantCapException", desc="Define ou troca a exceção de teto de uma família (valor, data final opcional); uma por família.", roles=R_A, reason=True, cls="config", tool="set_family_assistant_cap_exception",
-   body=obj({"familyId": ID, "monthlyCapUsd": d("usd"), "until": DATE}, ["familyId", "monthlyCapUsd"]), result=obj({"exception": d("capException")}), events=[], rfs=["RF-BKO-USOIA-003"])
+   body=obj({"familyId": ID, "familyName": LABEL, "monthlyCapUsd": d("usd"), "until": DATE}, ["familyId", "monthlyCapUsd"]), result=obj({"exception": d("capException")}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminRemoveFamilyAssistantCapException", desc="Remove a exceção de teto de uma família; passa a valer o teto padrão.", roles=R_A, reason=True, cls="reversible", tool="remove_family_assistant_cap_exception",
    body=obj({"familyId": ID}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminSetAssistantRequestLimits", desc="Altera os limites por pedido do agente (ADR-0063 §7); campos omitidos ficam como estão.", roles=R_A, reason=True, cls="config", tool="set_assistant_request_limits",
@@ -336,15 +341,17 @@ PAUSE = obj({"scope": enum("user", "family"), "userId": nullable(ID), "userName"
 ALERT = obj({"kind": enum("service-refusals", "executor-blocks", "third-party-content", "limited-requests", "early-monthly-cap"), "userId": nullable(ID), "userName": nullable(s(120)), "familyId": ID, "familyName": s(120),
              "detectedAt": DT, "counts": obj({"serviceRefusals": INT0, "executorBlocks": INT0, "limitedRequests": INT0})},
             ["kind", "userId", "userName", "familyId", "familyName", "detectedAt", "counts"])
+# What raises each alert (ADR-0072 §4). For `early-monthly-cap`, the threshold is the day of the month.
+ALERT_RULE = obj({"kind": enum("service-refusals", "executor-blocks", "third-party-content", "limited-requests", "early-monthly-cap"), "threshold": {"type": "integer", "minimum": 1}, "window": enum("ten-minutes", "day", "month")})
 OVERRIDE = obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "level": CONF_LEVEL, "until": nullable(DATE), "setBy": s(120), "setAt": DT,
                 "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "cards30d": INT0},
                ["tool", "contractLevel", "level", "until", "setBy", "setAt"])
 op(kind="Q", svc="agent", name="AdminListAssistantControls", desc="Pausas do assistente, alertas de segurança (só contagens, SIN-IA-17) e confirmações a mais em vigor (ADR-0072), com a proporção de cartões confirmados em 30 dias por ferramenta (SIN-IA-03).", roles=R_SAL, reason=False, cls="read", tool="list_assistant_controls",
    params=obj({"familyId": ID, "cursor": d("cursor")}, []),
-   result=obj({"pauses": arr(PAUSE, 100), "alerts": arr(ALERT, 100), "confirmationOverrides": arr(OVERRIDE, 100), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 100), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"pauses": arr(PAUSE, 100), "alerts": arr(ALERT, 100), "alertRules": arr(ALERT_RULE, 10), "confirmationOverrides": arr(OVERRIDE, 100), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-USOIA-007", "RF-BKO-USOIA-008"])
 op(kind="C", svc="agent", name="AdminSuspendAssistant", desc="Pausa o assistente de uma pessoa ou de uma família inteira, com motivo e data final opcional; vale em até 1 minuto (ADR-0072 §2).", roles=R_A, reason=True, cls="config", tool="suspend_assistant",
-   body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])
+   body=obj({"scope": enum("user", "family"), "familyId": ID, "familyName": LABEL, "userId": ID, "userName": LABEL, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])
 op(kind="C", svc="agent", name="AdminResumeAssistant", desc="Retira a pausa do assistente de uma pessoa ou família antes do prazo.", roles=R_A, reason=True, cls="config", tool="resume_assistant",
    body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID}, ["scope", "familyId"]), events=[], rfs=["RF-BKO-USOIA-007"])
 op(kind="C", svc="agent", name="AdminSetToolConfirmationOverride", desc="Exige confirmação a mais numa ferramenta do assistente, só acima do nível do contrato (ADR-0072 §3); valor menor é recusado.", roles=R_A, reason=True, cls="config", tool="set_tool_confirmation_override",
@@ -374,12 +381,18 @@ op(kind="Q", svc="backoffice", name="AdminGetActionRequest", desc="A ação que 
    params=obj({"requestId": s(128)}), result=obj({"requestId": s(128), "client": s(80), "operation": s(80), "target": obj({"label": s(120)}), "effect": s(500), "reason": nullable(d("reason")), "approved": BOOL, "expiresAt": DT}), rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
 op(kind="C", svc="backoffice", name="AdminApproveActionRequest", desc="Aprova com a passkey uma ação pedida por um cliente MCP. Vale só para aquele pedido, uma vez, até ele vencer; quem executa é o cliente, ao confirmar de novo.", roles=R_ALL, reason=False, cls="config", web_only=True,
    body=obj({"requestId": s(128)}), result=obj({"client": s(80), "expiresAt": DT}), events=[], rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
-CLIENT = obj({"connectionId": ID, "operatorId": ID, "operatorName": s(120), "client": s(80), "kind": enum("frontend", "api", "mcp"), "device": nullable(s(120)), "connectedAt": DT, "lastUsedAt": nullable(DT)}, ["connectionId", "operatorId", "operatorName", "client", "kind", "connectedAt", "lastUsedAt"])
+CLIENT = obj({"connectionId": ID, "operatorId": ID, "operatorName": s(120), "client": s(80), "kind": enum("frontend", "api", "mcp"), "device": nullable(s(120)), "connectedAt": DT, "lastUsedAt": nullable(DT), "current": BOOL}, ["connectionId", "operatorId", "operatorName", "client", "kind", "connectedAt", "lastUsedAt", "current"])
 op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões de clientes (frontend, scripts, clientes MCP): do próprio operador; de todos, para o administrador da plataforma.", roles=R_ALL, reason=False, cls="read", tool="list_connected_clients",
    params=obj({"operatorId": ID, "cursor": d("cursor")}, []), result=obj({"items": arr(CLIENT, 100), "registeredClients": arr(obj({"client": s(80), "kind": enum("api", "mcp"), "redirect": nullable(s(200))}), 20), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-MCP-007"])
 op(kind="C", svc="backoffice", name="AdminRevokeConnectedClient", desc="Revoga uma conexão de cliente (os próprios; de qualquer operador, para o administrador da plataforma).", roles=R_ALL, reason=False, cls="no-undo", tool="revoke_connected_client",
    body=obj({"connectionId": ID}), events=[], rfs=["RF-BKO-MCP-007"])
+# Dashboard only: Cognito tells and deletes the passkeys only with the operator's own token of the web client.
+PASSKEY = obj({"passkeyId": s(1400), "name": s(120), "createdAt": DT})
+op(kind="Q", svc="backoffice", name="AdminListMyPasskeys", desc="As passkeys do próprio operador: o nome que o login dá a cada uma e quando foi cadastrada, da mais nova para a mais antiga.", roles=R_ALL, reason=False, cls="read", web_only=True,
+   params=obj({}), result=obj({"items": arr(PASSKEY, 20)}), rfs=["RF-BKO-ACESSO-008"])
+op(kind="C", svc="backoffice", name="AdminRemoveMyPasskey", desc="Remove uma passkey do próprio operador, que deixa de entrar na hora. A última não pode ser removida.", roles=R_ALL, reason=False, cls="irreversible", web_only=True,
+   body=obj({"passkeyId": s(1400)}), events=[], rfs=["RF-BKO-ACESSO-008", "RF-BKO-ACESSO-004"])
 AUDIT = obj({"auditId": ID, "at": DT, "operatorId": ID, "operatorName": s(120), "roles": role_list(), "channel": d("channel"), "client": s(80), "operation": s(80), "target": obj({"type": enum("user", "family", "member", "baseFood", "batch", "operator", "client", "setting", "audit", "none"), "id": nullable(ID), "label": nullable(s(120))}),
              "reason": nullable(d("reason")), "outcome": enum("done", "refused", "failed"), "errorCode": nullable(s(60)), "correlationId": s(80), "recentPasskey": BOOL, "changes": arr(d("fieldChange"), 50)},
             ["auditId", "at", "operatorId", "operatorName", "roles", "channel", "client", "operation", "target", "reason", "outcome", "errorCode", "correlationId"])
@@ -416,7 +429,7 @@ EVENT_CONSUMERS = {
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
     "MemberMcpAccessRevoked": ["projeções"],
-    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "api-agente"],
+    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario", "api-agente"],
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],
 }

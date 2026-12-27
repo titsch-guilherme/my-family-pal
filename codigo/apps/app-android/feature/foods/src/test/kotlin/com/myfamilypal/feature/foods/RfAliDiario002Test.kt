@@ -55,4 +55,16 @@ class RfAliDiario002Test : FoodsScreenTest() {
         s.click("Ver o cardápio")
         assertEquals(MfpRoute.Menu, s.world.navigator.routes.last())
     }
+
+    @Test
+    fun `(RF-ALI-DIARIO-002) C06 Deslizar para mudar o dia`() {
+        s.diary()
+        s.swipeRight()
+        s.exists("Ontem")
+        s.exists("Tapioca com queijo", substring = true)
+        s.swipeLeft()
+        s.swipeLeft()
+        s.exists("Amanhã")
+        s.exists("Planejado no cardápio. Consumo estimado se seguir o planejado.")
+    }
 }

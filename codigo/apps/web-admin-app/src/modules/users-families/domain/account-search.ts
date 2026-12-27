@@ -12,6 +12,7 @@ interface Hit {
 export interface UserHit extends Hit {
   readonly kind: 'user';
   readonly email: string;
+  readonly familyId: string | null;
   readonly familyName: string | null;
   readonly familyRole: FamilyRole | null;
 }

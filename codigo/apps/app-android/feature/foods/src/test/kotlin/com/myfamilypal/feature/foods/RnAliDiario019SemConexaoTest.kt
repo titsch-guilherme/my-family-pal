@@ -50,4 +50,15 @@ class RnAliDiario019SemConexaoTest : FoodsScreenTest() {
         s.idle()
         assertTrue(today().none { it.entry.name == "Requeijão" })
     }
+
+    @Test
+    fun `(RF-ALI-DIARIO-010) sem conexão Copiar refeição de outro dia avisa e não abre a folha`() {
+        s.diary()
+        s.world.connectivity.set(false)
+        s.idle()
+        s.tap("Mais ações")
+        s.click("Copiar refeição de outro dia")
+        s.exists(offlineNotice)
+        s.absent("Copiar para", substring = true)
+    }
 }

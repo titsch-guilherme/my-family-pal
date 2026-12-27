@@ -69,7 +69,7 @@ import com.myfamilypal.feature.account.domain.AccountRules
 import kotlinx.coroutines.flow.Flow
 
 @Composable
-private fun CollectNavigation(flow: Flow<AccountNav>) {
+internal fun CollectNavigation(flow: Flow<AccountNav>) {
     val navigator = LocalMfpNavigator.current
     LaunchedEffect(flow) {
         flow.collect { if (it.reset) navigator.reset(it.route) else navigator.replace(it.route) }
@@ -200,6 +200,7 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
     val refused by viewModel.refused.collectAsStateWithLifecycle()
+    val newVersion by viewModel.newVersion.collectAsStateWithLifecycle()
     CollectNavigation(viewModel.navigation)
     val full = Modifier.fillMaxWidth()
     if (refused) {
@@ -212,28 +213,45 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
         )
         return
     }
+    val changed = newVersion
+    if (changed == null) {
+        MfpEntryScreen(
+            top = {
+                MfpBrandLogo(name = stringResource(R.string.brand))
+                MfpProgressBar(stringResource(R.string.start_loading))
+            },
+            bottom = {},
+        )
+        return
+    }
     val uriHandler = LocalUriHandler.current
+    val version = stringResource(if (changed) R.string.terms_new_version else R.string.terms_version)
     MfpEntryScreen(
         top = {
             MfpBrandLogo(name = stringResource(R.string.brand))
             EntryHeading(
-                overline = viewModel.firstName.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.terms_hello, it) },
-                title = stringResource(R.string.terms_title),
-                lead = stringResource(R.string.terms_lead),
+                overline = viewModel.firstName.takeIf { it.isNotEmpty() }?.let { stringResource(if (changed) R.string.terms_new_hello else R.string.terms_hello, it) },
+                title = stringResource(if (changed) R.string.terms_new_title else R.string.terms_title),
+                lead = stringResource(if (changed) R.string.terms_new_lead else R.string.terms_lead),
             )
             MfpDividedList(
                 items = listOf(
-                    { MfpListItem(stringResource(R.string.terms_terms), meta = stringResource(R.string.terms_version), leading = { MfpListItemIcon(MfpIcons.Document) }, chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.termsUrl) }) },
-                    { MfpListItem(stringResource(R.string.terms_policy), meta = stringResource(R.string.terms_version), leading = { MfpListItemIcon(MfpIcons.Document) }, chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.policyUrl) }) },
+                    { MfpListItem(stringResource(R.string.terms_terms), meta = version, leading = { MfpListItemIcon(MfpIcons.Document) }, chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.termsUrl) }) },
+                    { MfpListItem(stringResource(R.string.terms_policy), meta = version, leading = { MfpListItemIcon(MfpIcons.Document) }, chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.policyUrl) }) },
                 ),
             )
             // The note is a <p> in the prototype: its 14 dp margins add to the 16 dp gap above and the gap below.
             MfpEntryNote(stringResource(R.string.terms_pending), Modifier.padding(vertical = 14.dp))
         },
         bottom = {
-            if (error) MfpBanner(stringResource(R.string.terms_error), tone = MfpTone.Danger)
-            MfpButton(stringResource(if (busy) R.string.terms_accepting else R.string.terms_accept), viewModel::accept, full, busy = busy, large = true)
-            MfpButton(stringResource(R.string.terms_refuse), viewModel::refuse, full, MfpButtonStyle.Text, enabled = !busy)
+            if (error) MfpBanner(stringResource(if (changed) R.string.profile_error else R.string.terms_error), tone = MfpTone.Danger)
+            val accept = when {
+                changed -> R.string.terms_new_accept
+                busy -> R.string.terms_accepting
+                else -> R.string.terms_accept
+            }
+            MfpButton(stringResource(accept), viewModel::accept, full, busy = busy, large = true)
+            MfpButton(stringResource(if (changed) R.string.terms_new_refuse else R.string.terms_refuse), viewModel::refuse, full, MfpButtonStyle.Text, enabled = !busy)
         },
     )
 }
@@ -274,8 +292,12 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
                 Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     when (val s = state) {
                         ProfileViewModel.State.Loading -> MfpProgressBar(stringResource(R.string.start_loading))
-                        ProfileViewModel.State.Failed -> MfpEmptyState(stringResource(R.string.start_error), tone = MfpTone.Danger, icon = MfpGlyphs.WifiOff) {
-                            MfpButton(stringResource(R.string.common_retry), viewModel::refresh, Modifier.fillMaxWidth())
+                        // Signing out needs no read, so it stays when the account could not be read (RF-IDF-AUTH-008, DIV-2165).
+                        ProfileViewModel.State.Failed -> {
+                            MfpEmptyState(stringResource(R.string.start_error), tone = MfpTone.Danger, icon = MfpGlyphs.WifiOff) {
+                                MfpButton(stringResource(R.string.common_retry), viewModel::refresh, Modifier.fillMaxWidth())
+                            }
+                            MfpButton(stringResource(R.string.profile_sign_out), { dialog = "signOut" }, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
                         }
                         is ProfileViewModel.State.Ready -> {
                             val name = s.context.displayName

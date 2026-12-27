@@ -12,6 +12,9 @@ export interface Config {
   readonly pseudonymSecret: string | undefined;
   /** Command side's table: base catalog for the API, current records for the projector (`WRITE_TABLE_NAME`). */
   readonly writeTableName: string | undefined;
+  /** Branded products of Open Food Facts (`BRANDED_TABLE_NAME`) and the bucket of their name index (`LOAD_BUCKET`); an environment without them leaves both out. */
+  readonly brandedTableName?: string | undefined;
+  readonly loadBucket?: string | undefined;
 }
 
 /** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
@@ -32,5 +35,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,
     writeTableName: vars.WRITE_TABLE_NAME ?? tableName?.replace(/-read$/, '-write'),
+    brandedTableName: vars.BRANDED_TABLE_NAME,
+    loadBucket: vars.LOAD_BUCKET,
   };
 };

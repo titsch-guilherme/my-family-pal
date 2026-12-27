@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-COMPRAS-005-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-COMPRAS-005
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: e3e4075d543739f2
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-COMPRAS-005 · servico-alimentacao — Marcar como comprado e desmarcar
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → implementada |  |
 | 2026-12-24 | status implementada → em implementação |  |
+| 2026-12-25 | status em implementação → implementada |  |

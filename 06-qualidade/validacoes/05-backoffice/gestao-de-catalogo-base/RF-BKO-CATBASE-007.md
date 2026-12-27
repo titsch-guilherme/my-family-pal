@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalog
 afeta: [servico-alimentacao, web-admin-app]
 rf: RF-BKO-CATBASE-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-BKO-CATBASE-007 Desfazer um lote aplicado
@@ -49,11 +49,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Desfazer | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-007.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Desfazer | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Desfazer | admin |  |  |  |  |  |
+| C01 Desfazer | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Desfazer | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E5 | passou |
 | C02 Item mudou depois do lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Item mudou depois do lote | admin |  |  |  |  |  |
+| C02 Item mudou depois do lote | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Item mudou depois do lote | admin | screenshot (Chromium, captura `bko-lotes-desfazer`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C02 Item mudou depois do lote | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E4 | passou |
 | C03 Prazo | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Prazo | admin |  |  |  |  |  |
+| C03 Prazo | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Prazo | admin | screenshot (Chromium, captura `bko-lotes-fora-do-prazo`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +67,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `1a22a388b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#621; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `1a22a388b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#621; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-25 | `54f6d5864` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#706; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E4 | 2026-12-25 | `923949336` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#726: jornada `07-cuidar-do-catalogo-base`, com o PR 718 publicado; cobre C01, C02 |
+| E5 | 2026-12-25 | `3e78959e4` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#728: jornada `07-cuidar-do-catalogo-base`; desfazer o lote que criou um item desativa o item; cobre C01 |
 
 ## 3. RNF verificados junto
 
@@ -85,4 +92,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). As telas do painel vêm nos próximos PRs. Faltam a prova com o DynamoDB, o S3 e o SQS reais em dev e a jornada E2E.
+O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). A tela prova o lado dela com a API simulada e com as capturas (linhas `admin`). A jornada E2E prova os dois juntos em dev, com o DynamoDB, o S3 e o SQS reais (2026-12-25).

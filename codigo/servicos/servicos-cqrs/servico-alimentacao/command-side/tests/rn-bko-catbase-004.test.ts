@@ -1,6 +1,7 @@
 import { createWorker } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
 import { createBaseFoodRecipesHandler } from '../src/adapters/inbound/sqs/base-food-recipes-handler.ts';
+import { CatalogWithBrands } from '../src/adapters/outbound/dynamodb/dynamo-branded-catalog.ts';
 import { DynamoBaseFoodUsage } from '../src/adapters/outbound/dynamodb/dynamo-base-food-usage.ts';
 import { MemoryBaseCatalog, MemoryWriteStore } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { recomputeBaseFoodRecipes } from '../src/application/base-food-recipes.ts';
@@ -8,12 +9,12 @@ import { newCompositeFood, type CompositeFood } from '../src/domain/composite.ts
 import type { BaseFood } from '../src/domain/food.ts';
 import { newRecipe, type IngredientFood, type Recipe } from '../src/domain/recipe.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
-import { ConcurrentUpdateError } from '../src/ports/write-store.ts';
+import { ConcurrentUpdateError, type BaseCatalog } from '../src/ports/write-store.ts';
 import { FAMILY, NOW, OTHER_FAMILY } from './helpers.ts';
 
 const [yogurt, other] = seedBaseFoods() as [BaseFood, BaseFood];
 
-const setUp = (corrected: Partial<BaseFood>) => {
+const setUp = (corrected: Partial<BaseFood>, withBrands = (base: BaseCatalog<BaseFood>) => base) => {
   const store = new MemoryWriteStore();
   const add = (familyId: string, recipeId: string, food: IngredientFood) => {
     const recipe = newRecipe({
@@ -31,7 +32,7 @@ const setUp = (corrected: Partial<BaseFood>) => {
   const recipes = () => [...store.records.values()].filter(({ kind }) => kind === 'recipe') as { id: string; version: number; familyId: string; data: Recipe }[];
   const run = recomputeBaseFoodRecipes({
     store,
-    baseCatalog: new MemoryBaseCatalog<BaseFood>([{ ...yogurt, ...corrected }, other]),
+    baseCatalog: withBrands(new MemoryBaseCatalog<BaseFood>([{ ...yogurt, ...corrected }, other])),
     usage: {
       familiesUsing: async (ids) =>
         new Set([...store.records.values()].flatMap(({ familyId, data }) => {
@@ -111,6 +112,22 @@ describe('RN-BKO-CATBASE-004: receitas que usam um item corrigido', () => {
     expect(recipe('r1').data.perServing.proteinG).toBeGreaterThan(before);
     // DEC-347: the ingredient keeps the name it was recorded with, in the language of the person who recorded it.
     expect(recipe('r1').data.ingredients[0]?.name).toBe(yogurt.name);
+  });
+
+  it('[RF-ALI-ALIMENTO-020] recalcula a receita que junta o item corrigido e um produto de marca', async () => {
+    const product: BaseFood = { ...other, foodId: 'off-00078000000016', name: 'Honey oat granola bar' };
+    const read: string[] = [];
+    const brandedTable = { send: async ({ input }: { input: { TableName: string } }) => { read.push(input.TableName); return { Item: { data: product } }; } };
+    const { run, store, recipe } = setUp({ per100: { ...yogurt.per100, proteinG: yogurt.per100.proteinG + 2 } }, (base) => new CatalogWithBrands(base, brandedTable as never, 'branded'));
+    const data = newRecipe({
+      recipeId: 'r1', familyId: FAMILY, createdBy: 'M', now: NOW, foods: new Map([yogurt, product].map((food) => [food.foodId, food])),
+      fields: { name: 'r1', servings: 1, meals: ['breakfast'], ingredients: [yogurt, product].map(({ foodId, state }) => ({ foodId, measureId: state === 'liquid' ? 'milliliter' : 'gram', quantity: 100 })) },
+    });
+    store.records.set(`${FAMILY}#recipe#r1`, { familyId: FAMILY, kind: 'recipe', id: 'r1', version: 1, data });
+    expect(await run(new Set([yogurt.foodId]), meta)).toBe(1);
+    expect(recipe('r1').data.perServing.proteinG).toBeCloseTo(data.perServing.proteinG + 2);
+    expect(recipe('r1').data.ingredients[1]).toEqual(data.ingredients[1]);
+    expect(read).toEqual(['branded']);
   });
 
   it('uma receita com um ingrediente que não existe mais não impede as outras, e a falha aparece no fim', async () => {

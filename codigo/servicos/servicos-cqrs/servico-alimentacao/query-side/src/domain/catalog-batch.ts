@@ -3,7 +3,7 @@
 /** The record the command side keeps (`CATALOG#batches`). */
 export interface StoredBatch {
   readonly batchId: string;
-  readonly kind: 'change' | 'undo';
+  readonly kind: 'change' | 'undo' | 'suggestions';
   readonly state: 'validating' | 'preview-ready' | 'applying' | 'applied' | 'failed';
   readonly submitted: BatchAuthor;
   readonly fileName: string | null;

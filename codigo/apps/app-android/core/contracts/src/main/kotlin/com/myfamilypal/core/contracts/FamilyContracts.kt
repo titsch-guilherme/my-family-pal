@@ -106,8 +106,11 @@ data class InviteLinkDto(
 /** One aggregate a command changed and the version it reached (`CommandAccepted.versions`, ADR-0078). */
 @Serializable data class AggregateVersion(val aggregateId: String, val version: Int)
 
+/** A command reply that says the versions it wrote. */
+interface VersionedReply { val versions: List<AggregateVersion> }
+
 /** Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result, versions }`. */
-@Serializable data class CommandResult<T>(val result: T, val versions: List<AggregateVersion> = emptyList())
+@Serializable data class CommandResult<T>(val result: T, override val versions: List<AggregateVersion> = emptyList()) : VersionedReply
 @Serializable data class FamilyIdResult(val familyId: String)
 @Serializable data class RenameFamilyBody(val familyId: String, val name: String)
 @Serializable data class ChangeMemberRoleBody(val familyId: String, val memberId: String, val role: String)
@@ -125,7 +128,7 @@ data class InviteLinkDto(
 @Serializable class EmptyBody
 
 /** Command response without a result of interest: the aggregate and the versions it wrote (ADR-0078). */
-@Serializable data class CommandAck(val aggregateId: String? = null, val versions: List<AggregateVersion> = emptyList())
+@Serializable data class CommandAck(val aggregateId: String? = null, override val versions: List<AggregateVersion> = emptyList()) : VersionedReply
 
 object FamilyContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Family, 1, name)

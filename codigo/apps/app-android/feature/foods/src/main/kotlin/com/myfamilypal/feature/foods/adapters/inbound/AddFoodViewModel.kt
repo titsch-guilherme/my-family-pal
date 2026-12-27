@@ -2,9 +2,11 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.BarcodeFormat
+import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.Barcodes
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
@@ -43,6 +45,13 @@ data class Chosen(
     val measureName: String? = null,
     /** Allergens of a recipe (a food's come from GetFood in "Quanto?"). */
     val allergens: List<String> = emptyList(),
+    /** Servings a recipe yields, for its line in "Quanto?" ("rende 4 porções"). */
+    val servings: Int? = null,
+    /** For the line of the "Escolhidos" tab, as the web: seal, base amount of one unit of the measure, fiber of one unit. */
+    val verified: Boolean = false,
+    val unitBase: Double? = null,
+    val liquid: Boolean = false,
+    val unitFiber: Double? = null,
 ) {
     val key get() = "${kind.wire}#$id"
     val values get() = scale(unitValues, quantity)
@@ -55,11 +64,14 @@ data class Chosen(
 
         fun of(item: QuickItem): Chosen {
             val q = item.lastQuantity ?: 1.0
-            return Chosen(item.itemKind, item.itemId, item.name, per(item.values, q), q, item.lastMeasureId, item.measureName)
+            return Chosen(
+                item.itemKind, item.itemId, item.name, per(item.values, q), q, item.lastMeasureId, item.measureName,
+                verified = item.verified, unitBase = item.baseAmount?.div(q), liquid = item.liquid, unitFiber = item.nutrients["fiber"]?.div(q),
+            )
         }
 
         /** A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02). */
-        fun of(item: RecipeHit) = Chosen(ItemKind.Recipe, item.recipeId, item.name, item.perServing, 1.0, measureName = "serving", allergens = item.allergens)
+        fun of(item: RecipeHit) = Chosen(ItemKind.Recipe, item.recipeId, item.name, item.perServing, 1.0, measureName = "serving", allergens = item.allergens, servings = item.servings)
 
         /** A product found by its code: per 100 g (or mL), the values of the label (RF-ALI-ALIMENTO-002 C01). */
         fun per100(food: FoodDetail): Chosen {
@@ -70,17 +82,31 @@ data class Chosen(
         fun of(item: FoodSummary): Chosen {
             if (item.defaultMeasure != null) {
                 val q = item.defaultQuantity ?: 1.0
-                return Chosen(ItemKind.Food, item.foodId, item.name, per(item.perDefault, q), q, measureName = item.defaultMeasure)
+                return Chosen(
+                    ItemKind.Food, item.foodId, item.name, per(item.perDefault, q), q, measureName = item.defaultMeasure,
+                    verified = item.verified, unitBase = item.baseAmount / q, liquid = item.liquid, unitFiber = item.nutrients["fiber"]?.div(q),
+                )
             }
             // No measure: grams (or milliliters) of the base amount.
             val universal = if (item.liquid) "milliliter" else "gram"
-            return Chosen(ItemKind.Food, item.foodId, item.name, per(item.perDefault, item.baseAmount), item.baseAmount, universal, universal)
+            return Chosen(
+                ItemKind.Food, item.foodId, item.name, per(item.perDefault, item.baseAmount), item.baseAmount, universal, universal,
+                verified = item.verified, liquid = item.liquid, unitFiber = item.nutrients["fiber"]?.div(item.baseAmount),
+            )
         }
     }
 }
 
 /** The barcode reader inside "Adicionar alimento" (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008; prototype states
  * `leitor`, `digitarCodigo` and `naoEncontrado`). */
+/** What the reader's screens do, shared by "Adicionar alimento" and the food list's "Ler código de barras". */
+interface BarcodeScanner {
+    fun scanned(raw: String, format: BarcodeFormat)
+    fun typeCode()
+    fun setCode(text: String)
+    fun closeScanner()
+}
+
 sealed interface Scan {
     /** The camera (or, without access, the explanation and the alternatives). */
     data object Camera : Scan
@@ -96,7 +122,7 @@ sealed interface Scan {
 
 /** RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017. */
 @HiltViewModel
-class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes), BarcodeScanner {
     enum class Tab { Recent, Favorites, Chosen }
 
     data class Search(val foods: List<FoodSummary>, val recipes: List<RecipeHit>)
@@ -109,6 +135,8 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         val diary: FoodDiary,
         val quick: RecentAndFavorites = RecentAndFavorites(emptyList(), emptyList()),
         val excluded: List<String> = emptyList(),
+        /** The member's restrictions ("intolerância à lactose"), to name why an allergen is avoided. */
+        val restrictions: List<String> = emptyList(),
         val text: String = "",
         val search: Load<Search>? = null,
         val tab: Tab = Tab.Recent,
@@ -130,6 +158,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     /** The food of "Quanto?", for its measures and allergens. */
     val detailFood: StateFlow<FoodDetail?> = _detailFood.asStateFlow()
+    private val _logs = MutableStateFlow(0)
+
+    /** Counts the registrations, so "Quanto?" and "Calorias rápidas" close after one. */
+    val logs: StateFlow<Int> = _logs.asStateFlow()
     private val _opening = MutableStateFlow<Chosen?>(null)
 
     /** "Quanto?" to open on arrival: the recipe of "Registrar no diário" with 1 serving (RF-ALI-RECEITA-002). */
@@ -161,19 +193,56 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         }
     }
 
+    /** Counts the steps of the reader opened and closed: an answer asked in an earlier one is late. */
+    private var step = 0
+
+    private var seen = false
+    private var rereadJob: Job? = null
+
+    /**
+     * The screen came back, from "Cadastrar" for example: the typed search is read again, now and after ~1 s (eventual
+     * consistency), so the new item is on the list (RF-ALI-DIARIO-003 C04).
+     */
+    fun shown() {
+        if (!seen) {
+            seen = true
+            return
+        }
+        rereadJob?.cancel()
+        rereadJob = viewModelScope.launch {
+            reread()
+            delay(1_000)
+            reread()
+        }
+    }
+
+    /** Same search again with the results kept on screen; a failure leaves them as they are. */
+    private suspend fun reread() {
+        val s = current()?.takeIf { it.searching } ?: return
+        val foods = useCases.search(s.context, s.text, null) as? MfpResult.Success ?: return
+        val recipes = diary.gateway.searchRecipes(s.context.familyId, FoodsUseCases.searchText(s.text)) as? MfpResult.Success
+        update { if (it.text == s.text) it.copy(search = Load.Ready(Search(foods.value.items, recipes?.value.orEmpty()))) else it }
+    }
+
+    /** "Alimento salvo." of a food created from here; the other notices belong to the diary. */
+    fun takeNotice(): FoodsNotice? = if (changes.notice.value == FoodsNotice.Saved) changes.take() else null
+
     fun openScanner() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Camera) }
     }
 
-    fun typeCode() {
+    override fun typeCode() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Typing()) }
     }
 
-    fun setCode(text: String) = update { it.copy(scan = Scan.Typing(text, (it.scan as? Scan.Typing)?.tried == true)) }
+    override fun setCode(text: String) = update { it.copy(scan = Scan.Typing(text, (it.scan as? Scan.Typing)?.tried == true)) }
 
-    fun closeScanner() {
+    override fun closeScanner() {
+        step++
         clearError()
         update { it.copy(scan = null) }
     }
@@ -186,35 +255,47 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     }
 
     /** A code read by the camera; misreads (check digit) are ignored and the camera keeps reading. */
-    fun scanned(raw: String, format: BarcodeFormat) {
+    override fun scanned(raw: String, format: BarcodeFormat) {
         if (current()?.scan != Scan.Camera || busy.value) return
         Barcodes.scanned(raw, format)?.let { lookup(it) }
     }
 
     private fun lookup(code: String, retries: Int = 0) {
         val s = current() ?: return
-        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }) { r ->
-            val foodId = r.foodId
+        val asked = step
+        // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again.
+        // The product is read in the same run, so the camera does not search the code again meanwhile.
+        run({ lookupWithFood(s.context, code) }, handled = { step != asked }) { (r, food) ->
+            if (step != asked) return@run
             when {
-                foodId != null -> viewModelScope.launch {
-                    when (val f = useCases.food(s.context, foodId)) {
-                        is MfpResult.Failure -> fail(f.error.toAction())
-                        is MfpResult.Success -> {
-                            _detailFood.value = f.value
-                            update { it.copy(scan = null, found = foodId to code) }
-                            _opening.value = Chosen.per100(f.value)
-                        }
-                    }
+                food != null -> {
+                    _detailFood.value = food
+                    update { it.copy(scan = null, found = food.foodId to code) }
+                    _opening.value = Chosen.per100(food)
                 }
                 // The new food may take a moment to reach the query side (eventual consistency).
                 retries > 0 -> viewModelScope.launch {
                     delay(700)
-                    lookup(code, retries - 1)
+                    if (step == asked) lookup(code, retries - 1)
                 }
                 else -> update { it.copy(scan = Scan.NotFound(code, r.canCreate)) }
             }
         }
     }
+
+    /** The answer for a code and, when there is a product, its detail for "Quanto?". */
+    private suspend fun lookupWithFood(context: FoodsContext, code: String): MfpResult<Pair<BarcodeLookup, FoodDetail?>> {
+        val r = when (val answer = diary.gateway.lookupFoodByBarcode(context.familyId, code)) {
+            is MfpResult.Failure -> return answer
+            is MfpResult.Success -> answer.value
+        }
+        val foodId = r.foodId ?: return MfpResult.Success(r to null)
+        return when (val food = useCases.food(context, foodId)) {
+            is MfpResult.Failure -> food
+            is MfpResult.Success -> MfpResult.Success(r to food.value)
+        }
+    }
+
     private var searchJob: Job? = null
 
     fun load(memberId: String, date: String, meal: String) {
@@ -235,7 +316,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                 is MfpResult.Success -> {
                     _state.value = Load.Ready(State(ctx, member, day, Meal.of(meal) ?: Meal.ofHour(diary.now(), day), d.value))
                     refreshQuick()
-                    (diary.gateway.getDietaryRestrictions(ctx.familyId, member) as? MfpResult.Success)?.value?.let { r -> update { it.copy(excluded = r.excludedAllergens) } }
+                    (diary.gateway.getDietaryRestrictions(ctx.familyId, member) as? MfpResult.Success)?.value?.let { r -> update { it.copy(excluded = r.excludedAllergens, restrictions = r.restrictions) } }
                 }
             }
         }
@@ -298,13 +379,16 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /** RF-ALI-DIARIO-009 C01: the heart of "Quanto?". */
     fun setFavorite(c: Chosen, favorite: Boolean) {
         val s = current() ?: return
-        run({ diary.gateway.setFavoriteItem(s.context.familyId, s.memberId, c.kind, c.id, favorite) }) { refreshQuick() }
+        run({ diary.gateway.setFavoriteItem(s.context.familyId, s.memberId, c.kind, c.id, favorite) }) {
+            changes.changed()
+            refreshQuick()
+        }
     }
 
-    /** CMD-LogFood with the items; back to the diary, which says what was logged. */
+    /** CMD-LogFood with the items; the snackbar says what was logged. */
     fun log(items: List<Chosen>, quickName: String? = null) {
         val s = current() ?: return
-        run({ diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }) }) { done(s, items.size, items.singleOrNull()?.name ?: quickName) }
+        run({ diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }) }) { done(s, items.size, items.singleOrNull()?.name ?: quickName, items) }
     }
 
     /** RF-ALI-DIARIO-007: quick calories (description optional). */
@@ -313,8 +397,19 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         run({ diary.log(s.context, s.memberId, s.date, s.meal, listOf(item)) }) { done(s, 1, item.name ?: defaultName) }
     }
 
-    private fun done(s: State, count: Int, name: String?) {
-        changes.changed(FoodsNotice.Logged(count, name, s.meal))
-        emit(FoodsEffect.Back)
+    /**
+     * The person stays here to add more (prototype AdicionarAlimento `registrado`, as the web): the logged items leave the
+     * chosen ones, the day's summary counts them and the snackbar's "Ver diário" opens the diary of that day, also when the
+     * person came from a recipe.
+     */
+    private fun done(s: State, count: Int, name: String?, logged: List<Chosen> = emptyList()) {
+        changes.changed()
+        _logs.value++
+        update { it.copy(chosen = it.chosen.filterNot { c -> logged.any { l -> l.key == c.key } }, tab = Tab.Recent, text = "", search = null) }
+        viewModelScope.launch { (diary.day(s.context, s.memberId, s.date) as? MfpResult.Success)?.value?.let { d -> update { it.copy(diary = d) } } }
+        refreshQuick()
+        // The user's own day is the section's root route, so the diary already open keeps its place.
+        val diaryRoute = MfpRoute.Diary(s.memberId.takeIf { it != s.context.memberId }, s.date.takeIf { it != diary.today() }?.toString())
+        emit(FoodsEffect.Logged(FoodsNotice.Logged(count, name, s.meal), diaryRoute) { changes.viewDay(s.memberId, s.date) })
     }
 }

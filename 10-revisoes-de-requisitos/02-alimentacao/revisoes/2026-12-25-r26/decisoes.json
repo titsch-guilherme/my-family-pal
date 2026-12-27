@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-25-r26",
+  "gerado_em": "2026-12-25T00:25:29",
+  "exportado_em": "2026-12-25T01:29:14Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Fazer os itens da alimentação da lista\" em 2026-12-25 01:29 UTC, no cartão da rodada r26 (\"Aprovar tudo\"). Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8001c97e3aa296a3",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "RF:RF-ALI-ALIMENTO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "14372c4ae43ee195",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-001",
+      "titulo": "Buscar alimento por nome"
+    },
+    "RF:RF-ALI-DIARIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "891195a5080e567e",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-009",
+      "titulo": "Favoritos e recentes"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "46a26b3f91368616",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "CT:RF-ALI-DIARIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4aae45477bf891c0",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-009 · casos de teste",
+      "titulo": "Favoritos e recentes"
+    }
+  }
+}

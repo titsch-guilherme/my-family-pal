@@ -48,6 +48,16 @@ object Plans {
     fun nextWeeklyDate(weekly: Map<DayOfWeek, String?>, today: LocalDate): LocalDate? =
         (0..6).map { today.plusDays(it.toLong()) }.firstOrNull { weekly[it.dayOfWeek] != null }
 
+    /**
+     * The position a quick log of [workoutId] counts as done in a plan by structure (RN-SAU-TREINO-010): the first one
+     * with the workout from the next of the plan on, the same the service picks. Null when it is not in the cycle.
+     */
+    fun positionDone(plan: WorkoutPlan?, workoutId: String): Int? {
+        if (plan?.model != PlanModel.Cycle) return null
+        val start = nextPosition(plan) ?: return null
+        return plan.cycle.indices.map { (start + it) % plan.cycle.size }.firstOrNull { plan.cycle[it] == workoutId }
+    }
+
     fun nextPosition(plan: WorkoutPlan): Int? = nextPosition(plan.cycle, plan.lastDonePosition)
 
     fun validate(plan: WorkoutPlan): Boolean = plan.name.trim().length in 1..NAME_MAX && when (plan.model) {
@@ -71,6 +81,27 @@ object Plans {
         }
         return plan.copy(cycle = list, lastDonePosition = last)
     }
+
+    /**
+     * The plan without the workout of a day (RN-SAU-TREINO-018): in a cycle the position goes away and the last done one
+     * follows its workout (the one before, when it was the removed one); in a week the day becomes a rest. Null when it is
+     * the last workout: the plan keeps at least one.
+     */
+    fun removeDay(plan: WorkoutPlan, position: Int): WorkoutPlan? {
+        val next = if (plan.model == PlanModel.Weekly) {
+            val day = DayOfWeek.entries[position]
+            plan.copy(weekly = plan.weekly + (day to null), times = plan.times - day)
+        } else {
+            val cycle = plan.cycle.filterIndexed { i, _ -> i != position }
+            val last = plan.lastDonePosition?.let { p -> if (p > position) p - 1 else if (p < position) p else if (position == 0) cycle.lastIndex else position - 1 }
+            plan.copy(cycle = cycle, lastDonePosition = last)
+        }
+        return next.takeIf(::validate)
+    }
+
+    /** The same plan with the same workouts on the same days, whatever was trained since. */
+    fun sameDays(a: WorkoutPlan, b: WorkoutPlan): Boolean =
+        a.id == b.id && a.model == b.model && a.cycle == b.cycle && a.weekly.filterValues { it != null } == b.weekly.filterValues { it != null }
 
     /** The structure seen by weekday (RF-SAU-TREINO-010 C08): its first seven positions from Monday on; the member adjusts them. */
     fun weekOf(plan: WorkoutPlan): Map<DayOfWeek, String?> =
@@ -117,8 +148,8 @@ object HealthAccess {
     /** Members whose workouts the viewer can open, themself first. */
     fun visibleMembers(viewer: HealthViewer): List<HealthMember> = viewer.members.filter { canManage(viewer, it.id) }
 
-    /** Copy targets of a plan of [sourceMemberId]: whoever the viewer manages, except the source; a dependent only themself. */
+    /** Copy targets of a plan of [sourceMemberId]: whoever the viewer manages, except the source; a dependent only their own profile, also from it (DIV-2290). */
     fun copyTargets(viewer: HealthViewer, sourceMemberId: String): List<HealthMember> =
-        if (viewer.self.dependent) listOfNotNull(viewer.self.takeIf { it.id != sourceMemberId })
+        if (viewer.self.dependent) listOf(viewer.self)
         else visibleMembers(viewer).filter { it.id != sourceMemberId }
 }

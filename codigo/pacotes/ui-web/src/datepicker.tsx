@@ -124,6 +124,8 @@ export interface DateFieldProps {
   readonly max?: string | undefined;
   readonly shortcuts?: DateFieldShortcuts;
   readonly labels: DateFieldLabels;
+  /** An optional field gets one more shortcut, which empties it ("Sem data"); only when there is a date to take out. */
+  readonly clearLabel?: string | undefined;
   readonly error?: ReactNode;
   readonly help?: ReactNode;
   readonly optionalLabel?: string;
@@ -389,6 +391,7 @@ export function DateField({
   max,
   shortcuts = 'none',
   labels,
+  clearLabel,
   error,
   help,
   optionalLabel,
@@ -528,17 +531,19 @@ export function DateField({
     </div>
   );
 
+  const clearable = Boolean(clearLabel && value);
   const selected = presentation === 'sheet' ? pending : value;
   const calendarBody = (
     <>
       <Calendar selected={selected} today={today} min={min} max={max} locale={locale} labels={labels} onPick={pick} />
-      {shortcutList.length > 0 ? (
+      {shortcutList.length > 0 || clearable ? (
         <div className="mfp-calendar__shortcuts">
           {shortcutList.map((shortcut) => (
             <Chip key={shortcut.label} selected={selected === shortcut.iso} disabled={!inLimits(shortcut.iso, min, max)} onClick={() => pick(shortcut.iso)}>
               {shortcut.label}
             </Chip>
           ))}
+          {clearable ? <Chip onClick={() => commit('')}>{clearLabel}</Chip> : null}
         </div>
       ) : null}
       {note ? <p className="mfp-calendar__note">{note}</p> : null}

@@ -36,7 +36,7 @@ struct MenuMealView: View {
         let s = model.content
         MenuPage(title: T.menuAdjustMeal, onBack: onBack, snackbar: snackbar, spacing: MfpSpace.s3) {
             switch model.state {
-            case .loading: MenuLoading()
+            case .loading: MenuLoading(shape: .meal)
             case .failed: MenuLoadError { Task { await model.retry() } }
             case .ready(nil): MfpEmptyState(T.menuMealNotFound, module: .alimentacao)
             case .ready(.some(let s)): editor(s)
@@ -106,7 +106,7 @@ struct MenuMealView: View {
                     MfpSearchField(T.menuSearchRecipes, text: $model.searchText, placeholder: T.menuSearchRecipes)
                         .padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s2)
                     switch model.recipes {
-                    case .loading: MenuLoading()
+                    case .loading: MenuLoading(shape: .list, what: T.menuChooseRecipe).padding(.horizontal, MfpSpace.s4)
                     case .failed: Note(T.commonLoadError).padding(.horizontal, MfpSpace.s4)
                     case .ready:
                         VStack(spacing: 0) {

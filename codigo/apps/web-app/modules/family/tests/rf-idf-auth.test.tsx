@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Account actions on the own profile of the family module (PerfilAdulto): sign out and delete the account.
+import { HttpError } from '@mfp/web-networking';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
 import { NOW, button, dialog, member, renderFamily } from './harness.tsx';
 
@@ -89,5 +90,20 @@ describe('RF-IDF-AUTH-010 Excluir conta', () => {
     await waitFor(() => expect(session.getSnapshot().status).toBe('anonymous'));
     expect(state.users.has('u-guilherme')).toBe(false);
     expect(readsAfterDeletion).toBe(0);
+  });
+
+  it('[RF-IDF-AUTH-010] C02 a reautenticação pedida antes de excluir é um login novo da pessoa, e não a sessão que já existe (DIV-2141)', async () => {
+    const { session } = await renderFamily('/family/members/m-guilherme', {
+      gateway: {
+        deleteUserAccount: async () => {
+          throw new HttpError({ kind: 'http', status: 403, problem: { code: 'reauthentication-required' } as never, correlationId: 'c' });
+        },
+      },
+    });
+    const signIn = vi.spyOn(session, 'signIn').mockResolvedValue();
+    fireEvent.click(await button('Excluir conta'));
+    fireEvent.click(within(await dialog()).getByRole('button', { name: 'Excluir conta e família' }));
+    fireEvent.click(await button('Entrar de novo'));
+    await waitFor(() => expect(signIn).toHaveBeenCalledWith({ returnTo: '/family/members/m-guilherme', reauthenticate: true }));
   });
 });

@@ -2,7 +2,7 @@
 // AdicionarAlimento draws it (state `caloriasRapidas`); after "Registrar" the person is back on Adicionar alimento with a snackbar.
 
 import { ActionDock, Banner, Button, Field, Screen, TopBar, iconButtonClass, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
@@ -17,7 +17,7 @@ import { useDiaryParams } from './use-diary.ts';
 
 const parseNumber = (text: string): number | null => {
   if (text.trim() === '') return null;
-  const n = Number(text.replace(',', '.'));
+  const n = Number(withoutThousands(text).replace(',', '.'));
   return Number.isFinite(n) ? n : Number.NaN;
 };
 

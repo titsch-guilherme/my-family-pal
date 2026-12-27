@@ -2,6 +2,7 @@ import { authorizerClaims } from '@mfp/admin-kit';
 import { awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
 import { ulid } from '@mfp/service-kit';
 import { resolveSecretVariables } from '@mfp/service-kit/secrets';
+import { DynamoControlsStore } from '../adapters/outbound/dynamodb/admin/dynamo-controls-store.ts';
 import { DynamoSettingsStore } from '../adapters/outbound/dynamodb/admin/dynamo-settings-store.ts';
 import { DynamoUsageLedger } from '../adapters/outbound/dynamodb/admin/dynamo-usage-ledger.ts';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
@@ -23,6 +24,7 @@ export const awsAdminContainer = async (): Promise<AdminContainer> => {
     ids: { next: () => ulid() },
     ...awsAdminOptions(operatorEnvironment(vars)),
     settings: new DynamoSettingsStore(documents, vars.TABLE_NAME),
+    controls: new DynamoControlsStore(documents, vars.TABLE_NAME),
     usage: new DynamoUsageLedger(documents, vars.TABLE_NAME),
   };
 };

@@ -168,13 +168,15 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
     await openMenu(page);
-    await expect(notice(page, 'Ninguém da família tem meta')).toBeVisible();
+    await expect(main(page)).toContainText('· rascunho');
+    const before = await recipesOfTheWeek(page);
     await main(page).getByRole('button', { name: 'Mais ações' }).click();
     await page.getByRole('dialog', { name: 'Mais ações' }).getByRole('button', { name: 'Gerar cardápio' }).click();
     const dialog = page.getByRole('dialog', { name: /^Gerar cardápio/ });
     await expect(dialog).toContainText('O rascunho de agora é descartado.');
     await dialog.getByRole('button', { name: 'Fechar' }).click();
-    await expect(notice(page, 'Ninguém da família tem meta')).toBeVisible();
+    await expect(main(page)).toContainText('· rascunho');
+    expect(await recipesOfTheWeek(page)).toEqual(before);
     await generate(page);
     await expect(notice(page, 'Ninguém da família tem meta')).toBeHidden();
     await expect(notice(page, `Meta de proteína de ${NAME} não atendida`)).toContainText('Cadastre mais receitas ou ajuste a meta.');

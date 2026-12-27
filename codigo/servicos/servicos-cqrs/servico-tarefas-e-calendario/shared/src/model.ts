@@ -90,6 +90,8 @@ export interface TaskSeries extends Doc {
   readonly recurrence: Recurrence | null;
   /** The series was cut by "this and the next ones": no occurrence on or after this date. */
   readonly endsBefore: string | null;
+  /** The series this one goes on from, after "this and the next ones": the history of a habit crosses the cut. */
+  readonly follows: string | null;
   /** Members who left the series by an edit "for one member only": no occurrence for them on or after the date. */
   readonly memberEnds: Readonly<Record<string, string>>;
   /** A chore that goes on from another series: the last occurrence there of each slot (member, `open` or `rotation`). */

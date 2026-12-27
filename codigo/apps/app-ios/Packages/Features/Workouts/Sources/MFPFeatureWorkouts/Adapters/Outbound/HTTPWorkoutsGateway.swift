@@ -10,10 +10,17 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let locale: String
     private let encoder = JSONEncoder()
     private var context: Viewer?
+    /// Goes up when a person leaves the account: an answer asked before that is not kept for the next one (DIV-1617).
+    private var account = 0
     private var exerciseCache: [String: Exercise] = [:]
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
     static let libraryTTL: TimeInterval = 60
+    /// Family exercises created here that the service does not list yet: its read side answers a little after the command,
+    /// and that copy of the library would hide them for a minute (DIV-2303).
+    private var created: [String: (exercise: Exercise, at: Date)] = [:]
+    /// Past this the service is right: the exercise may have been deleted on another device.
+    static let createdTTL: TimeInterval = 300
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
@@ -60,7 +67,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
     }
 
-    private func familyId() async throws -> String { try await viewer().familyId }
+    /// The commands and queries of a screen use the family its load read, without asking again.
+    private func known() async throws -> Viewer {
+        if let context { return context }
+        return try await viewer()
+    }
+
+    private func familyId() async throws -> String { try await known().familyId }
 
     /// `aggregateId` do `CommandAccepted`: vem sempre nos commands que criam (DEC-050); sem ele, a resposta é inválida.
     static func aggregateId(_ data: Data) throws -> String {
@@ -92,6 +105,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     static func muscle(_ v: String) -> MuscleGroup? { MuscleGroup(rawValue: v) }
     static func equipment(_ v: String) -> Equipment { Equipment(rawValue: v) ?? .other }
     static func logType(_ v: String) -> LogType { LogType(rawValue: v) ?? .weightReps }
+    /// `timerMode` of the contract; nil when the service did not say (the type of record decides).
+    static func stopwatch(_ v: String?) -> Bool? { v.map { $0 == "stopwatch" } }
+    static func timerMode(_ e: Exercise) -> String? { e.logType.hasDuration ? (e.usesStopwatch ? "stopwatch" : "countdown") : nil }
     static func date(_ v: String?) -> Date? {
         guard let v else { return nil }
         return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(v)) ?? (try? Date.ISO8601FormatStyle().parse(v))
@@ -116,7 +132,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
                         primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
                         equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
-                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: base?.stopwatch)
+                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: Self.stopwatch(d.timerMode) ?? base?.stopwatch)
     }
 
     static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
@@ -130,17 +146,40 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     // MARK: Quem é o membro
 
+    /// Asked again on each load of a screen: an invite moves the person to another family without leaving the account
+    /// (DIV-2101). Without network, who the person was still answers.
     public func viewer() async throws -> Viewer {
-        if let context { return context }
-        let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        let asked = account
+        do { return try await readViewer(asked) } catch let error as WorkoutsError where error.kind == .network {
+            if asked == account, let context { return context }
+            throw error
+        }
+    }
+
+    private func readViewer(_ asked: Int) async throws -> Viewer {
+        let first: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        // Whose account it is comes in the first read. If this run wrote that account (an invite just accepted), the read
+        // that counts waits for it (ADR-0078): the first one may still bring the previous family (DIV-2108).
+        let d = await client.written.minVersion(first.userId) == nil ? first : try await query(FamilyContracts.getMyContextPath, [:], of: first.userId)
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
-        context = v
+        if asked == account {
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:]; created = [:] }
+            context = v
+        }
         return v
     }
 
+    public func signedOut() {
+        account += 1
+        context = nil
+        exerciseCache = [:]
+        libraryCache = [:]
+        created = [:]
+    }
+
     public func members() async throws -> [HealthMember] {
-        let v = try await viewer()
+        let v = try await known()
         var out: [HealthMember] = []
         var next: String?
         repeat {
@@ -160,7 +199,12 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     // MARK: Biblioteca
 
     public func exercises() async throws -> [Exercise] {
-        let out = try await library(memberId: nil).map(exercise)
+        let asked = account
+        var out = try await library(memberId: nil).map(exercise)
+        guard asked == account else { return out }
+        let listed = Set(out.map(\.id))
+        created = created.filter { !listed.contains($0.key) && Date.now.timeIntervalSince($0.value.at) < Self.createdTTL }
+        out += created.values.sorted { $0.at < $1.at }.map(\.exercise)
         for e in out { exerciseCache[e.id] = e }
         return out
     }
@@ -203,17 +247,17 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
+        let asked = account
         let fid = try await familyId()
         let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
-            equipment: e.equipment.rawValue, logType: e.logType.rawValue, duplicatedFrom: nil), idempotencyKey: e.id)
+            equipment: e.equipment.rawValue, logType: e.logType.rawValue, timerMode: Self.timerMode(e), duplicatedFrom: nil), idempotencyKey: e.id)
         let id = try Self.aggregateId(data)
-        var created = e
-        created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
-                           origin: .family, steps: e.steps, createdBy: e.createdBy)
-        exerciseCache[id] = created
+        let new = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
+                           origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
+        if asked == account { exerciseCache[id] = new; created[id] = (new, .now) }
         libraryCache = [:]
-        return created
+        return new
     }
 
     public func updateCustomExercise(_ e: Exercise) async throws {
@@ -221,12 +265,14 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
             secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
+        created[e.id]?.exercise = e
         libraryCache = [:]
     }
 
     public func deleteCustomExercise(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
+        created[id] = nil
         libraryCache = [:]
     }
 
@@ -268,7 +314,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let d: WorkoutDTO = try await query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": item.workoutId])
             let items = d.exercises.enumerated().map { i, x in
                 let e = exerciseCache[x.exerciseId] ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
-                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family)
+                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family,
+                                                                 stopwatch: Self.stopwatch(x.timerMode))
                 return WorkoutItem(id: "\(d.workoutId)-\(i)", exercise: e,
                                    sets: x.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: $0.loadKg) },
                                    restSeconds: x.restSeconds, supersetId: Self.group(x.supersetGroup))
@@ -289,10 +336,20 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                 familyId: fid, workoutId: w.id, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)))
             return w.id
         }
+        return try await createWorkout(w, placement: nil)
+    }
+
+    @discardableResult
+    public func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String {
+        let place: PlanPlacementDTO? = switch placement {
+        case nil: nil
+        case .cycleEnd?: PlanPlacementDTO(cycle: "end")
+        case .weekday(let d)?: PlanPlacementDTO(weekday: d.rawValue)
+        }
         // O id provisório só serve de chave de idempotência; o treino fica com o do serviço.
         return try Self.aggregateId(try await command(HealthWorkoutsContracts.createWorkoutPath, CreateWorkoutRequest(
-            familyId: fid, memberId: w.memberId, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)),
-            idempotencyKey: w.id))
+            familyId: try await familyId(), memberId: w.memberId, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items),
+            placement: place), idempotencyKey: w.id))
     }
 
     public func deleteWorkout(id: String) async throws {
@@ -313,7 +370,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         if a.model == "weekly" {
             var days: [Weekday: WeeklySlot] = [:]
             for day in a.days ?? [] { if let wd = Weekday(rawValue: day.weekday) { days[wd] = WeeklySlot(workoutId: day.workoutId, time: day.time) } }
-            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }))
+            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }),
+                               createdBy: a.createdBy)
         }
         let cycle = (a.cycle ?? []).map { $0.workoutId.map(CycleSlot.workout) ?? .rest }
         var lastDone: Int?
@@ -321,11 +379,17 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let back = (d.next?.restSuggestedBefore ?? 0) + 1
             lastDone = d.next?.restSuggestedBefore == nil && p == 0 ? nil : ((p - back) % cycle.count + cycle.count) % cycle.count
         }
-        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone)
+        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone, createdBy: a.createdBy)
     }
 
     @discardableResult
-    public func savePlan(_ p: WorkoutPlan) async throws -> String {
+    public func savePlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: p.id, key: nil) }
+
+    /// The service gives the id: a `planId` it does not know is refused with `plan-not-found`.
+    @discardableResult
+    public func createPlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: nil, key: p.id) }
+
+    private func setPlan(_ p: WorkoutPlan, planId: String?, key: String?) async throws -> String {
         let fid = try await familyId()
         let body: WorkoutPlanBodyDTO = switch p.model {
         case .cycle(let c): WorkoutPlanBodyDTO(name: p.name, model: "cycle", days: nil, cycle: c.map { PlanCycleSlotDTO(workoutId: $0.workoutId) })
@@ -334,7 +398,43 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                 cycle: nil)
         }
         return try Self.aggregateId(try await command(HealthWorkoutsContracts.setWorkoutPlanPath,
-                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: p.id, plan: body)))
+                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: planId, plan: body),
+                                                      idempotencyKey: key))
+    }
+
+    public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
+        let fid = try await familyId()
+        try await command(HealthWorkoutsContracts.removeWorkoutFromPlanPath, p.isCycle
+            ? RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, position: position)
+            : RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, weekday: Weekday.allCases[position].rawValue))
+    }
+
+    public func plans(memberId: String) async throws -> PlanShelf {
+        let r: ListWorkoutPlansResponse = try await query(HealthWorkoutsContracts.listWorkoutPlansPath,
+                                                          ["familyId": try await familyId(), "memberId": memberId])
+        return PlanShelf(active: r.active.map(Self.summary), saved: r.saved.map(Self.summary), free: r.freeWorkouts.map {
+            FreeWorkout(id: $0.workoutId, name: $0.name, exerciseCount: $0.exerciseCount, minutes: $0.estimatedMinutes, lastSessionAt: Self.date($0.lastSessionAt))
+        })
+    }
+
+    static func summary(_ d: WorkoutPlanSummaryDTO) -> PlanSummary {
+        PlanSummary(id: d.planId, memberId: d.memberId, name: d.name, weekly: d.model == "weekly", days: d.days, workouts: d.workouts, rests: d.rests,
+                    updatedAt: date(d.updatedAt) ?? .distantPast, slots: d.positions.map {
+            PlanSlot(weekday: $0.weekday.flatMap(Weekday.init(rawValue:)), workoutName: $0.workoutId == nil ? nil : $0.workoutName ?? "",
+                     exerciseCount: $0.exerciseCount ?? 0)
+        })
+    }
+
+    public func archivePlan(id: String) async throws {
+        try await command(HealthWorkoutsContracts.archiveWorkoutPlanPath, ["familyId": try await familyId(), "planId": id])
+    }
+
+    public func choosePlan(id: String, memberId: String) async throws {
+        try await command(HealthWorkoutsContracts.chooseWorkoutPlanPath, ["familyId": try await familyId(), "memberId": memberId, "planId": id])
+    }
+
+    public func deletePlan(id: String) async throws {
+        try await command(HealthWorkoutsContracts.deleteWorkoutPlanPath, ["familyId": try await familyId(), "planId": id])
     }
 
     @discardableResult
@@ -368,7 +468,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                        completedAt: set.done ? at(set) : nil)
                                      },
                                      restSeconds: ex.restSeconds, supersetGroup: g[i], note: ex.note.isEmpty ? nil : ex.note,
-                                     skipped: ex.skipped ? true : nil)
+                                     skipped: ex.skipped ? true : nil,
+                                     // O trocado hoje diz de quem é o lugar, e o acrescentado hoje, que não tem (DIV-166).
+                                     replacesExerciseId: ex.swappedFrom.map { .some($0.id) } ?? (ex.addedToday ? .some(nil) : nil),
+                                     replaced: ex.isReplaced ? true : nil)
         }
         return FinishWorkoutSessionRequest(familyId: familyId, memberId: s.memberId, sessionId: s.id, workoutId: s.workoutId,
                                            startedAt: iso(s.startedAt), finishedAt: iso(finished), exercises: exercises,
@@ -389,5 +492,64 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     public func discardSession(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.discardWorkoutSessionPath, ["familyId": fid, "sessionId": id])
+    }
+
+    public func savedSession(id: String) async throws -> SavedSession {
+        let fid = try await familyId()
+        let d: WorkoutSessionSummaryResponse = try await query(HealthWorkoutsContracts.getWorkoutSessionSummaryPath, ["familyId": fid, "sessionId": id], of: id)
+        // Os nomes e o tipo de registro vêm da biblioteca; sem ela, ou com o exercício excluído, ficam os da sessão.
+        let library = (try? await exercises()) ?? []
+        return try Self.savedSession(d, library: library)
+    }
+
+    static func savedSession(_ d: WorkoutSessionSummaryResponse, library: [Exercise]) throws -> SavedSession {
+        guard let performed = date(d.performedAt) else { throw WorkoutsError(.network, "GetWorkoutSessionSummary sem performedAt") }
+        let g = d.exercises.map { group($0.supersetGroup) }
+        let exercises = d.exercises.enumerated().map { i, wire -> SessionExercise in
+            let e = library.first { $0.id == wire.exerciseId } ?? unknown(wire)
+            let ordered = wire.sets.sorted { $0.setIndex < $1.setIndex }
+            let values = ordered.map { LoggedSet(loadKg: $0.loadKg, reps: $0.reps, durationSeconds: $0.durationSeconds) }
+            let done = ordered.map { $0.completedAt != nil }
+            let records = SavedRecords.sets(zip(values, done).map { $1 ? $0 : nil }, kinds: d.records.filter { $0.exerciseId == wire.exerciseId }.map(\.kind))
+            let sets = values.indices.map { k in
+                SessionSet(target: SetTarget(reps: values[k].reps, durationSeconds: values[k].durationSeconds, loadKg: values[k].loadKg), value: values[k],
+                           done: done[k], record: records.contains(k), completedAt: date(ordered[k].completedAt))
+            }
+            let from = d.workoutChanges?.swaps.first { $0.to == wire.exerciseName || e.names.pt == $0.to || e.names.en == $0.to }?.from
+            return SessionExercise(id: "\(d.sessionId)-\(i)", exercise: e, sets: sets, restSeconds: wire.restSeconds ?? 90, supersetId: g[i],
+                                   skipped: wire.skipped ?? false, swappedFrom: from.map { named($0, in: library, like: e) }, note: wire.note ?? "")
+        }
+        let summary = SessionSummary(durationMinutes: d.durationMinutes, volumeKg: d.volumeKg, sets: d.setCount, primary: Set(d.musclesPrimary.compactMap(muscle)),
+                                     secondary: Set(d.musclesSecondary.compactMap(muscle)), exercises: exercises)
+        let changes = d.workoutChanges.map { c in
+            SavedChanges(swaps: c.swaps.map { .init(from: $0.from, to: $0.to) }, rests: c.rests.map { .init(exercise: $0.exerciseName, seconds: $0.restSeconds) },
+                         supersets: c.supersets, other: c.other, loadsDiffer: c.loadsDiffer)
+        }
+        return SavedSession(id: d.sessionId, memberId: d.memberId, workoutName: d.workoutName, performedAt: performed, summary: summary, changes: changes,
+                            canSaveAsWorkout: d.canSaveAsWorkout ?? false)
+    }
+
+    /// Exercício que a biblioteca não tem mais: o nome da época, e o tipo de registro pelo que as séries trazem.
+    private static func unknown(_ d: FinishSessionExerciseDTO) -> Exercise {
+        let timed = d.sets.contains { $0.durationSeconds != nil }, loaded = d.sets.contains { $0.loadKg != nil }
+        return Exercise(id: d.exerciseId, names: .init(d.exerciseName ?? d.exerciseId), primary: [], equipment: .other,
+                        logType: timed ? .duration : loaded ? .weightReps : .reps, origin: .family)
+    }
+
+    /// O exercício que saiu do treino vem só pelo nome.
+    private static func named(_ name: String, in library: [Exercise], like e: Exercise) -> Exercise {
+        library.first { $0.names.pt == name || $0.names.en == name }
+            ?? Exercise(id: "", names: .init(name), primary: [], equipment: e.equipment, logType: e.logType, origin: .family)
+    }
+
+    public func takeToWorkout(sessionId: String, options: SaveOptions, key: String) async throws -> SavedTake {
+        let fid = try await familyId()
+        do {
+            try await command(HealthWorkoutsContracts.updateWorkoutFromSessionPath,
+                              UpdateWorkoutFromSessionRequest(familyId: fid, sessionId: sessionId, updateWorkout: options.updateWorkout ? true : nil,
+                                                              useTodayLoadsAsTargets: options.useTodayLoads ? true : nil, saveAsNewWorkoutName: options.newWorkoutName),
+                              idempotencyKey: key)
+            return .updated
+        } catch let e as WorkoutsError where e.code == "workout-changed" { return .workoutChanged }
     }
 }

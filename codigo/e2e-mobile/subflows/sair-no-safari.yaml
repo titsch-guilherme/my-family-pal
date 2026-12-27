@@ -1,0 +1,45 @@
+# iOS: sai do web-app no Safari, para a próxima pessoa entrar com a conta dela, e volta ao app.
+# Vale para quem já está numa família: o próprio perfil abre pela lista da Família.
+appId: ${APP_ID}
+name: sair do web-app no Safari
+---
+- openLink: ${MFP_E2E_BASE_URL}/app/
+# A apresentação do app aparece na primeira visita e cobre a navegação (vista em dev em 2026-12-24): pula.
+- extendedWaitUntil:
+    visible: "Família|Pular"
+    timeout: 30000
+- tapOn:
+    text: "Pular"
+    optional: true
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+# O cartão "Primeiros passos" do Início também tem uma aba "Família" (vista em dev em 2026-12-25): vale a do menu, a última.
+- tapOn:
+    text: "Família"
+    index: -1
+- extendedWaitUntil:
+    visible: ".*\\(você\\).*"
+    timeout: 30000
+- tapOn: ".*\\(você\\).*"
+- scrollUntilVisible:
+    element: "Sair da conta"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Sair da conta"
+- extendedWaitUntil:
+    visible: "Sair da conta neste dispositivo\\?"
+    timeout: 10000
+- tapOn:
+    text: "Sair da conta"
+    index: -1
+- extendedWaitUntil:
+    visible: "Entrar com .*"
+    timeout: 30000
+- stopApp: com.apple.mobilesafari
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- extendedWaitUntil:
+    notVisible: "Endereço"
+    timeout: 20000

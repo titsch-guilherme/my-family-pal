@@ -12,7 +12,10 @@ import java.net.URLEncoder
 
 /** Cognito OAuth endpoints used by the app: `/oauth2/token` and `/oauth2/revoke`. */
 interface TokenEndpoint {
-    /** `null` when Cognito refuses (invalid code or refresh token, blocked account). */
+    /**
+     * `null` only when Cognito refuses (invalid code or refresh token). A blocked account throws [AccountBlockedException];
+     * a passing failure of Cognito (429, 5xx) throws [TokenEndpointUnavailableException], as having no network does.
+     */
     suspend fun token(form: Map<String, String>): TokenResponse?
 
     suspend fun revoke(refreshToken: String)
@@ -41,7 +44,11 @@ class HttpTokenEndpoint(private val config: CognitoConfig) : TokenEndpoint {
 
     override suspend fun token(form: Map<String, String>): TokenResponse? = withContext(Dispatchers.IO) {
         val (code, text) = post("/oauth2/token", form + ("client_id" to config.clientId))
-        if (code !in 200..299) return@withContext null
+        if (code !in 200..299) {
+            if (AccountBlockedException.isRefusal(text)) throw AccountBlockedException()
+            if (!TokenEndpointUnavailableException.isRefusal(code, text)) throw TokenEndpointUnavailableException(code)
+            return@withContext null
+        }
         val json = Json.parseToJsonElement(text).jsonObject
         fun field(name: String) = (json[name] as? JsonPrimitive)?.content
         TokenResponse(

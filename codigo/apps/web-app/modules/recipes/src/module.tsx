@@ -5,6 +5,7 @@ import { SnackbarProvider } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
+import { AppRecipePage } from './adapters/inbound/ui/AppRecipePage.tsx';
 import { RecipeDetailPage } from './adapters/inbound/ui/RecipeDetailPage.tsx';
 import { RecipeFormPage } from './adapters/inbound/ui/RecipeFormPage.tsx';
 import { RecipesListPage } from './adapters/inbound/ui/RecipesListPage.tsx';
@@ -29,6 +30,7 @@ const recipesModule: FeatureModule<'recipes'> = {
       children: [
         { index: true, element: <RecipesListPage /> },
         { path: 'new', element: <RecipeFormPage /> },
+        { path: 'app/:baseRecipeId', element: <AppRecipePage /> },
         { path: ':recipeId', element: <RecipeDetailPage /> },
         { path: ':recipeId/edit', element: <RecipeFormPage /> },
       ],

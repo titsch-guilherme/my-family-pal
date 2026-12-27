@@ -169,8 +169,14 @@ export const deleteUserAccount = (d: Draft, userId: string, authTime: number | u
   const user = d.requireUser(userId);
   const nowSeconds = Math.floor(d.ctx.now.getTime() / 1000);
   if (authTime === undefined || nowSeconds - authTime > REAUTHENTICATION_WINDOW_SECONDS) {
-    throw new ForbiddenError('Sign in with Google again to delete the account.', 'reauthentication-required');
+    throw new ForbiddenError('Sign in again to delete the account.', 'reauthentication-required');
   }
+  return eraseAccount(d, user);
+};
+
+/** The rule itself, whoever asks for it: the person in the app or an operator on their behalf (RF-BKO-ACAO-008). */
+export const eraseAccount = (d: Draft, user: UserAccount): { familyDeleted: boolean } => {
+  const { userId } = user;
   let familyDeleted = false;
   if (user.familyId) {
     const acting = actingIn(d, userId, user.familyId);
@@ -683,6 +689,7 @@ const clamped = (update: PreferencesUpdate, now: Date): PreferencesUpdate => {
     firstStepsDismissed: timed(update.firstStepsDismissed),
     language: timed(update.language),
     units: timed(update.units),
+    restSound: timed(update.restSound),
     homeBestStreak: timed(update.homeBestStreak),
     notices: update.notices?.map((n) => ({ ...n, updatedAt: clampTime(n.updatedAt, now) })),
   };

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.menu.domain
 
+import com.myfamilypal.core.common.typedNumber
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -35,15 +36,37 @@ data class MenuMeal(
     val perServing: Macros,
     /** A food the family marked for the meal instead of a recipe: [recipeId] is its id (RF-ALI-ALIMENTO-019). */
     val serving: FoodServing? = null,
+    /** Empty when the recipe has none. */
+    val flexibleIngredients: List<FlexibleIngredient> = emptyList(),
 ) {
     val isFood get() = serving != null
 }
+
+/** A flexible ingredient of the recipe in this meal: what each member eats of it, in g or mL (RN-ALI-CARDAPIO-017, -018). */
+data class FlexibleIngredient(
+    val foodId: String,
+    val name: String,
+    val liquid: Boolean,
+    /** What the recipe gives per serving. */
+    val amountPerServing: Double,
+    val members: List<FlexibleAmount>,
+    val totalAmount: Double,
+)
+
+/** What a member eats of an ingredient: [adjusted] when it is not what the recipe gives for their servings, [manual] when set by hand. */
+data class FlexibleAmount(val memberId: String, val amount: Double, val adjusted: Boolean, val manual: Boolean)
 
 /** One serving of a food of the menu: its default measure when it entered the menu ("1 xícara", "100 g"). */
 data class FoodServing(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val liquid: Boolean)
 
 /** % of the day's target a member's planned day covers; macros absent when the target has no grams for them. */
-data class Coverage(val memberId: String, val date: LocalDate, val kcal: Double, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null)
+data class Coverage(val memberId: String, val date: LocalDate, val kcal: Double, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null) {
+    /**
+     * Whether the target has calories: with only some of the macros there are none to cover (RN-ALI-MACRO-002) and the
+     * service sends 0, which is not "0% da meta" (DIV-1309).
+     */
+    val hasKcalTarget get() = kcal > 0 || listOf(protein, carbs, fat).let { m -> m.all { it == null } || m.none { it == null } }
+}
 
 enum class MenuStatus { Draft, Approved }
 
@@ -82,12 +105,18 @@ data class Slot(val date: LocalDate, val meal: Meal)
 
 data class ServingChange(val memberId: String, val servings: Double)
 
+/** A flexible ingredient set by hand for a member, in g or mL (RN-ALI-CARDAPIO-018). */
+data class AmountChange(val memberId: String, val foodId: String, val amount: Double)
+
 /** Where a week stands from today: past weeks are read-only (RN-ALI-CARDAPIO-011). */
 enum class WeekPosition { Earlier, Past, Current, Next, Later }
 
 /** Warning codes of the service (DEC-104), parsed. */
 sealed interface MenuWarning {
     data object NoTargets : MenuWarning
+
+    /** The member's target changed after the draft was planned (RN-ALI-MACRO-009). */
+    data class TargetChanged(val memberId: String) : MenuWarning
     data class NoRecipes(val meal: Meal) : MenuWarning
     data object RepeatedRecipes : MenuWarning
     data class Restrictions(val codes: List<String>) : MenuWarning
@@ -123,6 +152,7 @@ object MenuRules {
 
     fun parseWarning(code: String): MenuWarning? = when {
         code == "no-targets" -> MenuWarning.NoTargets
+        code.startsWith("targets-changed:") -> code.removePrefix("targets-changed:").takeIf { it.isNotEmpty() }?.let { MenuWarning.TargetChanged(it) }
         code == "repeated-recipes" -> MenuWarning.RepeatedRecipes
         code.startsWith("no-recipes:") -> Meal.of(code.removePrefix("no-recipes:"))?.let { MenuWarning.NoRecipes(it) }
         code.startsWith("restrictions:") -> MenuWarning.Restrictions(code.removePrefix("restrictions:").split(',').filter { it.isNotEmpty() })
@@ -143,14 +173,26 @@ object MenuRules {
     /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
     fun isMet(percent: Double) = percent in 90.0..110.0
 
+    /** The day's target is met when the calories and every macro of the member's target are (DEC-1954); a target without calories has none to meet. */
+    fun isTargetMet(c: Coverage) = listOfNotNull(c.kcal.takeIf { c.hasKcalTarget }, c.protein, c.carbs, c.fat).all(::isMet)
+
     /** Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004). */
     const val SERVING_MIN = 0.5
     const val SERVING_MAX = 3.0
 
     fun parseServing(text: String): Double? {
-        val n = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
+        val n = typedNumber(text).toDoubleOrNull() ?: return null
         if (n < SERVING_MIN || n > SERVING_MAX || (n * 4).roundToInt() / 4.0 != n) return null
         return n
+    }
+
+    /** An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018). */
+    const val AMOUNT_MAX = 10_000.0
+    private val AMOUNT = Regex("""\d+([.,]\d*)?|[.,]\d+""")
+
+    fun parseAmount(text: String): Double? {
+        val n = typedNumber(text).takeIf(AMOUNT::matches)?.toDouble() ?: return null
+        return if (n <= AMOUNT_MAX) Math.round(n * 100) / 100.0 else null
     }
 
     /** "Contém leite: atenção à intolerância à lactose de Guilherme" and the diet conflicts, per member (RN-ALI-RESTRICAO-006). */

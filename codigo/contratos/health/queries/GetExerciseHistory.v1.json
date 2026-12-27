@@ -86,6 +86,13 @@
                 "type": "string",
                 "format": "date-time"
               },
+              "workoutName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Nome do treino quando a sessão foi feita (RN-SAU-TREINO-006); nulo no treino livre."
+              },
               "sets": {
                 "type": "array",
                 "items": {

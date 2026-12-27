@@ -392,6 +392,43 @@ import Testing
         #expect(again.panel?.celebrating == false)
     }
 
+    // MARK: Another person or another family
+
+    private func person(_ name: String) -> HomeContext { HomeContext(displayName: name, familyId: "F-SILVA", memberId: "M-GUILHERME", isAdmin: true) }
+
+    @Test("(DIV-2100, DIV-2101) outra pessoa ou outra família: o Início esquece o que mostrava e lê de novo ao abrir")
+    func resetForgetsAndReadsAgain() async {
+        let service = Service(context: person("Antes")), m = make(service)
+        await m.start(HomeLaunched())
+        #expect(m.context.value?.displayName == "Antes")
+        await service.set(context: person("Depois"))
+        m.reset()
+        #expect(!m.context.isReady && !m.notices.isReady && m.panel == nil && m.guide == nil && m.savedAt == nil)
+        await m.start(HomeLaunched())
+        #expect(m.context.value?.displayName == "Depois")
+    }
+
+    @Test("(DIV-2100, DIV-2101) a leitura que começou antes da troca não volta a mostrar a pessoa ou a família anterior, nem a guarda")
+    func readUnderWayIsThrownAway() async {
+        let service = Service(context: person("Antes")), store = InMemoryHomeStore(), m = make(service, store: store)
+        await service.hold()
+        let old = Task { await m.start(HomeLaunched()) }
+        await eventually("não começou a ler") { await service.reads == ["context"] }
+        m.reset()
+        await service.release()
+        await old.value
+        #expect(!m.context.isReady && m.savedAt == nil && !m.refreshing)
+        #expect(await store.snapshot() == nil)
+    }
+
+    @Test("(DIV-2100) sair da conta apaga também o nome da saudação")
+    func sessionEnds() async {
+        let m = await started()
+        m.sessionName = "Guilherme Silva"
+        m.sessionEnded()
+        #expect(m.sessionName == nil && m.panel == nil && !m.context.isReady)
+    }
+
     @Test("[RF-INI-RESUMO-001] enquanto o contexto carrega, a saudação usa o nome da sessão")
     func loadingUsesSessionName() async {
         let m = make(FakeHomeGateway(state: "carregando"))

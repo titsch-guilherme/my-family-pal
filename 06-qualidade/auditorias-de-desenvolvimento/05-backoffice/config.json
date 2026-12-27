@@ -98,27 +98,6 @@
  "telas_por_plataforma": [],
  "adiamentos": [
   {
-   "rf": "RF-BKO-USOIA-005",
-   "telas": [
-    "FichaFamilia"
-   ],
-   "componentes": [
-    "web-admin-app"
-   ],
-   "casos": [
-    "C01"
-   ],
-   "verificacoes": [
-    "casos",
-    "criterios",
-    "visual",
-    "design"
-   ],
-   "decisao": "DEC-1441",
-   "gatilho": "cartão do assistente na ficha da família",
-   "motivo": "A ficha da família ainda não existe no painel."
-  },
-  {
    "rf": "RF-BKO-ACESSO-004",
    "componentes": [
     "web-admin-app"
@@ -153,20 +132,53 @@
    "motivo": "É a captura `bko-entrar-reautenticar`, que abre pela confirmação de uma ação irreversível."
   },
   {
-   "rf": "RF-BKO-CATBASE-001",
+   "rf": "RF-BKO-ACESSO-003",
    "componentes": [
-    "servico-alimentacao"
+    "web-admin-app"
    ],
    "casos": [
-    "C03"
+    "C01",
+    "C02"
    ],
    "verificacoes": [
     "casos",
     "criterios"
    ],
-   "decisao": "DEC-1427",
-   "gatilho": "exportação do catálogo base (4º PR do serviço)",
-   "motivo": "A exportação usa o formato e o bucket dos lotes, que vêm nos PRs seguintes da mesma frente."
+   "decisao": "DEC-1468",
+   "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
+   "motivo": "A autorização do cliente é a página de login do Cognito: o painel não tem código para ela."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-003",
+   "componentes": [
+    "mcp-backoffice"
+   ],
+   "casos": [
+    "C02"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios"
+   ],
+   "decisao": "DEC-1468",
+   "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
+   "motivo": "Um script fala direto com a API, sem passar pelo servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-003",
+   "componentes": [
+    "web-admin-app"
+   ],
+   "telas": [
+    "Entrar"
+   ],
+   "verificacoes": [
+    "visual",
+    "design"
+   ],
+   "decisao": "DEC-1468",
+   "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
+   "motivo": "É a captura `bko-entrar-autorizar-cliente`, da página de login do Cognito. A outra captura da tela, `bko-entrar-sessao-expirada`, existe e continua sendo refeita."
   }
  ],
  "nativos": [
@@ -259,13 +271,6 @@
     "C02"
    ],
    "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
-  },
-  {
-   "rf": "RF-BKO-ACESSO-002",
-   "criterios": [
-    "C03"
-   ],
-   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
   },
   {
    "rf": "RF-BKO-ACESSO-003",
@@ -460,13 +465,6 @@
     "C04"
    ],
    "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
-  },
-  {
-   "rf": "RF-BKO-CATBASE-007",
-   "criterios": [
-    "C03"
-   ],
-   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
   },
   {
    "rf": "RF-BKO-MCP-001",

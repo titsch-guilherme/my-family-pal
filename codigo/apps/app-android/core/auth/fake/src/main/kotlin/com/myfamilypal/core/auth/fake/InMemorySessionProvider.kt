@@ -25,6 +25,9 @@ class InMemorySessionProvider internal constructor(private val store: SessionSto
 
     override val session: StateFlow<Session?> = state.asStateFlow()
 
+    private val blockedState = MutableStateFlow(false)
+    override val blocked: StateFlow<Boolean> = blockedState.asStateFlow()
+
     override suspend fun accessToken(): String? = state.value?.let { DEV_TOKEN }
 
     override suspend fun signIn(): SignInOutcome {
@@ -42,6 +45,14 @@ class InMemorySessionProvider internal constructor(private val store: SessionSto
 
     override suspend fun signOut() {
         store.save(null)
+        blockedState.value = false
+        state.value = null
+    }
+
+    override suspend fun block() {
+        if (state.value == null) return
+        store.save(null)
+        blockedState.value = true
         state.value = null
     }
 

@@ -18,10 +18,13 @@ export interface SettingsInForce {
 
 /** One value that changed. The fields of `QRY-AdminListAssistantSettingChanges`. */
 export interface SettingChange extends LastChange {
-  readonly setting: 'monthlyCap' | 'requestLimit';
+  readonly setting: 'monthlyCap' | 'requestLimit' | 'familyException';
   readonly field: LimitName | null;
-  readonly previous: number;
-  readonly current: number;
+  /** Of an exception to the cap. */
+  readonly familyId: string | null;
+  /** `null` on either side: the family had, or has now, no exception. */
+  readonly previous: number | null;
+  readonly current: number | null;
   readonly channel: Channel;
   readonly reason: Reason['text'];
 }

@@ -70,6 +70,13 @@ final class FoodsWorld {
         return m
     }
 
+    func suggest(member: String? = nil) async -> TargetsSuggestModel {
+        changes.memberId = member
+        let m = TargetsSuggestModel(useCases: useCases, changes: changes)
+        await m.load()
+        return m
+    }
+
     func restrictions(member: String? = nil) async -> RestrictionsModel {
         changes.memberId = member
         let m = RestrictionsModel(useCases: useCases, changes: changes)

@@ -282,7 +282,7 @@ Cenário: Mesma regra de destino
 
 **Como** usuário, **quero** excluir minha conta pelo meu perfil, **para** exercer meu direito de apagar meus dados.
 
-- Origem: (decidido em 2026-12-07, PQ-030 e PQ-204; PQ-215 adiada). Regras: `RN-IDF-AUTH-010`. Comando: `CMD-DeleteUserAccount`. Status: proposto.
+- Origem: (decidido em 2026-12-07, PQ-030 e PQ-204; PQ-215 adiada). Regras: `RN-IDF-AUTH-010`, `RN-IDF-SENHA-014`. Comando: `CMD-DeleteUserAccount`. Status: proposto.
 - Componentes: app-android, app-ios, web-app, servico-identidade-familia.
 
 ```gherkin
@@ -308,6 +308,30 @@ Cenário: Único administrador ou único adulto ativo
 Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada
   Então a opção "Excluir conta" não aparece
+
+Cenário: Conta com senha
+  Dado que a conta tem senha e o último login foi há mais de 5 minutos
+  Quando o usuário confirma na confirmação reforçada
+  Então o app pede a senha atual, com "Esqueci minha senha" à mão
+  Quando ele informa a senha certa e confirma
+  Então a conta é excluída na hora, sem repetir os passos
+
+Cenário: Senha atual errada na exclusão
+  Dado que o app pediu a senha atual para excluir a conta
+  Quando a senha está errada
+  Então o app mostra "Senha atual incorreta." e a conta não é excluída
+  E as falhas contam para o bloqueio de RF-IDF-SENHA-006, que mostra "Muitas tentativas. Espere alguns minutos e tente de novo."
+
+Cenário: Conta com senha e com Google
+  Dado que a conta entra com a senha e com o Google
+  Quando o app pede a confirmação de que é o usuário
+  Então ele escolhe entre a senha atual e "Confirmar com o Google"
+
+Cenário: Google recusado ou de outra conta
+  Dado que o usuário escolheu entrar de novo com o Google para excluir a conta
+  Quando o login é recusado ou é de outra conta
+  Então a sessão atual continua e nenhuma conta é excluída
+  E o perfil mostra "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil."
 ```
 
 **Casos de teste**
@@ -318,6 +342,10 @@ Cenário: Dependente com conta vinculada
 | C02 Excluir conta | id-fam | web | and, ios, web | and, ios, web |
 | C03 Único administrador ou único adulto ativo | id-fam | and, web | — | and, ios, web |
 | C04 Dependente com conta vinculada | id-fam | and, web | — | — |
+| C05 Conta com senha | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C06 Senha atual errada na exclusão | id-fam | and, ios, web | and, ios, web | — |
+| C07 Conta com senha e com Google | — | and, ios, web | and, ios, web | — |
+| C08 Google recusado ou de outra conta | — | and, ios, web | and, ios, web | — |
 
 ### RF-IDF-AUTH-011 — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
 

@@ -140,3 +140,20 @@ describe('management of the workouts and goals of a member', () => {
     expect(await h.preview('bia', 'AdminDeleteGoal', { goalId: 'nope', familyId: 'nope' })).toMatchObject({ status: 404, body: { code: 'family-not-found' } });
   });
 });
+
+describe('trail of the refusals', () => {
+  it('[RF-BKO-AUDIT-001] C04 Falha também é registrada: refused by the role and by a rule of the domain, with the code', async () => {
+    const h = await makeAdminHarness();
+    h.reveal('marina');
+    expect((await h.preview('caio', 'AdminDeleteGoal', { goalId: 'nope' })).status).toBe(403);
+    expect(h.trail.records.at(-1)).toMatchObject({ operatorId: 'caio', operation: 'AdminDeleteGoal', result: 'refused', code: 'role_not_allowed' });
+    expect((await h.preview('bia', 'AdminDeleteGoal', { goalId: 'nope' })).status).toBe(404);
+    expect(h.trail.records.at(-1)).toMatchObject({ operatorId: 'bia', operation: 'AdminDeleteGoal', familyId: FAMILY, result: 'refused', code: 'goal-not-found' });
+  });
+
+  it('[RF-BKO-AUDIT-001] C04 Falha também é registrada: the use case refuses with a code for the trail', async () => {
+    const { repo, directory, clock, ids, reveals } = await makeAdminHarness();
+    const refusal = adminCommands({ repo, directory, clock, ids, reveals }).deleteGoal.preview({ familyId: FAMILY, goalId: 'nope' }, SESSION);
+    await expect(refusal).rejects.toMatchObject({ code: 'goal-not-found' });
+  });
+});

@@ -1,6 +1,8 @@
 package com.myfamilypal.feature.foods
 
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.domain.Targets
+import com.myfamilypal.feature.foods.fake.FakeTargets
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -18,6 +20,15 @@ class RfAliDiario014Test : FoodsScreenTest() {
         assertTrue(s.hasLabel("Carboidrato: 172 de 248 g"))
         assertTrue(s.hasLabel("Proteína: 60 de 138 g"))
         assertTrue(s.hasLabel("Gordura: 34 de 73 g"))
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-014) C01 Resumo com meta so de proteina mostra a proteina e nao o convite`() {
+        s.world.state.diary.targets["guilherme"] = FakeTargets(Targets(kcal = null, proteinG = 120.0, carbsG = null, fatG = null), emptyList())
+        s.diary()
+        assertTrue(s.hasLabel("Proteína: 60 de 120 g"))
+        s.exists("Ajustar meta")
+        s.absent("Defina uma meta para ver quanto falta.")
     }
 
     @Test

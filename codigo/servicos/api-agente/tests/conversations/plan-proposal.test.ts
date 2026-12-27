@@ -53,7 +53,7 @@ describe('a workout plan put together on request, with the real services', () =>
       saveEnabled: true,
       state: 'pending',
       items: [
-        { title: 'A · Empurrar', detail: 'Dia 1 · 2 exercícios · 45 min', lines: [expect.stringMatching(/^Supino.* · 4 × 10 · 90 s$/), expect.stringMatching(/ · 12, 10 · 90 s$/)] },
+        { title: 'A · Empurrar', detail: 'Dia 1 · 2 exercícios · 45 min', lines: [expect.stringMatching(/^Supino.* · 4 × 10 · 90 s$/), expect.stringMatching(/ · 2 × 12, 10 · 90 s$/)] },
         { title: 'B · Core', detail: 'Dia 2 · 1 exercício', lines: [expect.stringMatching(/^Prancha.* · 2 × 40 s · 45 s$/)] },
       ],
     });

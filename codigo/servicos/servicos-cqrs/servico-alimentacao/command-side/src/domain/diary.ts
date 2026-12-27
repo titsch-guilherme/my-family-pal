@@ -89,6 +89,8 @@ export interface RecipeSnapshot {
    * in the menus from before the list. In a planned food, only when it is a composite one (RN-ALI-ALIMENTO-020).
    */
   readonly ingredientsPerServing?: ReadonlyArray<DishIngredient>;
+  /** The ingredients whose amount the menu may change for each member (RN-ALI-CARDAPIO-017). Only in the menu. */
+  readonly flexibleIngredients?: ReadonlyArray<FlexibleIngredient>;
 }
 
 export interface DishIngredient {
@@ -98,6 +100,14 @@ export interface DishIngredient {
   /** Grams or milliliters in one serving. */
   readonly amount: number;
   readonly measure: { readonly measureId: string; readonly measureName: string; readonly baseAmount: number } | null;
+  /** The composite ingredient of the recipe it came out of: it follows that one when the menu adjusts it. */
+  readonly partOf?: string;
+}
+
+/** A flexible ingredient of the recipe, with what its amount in one serving is worth. */
+export interface FlexibleIngredient extends DishIngredient {
+  readonly values: Macros;
+  readonly nutrients: Readonly<Record<string, number>>;
 }
 
 export const QUANTITY_MAX = 9999;

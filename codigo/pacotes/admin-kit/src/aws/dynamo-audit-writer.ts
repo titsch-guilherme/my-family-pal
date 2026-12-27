@@ -1,5 +1,5 @@
 import { PutCommand } from '@aws-sdk/lib-dynamodb';
-import type { AuditRecord, AuditWriter } from '../ports.ts';
+import { aboutOf, type AuditRecord, type AuditWriter } from '../ports.ts';
 import type { AwsClientLike } from './clients.ts';
 
 /** RN-BKO-AUDIT-004: kept for 2 years, then deleted by itself. */
@@ -15,12 +15,14 @@ export class DynamoAuditWriter implements AuditWriter {
     this.#table = table;
   }
 
-  async append({ at, ...record }: AuditRecord): Promise<void> {
+  async append(entry: AuditRecord): Promise<void> {
+    const { at, ...record } = entry;
     const time = at.toISOString();
+    const about = aboutOf(entry);
     await this.#client.send(
       new PutCommand({
         TableName: this.#table,
-        Item: { PK: `DAY#${time.slice(0, 10)}`, SK: `${time}#${record.id}`, ...record, at: time, expiresAt: Math.floor(at.getTime() / 1000) + RETENTION_SECONDS },
+        Item: { PK: `DAY#${time.slice(0, 10)}`, SK: `${time}#${record.id}`, ...record, ...(about ? { about } : {}), at: time, expiresAt: Math.floor(at.getTime() / 1000) + RETENTION_SECONDS },
         ConditionExpression: 'attribute_not_exists(PK)',
       }),
     );

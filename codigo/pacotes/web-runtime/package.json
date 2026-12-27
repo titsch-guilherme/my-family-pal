@@ -8,6 +8,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./device-storage": "./src/device-storage.ts",
     "./react": "./src/react/index.tsx"
   },
   "scripts": {

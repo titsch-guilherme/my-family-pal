@@ -13,6 +13,10 @@ export interface SiteHeaders {
   readonly photoOrigin?: string | undefined;
   /** Managed login of a site that does not sign in with the families' pool (the backoffice). */
   readonly cognitoPrefix?: string;
+  /** Buckets its pages send files straight to. */
+  readonly uploadOrigins?: readonly string[];
+  /** The assistant of the site takes dictation (RF-IA-CONVERSA-015). The browser still asks the person. */
+  readonly microphone?: boolean;
   /** Kept out of the search engines in every environment, prod included. */
   readonly noIndex?: boolean;
 }
@@ -24,14 +28,14 @@ export interface SiteHeaders {
  * while components set inline styles. GA4 (RN-LND-COOKIES-002) is not configured yet: when the landing gets its
  * measurement id, its origins go here.
  */
-export const contentSecurityPolicy = (config: EnvConfig, { agentOrigin, photoOrigin, cognitoPrefix }: SiteHeaders = {}): string =>
+export const contentSecurityPolicy = (config: EnvConfig, { agentOrigin, photoOrigin, cognitoPrefix, uploadOrigins = [] }: SiteHeaders = {}): string =>
   [
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    `connect-src 'self' ${cognitoLoginOrigin(config, cognitoPrefix)} https://cognito-idp.${config.region}.amazonaws.com https://dataplane.rum.${config.region}.amazonaws.com${[agentOrigin, photoOrigin].map((origin) => (origin ? ` ${origin}` : '')).join('')}`,
+    `connect-src 'self' ${cognitoLoginOrigin(config, cognitoPrefix)} https://cognito-idp.${config.region}.amazonaws.com https://dataplane.rum.${config.region}.amazonaws.com${[agentOrigin, photoOrigin, ...uploadOrigins].map((origin) => (origin ? ` ${origin}` : '')).join('')}`,
     // A compression worker of the telemetry SDK starts from a blob URL.
     "worker-src 'self' blob:",
     "object-src 'none'",
@@ -41,7 +45,8 @@ export const contentSecurityPolicy = (config: EnvConfig, { agentOrigin, photoOri
   ].join('; ');
 
 /** Browser features no page of the site uses. */
-export const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()';
+export const permissionsPolicy = ({ microphone = false }: Pick<SiteHeaders, 'microphone'> = {}): string =>
+  `camera=(), microphone=(${microphone ? 'self' : ''}), geolocation=(), payment=(), usb=(), interest-cohort=()`;
 
 /** Outside prod nothing is indexed (RN-LND-LEGAL-002): the header covers every file, robots.txt covers the crawlers. */
 export const noIndex = (config: EnvConfig): boolean => config.name !== 'prod';
@@ -55,7 +60,7 @@ export const webHeaders = (config: EnvConfig, site: SiteHeaders = {}): Readonly<
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Content-Security-Policy': contentSecurityPolicy(config, site),
-  'Permissions-Policy': PERMISSIONS_POLICY,
+  'Permissions-Policy': permissionsPolicy(site),
   ...(site.noIndex || noIndex(config) ? { 'X-Robots-Tag': NO_INDEX_HEADER } : {}),
 });
 

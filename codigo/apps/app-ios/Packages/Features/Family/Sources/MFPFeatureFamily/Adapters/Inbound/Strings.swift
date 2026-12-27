@@ -208,6 +208,12 @@ enum T {
     static var preferencesUnitsTrainingLoad: String { pick("Carga dos treinos", "Training load") }
     static var preferencesUnitsFood: String { pick("Alimentos", "Food") }
     static var preferencesUnitsFixedNote: String { pick("Energia fica sempre em kcal, e dobras cutâneas, em mm.", "Energy is always in kcal, and skinfolds in mm.") }
+    static var preferencesRestSound: String { pick("Som do fim do descanso", "Rest end sound") }
+    static var preferencesRestSoundBody: String { pick("Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.", "Plays in the last 3 seconds of a rest. To turn it off, use the workout session menu.") }
+    static var preferencesRestSoundClassic: String { pick("Clássico", "Classic") }
+    static var preferencesRestSoundClassicDetail: String { pick("Três toques e um sinal longo no fim. É o padrão.", "Three beeps and a long tone at the end. This is the default.") }
+    static var preferencesRestSoundLow: String { pick("Grave", "Low") }
+    static var preferencesRestSoundLowDetail: String { pick("Os mesmos toques, em tons mais baixos.", "The same beeps, in lower tones.") }
     static var preferencesTraining: String { pick("Padrões de treino", "Workout defaults") }
     static func preferencesTrainingMeta(_ sets: Int, _ reps: Int, _ seconds: Int, _ rest: String) -> String { pick("\(sets) × \(reps) · \(sets) × \(seconds) s por tempo · descanso \(rest)", "\(sets) × \(reps) · \(sets) × \(seconds) s timed · \(rest) rest") }
     static var preferencesTrainingBody: String { pick("Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.", "They apply to exercises added to your workouts from now on. Exercises already in your workouts don't change.") }
@@ -335,6 +341,8 @@ enum T {
     static var aboutUsdaName: String { pick("USDA FoodData Central", "USDA FoodData Central") }
     static var aboutSourceLink: String { pick("Ver a fonte", "View source") }
     static var aboutLicenseLink: String { pick("Ver a licença", "View license") }
+    static var aboutOffOpenCopyBody: String { pick("A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.", "The copy we use, with our adaptations, is open to download under the same license. It's a large file.") }
+    static var aboutOpenDataLink: String { pick("Baixar os dados", "Download the data") }
     static var aboutOffline: String { pick("Sem conexão. Esta página abre quando a internet voltar.", "No connection. This page opens when you're back online.") }
     static var aboutFaqTopicsItem1: String { pick("Família e convites", "Family and invites") }
     static var aboutFaqTopicsItem2: String { pick("Alimentação", "Food") }

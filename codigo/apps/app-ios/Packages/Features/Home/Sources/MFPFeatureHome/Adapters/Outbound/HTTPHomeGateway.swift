@@ -7,16 +7,21 @@ public struct HTTPHomeGateway: HomeGateway {
     private let client: APIClient
     public init(client: APIClient) { self.client = client }
 
+    /// The account waits for the version this run wrote (ADR-0078): right after "Criar família" the read could still come
+    /// without the family, and the Home took the admin for a member without one (DIV-1616). The first read says whose
+    /// account it is.
     public func myContext() async throws -> HomeContext {
-        let c: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
+        let first: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
+        let c = await client.written.minVersion(first.userId) == nil ? first : try await client.written.read(first.userId) { [client] minVersion in
+            let params = [String: String]().withMinVersion(minVersion)
+            return try await client.send(.query(FamilyContracts.getMyContextPath, queryItems: params.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
         return HomeContext(displayName: c.displayName, familyId: c.family?.familyId, memberId: c.family?.memberId, isAdmin: c.family?.role == "admin",
                            isDependent: c.family?.kind == "dependent")
     }
 
     public func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? {
-        let r: WeeklyMenuResponse = try await client.send(.query(NutritionContracts.getWeeklyMenu, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "weekStart", value: weekStart.iso),
-        ]))
+        let r: WeeklyMenuResponse = try await client.queryNutrition(NutritionContracts.getWeeklyMenu, ["familyId": familyId, "weekStart": weekStart.iso])
         guard let m = r.menu, let start = LocalDate(iso: m.weekStart) else { return nil }
         let meals = (m.meals ?? []).compactMap { meal -> MenuMeal? in
             guard let slot = MealSlot(rawValue: meal.meal), let date = LocalDate(iso: meal.date) else { return nil }
@@ -54,15 +59,15 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary {
-        try await client.send(.query(NutritionContracts.getHomeNutritionSummary, queryItems: Self.items(familyId, period)))
+        try await client.queryNutrition(NutritionContracts.getHomeNutritionSummary, Self.params(familyId, period))
     }
 
     public func healthSummary(familyId: String, period: SummaryPeriod) async throws -> HomeHealthSummary {
-        try await client.send(.query(HealthWorkoutsContracts.getHomeHealthSummaryPath, queryItems: Self.items(familyId, period)))
+        try await client.queryHealth(HealthWorkoutsContracts.getHomeHealthSummaryPath, Self.params(familyId, period))
     }
 
-    private static func items(_ familyId: String, _ period: SummaryPeriod) -> [URLQueryItem] {
-        [URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "date", value: period.date.iso), URLQueryItem(name: "from", value: period.from.iso)]
+    private static func params(_ familyId: String, _ period: SummaryPeriod) -> [String: String] {
+        ["familyId": familyId, "date": period.date.iso, "from": period.from.iso]
     }
 
     /// INI-P-10: the assistant does not serve QRY-ListConversations yet; the step stays not done.

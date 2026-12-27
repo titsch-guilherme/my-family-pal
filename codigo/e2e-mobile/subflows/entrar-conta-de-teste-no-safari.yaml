@@ -6,6 +6,28 @@ name: entrar no web-app pelo Safari com a conta de teste
 ---
 - openLink: ${MFP_E2E_BASE_URL}/app/
 - extendedWaitUntil:
+    visible: "Entrar com e-mail|Criar sua família|Pular|Família"
+    timeout: 30000
+# Uma jornada interrompida deixa a conta dela aberta no Safari: sai antes de entrar com esta.
+- runFlow:
+    when:
+      visible: "Criar sua família"
+    commands:
+      - tapOn: "Sair da conta"
+      - runFlow:
+          when:
+            visible: "Sair da conta neste dispositivo\\?"
+          commands:
+            - tapOn:
+                text: "Sair da conta"
+                index: -1
+- runFlow:
+    when:
+      visible: "Pular|Família"
+    commands:
+      - runFlow: sair-no-safari.yaml
+      - openLink: ${MFP_E2E_BASE_URL}/app/
+- extendedWaitUntil:
     visible: "Entrar com e-mail"
     timeout: 30000
 # O aviso de cookies cobre o formulário; a jornada recusa o que não é essencial.

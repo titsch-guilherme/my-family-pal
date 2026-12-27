@@ -261,6 +261,44 @@
           "minItems": 0,
           "maxItems": 100
         },
+        "alertRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "service-refusals",
+                  "executor-blocks",
+                  "third-party-content",
+                  "limited-requests",
+                  "early-monthly-cap"
+                ]
+              },
+              "threshold": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "window": {
+                "type": "string",
+                "enum": [
+                  "ten-minutes",
+                  "day",
+                  "month"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "threshold",
+              "window"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 10
+        },
         "confirmationOverrides": {
           "type": "array",
           "items": {
@@ -406,6 +444,7 @@
       "required": [
         "pauses",
         "alerts",
+        "alertRules",
         "confirmationOverrides",
         "tools",
         "nextCursor"

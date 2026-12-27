@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-TREINO-003 — Criar treino.
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MARINA, THEO } from '../src/adapters/outbound/fake-household.ts';
 import { copyTargets } from '../src/domain/members.ts';
@@ -37,6 +37,75 @@ describe('RF-SAU-TREINO-003', () => {
     expect((await screen.findAllByText('Treino Z', undefined, { timeout: 4000 })).length).toBeGreaterThan(0);
     expect(stale).toBeLessThanOrEqual(0);
   });
+
+  for (const [what, path, command] of [
+    ['novo', '/workouts/new?ex=barbell-bench-press&name=Treino%20A', 'createWorkout'],
+    ['editado', '/workouts/w-legs-1/edit', 'updateWorkout'],
+  ] as const) {
+    it(`[RF-SAU-TREINO-003] C01 quem sai com o treino ${what} ainda sendo salvo fica onde está`, async () => {
+      let arrive = () => {};
+      let answered = false;
+      await renderWorkouts(path, {
+        edit: (f) => {
+          const library = f.library as unknown as Record<typeof command, (...args: unknown[]) => Promise<unknown>>;
+          const send = library[command].bind(f.library);
+          library[command] = async (...args) => {
+            await new Promise<void>((resolve) => (arrive = resolve));
+            const result = await send(...args);
+            answered = true;
+            return result;
+          };
+        },
+      });
+      await screen.findAllByRole('listitem');
+      const library = await screen.findByRole('link', { name: 'Biblioteca de exercícios' });
+      fireEvent.click(await button('Salvar'));
+      fireEvent.click(library);
+      const search = await screen.findByRole('searchbox', { name: 'Buscar exercício' });
+      arrive();
+      await waitFor(() => expect(answered).toBe(true));
+      await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+      expect(search.isConnected).toBe(true);
+      expect(screen.queryByRole('heading', { level: 1, name: 'Treinos' })).toBeNull();
+    });
+  }
+
+  for (const [when, late] of [
+    ['com a primeira gravação ainda a caminho', true],
+    ['com a primeira gravação já respondida', false],
+  ] as const) {
+    it(`[RF-SAU-TREINO-003] C01 sair para a Biblioteca, voltar e salvar de novo muda o mesmo treino, ${when}`, async () => {
+      let arrive = () => {};
+      let created = 0;
+      const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20A', {
+        edit: (f) => {
+          const create = f.library.createWorkout.bind(f.library);
+          f.library.createWorkout = async (...args) => {
+            created += 1;
+            await new Promise<void>((resolve) => (arrive = resolve));
+            return create(...args);
+          };
+        },
+      });
+      const library = await screen.findByRole('link', { name: 'Biblioteca de exercícios' });
+      fireEvent.click(await button('Salvar'));
+      await waitFor(() => expect(created).toBe(1));
+      fireEvent.click(library);
+      await screen.findByRole('searchbox', { name: 'Buscar exercício' });
+      if (!late) {
+        arrive();
+        await waitFor(() => expect(newWorkouts(fake, 'Treino A')).toHaveLength(1));
+      }
+      fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
+      fireEvent.change(await screen.findByLabelText('Nome do treino'), { target: { value: 'Treino B' } });
+      fireEvent.click(await button('Salvar'));
+      if (late) arrive();
+      await waitFor(() => expect(newWorkouts(fake, 'Treino B')).toHaveLength(1));
+      expect(newWorkouts(fake, 'Treino A')).toHaveLength(0);
+      expect(created).toBe(1);
+      expect(await screen.findByRole('heading', { level: 1, name: 'Treinos' })).toBeTruthy();
+    });
+  }
 
   it('[RF-SAU-TREINO-003] C01 série sem repetições nem duração é recusada, como no serviço', async () => {
     const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20A');

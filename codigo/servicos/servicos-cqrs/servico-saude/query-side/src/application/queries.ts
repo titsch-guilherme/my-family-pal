@@ -109,6 +109,8 @@ const sessionExerciseView = (e: SessionExercise) => ({
   supersetGroup: e.supersetGroup,
   ...(e.note ? { note: e.note } : {}),
   ...(e.skipped ? { skipped: true } : {}),
+  ...(e.replacesExerciseId !== undefined ? { replacesExerciseId: e.replacesExerciseId } : {}),
+  ...(e.replaced ? { replaced: true } : {}),
 });
 
 /**
@@ -242,6 +244,7 @@ const handlersOf = (deps: QueryDeps) => {
         .map(({ s, e }) => ({
           sessionId: s.id,
           performedAt: s.performedAt,
+          workoutName: s.workoutName,
           sets: e.sets.filter((set) => set.completedAt !== undefined),
           estimatedOneRepMaxKg: sessionOneRepMax(e),
           volumeKg: exerciseVolume(e),
@@ -309,6 +312,7 @@ const handlersOf = (deps: QueryDeps) => {
               model: active.model,
               ...(active.days ? { days: active.days } : {}),
               ...(active.cycle ? { cycle: active.cycle } : {}),
+              createdBy: authorOf(active.createdBy),
             }
           : null,
         next: next && nextName ? { ...next, workoutName: nextName } : null,

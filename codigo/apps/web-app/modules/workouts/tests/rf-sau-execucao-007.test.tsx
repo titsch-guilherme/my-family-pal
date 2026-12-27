@@ -85,7 +85,8 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     const before = sessionOf(fake).exercises;
     await click('Concluir treino');
     await heading('Treino concluído');
-    const page = document.querySelector('.mfp-rs-page')!;
+    const page = document.querySelector<HTMLElement>('.mfp-rs-page')!;
+    expect(page.style.touchAction).toBe('pan-y pinch-zoom');
     fireEvent.touchStart(page, { touches: [{ clientX: 100, clientY: 300 }] });
     fireEvent.touchEnd(page, { changedTouches: [{ clientX: 300, clientY: 300 }] });
     expect(await heading('Tríceps corda')).toBeTruthy();
@@ -97,6 +98,46 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     await heading('Treino concluído');
     await click('Exercício 1 de 7: Barra fixa (feito)');
     expect(await heading('Barra fixa')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-007] C05 Ir ao resumo e voltar: a nota escrita no resumo continua lá', async () => {
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    const note = () => screen.getByLabelText<HTMLInputElement>(/^Nota/);
+    const toSummary = async () => {
+      await click(/^Exercício 7 de 7/);
+      await click('Concluir treino');
+      await heading('Treino concluído');
+    };
+    fireEvent.change(note(), { target: { value: 'Ombro incomodou' } });
+    await click('Exercício 1 de 7: Barra fixa (feito)');
+    await heading('Barra fixa');
+    expect(sessionOf(fake).note).toBe('Ombro incomodou');
+    await toSummary();
+    expect(note().value).toBe('Ombro incomodou');
+    // Erased, it is gone from the session too; with nothing changed, leaving sends nothing.
+    fireEvent.change(note(), { target: { value: '' } });
+    await click('Voltar ao treino', 'link');
+    await waitFor(() => expect(sessionOf(fake).note).toBeUndefined());
+    await toSummary();
+    const drafts = fake.state.session.drafts.length;
+    await click('Voltar ao treino', 'link');
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Treino concluído' })).toBeNull());
+    expect(fake.state.session.drafts).toHaveLength(drafts);
+  });
+
+  it('[RF-SAU-EXECUCAO-007] C05 A nota de um treino salvo ou descartado não volta como rascunho', async () => {
+    for (const end of ['Salvar treino', 'Descartar treino']) {
+      const fake = await open('/workouts/session/summary?state=resumo');
+      await heading('Treino concluído');
+      fireEvent.change(screen.getByLabelText(/^Nota/), { target: { value: 'Ombro incomodou' } });
+      const drafts = fake.state.session.drafts.length;
+      await click(end);
+      if (end === 'Descartar treino') await click('Descartar');
+      await waitFor(() => expect(screen.queryByRole('heading', { name: 'Treino concluído' })).toBeNull());
+      expect(fake.state.session.drafts).toHaveLength(drafts);
+      cleanup();
+    }
   });
 
   it('[RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo', async () => {
@@ -145,7 +186,7 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     fireEvent.click(section.getByRole('button', { name: /^Corrigir a série 1/ }));
     fireEvent.change(section.getByLabelText('Série 1 · kg'), { target: { value: '16' } });
     fireEvent.click(section.getByRole('button', { name: 'Pronto' }));
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(section.getByRole('button', { name: /^Corrigir a série 1: 14 kg/ })).toBeTruthy();
     expect(sessionOf(fake).exercises[3]!.sets[0]!.loadKg).toBe(14);
   });
@@ -166,7 +207,7 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     await heading('Tríceps corda');
     await click('Adicionar série');
     await click('Registrar série');
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(await heading('Tríceps corda')).toBeTruthy();
     // The set is still there to log; this time the service takes it, and the summary opens with it.
     await click('Registrar série');

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { TOOL_DEFINITIONS } from '../../src/adapters/outbound/tools/catalog.generated.ts';
 import { streamErrors } from '../contract.ts';
 import { cardOf } from '../chat.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
@@ -103,12 +102,25 @@ describe('changes of a recipe, with the real services', () => {
     expect(await refused(world, 'update_recipe', { recipeId, name: 'Misto' })).toContain('Nothing changes');
   });
 
-  it('[RN-ALI-RECEITA-014] an ingredient marked as flexible on the screen stays so: the card cannot say the mark, so the tool does not offer it', async () => {
+  it('[RN-ALI-RECEITA-014] an ingredient turns flexible or fixed, and the card says it; not said, it stays as it was', async () => {
     const { world, foodId } = await setup();
     const line = (quantity: number) => ({ foodId, measureId: 'gram', quantity });
     const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Torrada', servings: 1, meals: ['breakfast'], ingredients: [{ ...line(100), flexible: true }] });
     await ask(world, 'update_recipe', { recipeId, ingredients: [line(200)] });
     expect((await stored<Recipe>(world, 'recipe'))[0]).toMatchObject({ ingredients: [{ quantity: 200, flexible: true }] });
-    expect(JSON.stringify(TOOL_DEFINITIONS.find(({ name }) => name === 'update_recipe')?.inputSchema)).not.toContain('flexible');
+    expect((await ask(world, 'update_recipe', { recipeId, ingredients: [{ ...line(200), flexible: false }] })).meta).toBe('Pão da casa: − Flexível');
+    expect((await stored<Recipe>(world, 'recipe'))[0]).not.toMatchObject({ ingredients: [{ flexible: true }] });
+    expect((await ask(world, 'update_recipe', { recipeId, ingredients: [{ ...line(150), flexible: true }] })).meta).toBe('Pão da casa: + Flexível · Pão da casa 200 g → 150 g');
+    expect(await refused(world, 'update_recipe', { recipeId, ingredients: [{ ...line(150), flexible: true }] })).toContain('Nothing changes');
+  });
+
+  it('[RN-ALI-RECEITA-014] a new ingredient comes in flexible only when it has calories, as the service keeps it', async () => {
+    const { world, foodId } = await setup();
+    const create = (name: string, values: object) => world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { ...BREAD, name, values });
+    const [cheese, salt] = [(await create('Queijo', BREAD.values)).foodId, (await create('Sal', { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 })).foodId];
+    const line = (id: string, extra: object = {}) => ({ foodId: id, measureId: 'gram', quantity: 10, ...extra });
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Torrada', servings: 1, meals: ['breakfast'], ingredients: [line(foodId)] });
+    const card = await ask(world, 'update_recipe', { recipeId, ingredients: [line(foodId), line(cheese, { flexible: true }), line(salt, { flexible: true })] });
+    expect(card.meta).toBe('+ Queijo 10 g (Flexível) · + Sal 10 g');
   });
 });

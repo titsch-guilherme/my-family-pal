@@ -25,8 +25,6 @@ export function planSummaryText(p: PlanSummary): string {
   return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(p.days, workoutsText(p.workouts), countText(p.rests, t.workouts.countRestsOne, t.workouts.countRests)));
 }
 
-/** "2 de nov." / "Nov 2". */
-
 /** "8 exercícios · cerca de 1 h 05 · ontem". */
 export const freeWorkoutMeta = (w: FreeWorkout, today: string): string => dot(exercisesText(w.exerciseCount), t.workouts.aboutDuration(duration(w.estimatedMinutes)), lastDone(w.lastSessionAt, today) ?? t.workouts.notDoneYet);
 
@@ -48,7 +46,7 @@ export function PlansPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const member = useMember(hh);
+  const [member, familyRead] = useMember(household);
   const memberId = member?.memberId ?? '';
   const plans = useQuery({ retry: retryLateMember, queryKey: keys.plans(memberId), queryFn: ({ signal }) => uc.plans(memberId, { signal }), enabled: !!member });
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -56,6 +54,8 @@ export function PlansPage() {
   const choose = useCommand(uc.choosePlan);
   const remove = useCommand(uc.deletePlan);
   const seeded = useRef(false);
+  /** The sheet closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const data = plans.data;
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export function PlansPage() {
     setOverlay({ kind: open.overlay, planId: open.plan });
   }, [proto, data]);
 
-  if (!hh || !member) return <LoadState of={[household]} />;
+  if (!hh || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(hh, member);
   const back = withParams(ROOT, keep);
   const today = uc.today();
@@ -150,7 +150,11 @@ export function PlansPage() {
               onClick={async () => {
                 if (!shown) return;
                 close();
-                await archive.mutateAsync([shown.planId]);
+                try {
+                  await archive.mutateAsync([shown.planId]);
+                } catch {
+                  return notSaved();
+                }
                 snackbar({ text: t.workouts.archived(shown.name) });
                 navigate(back);
               }}
@@ -193,7 +197,11 @@ export function PlansPage() {
                 className="mfp-button mfp-button--primary mfp-button--lg"
                 onClick={async () => {
                   close();
-                  await choose.mutateAsync([member.memberId, shown.planId]);
+                  try {
+                    await choose.mutateAsync([member.memberId, shown.planId]);
+                  } catch {
+                    return notSaved();
+                  }
                   navigate(back);
                 }}
               >
@@ -224,7 +232,7 @@ export function PlansPage() {
               onClick={async () => {
                 if (!shown) return;
                 close();
-                await remove.mutateAsync([shown.planId]);
+                await remove.mutateAsync([shown.planId]).catch(notSaved);
               }}
             >
               {t.common.delete}

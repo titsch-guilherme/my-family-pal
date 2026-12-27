@@ -1,0 +1,110 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-001][RF-SAU-TREINO-008] 55 treinos entre adultos"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 55 — Treinos entre os adultos da família (módulo 03, Android). Caixa preta contra dev (ADR-0066): duas contas
+# num aparelho, uma por vez. A Ana monta um treino, cadastra o dependente Theo e convida o Bruno, um adulto sem papel de
+# administrador; o Bruno vê o treino da Ana e cria um para o Theo. Nada é simulado. Porte de parte da jornada web 03/12.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-001 · C03 Outro adulto
+#   RF-SAU-TREINO-008 · C02 Membro adulto também é responsável
+#
+# No iPhone o link do convite abre no Safari (PQ-182): a pessoa aceita pelo web-app e segue no app.
+# A cópia de um plano entre os dois adultos (TREINO-016 C01) está na jornada 65.
+
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - stopApp: com.apple.mobilesafari
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bruno Teste"
+      CONTA: bruno
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "agachamento livre"
+      EXERCICIO: "Agachamento livre"
+      NOME: "Pernas da Ana"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Theo"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Bruno"
+- evalScript: ${output.linkBruno = output.link}
+
+# Bruno entra e aceita o convite: vira membro adulto, sem o papel de administrador.
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.bruno.email}
+      SENHA: ${output.bruno.senha}
+      LINK: ${output.linkBruno}
+      BOTAO: "Aceitar convite"
+      AREA: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Bruno escolhe a Ana no seletor e vê o treino dela, com o exercício (TREINO-001 C03).
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Ana.*"
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "Pernas da Ana"
+- extendedWaitUntil:
+    visible: "Agachamento livre"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-55-treino-da-ana
+
+# Bruno cria um treino para o Theo; ele entra direto na lista do Theo, sem aprovação, e não na do Bruno (TREINO-008 C02).
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Theo"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+      NOME: "Treino do Theo"
+- assertNotVisible: ".*[Aa]prova.*"
+- takeScreenshot: ${PLAT}-e2e-03-55-treino-para-o-theo
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Você"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 20000

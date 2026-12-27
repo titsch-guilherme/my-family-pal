@@ -38,7 +38,7 @@ export const problemOf = ({ name, exercises }: { readonly name: string; readonly
 /** One value when it is the same in every set; all of them otherwise. */
 const eachOrAll = (labels: readonly string[]): string => (new Set(labels).size === 1 ? (labels[0] ?? '') : labels.join(', '));
 
-/** "Supino reto com barra · 4 × 10 · 40 kg · 90 s", as in the prototype, with the load in the unit of the person. */
+/** "Supino reto com barra · 4 × 10 · 40 kg · 90 s", or "4 × 13, 9, 11, 11" when the sets differ, with the load in the unit of the person. */
 export const lineOf = ({ sets, restSeconds, supersetGroup, note }: AskedExercise, exercise: LibraryExercise, reader: Reader): string => {
   const { locale } = reader;
   const timed = isTimed(exercise);
@@ -47,7 +47,7 @@ export const lineOf = ({ sets, restSeconds, supersetGroup, note }: AskedExercise
   return joined(
     supersetGroup ? `${textOf('workouts.superset', locale)} ${supersetGroup}` : undefined,
     exercise.name,
-    new Set(targets).size === 1 ? `${targets.length} × ${targets[0]}` : targets.join(', '),
+    `${targets.length} × ${eachOrAll(targets)}`,
     loads.length > 0 ? eachOrAll(loads) : undefined,
     `${restSeconds ?? DEFAULT_REST_SECONDS} s`,
     note,

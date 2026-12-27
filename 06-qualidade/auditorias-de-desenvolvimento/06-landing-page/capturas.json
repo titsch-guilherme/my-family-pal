@@ -471,14 +471,18 @@
         "RF-LND-LEGAL-004",
         "RF-LND-LEGAL-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-LEGAL-004:C01",
+        "RF-LND-LEGAL-004:C04",
+        "RF-LND-LEGAL-004:C05"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 30017)",
+      "sha": "cab51dabba",
+      "capturado_em": "2026-12-26T19:51:02",
       "origem": "playwright"
     },
     {
@@ -491,14 +495,18 @@
         "RF-LND-LEGAL-004",
         "RF-LND-LEGAL-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-LEGAL-004:C01",
+        "RF-LND-LEGAL-004:C04",
+        "RF-LND-LEGAL-004:C05"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 30017)",
+      "sha": "cab51dabba",
+      "capturado_em": "2026-12-26T19:51:04",
       "origem": "playwright"
     },
     {
@@ -1041,9 +1049,9 @@
       "tema": "claro",
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 23758)",
+      "sha": "af208508b2",
+      "capturado_em": "2026-12-26T19:38:38",
       "origem": "playwright"
     },
     {
@@ -1062,9 +1070,9 @@
       "tema": "claro",
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 23758)",
+      "sha": "af208508b2",
+      "capturado_em": "2026-12-26T19:38:40",
       "origem": "playwright"
     },
     {
@@ -1083,9 +1091,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 23758)",
+      "sha": "af208508b2",
+      "capturado_em": "2026-12-26T19:38:43",
       "origem": "playwright"
     },
     {
@@ -1104,9 +1112,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 23758)",
+      "sha": "af208508b2",
+      "capturado_em": "2026-12-26T19:38:45",
       "origem": "playwright"
     },
     {

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-EXERCICIO-005 Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)
@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Durante a execução` | `51795958ea625ff3` | E2 |
 | Cenário | `Histórico de outro membro` | `a27d53b569d81699` | E2 |
 | RN | `RN-SAU-EXERCICIO-006` | `3f441f5421707e89` | E2 |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `adb9ccccee6e38f6` | E14 |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `e44dd000b30822d7` | E14 |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E14 |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` | E14 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E14 |
@@ -54,13 +54,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C01 Histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
 | C01 Histórico | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C01 Histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E12 | passou |
-| C02 Durante a execução | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C02 Durante a execução | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
 | C02 Durante a execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 Durante a execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E12 | passou |
-| C03 Histórico de outro membro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C03 Histórico de outro membro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
 | C03 Histórico de outro membro | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Histórico de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio005Tests.swift` | Local (swift test, macOS) | E14 | passou |
@@ -91,6 +91,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-24 | `6b23cc3d2` | Local (Vitest) | passou | PR das sessões ordenadas por instante; command-side 271, query-side 146, workouts 340 |
 | E13 | 2026-12-24 | `1ad55406f` | Local (JVM, Gradle) | passou | PR das sessões ordenadas por instante; módulos Android do 03 |
 | E14 | 2026-12-24 | `fff300362` | Local (swift test, macOS) | passou | [PR 623](https://github.com/titsch-guilherme/my-family-pal/pull/623); Workouts 251 (com os três testes deste RF), goals 104, core 116, capturas do 03 92 e 3 jornadas Maestro sobre dados em memória |
+| E15 | 2026-12-25 | `8e0acff8f` | Local (Vitest) | passou | [PR 681](https://github.com/titsch-guilherme/my-family-pal/pull/681); `workoutName` em cada sessão do `GetExerciseHistory`; command-side 299, query-side 174 |
 
 ## 3. RNF verificados junto
 
@@ -114,6 +115,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-24 | só web: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios, web; Componente `ActionDock` falta em ios; Componente `Card` falta em and, ios, web; Componente `Checkbox` falta em ios; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` falta em and, ios, web; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios | C01, C02, C03 | — | E12 |
 | V10 | 2026-12-24 | só and: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em and, ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Card` falta em and, ios; Componente `Checkbox` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` falta em and, ios; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios | C01, C02, C03 | — | E13 |
 | V11 | 2026-12-24 | só ios: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `ActionDock` falta em ios; Componente `Card` falta em ios; Componente `Checkbox` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` falta em ios; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios | C01, C02, C03 | — | E14 |
+| V12 | 2026-12-25 | só sau: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` adb9cccc→e44dd000 | C01, C02, C03 | — | E15 |
+| V13 | 2026-12-25 | só web: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em and, ios, web | — | C01: o app já lia workoutName como campo opcional, e nenhum código dele muda; C02: o app já lia workoutName como campo opcional, e nenhum código dele muda; C03: o app já lia workoutName como campo opcional, e nenhum código dele muda | E12 |
+| V14 | 2026-12-25 | só and: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em and, ios | — | C01: o app já lia workoutName como campo opcional, e nenhum código dele muda; C02: o app já lia workoutName como campo opcional, e nenhum código dele muda; C03: o app já lia workoutName como campo opcional, e nenhum código dele muda | E13 |
+| V15 | 2026-12-25 | só ios: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em ios | — | C01: o app já lia workoutName como campo opcional, e nenhum código dele muda; C02: o app já lia workoutName como campo opcional, e nenhum código dele muda; C03: o app já lia workoutName como campo opcional, e nenhum código dele muda | E14 |
 
 ## 5. Critérios retirados
 

@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "cadastrar uma receita de um ingrediente"
+---
+# Da seção Receitas: cria a receita, que rende 2 porções, e volta à lista.
+# env: BOTAO (Criar receita, na lista vazia, ou Adicionar), NOME, CATEGORIA, BUSCA, ALIMENTO (em regex) e GRAMAS.
+- extendedWaitUntil:
+    visible: ${BOTAO}
+    timeout: 20000
+- tapOn: ${BOTAO}
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: ${NOME}
+- runFlow: fechar-teclado.yaml
+- tapOn: ${CATEGORIA}
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
+- inputText: "2"
+- runFlow: fechar-teclado.yaml
+- runFlow:
+    file: adicionar-ingrediente.yaml
+- tapOn: "Salvar receita"
+- extendedWaitUntil:
+    visible: "2 porções · Para .*"
+    timeout: 30000
+- runFlow: voltar.yaml

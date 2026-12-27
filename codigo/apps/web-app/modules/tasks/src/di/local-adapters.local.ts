@@ -19,6 +19,7 @@ export const FAKE_NOW = () => new Date(2026, 11, 8, 9, 40);
 /** Prototype states (`?state=`) that need other data than the board of today. */
 const CASES: Readonly<Record<string, FakeCase>> = { vazio: 'empty', comemoracao: 'almostDone', semMovimento: 'almostDone', dependente: 'dependent',
   jaPega: 'taken', carregando: 'loading', novoCiclo: 'newCycle',
+  excluidaPorOutro: 'deleted', mudadaPorOutro: 'changed', alcanceMembros: 'shared',
 };
 
 const devCase = (): FakeCase => CASES[new URLSearchParams(globalThis.location?.search ?? '').get('state') ?? ''] ?? 'today';

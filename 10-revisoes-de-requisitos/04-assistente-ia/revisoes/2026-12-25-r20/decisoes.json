@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-25-r20",
+  "gerado_em": "2026-12-25T03:44:06",
+  "exportado_em": "2026-12-25T03:50:10Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread 'Implementar o módulo do assistente' em 2026-12-25 03:50 UTC ('Aprovar o item').",
+  "itens": {
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6893cb69092701f7",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    }
+  }
+}

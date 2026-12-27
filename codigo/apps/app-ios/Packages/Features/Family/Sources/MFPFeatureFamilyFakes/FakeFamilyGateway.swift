@@ -107,6 +107,9 @@ public actor FakeFamilyGateway: FamilyGateway {
     /// Reading the context never answers (a refresh that stays in progress: Familia · carregando captures).
     public var contextHangs = false
     public func setContextHangs(_ value: Bool) { contextHangs = value }
+    /// The members never arrive, with the family already known (DadosEConexao · primeiraVez).
+    public var membersHang = false
+    public func setMembersHang(_ value: Bool) { membersHang = value }
     public func member(_ id: String, in familyId: String = "f-1") -> Member? { families[familyId]?.members.first { $0.memberId == id } }
     public func familyId(ofUser id: String) -> String? { users[id]?.familyId }
     public func linkAccount(memberId: String, userId: String) {
@@ -202,6 +205,7 @@ public actor FakeFamilyGateway: FamilyGateway {
     }
 
     public func listMembers(_ familyId: String) async throws -> [MemberItem] {
+        if membersHang { try await Task.sleep(for: .seconds(3600)) }
         let f = try family(familyId)
         let v = try viewer(in: f)
         // Like the service: pending members only for admins (RN-IDF-FAMILIA-010).

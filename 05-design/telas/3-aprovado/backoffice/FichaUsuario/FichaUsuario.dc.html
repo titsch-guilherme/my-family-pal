@@ -147,17 +147,14 @@
         </div>
       </div>
       </sc-if>
-      <sc-if value="{{s.linhaDoTempo}}">
+      <sc-if value="{{tempo}}">
+        <div class="bko-row" role="group" aria-label="Filtros"><sc-for list="{{tipos}}" as="o"><button type="button" class="mfp-chip" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
         <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact"><caption>Eventos da conta, do mais recente</caption>
           <thead><tr><th scope="col">Quando</th><th scope="col">Evento</th><th scope="col">Quem</th><th scope="col">Canal</th></tr></thead>
           <tbody>
-            <tr><td>hoje, 09:58</td><td>Entrou no app</td><td>Marina</td><td>Android</td></tr>
-            <tr><td>hoje, 09:40</td><td>Ficha aberta (motivo: caso 4821)</td><td>Bia (Suporte)</td><td>web</td></tr>
-            <tr><td>12/12, 21:05</td><td>Alterou a meta de proteína</td><td>Marina</td><td>app</td></tr>
-            <tr><td>05/12, 19:30</td><td>Pediu ao assistente o cardápio da semana</td><td>Marina</td><td>assistente</td></tr>
-            <tr><td>03/12, 18:02</td><td>Aceitou o convite e entrou na Família de Guilherme</td><td>Marina</td><td>app</td></tr>
+            <sc-for list="{{eventos}}" as="e"><tr><td>{{e.quando}}</td><td>{{e.fato}}<sc-if value="{{e.motivo}}"><div class="mfp-data-table__muted">Motivo: {{e.motivo}}</div></sc-if></td><td><sc-if value="{{e.equipe}}"><span class="mfp-badge mfp-badge--info">Equipe My Family Pal</span></sc-if><sc-if value="{{e.pessoa}}">{{e.quem}}</sc-if></td><td>{{e.canal}}</td></tr></sc-for>
           </tbody></table></div>
-        <p class="mfp-text-caption mfp-text-secondary">Sem conteúdo de conversas nem valores de saúde: só o que aconteceu, quando e por qual canal.</p>
+        <p class="mfp-text-caption mfp-text-secondary" style="margin:0">Sem conteúdo de conversas nem valores de saúde: só o que aconteceu, quando e por qual canal.</p>
       </sc-if>
       </sc-if>
     </main>
@@ -206,7 +203,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["ficha", "Ficha"], ["motivo", "Abrir a ficha: motivo"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueado (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"], ["mcpNaoLiberado", "Guilherme: MCP não liberado"], ["liberarMcp", "Liberar MCP: confirmação com passkey"], ["mcpLiberado", "MCP liberado"], ["retirarMcp", "Retirar MCP: confirmação com motivo"], ["mcpRetirado", "MCP retirado"], ["mcpDependente", "Lia (dependente com conta vinculada): só adultos"], ["mcpSuporte", "Suporte: vê o acesso, sem botões"]];
+    const STATES = [["ficha", "Ficha"], ["motivo", "Abrir a ficha: motivo"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueado (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"], ["linhaDoTempoFiltrada", "Linha do tempo só com conta e acesso"], ["mcpNaoLiberado", "Guilherme: MCP não liberado"], ["liberarMcp", "Liberar MCP: confirmação com passkey"], ["mcpLiberado", "MCP liberado"], ["retirarMcp", "Retirar MCP: confirmação com motivo"], ["mcpRetirado", "MCP retirado"], ["mcpDependente", "Lia (dependente com conta vinculada): só adultos"], ["mcpSuporte", "Suporte: vê o acesso, sem botões"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = state === 'mcpSuporte' ? 'suporte' : (st.papel || q.get('papel') || 'admin');
@@ -230,11 +227,19 @@ class Component extends DCLogic {
       uso: s.mcpLiberado ? 'ainda não usou' : 'hoje, 12:40', clientes: s.mcpLiberado ? 'nenhum' : 'Claude', dependente: dep && admin,
       podeLiberar: !mcpOn && admin && !dep && !bloqueadoAny, podeRetirar: mcpOn && admin,
       historico: '../UsoDoAssistente/UsoDoAssistente.dc.html?state=mcpHistorico' + (admin ? '' : '&papel=' + papel) };
+    const tempo = !!(s.linhaDoTempo || s.linhaDoTempoFiltrada);
+    const tipo = st.tipo || (s.linhaDoTempoFiltrada ? 'conta' : 'tudo');
+    const tipos = [['tudo', 'Tudo'], ['conta', 'Conta e acesso'], ['familia', 'Família'], ['alimentacao', 'Alimentação'], ['saude', 'Saúde'], ['equipe', 'Equipe']].map(([id, label]) => ({ label, on: String(id === tipo), pick: () => set({ tipo: id }) }));
+    const eventos = [
+      ['conta', 'Entrou na conta', 'hoje, 09:58', 'Marina', 'app'], ['equipe conta', 'Sessões encerradas', 'hoje, 09:40', '', 'web', 'Caso 4821'],
+      ['alimentacao', 'Meta de macros alterada', '12/12/2026, 21:05', 'Marina', '—'], ['saude', 'Treino criado', '05/12/2026, 19:30', 'Marina, pelo assistente', 'assistente'],
+      ['familia', 'Membro entrou', '03/12/2026, 18:02', 'Marina', '—']
+    ].filter(([t]) => tipo === 'tudo' || t.split(' ').includes(tipo)).map(([, fato, quando, quem, canal, motivo]) => ({ fato, quando, quem, canal, motivo: motivo || '', equipe: !quem, pessoa: !!quem }));
     const v = { p, mcp, aberta: !s.motivo, cancelMcp: go(s.retirarMcp ? 'mcpLiberado' : 'mcpNaoLiberado'), open, ask, done, cancel: go('ficha'), bloqueadoAny, ativo: !bloqueadoAny,
       badge: bloqueadoAny ? 'mfp-badge mfp-badge--danger' : 'mfp-badge mfp-badge--success', sit: bloqueadoAny ? p.bloq : p.ativa,
       sessoes: s.sessoesEncerradas || bloqueadoAny ? '0' : '2 (Android, web)',
       snack: s.bloqueado ? 'A conta de Marina foi bloqueada.' : (s.sessoesEncerradas ? 'As sessões de Marina foram encerradas.' : (s.mcpLiberado ? 'MCP liberado para Guilherme.' : (s.mcpRetirado ? 'MCP retirado de Guilherme.' : ''))), undo: s.bloqueado,
-      unblock: go('ficha'), showFicha: !s.linhaDoTempo, tabFicha: String(!s.linhaDoTempo), tabTempo: String(!!s.linhaDoTempo), toFicha: go('ficha'), toTempo: go('linhaDoTempo') };
+      unblock: go('ficha'), tempo, tipos, eventos, showFicha: !tempo, tabFicha: String(!tempo), tabTempo: String(tempo), toFicha: go('ficha'), toTempo: go('linhaDoTempo') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('busca', papel), op: B.op(papel),
       state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),

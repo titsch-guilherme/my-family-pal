@@ -183,6 +183,11 @@ describe('Composer', () => {
     expect(onSend).toHaveBeenCalledExactlyOnceWith('');
   });
 
+  it('says what the field is doing', () => {
+    render(<Harness status="Ouvindo…" />);
+    expect(screen.getByRole('status').textContent).toBe('Ouvindo…');
+  });
+
   it('Enter sends; Shift+Enter and the Enter of an input method do not', () => {
     const onSend = vi.fn();
     render(<Harness initial="oi" onSend={onSend} />);

@@ -2,7 +2,7 @@
 // default of the app language (RN-IDF-MEMBRO-018). The service keeps grams and millilitres; the screen converts on the
 // way out and on the way in. Nutrients (g, mg, kcal) keep their units.
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { effectiveUnits, getMemberPreferences, shownFood, shownFromSi, storedFood, subscribeMemberPreferences, toSi, uiLocale, type FoodBase } from '@mfp/web-navigation';
 
 import { t } from './texts.ts';
@@ -27,10 +27,14 @@ export const typedQuantity = (stored: number, measureId: string | undefined) => 
   return base ? shownAmount(stored, base) : stored;
 };
 
-/** The quantity typed for a measure, as kept: back to g or mL for the plain measures. */
-export const storedQuantity = (typed: number, measureId: string | undefined) => {
+/** The most the service takes, as kept (`maximum` of `quantity` in the commands of `codigo/contratos/nutrition`). */
+export const MAX_QUANTITY = 10_000;
+
+/** The quantity typed for a measure, as kept: back to g or mL for the plain measures. Null above the limit, which in oz comes sooner. */
+export const storedQuantity = (typed: number, measureId: string | undefined): number | null => {
   const base = plainMeasureBase(measureId);
-  return base ? storedAmount(typed, base) : typed;
+  const kept = base ? storedAmount(typed, base) : typed;
+  return kept <= MAX_QUANTITY ? kept : null;
 };
 
 /** A food amount kept in g or mL, as the screen shows it (one decimal in oz and fl oz, DEC-647). */
@@ -59,4 +63,17 @@ export const storedWeight = (typed: number) => (weightUnit() === 'lb' ? toSi(typ
 export function useFoodUnits(): 'metric' | 'us' {
   useSyncExternalStore(subscribeMemberPreferences, choice, choice);
   return foodSystem();
+}
+
+/** Calls `restart` when the units change with a form open (the preference read after it, or another tab): a number typed in
+ * grams would become ounces, and a weight in kg, pounds. The form goes back to the amount it opened with, in the new
+ * unit; a field that opened empty is empty again. `unitOfForm` is the unit the form is typed in: the food one, or
+ * `weightUnit`, since each has its own preference. */
+export function useUnitsChange(restart: () => void, unitOfForm: () => string = foodSystem): void {
+  useFoodUnits();
+  const units = unitOfForm();
+  const [seen, setSeen] = useState(units);
+  if (units === seen) return;
+  setSeen(units);
+  restart();
 }

@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-24-r19",
+  "gerado_em": "2026-12-24T18:14:22",
+  "exportado_em": "2026-12-24T18:13:20Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-24 18:13 UTC (\"Esqueleto de carregamento aprovado\"), em resposta ao pedido das 18:07 UTC, que descrevia as duas mudanças do README da capacidade: a coluna do que já está pronto em cada plataforma (PRs 525, 544 e 528) e o parágrafo do esqueleto em novo alimento e nova receita (PRs 544 e 528). DEC-1600.",
+  "itens": {
+    "CAP:dados-e-conexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ccf4a25ce65a0d46",
+      "tipo": "CAP",
+      "id": "CAP-APP-DADOS",
+      "titulo": "dados-e-conexao"
+    }
+  }
+}

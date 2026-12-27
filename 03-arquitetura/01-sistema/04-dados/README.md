@@ -127,7 +127,7 @@ Regra: **nenhum serviço lê a tabela de outro**. Precisa do dado? Consome event
 | Item | Proposta |
 |---|---|
 | Banco padrão | Amazon DynamoDB, modo **on-demand** (paga por requisição, custo perto de zero sem uso, escala horizontal automática) |
-| Tabelas | Por serviço e por lado: `mfp-<env>-<servico>-write` (estado atual dos agregados + outbox de eventos + chaves de idempotência) e `mfp-<env>-<servico>-read` (projeções). Modelagem single-table dentro de cada tabela |
+| Tabelas | Por serviço e por lado: `mfp-<env>-<servico>-write` (estado atual dos agregados + outbox de eventos + chaves de idempotência) e `mfp-<env>-<servico>-read` (projeções). A identidade tem também `mfp-<env>-identidade-familia-timeline`, a linha do tempo do backoffice (DEC-1404). Modelagem single-table dentro de cada tabela |
 | Estado vs event sourcing | **Estado atual + eventos de saída (outbox)**. Não é event sourcing: o estado do agregado é a fonte da verdade; os eventos ficam retidos para publicação, replay de projeções e auditoria |
 | Publicação | DynamoDB Streams da tabela de escrita → EventBridge Pipes (filtra itens de evento) → barramento do ambiente (ADR-0019) |
 | Backups | Point-in-time recovery (PITR) ligado nas tabelas de escrita e na do agente; projeções podem ser reconstruídas por replay |

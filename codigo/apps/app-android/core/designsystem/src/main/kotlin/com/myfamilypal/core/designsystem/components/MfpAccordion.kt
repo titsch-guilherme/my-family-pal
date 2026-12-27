@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -53,39 +54,52 @@ fun MfpAccordion(
     onToggle: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val c = MfpTheme.colors
     Column(modifier.fillMaxWidth()) {
-        HorizontalDivider(color = c.borderDefault)
+        HorizontalDivider(color = MfpTheme.colors.borderDefault)
         items.forEach { item ->
-            val open = item.key in expanded
-            val angle by animateFloatAsState(if (open) 180f else 0f, tween(200), label = "accordion-arrow")
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 60.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable(role = Role.Button) { onToggle(item.key) }
-                    .semantics(mergeDescendants = true) {
-                        if (open) collapse { onToggle(item.key); true } else expand { onToggle(item.key); true }
-                    }
-                    .padding(horizontal = 4.dp, vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(item.question, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
-                Box(Modifier.size(32.dp).background(c.bgSubtle, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-                    Icon(MfpIcons.ChevronDown, contentDescription = null, tint = c.textPrimary, modifier = Modifier.size(18.dp).rotate(angle))
-                }
-            }
-            AnimatedVisibility(open, enter = expandVertically(), exit = shrinkVertically()) {
+            AccordionItem(item.question, item.key in expanded, { onToggle(item.key) }) {
                 Text(
                     item.answer,
                     Modifier.widthIn(max = 600.dp).padding(start = 4.dp, end = 4.dp, bottom = 20.dp),
                     style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.6.sp),
-                    color = c.textSecondary,
+                    color = MfpTheme.colors.textSecondary,
                 )
             }
-            HorizontalDivider(color = c.borderDefault)
         }
     }
+}
+
+/** An accordion of one item whose content is not a text: the bought items of the shopping list. */
+@Composable
+fun MfpAccordion(title: String, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth()) {
+        HorizontalDivider(color = MfpTheme.colors.borderDefault)
+        AccordionItem(title, expanded, onToggle) { Column(Modifier.fillMaxWidth(), content = content) }
+    }
+}
+
+@Composable
+private fun ColumnScope.AccordionItem(title: String, open: Boolean, onToggle: () -> Unit, content: @Composable () -> Unit) {
+    val c = MfpTheme.colors
+    val angle by animateFloatAsState(if (open) 180f else 0f, tween(200), label = "accordion-arrow")
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(role = Role.Button, onClick = onToggle)
+            .semantics(mergeDescendants = true) {
+                if (open) collapse { onToggle(); true } else expand { onToggle(); true }
+            }
+            .padding(horizontal = 4.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+        Box(Modifier.size(32.dp).background(c.bgSubtle, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+            Icon(MfpIcons.ChevronDown, contentDescription = null, tint = c.textPrimary, modifier = Modifier.size(18.dp).rotate(angle))
+        }
+    }
+    AnimatedVisibility(open, enter = expandVertically(), exit = shrinkVertically()) { content() }
+    HorizontalDivider(color = c.borderDefault)
 }

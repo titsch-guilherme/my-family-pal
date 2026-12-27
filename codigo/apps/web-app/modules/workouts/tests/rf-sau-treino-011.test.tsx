@@ -121,6 +121,42 @@ describe('RF-SAU-TREINO-011', () => {
     fireEvent.click(await button('Mover para baixo'));
     await waitFor(() => expect(names()[0]).toBe(second));
     await waitFor(() => expect(names()[0]).toBe(first));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+  });
+
+  it('[RF-SAU-TREINO-011] C03 uma alteração que falha e entra com a seguinte não avisa (DIV-2180)', async () => {
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    const [first, second] = fake.state.library.workouts.get('w-legs-1')!.exercises.map((e) => e.exerciseName);
+    const update = fake.library.updateWorkout.bind(fake.library);
+    let calls = 0;
+    // The first change only fails once the second is made, however slow the machine.
+    let answer = () => undefined as void;
+    const answered = new Promise<void>((resolve) => (answer = resolve));
+    fake.library.updateWorkout = async (...args) => {
+      calls += 1;
+      if (calls > 1) return update(...args);
+      await answered;
+      throw new Error('no answer');
+    };
+    fireEvent.click(await button(`Ações de ${first}`));
+    fireEvent.click(await button('Mover para baixo'));
+    fireEvent.click(await button(`Ações de ${first}`));
+    fireEvent.click(await button('Mover para baixo'));
+    answer();
+    await waitFor(() => expect(fake.state.library.workouts.get('w-legs-1')!.exercises[2]!.exerciseName).toBe(first));
+    expect(fake.state.library.workouts.get('w-legs-1')!.exercises[0]!.exerciseName).toBe(second);
+    expect(calls).toBe(2);
+    expect(screen.queryByText('Não foi possível salvar. Tente de novo.')).toBeNull();
+  });
+
+  it('[RF-SAU-TREINO-011] tirar um exercício: quando falha, avisa, e não diz que ele saiu (DIV-2180)', async () => {
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1', { protoStates: false, edit: (f) => void Object.assign(f.library, { updateWorkout: () => Promise.reject(new Error('no answer')) }) });
+    const { exerciseName } = fake.state.library.workouts.get('w-legs-1')!.exercises[0]!;
+    fireEvent.click(await button(`Ações de ${exerciseName}`));
+    fireEvent.click(await button(/^(Remover|Tirar|Excluir)/));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect(screen.queryByText(new RegExp(`${exerciseName} saiu`))).toBeNull();
+    expect(await button(`Ações de ${exerciseName}`)).toBeTruthy();
   });
 
   it('[RF-SAU-TREINO-011] C03 Ajuste em lote', async () => {

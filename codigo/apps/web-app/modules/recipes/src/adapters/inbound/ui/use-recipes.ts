@@ -13,6 +13,8 @@ export const recipesKeys = {
   context: ['recipes', 'context'] as const,
   search: (familyId: string, text: string, meal: string) => ['recipes', familyId, 'search', text, meal] as const,
   recipe: (familyId: string, recipeId: string) => ['recipes', familyId, 'recipe', recipeId] as const,
+  appSearch: (familyId: string, text: string) => ['recipes', familyId, 'app-search', text] as const,
+  appRecipe: (familyId: string, baseRecipeId: string) => ['recipes', familyId, 'app-recipe', baseRecipeId] as const,
   favorites: (familyId: string, memberId: string) => ['recipes', familyId, 'favorites', memberId] as const,
   restrictions: (familyId: string, memberId: string) => ['recipes', familyId, 'restrictions', memberId] as const,
   foods: (familyId: string, text: string) => ['recipes', familyId, 'foods', text] as const,
@@ -92,6 +94,31 @@ export function useRecipe(context: RecipesContext | null | undefined, recipeId: 
     queryFn: ({ signal }) => gateway.getRecipe(familyId, recipeId, { signal }),
     enabled: !!familyId && !!recipeId,
     retry: freshRetry('recipe-not-found', fresh),
+    retryDelay: freshDelay,
+  });
+}
+
+/** RF-ALI-RECEITA-010: the recipes of the app, asked only while the filter "Do app" is on. */
+export function useAppRecipes(context: RecipesContext | null | undefined, text: string, enabled: boolean) {
+  const gateway = useRecipesGateway();
+  const familyId = context?.familyId ?? '';
+  const q = searchText(text);
+  return useQuery({
+    queryKey: recipesKeys.appSearch(familyId, q),
+    queryFn: ({ signal }) => gateway.searchAppRecipes(familyId, q ? { text: q } : {}, { signal }),
+    enabled: enabled && !!familyId,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useAppRecipe(context: RecipesContext | null | undefined, baseRecipeId: string) {
+  const gateway = useRecipesGateway();
+  const familyId = context?.familyId ?? '';
+  return useQuery({
+    queryKey: recipesKeys.appRecipe(familyId, baseRecipeId),
+    queryFn: ({ signal }) => gateway.getAppRecipe(familyId, baseRecipeId, { signal }),
+    enabled: !!familyId && !!baseRecipeId,
+    retry: freshRetry('base-recipe-not-found', false),
     retryDelay: freshDelay,
   });
 }

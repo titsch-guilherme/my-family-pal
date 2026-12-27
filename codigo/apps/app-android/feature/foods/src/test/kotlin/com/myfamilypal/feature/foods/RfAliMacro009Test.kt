@@ -35,6 +35,7 @@ class RfAliMacro009Test : FoodsScreenTest() {
         s.type("Proteína", "25")
         s.type("Gordura", "30")
         s.exists("Ajuste para somar 100%")
+        assertTrue(s.hasLabel("105%. Carboidrato 50%, proteína 25%, gordura 30% das calorias"))
         assertFalse(s.enabled("Salvar"))
     }
 

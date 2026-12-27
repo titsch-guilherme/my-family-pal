@@ -84,6 +84,7 @@ const create = (work: Work, active: number, input: CommonInput, fields: Pick<Tas
     icon: input.icon ?? null,
     description: input.description || null,
     endsBefore: null,
+    follows: null,
     chain: fields.recurrence?.mode === 'afterCompletion' && fields.date ? firstLinks(fields, fields.date) : null,
     stars: input.stars ?? 0,
     durationMinutes: input.durationMinutes ?? null,

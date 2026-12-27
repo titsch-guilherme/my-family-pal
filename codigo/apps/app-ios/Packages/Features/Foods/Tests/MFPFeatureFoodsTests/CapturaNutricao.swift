@@ -12,7 +12,7 @@ struct CamadaDeDialogo: View {
 }
 
 /// Renderiza uma tela (numa `NavigationStack`, como no app) com swift-snapshot-testing em cada tamanho e tema. Cópia do
-/// `Captura` de Objetivos com a moldura de Alimentação (destino "nutrition" e as seções Cardápio, Diário, Receitas e
+/// `Captura` de Objetivos com a moldura de Alimentação (destino "nutrition" e as seções Diário, Cardápio, Receitas e
 /// Alimentos).
 @MainActor
 enum Captura {
@@ -49,7 +49,8 @@ enum Captura {
     enum Moldura { case destino, detalhe, nenhuma }
 
     /// Seções de Alimentação (RF-APP-NAV-007), na ordem do app: Cardápio · Diário · Receitas · Alimentos.
-    static let nomesDasSecoes = ["Cardápio", "Diário", "Receitas", "Alimentos"]
+    /// Desde a r17 do 00 o Diário vem primeiro: Diário · Cardápio · Receitas · Alimentos.
+    static let nomesDasSecoes = ["Diário", "Cardápio", "Receitas", "Alimentos"]
 
     /// Seções de Alimentação na gaveta (`large`), com a da tela em destaque.
     static func secoes(_ i: Int) -> [MfpNavRail.Section] {
@@ -61,9 +62,13 @@ enum Captura {
         AnyView(MfpSectionNav(label: "Seções de alimentação", sections: nomesDasSecoes.enumerated().map { ($0.element, $0.offset == i) }, onSelect: { _ in }))
     }
 
-    /// `secao`: a seção de Alimentação da tela (0 Cardápio, 1 Diário, 2 Receitas, 3 Alimentos), em destaque na gaveta.
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil,
+    /// `secao`: a seção de Alimentação da tela (0 Diário, 1 Cardápio, 2 Receitas, 3 Alimentos), em destaque na gaveta.
+    /// `rolarAte`: the field whose label stops in the middle of the screen, as `rolar_ate` of the roteiro does in the prototype.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil, rolarAte: ((UITextField) -> Bool)? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
+        // The family of the prototype is in Brazil: times read in São Paulo ("às 7:42"), whatever the Mac's time zone.
+        setenv("TZ", "America/Sao_Paulo", 1); tzset(); NSTimeZone.resetSystemTimeZone()
+        NSTimeZone.default = TimeZone(identifier: "America/Sao_Paulo")!
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in Tamanho.allCases {
@@ -101,19 +106,44 @@ enum Captura {
                     .environment(\.mfpDialogHost, host)
                 let vc = UIHostingController(rootView: raiz)
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
-                // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda.
-                var imagem = UIImage()
-                for _ in 0..<2 {
+                // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda. Com `rolarAte`, repete
+                // até o rótulo parar no lugar.
+                var imagem = UIImage(), falta: CGFloat = 0
+                for vez in 0..<(rolarAte == nil ? 2 : 6) {
+                    if vez > 0, let rolarAte {
+                        falta = try rolar(vc.view, tela: tamanho.tela, ate: rolarAte)
+                        if vez > 1, abs(falta) < 1 { break }
+                    }
                     imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
                         Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
                     }
                 }
+                #expect(abs(falta) < 1, "\(id) \(tamanho.rawValue): the label stopped \(falta) pt off")
                 let nome = "ios-\(id)-\(tamanho.rawValue)" + (escuro ? "-escuro" : "") + ".png"
                 let png = try #require(imagem.pngData())
                 #expect(imagem.size.width > 0)
                 if let pasta { try png.write(to: pasta.appendingPathComponent(nome)) }
             }
         }
+    }
+
+    private static func campos(_ v: UIView) -> [UITextField] { (v as? UITextField).map { [$0] } ?? v.subviews.flatMap(campos) }
+
+    /// Scrolls the label of the field to the middle of `tela` and returns how far it was. The size comes from outside: after
+    /// each image the library gives the view back the frame it had before, so its bounds are not the ones of the image.
+    private static func rolar(_ raiz: UIView, tela: CGSize, ate escolhe: (UITextField) -> Bool) throws -> CGFloat {
+        let achado = campos(raiz).first(where: escolhe)
+        let campo = try #require(achado)
+        var pai = campo.superview
+        while let v = pai, !(v is UIScrollView) { pai = v.superview }
+        let rolagem = try #require(pai as? UIScrollView)
+        // The label is above the 48 pt box, 6 pt apart, and is 18 pt high: its center is 39 pt above the center of the box.
+        let rotulo = campo.convert(CGPoint(x: 0, y: campo.bounds.midY), to: raiz).y - 39
+        let fim = max(0, rolagem.contentSize.height + rolagem.adjustedContentInset.bottom - rolagem.bounds.height)
+        let antes = rolagem.contentOffset.y
+        rolagem.contentOffset.y = min(max(antes + rotulo - tela.height / 2, -rolagem.adjustedContentInset.top), fim)
+        // At either end of the content there is nothing more to scroll, as in the browser.
+        return rolagem.contentOffset.y - antes
     }
 }
 #endif

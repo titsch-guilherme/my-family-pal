@@ -1,10 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { CONTENT_NOTICE, downloadsIn, type Answer, type Download } from '../domain/answer.ts';
 import type { CallBudget } from '../domain/call-budget.ts';
-import { ToolFailure, failureOf, rateLimited, reasonRequired, serviceUnavailable } from '../domain/failure.ts';
+import { ToolFailure, failureOf, passkeyMissing, rateLimited, reasonRequired, serviceUnavailable } from '../domain/failure.ts';
 import type { Operation, Tool } from '../domain/tool.ts';
 import type { ManagementApi } from '../ports/management-api.ts';
 import type { Operator } from '../ports/operator-authenticator.ts';
+import type { OperatorPasskeys } from '../ports/operator-passkeys.ts';
 
 export type Arguments = Readonly<Record<string, unknown>>;
 
@@ -40,6 +41,7 @@ const operationFor = (tool: Tool, args: Arguments): [Operation, Arguments] => {
 
 export interface CallToolDeps {
   readonly api: ManagementApi;
+  readonly passkeys: OperatorPasskeys;
   readonly budget: CallBudget;
   /** Page of the dashboard that approves the action of a confirmation. */
   readonly approvalUrl: (confirmationId: string) => string;
@@ -51,10 +53,13 @@ export interface CallToolDeps {
  * role, the reason, the confirmation and the passkey again, and a refusal is in its audit trail.
  */
 export const createCallTool =
-  ({ api, budget, approvalUrl, now = Date.now }: CallToolDeps) =>
+  ({ api, passkeys, budget, approvalUrl, now = Date.now }: CallToolDeps) =>
   async ({ tool, args, operator, correlationId, traceparent }: Call): Promise<CallOutcome> => {
     const wait = budget.spend(operator.id, now());
     if (wait !== undefined) throw rateLimited(wait);
+
+    // The login lets the operator skip the passkey, so whoever has none yet is stopped here, as in the panel (DEC-1210).
+    if (!(await passkeys.has(operator, { correlationId, traceparent }))) throw passkeyMissing();
 
     const [operation, parameters] = operationFor(tool, args);
     if (operation.reasonRequired && !parameters.reason) throw reasonRequired();

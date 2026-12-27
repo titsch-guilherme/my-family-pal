@@ -169,6 +169,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
         traceparent: envelope.traceparent,
         causationId: envelope.idempotency.key,
         actorType: actor.type,
+        actorId: actor.userId,
       };
       const aggregate = plan.batchable ? { kind: plan.batchable, id: plan.aggregateId(result) } : undefined;
       await commitChange(deps.repo, { familyId: plan.familyId, meta }, change, envelope.idempotency.recordFor(output), aggregate);
@@ -219,6 +220,8 @@ const sessionExerciseView = (e: SessionExercise) => ({
   supersetGroup: e.supersetGroup,
   ...(e.note ? { note: e.note } : {}),
   ...(e.skipped ? { skipped: true } : {}),
+  ...(e.replacesExerciseId !== undefined ? { replacesExerciseId: e.replacesExerciseId } : {}),
+  ...(e.replaced ? { replaced: true } : {}),
 });
 
 /** Sets of the last completed session of each exercise (suggested loads, RN-SAU-EXECUCAO-003). */

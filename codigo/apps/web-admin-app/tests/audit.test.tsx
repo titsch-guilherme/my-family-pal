@@ -113,6 +113,26 @@ describe('the audit trail', () => {
     expect(factsOf('Bloqueou família')).toMatch(/hoje, \d\d:\d\d:\d\dOperadorRafa \(Administrador da plataforma\), passkey confirmadaCanalAPI · cliente ScriptAlvoFamília Souza · fam_2Motivocaso 4821AntesactiveDepoisblockedResultadookId/);
   });
 
+  it('[RF-BKO-AUDIT-001] C01 Ação pelo frontend: shows who, the channel, the action, the target, why, when and the result', async () => {
+    const block = event({ operation: 'AdminBlockUser', target: { type: 'user', id: 'usr_M4R1', label: 'Marina' }, reason: { category: 'abuse', text: 'caso 4830' }, changes: [{ field: 'status', before: 'active', after: 'blocked' }] });
+    await open('/audit', api(['platform-admin'], { search: () => Response.json({ items: [block], nextCursor: null }) }).answer);
+    await table('1 eventos nos últimos 7 dias');
+    expect(factsOf('Bloqueou conta')).toMatch(/hoje, \d\d:\d\d:\d\dOperadorBia \(Suporte\)Canalweb.*AlvoMarina · usr_M4R1Motivocaso 4830.*Resultadook/);
+  });
+
+  it('[RF-BKO-AUDIT-001] C03 Revelação: shows which groups were revealed and that they are of a dependent, named by the id only', async () => {
+    const reveal = event({
+      operation: 'AdminRevealSensitiveData', target: { type: 'member', id: 'mem_L1A', label: null },
+      changes: [{ field: 'revealedData', before: null, after: ['macroTargets', 'workoutHistory'] }, { field: 'dependentData', before: null, after: true }],
+    });
+    await open('/audit', api(['platform-admin'], { search: () => Response.json({ items: [reveal], nextCursor: null }) }).answer);
+    await table('1 eventos nos últimos 7 dias');
+    const facts = factsOf('Revelou dados sensíveis');
+    expect(facts).toContain('Alvomem_L1A');
+    expect(facts).toMatch(/macroTargets.*workoutHistory/);
+    expect(facts).toMatch(/dependent/);
+  });
+
   it('tells what was refused or never ended, and shows an operation without a text by its name', async () => {
     const items = [
       event({ operation: 'AdminBlockFamily', outcome: 'refused', errorCode: 'role_not_allowed' }),
@@ -198,6 +218,18 @@ describe('exporting the trail', () => {
     const [preview, execution] = exports as [Record<string, unknown>, Record<string, unknown>];
     expect(preview).toMatchObject({ dryRun: true, reason: { category: 'privacy', text: 'Pedido 42' }, filter: { targetId: 'usr_9' } });
     expect(execution).toEqual({ filter: preview['filter'], reason: preview['reason'], confirmationId: 'conf-0001' });
+  });
+
+  it('[RF-BKO-ACESSO-008] C02 closes the dashboard when a command that keeps the dialog open is the first to be refused', async () => {
+    let over = false;
+    const { answer } = api(['platform-admin']);
+    await open('/audit', (url, init) => (over ? problem(403, 'operator_inactive') : answer(url, init)));
+    const dialog = await ask();
+    await userEvent.type(dialog.getByRole('textbox', { name: 'Motivo' }), 'Pedido 42');
+    over = true;
+    await userEvent.click(dialog.getByRole('button', { name: 'Exportar CSV' }));
+    expect(await screen.findByRole('heading', { name: 'Sem acesso ao backoffice' })).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('explains a refusal and keeps the dialog', async () => {

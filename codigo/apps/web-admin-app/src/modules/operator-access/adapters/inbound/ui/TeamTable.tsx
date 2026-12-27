@@ -1,18 +1,8 @@
 import { Badge, Button, type BadgeTone } from '@mfp/ui';
 import { inviteExpired, type TeamMember } from '../../../domain/team.ts';
+import { momentText } from './moment.ts';
 import type { TeamRequest } from './TeamActionDialog.tsx';
 import { roleNames, t } from './texts.ts';
-
-const MINUTE_MS = 60_000;
-
-const lastAccess = (at: Date | null, now: Date): string => {
-  if (!at) return '—';
-  if (now.getTime() - at.getTime() < 5 * MINUTE_MS) return t.opsTeam.now;
-  const language = document.documentElement.lang || 'pt-BR';
-  const time = at.toLocaleTimeString(language, { hour: '2-digit', minute: '2-digit' });
-  const day = at.toDateString() === now.toDateString() ? new Intl.RelativeTimeFormat(language, { numeric: 'auto' }).format(0, 'day') : at.toLocaleDateString(language);
-  return `${day}, ${time}`;
-};
 
 const secondFactor = ({ hasPasskey, hasAuthenticator }: TeamMember): string => {
   if (hasPasskey && hasAuthenticator) return t.opsTeam.passkeyAndApp;
@@ -60,7 +50,7 @@ export function TeamTable(props: { readonly members: readonly TeamMember[]; read
                 </td>
                 <td>{roleNames(member.roles)}</td>
                 <td>{secondFactor(member)}</td>
-                <td>{lastAccess(member.lastAccessAt, now)}</td>
+                <td>{momentText(member.lastAccessAt, now, t.opsTeam.now)}</td>
                 <td>
                   <Badge tone={tone}>{text}</Badge>
                 </td>

@@ -22,6 +22,7 @@ import type { BaseCatalogStore } from '../ports/base-catalog-store.ts';
 import type { BatchStep, IndexedLine, LineShape, ReportStage } from '../ports/catalog-batches.ts';
 import { ConcurrentUpdateError, type EventMetadata } from '../ports/write-store.ts';
 import type { CatalogBatchDeps } from './catalog-batch-commands.ts';
+import { inParallel } from './in-parallel.ts';
 
 export interface BatchWorkerDeps extends CatalogBatchDeps {
   readonly catalog: BaseCatalogStore;
@@ -30,17 +31,6 @@ export interface BatchWorkerDeps extends CatalogBatchDeps {
 
 /** Lines of one message: well within the time of the function, also when every line is written. */
 export const SLICE = 250;
-/** Every item is in one partition, which takes 1,000 writes a second. */
-const WRITERS = 10;
-
-const inParallel = async <T>(items: ReadonlyArray<T>, work: (item: T) => Promise<void>): Promise<void> => {
-  const pending = [...items];
-  await Promise.all(
-    Array.from({ length: WRITERS }, async () => {
-      for (let item = pending.shift(); item !== undefined; item = pending.shift()) await work(item);
-    }),
-  );
-};
 
 type Trace = Pick<BatchStep, 'correlationId' | 'traceparent'>;
 const metaOf = (batchId: string, { correlationId, traceparent }: Trace): EventMetadata => ({ correlationId, traceparent, causationId: batchId, actorType: 'admin' });

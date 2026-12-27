@@ -18,7 +18,8 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
+    // The HTTP adapter against canned answers (contract tests)
+    testImplementation(libs.ktor.client.mock)
     // In-memory adapters of the tests and captures (ADR-0051).
     testImplementation(project(":feature:menu:fake"))
-    testImplementation(libs.ktor.client.mock)
 }

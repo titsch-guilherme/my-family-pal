@@ -11,9 +11,10 @@ import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/wo
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, compareInstants, timerModeOf, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
-import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, problemCode, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
+import { forgetNewExerciseDraft, keepNewExerciseDraft, loadNewExerciseDraft } from './new-exercise-draft.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
 import { t } from './texts.ts';
@@ -76,9 +77,11 @@ export function LibraryPage() {
   const uc = useLibraryUseCases();
   const proto = useProtoState();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [params, setParams] = useSearchParams();
   const latestParams = useRef(params);
+  // Back in the library, the exercise that was being created is over (saved or given up).
+  useEffect(() => forgetNewExerciseDraft(), []);
   useEffect(() => {
     latestParams.current = params;
   }, [params]);
@@ -131,7 +134,7 @@ export function LibraryPage() {
   const listed = recent.length ? recent : (suggestions ?? filtered);
   const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
@@ -146,6 +149,7 @@ export function LibraryPage() {
     setPicked((p) => (p.includes(e.exerciseId) ? p.filter((x) => x !== e.exerciseId) : [...p, e.exerciseId]));
     setPickedOnes((p) => (p.some((x) => x.exerciseId === e.exerciseId) ? p.filter((x) => x.exerciseId !== e.exerciseId) : [...p, e]));
   };
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const confirmAdd = async () => {
     if (!ctx.add || chosen.length === 0) return;
     if (ctx.add === 'new') {
@@ -194,7 +198,7 @@ export function LibraryPage() {
         ctx.add ? (
           <ActionDock aria-label={t.common.mainAction} role="group">
             <div className="tp-dock">
-              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={chosen.length === 0} onClick={() => void confirmAdd()}>
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={chosen.length === 0} onClick={() => void confirmAdd().catch(notSaved)}>
                 {dayName ? t.exercises.addCountToDay(chosen.length, dayName) : t.exercises.addCount(chosen.length)}
               </button>
             </div>
@@ -381,7 +385,7 @@ export function ExerciseCreatePage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const editId = params.get('edit');
   const fromId = params.get('from');
@@ -395,8 +399,12 @@ export function ExerciseCreatePage() {
   const [more, setMore] = useState(false);
   const [errors, setErrors] = useState<{ name?: boolean; log?: boolean }>({});
   const [confirm, setConfirm] = useState(false);
+  /** Waiting for the count to open the confirmation: how many of its reads had failed at the tap, or null. */
+  const [asked, setAsked] = useState<number | null>(null);
+  const snackbar = useSnackbar();
   const [loaded, setLoaded] = useState(false);
   const create = useCommand(uc.createExercise);
+  const made = useRef<{ readonly content: string; readonly exerciseId: string } | null>(null);
   const update = useCommand(uc.updateExercise);
   const remove = useCommand(uc.deleteExercise);
   const add = useCommand(uc.addExercises);
@@ -411,9 +419,44 @@ export function ExerciseCreatePage() {
     }
   }, [base.data, loaded]);
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  // The draft of whoever is creating it: read once, over the exercise it started from, and kept from then on.
+  const draftOf = editId || proto || (fromId && !loaded) ? null : (household.data?.viewerMemberId ?? null);
+  const [draftRead, setDraftRead] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (!draftOf || saved) return;
+    if (draftRead === draftOf) return keepNewExerciseDraft(draftOf, fromId, { name, primary, equipment: equip, log });
+    const kept = loadNewExerciseDraft(draftOf, fromId);
+    if (kept) {
+      setName(kept.name);
+      setPrimary([...kept.primary]);
+      setEquip(kept.equipment);
+      setLog(kept.log);
+    }
+    setDraftRead(draftOf);
+  }, [draftOf, draftRead, saved, fromId, name, primary, equip, log]);
+
+  // The confirmation waits for the count of workouts that use it: it must not say "em nenhum treino" from an old count.
+  // The tap is kept meanwhile, because the count is read again several times after a command (`settle`, DIV-2016).
+  // Without a count there is no confirmation: "em nenhum treino" would be a guess (DIV-2018).
+  const { isFetching: counting, isPaused: offline, isError: countFailed, errorUpdateCount: failures } = inUse;
+  useEffect(() => {
+    if (asked === null || counting) return;
+    // The new read, asked for at the tap, has not started yet.
+    if (countFailed && !offline && failures === asked) return;
+    setAsked(null);
+    if (countFailed || offline) snackbar({ text: t.common.loadError, tone: 'error' });
+    else setConfirm(true);
+  }, [asked, counting, offline, countFailed, failures, snackbar]);
+  const askDelete = () => {
+    setAsked(countFailed ? failures : -1);
+    if (countFailed) void inUse.refetch();
+  };
+
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const submit = async () => {
     const bad = { name: name.trim().length < 1 || name.trim().length > 80, log: !log };
     setErrors(bad);
@@ -424,7 +467,12 @@ export function ExerciseCreatePage() {
       navigate(withParams(`${LIB}/${editId}`, { ...keep, ...contextParams(ctx) }));
       return;
     }
-    const { exerciseId } = await create.mutateAsync([input]);
+    // Made by a try whose "Adicionar ao treino" failed: only what is missing goes again (DIV-2084).
+    const content = JSON.stringify(input);
+    const exerciseId = made.current?.content === content ? made.current.exerciseId : (await create.mutateAsync([input])).exerciseId;
+    made.current = { content, exerciseId };
+    setSaved(true);
+    forgetNewExerciseDraft();
     const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, ...FORM_LOG[log]! };
     if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
     else if (ctx.add) {
@@ -444,7 +492,7 @@ export function ExerciseCreatePage() {
         confirm ? undefined : (
           <ActionDock aria-label={t.common.mainAction} role="group">
             <div className="tp-dock">
-              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void submit()}>
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void submit().catch(notSaved)}>
                 {ctx.add && !editId ? t.exercises.saveAndAdd : t.common.save}
               </button>
             </div>
@@ -511,8 +559,7 @@ export function ExerciseCreatePage() {
           {t.exercises.createHelp}
         </p>
         {editId ? (
-          // Waits for the count of workouts that use it: the confirmation must not say "em nenhum treino" from an old count.
-          <button type="button" className="mfp-button mfp-button--text tp-danger" disabled={inUse.isFetching} onClick={() => setConfirm(true)}>
+          <button type="button" className="mfp-button mfp-button--text tp-danger" aria-busy={asked !== null || undefined} onClick={askDelete}>
             <TrashIcon />
             {t.common.delete}
           </button>
@@ -533,7 +580,14 @@ export function ExerciseCreatePage() {
               className="mfp-button mfp-button--danger"
               onClick={async () => {
                 setConfirm(false);
-                await remove.mutateAsync([editId!]);
+                try {
+                  await remove.mutateAsync([editId!]);
+                } catch (e) {
+                  // The workout would be left without exercises: it is edited or deleted first (RF-SAU-EXERCICIO-004 C04).
+                  if (problemCode(e) === 'exercise-is-only-exercise-of-workout') snackbar({ text: t.exercises.deleteOnlyExercise(base.data?.name ?? name), tone: 'error' });
+                  else notSaved();
+                  return;
+                }
                 navigate(withParams(LIB, keep));
               }}
             >
@@ -568,7 +622,7 @@ export function ExerciseDetailPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const navigate = useNavigate();
   // Arriving from "Salvar" of a new exercise: the read model may not have it yet, so "not found" is asked again for a
@@ -583,11 +637,13 @@ export function ExerciseDetailPage() {
   });
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
-  if (!household.data || !member || !exercise.data) return <LoadState of={[household, exercise]} />;
+  const snackbar = useSnackbar();
+  if (!household.data || !member || !exercise.data) return <LoadState of={[familyRead, exercise]} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
   const family = x.origin === 'family';
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const addToWorkout = async () => {
     if (!ctx.add) return;
     if (ctx.add === 'new') {
@@ -620,7 +676,7 @@ export function ExerciseDetailPage() {
         ctx.add ? (
           <ActionDock aria-label={t.common.mainAction} role="group">
             <div className="tp-dock">
-              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void addToWorkout()}>
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void addToWorkout().catch(notSaved)}>
                 {t.exercises.addToWorkout}
               </button>
             </div>
@@ -713,10 +769,10 @@ export function ExerciseHistoryPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [metric, setMetric] = useState<Metric>('1rm');
   const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
-  if (!household.data || !member || !data.data) return <LoadState of={[household, data]} />;
+  if (!household.data || !member || !data.data) return <LoadState of={[familyRead, data]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const { exercise, history, records } = data.data;

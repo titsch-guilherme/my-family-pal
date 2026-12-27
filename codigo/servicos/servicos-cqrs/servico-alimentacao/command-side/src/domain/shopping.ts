@@ -117,11 +117,16 @@ const needsOfMeal = ({ recipe, servings }: MenuMeal): FoodNeed[] => {
     const amount = (computeFromBasis(basis, measureId, quantity).baseAmount as number) * portions;
     return [{ foodId: recipe.recipeId, name: recipe.name, unit: basis.unit, amount, measure: buyingMeasure({ measureId, measureName: measure.name, baseAmount: measure.baseAmount }) }];
   }
-  return (recipe.ingredientsPerServing ?? []).map(({ amount, ...food }) => ({
-    ...food,
-    // RN-ALI-CARDAPIO-017: a flexible ingredient counts as the menu adjusted it for each member.
-    amount: servings.reduce((sum, s) => sum + (s.ingredientAmounts?.[food.foodId] ?? amount * s.servings), 0),
-  }));
+  return (recipe.ingredientsPerServing ?? []).map(({ amount, partOf, ...food }) => {
+    // RN-ALI-CARDAPIO-017: a flexible ingredient counts as the menu adjusted it for each member. What came out of a
+    // composite one follows it in proportion.
+    const whole = partOf === undefined ? amount : (recipe.flexibleIngredients?.find((i) => i.foodId === partOf)?.amount ?? amount);
+    const eaten = (s: MenuMeal['servings'][number]) => {
+      const adjusted = s.ingredientAmounts?.[partOf ?? food.foodId];
+      return adjusted === undefined ? amount * s.servings : (adjusted * amount) / whole;
+    };
+    return { ...food, amount: servings.reduce((sum, s) => sum + eaten(s), 0) };
+  });
 };
 
 /** RN-ALI-COMPRAS-003 to -005: what the menu asks for from `from` on, one entry per food. */

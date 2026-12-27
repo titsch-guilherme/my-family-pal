@@ -4,6 +4,7 @@
 
 import { Banner, BannerIcon, Button, EmptyState, IconButton, ListItem, PullToRefresh, Screen, Sheet, Skeleton, SkeletonShape, formatDataTime, isWaitingForNetwork, useDelayedFlag, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { routes, subscribeMemberPreferences } from '@mfp/web-navigation';
+import { useShoppingListBack } from '@mfp/web-navigation/react';
 import { useRef, useState, useSyncExternalStore, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
@@ -25,6 +26,7 @@ export function ShoppingPage() {
   useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
   const gateway = useMenuGateway();
   const now = useNow();
+  const back = useShoppingListBack();
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
   const context = useMenuContext();
@@ -75,7 +77,7 @@ export function ShoppingPage() {
   const drag = useListDrag(toBuy.map((i) => i.itemId), move);
 
   const screen = (body: ReactNode) => (
-    <Screen centered gap={4} className="mfp-pane--floating mfp-shopping-page" topBar={<MenuBar title={t.shopping.title} back={routes.menu.root()} />}>
+    <Screen centered gap={4} className="mfp-pane--floating mfp-shopping-page" topBar={<MenuBar title={t.shopping.title} back={back} />}>
       {body}
     </Screen>
   );
@@ -91,16 +93,21 @@ export function ShoppingPage() {
     );
   }
 
+  /** The same key before and after the service's id arrives, so an item opened right after it was added stays open. */
+  const localIds = new Map([...ids.current].map(([local, given]) => [given, local]));
+  const keyOf = (item: ShoppingItem) => localIds.get(item.itemId) ?? item.itemId;
+  /** An item can leave the list while its field is open: the service refused it, or someone else removed it. */
+  const editingRow = toBuy.some((item) => keyOf(item) === editing);
   const row = (item: ShoppingItem) => (
     <ItemRow
-      key={item.itemId}
+      key={keyOf(item)}
       item={item}
       disabled={!online}
       onCheck={(checked) => check(item.itemId, checked)}
-      {...(item.checkedAt ? {} : { grip: { ...drag.grip(item.itemId), onClick: () => drag.wasDragged() || setMoving(item) }, onEdit: () => item.itemId.startsWith(LOCAL_ID) || setEditing(item.itemId) })}
+      {...(item.checkedAt ? {} : { grip: { ...drag.grip(item.itemId), onClick: () => drag.wasDragged() || setMoving(item) }, onEdit: () => setEditing(keyOf(item)) })}
       row={drag.row(item.itemId)}
     >
-      {editing === item.itemId && online ? (
+      {editing === keyOf(item) && online ? (
         <TextField
           label={t.shopping.item}
           initial={itemName(item)}
@@ -149,7 +156,7 @@ export function ShoppingPage() {
           }
         />
       ) : (
-        <PullToRefresh onRefresh={() => void shopping.refetch()} refreshing={shopping.isRefetching} label={t.shopping.loading} disabled={!online || adding || editing !== null || drag.dragging}>
+        <PullToRefresh onRefresh={() => void shopping.refetch()} refreshing={shopping.isRefetching} label={t.shopping.loading} disabled={!online || adding || editingRow || drag.dragging}>
           <div>
             <ul className="mfp-shopping" aria-label={t.shopping.toBuy}>
               {toBuy.map(row)}

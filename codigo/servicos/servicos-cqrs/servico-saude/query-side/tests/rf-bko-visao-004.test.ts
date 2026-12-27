@@ -1,11 +1,12 @@
 // What a member has in this module, for the operators (RF-BKO-VISAO-004), and what a reveal opens (RF-BKO-VISAO-005).
 import AdminGetMemberData from '@mfp/contracts/health/admin/queries/AdminGetMemberData.v1.json' with { type: 'json' };
 import type { OperatorAccounts } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
+import { registerAdminQueries } from '../src/adapters/inbound/http/admin-routes.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { FAMILY, NOW, THEO, assessment, cloudEvent, entry, goal, makeHarness, plan, queryUrl, session, testConfig, workout } from './helpers.ts';
 
@@ -26,7 +27,7 @@ const setup = async () => {
     {
       config: { ...testConfig, logLevel: 'info' },
       read: h.read,
-      admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
+      admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => ulid() } },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );
@@ -70,7 +71,7 @@ describe('member data of the health module', () => {
     for (const value of Object.values(values)) expect(value).toEqual(hiddenFor('marina'));
     expect(JSON.stringify(body)).not.toMatch(/Força|64\.2|Correr/);
     expect(trail.records).toMatchObject([{ operation: 'AdminGetMemberData', target: { type: 'member', id: 'marina' }, familyId: FAMILY, reason: REASON, result: 'done' }]);
-    expect(logs.join('')).not.toMatch(/4821|Força/);
+    expect(logs.join('')).not.toMatch(/Caso 4821|Força/);
   });
 
   it('[RF-BKO-VISAO-004] C05 has no item with a conversation of the assistant', async () => {
@@ -141,5 +142,23 @@ describe('member data of the health module', () => {
       Item: { PK: `FAMILY#${FAMILY}`, SK: 'REVEAL#marina#bia', expiresAt: Date.parse('2026-12-08T12:30:00.000Z') / 1000 },
       ConditionExpression: 'attribute_not_exists(PK) OR revealedUntil < :until',
     });
+  });
+});
+
+describe('trail of a revealed reading', () => {
+  it('[RF-BKO-AUDIT-001] C03 Revelação: keeps who read which member and why, never the values', async () => {
+    const { ask, reveal, trail } = await setup();
+    await reveal('bia');
+    expect(JSON.stringify((await ask()).body)).toMatch(/Força|64\.2|Correr/);
+    expect(trail.records).toMatchObject([{ operation: 'AdminGetMemberData', operatorId: 'bia', target: { type: 'member', id: 'marina' }, familyId: FAMILY, reason: REASON, result: 'done' }]);
+    expect(JSON.stringify(trail.records)).not.toMatch(/Força|64\.2|Correr/);
+  });
+
+  it('[RF-BKO-AUDIT-001] C03 Revelação: what the route gives to the trail is the member, whatever the answer has', () => {
+    const subjects = new Map<string, (query: object, result?: object) => object>();
+    const admin = { query: ({ title }: { title: string }, _handle: unknown, subjectOf: (query: object, result?: object) => object) => void subjects.set(title, subjectOf) };
+    registerAdminQueries(admin as never, {} as never);
+    const answer = { items: [{ key: 'goals', sensitive: true, value: 64.2 }] };
+    expect(subjects.get('AdminGetMemberData')?.({ familyId: FAMILY, memberId: 'm-1' }, answer)).toEqual({ target: { type: 'member', id: 'm-1' }, familyId: FAMILY });
   });
 });

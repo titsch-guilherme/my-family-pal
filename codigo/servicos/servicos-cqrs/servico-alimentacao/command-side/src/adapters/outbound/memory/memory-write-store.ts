@@ -1,6 +1,6 @@
 import type { CloudEvent } from '@mfp/contracts';
 import type { RecordKind } from '../../../domain/events.ts';
-import { ConcurrentUpdateError, type BaseCatalog, type Commit, type StoredRecord, type WriteStore } from '../../../ports/write-store.ts';
+import { ConcurrentUpdateError, type BaseCatalog, type BaseRecipes, type Commit, type StoredRecord, type WriteStore } from '../../../ports/write-store.ts';
 import { toCloudEvent } from '../outbox/cloud-event.ts';
 
 const key = (familyId: string, kind: RecordKind, id: string) => `${familyId}#${kind}#${id}`;
@@ -35,6 +35,16 @@ export class MemoryWriteStore implements WriteStore {
 }
 
 /** Base catalog from a list (seed of the local environment and of the tests). */
+export class MemoryBaseRecipes<T extends { readonly recipeId: string }> implements BaseRecipes<T> {
+  readonly #items: Map<string, T>;
+  constructor(items: ReadonlyArray<T>) {
+    this.#items = new Map(items.map((i) => [i.recipeId, i]));
+  }
+  get(recipeId: string): Promise<T | undefined> {
+    return Promise.resolve(this.#items.get(recipeId));
+  }
+}
+
 export class MemoryBaseCatalog<T extends { readonly foodId: string }> implements BaseCatalog<T> {
   readonly #items: Map<string, T>;
   constructor(items: ReadonlyArray<T>) {

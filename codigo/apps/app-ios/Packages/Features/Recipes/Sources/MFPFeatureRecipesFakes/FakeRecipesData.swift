@@ -54,4 +54,33 @@ public enum FakeRecipesData {
     public static var foods: [FoodDetail] { web.foods.map(\.food) }
     /// The family's recipes of the prototype: the curry of the detail and the recipes of the list.
     public static var recipes: [RecipeDetail] { web.recipes.map(\.recipe) }
+
+    /// Recipes of the app (prototype Receitas, states `catalogoBase` and `detalheBase`), as the web-app's `FAKE_APP_RECIPES`:
+    /// quantities in grams, as the service has them.
+    public static let appRecipes: [AppRecipe] = [
+        app("receita-arroz-branco-soltinho", "Arroz branco soltinho", 4, [.lunch, .dinner], Macros(198, 4, 40, 4), [
+            grams("alimento-arroz-branco-cru", "Arroz branco cru", 185, 670), grams("alimento-azeite", "Azeite", 13, 115),
+        ]),
+        app("receita-feijao-caseiro", "Feijão caseiro", 7, [.lunch, .dinner], Macros(195, 11, 32, 3), [
+            grams("alimento-feijao-carioca-cru", "Feijão-carioca cru", 360, 1180), grams("alimento-cebola", "Cebola", 110, 44),
+            grams("alimento-alho", "Alho", 9, 13), grams("alimento-folha-de-louro", "Folha de louro", 0.4, 1),
+            grams("alimento-azeite", "Azeite", 13, 115), grams("alimento-sal", "Sal", 9, 0),
+        ]),
+        app("receita-peito-de-frango-grelhado", "Peito de frango grelhado", 3, [.lunch, .dinner], Macros(240, 38, 1, 9), [
+            grams("alimento-peito-de-frango", "Peito de frango", 360, 594), grams("alimento-azeite", "Azeite", 13, 115),
+        ]),
+        app("receita-cuscuz-de-milho-com-manteiga", "Cuscuz de milho com manteiga", 4, [.breakfast], Macros(230, 4, 38, 7), [
+            grams("alimento-flocao-de-milho", "Flocão de milho", 200, 720), grams("alimento-manteiga", "Manteiga", 28, 200, ["milk"]),
+        ]),
+    ]
+
+    private static func app(_ id: String, _ name: String, _ servings: Int, _ meals: [Meal], _ perServing: Macros, _ ingredients: [RecipeIngredient]) -> AppRecipe {
+        AppRecipe(recipe: RecipeDetail(recipeId: id, name: name, servings: servings, meals: meals, ingredients: ingredients, perServing: perServing,
+                                       allergens: Array(Set(ingredients.flatMap(\.allergens))).sorted()), familyRecipeId: nil)
+    }
+
+    private static func grams(_ id: String, _ name: String, _ amount: Double, _ kcal: Double, _ allergens: [String] = []) -> RecipeIngredient {
+        RecipeIngredient(foodId: id, name: name, quantity: amount, values: Macros(kcal, 0, 0, 0), measureId: "gram", measureName: "gram",
+                         baseAmount: amount, allergens: allergens)
+    }
 }

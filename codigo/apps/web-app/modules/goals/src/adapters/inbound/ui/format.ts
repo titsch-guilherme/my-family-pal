@@ -2,7 +2,7 @@
 // ("81,4 kg", "86,0 kg"); targets and free performance units show the shortest form ("78 kg", "2.000 m").
 
 import { effectiveUnits, getMemberPreferences, shownFromSi, subscribeMemberPreferences, toSi, uiLocale } from '@mfp/web-navigation';
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
 import { t } from './texts.ts';
 
@@ -44,6 +44,20 @@ export const shownSymbol = (unit: string): string => unitSymbol(shownUnit(unit))
 const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
 /** Re-renders the screen when the units change (another tab, or the preference read after the screen opened). */
 export const useUnitsChoice = (): unknown => useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
+
+/** Calls `restart` when the units change with a form open (the preference read after it, or another tab): a number typed in
+ * kg would become pounds. The form goes back to the value it opened with, in the new unit; a field that opened empty is
+ * empty again. `changed` tells whether what is kept in a unit is now typed in another: weight and measures have a
+ * preference each. */
+export function useUnitsChange(restart: (changed: (unit: string) => boolean) => void): void {
+  useUnitsChoice();
+  const kg = shownUnit('kg');
+  const cm = shownUnit('cm');
+  const [seen, setSeen] = useState({ kg, cm });
+  if (kg === seen.kg && cm === seen.cm) return;
+  setSeen({ kg, cm });
+  restart((unit) => (unit === 'kg' && kg !== seen.kg) || (unit === 'cm' && cm !== seen.cm));
+}
 
 /** A number already in the shown unit: one fixed decimal for catalog units, shortest (up to two decimals) otherwise. */
 export const formatShownNumber = (value: number, unit: string, short = false): string =>

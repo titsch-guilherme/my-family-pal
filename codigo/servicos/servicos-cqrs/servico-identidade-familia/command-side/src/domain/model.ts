@@ -66,6 +66,16 @@ export interface Family {
   readonly block?: Block | undefined;
 }
 
+/** The holder of the account asked for a copy of the data, and an operator made it (RN-BKO-ACAO-005). */
+export interface DataExport {
+  readonly exportId: string;
+  readonly exportedAt: string;
+  /** Number of the request, and the dates the record shows. */
+  readonly number: string;
+  readonly receivedAt: string;
+  readonly dueAt?: string | undefined;
+}
+
 export interface UserAccount {
   readonly userId: string;
   readonly email: string;
@@ -87,6 +97,8 @@ export interface UserAccount {
   readonly block?: Block | undefined;
   /** An operator ended every session open until then (RF-BKO-ACAO-003). */
   readonly sessionsEndedAt?: string | undefined;
+  /** Newest last; the ones whose file is gone leave with the next one. */
+  readonly dataExports?: ReadonlyArray<DataExport> | undefined;
   readonly version: number;
 }
 

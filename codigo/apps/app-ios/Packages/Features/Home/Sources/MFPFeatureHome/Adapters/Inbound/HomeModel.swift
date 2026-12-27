@@ -184,15 +184,20 @@ public final class HomeModel {
         celebrating = today
     }
 
-    /// Signed out: the next person on this device starts from nothing, and a read still travelling is dropped.
+    /// The session ended (DIV-2100): the next person on this device starts from nothing, not even the name of the greeting.
     public func sessionEnded() {
+        reset()
+        sessionName = nil
+    }
+
+    /// The person changed family (DIV-2101): nothing read stays, a read still travelling is dropped, and the next `start` reads again.
+    public func reset() {
         reading += 1
         started = false
         refreshing = false
         refreshFailed = false
         context = .loading
         savedAt = nil
-        sessionName = nil
         forget()
     }
 

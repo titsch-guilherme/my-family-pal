@@ -123,7 +123,7 @@ const cleanName = (name: string) => name.trim().replace(/\s+/g, ' ');
  * What the family's copy of the item needs to be saved again unchanged: the forms send the macros with one decimal, and
  * rounded they must still add up to at most 100 g (RN-ALI-ALIMENTO-005). The excess comes out of the largest one.
  */
-export function tidy(item: BaseFood): BaseFood {
+export function tidy<T extends { readonly name: string; readonly per100: BaseFood['per100'] }>(item: T): T {
   const macros = { proteinG: item.per100.proteinG, carbsG: item.per100.carbsG, fatG: item.per100.fatG };
   const excess = round(Object.values(macros).reduce((sum, v) => sum + round(v, 1), 0) - 100, 1);
   if (excess > 0) {

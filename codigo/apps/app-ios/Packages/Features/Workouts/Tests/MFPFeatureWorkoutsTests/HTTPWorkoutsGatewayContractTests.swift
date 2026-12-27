@@ -43,9 +43,15 @@ import Testing
             "/UpdateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-1"}"#,
             "/DeleteWorkout": #"{"commandId":"c","status":"completed"}"#,
             "/SetWorkoutPlan": #"{"commandId":"c","status":"completed","aggregateId":"p-1"}"#,
+            "/ListWorkoutPlans": #"{"active":null,"saved":[],"freeWorkouts":[]}"#,
+            "/RemoveWorkoutFromPlan": #"{"commandId":"c","status":"completed"}"#,
+            "/ArchiveWorkoutPlan": #"{"commandId":"c","status":"completed"}"#,
+            "/ChooseWorkoutPlan": #"{"commandId":"c","status":"completed","aggregateId":"p-1"}"#,
+            "/DeleteWorkoutPlan": #"{"commandId":"c","status":"completed"}"#,
             "/CopyWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-2","result":{"workoutIds":["w-2"],"planId":null}}"#,
             "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
             "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
+            "/UpdateWorkoutFromSession": #"{"commandId":"c","status":"completed","aggregateId":"w-1","result":{"workoutId":"w-1","createdWorkoutId":null}}"#,
         ]
     }
 
@@ -53,6 +59,19 @@ import Testing
         let t = RoutedTransport(routes)
         return (HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t),
                                     timeZone: { TimeZone(identifier: timeZone)! }), t)
+    }
+
+    @Test("[RF-SAU-TREINO-006][RF-SAU-TREINO-010] GetWorkoutPlan diz quem montou o plano, nos dois modelos", arguments: [
+        #""model":"cycle","cycle":[{"workoutId":"w-1"}]"#, #""model":"weekly","days":[{"weekday":"mon","workoutId":"w-1","time":null}]"#,
+    ])
+    func planAuthor(model: String) async throws {
+        var routes = Self.routes()
+        routes["/GetWorkoutPlan"] = #"{"active":{"planId":"p-1","name":"A",\#(model),"createdBy":"m-marina"},"next":null,"inactivePlans":[]}"#
+        #expect(try await gateway(routes).0.plan(memberId: "m-guilherme")?.createdBy == "m-marina")
+        // A service that does not send the author yet.
+        routes["/GetWorkoutPlan"] = #"{"active":{"planId":"p-1","name":"A",\#(model)},"next":null,"inactivePlans":[]}"#
+        let old = try #require(try await gateway(routes).0.plan(memberId: "m-guilherme"))
+        #expect(old.createdBy == nil)
     }
 
     /// Calls every command the iOS sends, with domain data from the prototype family.
@@ -70,6 +89,14 @@ import Testing
         _ = try await gw.savePlan(cycle)
         _ = try await gw.savePlan(WorkoutPlan(id: "p-2", memberId: World.g, name: "Semana",
                                               model: .weekly(PlanRules.weekly([.mon: workout.id], times: [.mon: "18:00"]))))
+        _ = try await gw.createPlan(cycle)
+        _ = try await gw.createWorkout(workout, placement: .cycleEnd)
+        _ = try await gw.createWorkout(workout, placement: .weekday(.tue))
+        try await gw.removeFromPlan(cycle, position: 2)
+        try await gw.removeFromPlan(WorkoutPlan(id: "p-2", memberId: World.g, name: "Semana", model: .weekly([:])), position: 0)
+        try await gw.archivePlan(id: cycle.id)
+        try await gw.choosePlan(id: cycle.id, memberId: World.g)
+        try await gw.deletePlan(id: cycle.id)
         _ = try await gw.copyPlan(cycle.id, to: World.m)
         _ = try await gw.copyWorkout(workout.id, to: World.m)
         var session = try await w.start(workout.id)
@@ -79,6 +106,8 @@ import Testing
         _ = try await gw.finishSession(session, options: SaveOptions(updateWorkout: true, useTodayLoads: true))
         _ = try await gw.finishSession(session, options: SaveOptions(newWorkoutName: "Novo"))
         try await gw.discardSession(id: session.id)
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(updateWorkout: true, useTodayLoads: true), key: "k-1")
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(newWorkoutName: "Novo"), key: "k-2")
     }
 
     @Test("SetWorkoutPlan writes rest days and rest positions as workoutId null (required by the contract)")
@@ -105,7 +134,22 @@ import Testing
             checked.insert(name)
         }
         #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
-                            "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession"])
+                            "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession",
+                            "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan",
+                            "UpdateWorkoutFromSession"])
+    }
+
+    @Test("[RF-SAU-TREINO-018] C01 ListWorkoutPlans: active, saved and free workouts")
+    func plansAreRead() async throws {
+        var routes = Self.routes()
+        let week = #"{"planId":"p-2","memberId":"m-marina1","name":"Corpo todo","model":"weekly","days":7,"workouts":1,"rests":6,"updatedAt":"2026-09-20T12:00:00Z","positions":[{"weekday":"mon","workoutId":"w-1","workoutName":"A","exerciseCount":6},{"weekday":"tue","workoutId":null}]}"#
+        routes["/ListWorkoutPlans"] = #"{"active":null,"saved":[\#(week)],"freeWorkouts":[{"workoutId":"w-2","name":"B","exerciseCount":5,"estimatedMinutes":20,"lastSessionAt":null}]}"#
+        let (gw, _) = gateway(routes)
+        let shelf = try await gw.plans(memberId: World.g)
+        #expect(shelf.active == nil)
+        #expect(shelf.saved.first?.weekly == true && shelf.saved.first?.memberId == "m-marina1")
+        #expect(shelf.saved.first?.slots == [PlanSlot(weekday: .mon, workoutName: "A", exerciseCount: 6), PlanSlot(weekday: .tue, workoutName: nil)])
+        #expect(shelf.free == [FreeWorkout(id: "w-2", name: "B", exerciseCount: 5, minutes: 20, lastSessionAt: nil)])
     }
 
     @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")
@@ -129,6 +173,22 @@ import Testing
         #expect(url.path.hasSuffix("/api/health/v1/queries/GetTrainingDefaults"))
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         #expect(items.map { "\($0.name)=\($0.value ?? "")" } == ["familyId=f-1", "memberId=\(World.m)"])
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 a family exercise by time with a stopwatch, read from the service, enters with 1 × 20 min and not 3 × 60 s",
+          arguments: [("stopwatch", [1_200]), ("countdown", [60, 60, 60])])
+    func timerModeSetsTheTarget(mode: String, seconds: [Int]) async throws {
+        var routes = Self.routes(existingWorkout: "w-1")
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"\#(mode)","lastUsedAt":null}],"nextToken":null}"#
+        // A second one that the library no longer lists: only the workout says how its time is counted.
+        routes["/GetWorkout"] = #"{"workoutId":"w-1","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[{"exerciseId":"fam-8","sets":[{"reps":null,"durationSeconds":60,"loadKg":null}],"restSeconds":90,"supersetGroup":null,"note":null,"exerciseName":"Pular corda","logType":"duration","equipment":"other","timerMode":"\#(mode)"}],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#
+        let (gw, _) = gateway(routes)
+        let listed = try #require(try await gw.exercises().first { $0.id == "fam-9" })
+        let inWorkout = try #require(try await gw.workouts(memberId: "m-guilherme").first?.items.first?.exercise)
+        for e in [listed, inWorkout] {
+            #expect(WorkoutRules.newItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
+            #expect(WorkoutRules.newSessionItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
+        }
     }
 
     @Test("B4 by default the header is TimeZone.current")

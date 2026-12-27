@@ -1,0 +1,121 @@
+{
+  "$comment": "Synthetic base recipe catalog for the local environment and the tests (dados de exemplo of module 02), over the foods of base-catalog.json. Dev and prod get the load of RF-ALI-RECEITA-011.",
+  "items": [
+    {
+      "recipeId": "receita-arroz-branco-soltinho",
+      "name": "Fluffy white rice",
+      "names": {
+        "pt-BR": "Arroz branco soltinho"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "foodId": "alimento-arroz-branco-cozido",
+          "measureId": "gram",
+          "quantity": 600
+        }
+      ],
+      "sourceUrl": "https://example.com/receita-arroz-branco-soltinho",
+      "active": true,
+      "origin": "seed"
+    },
+    {
+      "recipeId": "receita-feijao-caseiro",
+      "name": "Homemade beans",
+      "names": {
+        "pt-BR": "Feijão caseiro"
+      },
+      "servings": 7,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "foodId": "alimento-feijao-carioca-cozido",
+          "measureId": "gram",
+          "quantity": 1400
+        }
+      ],
+      "sourceUrl": "https://example.com/receita-feijao-caseiro",
+      "active": true,
+      "origin": "seed"
+    },
+    {
+      "recipeId": "receita-peito-de-frango-grelhado",
+      "name": "Grilled chicken breast",
+      "names": {
+        "pt-BR": "Peito de frango grelhado"
+      },
+      "servings": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "foodId": "alimento-peito-de-frango-grelhado",
+          "measureId": "gram",
+          "quantity": 450
+        }
+      ],
+      "sourceUrl": "https://example.com/receita-peito-de-frango-grelhado",
+      "active": true,
+      "origin": "seed"
+    },
+    {
+      "recipeId": "receita-iogurte-batido-com-laranja",
+      "name": "Orange yogurt smoothie",
+      "names": {
+        "pt-BR": "Iogurte batido com laranja"
+      },
+      "servings": 2,
+      "meals": [
+        "breakfast",
+        "afternoon_snack",
+        "late_snack"
+      ],
+      "ingredients": [
+        {
+          "foodId": "alimento-iogurte-natural-integral",
+          "measureId": "gram",
+          "quantity": 340
+        },
+        {
+          "foodId": "alimento-suco-de-laranja",
+          "measureId": "milliliter",
+          "quantity": 200
+        }
+      ],
+      "sourceUrl": "https://example.com/receita-iogurte-batido-com-laranja",
+      "active": true,
+      "origin": "seed"
+    },
+    {
+      "recipeId": "receita-retirada",
+      "name": "Retired recipe",
+      "names": {
+        "pt-BR": "Receita retirada"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "foodId": "alimento-arroz-branco-cozido",
+          "measureId": "gram",
+          "quantity": 300
+        }
+      ],
+      "sourceUrl": "https://example.com/receita-retirada",
+      "active": false,
+      "origin": "seed"
+    }
+  ]
+}

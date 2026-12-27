@@ -12,7 +12,7 @@ import { applyLoadToNext, editedMinutes, withLoad } from '../../../domain/plan.t
 import type { ExerciseSummary, Household, Member, Muscle, SetTarget, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys } from './library-common.tsx';
 import { clock, dot, duration, equipment, exerciseMeta, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
-import { loadUnitLabel, shownLoad, storedLoad } from './load-unit.ts';
+import { loadUnitLabel, shownLoad, storedLoad, useLoadUnitChange } from './load-unit.ts';
 import { parseSetTime, setTime } from './set-time.ts';
 import { t } from './texts.ts';
 
@@ -88,6 +88,8 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
   const [apply, setApply] = useState(false);
   // What is being typed, until the field is left: "23," is not a number yet, and rewriting it would drop the comma.
   const [typing, setTyping] = useState<{ readonly field: string; readonly text: string } | null>(null);
+  // What was typed is already kept in kg: the field shows it in the new unit.
+  useLoadUnitChange(() => setTyping((now) => (now?.field.endsWith(':load') ? null : now)));
   useEffect(() => {
     if (source) {
       setSets([...source.sets]);

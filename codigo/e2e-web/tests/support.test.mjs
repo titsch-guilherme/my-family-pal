@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { test } from 'node:test';
 import { check, parseArgs } from '../scripts/check-black-box.mjs';
-import { loadEnv, loadSiteEnv, parseDotenv } from '../support/env.mjs';
+import { loadAdminEnv, loadEnv, loadSiteEnv, parseDotenv } from '../support/env.mjs';
 import { stays, watchVersions } from '../support/journey.mjs';
 import { createTestAccount, deleteTestAccount, randomPassword } from '../support/test-accounts.mjs';
+import { createTestOperator, deleteTestOperator } from '../support/test-operators.mjs';
+import { authenticator, totp } from '../support/totp.mjs';
 
 test('the environment comes from variables or the .env, defaults to dev and refuses prod and a missing key', () => {
   assert.deepEqual(parseDotenv('# c\nA=1\nB="two words"\n\nC=\'x\'\nbroken'), { A: '1', B: 'two words', C: 'x' });
@@ -53,6 +55,50 @@ test('the pre-flight calls the public command with the key and the cleanup never
   } finally {
     console.warn = warn;
   }
+});
+
+test('the backoffice has an address of its own, dev by default and never prod', () => {
+  const key = { MFP_E2E_TEST_KEY: 'k' };
+  assert.partialDeepStrictEqual(loadAdminEnv(key, '/nonexistent/.env'), { adminUrl: 'https://admin.dev.my-family-pal.com', mcpUrl: 'https://admin.dev.my-family-pal.com/mcp', testKey: 'k' });
+  assert.equal(loadAdminEnv({ ...key, MFP_E2E_MCP_CLIENT_ID: 'other' }, '/nonexistent/.env').mcpClientId, 'other');
+  assert.throws(() => loadAdminEnv({ ...key, MFP_E2E_ADMIN_URL: 'https://admin.my-family-pal.com' }, '/nonexistent/.env'), /never runs against prod/);
+  assert.throws(() => loadAdminEnv({}, '/nonexistent/.env'), /MFP_E2E_TEST_KEY is missing/);
+});
+
+test('a test operator is created with a drawn provisional password, and the cleanup never throws', async () => {
+  const calls = [];
+  const env = { adminUrl: 'https://admin.dev.example.test', testKey: 'the-key' };
+  const ok = async (url, init) => {
+    calls.push({ url, init });
+    return { ok: true, status: 200, json: async () => ({ result: { email: 'e2e-abc@my-family-pal.com', operatorId: 'o-1' } }) };
+  };
+  const operator = await createTestOperator(env, 'Rafa Teste', ['platform-admin'], ok);
+  assert.equal(calls[0].url, 'https://admin.dev.example.test/api/backoffice/v1/commands/CreateTestOperator');
+  assert.equal(calls[0].init.headers['x-mfp-test-key'], 'the-key');
+  assert.deepEqual(JSON.parse(calls[0].init.body), { password: operator.password, name: 'Rafa Teste', roles: ['platform-admin'] });
+  assert.equal(operator.operatorId, 'o-1');
+  const refused = async () => ({ ok: false, status: 429, json: async () => ({}) });
+  await assert.rejects(createTestOperator(env, 'Rafa Teste', ['support'], refused), /answered 429/);
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    assert.equal(await deleteTestOperator(env, operator.email, refused), false);
+    assert.equal(await deleteTestOperator(env, operator.email, ok), true);
+  } finally {
+    console.warn = warn;
+  }
+});
+
+test('the authenticator gives the codes of RFC 6238 and never the same one twice', async () => {
+  const secret = 'GEZD GNBV GY3T QOJQ GEZD GNBV GY3T QOJQ'; // black-box-ok: test vector of the RFC
+  assert.equal(totp(secret, 59_000), '287082');
+  assert.equal(totp(secret, 1_111_111_109_000), '081804');
+  assert.throws(() => totp('not base32!', 0), /not base32/);
+  let now = 59_000;
+  const app = authenticator(secret, { now: () => now, wait: async (ms) => { now += ms; } });
+  assert.equal(await app.code(), '287082');
+  assert.equal(await app.code(), totp(secret, 60_500));
+  assert.equal(now, 60_500);
 });
 
 test('the black-box check flags mocks, interception and fixed credentials, and accepts a justified line', () => {

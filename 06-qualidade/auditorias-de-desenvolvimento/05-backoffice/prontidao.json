@@ -1,9 +1,9 @@
 {
   "modulo": "05-backoffice",
-  "sha": "efd9ba479",
-  "data": "2026-12-25T00:24:44",
+  "sha": "b39edf5d7",
+  "data": "2026-12-25T01:34:10",
   "pronto": false,
-  "bloqueios": 2,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
@@ -15,14 +15,18 @@
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "412 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: Entrar (rode de novo)"
+      ],
       "avisos": [
         "Catalogo [parcial] `mfp-card` \"Arroz branco cozido Energia 128 kcal / 100 g Proteína 2,5 g Carboidrat…\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, leitura@compact, leitura@expanded (+6)",
         "Catalogo [parcial] `mfp-text-caption` \"ali_00231 · USDA · versão 4\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)"
@@ -35,11 +39,11 @@
       "bloqueios": [],
       "avisos": [
         "RF-BKO-ACESSO-001: \"Entrar com Google\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
-        "RF-BKO-ACESSO-002: \"Convite vencido. Peça um novo ao administrador da plataforma\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-003: \"Sair de todos os aparelhos e clientes\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-006: \"É preciso manter um administrador da plataforma ativo\" não aparece em nenhum protótipo do módulo (telas do RF: Operadores)",
         "RF-BKO-ACESSO-007: \"Catálogo: lotes\" não aparece em nenhum protótipo do módulo (telas do RF: Busca, Operadores)",
-        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)"
+        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)",
+        "RF-BKO-ACAO-001: \"Usuária bloqueada\" não aparece em nenhum protótipo do módulo (telas do RF: FichaUsuario)"
       ],
       "resumo": ""
     },
@@ -83,9 +87,7 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [
-        "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     }

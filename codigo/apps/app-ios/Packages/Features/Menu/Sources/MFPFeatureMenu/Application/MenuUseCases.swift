@@ -32,7 +32,14 @@ public struct MenuUseCases: Sendable {
     public func recipes(_ ctx: MenuContext) async throws -> [RecipeOption] { try await gateway.listRecipes(familyId: ctx.familyId) }
     public func guide(_ ctx: MenuContext) async throws -> MenuGuide { try await gateway.setupGuide(familyId: ctx.familyId) }
     public func dismissGuide(_ ctx: MenuContext) async throws { try await gateway.dismissSetupGuide(familyId: ctx.familyId) }
+    public func dismissWarnings(_ ctx: MenuContext, menuId: String, codes: [String]) async throws {
+        try await gateway.dismissWarnings(familyId: ctx.familyId, menuId: menuId, codes: codes)
+    }
     public func recipe(_ ctx: MenuContext, _ recipeId: String) async throws -> RecipeInfo { try await gateway.recipe(familyId: ctx.familyId, recipeId: recipeId) }
+    /// What the meal has: the recipe, or the food the family marked for it (RF-ALI-ALIMENTO-019).
+    public func dish(_ ctx: MenuContext, _ meal: MenuMeal) async throws -> RecipeInfo {
+        meal.serving == nil ? try await recipe(ctx, meal.recipeId) : try await gateway.food(familyId: ctx.familyId, foodId: meal.recipeId)
+    }
 
     /// Restrictions of every member; one that fails to load is left out (the warnings are a help, not a gate).
     public func restrictions(_ ctx: MenuContext) async -> [MemberRestrictions] {

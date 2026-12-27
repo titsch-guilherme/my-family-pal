@@ -59,6 +59,13 @@ describe('sign-in of a client', () => {
     expect((await post(`Bearer ${value}`)).status).toBe(200);
   });
 
+  it('[RF-BKO-ACESSO-003] C01 gives each client a token of its own, for the same operator', async () => {
+    const [code, web] = await Promise.all(['claude-code', 'claude-ai'].map((clientId) => authenticator().authenticate(`Bearer ${token({ client_id: clientId })}`)));
+    expect(code).toMatchObject({ id: 'sub-bia', clientId: 'claude-code' });
+    expect(web).toMatchObject({ id: 'sub-bia', clientId: 'claude-ai' });
+    expect(web?.accessToken).not.toBe(code?.accessToken);
+  });
+
   it('[RF-BKO-MCP-003] C01 lists the tools although the token has no groups', async () => {
     const client = await connect(testApp({ authenticator: authenticator() }), { operator: token() });
     expect((await client.listTools()).tools.map(({ name }) => name)).toEqual(expect.arrayContaining(['get_my_operator', 'block_user']));

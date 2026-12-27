@@ -2,11 +2,13 @@
 //   uploads/<uploadId>            what the operator's browser or script sends, with a signed address
 //   batches/<batchId>/source      the file of the batch
 //   batches/<batchId>/<stage>.csv the report of the preview and the one of the result
+//   exports/<exportId>.csv        what an operator took from the catalog
 import { CopyObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import type { BatchFiles, ReportStage } from '../../../ports/catalog-batches.ts';
 
 const UPLOAD_TTL_SECONDS = 15 * 60;
+const DOWNLOAD_TTL_SECONDS = 5 * 60;
 
 const uploadKey = (uploadId: string) => `uploads/${uploadId}`;
 const sourceKey = (batchId: string) => `batches/${batchId}/source`;
@@ -52,5 +54,12 @@ export class S3BatchFiles implements BatchFiles {
 
   async putReport(batchId: string, stage: ReportStage, csv: string): Promise<void> {
     await this.#client.send(new PutObjectCommand({ Bucket: this.#bucket, Key: reportKey(batchId, stage), Body: csv, ContentType: 'text/csv; charset=utf-8' }));
+  }
+
+  async putExport(exportId: string, csv: string, fileName: string): Promise<{ url: string; expiresAt: Date }> {
+    const file = { Bucket: this.#bucket, Key: `exports/${exportId}.csv` };
+    await this.#client.send(new PutObjectCommand({ ...file, Body: csv, ContentType: 'text/csv; charset=utf-8' }));
+    const url = await getSignedUrl(this.#client, new GetObjectCommand({ ...file, ResponseContentDisposition: `attachment; filename="${fileName}"` }), { expiresIn: DOWNLOAD_TTL_SECONDS });
+    return { url, expiresAt: new Date(Date.now() + DOWNLOAD_TTL_SECONDS * 1000) };
   }
 }

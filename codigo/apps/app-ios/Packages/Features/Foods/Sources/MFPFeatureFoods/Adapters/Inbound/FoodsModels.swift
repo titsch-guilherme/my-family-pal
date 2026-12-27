@@ -1,5 +1,6 @@
 import Foundation
 import MFPCommon
+import MFPNetworking
 import Observation
 
 // Screen state (UDF) of the food catalog screens (Alimentos prototype), as the Android `FoodsViewModels`. After each
@@ -20,9 +21,10 @@ public enum FoodsNotice: Equatable, Sendable {
     case deleted
     case measureAdded
     case allergensSaved
+    case menuMealsSaved
     case itemRemoved
     case entryRestored
-    case plannedLogged(meal: Meal, recipe: String, portion: Double)
+    case plannedLogged(meal: Meal, recipe: String, amount: String)
     case copied(count: Int, meal: Meal)
     /// A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it.
     case createdWithCode(String)
@@ -57,16 +59,24 @@ public enum FoodsScreen: Hashable, Sendable {
     case edit(String)
     case measures(String)
     case allergens(String)
+    /// "Usar no cardápio" (RF-ALI-ALIMENTO-019), also of a base food.
+    case menuMeals(String)
+    /// "Ler código de barras" from the list (RF-ALI-ALIMENTO-002, -008).
+    case barcode
     // Diary (RF-ALI-DIARIO-*)
     case add(meal: Meal?)
     /// Adicionar alimento with the recipe of "Registrar no diário" in "Quanto?" (RF-ALI-RECEITA-002).
     case logRecipe(String)
     case meal(Meal)
+    /// "Alterar registro" of one entry of the day on screen (RF-ALI-DIARIO-008).
+    case editEntry(String)
     case nutrients
     case targets
     case targetsEdit
     case targetsCalculate
     case targetsHistory
+    /// "Alimentos do dia a dia" (RF-ALI-MACRO-013).
+    case targetsDaily
     case restrictions
     case restrictionsDiet
     case restrictionsAllergies
@@ -81,7 +91,18 @@ public final class FoodsChanges {
     /// Whose diary and which day (RF-ALI-DIARIO-001, -002).
     public var memberId: String?
     public var date: DiaryDay?
+    /// "Ajustar" of a suggested target: "Alterar meta" opens with it instead of the target in force (RF-ALI-MACRO-010).
+    public var draftTargets: Targets?
+    /// How many times the member on screen turned out to have left the family (DIV-2148).
+    public private(set) var departures = 0
     nonisolated public init() {}
+
+    /// The member on screen left the family: the diary goes back to the user, and nothing made for that member stays.
+    func memberLeft(own: String) {
+        memberId = own
+        draftTargets = nil
+        departures += 1
+    }
 
     public func changed(_ notice: FoodsNotice? = nil) {
         version += 1
@@ -94,11 +115,33 @@ public final class FoodsChanges {
 /// The stack of one Food section (Diário or Alimentos).
 @Observable @MainActor
 public final class FoodsFlow {
-    public var stack: [FoodsScreen] = []
+    public var stack: [FoodsScreen] = [] { didSet { if stack.isEmpty { asked = false } } }
+    /// Another section opened the form and waits for the food. Leaving it for the catalog ends the request (DIV-1305).
+    var asked = false
+    /// Closing the form now goes back to the section that asked.
+    var answersRequest: Bool { asked && stack == [.create(barcode: nil)] }
     public init(stack: [FoodsScreen] = []) { self.stack = stack }
     public var screen: FoodsScreen? { stack.last }
     public func push(_ s: FoodsScreen) { stack.append(s) }
     public func pop() { _ = stack.popLast() }
+    /// Pops only while `s` is still on top: a save that ends after the person went back closes nothing else (review of PR 402).
+    public func pop(_ s: FoodsScreen) { if stack.last == s { pop() } }
+    /// Swaps the screen on top (the reader gives way to the food found or the form with the code).
+    public func replace(_ s: FoodsScreen) { pop(); push(s) }
+    /// Back to the screen under this one that says, and lets choose, whose data it is: Meta, Dieta e alergias, or the diary.
+    public func popToMemberChoice() {
+        guard let i = stack.lastIndex(where: { $0 == .targets || $0 == .restrictions }) else { return stack = [] }
+        stack = Array(stack[...i])
+    }
+}
+
+/// The second read after a change, once the projection had time to catch up (eventual consistency, as on Android).
+@MainActor
+func rereadLater(after delay: Duration, _ reload: @escaping @MainActor () async -> Void) -> Task<Void, Never> {
+    Task { @MainActor in
+        try? await Task.sleep(for: delay)
+        if !Task.isCancelled { await reload() }
+    }
 }
 
 /// Shared runner of the catalog models: one command at a time, the failure kept for the view.
@@ -108,6 +151,9 @@ public class FoodsCommandModel {
     public var error: ActionError?
     public let useCases: FoodsUseCases
     public let changes: FoodsChanges
+    /// The second read after a change (tests await it) and its wait.
+    var rereadTask: Task<Void, Never>?
+    var rereadDelay: Duration = .seconds(1)
 
     init(useCases: FoodsUseCases, changes: FoodsChanges) { self.useCases = useCases; self.changes = changes }
 
@@ -161,19 +207,32 @@ public final class FoodsListModel {
         public var text = ""
         public var category = ""
         public var results: Load<Results> = .loading
+        /// Ids of the foods the user marked, with the badge on the list too (DEC-740, DIV-304).
+        public var favorites: Set<String> = []
         public var searching: Bool { !FoodsUseCases.searchText(text).isEmpty }
         /// "A família ainda não cadastrou alimentos": no search, no category and no family food (RF-ALI-ALIMENTO-015).
         public var emptyFamily: Bool { !searching && category.isEmpty && results.value?.family.isEmpty == true }
     }
 
     public private(set) var state: Load<State> = .loading
+    /// What is typed and chosen while the family still loads: the first search uses it.
+    private(set) var openingText = ""
+    private(set) var openingCategory = ""
+    /// What the search field and the chips show, also before the list arrives.
+    var shownText: String { current?.text ?? openingText }
+    var shownCategory: String { current?.category ?? openingCategory }
     /// The pending typed search (tests await it).
     var searchTask: Task<Void, Never>?
     private var seenVersion: Int
+    /// The search and the category the results on screen answer: a reload of the same ones keeps them meanwhile.
+    private var answered: (text: String, category: String)?
     public let useCases: FoodsUseCases
     public let changes: FoodsChanges
     /// Debounce of the typed search (RF-ALI-ALIMENTO-001); tests set 0.
     var debounce: Duration = .milliseconds(300)
+    /// The second read after a change (tests await it) and its wait.
+    var rereadTask: Task<Void, Never>?
+    var rereadDelay: Duration = .seconds(1)
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges) {
         self.useCases = useCases; self.changes = changes; seenVersion = changes.version
@@ -181,31 +240,62 @@ public final class FoodsListModel {
 
     var current: State? { state.value }
 
+    /// On appearing: the first load, or a reload when something changed under another screen. The change counts as seen
+    /// only once read: after a read that failed, or was cancelled by leaving the screen, the next time reads it again.
     public func load() async {
-        if let s = current {
-            if changes.version != seenVersion { seenVersion = changes.version; await search(s, debounced: false) }
-            return
-        }
-        await loadContext()
+        guard let s = current else { return await loadContext() }
+        let version = changes.version
+        let changed = version != seenVersion
+        guard changed || s.results == .loading else { return }
+        if await search(s, debounced: false) { seenVersion = version }
+        guard changed else { return }
+        rereadTask?.cancel()
+        rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.reread() }
     }
 
     public func retry() async { if let s = current { await search(s, debounced: false) } else { await loadContext() } }
 
+    /// Same search again with the results kept on screen; a failure or more pages loaded meanwhile leave them as they are.
+    private func reread() async {
+        guard let s = current, let shown = s.results.value else { return }
+        guard let page = try? await useCases.search(s.context, text: s.text, category: s.category.isEmpty ? nil : s.category) else { return }
+        guard var now = current, sameSearch(now, s), now.results.value == shown else { return }
+        now.results = .ready(Results(items: page.items, nextCursor: page.nextCursor))
+        state = .ready(now)
+    }
+
     private func loadContext() async {
         state = .loading
-        do { await search(State(context: try await useCases.context()), debounced: false) }
-        catch { state = .failed(asFoodsError(error)) }
+        do {
+            let context = try await useCases.context()
+            await search(State(context: context, text: openingText, category: openingCategory), debounced: false)
+            await loadFavorites(context)
+        } catch {
+            if !Task.isCancelled { state = .failed(asFoodsError(error)) }
+        }
+    }
+
+    private func loadFavorites(_ context: FoodsContext) async {
+        guard let quick = try? await useCases.favorites(context, member: context.memberId) else { return }
+        let ids = Set(quick.favorites.filter { $0.itemKind == .food }.map(\.itemId))
+        if var s = current { s.favorites = ids; state = .ready(s) }
     }
 
     public func setText(_ text: String) {
-        guard var s = current else { return }
+        guard var s = current else {
+            openingText = text
+            return
+        }
         let same = FoodsUseCases.searchText(text) == FoodsUseCases.searchText(s.text)
         s.text = text
-        if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { await search(s, debounced: true) } }
+        if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { _ = await search(s, debounced: true) } }
     }
 
     public func setCategory(_ category: String) async {
-        guard var s = current else { return }
+        guard var s = current else {
+            openingCategory = openingCategory == category ? "" : category
+            return
+        }
         s.category = s.category == category ? "" : category
         await search(s, debounced: false)
     }
@@ -216,19 +306,30 @@ public final class FoodsListModel {
         s.results = .ready(r)
         state = .ready(s)
         let page = try? await useCases.search(s.context, text: s.text, category: s.category.isEmpty ? nil : s.category, cursor: cursor)
-        guard var now = current, let shown = now.results.value else { return }
+        // A reload that answered meanwhile starts over from the first page.
+        guard var now = current, let shown = now.results.value, shown.loadingMore else { return }
         now.results = .ready(page.map { Results(items: shown.items + $0.items, nextCursor: $0.nextCursor) } ?? { var x = shown; x.loadingMore = false; return x }())
         state = .ready(now)
     }
 
-    private func search(_ next: State, debounced: Bool) async {
+    /// Same words and category: "i" and an empty field ask for the same list, so its answer serves both (DIV-1174).
+    private func sameSearch(_ a: State, _ b: State) -> Bool {
+        FoodsUseCases.searchText(a.text) == FoodsUseCases.searchText(b.text) && a.category == b.category
+    }
+
+    /// Whether the answer arrived and is on screen.
+    @discardableResult
+    private func search(_ next: State, debounced: Bool) async -> Bool {
+        let text = FoodsUseCases.searchText(next.text)
+        // Data already shown is never covered (RN-APP-DADOS-007): the last results stay while typing and while the same
+        // search is read again, even if that read fails; a new category shows the skeleton.
+        let reload = !debounced && next.results.value != nil && answered.map { $0.text == text && $0.category == next.category } == true
         var shown = next
-        // Keep the last results on screen while typing; a new category or a reload shows the spinner.
-        if !debounced { shown.results = .loading }
+        if !debounced && !reload { shown.results = .loading }
         state = .ready(shown)
         if debounced {
             try? await Task.sleep(for: debounce)
-            if Task.isCancelled { return }
+            if Task.isCancelled { return false }
         }
         let result: Load<Results>
         do {
@@ -237,11 +338,14 @@ public final class FoodsListModel {
         } catch {
             result = .failed(asFoodsError(error))
         }
-        if Task.isCancelled { return }
+        if Task.isCancelled { return false }
         var now = current ?? next
-        guard now.text == next.text, now.category == next.category else { return }
+        guard sameSearch(now, next) else { return false }
+        if reload, result.value == nil { return false }
+        answered = (text, next.category)
         now.results = result
         state = .ready(now)
+        return result.value != nil
     }
 }
 
@@ -262,7 +366,8 @@ public final class FoodDetailModel: FoodsCommandModel {
         public var restrictions: DietaryRestrictions?
         public var family: Bool { food.source == .family }
         /// A family food with nothing marked: "Alérgenos não informados" (RF-ALI-RESTRICAO-005 C03, DEC-115).
-        public var allergensMissing: Bool { family && food.allergens.isEmpty && food.notForDiets.isEmpty }
+        /// Open Food Facts may know the diet and say nothing of the allergens (RF-ALI-ALIMENTO-020 C03).
+        public var allergensMissing: Bool { food.allergens.isEmpty && (food.branded || (family && food.notForDiets.isEmpty)) }
         public var canEdit: Bool { context.canEdit }
         /// "Adicionar ao catálogo da família": a base item, for whoever edits, not yet copied (RF-ALI-ALIMENTO-003 C02, -004 C02).
         public var offersAddToFamily: Bool { !family && canEdit && !alreadyInFamily }
@@ -274,7 +379,7 @@ public final class FoodDetailModel: FoodsCommandModel {
         }
         public var selectedId: String? { chosen ?? food.defaultMeasure?.measureId }
         public func choiceMeasure(_ id: String) -> Measure? {
-            id == grams100 ? Measure("", kind: "serving", name: Fmt.amount(100, Fmt.unit(food.liquid)), baseAmount: 100) : food.measures.first { $0.measureId == id }
+            id == grams100 ? Measure("", kind: "serving", name: Fmt.basis(Fmt.unit(food.liquid)), baseAmount: 100) : food.measures.first { $0.measureId == id }
         }
     }
 
@@ -304,7 +409,7 @@ public final class FoodDetailModel: FoodsCommandModel {
             let context = try await useCases.context()
             let food = try await useCases.food(context, foodId)
             let old = content
-            state = .ready(Content(context: context, food: food, chosen: old?.chosen, alreadyInFamily: old?.alreadyInFamily ?? false, restrictions: old?.restrictions))
+            state = .ready(Content(context: context, food: food, chosen: old?.chosen, alreadyInFamily: food.inFamily || old?.alreadyInFamily == true, restrictions: old?.restrictions))
             if old?.restrictions == nil, let r = try? await useCases.restrictions(context, member: context.memberId), var c = content {
                 c.restrictions = r
                 state = .ready(c)
@@ -343,7 +448,7 @@ public final class FoodDetailModel: FoodsCommandModel {
 
 // MARK: - Form
 
-/// RF-ALI-ALIMENTO-005, -006, -011, -016: one form for create (per 100 or per label serving) and edit (per 100).
+/// RF-ALI-ALIMENTO-005, -006, -011, -016, -018: one form for create (per 100, per label serving or by ingredients) and edit.
 @Observable @MainActor
 public final class FoodFormModel: FoodsCommandModel {
     public struct Content: Equatable, Sendable {
@@ -353,13 +458,18 @@ public final class FoodFormModel: FoodsCommandModel {
         public var form: FoodForm
         public var submitted = false
         public var editing: Bool { foodId != nil }
-        public var shownErrors: [FormField: FieldError] { submitted ? form.validate().errors : [:] }
+        public var errors: [FormField: FieldError] { form.composite ? form.compositeErrors : form.validate(portuguese: Fmt.pt).errors }
+        public var shownErrors: [FormField: FieldError] { submitted ? errors : [:] }
+        /// A composite food needs an ingredient (RF-ALI-ALIMENTO-018 C06).
+        public var canSave: Bool { !form.composite || !form.ingredients.isEmpty }
     }
 
     public let foodId: String?
     /// "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01).
     public let barcode: String?
     public private(set) var state: Load<Content> = .loading
+    /// "Adicionar ingrediente" (RF-ALI-ALIMENTO-018), while it is open over the form.
+    public private(set) var picker: FoodPickerModel?
 
     public init(foodId: String?, barcode: String? = nil, useCases: FoodsUseCases, changes: FoodsChanges) {
         self.foodId = foodId; self.barcode = barcode
@@ -398,28 +508,45 @@ public final class FoodFormModel: FoodsCommandModel {
 
     /// Validates; returns the first field with an error for the view to focus, or saves (`saved` becomes true).
     public private(set) var saved = false
+    /// The food just registered or edited, for who asked for it (a recipe being written, DIV-1167).
+    public private(set) var savedId: String?
 
     public func save() async -> FormField? {
-        guard var c = content else { return nil }
+        guard var c = content, c.canSave else { return nil }
         c.submitted = true
         state = .ready(c)
-        let validation = c.form.validate()
-        guard validation.input != nil else {
-            let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode]
-            return order.first { validation.errors[$0] != nil }
+        // The serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
+        let unit = Fmt.unit(c.form.liquid)
+        let stored: @Sendable (Double) -> Double = { FoodUnits.stored($0, unit) }
+        let errors = c.form.composite ? c.form.compositeErrors : c.form.validate(portuguese: Fmt.pt, stored: stored).errors
+        guard errors.isEmpty else {
+            let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode, .servings, .servingName]
+            return order.first { errors[$0] != nil }
         }
-        if await run({ _ = try await useCases.save(c.context, form: c.form, foodId: c.foodId) }) {
+        if await run({ savedId = try await useCases.save(c.context, form: c.form, foodId: c.foodId, portuguese: Fmt.pt, stored: stored) }) {
             let code = barcode
             changes.changed(code != nil && c.foodId == nil && c.form.barcode.trimmingCharacters(in: .whitespaces) == code ? .createdWithCode(code!) : .saved)
             saved = true
         }
         return nil
     }
+
+    /// The food being edited is not offered as its own ingredient (RN-ALI-ALIMENTO-020).
+    public func pickIngredient() {
+        guard let c = content else { return }
+        picker = FoodPickerModel(context: c.context, exclude: c.foodId, taken: Set(c.form.ingredients.map(\.foodId)), useCases: useCases) { [weak self] ingredient in
+            if let ingredient { self?.edit { $0.ingredients.append(ingredient) } }
+            self?.picker = nil
+        }
+    }
+
+    public func removeIngredient(_ ingredient: FoodIngredient) { edit { $0.ingredients.removeAll { $0.id == ingredient.id } } }
 }
 
-// MARK: - Measures and allergens
+// MARK: - Measures, allergens and menu meals
 
-/// RF-ALI-ALIMENTO-010 C03 (measures) and RF-ALI-RESTRICAO-006 (allergens and diets) of a family food.
+/// RF-ALI-ALIMENTO-010 C03 (measures) and RF-ALI-RESTRICAO-006 (allergens and diets) of a family food;
+/// RF-ALI-ALIMENTO-019 (meals of the generated menu) also of a base one, which is not copied.
 @Observable @MainActor
 public final class FamilyFoodModel: FoodsCommandModel {
     public struct Content: Equatable, Sendable { public let context: FoodsContext; public let food: FoodDetail }
@@ -433,10 +560,13 @@ public final class FamilyFoodModel: FoodsCommandModel {
     // Allergens form
     public var allergens: Set<String> = []
     public var fits: Set<String> = []
+    // "Usar no cardápio"
+    public var groups: Set<MenuMealGroup> = []
+    private let baseAllowed: Bool
     public private(set) var saved = false
 
-    public init(foodId: String, useCases: FoodsUseCases, changes: FoodsChanges) {
-        self.foodId = foodId
+    public init(foodId: String, baseAllowed: Bool = false, useCases: FoodsUseCases, changes: FoodsChanges) {
+        self.foodId = foodId; self.baseAllowed = baseAllowed
         super.init(useCases: useCases, changes: changes)
     }
 
@@ -445,7 +575,7 @@ public final class FamilyFoodModel: FoodsCommandModel {
     public func load() async {
         guard content == nil else { return }
         await refresh(quiet: false)
-        if let f = content?.food { allergens = Set(f.allergens); fits = Self.fitsDiets(f) }
+        if let f = content?.food { allergens = Set(f.allergens); fits = Self.fitsDiets(f); groups = f.menuGroups }
     }
 
     private func refresh(quiet: Bool) async {
@@ -453,13 +583,13 @@ public final class FamilyFoodModel: FoodsCommandModel {
             let context = try await useCases.context()
             guard context.canEdit else { state = .failed(FoodsError(.forbidden, "adult-required")); return }
             let food = try await useCases.food(context, foodId)
-            state = food.source == .family ? .ready(Content(context: context, food: food)) : .failed(FoodsError(.notFound, "food-not-found"))
+            state = food.source == .family || baseAllowed ? .ready(Content(context: context, food: food)) : .failed(FoodsError(.notFound, "food-not-found"))
         } catch {
             if !quiet { state = .failed(asFoodsError(error)) }
         }
     }
 
-    public var amountInvalid: Bool { FoodRules.parseDecimal(equals).map { $0.isNaN || $0 <= 0 } ?? true }
+    public var amountInvalid: Bool { FoodRules.parseDecimal(equals, portuguese: Fmt.pt).map { $0.isNaN || $0 <= 0 } ?? true }
     public var nameMissing: Bool { kind == "custom" && name.trimmingCharacters(in: .whitespaces).isEmpty }
 
     public enum Field: Sendable { case amount, name }
@@ -469,7 +599,8 @@ public final class FamilyFoodModel: FoodsCommandModel {
         submitted = true
         if amountInvalid { return .amount }
         if nameMissing { return .name }
-        guard let c = content, let value = FoodRules.parseDecimal(equals) else { return nil }
+        guard let c = content, let typed = FoodRules.parseDecimal(equals, portuguese: Fmt.pt) else { return nil }
+        let value = FoodUnits.stored(typed, Fmt.unit(c.food.liquid))
         if await run({ try await useCases.addMeasure(c.context, foodId: c.food.foodId, kind: kind, amount: value, name: name) }) {
             equals = ""; name = ""; submitted = false
             changes.changed()
@@ -485,6 +616,15 @@ public final class FamilyFoodModel: FoodsCommandModel {
         let notFor = NutritionNames.diets.map(\.id).filter { !fits.subtracting(conflicts).contains($0) }
         if await run({ try await useCases.setAllergens(c.context, foodId: c.food.foodId, allergens: ordered, notForDiets: notFor) }) {
             changes.changed(.allergensSaved)
+            saved = true
+        }
+    }
+
+    /// RF-ALI-ALIMENTO-019: no group marked takes the food out of the generated menu.
+    public func saveMenuMeals() async {
+        guard let c = content else { return }
+        if await run({ try await useCases.setMenuMeals(c.context, foodId: c.food.foodId, groups: groups) }) {
+            changes.changed(.menuMealsSaved)
             saved = true
         }
     }
@@ -509,5 +649,5 @@ public final class FamilyFoodModel: FoodsCommandModel {
     }
 
     /// Diets the food serves, from what the family marked: the diets not in `notForDiets`.
-    public static func fitsDiets(_ food: FoodDetail) -> Set<String> { Set(NutritionNames.diets.map(\.id).filter { !food.notForDiets.contains($0) }) }
+    nonisolated public static func fitsDiets(_ food: FoodDetail) -> Set<String> { Set(NutritionNames.diets.map(\.id).filter { !food.notForDiets.contains($0) }) }
 }

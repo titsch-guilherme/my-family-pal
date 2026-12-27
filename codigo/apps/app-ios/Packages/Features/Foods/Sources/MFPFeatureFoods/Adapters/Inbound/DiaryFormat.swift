@@ -7,6 +7,19 @@ import MFPDesignSystem
 // summary values (RN-ALI-DIARIO-003).
 
 enum DiaryFmt {
+    /// "você" or the member who logged the entry.
+    @MainActor static func who(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String {
+        entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.memberNames[entry.recordedBy] ?? entry.recordedBy
+    }
+
+    /// The line of an entry in the day: in someone else's diary, or in the person's own, what another adult logged says
+    /// who (prototype Diario, `lia`; RN-ALI-DIARIO-008).
+    @MainActor static func dayMeta(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String {
+        let other = entry.recordedBy != day.context.memberId && entry.recordedBy != day.memberId
+        let author = other ? day.context.memberNames[entry.recordedBy].map(T.diaryMemberLogged) : nil
+        return [entryMeta(entry), author ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
     static func mealName(_ meal: Meal) -> String {
         switch meal {
         case .breakfast: T.nutritionBreakfast
@@ -56,56 +69,43 @@ enum DiaryFmt {
         return String(format: "%d:%02d %@", hour % 12 == 0 ? 12 : hour % 12, minute, hour < 12 ? "AM" : "PM")
     }
 
-    /// Hour of a record at its own offset ("7:42").
-    static func timeOf(_ iso: String) -> String {
-        // "2026-12-12T07:42:00-03:00": the hour as written, at the record's own offset.
-        guard let t = iso.split(separator: "T").dropFirst().first, t.count >= 5,
-              let h = Int(t.prefix(2)), let m = Int(t.dropFirst(3).prefix(2)) else { return iso }
-        return clock(hour: h, minute: m)
+    /// Hour of a record on the clock of who reads it ("7:42"): the service writes it in UTC (DIV-1177, as the web-app).
+    static func timeOf(_ iso: String, timeZone: TimeZone = .current) -> String {
+        guard let date = try? Date(iso, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: iso.contains("."))) else { return iso }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        return clock(hour: cal.component(.hour, from: date), minute: cal.component(.minute, from: date))
     }
 
-    /// Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay.
-    private static func plural(_ name: String) -> String {
-        if name.contains(" ") { return name }
-        if !Fmt.pt { return name.hasSuffix("s") ? name : name + "s" }
-        if name.hasSuffix("ão") { return String(name.dropLast(2)) + "ões" }
-        if name.hasSuffix("s") { return name }
-        if name.hasSuffix("r") || name.hasSuffix("z") { return name + "es" }
-        if name.hasSuffix("l") { return String(name.dropLast()) + "is" }
-        return name + "s"
-    }
+    static func isPlural(_ quantity: Double) -> Bool { MeasureText.isPlural(quantity, pt: Fmt.pt) }
 
     /// Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara").
     static func measureLabel(_ measureName: String?, _ quantity: Double?) -> String {
         guard let measureName, !measureName.isEmpty else { return "" }
-        let many = quantity != nil && quantity != 1
-        if measureName == "serving" { return many ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
-        if let kind = NutritionNames.measureKinds.first(where: { $0.id == measureName }) {
-            let name = Fmt.lower(kind.name(Fmt.pt))
-            return many ? plural(name) : name
-        }
-        if let u = NutritionNames.universalMeasures.first(where: { $0.id == measureName }) {
-            switch u.id {
-            case "gram": return "g"
-            case "milliliter": return "mL"
-            default: return Fmt.lower(u.name(Fmt.pt))
-            }
-        }
-        return measureName
+        if measureName == "serving" { return quantity.map(isPlural) ?? false ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
+        if let plain = FoodUnits.plainBase(measureName) { return FoodUnits.label(plain) }
+        return MeasureText.label(measureName, quantity: quantity ?? 1, pt: Fmt.pt)
     }
 
     /// "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories.
     static func entryMeta(_ e: DiaryEntry) -> String {
         if e.kind == .quick { return "" }
         let q = e.quantity ?? 1
-        let unit = measureLabel(e.measureName, q)
-        var parts = ["\(Fmt.num(q, 2)) \(unit)".trimmingCharacters(in: .whitespaces)]
-        if e.kind == .planned {
+        // An amount in grams or millilitres shows in the unit of the preferences ("80 g", "2,8 oz"; RN-ALI-ALIMENTO-011).
+        let plain = FoodUnits.plainBase(e.measureName)
+        var parts = [quantityText(q, e.measureName)]
+        if e.fromMenu {
             parts.append(T.diaryFromMenu)
-        } else if let base = e.baseAmount, unit != "g", unit != "mL" {
-            parts.append("\(Fmt.num(base, 0)) \(Fmt.unit(e.liquid))")
+        } else if let base = e.baseAmount, plain == nil {
+            parts.append(FoodUnits.baseAmountText(base, Fmt.unit(e.liquid)))
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// "2 fatias", "80 g" or "2,8 oz": a quantity in its measure, grams and millilitres in the unit of the preferences.
+    static func quantityText(_ q: Double, _ measureName: String?) -> String {
+        if let plain = FoodUnits.plainBase(measureName) { return Fmt.amount(q, plain) }
+        return "\(Fmt.num(q, 2)) \(measureLabel(measureName, q))".trimmingCharacters(in: .whitespaces)
     }
 
     /// Restriction warning of an entry, in words (codes `allergen:<id>` and `diet:<id>` from the service).
@@ -128,10 +128,20 @@ enum DiaryFmt {
     }
 
     /// "1,25 porção" of the menu strip and the Snackbar.
-    static func plannedPortion(_ portion: Double) -> String { "\(Fmt.num(portion, 2)) \(measureLabel("serving", portion))" }
+    /// A food of the menu shows its servings in its default measure: "2 xícaras", "150 g" (RF-ALI-ALIMENTO-019).
+    static func plannedPortion(_ portion: Double, _ serving: FoodServing? = nil) -> String {
+        quantityText(FoodRules.round2(portion * (serving?.quantity ?? 1)), serving?.measureName ?? "serving")
+    }
+
+    /// The measure of a planned item: "porção", "xícara" or "porção (150 g)".
+    static func plannedUnit(_ serving: FoodServing?) -> String {
+        guard let serving else { return T.nutritionServing }
+        return serving.quantity == 1 && FoodUnits.plainBase(serving.measureName) == nil
+            ? measureLabel(serving.measureName, 1) : "\(T.nutritionServing) (\(plannedPortion(1, serving)))"
+    }
 
     /// "1,5 porções · Planejado" of a planned meal on a future day.
-    static func plannedMeta(_ portion: Double) -> String { "\(plannedPortion(portion)) · \(T.diaryPlanned)" }
+    static func plannedMeta(_ portion: Double, _ serving: FoodServing? = nil) -> String { "\(plannedPortion(portion, serving)) · \(T.diaryPlanned)" }
 
     struct SummaryNumbers: Equatable { let target: Double?, consumed: Double, remaining: Double?, over: Bool }
 
@@ -148,6 +158,10 @@ enum DiaryFmt {
     }
 
     /// One line per macro the target defines (RN-ALI-MACRO-002: a partial target shows only its macros).
+    static func hasTarget(_ targets: Targets?) -> Bool {
+        targets.map { $0.effectiveKcal != nil || $0.carbsG != nil || $0.proteinG != nil || $0.fatG != nil } ?? false
+    }
+
     static func macroLines(_ targets: Targets?, _ totals: Macros) -> [MacroLine] {
         guard let t = targets else { return [] }
         return [
@@ -164,15 +178,15 @@ enum DiaryFmt {
 
     /// "pote (170 g)", "gramas".
     static func measureOption(_ m: Measure, liquid: Bool) -> String {
-        if m.measureId == "gram" || m.measureId == "milliliter" {
-            return Fmt.lower(NutritionNames.universalMeasures.first { $0.id == m.measureId }?.name(Fmt.pt) ?? m.measureId)
+        if let plain = FoodUnits.plainBase(m.measureId) {
+            return FoodUnits.plainMeasureName(plain, metricName: Fmt.lower(NutritionNames.universalMeasures.first { $0.id == m.measureId }?.name(Fmt.pt) ?? m.measureId))
         }
-        return "\(measureLabel(m.name ?? m.kind, 1)) (\(Fmt.num(m.baseAmount, 2)) \(Fmt.unit(liquid)))"
+        return "\(measureLabel(m.name ?? m.kind, 1)) (\(Fmt.amount(m.baseAmount, Fmt.unit(liquid))))"
     }
 
-    /// A quantity typed with comma or point, above 0 and up to 9999, with two decimals at most; else nil.
+    /// A quantity typed with comma or point ("1.500" is 1500 in Portuguese), above 0 and up to 9999, with two decimals at most; else nil.
     static func parseQuantity(_ text: String) -> Double? {
-        guard let n = Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")), n > 0, n <= 9999 else { return nil }
+        guard let n = Double(TypedNumber.normalized(text, portuguese: Fmt.pt)), n > 0, n <= 9999 else { return nil }
         return (n * 100).rounded() / 100
     }
 }

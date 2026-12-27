@@ -47,6 +47,40 @@ const usagePage = (families: readonly unknown[], nextCursor: string | null = nul
 });
 const FAMILIES = [family('Família Souza', 100), family('Família de Guilherme', 82), family('Família Andrade', 41, { capUsd: 8, capSource: 'exception' })];
 
+const GUILHERME = { familyId: 'fam_guilherme', familyName: 'Família de Guilherme', userId: 'usr_guilherme', userName: 'Guilherme' };
+const LIMA = { familyId: 'fam_lima', familyName: 'Família Lima', userId: null, userName: null };
+const pause = (about: typeof GUILHERME | typeof LIMA, until: string | null, reasonText: string, setAt: string) => ({
+  scope: about.userId ? 'user' : 'family',
+  ...about,
+  until,
+  reasonCategory: 'abuse',
+  reasonText,
+  setBy: 'Rafa',
+  setAt,
+});
+const thisMorning = () => {
+  const at = new Date();
+  at.setHours(11, 8, 0, 0);
+  return at.toISOString();
+};
+const controlsPage = (over: Record<string, unknown> = {}) => ({
+  pauses: [pause(GUILHERME, null, 'conta em análise (caso 4911)', '2026-12-02T11:20:00-03:00'), pause(LIMA, '2026-12-20', 'uso fora do padrão em análise', '2026-12-11T09:00:00-03:00')],
+  alerts: [
+    { kind: 'service-refusals', ...GUILHERME, detectedAt: thisMorning(), counts: { serviceRefusals: 7, executorBlocks: 1, limitedRequests: 0 } },
+    { kind: 'early-monthly-cap', ...LIMA, detectedAt: '2026-12-08T09:00:00-03:00', counts: { serviceRefusals: 0, executorBlocks: 0, limitedRequests: 0 } },
+  ],
+  alertRules: [
+    { kind: 'service-refusals', threshold: 5, window: 'ten-minutes' },
+    { kind: 'executor-blocks', threshold: 3, window: 'ten-minutes' },
+    { kind: 'limited-requests', threshold: 3, window: 'day' },
+    { kind: 'early-monthly-cap', threshold: 10, window: 'month' },
+  ],
+  confirmationOverrides: [],
+  tools: [],
+  nextCursor: null,
+  ...over,
+});
+
 interface Call {
   readonly name: string;
   readonly body: Record<string, unknown>;
@@ -60,6 +94,9 @@ interface Options {
   /** Answers the second step of a command instead of doing it. */
   readonly refuse?: (name: string) => Response | undefined;
   readonly down?: string;
+  readonly controls?: (cursor: string | null) => unknown;
+  /** The exceptions come in two pages. */
+  readonly manyExceptions?: boolean;
 }
 
 /** The API of the environment, with the values and the history it keeps. */
@@ -84,8 +121,11 @@ function api(options: Options = {}) {
       const { monthlyCapUsd, requestLimits } = state;
       const lastChanges = { monthlyCap: CAP_CHANGE, toolCalls: null, modelCalls: null, durationSeconds: { at: '2026-11-20T10:00:00-03:00', by: 'Rafa' }, inputTokens: null, transientRetries: null, corrections: null };
       const exception = (familyId: string, familyName: string, cap: number, until: string | null) => ({ familyId, familyName, monthlyCapUsd: cap, until, reasonCategory: 'other', reasonText: 'Teste do modo treino', setBy: 'Rafa', setAt: CAP_CHANGE.at });
-      return Response.json({ monthlyCapUsd, requestLimits, lastChanges, exceptions: [exception('fam_guilherme', 'Família de Guilherme', 6, '2027-01-31'), exception('fam_andrade', 'Família Andrade', 8, null)] });
+      const exceptions = [exception('fam_guilherme', 'Família de Guilherme', 6, '2027-01-31'), exception('fam_andrade', 'Família Andrade', 8, null)];
+      const page = searchParams.get('cursor') ? { exceptions: exceptions.slice(1), nextCursor: null } : { exceptions: exceptions.slice(0, 1), nextCursor: '1' };
+      return Response.json({ monthlyCapUsd, requestLimits, lastChanges, ...(options.manyExceptions ? page : { exceptions, nextCursor: null }) });
     }
+    if (name === 'AdminListAssistantControls') return Response.json(options.controls?.(searchParams.get('cursor')) ?? controlsPage());
     if (name === 'AdminListAssistantSettingChanges') return Response.json({ items: state.changes, nextCursor: null });
     const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
     calls.push({ name, body, key: new Headers(init?.headers).get('idempotency-key') });
@@ -434,8 +474,8 @@ it('the tabs follow the arrow keys, and each one is an address', async () => {
   await userEvent.keyboard('{ArrowRight}');
   expect(await field('Teto')).toBeTruthy();
   await userEvent.keyboard('{End}');
-  expect(await screen.findByRole('table', { name: 'Exceções de teto ativas (2)' })).toBeTruthy();
-  expect(screen.getByRole('tab', { selected: true }).textContent).toBe('Por família');
+  expect(await screen.findByRole('table', { name: 'Alertas de segurança (2)' })).toBeTruthy();
+  expect(screen.getByRole('tab', { selected: true }).textContent).toBe('Pausas e alertas');
   expect(document.activeElement).toBe(screen.getByRole('tab', { selected: true }));
 });
 
@@ -448,4 +488,63 @@ it('in English, reads and shows the numbers in the format of the language', asyn
   await fill('Reason', 'calibração');
   await press('Save');
   await waitFor(() => expect(calls[0]?.body['limits']).toEqual({ inputTokens: 50_000 }));
+});
+
+describe('the pauses and the alerts', () => {
+  const PAUSES = '/assistant-monitoring/pauses';
+
+  it('[RF-BKO-USOIA-007] C02 Pausar só uma pessoa: a pause without an end is listed apart, for the weekly review', async () => {
+    await open(PAUSES, api({ roles: ['support'] }).answer);
+    await screen.findByRole('table', { name: 'Pausas sem data (1)' });
+    expect(tableRows('Pausas sem data (1)')).toEqual(['GuilhermeFamília de Guilhermeconta em análise (caso 4911)02/12/2026Rafa']);
+    expect(tableRows('Pausas com data final (1)')).toEqual(['Família Limatoda a família20/12/2026uso fora do padrão em análise11/12/2026Rafa']);
+    expect(tableRows('Alertas de segurança (2)')).toEqual([
+      'GuilhermeFamília de GuilhermeRecusas do serviço em sériehoje, 11:08Para rever',
+      'Família LimaTeto do mês atingido antes do dia 1008/12/2026Para rever',
+    ]);
+    expect(screen.getByText('Reveja as pausas sem data toda semana.')).toBeTruthy();
+    await expectAccessible();
+  });
+
+  it('[RF-BKO-USOIA-007] C05 Vindo de um alerta: shows the counts that raised it, never the conversation, and the way to the pause', async () => {
+    await open(PAUSES, api().answer);
+    await userEvent.click(within(await screen.findByRole('table', { name: 'Alertas de segurança (2)' })).getByRole('link', { name: 'Guilherme' }));
+    expect(await screen.findByRole('heading', { name: 'Recusas do serviço em série' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Pausas e alertas' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByText('Guilherme · Família de Guilherme · hoje, 11:08')).toBeTruthy();
+    expect(screen.getByText('Recusas do serviço').closest('dl')!.textContent).toBe(
+      'Recusas do serviço7 em 10 minutos (alerta a partir de 5)Bloqueios do assistente1 em 10 minutos (alerta a partir de 3)Pedidos cortados por limite0 hoje (alerta a partir de 3)',
+    );
+    expect(screen.getByRole('link', { name: 'Pausar esta pessoa' }).getAttribute('href')).toBe('/families/fam_guilherme?pause=usr_guilherme');
+    await expectAccessible();
+    await press('Voltar à lista');
+    expect(await screen.findByRole('table', { name: 'Alertas de segurança (2)' })).toBeTruthy();
+  });
+
+  it('[RF-BKO-USOIA-007] C06 Suporte não pausa: the alert has no way to the pause, only to the record of the family', async () => {
+    await open(`${PAUSES}/alerts/service-refusals.usr_guilherme`, api({ roles: ['support'] }).answer);
+    expect((await screen.findByRole('link', { name: 'Abrir a ficha da família' })).getAttribute('href')).toBe('/families/fam_guilherme');
+    expect(screen.queryByRole('link', { name: 'Pausar esta pessoa' })).toBeNull();
+  });
+
+  it('[RF-BKO-USOIA-003] reads every page of the exceptions', async () => {
+    await open('/assistant-monitoring/exceptions', api({ manyExceptions: true }).answer);
+    expect(await screen.findByRole('table', { name: 'Exceções de teto ativas (2)' })).toBeTruthy();
+  });
+
+  it('[RF-BKO-USOIA-007] reads every page of the pauses', async () => {
+    const controls = (cursor: string | null) => (cursor ? controlsPage({ alerts: [], pauses: [pause(LIMA, null, 'caso 4907', '2026-12-03T09:00:00-03:00')] }) : controlsPage({ nextCursor: 'next' }));
+    await open(PAUSES, api({ controls }).answer);
+    expect(await screen.findByRole('table', { name: 'Pausas sem data (2)' })).toBeTruthy();
+  });
+
+  it('goes back to the list when the alert is no longer in it, and says when there is nothing', async () => {
+    await open(`${PAUSES}/alerts/service-refusals.usr_guilherme`, api({ controls: () => controlsPage({ alerts: [], pauses: [] }) }).answer);
+    expect(await screen.findByText('Nenhuma pausa nem alerta.')).toBeTruthy();
+  });
+
+  it('offers to try again when the list does not load', async () => {
+    await open(PAUSES, api({ down: 'AdminListAssistantControls' }).answer);
+    expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível carregar. Tente de novo.');
+  });
 });

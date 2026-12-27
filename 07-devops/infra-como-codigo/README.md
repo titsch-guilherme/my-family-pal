@@ -108,6 +108,7 @@ A organização, as contas, os permission sets e os Budgets foram criados pelo c
 | 6 | Log archive, GuardDuty, Access Analyzer e alarmes na `mfp-security` (antes da trilha) | `deploy-platform.yml` com `target: security` |
 | 7 | OIDC e CI da conta de gerenciamento, trilha organizacional e alarmes | `npx cdk deploy -a "node bin/org.ts" mfp-org-management` (depois, `deploy-platform.yml` com `target: org`) |
 | 8 | Zona apex na `mfp-shared` com a delegação de `dev` | `deploy-platform.yml` com `target: shared`. A troca dos servidores de nome no GoDaddy é outro passo, com `--dry-run` e ok ([`dominio-e-dns`](../dominio-e-dns/README.md)) |
+| 8.1 | Bucket das cargas grandes na `mfp-shared` (`mfp-shared-loads`, ADR-0074), antes da primeira execução do `publicar-carga.yml` | `deploy-platform.yml` com `target: shared` |
 | 9 | Guardrails: criar sem anexar, depois `nonprod`, observar alguns dias, depois `all` | `mfp-org-guardrails` com `guardrails.stage` em `envs/org.ts` (`detached` → `nonprod` → `all`), cada estágio num PR com ok |
 | 10 | Tags de alocação de custo (`env`, `component`, `layer`), quando já houver custo com elas | `aws ce update-cost-allocation-tags-status --profile mfp-management ...` |
 

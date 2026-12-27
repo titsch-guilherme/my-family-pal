@@ -48,7 +48,7 @@ jobs:
           case "$TARGET" in
             org) app="node bin/org.ts"; key=MFP_AWS_ACCOUNT_MANAGEMENT; environment=org; default="--all" ;;
             security) app="node bin/platform.ts"; key=MFP_AWS_ACCOUNT_SECURITY; environment=platform; default="mfp-security-audit" ;;
-            shared) app="node bin/platform.ts"; key=MFP_AWS_ACCOUNT_SHARED; environment=platform; default="mfp-shared-dns" ;;
+            shared) app="node bin/platform.ts"; key=MFP_AWS_ACCOUNT_SHARED; environment=platform; default="mfp-shared-dns mfp-shared-loads" ;;
           esac
           stacks="${STACKS:-$default}"
           # Stack names or --all only (free-text input): checked before it reaches any shell command.

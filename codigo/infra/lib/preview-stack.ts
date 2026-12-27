@@ -56,7 +56,7 @@ export class PreviewStack extends Stack {
       description: `My Family Pal ${config.name}: stopgap web origin until CloudFront is available`,
       platform: 'WEB',
       // Same headers as the edge, CSP included (TRV-015); outside prod, X-Robots-Tag noindex (LND-014).
-      customHeaders: amplifyCustomHeaders(config, { agentOrigin: props.agentOrigin?.(this), photoOrigin: props.photoOrigin }),
+      customHeaders: amplifyCustomHeaders(config, { agentOrigin: props.agentOrigin?.(this), photoOrigin: props.photoOrigin, microphone: true }),
       // First match wins: API proxy, invite fallback, web-app SPA routes (when served), then the landing 404 page.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },

@@ -138,7 +138,7 @@ Convenção proposta na fundação do `web-admin-app` (iteração 06). Os contra
 ```
 
 - No EventBridge: `source` = `mfp.<servico>`, `detail-type` = `type` do CloudEvent; `detail` = envelope acima. Regras filtram por `detail-type` e, se preciso, por campos do `detail`.
-- `id` em ULID (ordenável por tempo). `actor.type`: `user` | `admin` | `system`; `actor.via`: `app` | `web` | `agent` | `backoffice` | `scheduler`.
+- `id` em ULID (ordenável por tempo). `actor.type`: `user` | `admin` | `system`; `actor.via`: `app` | `web` | `agent` | `backoffice` | `scheduler`. No código, o envelope leva `actortype` e `actorid` (DEC-1405).
 - O `dataschema` é um identificador estável; publicar os schemas em uma URL é opcional (pergunta em aberto).
 
 ## 5. Versionamento

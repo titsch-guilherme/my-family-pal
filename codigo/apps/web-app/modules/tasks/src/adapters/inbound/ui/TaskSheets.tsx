@@ -32,8 +32,12 @@ export function TaskOptions({
   today,
   onChange,
   onWhoDid,
+  onEdit,
+  onDelete,
+  onPassOn,
+  onChangeDate,
   onClose,
-}: SheetProps & { readonly date: string; readonly today: string; readonly onWhoDid: (occurrence: Occurrence) => void; }) {
+}: SheetProps & { readonly date: string; readonly today: string; readonly onWhoDid: (occurrence: Occurrence) => void; readonly onEdit: () => void; readonly onDelete: () => void; readonly onPassOn: () => void; readonly onChangeDate: () => void }) {
   const { task, next } = useTaskDetail(context, o, today);
   const navigate = useNavigate();
   const { memberId: me, isAdult, members } = context;
@@ -66,6 +70,8 @@ export function TaskOptions({
   const markHint = o.open && !mine ? (!isAdult && o.stars > 0 ? earns : t.tasks.countsForYou) : o.state === 'pending' && date === today ? t.tasks.countsToday : null;
   // The service refuses what the screen does not offer: a dependent only marks and takes (RN-TAR-QUADRO-013).
   const current = date === today && (o.state === 'todo' || o.state === 'pending');
+  // With everybody doing their own, there is nobody else to do it.
+  const shared = task?.assignment.kind === 'members' && task.assignment.memberIds.length > 1;
   const options: ReadonlyArray<Option | false> = [
     o.canChange && !done && !skipped && { icon: ICON.check, title: t.timer.markDone, hint: markHint, onSelect: change('mark') },
     o.canChange && done && { icon: ICON.undo, title: t.tasks.unmark, onSelect: change('unmark') },
@@ -81,7 +87,11 @@ export function TaskOptions({
     current && o.open && (mine || (isAdult && o.memberId !== null)) && { icon: ICON.undo, title: t.tasks.giveBack, hint: t.tasks.giveBackHint, onSelect: change('giveBack') },
     // A task that does not repeat is not skipped: its date changes, or it is deleted (RN-TAR-QUADRO-014).
     current && isAdult && o.recurring && { icon: ICON.skip, title: t.tasks.skipOnce, hint: next && backText(next, today), onSelect: change('skip') },
+    current && isAdult && o.type === 'chore' && !o.recurring && !o.open && { icon: ICON.calendar, title: t.tasks.changeDate, onSelect: onChangeDate },
+    current && isAdult && o.type === 'chore' && !o.open && !shared && members.length > 1 && { icon: ICON.swap, title: t.tasks.reassign, hint: o.recurring ? t.tasks.reassignHint : null, onSelect: onPassOn },
     skipped && isAdult && date === today && { icon: ICON.undo, title: t.tasks.undoSkip, hint: t.tasks.undoSkipHint, onSelect: change('unskip') },
+    isAdult && { icon: ICON.edit, title: t.common.edit, onSelect: onEdit },
+    isAdult && { icon: ICON.trash, title: t.common.delete, danger: true, onSelect: onDelete },
   ];
 
   return (

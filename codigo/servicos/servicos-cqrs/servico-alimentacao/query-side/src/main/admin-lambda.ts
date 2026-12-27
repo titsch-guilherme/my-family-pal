@@ -4,9 +4,9 @@ import { awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
 import { LAMBDA_OPTIONS, ulid } from '@mfp/service-kit';
 import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
-import { DynamoBaseCatalog, DynamoReadModel } from '../adapters/outbound/dynamodb/dynamo-read-model.ts';
-import { lazyIndex } from '../adapters/outbound/search/packaged-index.ts';
+import { DynamoReadModel } from '../adapters/outbound/dynamodb/dynamo-read-model.ts';
 import { buildAdminApp } from './admin-app.ts';
+import { createBaseCatalog } from './base-catalog.ts';
 import { loadConfig } from './config.ts';
 
 // Lambda entry point of the management queries, on the API of the backoffice.
@@ -18,7 +18,7 @@ const client = createDocumentClient();
 const app = buildAdminApp({
   config,
   views: new DynamoReadModel(client, config.tableName),
-  baseCatalog: new DynamoBaseCatalog(client, config.writeTableName, lazyIndex()),
+  baseCatalog: createBaseCatalog(client, config),
   admin: {
     ...awsAdminOptions(operatorEnvironment(variables)),
     claims: authorizerClaims,

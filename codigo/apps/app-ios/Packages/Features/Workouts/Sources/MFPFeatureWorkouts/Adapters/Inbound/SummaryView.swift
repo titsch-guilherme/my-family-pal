@@ -7,7 +7,6 @@ public struct SummaryView: View {
     @Bindable var model: SummaryModel
     let onSaved: () -> Void
     let onDiscarded: () -> Void
-    @State private var showAll = false
     @State private var snackbar: MfpSnackbarCenter
     @Environment(\.mfpLeadingNavigationWidth) private var leadingInset
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -58,9 +57,24 @@ public struct SummaryView: View {
         .task {
             await model.load()
         }
+        // The countdown of a set may end with the summary open: the set enters the numbers here (RF-SAU-EXECUCAO-016).
+        .task(id: model.clockRunning) {
+            while model.clockRunning, !Task.isCancelled {
+                model.followClock()
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+        }
     }
 
     @ViewBuilder private func content(_ s: WorkoutSession, _ sum: SessionSummary, wide: Bool, regular: Bool) -> some View {
+        // O resumo é a última página da sessão: a mesma barra de passos leva de volta a um exercício (RF-SAU-EXECUCAO-007 C05).
+        if !s.isFree {
+            MfpStepProgress(steps: SessionView.steps(s, page: nil), label: T.summaryPageLabel,
+                            summary: .init(label: T.sessionSummaryPage, current: true, enabled: true)) { i in
+                if s.exercises.indices.contains(i) { model.backToExercise(i) }
+            }
+            .accessibilityElement(children: .contain).accessibilityLabel(T.sessionExercises)
+        }
         if model.savedOffline || !s.synced && s.pendingOptions != nil {
             MfpBanner(T.summaryOffline(T.sessionNotSynced), tone: .warning, glyph: HealthGlyph.wifiOff)
         }
@@ -79,22 +93,7 @@ public struct SummaryView: View {
                     .mfpLineHeight(1.4, size: 14).padding(.top, -2)
             }
         }
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
-            stat(T.summaryDuration, Fmt.duration(minutes: sum.durationMinutes))
-            stat(T.summaryVolume, "\(Fmt.integer(Fmt.shownLoad(sum.volumeKg))) \(Fmt.loadUnit)")
-            stat(T.summarySets, "\(sum.sets)")
-            stat(T.summaryRecords, "\(sum.records)", accent: sum.records > 0)
-        }
-        // Sem série feita, não há lista de exercícios (como o protótipo `semRecorde`, r11).
-        if wide {
-            HStack(alignment: .top, spacing: MfpSpace.s4) {
-                muscles(sum).frame(maxWidth: .infinity)
-                if canSave { exercises(s, sum).frame(maxWidth: .infinity) } else { Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
-            }
-        } else {
-            muscles(sum)
-            if canSave { exercises(s, sum) }
-        }
+        SummaryNumbers(summary: sum, wide: wide, regular: regular, editing: model)
         // "Antes de salvar" só quando dá para salvar e a sessão ainda não foi salva sem rede (protótipo r11).
         if canSave && !(model.savedOffline || !s.synced && s.pendingOptions != nil) {
             MfpCard {
@@ -127,116 +126,12 @@ public struct SummaryView: View {
             return left.count == 1 ? T.summaryPendingBody(left[0]) : T.summaryIncompleteBody(Fmt.list(left))
         }
         let name = model.members.first { $0.id == (model.viewerId ?? s.recordedBy) }?.name ?? ""
-        if sum.records == 0 { return T.summarySubtitleNoRecords(name) }
-        return T.summarySubtitle(name, sum.records == 1 ? T.summaryCountRecordsOne(1) : T.summaryCountRecords(sum.records))
+        return SummaryNumbers.praise(name, records: sum.records)
     }
 
     private func updateHelp(_ s: WorkoutSession) -> String? {
-        guard let swapped = s.exercises.first(where: { $0.swappedFrom != nil }), let from = swapped.swappedFrom else { return nil }
+        guard let swapped = SessionRules.swapToKeep(s), let from = swapped.swappedFrom else { return nil }
         return T.summaryUpdateWorkoutHelp(from.name(Fmt.language), swapped.exercise.name(Fmt.language), s.workoutName)
-    }
-
-    private func stat(_ title: String, _ value: String, accent: Bool = false) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            // `.mfp-stat`: dt 500 12/1.3, dd 600 22/1.2 (68 pt com os 12 de respiro).
-            Text(title).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(accent ? MfpColor.accentFg : MfpColor.textSecondary)
-                .mfpLineHeight(1.3, size: 12)
-            Text(value).font(MfpFont.serif(22, .title2)).monospacedDigit().foregroundStyle(accent ? MfpColor.accentFg : MfpColor.textPrimary)
-                .mfpLineHeight(1.2, size: 22, serif: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(MfpSpace.s3)
-        .background(accent ? MfpColor.accentBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
-        .accessibilityElement(children: .combine)
-    }
-
-    private func muscles(_ sum: SessionSummary) -> some View {
-        MfpCard {
-            Text(T.summaryMusclesWorked).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-            WorkoutMuscles.map(primary: sum.primary, secondary: sum.secondary).padding(.top, 4)
-            MfpMuscleLegend(primary: T.healthMusclePrimary, secondary: T.healthMuscleSecondary)
-        }
-    }
-
-    private func exercises(_ s: WorkoutSession, _ sum: SessionSummary) -> some View {
-        // Os quatro primeiros, na ordem do treino; o resto atrás de "Ver os outros N exercícios" (r12).
-        let shown = showAll ? sum.exercises : Array(sum.exercises.prefix(4))
-        return VStack(alignment: .leading, spacing: 10) {
-            // A lista traz só os que têm série feita (RN-SAU-EXECUCAO-008) e o título conta os da lista (r12, `incompleto`:
-            // "6 exercícios").
-            Text(Fmt.exercises(sum.exercises.count)).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-            ForEach(Array(shown.enumerated()), id: \.offset) { _, row in exerciseCard(row) }
-            if !showAll && sum.exercises.count > 4 {
-                Button(T.summaryViewOthers(sum.exercises.count - 4)) { showAll = true }.buttonStyle(.mfp(.text, fullWidth: false))
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func exerciseCard(_ row: SessionSummary.ExerciseRow) -> some View {
-        let e = row.exercise
-        let perDumbbell = e.exercise.equipment == .dumbbellPair && e.exercise.logType.hasLoad
-        return VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(e.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
-                    .mfpLineHeight(1.3, size: 15)  // .rs-ex h3: 700 15/1.3
-                Spacer(minLength: 0)
-                Text(perDumbbell ? T.healthJoinDot(Fmt.sets(row.rows.count), T.healthPerDumbbell) : Fmt.sets(row.rows.count))
-                    .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-            }
-            if let from = e.swappedFrom {
-                // .rs-swapped é um <p>: 500 12/1.3 com a margem padrão de 1em (12); embaixo ela colapsa com os 8 da tabela.
-                Text(T.summarySwappedToday(from.name(Fmt.language))).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.infoFg)
-                    .mfpLineHeight(1.3, size: 12).fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 12).padding(.bottom, 4)
-            }
-            VStack(spacing: 0) {
-                HStack(spacing: 0) {
-                    // Colunas fixas como o SetRow (DIV-069): Série 44, 1RM 112, carga × repetições com o resto.
-                    Text(T.healthColSet).frame(width: 44, alignment: .leading)
-                    Text(T.summaryColWeightReps).frame(maxWidth: .infinity, alignment: .leading)
-                    Text(T.summaryCol1rm).frame(width: 112, alignment: .trailing)
-                }
-                .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
-                .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
-                ForEach(Array(row.rows.enumerated()), id: \.offset) { i, r in
-                    HStack(spacing: 0) {
-                        Text("\(i + 1)").frame(width: 44, alignment: .leading)
-                        HStack(spacing: 6) {
-                            Text(value(r.set.value, e.exercise))
-                            if r.set.record {
-                                HStack(spacing: 4) { MfpStrokeIcon(HealthGlyph.star, size: 12); Text(T.healthRecordBadge) }
-                                    .font(MfpFont.sans(11, .caption2, .bold)).foregroundStyle(MfpColor.accentFg)
-                                    .padding(.horizontal, 8).padding(.vertical, 2).background(MfpColor.accentBg, in: .capsule)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        Text(oneRm(r, e.exercise)).frame(width: 112, alignment: .trailing)
-                    }
-                    .font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    // .rs-sets td: 14/1.3, 6 de respiro, mais o 1 da borda de cima (a sobreposição não ocupa lugar).
-                    .mfpLineHeight(1.3, size: 14).padding(.top, 7).padding(.bottom, 6)
-                    .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
-                }
-            }
-            .padding(.top, 8)
-        }
-        .padding(MfpSpace.s4)
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-        .overlay(RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
-    }
-
-    private func value(_ v: LoggedSet, _ e: Exercise) -> String {
-        if let d = v.durationSeconds { return Fmt.clock(d) }
-        let reps = v.reps ?? 0
-        guard e.logType.hasLoad, let l = v.loadKg else { return reps == 1 ? T.healthCountRepsOne(reps) : T.healthCountReps(reps) }
-        return T.healthSetWeightReps(Fmt.kg(l), "\(reps)")
-    }
-
-    private func oneRm(_ r: SessionSummary.Row, _ e: Exercise) -> String {
-        if let v = r.oneRepMax { return Fmt.kg(v) }
-        if e.logType.hasLoad, (r.set.value.reps ?? 0) > 12 { return T.summaryOneRmOverReps("12") }
-        return "—"
     }
 
     private func dock(_ s: WorkoutSession, regular: Bool) -> some View {
@@ -248,9 +143,10 @@ public struct SummaryView: View {
                     .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
             } else {
                 Button { model.dialog = .discard } label: { MfpStrokeIcon(HealthGlyph.trash) }
-                    .buttonStyle(.mfpIcon(.outline))
+                    .buttonStyle(.mfpIcon(.outline, large: true))
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.summaryDiscardWorkout)
+                    .disabled(!model.canDiscard)
                 MfpButton(T.summarySave, busy: model.busy, large: true) {
                     Task { if await model.requestSave() { onSaved() } }
                 }
@@ -279,7 +175,7 @@ public struct SummaryView: View {
         case .discard?:
             MfpDialog(T.summaryDiscardTitle, actions: [
                 MfpDialogAction(T.commonCancel) { model.dialog = nil },
-                MfpDialogAction(T.commonDiscard, variant: .danger) { Task { await model.discard(); onDiscarded() } },
+                MfpDialogAction(T.commonDiscard, variant: .danger) { Task { if await model.discard() { onDiscarded() } } },
             ], onDismiss: { model.dialog = nil }) {
                 MfpDialogBody(T.summaryDiscardBody(T.workoutsDayN(model.discardDay ?? 1)))
             }

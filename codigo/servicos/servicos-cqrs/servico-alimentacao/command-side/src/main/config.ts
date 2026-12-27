@@ -12,6 +12,8 @@ export interface Config {
   readonly pseudonymSecret: string | undefined;
   /** Query side's table, where its projector keeps the family directory (`READ_TABLE_NAME`). */
   readonly readTableName: string | undefined;
+  /** Branded products of Open Food Facts (`BRANDED_TABLE_NAME`); an environment without them leaves it out. */
+  readonly brandedTableName?: string | undefined;
 }
 
 /** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
@@ -32,5 +34,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,
     readTableName: vars.READ_TABLE_NAME ?? tableName?.replace(/-write$/, '-read'),
+    brandedTableName: vars.BRANDED_TABLE_NAME,
   };
 };

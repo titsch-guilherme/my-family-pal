@@ -24,7 +24,7 @@ import {
 import { event, type DomainEvent } from '../domain/events.ts';
 import { named, type BaseFood, type FamilyFood, type Locale, type Macros } from '../domain/food.ts';
 import { favoriteKey, isMemberFavoriteOf, type MemberRestrictions } from '../domain/member-data.ts';
-import { memberServing, mondayOf, type WeeklyMenu } from '../domain/menu.ts';
+import { memberDish, memberServing, mondayOf, type WeeklyMenu } from '../domain/menu.ts';
 import type { BaseCatalog, Delete, Put, StoredRecord } from '../ports/write-store.ts';
 import { memberAccess, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
@@ -258,7 +258,7 @@ export function diaryCommands(deps: DiaryDeps) {
           if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
           entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);
         } else {
-          entry = plannedEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), menuRef);
+          entry = plannedEntry(ctx, memberDish(planned, target.memberId), body.servings ?? memberServing(planned, target.memberId), menuRef);
         }
         return {
           puts: putEntry(entry, 0),

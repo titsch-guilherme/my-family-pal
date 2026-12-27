@@ -21,6 +21,11 @@ const BOARD_KINDS = ['task/', 'mark/'];
 
 const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'task-not-found': 'gone',
+  // Somebody ended the repetition before this time, or deleted only this one.
+  'occurrence-not-found': 'gone',
+  'version-conflict': 'changed',
+  'date-outside-cycle': 'dateOutsideCycle',
+  'too-many-tasks': 'tooMany',
 };
 const refusalOf = (error: unknown): unknown => {
   const reason = isHttpError(error) && REFUSALS[String(error.problem?.code)];
@@ -40,6 +45,13 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
     const accepted = await command<T>(http, { service: 'planner', name, body });
     written.record(accepted.versions);
     return accepted.result as T;
+  };
+  const change = async <T = void>(name: string, body: object): Promise<T> => {
+    try {
+      return await send<T>(name, body);
+    } catch (error) {
+      throw refusalOf(error);
+    }
   };
   /** A planner query that waits for what this session wrote of the kinds of document it reads. */
   const read = <T>(name: string, params: object, kinds: ReadonlyArray<string>, call?: Call): Promise<T> =>
@@ -76,6 +88,10 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
         throw refusalOf(error);
       }
     },
+    createRoutine: (input) => change('CreateRoutine', input),
+    createChore: (input) => change('CreateChore', input),
+    updateTask: (input) => change('UpdateTask', input),
+    deleteTask: (input) => change('DeleteTask', input),
     async search(input, call) {
       const found: FoundTask[] = [];
       let nextToken: string | null = null;

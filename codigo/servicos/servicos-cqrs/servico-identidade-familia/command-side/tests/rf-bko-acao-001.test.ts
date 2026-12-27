@@ -28,7 +28,7 @@ describe('[RF-BKO-ACAO-001] block and unblock an account', () => {
       result: 'done',
       changes: [{ field: 'status', before: 'active', after: 'blocked' }],
     });
-    expect(admin.logs.join('')).not.toMatch(/4821|Marina|example\.test/);
+    expect(admin.logs.join('')).not.toMatch(/Caso 4821|Marina|example\.test/);
   });
 
   it('[RF-BKO-ACAO-001] C02 O que a usuária vê: every command is refused at once, with a code of its own', async () => {

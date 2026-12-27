@@ -62,6 +62,12 @@ export interface TargetsVersionRecord {
   readonly changedAt: string;
 }
 
+/** What the member eats every day outside the menu (RN-ALI-MACRO-017), as the command side keeps it. */
+export interface DailyFoodsRecord {
+  readonly memberId: string;
+  readonly items: ReadonlyArray<{ readonly foodId: string; readonly measureId: string; readonly ownMeasure: boolean; readonly quantity: number; readonly baseAmount: number }>;
+}
+
 export interface RestrictionsRecord {
   readonly memberId: string;
   readonly diet: string | null;

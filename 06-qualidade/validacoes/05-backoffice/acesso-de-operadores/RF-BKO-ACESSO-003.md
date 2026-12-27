@@ -41,14 +41,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 MCP com a sessão já aberta |  |  |  |  |  |  |
 | C01 MCP com a sessão já aberta | bko | — | N/A — a autorização do cliente é do Cognito e do `mcp-backoffice` | — | — | — |
-| C02 API por um script |  |  |  |  |  |  |
+| C01 MCP com a sessão já aberta | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/sign-in.test.ts` | Local (Vitest) | E2 | passou |
 | C02 API por um script | bko | — | N/A — o login pelo navegador e a emissão do token são do Cognito | — | — | — |
-| C03 Sessão vencida em todos os canais |  |  |  |  |  |  |
+| C03 Sessão vencida em todos os canais | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Sessão vencida em todos os canais | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Sair de tudo |  |  |  |  |  |  |
+| C03 Sessão vencida em todos os canais | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Sair de tudo | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Sair de tudo | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Sair de tudo | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -57,6 +58,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `dcda3a9c3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#477; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-25 | `4995aebfa` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#657; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -79,4 +81,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço entra antes da tela, e só o lado dele está provado (linhas `bko`): `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` cobre o lado do serviço de C04 (sair de tudo) e a sessão reconhecida pelo token, com o pool em memória. Os critérios fecham com o `web-admin-app` e a jornada E2E contra dev.
+C01 e C02 no painel, e C02 no MCP, estão adiados até a jornada E2E contra `dev` (`DEC-1468`): a autorização é a página de login do Cognito.

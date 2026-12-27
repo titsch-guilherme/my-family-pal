@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BOLO, FAMILY, PEOPLE, makeHarness } from './helpers.ts';
 
 describe('RF-ALI-RESTRICAO-006 Marcar alérgenos e dietas de um alimento da família', () => {
-  it('[RF-ALI-RESTRICAO-006] C01 Marcar ao cadastrar', async () => {
+  it('[RF-ALI-RESTRICAO-006] C01 Marcar depois de cadastrar', async () => {
     const h = await makeHarness();
     const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { ...BOLO, allergens: ['gluten-cereals'], notForDiets: ['vegan'] });
     expect(h.food(foodId)).toMatchObject({ allergens: ['gluten-cereals'], notForDiets: ['vegan'] });

@@ -39,6 +39,26 @@ describe('HTTP library gateway (DEC-050)', () => {
     const gateway = createHttpLibraryGateway(http, createHttpHousehold(http));
     expect(await gateway.createWorkout('m-1', { name: 'Pernas 1', exercises: [{ exerciseId: 'leg-press', sets: [{ reps: 12 }] }] })).toEqual({ workoutId: 'w-9' });
   });
+
+  it('countWorkoutsUsing asks only for the members the viewer sees, and fails when a list cannot be read (DIV-2018)', async () => {
+    const members = ['m-1', 'm-2'].map((memberId) => ({ memberId, displayName: memberId, kind: 'adult', status: 'active' }));
+    const counting = (kind: string, unavailable: boolean) => {
+      const { http } = fakeHttp({
+        GetMyContext: { family: { familyId: 'f-1', memberId: 'm-1', kind } },
+        ListFamilyMembers: { items: members.map((m) => (m.memberId === 'm-1' ? { ...m, kind } : m)), nextToken: null },
+        ListWorkouts: { items: [{ workoutId: 'w-1' }], nextToken: null },
+        GetWorkout: { workoutId: 'w-1', exercises: [{ exerciseId: 'x-1' }] },
+      });
+      const client: HttpClient = {
+        request: <T>(request: HttpRequest) =>
+          unavailable && request.path.endsWith('/ListWorkouts') && JSON.stringify(request).includes('m-2') ? Promise.reject(Object.assign(new Error('unavailable'), { status: 503 })) : http.request<T>(request),
+      };
+      return createHttpLibraryGateway(client, createHttpHousehold(client)).countWorkoutsUsing('x-1');
+    };
+    expect(await counting('adult', false)).toBe(2);
+    expect(await counting('dependent', true)).toBe(1);
+    await expect(counting('adult', true)).rejects.toMatchObject({ status: 503 });
+  });
 });
 
 const accepted = (aggregateId: string, result?: unknown) => ({ status: 'completed', aggregateId, ...(result ? { result } : {}) });

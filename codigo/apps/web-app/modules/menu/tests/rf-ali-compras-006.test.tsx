@@ -46,6 +46,23 @@ describe('RF-ALI-COMPRAS-006 Mudar a ordem dos itens', () => {
     expect((await toBuy()).at(-1)).toBe('Parmesão');
   });
 
+  it('[RF-ALI-COMPRAS-006] C01 Arrastar até perto da borda rola a página, e o item segue até onde ela chegou', async () => {
+    await renderMenu('/menu/shopping');
+    await layout();
+    const page = document.scrollingElement ?? document.documentElement;
+    // Two rows of the list are out of sight, below: the page rolls that much and stops.
+    let top = 0;
+    Object.defineProperty(page, 'scrollTop', { configurable: true, get: () => top, set: (value: number) => void (top = Math.min(2 * ROW, value)) });
+    const grip = await button('Mover Parmesão');
+    fireEvent.pointerDown(grip, { clientY: 700, button: 0 });
+    fireEvent.pointerMove(grip, { clientY: window.innerHeight - 10 });
+    await waitFor(() => expect(top).toBe(2 * ROW));
+    fireEvent.pointerUp(grip, { clientY: window.innerHeight - 10 });
+    // 58 px of the pointer and 104 px of the page: three rows down.
+    expect((await toBuy()).indexOf('Parmesão')).toBe(3);
+    Reflect.deleteProperty(page, 'scrollTop');
+  });
+
   it('[RF-ALI-COMPRAS-006] C02 Mover sem arrastar: "Mover para cima" leva "Cebola" ao segundo lugar', async () => {
     const h = await renderMenu('/menu/shopping');
     await click('Mover Cebola');

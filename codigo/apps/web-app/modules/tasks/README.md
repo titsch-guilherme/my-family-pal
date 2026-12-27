@@ -10,16 +10,16 @@ atualizado: 2026-12-24
 
 Remote Module Federation do web-app. Rotinas e tarefas domésticas da família. Origem: `01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas`.
 
-**Estado:** quadro de um dia e da semana, com filtro e busca, marcar e desmarcar, a comemoração do dia completo e as opções de cada tarefa (pular, pegar, devolver, trocar quem fez). Faltam os formulários (criar, editar e excluir), a caixa de tarefas, as estrelas e recompensas e os hábitos e o cronômetro, uma PR por capacidade; até a última, o módulo fica escondido em dev e prod (`hiddenModules`).
+**Estado:** quadro de um dia e da semana, com filtro e busca, marcar e desmarcar, a comemoração do dia completo e as opções de cada tarefa (pular, pegar, devolver, trocar quem fez); criar, editar, mudar a data ou a pessoa e excluir. Faltam a caixa de tarefas, as estrelas e recompensas e os hábitos e o cronômetro, uma PR por capacidade; até a última, o módulo fica escondido em dev e prod (`hiddenModules`).
 
 | Camada | Arquivo |
 |---|---|
-| domain | `src/domain/`: `board.ts`, `task.ts`, `filter.ts`, `search.ts`; portas `tasks-gateway.ts` e `device-store.ts` |
+| domain | `src/domain/`: `board.ts`, `task.ts`, `task-form.ts` (o que se preenche, as regras e os comandos), `filter.ts`, `search.ts`; portas `tasks-gateway.ts` e `device-store.ts` |
 | adapters/outbound | `http-tasks-gateway.ts` (serviço `planner`), `fake-tasks-gateway.ts`, `browser-device-store.ts` |
-| adapters/inbound | `src/adapters/inbound/ui/`: `BoardFilter.tsx`, `BoardPage.tsx`, `SearchPage.tsx`, `TaskSheets.tsx`, `WeekBoard.tsx`, `WhoseTasks.tsx`, `use-board.ts` |
+| adapters/inbound | `src/adapters/inbound/ui/`: `AddTask.tsx`, `BoardFilter.tsx`, `BoardPage.tsx`, `DeleteTask.tsx`, `FormShell.tsx`, `MoveTask.tsx`, `SearchPage.tsx`, `TaskFormFields.tsx`, `TaskFormPage.tsx`, `TaskSheets.tsx`, `WeekBoard.tsx`, `WhoseTasks.tsx`, `use-board.ts`, `use-task-form.ts` |
 | di | `src/di/tasks-dependencies.tsx` |
 | contrato do remote | `src/module.tsx` (exposto como `./Module`) |
 
-O filtro, as partes do dia escondidas e o último dia comemorado ficam só no aparelho (`localStorage`). O serviço calcula cada ocorrência (ADR-0087); o cliente só antecipa a marcação na tela e a desfaz se o serviço recusar.
+O filtro, as partes do dia escondidas e o último dia comemorado ficam só no aparelho (`localStorage`). O serviço calcula cada ocorrência (ADR-0087); o cliente só antecipa a marcação na tela e a desfaz se o serviço recusar. As datas que o formulário mostra (vez de cada um, até quando fica pendente) são só uma prévia de uma repetição ainda não salva.
 
 Comandos: `pnpm --filter @mfp/web-app-tasks dev` (standalone em http://localhost:3111/app/tasks), `build`, `test`, `typecheck`. Arquitetura e regras: [`codigo/apps/web-app/README.md`](../../README.md).

@@ -26,7 +26,7 @@ const makeCommands = (clientId?: string) => {
       expect(ctx.correlationId).toBeTruthy();
       expect(idempotency).toBeDefined();
       done.push(`${name} ${familyId} by ${session.operator.operatorId}`);
-      return { result: { blocked: true }, changes: [{ field: 'blocked', before: false, after: true }] };
+      return { result: { blocked: true }, changes: [{ field: 'blocked', before: false, after: true }], target: { type: 'family', id: familyId, label: 'Família Souza' } };
     },
   });
   const reveal: AdminCommand<Family> = { execute: async ({ familyId }) => { done.push(`reveal ${familyId}`); return { result: {} }; } };
@@ -52,13 +52,13 @@ describe('a command with two steps', () => {
     expect([api.done, api.trail.records]).toEqual([[], []]);
     const confirmed = { ...body, confirmationId: preview.confirmationId };
     const answer = (await api.command('bia', 'AdminBlockFamily', confirmed)).json();
-    expect([answer.result, 'changes' in answer]).toEqual([{ blocked: true }, false]);
+    expect([answer.result, 'changes' in answer, 'target' in answer]).toEqual([{ blocked: true }, false, false]);
     expect((await api.command('bia', 'AdminBlockFamily', confirmed)).json().code).toBe('confirmation_mismatch');
     expect(api.done).toEqual(['block fam-1 by bia']);
     const common = { operation: 'AdminBlockFamily', target: { type: 'family', id: 'fam-1' }, familyId: 'fam-1', reason: REASON };
     expect(api.trail.records).toMatchObject([
       { ...common, result: 'requested' },
-      { ...common, result: 'done', changes: [{ field: 'blocked', before: false, after: true }] },
+      { ...common, target: { ...common.target, label: 'Família Souza' }, result: 'done', changes: [{ field: 'blocked', before: false, after: true }] },
       { ...common, result: 'refused', code: 'confirmation_mismatch' },
     ]);
   });
@@ -79,6 +79,18 @@ describe('a command with two steps', () => {
     expect((await api.confirm('rafa', 'AdminRemoveMember', remove)).json().code).toBe('reauth_required');
     expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
   });
+
+  it.each([['[pwd otp mfa]', 'reauth_required'], ['', 'reauth_required'], ['[hwk]', undefined]])(
+    'counts only a passkey as recent, not the password with the code (RN-BKO-ACESSO-005): %s',
+    async (amr, code) => {
+      const api = makeCommands();
+      api.login.amr = amr;
+      const answer = await api.confirm('rafa', 'AdminRemoveMember', { ...body, memberId: 'm-1' });
+      expect(answer.json().code).toBe(code);
+      expect(api.done).toHaveLength(code ? 0 : 1);
+      expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
+    },
+  );
 
   it('[RF-BKO-MCP-004] C03 in the MCP needs the approval of that action, and never takes the sign-in for it (DEC-1460)', async () => {
     const api = makeCommands(LOCAL_MCP_CLIENT);

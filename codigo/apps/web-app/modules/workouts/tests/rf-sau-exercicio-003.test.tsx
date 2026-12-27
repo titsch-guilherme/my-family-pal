@@ -22,6 +22,27 @@ describe('RF-SAU-EXERCICIO-003', () => {
     });
   });
 
+  it('[RF-SAU-EXERCICIO-003] C01 se só a entrada no treino falha, tentar de novo não cria outro exercício (DIV-2084)', async () => {
+    const fake = await renderWorkouts('/workouts/exercises/new?add=w-legs-1&day=3&exercise=Subida%20no%20caixote%20com%20mochila', { variant: 'criar' });
+    const update = fake.library.updateWorkout.bind(fake.library);
+    let fails = 1;
+    fake.library.updateWorkout = async (...a) => {
+      if (fails-- > 0) throw new Error('unavailable');
+      return update(...a);
+    };
+    await name();
+    fireEvent.click(screen.getByRole('button', { name: 'Quadríceps' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Como registrar' }), { target: { value: 'weight_reps' } });
+    fireEvent.click(await button('Salvar e adicionar'));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    fireEvent.click(await button('Salvar e adicionar'));
+    await waitFor(() => {
+      const created = fake.state.library.family.filter((e) => e.name === 'Subida no caixote com mochila');
+      expect(created).toHaveLength(1);
+      expect(fake.state.library.workouts.get('w-legs-1')!.exercises.at(-1)?.exerciseId).toBe(created[0]!.exerciseId);
+    });
+  });
+
   it('[RF-SAU-EXERCICIO-003] C01 o exercício criado abre mesmo com a leitura atrasada', async () => {
     // E2E journey 05 against dev (2026-12-14): the detail of the exercise just created said "Não foi possível carregar",
     // because the read model did not have it yet.

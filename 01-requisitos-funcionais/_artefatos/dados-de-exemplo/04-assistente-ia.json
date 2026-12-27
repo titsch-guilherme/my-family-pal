@@ -52,7 +52,7 @@
       "logMeal",
       "logWeight"
      ],
-     "photoInput": false
+     "photoInput": true
     }
    },
    {

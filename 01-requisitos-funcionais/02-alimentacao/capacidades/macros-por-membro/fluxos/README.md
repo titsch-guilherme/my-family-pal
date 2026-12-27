@@ -69,11 +69,11 @@ Não há etapa de consentimento nem revogação.
 **Caminho feliz**
 1. Na tela de metas, escolhe o modo "Calorias e %".
 2. Informa as calorias por dia.
-3. Ajusta carboidrato, proteína e gordura com os controles de − e + (passo de 1%) ou arrastando; cada linha mostra gramas, % e kcal; um anel mostra a soma.
+3. Ajusta carboidrato, proteína e gordura com os controles de − e + (passo de 1%) ou arrastando; cada linha mostra gramas e %; um anel mostra a soma.
 4. Com a soma em 100%, toca em "Salvar".
 
 **Alternativos**
-- A1 — "Restaurar padrão" volta os % ao padrão do objetivo (`RN-ALI-MACRO-012`).
+- A1 — "Restaurar a distribuição do objetivo" volta os % ao padrão do objetivo (`RN-ALI-MACRO-012`).
 
 ### FL-ALI-MACRO-05 — Calcular uma meta sugerida
 

@@ -83,6 +83,11 @@ export class MemoryBatchFiles implements BatchFiles {
   async putReport(batchId: string, stage: ReportStage, csv: string): Promise<void> {
     this.reports.set(`${batchId}/${stage}`, csv);
   }
+
+  async putExport(exportId: string, csv: string): Promise<{ url: string; expiresAt: Date }> {
+    this.reports.set(`exports/${exportId}`, csv);
+    return { url: `https://exports.local/${exportId}`, expiresAt: new Date(Date.now() + 5 * 60_000) };
+  }
 }
 
 export class MemoryBatchQueue implements BatchQueue {

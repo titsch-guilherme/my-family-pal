@@ -24,6 +24,11 @@ public protocol RecipesGateway: Sendable {
     func updateRecipe(familyId: String, recipeId: String, input: RecipeInput) async throws
     func deleteRecipe(familyId: String, recipeId: String) async throws
 
+    func searchAppRecipes(familyId: String, text: String?) async throws -> [AppRecipeSummary]
+    func appRecipe(familyId: String, baseRecipeId: String) async throws -> AppRecipe
+    /// Copies the app's recipe to the family; returns the id of the copy.
+    func addAppRecipeToFamily(familyId: String, baseRecipeId: String) async throws -> String
+
     func searchFoods(familyId: String, text: String) async throws -> [FoodSummary]
     func food(familyId: String, foodId: String) async throws -> FoodDetail
 

@@ -6,6 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 export const DEFAULT_BASE_URL = 'https://dev.my-family-pal.com';
+export const DEFAULT_ADMIN_URL = 'https://admin.dev.my-family-pal.com';
+/** App client `claude-code` of the operators' pool in dev and its return address: public, in the outputs of the stack. */
+const DEFAULT_MCP_CLIENT_ID = 'od0gncg7cj5bcqnaeo6tjoeoh';
+const MCP_RETURN = 'http://localhost:8765/callback'; // black-box-ok: return address registered for the MCP client, not a target
 /** Hosts the journeys never touch: prod has no test sign-in and no test accounts (RNF-SEG-019). */
 const FORBIDDEN_HOSTS = new Set(['my-family-pal.com', 'www.my-family-pal.com', 'admin.my-family-pal.com']);
 
@@ -28,23 +32,38 @@ const reader = (vars, dotenvPath) => {
   return (name) => vars[name] || file[name] || '';
 };
 
+const addressOf = (read, name, fallback) => {
+  const address = (read(name) || fallback).replace(/\/+$/, '');
+  const host = new URL(address).hostname;
+  if (FORBIDDEN_HOSTS.has(host)) throw new Error(`E2E never runs against prod (${host}). Set ${name} to the dev environment.`);
+  return address;
+};
+
 const siteOf = (read) => {
-  const baseUrl = (read('MFP_E2E_BASE_URL') || DEFAULT_BASE_URL).replace(/\/+$/, '');
-  const host = new URL(baseUrl).hostname;
-  if (FORBIDDEN_HOSTS.has(host)) throw new Error(`E2E never runs against prod (${host}). Set MFP_E2E_BASE_URL to the dev environment.`);
+  const baseUrl = addressOf(read, 'MFP_E2E_BASE_URL', DEFAULT_BASE_URL);
   return { baseUrl, appUrl: `${baseUrl}/app/` };
 };
 
 /** Public pages only (the landing): the address of the environment, without the test key. Throws on a prod host. */
 export const loadSiteEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => siteOf(reader(vars, dotenvPath));
 
-/** Environment of a run. `vars` wins over the `.env` file. Throws on a prod host or a missing key. */
-export const loadEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => {
-  const read = reader(vars, dotenvPath);
-  const { baseUrl } = siteOf(read);
+const testKeyOf = (read) => {
   const testKey = read('MFP_E2E_TEST_KEY');
   if (!testKey) {
     throw new Error('MFP_E2E_TEST_KEY is missing. Read it from Secrets Manager into the local .env (07-devops/ambientes/README.md).');
   }
-  return { baseUrl, testKey, appUrl: `${baseUrl}/app/` };
+  return testKey;
+};
+
+/** Environment of a run. `vars` wins over the `.env` file. Throws on a prod host or a missing key. */
+export const loadEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => {
+  const read = reader(vars, dotenvPath);
+  return { ...siteOf(read), testKey: testKeyOf(read) };
+};
+
+/** The backoffice has an address of its own (`admin.<environment>`), with the management API at `/api`. */
+export const loadAdminEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => {
+  const read = reader(vars, dotenvPath);
+  const adminUrl = addressOf(read, 'MFP_E2E_ADMIN_URL', DEFAULT_ADMIN_URL);
+  return { adminUrl, mcpUrl: `${adminUrl}/mcp`, mcpClientId: read('MFP_E2E_MCP_CLIENT_ID') || DEFAULT_MCP_CLIENT_ID, mcpReturn: MCP_RETURN, testKey: testKeyOf(read) };
 };

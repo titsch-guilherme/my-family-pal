@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "efd9ba479",
-  "base": "c263632469e7080a5f8643716fe8f55a75137a33",
-  "gerado_em": "2026-12-25T00:24:30",
+  "sha": "ca106bece",
+  "base": "origin/main",
+  "gerado_em": "2026-12-25T02:53:00",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -70,53 +70,10 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {
-        "lista": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
-        ],
-        "editar": [
-          "compact",
-          "expanded",
-          "large",
-          "medium"
-        ],
-        "salvo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "desativar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "sugestoes": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "recusar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "leitura": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Entrar": {
-      "hash": "ff5fc097ed875b9f",
+      "hash": "a9fc864af0d7113d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -150,7 +107,7 @@
       "mudou": {}
     },
     "FichaFamilia": {
-      "hash": "221e9bcaa51beee1",
+      "hash": "8643ac4ed53aaf42",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -181,10 +138,131 @@
           "estados_diferentes": 1
         }
       },
-      "mudou": {}
+      "mudou": {
+        "ficha": [
+          "large",
+          "expanded",
+          "medium",
+          "compact"
+        ],
+        "semAdministrador": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "membro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "revelar": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "revelado": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "dependente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "bloquearFamilia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "bloqueada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "promover": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "promovida": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "cancelarConvite": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "remover": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excecaoTeto": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "comExcecao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "leitura": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pausarAssistente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "assistentePausado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pausaPessoa": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "retomarAssistente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "pausaSuporte": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "FichaUsuario": {
-      "hash": "fd40ed3c977efed5",
+      "hash": "1ba0fe2ef9cb9f11",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -212,10 +290,17 @@
           "paineis": 2,
           "grade": 2,
           "dock": "",
-          "estados_diferentes": 4
+          "estados_diferentes": 5
         }
       },
-      "mudou": {}
+      "mudou": {
+        "linhaDoTempo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Lotes": {
       "hash": "c1ad74388587549b",
@@ -249,14 +334,41 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "lista": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
+    },
+    "MinhaConta": {
+      "hash": "9b28b985ce3a0902",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
     },
     "Operadores": {
       "hash": "0fde62b8e6c4bebc",
@@ -362,83 +474,67 @@
     }
   },
   "escopo": {
-    "Catalogo": {
+    "FichaFamilia": {
       "rfs": [
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-008"
+        "RF-BKO-ACAO-002",
+        "RF-BKO-ACAO-004",
+        "RF-BKO-ACAO-005",
+        "RF-BKO-ACAO-006",
+        "RF-BKO-ACAO-009",
+        "RF-BKO-USOIA-003",
+        "RF-BKO-USOIA-005",
+        "RF-BKO-USOIA-007",
+        "RF-BKO-VISAO-003",
+        "RF-BKO-VISAO-004",
+        "RF-BKO-VISAO-005",
+        "RF-BKO-VISAO-006"
       ],
       "capacidades": [
-        "gestao-de-catalogo-base"
+        "acoes-de-familia",
+        "uso-do-assistente",
+        "visao-do-usuario-e-da-familia"
       ],
-      "telas_sem_mudanca": []
+      "telas_sem_mudanca": [
+        "Busca",
+        "UsoDoAssistente"
+      ]
     },
-    "Lotes": {
+    "FichaUsuario": {
       "rfs": [
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008"
+        "RF-BKO-ACESSO-004",
+        "RF-BKO-MCPMEM-001",
+        "RF-BKO-MCPMEM-002",
+        "RF-BKO-ACAO-001",
+        "RF-BKO-ACAO-003",
+        "RF-BKO-ACAO-007",
+        "RF-BKO-ACAO-008",
+        "RF-BKO-ACAO-009",
+        "RF-BKO-VISAO-002",
+        "RF-BKO-VISAO-006"
       ],
       "capacidades": [
-        "gestao-de-catalogo-base"
+        "acesso-de-operadores",
+        "acesso-mcp-de-membros",
+        "acoes-de-familia",
+        "visao-do-usuario-e-da-familia"
       ],
-      "telas_sem_mudanca": []
+      "telas_sem_mudanca": [
+        "Busca",
+        "Entrar",
+        "MinhaConta",
+        "Operadores",
+        "UsoDoAssistente"
+      ]
     }
   },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-card` \"Arroz branco cozido Energia 128 kcal / 100 g Proteína 2,5 g Carboidrat…\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, leitura@compact, leitura@expanded (+6)",
-      "onde": [
-        "Catalogo:desativar@compact",
-        "Catalogo:desativar@expanded",
-        "Catalogo:desativar@large",
-        "Catalogo:desativar@medium",
-        "Catalogo:leitura@compact",
-        "Catalogo:leitura@expanded",
-        "Catalogo:leitura@large",
-        "Catalogo:leitura@medium",
-        "Catalogo:lista@compact",
-        "Catalogo:lista@expanded",
-        "Catalogo:lista@large",
-        "Catalogo:lista@medium"
-      ],
-      "ocorrencias": 12,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-text-caption` \"ali_00231 · USDA · versão 4\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
-      "onde": [
-        "Catalogo:desativar@compact",
-        "Catalogo:desativar@expanded",
-        "Catalogo:desativar@large",
-        "Catalogo:desativar@medium",
-        "Catalogo:editar@compact",
-        "Catalogo:editar@expanded",
-        "Catalogo:editar@large",
-        "Catalogo:editar@medium",
-        "Catalogo:leitura@compact",
-        "Catalogo:leitura@expanded",
-        "Catalogo:leitura@large",
-        "Catalogo:leitura@medium"
-      ],
-      "ocorrencias": 16,
-      "bloqueia": false
-    }
-  ],
+  "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 9,
-    "celulas": 412,
+    "telas": 10,
+    "celulas": 436,
     "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 2,
+    "conferir": 0,
     "aceitos": 0
   }
 }

@@ -2,6 +2,7 @@ import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
 import { createBackofficeMcp } from '../adapters/inbound/http/mcp-server.ts';
 import { registerMcpRoutes } from '../adapters/inbound/http/routes.ts';
 import { CognitoOperatorAuthenticator } from '../adapters/outbound/auth/cognito-operator-authenticator.ts';
+import { ApiOperatorPasskeys } from '../adapters/outbound/http/api-operator-passkeys.ts';
 import { ManagementApiClient } from '../adapters/outbound/http/management-api-client.ts';
 import { createCallTool } from '../application/call-tool.ts';
 import { createListTools } from '../application/list-tools.ts';
@@ -11,6 +12,7 @@ import { toolsFrom } from '../domain/tool.ts';
 import { CONTRACTS } from '../generated/contracts.ts';
 import type { ManagementApi } from '../ports/management-api.ts';
 import type { OperatorAuthenticator } from '../ports/operator-authenticator.ts';
+import type { OperatorPasskeys } from '../ports/operator-passkeys.ts';
 import type { Config } from './config.ts';
 
 const SERVICE_NAME = 'mcp-backoffice';
@@ -28,12 +30,13 @@ export interface AppParts {
   readonly operations?: readonly string[];
   readonly authenticator?: OperatorAuthenticator;
   readonly api?: ManagementApi;
+  readonly passkeys?: OperatorPasskeys;
   readonly now?: () => number;
   readonly logStream?: { write(message: string): void };
 }
 
 export const buildApp = (config: Config, parts: AppParts = {}): ServiceApp => {
-  const { operations } = parts;
+  const { operations, api = new ManagementApiClient(config.apiBaseUrl) } = parts;
   const app = createServiceApp({
     service: SERVICE_NAME,
     side: 'agent',
@@ -50,7 +53,8 @@ export const buildApp = (config: Config, parts: AppParts = {}): ServiceApp => {
   const scope = mcpScope(resourceUrl);
   const tools = toolsFrom(CONTRACTS as readonly AdminContract[], operations ? (id) => operations.includes(id) : undefined);
   const callTool = createCallTool({
-    api: parts.api ?? new ManagementApiClient(config.apiBaseUrl),
+    api,
+    passkeys: parts.passkeys ?? new ApiOperatorPasskeys(api),
     budget: new CallBudget(CALLS_PER_SECOND),
     approvalUrl: (confirmationId) => new URL(`/approve/${encodeURIComponent(confirmationId)}`, config.dashboardUrl).href,
     now: parts.now,

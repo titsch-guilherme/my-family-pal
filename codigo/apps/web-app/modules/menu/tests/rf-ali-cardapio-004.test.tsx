@@ -74,6 +74,30 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
     expect(((screen.getByLabelText('Lia')) as HTMLInputElement).value).toBe('0,5');
   });
 
+  it('[RF-ALI-CARDAPIO-004] C02 os membros que chegam numa leitura tardia entram com a porção, sem apagar o que foi digitado', async () => {
+    const state = await stateWithDraft();
+    const fake = createFakeMenuGateway(state);
+    // First read: the list of members lags behind a new family and has only Marina; the next one has everyone.
+    let first = true;
+    const h = await renderMenu(adjust, {
+      state,
+      gateway: {
+        getContext: async (call) => {
+          const context = (await fake.getContext(call))!;
+          if (!first) return context;
+          first = false;
+          return { ...context, members: context.members.filter((m) => m.memberId === 'marina') };
+        },
+      },
+    });
+    fireEvent.change(await screen.findByLabelText('Marina'), { target: { value: '1,5' } });
+    expect(screen.queryByLabelText('Lia')).toBeNull();
+    await h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true });
+    const lia = (await screen.findByLabelText('Lia')) as HTMLInputElement;
+    await waitFor(() => expect(lia.value).toMatch(/\d/));
+    expect((screen.getByLabelText('Marina') as HTMLInputElement).value).toBe('1,5');
+  });
+
   it('[RF-ALI-CARDAPIO-004] C02 reabrir logo depois de salvar mostra a porção salva, ajustada à mão, antes da projeção (DIV-207)', async () => {
     const state = await stateWithDraft();
     const fake = createFakeMenuGateway(state);
