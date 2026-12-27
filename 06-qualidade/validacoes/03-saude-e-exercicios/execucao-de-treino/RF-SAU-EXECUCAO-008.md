@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-008
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
@@ -95,6 +95,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Descartar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E27 | passou |
 | C05 Sem séries | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E27 | passou |
 | C06 Voltar depois de salvar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E27 | passou |
+| C07 O treino mudou durante a sessão | sau | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C07 O treino mudou durante a sessão | and | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C07 O treino mudou durante a sessão | ios | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C07 O treino mudou durante a sessão | web | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
 
 ## 2. Execuções
 
