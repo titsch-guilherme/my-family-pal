@@ -79,7 +79,12 @@ sealed interface GoalDialog {
     data class Delete(val goalId: String, val understood: Boolean = false) : GoalDialog
 
     /** Health warning before the first goal of a dependent, and before editing one (RN-SAU-OBJETIVO-009). */
-    data class DependentWarning(val memberId: String, val editGoalId: String? = null) : GoalDialog
+    data class DependentWarning(
+        val memberId: String,
+        val editGoalId: String? = null,
+        /** The measure in Medidas whose "Criar objetivo" was tapped: the creation goes on from it (DIV-2298). */
+        val measureId: String? = null,
+    ) : GoalDialog
 }
 
 /**
@@ -353,10 +358,10 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         val d = _dialog.value as? GoalDialog.DependentWarning ?: return
         warned += d.memberId
         _dialog.value = null
-        if (d.editGoalId != null) startEdit(d.editGoalId, skipWarning = true) else onWarningAccepted(d.memberId)
+        if (d.editGoalId != null) startEdit(d.editGoalId, skipWarning = true) else onWarningAccepted(d.measureId)
     }
 
-    protected open fun onWarningAccepted(memberId: String) = Unit
+    protected open fun onWarningAccepted(measureId: String?) = Unit
 
     /** "Concluir objetivo" from the reached dialog; "Agora não" keeps it active. */
     fun acceptReached() {

@@ -84,7 +84,15 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
             selectMember(s.viewerId)
             startCreate()
         }
-        val measureId = GoalFromMeasure.take() ?: return
+        GoalFromMeasure.take()?.let { create(it) }
+    }
+
+    /** Opens the creation: on the type, or on the values of the measure it was asked from. */
+    private fun openCreate(measureId: String?) {
+        if (measureId == null) {
+            _create.value = GoalForm()
+            return
+        }
         val form = if (measureId == WEIGHT) GoalForm(type = GoalType.BodyWeight) else GoalForm(type = GoalType.BodyMeasure, measureId = measureId)
         toValues(form)
     }
@@ -127,23 +135,24 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
     // ------------------------------------------------------------------------------------------ create
 
     /**
-     * "Novo objetivo": for a dependent, the health warning comes first (RF-SAU-OBJETIVO-007 C02). It is the guardian's:
-     * the dependent with an account of their own goes straight to the type (DEC-643, `dependenteProprio`).
+     * "Novo objetivo", or "Criar objetivo" on a measure: for a dependent, the health warning comes first
+     * (RF-SAU-OBJETIVO-007 C02). It is the guardian's: the dependent with an account of their own goes straight to the
+     * creation (DEC-643, `dependenteProprio`).
      */
-    fun startCreate() {
+    fun startCreate() = create(measureId = null)
+
+    private fun create(measureId: String?) {
         val s = ready() ?: return
         val member = selectedMember(s)
         if (!HealthAccess.canManageGoals(s.viewer, member)) return
         if (member.kind == MemberKind.Dependent && member.id != s.viewerId && member.id !in warned) {
-            _dialog.value = GoalDialog.DependentWarning(member.id)
+            _dialog.value = GoalDialog.DependentWarning(member.id, measureId = measureId)
             return
         }
-        _create.value = GoalForm()
+        openCreate(measureId)
     }
 
-    override fun onWarningAccepted(memberId: String) {
-        _create.value = GoalForm()
-    }
+    override fun onWarningAccepted(measureId: String?) = openCreate(measureId)
 
     fun updateCreate(change: (GoalForm) -> GoalForm) {
         _create.update { it?.let { f -> change(f).copy(errors = emptyMap()) } }
