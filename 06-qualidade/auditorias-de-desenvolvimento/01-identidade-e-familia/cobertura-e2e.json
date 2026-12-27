@@ -509,7 +509,8 @@
       "cenario": "C05",
       "titulo": "Conta com senha",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-excluir-conta-com-senha"
     },
     {
       "rf": "RF-IDF-AUTH-011",

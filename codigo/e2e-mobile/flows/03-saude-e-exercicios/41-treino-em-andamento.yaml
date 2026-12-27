@@ -1,0 +1,119 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-015] 41 treino em andamento nas telas principais"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 41 — Treino em andamento à vista (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia monta um treino com "Rosca direta" e "Barra fixa", registra a primeira série, sai da execução e volta a ela pelo
+# cartão do Início. Nada é simulado.
+#
+# Cobre (requisito · caso):
+#   RF-SAU-EXECUCAO-015 · C01 Cartão Continuar
+#
+# Os valores do Gherkin ("Puxar 1", exercício 3 de 7) são do exemplo; aqui valem os do treino montado.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Treino com um exercício de carga e um de peso corporal, sem alvo de carga e sem sessão anterior.
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- tapOn: "Buscar por nome"
+- inputText: "rosca direta"
+- hideKeyboard
+- tapOn: "Escolher Rosca direta"
+- tapOn: "rosca direta"
+- eraseText: 20
+- inputText: "barra fixa"
+- hideKeyboard
+- tapOn: "Escolher Barra fixa"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino|Criar plano de treino"
+    commands:
+      - tapOn: ".*2 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 30000
+
+# Primeira série feita e descanso pulado: a pessoa para na série 2 do exercício 1.
+- tapOn: "Carga da série 1"
+- inputText: "20"
+- tapOn: "Registrar série"
+- runFlow:
+    when:
+      visible: "Quer um aviso quando o descanso acabar?"
+    commands:
+      - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- extendedWaitUntil:
+    visible: "Registrar série 2"
+    timeout: 10000
+# Na própria execução, o cartão não aparece.
+- assertNotVisible: "Treino em andamento: .*"
+
+# Volta até uma tela principal e vai para o Início.
+- repeat:
+    times: 3
+    while:
+      notVisible: "Início"
+    commands:
+      - back
+      - waitForAnimationToEnd
+- tapOn:
+    text: "Início"
+    index: -1
+
+# Logo acima da barra, o cartão diz o tempo e o exercício em que a pessoa parou, com "Continuar" (C01).
+- extendedWaitUntil:
+    visible: "Treino em andamento: .*, exercício 1 de 2\\. Continuar"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-41-cartao-no-inicio
+- tapOn: "Treino em andamento: .*, exercício 1 de 2\\. Continuar"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 20000
+- assertVisible: "Registrar série 2"

@@ -4,6 +4,7 @@ import com.myfamilypal.app.di.AppModule
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsChanges
@@ -81,7 +82,7 @@ class SessionCleanupWiringTest {
         recipes.changed(RecipesNotice.Saved)
         foods.viewDay("m-a", LocalDate.of(2026, 12, 26))
         foods.keepStale("m-a:70")
-        createdFood.give("food-1")
+        IngredientFor.entries.forEach { createdFood.give("food-1", it) }
 
         // The same account coming back to the app keeps what it was writing.
         cleanup.onSession("u-a")
@@ -94,6 +95,6 @@ class SessionCleanupWiringTest {
         assertNull(recipes.take())
         assertNull(foods.takeDay())
         assertEquals(emptySet(), foods.keptStale.value)
-        assertNull(createdFood.foodId.value)
+        IngredientFor.entries.forEach { assertNull(createdFood.foodId(it).value) }
     }
 }

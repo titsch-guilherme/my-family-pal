@@ -25,8 +25,10 @@ public struct SessionView: View {
     }
 
     public var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { _ in
-            GeometryReader { geo in
+        // The timer stays inside the GeometryReader: outside it, SwiftUI may keep the measured content of the last second,
+        // because nothing in it depends on the timer, and the clocks stop on the screen (DIV-527).
+        GeometryReader { geo in
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
                 if let s = model.session { content(s, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
             }
         }

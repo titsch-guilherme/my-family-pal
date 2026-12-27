@@ -1896,7 +1896,11 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série"
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "resumo-treino-resumo",
@@ -2653,7 +2657,8 @@
       ],
       "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "goals?state=treinoEmAndamento",
@@ -2676,7 +2681,8 @@
       ],
       "descricao": "Cartão Continuar com o descanso correndo",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "goals?state=treinoDescanso",

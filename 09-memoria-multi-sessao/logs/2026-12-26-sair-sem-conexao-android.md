@@ -10,3 +10,4 @@ resumo: Sem conexão, o perfil do Android abre com o que está guardado e sempre
 - **DIV-2210:** com a família guardada, o app abre no Início mesmo sem conexão, com a mesma regra do iPhone.
 - **DIV-2212:** a saída da conta também apaga o rascunho de "Nova receita" e o que as telas da alimentação guardam em memória (achado 3 da revisão do PR 803). O iPhone tem o mesmo defeito e segue aberto.
 - **O que falta:** capturas, suítes, os registros de validação do RF-IDF-AUTH-006 e do RF-IDF-AUTH-008 e a prova no aparelho.
+- **DEC-2211 cumprida (2026-12-27):** o som (PR 836) e os padrões de treino (PR 540) entraram, as 12 capturas de Preferências ficaram entre 97,0% e 98,5%, e a exceção saiu do `config.json` do módulo 01.

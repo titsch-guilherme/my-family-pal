@@ -2,6 +2,7 @@
 // assessments come from QRY-ListBodyAssessments, goals and entries carry UTC instants that the screens show in local
 // time, every command body follows its JSON Schema (contract test, code review of PR 68), and every health call
 // carries the device's time zone in `X-Time-Zone` (DEC-120).
+import { HttpError } from '@mfp/web-networking';
 import { describe, expect, it } from 'vitest';
 import { createHttpHealthGateway } from '../src/adapters/outbound/http-health-gateway.ts';
 import { deviceTimeZone, localToday } from '../src/adapters/outbound/local-date.ts';
@@ -117,6 +118,46 @@ describe('HTTP health gateway follows the health contract', () => {
     await createHttpHealthGateway(http).recordBodyAssessment(body);
     expect((calls.at(-1)?.body as { estimateInputs: unknown }).estimateInputs).toEqual({ sex: 'female', birthDate: '1990-01-31' });
     expect(contractErrors('RecordBodyAssessment', { familyId: 'f-1', ...body, estimateInputs: { sex: 'male', ageYears: 35.5 } })).not.toBeNull();
+  });
+
+  it.each([
+    ['CreateGoal', (g) => g.createGoal({ memberId: 'm-1', type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: 'Chegar a 78 kg', initialValue: 86, targetValue: 78 })],
+    ['RecordProgress', (g) => g.recordProgress({ memberId: 'm-1', measureId: 'body-weight', unit: 'kg', value: 81, date: '2026-12-08' })],
+    ['RecordBodyAssessment', (g) => g.recordBodyAssessment({ memberId: 'm-1', assessmentId: 'a-1', protocolId: null, date: '2026-12-08', measures: [{ measureId: 'circumference-waist', value: 90 }] })],
+  ] as ReadonlyArray<readonly [string, (g: ReturnType<typeof createHttpHealthGateway>) => Promise<unknown>]>)('%s sent again after a lost answer keeps its key (DIV-2084)', async (name, create) => {
+    const { http } = recordingHttp(everyAnswer);
+    const keys: Array<string | undefined> = [];
+    const gateway = createHttpHealthGateway({
+      request: async (request) => {
+        const answer = await http.request<never>(request);
+        if (request.path.endsWith(`/${name}`) && keys.push(request.idempotencyKey) === 1) throw new Error('no answer');
+        return answer;
+      },
+    });
+    await expect(create(gateway)).rejects.toThrow('no answer');
+    await create(gateway);
+    await create(gateway);
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).not.toBe(keys[0]);
+  });
+
+  it.each([
+    ['DeleteGoal', 'goal-not-found', (g) => g.deleteGoal('g-9')],
+    ['DeleteProgressEntry', 'entry-not-found', (g) => g.deleteProgressEntry('e-2')],
+    ['DeleteBodyAssessment', 'assessment-not-found', (g) => g.deleteBodyAssessment('a-1')],
+  ] as ReadonlyArray<readonly [string, string, (g: ReturnType<typeof createHttpHealthGateway>) => Promise<unknown>]>)('%s of what the service no longer has is done; another refusal is not (DIV-2180)', async (name, notFound, erase) => {
+    const { http } = recordingHttp(everyAnswer);
+    let code = notFound;
+    const gateway = createHttpHealthGateway({
+      request: async (request) => {
+        if (request.path.endsWith(`/${name}`)) throw new HttpError({ kind: 'http', correlationId: 'c', status: 404, problem: { type: 'about:blank', title: 'x', status: 404, code } });
+        return http.request<never>(request);
+      },
+    });
+    await expect(erase(gateway)).resolves.toBeUndefined();
+    code = 'family-not-found';
+    await expect(erase(gateway)).rejects.toThrow();
   });
 
   it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-120)', async () => {

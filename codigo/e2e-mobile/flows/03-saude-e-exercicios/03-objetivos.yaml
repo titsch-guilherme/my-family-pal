@@ -216,7 +216,10 @@ onFlowComplete:
     while:
       visible: "Salvar registro"
     commands:
-      - tapOn: "Salvar registro"
+      # A folha pode fechar entre a condição e o toque; o registro salvo é conferido adiante.
+      - tapOn:
+          text: "Salvar registro"
+          optional: true
       - waitForAnimationToEnd
 - tapOn: "Voltar"
 - extendedWaitUntil:
@@ -274,7 +277,10 @@ onFlowComplete:
           while:
             visible: "Salvar registro"
           commands:
-            - tapOn: "Salvar registro"
+            # A folha pode fechar entre a condição e o toque; o registro salvo é conferido adiante.
+            - tapOn:
+                text: "Salvar registro"
+                optional: true
             - waitForAnimationToEnd
       - extendedWaitUntil:
           visible: "Você chegou a 78 kg!"
