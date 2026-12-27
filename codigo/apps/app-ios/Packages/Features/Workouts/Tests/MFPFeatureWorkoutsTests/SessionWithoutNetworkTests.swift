@@ -282,6 +282,60 @@ import Testing
         #expect(flow.session?.doneSets == 2)
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C04 Descartar não vale enquanto o treino é salvo (DIV-2106)")
+    func noDiscardWhileSaving() async throws {
+        let w = await World()
+        let (model, flow, _) = try await opened(w)
+        model.logCurrentSet()
+        model.finish()
+        let summary = SummaryModel(useCases: w.uc, flow: flow)
+        #expect(summary.canDiscard)
+        summary.dialog = .discard
+        await w.gateway.holdFinish()
+        let saving = Task { await summary.save() }
+        #expect(await eventually { summary.busy })
+        #expect(summary.dialog == nil, "a confirmação sai da tela")
+        #expect(!summary.canDiscard)
+        #expect(await summary.discard() == false)
+        #expect(flow.session != nil, "o resumo continua aberto")
+        await w.gateway.releaseFinish()
+        #expect(await saving.value)
+        #expect(await w.gateway.finished.count == 1)
+        #expect(await summary.discard() == false)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C04 Descartar volta a valer quando salvar falha, e não vale para o treino salvo no aparelho (DIV-2106)")
+    func discardAfterSaving() async throws {
+        let w = await World()
+        let (model, flow, _) = try await opened(w)
+        model.logCurrentSet()
+        model.finish()
+        await w.gateway.refuseFinish(WorkoutsError(.validation, "invalid"))
+        let refused = SummaryModel(useCases: w.uc, flow: flow)
+        #expect(await refused.save() == false)
+        #expect(refused.canDiscard)
+        await w.gateway.refuseFinish(nil)
+        await w.gateway.setOffline(true)
+        let offline = SummaryModel(useCases: w.uc, flow: flow)
+        _ = await offline.save()
+        #expect(offline.savedOffline)
+        #expect(await offline.discard() == false)
+        #expect(await w.store.pendingUploads().count == 1, "o treino salvo continua no aparelho")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C04 Descartar duas vezes sai da tela uma vez só")
+    func discardsOnce() async throws {
+        let w = await World()
+        let (model, flow, _) = try await opened(w)
+        model.logCurrentSet()
+        model.finish()
+        let summary = SummaryModel(useCases: w.uc, flow: flow)
+        #expect(await summary.discard())
+        #expect(await summary.discard() == false)
+        #expect(await w.gateway.finished.isEmpty)
+        #expect(await w.store.open().isEmpty)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C01 Salvar logo depois da última série fecha o treino")
     func saveRightAfterLogging() async throws {
         let w = await World()

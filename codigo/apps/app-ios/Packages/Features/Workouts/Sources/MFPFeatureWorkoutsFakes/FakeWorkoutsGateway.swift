@@ -48,6 +48,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
     private var heldHistory: [CheckedContinuation<Void, Never>]?
+    private var heldFinish: [CheckedContinuation<Void, Never>]?
     var nextId = 1
 
     public init(viewer: String = FakeWorkoutsGateway.guilherme, seed: Seed = .prototype) {
@@ -167,6 +168,14 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func releaseHistory() {
         let waiting = heldHistory ?? []
         heldHistory = nil
+        waiting.forEach { $0.resume() }
+    }
+
+    /// Segura o FinishWorkoutSession, como uma rede lenta, até `releaseFinish`.
+    public func holdFinish() { heldFinish = [] }
+    public func releaseFinish() {
+        let waiting = heldFinish ?? []
+        heldFinish = nil
         waiting.forEach { $0.resume() }
     }
 
@@ -350,6 +359,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var finishOptions: [String: SaveOptions] = [:]
 
     public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {
+        if heldFinish != nil { await withCheckedContinuation { heldFinish?.append($0) } }
         try check()
         if let finishRefusal { throw finishRefusal }
         guard !finished.contains(where: { $0.id == s.id }) else { return SessionFinish() } // idempotente por sessão
