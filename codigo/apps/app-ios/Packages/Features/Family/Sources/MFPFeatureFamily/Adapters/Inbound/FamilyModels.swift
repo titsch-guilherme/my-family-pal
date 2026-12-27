@@ -607,9 +607,11 @@ public final class MemberModel: FamilyActionModel {
     public func reauthenticate() async {
         needsReauth = false
         actionError = nil
-        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        // FL-IDF-AUTH-05 E1: refused, or with another account. Closing the browser changes nothing (A3); without network it
+        // is the connection that failed.
         let outcome = await session.reauthenticate()
-        if outcome == .failed || outcome == .restricted { actionError = .reauthenticationRefused }
+        if outcome == .refused { actionError = .reauthenticationRefused }
+        if outcome == .failed { actionError = FamilyError(.network) }
     }
 
     private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter, family: familyName) }

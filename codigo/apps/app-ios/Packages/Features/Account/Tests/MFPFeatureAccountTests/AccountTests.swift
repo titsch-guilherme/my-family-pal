@@ -278,14 +278,19 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         func signOut() async {}
     }
 
-    @Test("[RF-IDF-AUTH-010] C08 Google recusado ou de outra conta mostra que a conta não foi excluída; fechar o navegador não muda nada",
-          arguments: [(SignInOutcome.failed, true), (.restricted, true), (.cancelled, false), (.success, false)])
-    func reauthenticationOutcome(outcome: SignInOutcome, warned: Bool) async {
-        let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway()), session: Reauthentication(outcome: outcome))
+    @Test("[RF-IDF-AUTH-010] C08 Google recusado ou de outra conta mostra que a conta não foi excluída; sem rede, o texto de conexão; fechar o navegador não muda nada",
+          arguments: [(SignInOutcome.refused, true, false), (.failed, false, true), (.cancelled, false, false), (.success, false, false)])
+    func reauthenticationOutcome(outcome: SignInOutcome, refused: Bool, failed: Bool) async throws {
+        let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: noFamily)), session: Reauthentication(outcome: outcome))
+        await model.refresh()
         await model.reauthenticate()
-        #expect(model.reauthRefused == warned)
-        #expect(!model.error)
-        #expect(A.profileReauthRefused == "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.")
+        #expect(model.reauthRefused == refused)
+        #expect(model.error == failed)
+        let screen = try ProfileView(model: model, navigator: NoNavigator()).inspect()
+        let refusal = "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil."
+        #expect(((try? screen.find(text: refusal)) != nil) == refused)
+        #expect(((try? screen.find(text: A.profileError)) != nil) == failed)
+        #expect((try? screen.find(button: "Excluir conta")) != nil)
     }
 
     @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")
