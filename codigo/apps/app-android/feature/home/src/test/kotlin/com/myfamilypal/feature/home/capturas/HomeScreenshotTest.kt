@@ -4,9 +4,12 @@ import android.provider.Settings
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.testing.FakeSessionProvider
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -26,6 +29,7 @@ import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
+import com.myfamilypal.core.designsystem.components.MfpSessionBar
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.HomeShortcuts
 import com.myfamilypal.core.navigation.MemberPreferencesStore
@@ -82,6 +86,8 @@ class Caso(
     val atalhos: List<ShortcutOption> = emptyList(),
     /** Whoever is using the app, when it is not Guilherme. */
     val pessoa: HomeContext? = null,
+    /** What the app shows between the Home and the navigation. */
+    val cartao: (@Composable () -> Unit)? = null,
     /** What the member does before the capture. */
     val agir: Passos.() -> Unit = {},
 ) {
@@ -160,7 +166,13 @@ class HomeScreenshotTest(private val v: Variante) {
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                         val ui by vm.uiState.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { vm.open(HomeLaunched()) }
-                        HomeScreen(ui, v.caso.atalhos, HomeActions(dismissNotice = vm::dismissNotice, dismissGuide = vm::dismissGuide, offlineAction = { offline++ }), offlineMessage = offline)
+                        // As in MfpApp: on a screen with no dock, the card takes its place at the end of the content.
+                        Column {
+                            Box(Modifier.weight(1f)) {
+                                HomeScreen(ui, v.caso.atalhos, HomeActions(dismissNotice = vm::dismissNotice, dismissGuide = vm::dismissGuide, offlineAction = { offline++ }), offlineMessage = offline)
+                            }
+                            v.caso.cartao?.invoke()
+                        }
                     }
                 }
             }
@@ -198,6 +210,11 @@ class HomeScreenshotTest(private val v: Variante) {
 
         private fun atalhos(escolhidos: List<String>?, maxBar: Int = 5) = HomeShortcuts.resolve(escolhidos, MfpDestination.defaultOrder, maxBar)
 
+        /** The workout in progress as the prototype draws it. In the app the card comes from `feature:workouts`, which this module does not see. */
+        private val cartaoDoTreino: @Composable () -> Unit = {
+            MfpSessionBar("Puxar 1", "12:04", "Exercício 3 de 7", "Continuar", "Treino em andamento", onClick = {})
+        }
+
         private val PAINEL = (1..12).map { "RF-INI-PAINEL-%03d".format(it) }
 
         val casos = listOf(
@@ -206,7 +223,7 @@ class HomeScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-INI-PASSOS-004"), "painel-guia-alimentacao", "guiaAlimentacao", agir = { tocar("Alimentação", HomeTags.STEPS) }),
             Caso(listOf("RF-INI-PASSOS-004"), "painel-guia-saude", "guiaSaude", agir = { tocar("Saúde", HomeTags.STEPS) }),
             Caso(listOf("RF-INI-PAINEL-011"), "painel-acima-da-meta", "acimaDaMeta"),
-            Caso(listOf("RF-INI-PAINEL-004"), "painel-treino-em-andamento", "treinoEmAndamento"),
+            Caso(listOf("RF-INI-PAINEL-004"), "painel-treino-em-andamento", "treinoEmAndamento", cartao = cartaoDoTreino),
             Caso(listOf("RF-INI-PAINEL-007", "RF-INI-PAINEL-008", "RF-INI-PAINEL-009"), "painel-feito", "feito", todos),
             Caso(listOf("RF-INI-PAINEL-008"), "painel-sequencia-zerada", "sequenciaZerada"),
             Caso(listOf("RF-INI-RESUMO-007"), "painel-erro-saude", "erroSaude", listOf(Tamanho.compact, Tamanho.expanded)),
