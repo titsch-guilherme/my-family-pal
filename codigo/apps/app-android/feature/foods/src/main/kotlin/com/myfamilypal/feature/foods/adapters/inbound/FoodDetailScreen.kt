@@ -215,7 +215,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
                 val res = LocalContext.current.resources
                 f.measures.forEach { m ->
                     MfpListItem(
-                        title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)),
+                        title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(res, m)),
                         meta = FoodsFormat.amount(res, m.baseAmount, f.liquid),
                         selected = c.canEdit && c.selectedId == m.measureId,
                         onClick = if (c.canEdit) ({ onChoose(m.measureId) }) else null,
@@ -296,7 +296,7 @@ internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
     val values = FoodRules.scale(food.per100, base)
     // "100 g" is a choice of the detail, not a measure of the food: it has no id and is said only once.
     val line = if (measure != null && measure.measureId.isNotEmpty()) {
-        stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(measure)), FoodsFormat.amount(res, base, food.liquid))
+        stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(res, measure)), FoodsFormat.amount(res, base, food.liquid))
     } else {
         FoodsFormat.basis(food.liquid)
     }
