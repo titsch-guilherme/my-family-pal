@@ -1679,8 +1679,7 @@
       "cenario": "C03",
       "titulo": "Busca no idioma do app",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "64-busca-de-exercicio-em-ingles"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",

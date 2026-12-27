@@ -48,12 +48,11 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Adicionar treino"
 - runFlow:
-    file: ../../subflows/plano-criar-treino.yaml
+    file: ../../subflows/plano-criar-treino-livre.yaml
     env:
       BUSCA: "flexão de br"
       EXERCICIO: "Flexão de braços"
       NOME: "Livre da Ana"
-      LIVRE: "sim"
 - scrollUntilVisible:
     element: "Objetivos"
     direction: UP

@@ -168,6 +168,11 @@ onFlowComplete:
     while:
       visible: "Criar plano de treino"
     commands:
+      # O aviso "Treino em andamento" empurra a lista: o segundo treino fica abaixo da dobra.
+      - scrollUntilVisible:
+          element: "1 exercício · .*"
+          direction: DOWN
+          centerElement: true
       - tapOn: "1 exercício · .*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
