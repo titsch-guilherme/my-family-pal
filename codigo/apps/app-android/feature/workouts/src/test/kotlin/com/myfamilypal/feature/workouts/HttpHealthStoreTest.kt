@@ -8,7 +8,10 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.testing.ContractSchemas
+import com.myfamilypal.core.testing.EN_US
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.core.testing.PT_BR
+import com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource
 import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
 import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
 import com.myfamilypal.feature.workouts.domain.CopyScope
@@ -19,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.PlanPlacement
 import com.myfamilypal.feature.workouts.domain.PlanSlot
@@ -58,6 +62,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import java.io.IOException
 import java.time.Clock
+import java.util.Locale
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -181,6 +186,27 @@ class HttpHealthStoreTest {
         assertValid("UpdateCustomExercise")
         e.deleteCustom("agg-1").ok()
         assertValid("DeleteCustomExercise")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C03 Busca no idioma do app depois de trocar o idioma com o app aberto (DIV-2295)`() = runTest {
+        val kept = HttpHealthStore(ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" })), clock, baseCatalog = ExerciseCatalogSource::load)
+        suspend fun row() = kept.exercises.catalog().ok().let { c ->
+            assertEquals(c.exercises.first { it.id == "barbell-bent-over-row" }, kept.exercises.get("barbell-bent-over-row").ok(), "the detail follows the list")
+            c.exercises.first { it.id == "barbell-bent-over-row" }.name to c.vocabulary.muscles[Muscles.BACK]
+        }
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(PT_BR)
+            val portuguese = row()
+            Locale.setDefault(EN_US)
+            assertEquals("Barbell bent-over row" to "Back", row())
+            Locale.setDefault(PT_BR)
+            assertEquals(portuguese, row(), "and back")
+            assertTrue(portuguese.first.startsWith("Remada"), portuguese.first)
+        } finally {
+            Locale.setDefault(before)
+        }
     }
 
     @Test

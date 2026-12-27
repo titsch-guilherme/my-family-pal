@@ -63,6 +63,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -82,12 +83,15 @@ class HttpHealthStore(
     private val api: ApiClient,
     private val clock: Clock,
     private val versions: ReadYourWrites = ReadYourWrites(),
-    private val baseCatalog: () -> ExerciseCatalog,
+    private val baseCatalog: (locale: String) -> ExerciseCatalog,
 ) {
-    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, { ExerciseCatalogSource.load() })
+    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, ExerciseCatalogSource::load)
 
     private val mutex = Mutex()
-    private val base: ExerciseCatalog by lazy(baseCatalog)
+    private val bases = ConcurrentHashMap<String, ExerciseCatalog>()
+
+    /** The base catalog in the language of the app now: the person can change it with the app open (DIV-2295). */
+    private val base: ExerciseCatalog get() = locale.let { bases.getOrPut(it) { baseCatalog(it) } }
     @Volatile private var kept = Kept()
 
     /**
