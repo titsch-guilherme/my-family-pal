@@ -5719,6 +5719,34 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da tela aprovada",
+          "divergencias": [
+            "DIV-2223"
+          ],
+          "hash": "9fde304d69fc3f09",
+          "hash_anterior": "45f9c199057ac56a",
+          "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-2223"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da tela aprovada",
+          "divergencias": [
+            "DIV-2223"
+          ],
+          "hash": "58f39eb419deba86",
+          "hash_anterior": "d183ca64bcadfd5a",
+          "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-2223"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: destino de texto já aprovado",
           "divergencias": [
             "DIV-2194",
@@ -5734,7 +5762,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a47ff5adf6128586"
+      "hash": "58f39eb419deba86"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
