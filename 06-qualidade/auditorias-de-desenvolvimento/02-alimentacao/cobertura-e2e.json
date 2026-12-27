@@ -1786,7 +1786,8 @@
       "cenario": "C03",
       "titulo": "Porção personalizada sem nome",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",

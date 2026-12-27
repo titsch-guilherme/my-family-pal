@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-RECEITA-013][RF-ALI-ALIMENTO-022] 32 ingrediente pelo código de barras"
+name: "[RF-ALI-RECEITA-013][RF-ALI-ALIMENTO-022][RF-ALI-ALIMENTO-016] 32 ingrediente pelo código de barras"
 tags:
   - 02-alimentacao
   - and
@@ -13,6 +13,7 @@ onFlowComplete:
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-ALI-ALIMENTO-022 · C02 Código digitado; C03 Código não encontrado; C04 Desistir do código
 #   RF-ALI-RECEITA-013 · C02 Código digitado; C03 Código não encontrado; C05 Desistir do código
+#   RF-ALI-ALIMENTO-016 · C03 Porção personalizada sem nome
 # Os códigos começam com 2, a faixa das etiquetas das lojas: nenhum catálogo os tem. A leitura pela câmera (C01) fica com
 # os testes da JVM.
 

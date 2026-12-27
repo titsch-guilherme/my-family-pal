@@ -49,3 +49,5 @@ name: "cadastrar pelo rótulo o produto que o código não achou"
     visible: "Quanto\\?(, .+)?"
     timeout: 30000
 - assertVisible: ${NOME}
+# A porção foi informada sem nome: o alimento é salvo com a quantidade dela.
+- assertVisible: "Medida: porção.*|porção.*50 g.*"
