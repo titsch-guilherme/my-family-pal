@@ -9,3 +9,7 @@ Resposta dele (12:20 UTC): o texto copiado da página, com 8 itens marcados e 28
 > Todas as demais aprovadas
 
 O conteúdo está em `08-governanca/atas-e-decisoes/revisoes/2026-12-27-decisoes-pendentes/respostas.json`.
+
+Às 12:50 UTC, à pergunta se os 28 itens sem resposta ficavam aprovados na opção recomendada:
+
+> sim resolva elas, e considere todas as infos como aprovadas

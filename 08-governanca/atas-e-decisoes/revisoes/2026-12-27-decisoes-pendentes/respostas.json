@@ -83,5 +83,10 @@
   "PQ-1520",
   "PQ-1531",
   "PQ-349"
- ]
+ ],
+ "confirmacao": {
+  "em": "2026-12-27T12:50:08Z",
+  "pergunta": "os 28 itens da lista \"sem resposta\" ficam aprovados na opção recomendada, como os demais, ou continuam pendentes para você?",
+  "resposta": "sim resolva elas, e considere todas as infos como aprovadas"
+ }
 }
