@@ -64,6 +64,8 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
     private val _form = MutableStateFlow(AssessmentForm())
     val form: StateFlow<AssessmentForm> = _form.asStateFlow()
 
+    override val asked: String? get() = memberParam
+
     fun start(memberId: String?) {
         if (started) return
         started = true
@@ -225,8 +227,10 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
                 val saved = if (partial) useCases.updateHealthProfile(UpdateHealthProfileCommand(m.id, sex = sex, birthDate = birthDate)) else null
                 if (saved is MfpResult.Failure) saved else useCases.recordAssessment(command)
             },
-            // The assessment and its entries reach the read side apart: wait for both.
-            settled = { snapshot, id -> snapshot.assessment(id) != null && snapshot.entries.any { it.assessmentId == id } },
+            // The assessment and each of its entries reach the read side apart: wait for all of them, and the estimate (DIV-237).
+            settled = { snapshot, id ->
+                snapshot.assessment(id) != null && snapshot.assessmentMeasures(id).size >= values.size && (!complete || snapshot.assessmentEstimate(id) != null)
+            },
             onSuccess = { id -> _form.update { it.copy(step = AssessmentStep.Result, resultId = id) } },
         )
     }

@@ -7,6 +7,7 @@ import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.RecordKind
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Strength
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.Workouts
 import java.time.Duration
@@ -48,7 +49,13 @@ data class SessionExercise(
     val setsChanged: Boolean = false,
     /** Rest changed for the next sets of the session (RF-SAU-EXECUCAO-004): a change the workout can take. */
     val restChanged: Boolean = false,
+    /** The exercise ([place]) this one took over with sets already done, which stays before it (RN-SAU-EXECUCAO-006). */
+    val placeId: String? = null,
+    /** The exercise of the workout this one replaces today (`replacesExerciseId` of the service, DIV-166); null for one not swapped. */
+    val swappedFromId: String? = null,
 ) {
+    /** The place in the workout: shared by an exercise swapped with sets done and the one that took over. */
+    val place: String get() = placeId ?: item.id
     val doneSets: Int get() = sets.count { it.done }
     val pendingSet: Int? get() = sets.indexOfFirst { !it.done }.takeIf { it >= 0 && !skipped }
     val finished: Boolean get() = skipped || sets.all { it.done }
@@ -57,7 +64,12 @@ data class SessionExercise(
     /** The set "Remover série" takes: the last one still to do, never the only one of the exercise. */
     val removableSet: Int? get() = sets.indexOfLast { !it.done }.takeIf { it >= 0 && sets.size > 1 }
     /** Measured by its seconds, not by repetitions. */
-    val timed: Boolean get() = item.logType == LogType.Duration || item.logType == LogType.DistanceDuration
+    val timed: Boolean get() = item.timer != null
+    /**
+     * What was done tells a time from repetitions: a set logged before the exercise was counted by time keeps its
+     * repetitions (RN-SAU-TREINO-006). Only an empty set follows the exercise.
+     */
+    fun isTime(set: SessionSet): Boolean = set.reps == null && (set.durationSeconds != null || timed)
     val weighted: Boolean get() = item.logType == LogType.WeightReps
     val repsOnly: Boolean get() = item.logType == LogType.Reps
     val pairFactor: Int get() = if (item.equipment == Equipment.DUMBBELL_PAIR) 2 else 1
@@ -111,6 +123,8 @@ data class WorkoutSession(
     val current: Int = 0,
     val rest: RestState? = null,
     val restDone: RestState? = null,
+    /** The clock of a set done by time, while it counts (RN-SAU-EXECUCAO-017): one at a time. */
+    val timer: SetTimer? = null,
     val note: String? = null,
     /** Who the session is of, as the family had them when it started; null in a draft of an older build. */
     val member: SessionMember? = null,
@@ -207,7 +221,7 @@ object SessionRules {
         val last = ordered.firstOrNull()
         return SessionExercise(
             item = item,
-            sets = item.sets.mapIndexed { i, t -> suggested(t, last?.sets?.let { it.getOrNull(i) ?: it.lastOrNull() }, item.logType) },
+            sets = item.sets.mapIndexed { i, t -> suggested(t, last?.sets?.let { it.getOrNull(i) ?: it.lastOrNull() }, item) },
             origin = origin,
             swappedFrom = swappedFrom,
             // "Nota da última vez" is the last session's (RN-SAU-EXECUCAO-009): an older note is not brought back.
@@ -216,11 +230,10 @@ object SessionRules {
         )
     }
 
-    private fun suggested(target: SetTarget, last: LoggedSet?, logType: LogType) = SessionSet(
-        reps = target.reps ?: last?.reps,
-        loadKg = if (logType == LogType.WeightReps) target.loadKg ?: last?.loadKg else null,
-        durationSeconds = target.durationSeconds ?: last?.durationSeconds,
-    )
+    /** One measure only: what was logged while the exercise was measured the other way does not come along. */
+    private fun suggested(target: SetTarget, last: LoggedSet?, item: WorkoutExercise) =
+        if (item.timer != null) SessionSet(durationSeconds = target.durationSeconds ?: last?.durationSeconds)
+        else SessionSet(reps = target.reps ?: last?.reps, loadKg = if (item.logType == LogType.WeightReps) target.loadKg ?: last?.loadKg else null)
 
     /** Values typed in the row before logging (RN-SAU-EXECUCAO-002 "Ajustar antes de registrar"). */
     fun edit(s: WorkoutSession, exercise: Int, set: Int, reps: Int?, loadKg: Double?, now: Instant): WorkoutSession =
@@ -228,16 +241,21 @@ object SessionRules {
 
     /** What was typed: the one number of an exercise by time is its seconds. */
     private fun values(e: SessionExercise, set: SessionSet, count: Int?, loadKg: Double?): SessionSet =
-        if (e.timed) set.copy(durationSeconds = count ?: set.durationSeconds) else set.copy(reps = count, loadKg = loadKg)
+        if (e.isTime(set)) set.copy(durationSeconds = count ?: set.durationSeconds) else set.copy(reps = count, loadKg = loadKg)
 
     /**
      * Logs a set with the values shown (button, keyboard send or the row check, RN-SAU-EXECUCAO-002) and starts the rest
      * (RN-SAU-EXECUCAO-005): the exercise's, or, in a superset, only after the last exercise of the group, with the sum
      * of the group's rests. The session then moves to the next set to do. Logging resumes a paused workout
-     * (RN-SAU-EXECUCAO-014).
+     * (RN-SAU-EXECUCAO-014). [at]: when the set ended, for a countdown that got to zero with the app closed; the rest
+     * counts from there.
      */
-    fun log(s: WorkoutSession, exercise: Int, set: Int, now: Instant, previous: List<ExerciseSession>? = s.exercises[exercise].last?.let(::listOf).orEmpty()): WorkoutSession {
-        val logged = updateSet(SessionPause.resume(s, now), exercise, set, now) { it.copy(done = true, completedAt = it.completedAt ?: now) }
+    fun log(
+        s: WorkoutSession, exercise: Int, set: Int, now: Instant,
+        previous: List<ExerciseSession>? = s.exercises[exercise].last?.let(::listOf).orEmpty(),
+        at: Instant = now,
+    ): WorkoutSession {
+        val logged = updateSet(SessionPause.resume(s, now), exercise, set, now) { it.copy(done = true, completedAt = it.completedAt ?: at) }.withoutTimer(exercise, set)
         val withRecords = markRecords(logged, exercise, previous, now)
         val block = blockOf(withRecords, exercise)
         val inSuperset = block.size > 1
@@ -247,12 +265,13 @@ object SessionRules {
         val rest = when {
             next == null -> null
             inSuperset && !lastOfBlock -> null
-            inSuperset -> block.sumOf { withRecords.exercises[it].item.restSeconds }
+            inSuperset -> supersetRest(withRecords, block)
             else -> withRecords.exercises[exercise].item.restSeconds
         }
         return withRecords.copy(
-            current = next?.first ?: withRecords.current,
-            rest = rest?.takeIf { it > 0 }?.let { RestState(it, now.plusSeconds(it.toLong()), next!!.first, next.second, from = exercise) },
+            // A countdown that ends while another exercise is on screen leaves the person where they are.
+            current = if (s.current == exercise) next?.first ?: withRecords.current else withRecords.current,
+            rest = rest?.takeIf { it > 0 }?.let { RestState(it, at.plusSeconds(it.toLong()), next!!.first, next.second, from = exercise) },
             restDone = null,
         )
     }
@@ -290,29 +309,39 @@ object SessionRules {
     fun withWorkoutSupersets(s: WorkoutSession, workout: List<WorkoutExercise>): WorkoutSession {
         if (s.regrouped) return s
         val now = workout.associateBy { it.id }
-        val copied = s.exercises.filter { it.origin != SessionOrigin.Added }
-        if (copied.map { it.item.id }.toSet() != now.keys || copied.size != workout.size) return s
-        val groups = s.exercises.map { e -> if (e.origin == SessionOrigin.Added) null else now.getValue(e.item.id).supersetGroup }
+        val copied = s.exercises.filter { it.origin != SessionOrigin.Added }.map { it.place }.distinct()
+        if (copied.toSet() != now.keys || copied.size != workout.size) return s
+        val groups = s.exercises.map { e -> if (e.origin == SessionOrigin.Added) null else now.getValue(e.place).supersetGroup }
         val next = runs(groups)
         if (next == s.exercises.map { it.item.supersetGroup }) return s
         return s.copy(exercises = s.exercises.mapIndexed { i, e -> e.copy(item = e.item.copy(supersetGroup = next[i])) })
     }
 
+    /** Logs the set whose clock ran, with the time it held; [at] is when it ended (RN-SAU-EXECUCAO-017). */
+    fun logTimer(s: WorkoutSession, seconds: Int, now: Instant, previous: List<ExerciseSession>?, at: Instant = now): WorkoutSession {
+        val timer = s.timer ?: return s
+        return log(edit(s, timer.exercise, timer.set, seconds, null, now), timer.exercise, timer.set, now, previous, at)
+    }
+
+    /** The clock goes with what it was counting: a set logged or removed, or an exercise swapped or skipped. */
+    private fun WorkoutSession.withoutTimer(exercise: Int, set: Int? = null): WorkoutSession =
+        if (timer?.exercise == exercise && (set == null || timer.set == set)) copy(timer = null) else this
+
     /** "Adicionar série": a new set with the values of the last one (RN-SAU-EXECUCAO-003). */
-    fun addSet(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->
+    fun addSet(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession = if (replaced(s.exercises, exercise)) s else updateExercise(s, exercise, now) { e ->
         val base = e.sets.lastOrNull() ?: SessionSet(reps = 12)
         e.copy(sets = e.sets + base.copy(done = false, record = false, completedAt = null), setsChanged = true)
     }
 
     /** Removes a set not done yet (RN-SAU-EXECUCAO-003); a logged one stays. */
-    fun removeSet(s: WorkoutSession, exercise: Int, set: Int, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->
+    fun removeSet(s: WorkoutSession, exercise: Int, set: Int, now: Instant): WorkoutSession = updateExercise(s.withoutTimer(exercise, set), exercise, now) { e ->
         if (e.sets.getOrNull(set)?.done != false) e else e.copy(sets = e.sets.filterIndexed { i, _ -> i != set }, setsChanged = true)
     }.restToPending(exercise)
 
-    /** "Desfazer" of a removed set: it comes back to its exercise ([itemId]), without touching what was logged since. */
+    /** "Desfazer" of a removed set: it comes back to its exercise ([itemId]), without touching what was logged since; not to one replaced meanwhile. */
     fun restoreSet(s: WorkoutSession, itemId: String, set: SessionSet, setsChanged: Boolean, now: Instant): WorkoutSession {
         val exercise = s.exercises.indexOfFirst { it.item.id == itemId }
-        return if (exercise < 0) s else updateExercise(s, exercise, now) { it.copy(sets = it.sets + set, setsChanged = setsChanged) }.restToPending(exercise)
+        return if (exercise < 0 || replaced(s.exercises, exercise)) s else updateExercise(s, exercise, now) { it.copy(sets = it.sets + set, setsChanged = setsChanged) }.restToPending(exercise)
     }
 
     /** The rest announces the set to do next: with a set removed or brought back, it may be another, or none. */
@@ -337,28 +366,111 @@ object SessionRules {
     fun goTo(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession =
         if (exercise !in s.exercises.indices) s else s.copy(current = exercise, lastActivityAt = now)
 
-    /** "Trocar só hoje": the workout does not change (RN-SAU-EXECUCAO-006), and the sets already logged stay. */
-    fun swap(s: WorkoutSession, exercise: Int, replacement: WorkoutExercise, history: List<ExerciseSession>, now: Instant): WorkoutSession {
+    /**
+     * "Trocar só hoje": the workout does not change (RN-SAU-EXECUCAO-006). The sets already logged are of the exercise
+     * before, with its history and records: it stays with them, as done, and the new one ([newId]) enters right after
+     * with the ones missing (DEC-2070). With none logged, the new one just takes the place; and swapped back to the one
+     * before it, still with nothing logged, the two are one again.
+     */
+    fun swap(s: WorkoutSession, exercise: Int, replacement: WorkoutExercise, newId: String, history: List<ExerciseSession>, now: Instant): WorkoutSession {
+        if (replaced(s.exercises, exercise)) return s
         val old = s.exercises[exercise]
-        val fresh = snapshot(replacement, history, if (old.origin == SessionOrigin.Added) SessionOrigin.Added else SessionOrigin.Swapped, if (old.origin == SessionOrigin.Added) null else old.swappedFrom ?: old.item.name)
-        val swapped = fresh.copy(
-            sets = old.sets.mapIndexed { i, set -> if (set.done) set else (fresh.sets.getOrNull(i) ?: fresh.sets.lastOrNull() ?: SessionSet(reps = set.reps)) },
-            setsChanged = old.setsChanged, restChanged = old.restChanged,
+        val before = s.exercises.take(exercise).indexOfLast { it.place == old.place }
+        if (old.doneSets == 0 && before >= 0 && s.exercises[before].item.exerciseId == replacement.exerciseId) return swapBack(s, before, exercise, history, now)
+        // Back to the exercise the workout has in this place: nothing is swapped any more.
+        val workoutId = if (old.origin == SessionOrigin.Added) null else (old.swappedFromId ?: old.item.exerciseId).takeIf { it != replacement.exerciseId }
+        val origin = if (old.origin == SessionOrigin.Added) SessionOrigin.Added else if (workoutId == null) SessionOrigin.Planned else SessionOrigin.Swapped
+        val fresh = snapshot(replacement, history, origin, if (workoutId == null) null else old.swappedFrom ?: old.item.name)
+        fun start(i: Int) = fresh.sets.getOrNull(i) ?: fresh.sets.lastOrNull() ?: SessionSet()
+        val new = fresh.copy(
+            setsChanged = old.setsChanged, restChanged = old.restChanged, placeId = old.placeId, swappedFromId = workoutId,
         )
-        val list = s.exercises.toMutableList().also { it[exercise] = swapped }
-        return s.copy(exercises = list, lastActivityAt = now)
+        // With a stopwatch the exercise is one set.
+        fun count(sets: Int) = if (old.timed != fresh.timed && fresh.item.timer == TimerMode.Stopwatch) 1 else sets
+        val running = s.withoutTimer(exercise)
+        if (old.doneSets == 0) {
+            val sets = List(count(old.sets.size)) { i -> if (old.timed == fresh.timed) start(i) else usual(fresh, start(i), i) }
+            return running.copy(exercises = s.exercises.toMutableList().also { it[exercise] = new.copy(sets = sets) }, lastActivityAt = now).restToPending(exercise)
+        }
+        // Every set done: the new one still has one to do, or there would be nothing to log in it.
+        val missing = count((old.sets.size - old.doneSets).coerceAtLeast(1))
+        val at = exercise + 1
+        val list = s.exercises.toMutableList()
+        list[exercise] = old.copy(sets = old.sets.filter { it.done }, skipped = false)
+        // Its one set after every other done is not a change of the sets: swapped back, it does not come along.
+        val changed = old.setsChanged && old.doneSets < old.sets.size
+        list.add(at, new.copy(item = fresh.item.copy(id = newId), sets = List(missing) { i -> usual(fresh, start(i), i) }, placeId = old.place, setsChanged = changed))
+        // The rest goes on: what comes after it is now the first set of the new exercise.
+        fun pointed(r: RestState?) = if (r?.exerciseIndex == exercise) r.copy(exerciseIndex = at, setIndex = 0, from = if (r.from >= at) r.from + 1 else r.from) else r?.after(at)
+        return running.copy(exercises = list, current = at, rest = pointed(s.rest), restDone = pointed(s.restDone), timer = running.timer?.after(at), lastActivityAt = now)
+    }
+
+    /** The exercise [before], with its sets done, takes back the ones still to do from [new], which leaves the session. */
+    private fun swapBack(s: WorkoutSession, before: Int, new: Int, history: List<ExerciseSession>, now: Instant): WorkoutSession {
+        val old = s.exercises[before]
+        val leaving = s.exercises[new]
+        val place = s.exercises.filter { it.place == old.place }
+        val left = when {
+            leaving.setsChanged -> leaving.sets.size
+            // Changed today and every set done: it had none left.
+            old.setsChanged -> 0
+            // The sets of the workout, without the ones done by every exercise that had this place.
+            else -> (place.first().item.sets.size - place.sumOf { it.doneSets }).coerceAtLeast(0)
+        }
+        val start = snapshot(old.item, history).sets
+        val missing = (old.sets.size until old.sets.size + left).map { i -> start.getOrNull(i) ?: start.lastOrNull() ?: SessionSet() }
+        val list = s.exercises.toMutableList()
+        list[before] = old.copy(
+            item = old.item.copy(restSeconds = leaving.item.restSeconds, supersetGroup = leaving.item.supersetGroup),
+            sets = old.sets + missing, note = old.note ?: leaving.note, setsChanged = old.setsChanged || leaving.setsChanged, restChanged = leaving.restChanged,
+        )
+        list.removeAt(new)
+        fun moved(i: Int) = if (i == new) before else if (i > new) i - 1 else i
+        val running = s.withoutTimer(new)
+        val joined = running.copy(exercises = list, current = before, timer = running.timer?.let { it.copy(exercise = moved(it.exercise)) }, lastActivityAt = now)
+        fun pointed(r: RestState?): RestState? {
+            if (r == null || r.exerciseIndex != new) return r?.copy(exerciseIndex = moved(r.exerciseIndex), from = moved(r.from))
+            // The set still to do there, also in a superset; with every one done, the next one of the session.
+            val (exercise, set) = list[before].pendingSet?.let { before to it } ?: nextSet(joined, before) ?: return null
+            return r.copy(exerciseIndex = exercise, setIndex = set, from = moved(r.from))
+        }
+        return joined.copy(rest = pointed(s.rest), restDone = pointed(s.restDone))
+    }
+
+    /** It gave its place to another today and stays only with its sets done (RN-SAU-EXECUCAO-006): nothing more is done in it. */
+    fun replaced(exercises: List<SessionExercise>, exercise: Int): Boolean = exercises.drop(exercise + 1).any { it.place == exercises[exercise].place }
+
+    /**
+     * The exercises already in the session, which the picker leaves out. In a swap, the one that gave its place to the
+     * current one is offered again while nothing is logged in it: that undoes the swap (RF-SAU-EXECUCAO-005 C11).
+     */
+    fun notOffered(s: WorkoutSession, swap: Boolean): Set<String> {
+        val current = s.currentExercise
+        val back = if (swap && current?.doneSets == 0) s.exercises.take(s.current).lastOrNull { it.place == current.place } else null
+        return s.exercises.filter { it !== back }.map { it.item.exerciseId }.toSet()
+    }
+
+    /** The rest over the same set, one place further when an exercise entered before it, at [at]. */
+    private fun RestState.after(at: Int) = copy(exerciseIndex = if (exerciseIndex >= at) exerciseIndex + 1 else exerciseIndex, from = if (from >= at) from + 1 else from)
+
+    /** The clock over the same set, one place further when an exercise entered before it, at [at]. */
+    private fun SetTimer.after(at: Int) = if (exercise >= at) copy(exercise = exercise + 1) else this
+
+    /** A set with no target of its own: the last session's value, or the usual one (never empty). */
+    private fun usual(e: SessionExercise, start: SessionSet, i: Int): SessionSet {
+        val last = e.last?.sets?.let { it.getOrNull(i) ?: it.lastOrNull() }
+        return if (e.timed) SessionSet(durationSeconds = last?.durationSeconds ?: Workouts.usualSeconds(e.item.timer)) else SessionSet(reps = last?.reps ?: 12, loadKg = last?.loadKg ?: start.loadKg)
     }
 
     /** "Adicionar exercício depois deste": after the current one, with 3 sets (RN-SAU-EXECUCAO-005 C03). */
     fun addAfter(s: WorkoutSession, exercise: Int, item: WorkoutExercise, history: List<ExerciseSession>, now: Instant): WorkoutSession {
         val added = snapshot(item.copy(supersetGroup = null), history, SessionOrigin.Added)
-        val at = if (s.exercises.isEmpty()) 0 else exercise + 1
+        // After the one that took the place of a replaced exercise, which stays right after it.
+        val at = if (s.exercises.isEmpty()) 0 else s.exercises.indexOfLast { it.place == s.exercises[exercise].place } + 1
         val placed = s.exercises.toMutableList().also { it.add(at, added) }
         val groups = runs(placed.map { it.item.supersetGroup })
         val list = placed.mapIndexed { i, e -> if (e.item.supersetGroup == groups[i]) e else e.copy(item = e.item.copy(supersetGroup = groups[i])) }
-        // The rest goes on over the same set, one place further when the new exercise entered before it.
-        fun moved(r: RestState?) = r?.copy(exerciseIndex = if (r.exerciseIndex >= at) r.exerciseIndex + 1 else r.exerciseIndex, from = if (r.from >= at) r.from + 1 else r.from)
-        return s.copy(exercises = list, current = at, rest = moved(s.rest), restDone = moved(s.restDone), lastActivityAt = now)
+        return s.copy(exercises = list, current = at, rest = s.rest?.after(at), restDone = s.restDone?.after(at), timer = s.timer?.after(at), lastActivityAt = now)
     }
 
     /**
@@ -376,11 +488,16 @@ object SessionRules {
         }
     }
 
-    private fun joinedWithNext(s: WorkoutSession, exercise: Int): Set<Int> = (blockOf(s, exercise) + blockOf(s, exercise + 1)).toSet()
+    /** Both blocks, and a replaced exercise together with the one that took its place. */
+    private fun joinedWithNext(s: WorkoutSession, exercise: Int): Set<Int> {
+        val next = s.exercises.indexOfLast { it.place == s.exercises[exercise + 1].place }
+        return (blockOf(s, exercise) + (exercise + 1..next) + blockOf(s, next)).toSet()
+    }
 
     /** There is a next exercise, and the superset of both has at most 4 (RN-SAU-TREINO-013): the service refuses a larger one. */
     fun canLinkSuperset(s: WorkoutSession, exercise: Int): Boolean =
-        exercise + 1 in s.exercises.indices && joinedWithNext(s, exercise).size <= Workouts.SUPERSET_MAX
+        exercise + 1 in s.exercises.indices && !replaced(s.exercises, exercise) &&
+            joinedWithNext(s, exercise).count { !replaced(s.exercises, it) } <= Workouts.SUPERSET_MAX
 
     /** Links an exercise with the next one in a superset, for this session (RF-SAU-EXECUCAO-005 C07); groups already made join. */
     fun linkSuperset(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession {
@@ -403,9 +520,10 @@ object SessionRules {
 
     /** "Pular exercício": the segment shows as skipped and the session goes to the next one (RN-SAU-EXECUCAO-005 C04). */
     fun skip(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession {
+        if (replaced(s.exercises, exercise)) return s
         val list = s.exercises.toMutableList().also { it[exercise] = it[exercise].copy(skipped = true) }
         val next = list.indices.firstOrNull { it > exercise && !list[it].finished } ?: list.indices.firstOrNull { !list[it].finished } ?: exercise
-        return s.copy(exercises = list, current = next, rest = null, restDone = null, lastActivityAt = now)
+        return s.withoutTimer(exercise).copy(exercises = list, current = next, rest = null, restDone = null, lastActivityAt = now)
     }
 
     fun exerciseNote(s: WorkoutSession, exercise: Int, note: String, now: Instant): WorkoutSession =
@@ -469,21 +587,34 @@ object SessionRules {
     /** The same, from the exercises of a finished session (the service applies it; the in-memory service too). */
     fun updatedExercises(exercises: List<SessionExercise>, original: List<WorkoutExercise>, options: SaveOptions): List<WorkoutExercise> {
         val base = if (options.updateWorkout) {
-            exercises.mapNotNull { e ->
+            inWorkout(exercises).mapNotNull { e ->
+                val place = exercises.filter { it.place == e.place }
                 when {
                     // Skipping is only for today (DEC-566): one added today does not enter, one swapped gives the place back.
                     e.skipped && e.origin == SessionOrigin.Added -> null
-                    e.skipped && e.origin == SessionOrigin.Swapped -> original.firstOrNull { it.id == e.item.id }?.copy(supersetGroup = e.item.supersetGroup)
-                    else -> e.item.copy(sets = e.sets.mapIndexed { i, set -> e.item.sets.getOrNull(i) ?: SetTarget(reps = set.reps, durationSeconds = set.durationSeconds, loadKg = set.loadKg) })
+                    e.skipped && e.origin == SessionOrigin.Swapped -> original.firstOrNull { it.id == e.place }?.copy(supersetGroup = e.item.supersetGroup)
+                    // It took over from one with sets done: the workout keeps the number of sets it had.
+                    place.size > 1 -> e.item.copy(id = e.place)
+                    else -> e.item.copy(id = e.place, sets = place.flatMap { it.sets }.mapIndexed { i, set -> e.item.sets.getOrNull(i) ?: SetTarget(reps = set.reps, durationSeconds = set.durationSeconds, loadKg = set.loadKg) })
                 }
             }
         } else original
         if (!options.useTodayLoads) return base
         return base.map { item ->
-            val today = exercises.firstOrNull { it.item.id == item.id && it.item.exerciseId == item.exerciseId } ?: return@map item
+            val today = exercises.firstOrNull { it.place == item.id && it.item.exerciseId == item.exerciseId } ?: return@map item
             item.copy(sets = item.sets.mapIndexed { i, t -> today.sets.getOrNull(i)?.takeIf { it.done && it.loadKg != null }?.let { t.copy(loadKg = it.loadKg) } ?: t })
         }
     }
+
+    /** The exercise that speaks for each place of the workout: the last one there. Skipped, the place goes back to the workout's own (DEC-566), as in the service. */
+    fun inWorkout(exercises: List<SessionExercise>): List<SessionExercise> =
+        exercises.groupBy { it.place }.values.map { it.last() }
+
+    /** In a superset with another one: a replaced exercise and the one that took its place are not two (RF-SAU-EXECUCAO-005 C12). */
+    fun inSuperset(s: WorkoutSession, exercise: Int): Boolean = blockOf(s, exercise).count { !replaced(s.exercises, it) } > 1
+
+    /** The rest of a round: the sum of the group, without the exercises replaced today. */
+    fun supersetRest(s: WorkoutSession, block: List<Int>): Int = block.filter { !replaced(s.exercises, it) }.sumOf { s.exercises[it].item.restSeconds }
 
     /** The block (superset group) of an exercise, as indices of the session. */
     fun blockOf(s: WorkoutSession, exercise: Int): List<Int> {

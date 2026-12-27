@@ -5168,18 +5168,134 @@
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-ALI-COMPRAS-008), nenhum texto mudou); DIV-2231"
         },
         {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2091"
+          ],
+          "hash": "f1caacf491c21b5c",
+          "hash_anterior": "1667ebd07f365214",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2091"
+          ],
+          "hash": "c833b8fba1e7f3ae",
+          "hash_anterior": "3091bac726e4f446",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2096"
+          ],
+          "hash": "fc73b7011630276c",
+          "hash_anterior": "3091bac726e4f446",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2096"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2091"
+          ],
+          "hash": "ce79d5c0f95bad4b",
+          "hash_anterior": "1667ebd07f365214",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2091"
+          ],
+          "hash": "e9d09272fee30a3f",
+          "hash_anterior": "1667ebd07f365214",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2091"
+          ],
+          "hash": "3135e8dc4f4ffd8c",
+          "hash_anterior": "c833b8fba1e7f3ae",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2149"
+          ],
+          "hash": "0e0385352c522834",
+          "hash_anterior": "3135e8dc4f4ffd8c",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2149"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2091",
+            "DIV-2096",
+            "DIV-2149"
+          ],
+          "hash": "281622ee580bb533",
+          "hash_anterior": "01f37048fe9a9336",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091, DIV-2096, DIV-2149"
+        },
+        {
           "rodada": "2026-12-26-r37",
           "data": "2026-12-27",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-003: vale o RF aprovado; o texto do erro geral já existe",
+          "regra": "DEC-054: destino de texto já aprovado",
           "divergencias": [
-            "DIV-2180"
+            "DIV-2091",
+            "DIV-2096",
+            "DIV-2149"
           ],
-          "hash": "de3f35b2853a7959",
+          "hash": "5286171b7a12cba7",
           "hash_anterior": "ee838f7c586c4446",
-          "feedback": "correção mecânica (DEC-003: vale o RF aprovado; o texto do erro geral já existe); DIV-2180"
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091, DIV-2096, DIV-2149"
         }
       ],
       "decisao": "aprovado",
@@ -5187,7 +5303,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "de3f35b2853a7959"
+      "hash": "5286171b7a12cba7"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
