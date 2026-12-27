@@ -89,6 +89,28 @@ private let planStructures: [(String, Int)] = [("A B C folga A B C folga", 8), (
 
     // MARK: RF-SAU-TREINO-010
 
+    @Test("[RF-SAU-TREINO-010] Com o ciclo em 28 dias, a tela só oferece o que cabe (DIV-2176)")
+    func fullCycle() async throws {
+        let w = await World()
+        var plan = try #require(await w.gateway.planOf(World.g))
+        plan.model = .cycle(Array(repeating: .workout("w-push1"), count: PlanRules.maxPositions - 1))
+        plan.lastDonePosition = nil
+        _ = try await w.gateway.savePlan(plan)
+        let m = await training(w)
+        func sheet() throws -> [String] { try texts(NewWorkoutSheet(model: m, onChooseExercises: { _ in })) }
+        #expect(try texts(screen(m)).contains(T.workoutsAddRest))
+        m.openNewWorkout()
+        #expect(try sheet().contains(T.workoutsUseExistingWorkout))
+        m.sheet = nil
+        try tap(screen(m), T.workoutsAddRest)
+        await until { m.data?.days.count == PlanRules.maxPositions && !m.busy }
+        let shown = try texts(screen(m))
+        #expect(shown.contains(T.workoutsAddWorkout) && !shown.contains(T.workoutsAddRest))
+        m.openNewWorkout()
+        #expect(try sheet().contains(T.workoutsNewWorkoutPlanFull(PlanRules.maxPositions)))
+        #expect(try !sheet().contains(T.workoutsUseExistingWorkout))
+    }
+
     @Test("[RF-SAU-TREINO-010] C01 Plano por estrutura com folgas na tela")
     func cycle() async throws {
         let shown = try texts(screen(await training(await World())))
