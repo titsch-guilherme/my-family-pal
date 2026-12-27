@@ -46,6 +46,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var discarded: [String] = []
     var offline = false
     var losesWriteAnswer = false
+    private var dropsAfterWrite = false
     var planRefusal: WorkoutsError?
     var deletionFails = false
     var losesPlanAnswer = false
@@ -83,6 +84,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func setOffline(_ value: Bool) { offline = value }
     /// The next workout or plan is saved, but its answer does not arrive.
     public func loseNextWriteAnswer() { losesWriteAnswer = true }
+    /// The next workout or plan is saved and answered, and the connection drops right after.
+    public func dropAfterNextWrite() { dropsAfterWrite = true }
     /// New plans fail with `error`; with `deletionToo`, so does taking away the workout made for them.
     public func refusePlans(_ error: WorkoutsError?, deletionToo: Bool = false) { planRefusal = error; deletionFails = deletionToo }
     /// The next exercise is created, but its answer does not arrive.
@@ -265,6 +268,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     }
 
     private func answer() throws {
+        if dropsAfterWrite { dropsAfterWrite = false; offline = true }
         if losesWriteAnswer { losesWriteAnswer = false; throw WorkoutsError(.network) }
     }
 

@@ -80,6 +80,36 @@ import Testing
         #expect(training.selectedDay?.workout?.items == saved && training.actionError == nil)
     }
 
+    @Test("[RF-SAU-TREINO-013] C01 O superset feito enquanto um exercício sai não o traz de volta (DIV-2151)")
+    func supersetWhileRemoving() async throws {
+        let w = await World()
+        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await training.refresh()
+        training.tab = .day(2)
+        let items = try #require(training.selectedDay?.workout?.items)
+        let out = Task { await training.remove(itemId: items[0].id) }
+        let group = Task { await training.superset(itemId: items[2].id) }
+        _ = await (out.value, group.value)
+        let saved = await w.workout("w-legs1").items
+        #expect(saved.map(\.id) == items.dropFirst().map(\.id))
+        #expect(saved[1].supersetId != nil && saved[1].supersetId == saved[2].supersetId)
+    }
+
+    @Test("[RF-SAU-TREINO-012] C01 A mudança gravada fica, mesmo que a leitura depois dela falhe (DIV-2151)")
+    func readFailsAfterSaving() async throws {
+        let w = await World()
+        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await training.refresh()
+        training.tab = .day(2)
+        let items = try #require(training.selectedDay?.workout?.items)
+        await w.gateway.dropAfterNextWrite()
+        await training.remove(itemId: items[0].id)
+        #expect(training.selectedDay?.workout?.items.map(\.id) == items.dropFirst().map(\.id))
+        await w.gateway.setOffline(false)
+        await training.saveSets(itemId: items[1].id, sets: items[1].sets, rest: 45)
+        #expect(await w.workout("w-legs1").items.map(\.id) == items.dropFirst().map(\.id))
+    }
+
     @Test("[RF-SAU-TREINO-012] C01 Soltar no mesmo lugar não grava nada")
     func dropInPlace() {
         let order = DragOrder()
