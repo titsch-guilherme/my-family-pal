@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-TREINO-007 Registrar sessão de treino realizada
@@ -73,9 +73,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
-| C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C01 Registrar sessão | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C02 Sessão com ajustes | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C03 Dependente com conta vinculada | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C01 Registrar sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 Sessão com ajustes | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Dependente com conta vinculada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
@@ -85,17 +88,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
 | C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E12 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E14 | passou |
 | C05 Registro rápido de um dia anterior | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C05 Registro rápido de um dia anterior | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C05 Registro rápido de um dia anterior | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C05 Registro rápido de um dia anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
-| C05 Registro rápido de um dia anterior | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Registro rápido de um dia anterior | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C05 Registro rápido de um dia anterior | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C06 Treino em andamento | sau | N/A | N/A — sem camada do serviço na tabela de casos: a tela esconde a ação | — | — | — |
 | C06 Treino em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C06 Treino em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C06 Treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
-| C06 Treino em andamento | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Treino em andamento | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
 
 ## 2. Execuções
 
@@ -116,6 +122,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-23 | `1742fe70` | Local Linux (Vitest) | passou | PR titsch-guilherme/my-family-pal#424; suítes do serviço: command-side 241 e query-side 100, todas passaram, com a recusa de data de mais de 30 dias |
 | E12 | 2026-12-23 | `7b18ad13` | Local Linux (Vitest; capturas no Chromium) | passou | PR titsch-guilherme/my-family-pal#424; web-app: workouts 281 testes e as capturas da tela de planos |
 | E13 | 2026-12-24 | `650171fd2` | Local macOS: JVM (Gradle), Roborazzi, Maestro simulado e jornadas do Android contra dev (emulador de referência) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561); Android: 798 testes do módulo 03, 2 fluxos simulados e as jornadas do 03 |
+| E14 | 2026-12-26 | `f5b6b904e` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/registrar-feito-ios`; app-ios workouts 332 testes e 256 capturas da tela de treinos, 3 de "registrado" aceitas na DEC-2112 |
 
 ## 3. RNF verificados junto
 

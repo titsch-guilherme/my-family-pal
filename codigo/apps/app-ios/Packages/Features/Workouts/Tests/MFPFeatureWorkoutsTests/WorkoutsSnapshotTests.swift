@@ -216,6 +216,18 @@ import UIKit
         try await gravarPlano("treinos-plano-acoes-treino", await plano(w, tab: .day(2)) { $0.sheet = .workoutActions })
     }
 
+    @Test("[RF-SAU-TREINO-007] C04 treinos-plano-registrar-feito")
+    func planoRegistrarFeito() async throws {
+        let w = await World()
+        try await gravarPlano("treinos-plano-registrar-feito", await plano(w, tab: .day(2)) { $0.openLogDone() })
+    }
+
+    @Test("[RF-SAU-TREINO-007] C04 treinos-plano-registrado")
+    func planoRegistrado() async throws {
+        let w = await World()
+        try await gravarPlano("treinos-plano-registrado", await plano(w, tab: .day(2)) { $0.openLogDone(); await $0.saveLogDone(); $0.tab = .overview })
+    }
+
     @Test("[RF-SAU-TREINO-003] C05 treinos-plano-novo-treino")
     func planoNovoTreino() async throws {
         // The prototype suggests "Treino D", as if A, B and C were there.

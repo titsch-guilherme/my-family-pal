@@ -517,4 +517,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.discardWorkoutSessionPath, ["familyId": fid, "sessionId": id])
     }
+
+    public func logSession(_ log: QuickLog) async throws {
+        let fid = try await familyId()
+        // The service knows the session by its id and answers a repeated one with the saved session. The id is not the
+        // idempotency key: sent again with another duration after a lost answer, the key would be refused (409) for good.
+        try await command(HealthWorkoutsContracts.logWorkoutSessionPath,
+                          LogWorkoutSessionRequest(familyId: fid, memberId: log.memberId, sessionId: log.sessionId, workoutId: log.workoutId,
+                                                   performedAt: Self.iso(log.performedAt), durationMinutes: log.durationMinutes))
+    }
 }

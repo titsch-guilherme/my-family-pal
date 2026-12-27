@@ -68,6 +68,15 @@ enum Fmt {
         return date.formatted(f)
     }
 
+    /// The short date of a date field: "8 dez 2026" (en: "Dec 8, 2026"), without the prepositions and the period of pt-BR.
+    static func fieldDate(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.locale = locale
+        f.timeZone = timeZone
+        f.dateFormat = DateFormatter.dateFormat(fromTemplate: "dMMMy", options: 0, locale: locale)
+        return f.string(from: date).replacingOccurrences(of: " de ", with: " ").replacingOccurrences(of: ".", with: "")
+    }
+
     /// "2 de dezembro".
     static func dayMonth(_ date: Date) -> String {
         var f = Date.FormatStyle(date: .omitted, time: .omitted).day().month(.wide).locale(locale)

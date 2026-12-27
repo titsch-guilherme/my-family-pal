@@ -51,6 +51,7 @@ import Testing
             "/CopyWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-2","result":{"workoutIds":["w-2"],"planId":null}}"#,
             "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
             "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
+            "/LogWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-quick"}"#,
         ]
     }
 
@@ -105,6 +106,10 @@ import Testing
         _ = try await gw.finishSession(session, options: SaveOptions(updateWorkout: true, useTodayLoads: true))
         _ = try await gw.finishSession(session, options: SaveOptions(newWorkoutName: "Novo"))
         try await gw.discardSession(id: session.id)
+        // "Registrar como feito" (RF-SAU-TREINO-007 C04): no sets; without a duration the field is left out.
+        for minutes in [62, nil] {
+            try await gw.logSession(QuickLog(sessionId: "s-quick", memberId: World.g, workoutId: workout.id, performedAt: at(12, 8, 8, 14), durationMinutes: minutes))
+        }
     }
 
     @Test("SetWorkoutPlan writes rest days and rest positions as workoutId null (required by the contract)")
@@ -132,7 +137,21 @@ import Testing
         }
         #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
                             "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession",
-                            "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
+                            "LogWorkoutSession", "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
+    }
+
+    @Test("[RF-SAU-TREINO-007] C04 the quick log sent again does not reuse the session id as the idempotency key")
+    func quickLogKeys() async throws {
+        let t = RoutedTransport(Self.routes())
+        let client = APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()])
+        let gw = HTTPWorkoutsGateway(client: client, timeZone: { TimeZone(identifier: "America/Sao_Paulo")! })
+        for minutes in [62, 40] {
+            try await gw.logSession(QuickLog(sessionId: "s-quick", memberId: World.g, workoutId: "w-1", performedAt: at(12, 8, 8, 14), durationMinutes: minutes))
+        }
+        let keys = t.requests.filter { $0.url!.lastPathComponent == "LogWorkoutSession" }
+            .compactMap { $0.value(forHTTPHeaderField: "Idempotency-Key") }
+        // The same key with another duration would be refused (409) for good, although the workout was already logged.
+        #expect(keys.count == 2 && Set(keys).count == 2 && !keys.contains("s-quick"))
     }
 
     /// Answers everything, but the first call of `lost` arrives at the service and its answer does not come back.

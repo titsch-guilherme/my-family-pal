@@ -24260,6 +24260,342 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-treinos-plano-registrado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "roteiro": "treinos-plano-registrado",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-treinos-plano-registrar-feito-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Registrar como feito, sem a execução",
+      "roteiro": "treinos-plano-registrar-feito",
+      "dados": "app com adaptadores simulados",
+      "sha": "f5b6b904e5",
+      "capturado_em": "2026-12-26T05:33:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-treinos-plano-removido-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
