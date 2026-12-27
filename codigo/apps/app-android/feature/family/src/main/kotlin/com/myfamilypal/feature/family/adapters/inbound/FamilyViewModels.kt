@@ -139,6 +139,15 @@ internal fun FamilySnapshot.toData(): FamilyData? {
     return FamilyData(context, viewer, family, members, invites)
 }
 
+/**
+ * The person has just entered a family, by creating it or by an invite (DIV-2213): what was stored is of the family
+ * before, and the app opens offline with the new one from now on, unless there are new terms to accept.
+ */
+private suspend fun FamilySnapshots.enterFamily(newTerms: Boolean) {
+    clear()
+    markFamily(mayOpen = !newTerms)
+}
+
 /** What the family list shows once the read has a command's effect on [subject] (a member, an invite, the family). */
 class ListEffect(val subject: String, val shows: (FamilyData) -> Boolean)
 
@@ -837,8 +846,14 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
 
 /** Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). */
 @HiltViewModel
-class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider) : FamilyBaseViewModel(useCases) {
+class CreateFamilyViewModel @Inject constructor(
+    useCases: FamilyUseCases,
+    private val session: SessionProvider,
+    private val snapshots: FamilySnapshots? = null,
+) : FamilyBaseViewModel(useCases) {
     data class Content(val displayName: String, val leftFamily: String?)
+
+    private var newTerms = false
 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
@@ -869,6 +884,7 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val context = r.value
+                    newTerms = context != null && FamilyRules.hasNewTerms(context)
                     if (context != null && awaited) NewAccount.awaitingRead = false
                     when {
                         context == null && awaited -> _state.value = Load.Failed(MfpError.NotFound("account-not-registered"))
@@ -896,7 +912,7 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
     fun create() {
         val value = name.value.orEmpty()
         if (!FamilyRules.isValidName(value)) return
-        act({ useCases.createFamily(value) }) {
+        act({ useCases.createFamily(value).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }) {
             LeftFamily.clear()
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
@@ -909,7 +925,12 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
 
 /** Aceitar convite (RF-IDF-CONVITE-004 e -009 a -014). */
 @HiltViewModel
-class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider, config: AppConfig) : FamilyBaseViewModel(useCases) {
+class InviteViewModel @Inject constructor(
+    useCases: FamilyUseCases,
+    private val session: SessionProvider,
+    config: AppConfig,
+    private val snapshots: FamilySnapshots? = null,
+) : FamilyBaseViewModel(useCases) {
     /** Termos e política citados no aceite de quem ainda não tem conta (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
@@ -932,6 +953,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     private var token: String? = null
     private var mustSwitch = false
     private var autoAccept = false
+    private var newTerms = false
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
 
@@ -954,6 +976,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
                 is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
                 is MfpResult.Success -> r.value
             }
+            newTerms = context != null && FamilyRules.hasNewTerms(context)
             if (context?.family == null) {
                 _state.value = State.Ready(preview, registered = context != null)
                 if (autoAccept) {
@@ -992,7 +1015,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     fun accept() {
         val t = token ?: return
         val registered = (state.value as? State.Ready)?.registered ?: true
-        act({ useCases.acceptInvite(t, registerFirst = !registered) }, onFailure = ::handle) {
+        act({ useCases.acceptInvite(t, registerFirst = !registered).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }
@@ -1000,7 +1023,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     fun switchAndAccept() {
         val t = token ?: return
         if (state.value !is State.OtherFamily) return
-        act({ useCases.switchFamilyAndAccept(t) }, onFailure = ::handle) {
+        act({ useCases.switchFamilyAndAccept(t).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }
