@@ -79,7 +79,7 @@ onFlowComplete:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Cerca de .*·.2 exercícios.· descanso padrão 1:30"
+    visible: "Cerca de .*·.2 exercícios.·.descanso padrão 1:30"
     timeout: 30000
 - assertVisible:
     text: "3 × 12.*"
@@ -106,7 +106,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Preferências"
 - extendedWaitUntil:
-    visible: "3 × 12 · 3 × 60 s por tempo · descanso 1:30"
+    visible: "3 × 12.·.3 × 60 s por tempo.·.descanso 1:30"
     timeout: 20000
 - tapOn: "Padrões de treino"
 - extendedWaitUntil:
@@ -150,7 +150,7 @@ onFlowComplete:
       VALOR: "2:00"
 - tapOn: "Salvar"
 - extendedWaitUntil:
-    visible: "4 × 10 · 4 × 45 s por tempo · descanso 2:00"
+    visible: "4 × 10.·.4 × 45 s por tempo.·.descanso 2:00"
     timeout: 20000
 - takeScreenshot: ${PLAT}-e2e-03-37-padroes
 - runFlow: ../../subflows/voltar.yaml
@@ -251,7 +251,7 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-37-exercicios-novos
 - tapOn: "Ações de Corrida"
 - extendedWaitUntil:
-    visible: "1 × 20:00 · 2:00"
+    visible: "1 × 20:00.·.2:00"
     timeout: 10000
 - runFlow: ../../subflows/voltar.yaml
 - scrollUntilVisible:
@@ -324,7 +324,7 @@ onFlowComplete:
       - tapOn: ".*1 exercício.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Cerca de .* · 1 exercício.*"
+    visible: "Cerca de .*·.1 exercício.*"
     timeout: 20000
 - assertVisible:
     text: "2 × 12.*"
@@ -340,5 +340,5 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Preferências"
 - extendedWaitUntil:
-    visible: "4 × 10 · 4 × 45 s por tempo · descanso 2:00"
+    visible: "4 × 10.·.4 × 45 s por tempo.·.descanso 2:00"
     timeout: 20000

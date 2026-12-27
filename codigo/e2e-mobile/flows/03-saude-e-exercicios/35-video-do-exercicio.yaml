@@ -76,12 +76,15 @@ onFlowComplete:
     env:
       CAMPO: "Link do YouTube"
       TEXTO: "https://youtu.be/abc123XYZ_0"
-- tapOn: "Salvar"
+- runFlow:
+    file: ../../subflows/tocar-acao-da-folha.yaml
+    env:
+      ALVO: "Salvar"
 - extendedWaitUntil:
     notVisible: "Vídeo de execução"
     timeout: 20000
 - scrollUntilVisible:
-    element: "youtu\\.be/abc123XYZ_0 · adicionado por Ana.*"
+    element: "youtu\\.be/abc123XYZ_0.·.adicionado por Ana.*"
     direction: DOWN
     timeout: 20000
 - assertVisible: "Vídeo da família"
@@ -102,12 +105,15 @@ onFlowComplete:
     env:
       CAMPO: "Link do YouTube"
       TEXTO: "https://youtu.be/xyz987ABC_1"
-- tapOn: "Salvar"
+- runFlow:
+    file: ../../subflows/tocar-acao-da-folha.yaml
+    env:
+      ALVO: "Salvar"
 - extendedWaitUntil:
     notVisible: "Vídeo de execução"
     timeout: 20000
 - scrollUntilVisible:
-    element: "youtu\\.be/xyz987ABC_1 · adicionado por Ana.*"
+    element: "youtu\\.be/xyz987ABC_1.·.adicionado por Ana.*"
     direction: DOWN
     timeout: 20000
 - assertNotVisible: "youtu\\.be/abc123XYZ_0.*"

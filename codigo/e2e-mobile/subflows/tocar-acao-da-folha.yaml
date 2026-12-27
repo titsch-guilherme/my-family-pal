@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: tocar na ação de uma folha com o teclado aberto
+---
+# ALVO: o botão, que some da tela quando a ação acontece.
+# iOS: o teclado do simulador some enquanto o Maestro digita e volta no toque seguinte, e a folha se move com ele (README,
+# "Teclado do simulador iOS"). O primeiro toque pode então cair fora do botão: com a folha parada e o botão ainda na tela,
+# toca de novo. Quem chama confere a tela seguinte.
+- tapOn: ${ALVO}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: ${ALVO}
+          commands:
+            - tapOn:
+                text: ${ALVO}
+                optional: true

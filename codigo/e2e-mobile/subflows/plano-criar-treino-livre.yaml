@@ -15,9 +15,13 @@ name: "criar um treino livre de um exercício, com nome"
       TEXTO: ${NOME}
 - waitForAnimationToEnd
 # "Treino livre" e "Escolher exercícios" ficam acima do teclado: fechá-lo pode virar "voltar" e sair da folha (33 e 65).
-- tapOn: "Treino livre"
+# No iPhone a caixa junta o rótulo com a explicação.
+- tapOn: "Treino livre(, .*)?"
 - waitForAnimationToEnd
-- tapOn: "Escolher exercícios"
+- runFlow:
+    file: tocar-acao-da-folha.yaml
+    env:
+      ALVO: "Escolher exercícios"
 - runFlow:
     file: escolher-exercicio.yaml
     env:

@@ -86,7 +86,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Salvar"
 - extendedWaitUntil:
-    visible: ".*Por dia da semana · 1 treino.*"
+    visible: ".*Por dia da semana.·.1 treino.*"
     timeout: 30000
 - scrollUntilVisible:
     element: ".*Treino A.*"

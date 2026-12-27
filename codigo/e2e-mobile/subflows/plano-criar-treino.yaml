@@ -22,9 +22,12 @@ name: "criar um treino de um exercício, com nome"
     commands:
       - runFlow: fechar-teclado.yaml
       - waitForAnimationToEnd
-      - tapOn: "Treino livre"
+      - tapOn: "Treino livre(, .*)?"
       - waitForAnimationToEnd
-- tapOn: "Escolher exercícios"
+- runFlow:
+    file: tocar-acao-da-folha.yaml
+    env:
+      ALVO: "Escolher exercícios"
 - runFlow:
     file: escolher-exercicio.yaml
     env:

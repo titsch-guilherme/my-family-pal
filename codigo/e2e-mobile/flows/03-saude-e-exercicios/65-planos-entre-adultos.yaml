@@ -111,7 +111,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
-    visible: "2 × 12 · 2 × 60 s por tempo · descanso 1:30"
+    visible: "2 × 12.·.2 × 60 s por tempo.·.descanso 1:30"
     timeout: 20000
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
