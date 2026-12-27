@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -279,8 +280,19 @@ fun MfpLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
  */
 @Composable
 fun MfpLinkedCaption(text: String, links: List<Pair<String, () -> Unit>>, modifier: Modifier = Modifier) {
+    Text(
+        mfpLinkedText(text, links),
+        modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
+        color = MfpTheme.colors.textSecondary,
+    )
+}
+
+/** `text` with every `links` key found in it as an underlined `text-link` link that runs its action. */
+@Composable
+fun mfpLinkedText(text: String, links: List<Pair<String, () -> Unit>>): AnnotatedString {
     val c = MfpTheme.colors
-    val annotated = buildAnnotatedString {
+    return buildAnnotatedString {
         append(text)
         links.forEach { (label, action) ->
             val start = text.indexOf(label)
@@ -293,10 +305,4 @@ fun MfpLinkedCaption(text: String, links: List<Pair<String, () -> Unit>>, modifi
             }
         }
     }
-    Text(
-        annotated,
-        modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
-        color = c.textSecondary,
-    )
 }

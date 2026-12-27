@@ -5,6 +5,9 @@ import com.myfamilypal.core.config.AppConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordChange
+import com.myfamilypal.core.auth.NoPasswordLogin
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.PasswordPrompt
 import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.SessionProvider
@@ -474,6 +477,7 @@ class MemberViewModel @Inject constructor(
     private val session: SessionProvider,
     env: FamilyDataEnvironment,
     private val reauthentication: Reauthentication = Reauthentication(session),
+    val passwordChange: PasswordChange = PasswordChange(session),
 ) : FamilyBaseViewModel(useCases, env) {
     data class Content(val data: FamilyData, val profile: MemberProfile) {
         val member get() = profile.member
@@ -501,10 +505,11 @@ class MemberViewModel @Inject constructor(
     /** The current password being asked before the account is deleted (RF-IDF-AUTH-010 C05); `null` when it is not. */
     private val _passwordPrompt = MutableStateFlow<PasswordPrompt?>(null)
     val passwordPrompt: StateFlow<PasswordPrompt?> = _passwordPrompt.asStateFlow()
-    val forgotPasswordUrl: String get() = reauthentication.forgotPasswordUrl
 
     /** The signed-in account has a password: "E-mail e senha" in the header of the own profile. */
-    val hasPassword: Boolean get() = session.session.value?.hasPassword == true
+    val hasPassword: Boolean get() = passwordChange.hasPassword
+
+    override fun onCleared() = passwordChange.seen()
 
     fun load(memberId: String) {
         if (this.memberId == memberId) return
@@ -659,7 +664,9 @@ class MemberViewModel @Inject constructor(
     /** The right password deletes the account at once, without repeating the steps (RF-IDF-AUTH-010 C05). */
     fun deleteWithPassword(password: String) {
         val prompt = _passwordPrompt.value ?: return
-        if (prompt.busy || !requireOnline()) return
+        if (prompt.busy) return
+        // The notice comes up on the profile, which the dialog covers.
+        if (!requireOnline()) return dismissPassword()
         _passwordPrompt.value = prompt.copy(problem = null, busy = true)
         viewModelScope.launch {
             when (val answer = reauthentication.confirm(password)) {
@@ -930,7 +937,11 @@ class InviteViewModel @Inject constructor(
     private val session: SessionProvider,
     config: AppConfig,
     private val snapshots: FamilySnapshots? = null,
+    passwords: PasswordLogin = NoPasswordLogin,
 ) : FamilyBaseViewModel(useCases) {
+    /** "Entrar com e-mail e aceitar", while that sign-in is on (RF-IDF-SENHA-003 C07). */
+    val passwordAvailable: StateFlow<Boolean> = passwords.available
+
     /** Termos e política citados no aceite de quem ainda não tem conta (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
@@ -957,9 +968,11 @@ class InviteViewModel @Inject constructor(
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
 
-    fun load(token: String) {
+    /** `accepts`: the person has just signed in from this invite. */
+    fun load(token: String, accepts: Boolean = false) {
         if (this.token == token) return
         this.token = token
+        autoAccept = accepts
         refresh()
     }
 
