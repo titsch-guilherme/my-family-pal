@@ -105,7 +105,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); servico-saude command-side 304 e query-side 182; o serviço não muda no PR |
 | E14 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); web-app workouts 418 e ui-web 135, sem refazer as capturas do Chromium; o web não muda no PR |
 | E15 | 2026-12-26 | `1b46050ab` | Local (JVM, Gradle) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-android unit-jvm 825; o Android não muda no PR |
-| E16 | 2026-12-27 | `04b9e7480` | Local (swift test, macOS) | passou | app-ios: Workouts 481, Core 158, Goals 191, no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
+| E16 | 2026-12-27 | `130cc6617` | Local (swift test, macOS) | passou | app-ios: Workouts 487 (Core 158 e Goals 191 em `8d6dc2324`, sem mudança depois), no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
 
 ## 3. RNF verificados junto
 

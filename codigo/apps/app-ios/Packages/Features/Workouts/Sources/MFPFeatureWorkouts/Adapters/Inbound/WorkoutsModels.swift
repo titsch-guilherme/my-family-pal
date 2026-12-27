@@ -1533,6 +1533,11 @@ public final class SessionModel {
     /// What is typed in the sheets of the note and of the set being corrected, until "Salvar".
     public var noteText = ""
     public var setEdit: SummaryModel.Edit?
+    /// The exercise that was on the screen when the note, rest or correction sheet opened. The clock of a set can end
+    /// with the sheet open and make another exercise the current one: the sheet stays on this one.
+    private var sheetExerciseId: String?
+    public var sheetExercise: SessionExercise? { session?.exercises.first { $0.id == sheetExerciseId } }
+    private var sheetExerciseIndex: Int? { session?.exercises.firstIndex { $0.id == sheetExerciseId } }
     /// Série removida (para "Desfazer").
     private var removed: (exercise: SessionExercise, set: Int, value: SessionSet)?
     public let useCases: WorkoutsUseCases
@@ -1666,7 +1671,8 @@ public final class SessionModel {
 
     /// Primeira série da primeira sessão guiada: pede a permissão de notificação (nunca antes).
     public func askPermissionIfNeeded() async {
-        if await !useCases.alerts.notificationsDecided() { sheet = .permission }
+        // Never over a sheet in use (the clock logs a set by itself): the next set asks.
+        if await !useCases.alerts.notificationsDecided(), sheet == nil { sheet = .permission }
     }
 
     public func answerPermission(_ allow: Bool) async {
@@ -1935,14 +1941,34 @@ public final class SessionModel {
 
     // MARK: Folhas da nota, do descanso e da série já feita
 
-    public func openNote() { noteText = session?.current?.note ?? ""; sheet = .note }
-    public func saveNote() { setNote(noteText); sheet = nil }
+    public func openNote() {
+        guard let e = session?.current else { return }
+        sheetExerciseId = e.id
+        noteText = e.note
+        sheet = .note
+    }
 
-    public func changeRest(by seconds: Int) { let t = now; mutate { SessionRules.changeRest(&$0, exercise: $0.currentIndex, by: seconds, at: t) } }
+    public func saveNote() {
+        if let i = sheetExerciseIndex { mutate { SessionRules.setNote(&$0, exercise: i, noteText) } }
+        sheet = nil
+    }
+
+    public func openRest() {
+        guard let e = session?.current else { return }
+        sheetExerciseId = e.id
+        sheet = .rest
+    }
+
+    public func changeRest(by seconds: Int) {
+        guard let i = sheetExerciseIndex else { return }
+        let t = now
+        mutate { SessionRules.changeRest(&$0, exercise: i, by: seconds, at: t) }
+    }
 
     /// Tap on a set already done: volume and records are counted again when it is saved (RF-SAU-EXECUCAO-002 C07).
     public func openSet(_ set: Int) {
         guard !isPreview, let e = session?.current, e.sets.indices.contains(set), e.sets[set].done else { return }
+        sheetExerciseId = e.id
         setEdit = SummaryModel.Edit(e, set: set)
         sheet = .editSet
     }
@@ -2044,7 +2070,6 @@ public final class SessionModel {
     }
 
     public func skipExercise() { sheet = nil; mutate { SessionRules.skip(&$0) } }
-    public func setNote(_ text: String) { mutate { SessionRules.setNote(&$0, exercise: $0.currentIndex, text) } }
 
     public func openSwap() async {
         guard let ex = session?.current else { return }
@@ -2094,6 +2119,8 @@ public final class SessionModel {
     /// "Concluir treino": vai para o resumo (a confirmação de séries faltando fica no resumo).
     public func finish() {
         guard !isPreview else { return }
+        // The clock of the last set can end the workout while the person types: what is there is kept.
+        if sheet == .note { saveNote() }
         sheet = nil
         let t = now
         mutate { $0.endedAt = t; $0.rest = nil }

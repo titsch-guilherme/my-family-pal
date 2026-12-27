@@ -217,6 +217,85 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
         #expect(heard.said.last == "Tempo! Série 1 de Prancha registrada.")
     }
 
+    /// Prancha (3 × 30 s) in a superset with the next exercise, with the clock of its first set running.
+    private func supersetRunning() async throws -> (World, SessionModel) {
+        let (w, m, _) = try await screen(plank)
+        m.toggleSuperset()
+        #expect(m.inSuperset)
+        m.startClock()
+        return (w, m)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-006] C01 a nota vai para o exercício em que a folha abriu, mesmo que a contagem mude o atual")
+    func noteStaysOnItsExercise() async throws {
+        let (w, m) = try await supersetRunning()
+        m.openNote()
+        m.noteText = "cotovelo no tapete"
+        pass(w, m, 36)
+        let now = try #require(m.session)
+        #expect(now.currentIndex == plank + 1 && now.exercises[plank].sets[0].done)
+        // The sheet is still there, on the same exercise, with what was typed.
+        #expect(m.sheet == .note && m.sheetExercise?.id == now.exercises[plank].id && m.noteText == "cotovelo no tapete")
+        m.saveNote()
+        #expect(m.session?.exercises[plank].note == "cotovelo no tapete")
+        #expect(m.session?.exercises[plank + 1].note == now.exercises[plank + 1].note)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] o descanso muda no exercício em que a folha abriu, mesmo que a contagem mude o atual")
+    func restStaysOnItsExercise() async throws {
+        let (w, m) = try await supersetRunning()
+        m.openRest()
+        let before = try #require(m.session).exercises.map(\.restSeconds)
+        pass(w, m, 36)
+        #expect(m.session?.currentIndex == plank + 1 && m.sheet == .rest)
+        m.changeRest(by: 15)
+        var expected = before
+        expected[plank] += 15
+        #expect(m.session?.exercises.map(\.restSeconds) == expected)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C07 a folha de correção segue no exercício da série, mesmo que a contagem mude o atual")
+    func correctionStaysOnItsExercise() async throws {
+        let (w, m) = try await supersetRunning()
+        pass(w, m, 36)
+        m.go(to: plank)
+        m.startClock()
+        m.openSet(0)
+        pass(w, m, 36)
+        #expect(m.session?.currentIndex == plank + 1 && m.sheet == .editSet)
+        #expect(m.sheetExercise?.id == m.session?.exercises[plank].id)
+        m.setEdit?.reps = "0:25"
+        m.saveSet()
+        #expect(logged(m, plank) == [25, 30, nil])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-006] C01 a contagem da última série do treino não perde a nota que está sendo digitada")
+    func noteIsKeptWhenTheClockEndsTheWorkout() async throws {
+        let (w, m, _) = try await screen(plank)
+        // Only the first set of the plank is left.
+        var s = try #require(m.session)
+        for e in s.exercises.indices { for i in s.exercises[e].sets.indices where (e, i) != (plank, 0) { s.exercises[e].sets[i].done = true } }
+        m.flow.session = s
+        m.startClock()
+        m.openNote()
+        m.noteText = "cotovelo no tapete"
+        pass(w, m, 36)
+        #expect(m.flow.stack.last == .summary && m.sheet == nil)
+        #expect(m.session?.exercises[plank].note == "cotovelo no tapete")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C05 a pergunta da notificação não toma o lugar de uma folha em uso")
+    func permissionWaitsForTheSheet() async throws {
+        let w = await World(decided: false)
+        let (m, _) = model(w, try await w.cardio(current: plank))
+        m.openNote()
+        await m.askPermissionIfNeeded()
+        #expect(m.sheet == .note)
+        m.saveNote()
+        await m.askPermissionIfNeeded()
+        #expect(m.sheet == .permission)
+    }
+
     @Test("[RF-SAU-EXECUCAO-016] C02 o fim com outro exercício na tela não tira a pessoa de onde está")
     func endElsewhere() async throws {
         let (w, m, _) = try await screen(plank)
