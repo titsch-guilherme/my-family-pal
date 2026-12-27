@@ -935,26 +935,23 @@ public struct TrainingView: View {
 
 /// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015): alvo por série em campos (carga e repetições, ou
 /// duração), "Aplicar às séries seguintes", descanso entre séries e a duração estimada do dia.
-struct SetsSheet: View {
+/// What the person types in the sets sheet, not saved yet. Out of the view, so a test can type in it.
+@MainActor @Observable final class SetsDraft {
     let item: WorkoutItem
-    let model: TrainingModel
-    @State private var loads: [String]
-    @State private var reps: [String]
-    @State private var rest: String
-    @State private var applyForward = false
-    @FocusState private var restFocused: Bool
+    var loads: [String]
+    var reps: [String]
+    var rest: String
+    var applyForward = false
 
-    init(item: WorkoutItem, model: TrainingModel) {
-        self.item = item; self.model = model
-        _loads = State(initialValue: Self.loads(of: item))
-        _reps = State(initialValue: Self.reps(of: item))
-        _rest = State(initialValue: Fmt.clock(item.restSeconds))
+    init(_ item: WorkoutItem) {
+        self.item = item
+        loads = Self.loads(of: item); reps = Self.reps(of: item); rest = Fmt.clock(item.restSeconds)
     }
 
-    private var hasLoad: Bool { item.exercise.logType.hasLoad }
+    var hasLoad: Bool { item.exercise.logType.hasLoad }
 
     /// What was typed or chosen and not saved yet (the cells of the table are not `MfpField`).
-    private var changed: Bool {
+    var changed: Bool {
         loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds) || applyForward
     }
 
@@ -963,7 +960,7 @@ struct SetsSheet: View {
         item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" }
     }
 
-    private var sets: [SetTarget] {
+    var sets: [SetTarget] {
         loads.indices.map { i in
             let r = reps[i]
             let load = Double(loads[i].replacingOccurrences(of: ",", with: ".")).map(Fmt.storedLoad)
@@ -971,18 +968,33 @@ struct SetsSheet: View {
             return SetTarget(reps: Int(r), loadKg: hasLoad ? load : nil)
         }
     }
+}
+
+struct SetsSheet: View {
+    let item: WorkoutItem
+    let model: TrainingModel
+    @State private var draft: SetsDraft
+    @FocusState private var restFocused: Bool
+
+    init(item: WorkoutItem, model: TrainingModel) {
+        self.item = item; self.model = model
+        _draft = State(initialValue: SetsDraft(item))
+    }
+
+    private var hasLoad: Bool { draft.hasLoad }
 
     private var estimate: String? {
         guard let w = model.selectedDay?.workout, let i = w.items.firstIndex(where: { $0.id == item.id }) else { return nil }
         var items = w.items
-        items[i].sets = sets
-        items[i].restSeconds = Fmt.seconds(rest) ?? item.restSeconds
+        items[i].sets = draft.sets
+        items[i].restSeconds = Fmt.seconds(draft.rest) ?? item.restSeconds
         // A duração informada à mão prevalece sobre a calculada (RN-SAU-TREINO-015).
         return T.workoutsEstimatedDuration(Fmt.duration(minutes: w.manualMinutes ?? WorkoutRules.estimatedMinutes(items)))
     }
 
     var body: some View {
-        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, unsaved: changed,
+        @Bindable var draft = draft
+        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, unsaved: draft.changed,
                           onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
@@ -994,12 +1006,12 @@ struct SetsSheet: View {
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 // O cabeçalho da folha do protótipo deixa mais respiro abaixo do título que o MfpContainedSheet.
                 .padding(.horizontal, 16).padding(.top, 14.5).padding(.bottom, 10)
-                ForEach(loads.indices, id: \.self) { i in
+                ForEach(draft.loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
-                        if hasLoad { SetTargetField(text: $loads[i], label: T.healthWeightOfSet(i + 1)) }
-                        SetTargetField(text: $reps[i], label: T.healthRepsOfSet(i + 1))
-                        Button { loads.remove(at: i); reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
+                        if hasLoad { SetTargetField(text: $draft.loads[i], label: T.healthWeightOfSet(i + 1)) }
+                        SetTargetField(text: $draft.reps[i], label: T.healthRepsOfSet(i + 1))
+                        Button { draft.loads.remove(at: i); draft.reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
                             .buttonStyle(.mfpIcon())
                             .frame(width: 44)
                             .accessibilityLabel(T.workoutsRemoveSet(i + 1))
@@ -1009,7 +1021,7 @@ struct SetsSheet: View {
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
                 Button {
-                    loads.append(loads.last ?? ""); reps.append(reps.last ?? "")
+                    draft.loads.append(draft.loads.last ?? ""); draft.reps.append(draft.reps.last ?? "")
                 } label: {
                     HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
                         .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
@@ -1020,14 +1032,14 @@ struct SetsSheet: View {
                 }
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    if hasLoad && loads.count > 1 {
-                        MfpCheckbox(T.workoutsApplyToNext, isOn: $applyForward,
-                                    description: T.workoutsApplyToNextHelp(1, Fmt.list((2...loads.count).map(String.init))))
+                    if hasLoad && draft.loads.count > 1 {
+                        MfpCheckbox(T.workoutsApplyToNext, isOn: $draft.applyForward,
+                                    description: T.workoutsApplyToNextHelp(1, Fmt.list((2...draft.loads.count).map(String.init))))
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         Text(T.workoutsRestBetweenSets).font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.textPrimary)
                         HStack(spacing: MfpSpace.s2) {
-                            TextField("", text: $rest).multilineTextAlignment(.trailing).monospacedDigit()
+                            TextField("", text: $draft.rest).multilineTextAlignment(.trailing).monospacedDigit()
                                 .focused($restFocused)
                                 .accessibilityLabel(T.workoutsRestBetweenSets)
                             Text(T.healthUnitMinutes).foregroundStyle(MfpColor.textSecondary)
@@ -1045,8 +1057,8 @@ struct SetsSheet: View {
             }
         } actions: {
             MfpButton(T.commonDone) {
-                let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
-                Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
+                let out = draft.applyForward ? WorkoutRules.applyLoadForward(draft.sets, from: 0) : draft.sets
+                Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(draft.rest) ?? item.restSeconds) }
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s3)
         }

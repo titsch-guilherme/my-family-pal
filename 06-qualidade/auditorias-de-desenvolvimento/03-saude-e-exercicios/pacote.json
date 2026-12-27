@@ -605,7 +605,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "ba5e4b1720e38fca",
+    "ROTEIRO": "ee73849bb9b7417a",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "7d5f79ebad596a25",
@@ -702,21 +702,21 @@
     "TEXTO:workouts.sessionBarPausedLabel": "8ffdd22dfc840673",
     "TEXTO:workouts.sessionBarRestSpoken": "14730ea6544fb2dd",
     "TEXTO:workouts.placeRefused": "0bd75b1ec9908152",
-    "TEXTO:exercises.addVideo": "81c24493dc48b7d2",
-    "TEXTO:exercises.changeVideo": "b9d8f2c9d3ae1313",
-    "TEXTO:exercises.familyVideo": "97b0da8bb60500f7",
-    "TEXTO:exercises.removeVideo": "1adf840943a0390e",
-    "TEXTO:exercises.videoAddedBy": "19f59572de5fdf77",
-    "TEXTO:exercises.videoAddedOn": "049e150086662e66",
-    "TEXTO:exercises.videoFailed": "45fcaed0ca6731cd",
-    "TEXTO:exercises.videoIntro": "1ce5544e14ff6a66",
-    "TEXTO:exercises.videoLink": "30e53f8cb5e62d7a",
-    "TEXTO:exercises.videoLinkHelp": "3caddb4b007f98b1",
-    "TEXTO:exercises.videoLinkInvalid": "ac8cc60765e8d81b",
-    "TEXTO:exercises.videoLinkPlaceholder": "a1616042eca7d198",
-    "TEXTO:exercises.videoOutside": "5f7c873af8f89acb",
-    "TEXTO:exercises.videoTitle": "97512e332c9961b2",
-    "TEXTO:exercises.watchVideo": "77fa3b3a25881bd2",
+    "TEXTO:exercises.addVideo": "7bde29e522a180ab",
+    "TEXTO:exercises.changeVideo": "1ddbedcdc06b03e1",
+    "TEXTO:exercises.familyVideo": "f0a1a701b8865518",
+    "TEXTO:exercises.removeVideo": "3a691403eef870f6",
+    "TEXTO:exercises.videoAddedBy": "ff2091a43ff52be2",
+    "TEXTO:exercises.videoAddedOn": "ff9d85ab719f715c",
+    "TEXTO:exercises.videoFailed": "23437ef48c0ffea5",
+    "TEXTO:exercises.videoIntro": "71c052d3358e81b7",
+    "TEXTO:exercises.videoLink": "866aa537e2892051",
+    "TEXTO:exercises.videoLinkHelp": "8b1899be6ac610dc",
+    "TEXTO:exercises.videoLinkInvalid": "30188b898f0867d3",
+    "TEXTO:exercises.videoLinkPlaceholder": "36b5025a7821134d",
+    "TEXTO:exercises.videoOutside": "df98d9ec6c721c64",
+    "TEXTO:exercises.videoTitle": "feae4c463c9fbce3",
+    "TEXTO:exercises.watchVideo": "aef314c7a0c1e7ba",
     "TEXTO:summary.bringToWorkout": "d06aa86b85b9aad6",
     "TEXTO:summary.saveNewAction": "b6c86e88b9afd034",
     "TEXTO:summary.updateAction": "b831a2126af27d08",
@@ -9396,6 +9396,150 @@
       "sha": "17557e7707",
       "de": "411361a4d6013ce6",
       "para": "da07d358a6832290"
+    },
+    {
+      "item": "TEXTO:exercises.addVideo",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:13",
+      "sha": "c418eea3c1",
+      "de": "81c24493dc48b7d2",
+      "para": "7bde29e522a180ab"
+    },
+    {
+      "item": "TEXTO:exercises.changeVideo",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:14",
+      "sha": "c418eea3c1",
+      "de": "b9d8f2c9d3ae1313",
+      "para": "1ddbedcdc06b03e1"
+    },
+    {
+      "item": "TEXTO:exercises.familyVideo",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:16",
+      "sha": "c418eea3c1",
+      "de": "97b0da8bb60500f7",
+      "para": "f0a1a701b8865518"
+    },
+    {
+      "item": "TEXTO:exercises.removeVideo",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:17",
+      "sha": "c418eea3c1",
+      "de": "1adf840943a0390e",
+      "para": "3a691403eef870f6"
+    },
+    {
+      "item": "TEXTO:exercises.videoAddedBy",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:19",
+      "sha": "c418eea3c1",
+      "de": "19f59572de5fdf77",
+      "para": "ff2091a43ff52be2"
+    },
+    {
+      "item": "TEXTO:exercises.videoAddedOn",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:20",
+      "sha": "c418eea3c1",
+      "de": "049e150086662e66",
+      "para": "ff9d85ab719f715c"
+    },
+    {
+      "item": "TEXTO:exercises.videoFailed",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:22",
+      "sha": "c418eea3c1",
+      "de": "45fcaed0ca6731cd",
+      "para": "23437ef48c0ffea5"
+    },
+    {
+      "item": "TEXTO:exercises.videoIntro",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:23",
+      "sha": "c418eea3c1",
+      "de": "1ce5544e14ff6a66",
+      "para": "71c052d3358e81b7"
+    },
+    {
+      "item": "TEXTO:exercises.videoLink",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:24",
+      "sha": "c418eea3c1",
+      "de": "30e53f8cb5e62d7a",
+      "para": "866aa537e2892051"
+    },
+    {
+      "item": "TEXTO:exercises.videoLinkHelp",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:26",
+      "sha": "c418eea3c1",
+      "de": "3caddb4b007f98b1",
+      "para": "8b1899be6ac610dc"
+    },
+    {
+      "item": "TEXTO:exercises.videoLinkInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:27",
+      "sha": "c418eea3c1",
+      "de": "ac8cc60765e8d81b",
+      "para": "30188b898f0867d3"
+    },
+    {
+      "item": "TEXTO:exercises.videoLinkPlaceholder",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:29",
+      "sha": "c418eea3c1",
+      "de": "a1616042eca7d198",
+      "para": "36b5025a7821134d"
+    },
+    {
+      "item": "TEXTO:exercises.videoOutside",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:30",
+      "sha": "c418eea3c1",
+      "de": "5f7c873af8f89acb",
+      "para": "df98d9ec6c721c64"
+    },
+    {
+      "item": "TEXTO:exercises.videoTitle",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:32",
+      "sha": "c418eea3c1",
+      "de": "97512e332c9961b2",
+      "para": "feae4c463c9fbce3"
+    },
+    {
+      "item": "TEXTO:exercises.watchVideo",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:33",
+      "sha": "c418eea3c1",
+      "de": "77fa3b3a25881bd2",
+      "para": "aef314c7a0c1e7ba"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2154",
+      "em": "2026-12-26T22:33:34",
+      "sha": "c418eea3c1",
+      "de": "ba5e4b1720e38fca",
+      "para": "ee73849bb9b7417a"
     }
   ]
 }
