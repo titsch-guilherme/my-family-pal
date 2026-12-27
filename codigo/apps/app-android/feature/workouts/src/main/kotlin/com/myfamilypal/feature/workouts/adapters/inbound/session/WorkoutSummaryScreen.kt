@@ -106,7 +106,9 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
                 // Saved without network: the "Não sincronizada" banner on the summary says it (ResumoTreino · semRede).
                 is SummaryEffect.Saved -> if (e.outcome.synced) {
                     val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d.toString(), it) } ?: res.getString(R.string.workouts_day_n, d.toString()) }
-                    snackbar.showSnackbar(next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain))
+                    val saved = next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain)
+                    // The session was saved, the workout was not updated: the person has to know both.
+                    snackbar.showSnackbar(if (e.outcome.workoutChanged) "${res.getString(R.string.summary_saved_plain)} ${res.getString(R.string.summary_workout_changed)}" else saved)
                     if (leaveAfterSave) navigator.back()
                 }
             }
@@ -398,7 +400,7 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
             optionalLabel = stringResource(R.string.common_optional),
         )
         val changes = ui.changes
-        if (ui.session.free || changes.any || ui.loadsDiffer) Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (ui.session.free || ui.offersChanges || ui.offersLoads) Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (ui.session.free) {
                 val defaultName = stringResource(R.string.workouts_free_workout)
                 MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, { vm.toggleSaveAsNew(it, defaultName) }, description = stringResource(R.string.summary_save_as_new_help))
@@ -407,8 +409,8 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                 }
             } else {
                 val lines = changeLines(changes, ui.session.workoutName)
-                if (changes.any) MfpCheckbox(stringResource(R.string.summary_update_workout), ui.options.updateWorkout, vm::toggleUpdate, description = lines.joinToString("\n").ifEmpty { null })
-                if (ui.loadsDiffer) MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
+                if (ui.offersChanges) MfpCheckbox(stringResource(R.string.summary_update_workout), ui.options.updateWorkout, vm::toggleUpdate, description = lines.joinToString("\n").ifEmpty { null })
+                if (ui.offersLoads) MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
             }
         }
     }

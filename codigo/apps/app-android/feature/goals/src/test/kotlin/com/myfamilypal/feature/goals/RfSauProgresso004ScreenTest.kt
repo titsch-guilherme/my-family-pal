@@ -33,6 +33,7 @@ class RfSauProgresso004ScreenTest {
         app.sees("81,6 kg", "55% concluído")
         app.seesLabel("a 81,6 kg em 1 dez; alvo 78,0 kg")
         app.doesNotSee("81,4 kg")
+        app.sees("Registro excluído.")
     }
 
     @Test

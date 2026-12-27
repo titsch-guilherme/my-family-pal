@@ -20794,8 +20794,8 @@
       ]
     },
     "summary.workoutChanged": {
-      "en-US": "The workout changed after this session. Nothing was updated.",
-      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
+      "en-US": "The workout changed after this session started. Nothing was updated.",
+      "pt-BR": "O treino mudou depois que esta sessão começou. Nada foi atualizado.",
       "destinos": [
         "ios:workouts",
         "web:workouts",
@@ -21530,6 +21530,15 @@
       "parametros": [
         "name"
       ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.updated": {
+      "en-US": "Goal updated.",
+      "pt-BR": "Objetivo atualizado.",
       "destinos": [
         "android:goals",
         "ios:goals",
@@ -22445,6 +22454,15 @@
     "progress.recordedNoGoal": {
       "en-US": "Entry saved.",
       "pt-BR": "Registro salvo.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.entryDeleted": {
+      "en-US": "Entry deleted.",
+      "pt-BR": "Registro excluído.",
       "destinos": [
         "android:goals",
         "ios:goals",

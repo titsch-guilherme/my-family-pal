@@ -256,7 +256,9 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     fun confirmDeleteEntry() {
         val id = _deleteEntry.value ?: return
         _deleteEntry.value = null
-        act({ useCases.deleteEntry(id) }, onFailure = { e -> e.code == HealthErrors.INITIAL_ENTRY }, settled = { after, _ -> after.entry(id) == null })
+        act({ useCases.deleteEntry(id) }, onFailure = { e -> e.code == HealthErrors.INITIAL_ENTRY }, settled = { after, _ -> after.entry(id) == null }) {
+            emit(HealthEffect.Snackbar(HealthMessage.EntryDeleted))
+        }
     }
 
     override fun onGoalDeleted(goal: Goal) = emit(HealthEffect.Back)

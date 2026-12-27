@@ -38,7 +38,8 @@ sealed interface Load<out T> {
 sealed interface HealthMessage {
     data class GoalCreated(val title: String) : HealthMessage
     data class Recorded(val metric: Metric, val remaining: Double?) : HealthMessage
-    data object Saved : HealthMessage
+    data object GoalUpdated : HealthMessage
+    data object EntryDeleted : HealthMessage
 
     /** The command failed: nothing was kept, and the person tries again (DIV-2178). */
     data object NotSaved : HealthMessage
@@ -295,7 +296,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             settled = { after, _ -> after.goal(goalId)?.let { it.target == target && it.title == form.title && it.deadline == form.deadline } ?: true },
             onSuccess = {
                 _edit.value = null
-                emit(HealthEffect.Snackbar(HealthMessage.Saved))
+                emit(HealthEffect.Snackbar(HealthMessage.GoalUpdated))
             },
         )
     }

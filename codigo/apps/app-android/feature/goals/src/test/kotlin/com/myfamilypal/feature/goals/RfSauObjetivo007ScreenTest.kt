@@ -3,6 +3,8 @@ package com.myfamilypal.feature.goals
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.goals.domain.GoalStatus
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,6 +42,13 @@ class RfSauObjetivo007ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-OBJETIVO-007) C01 Responsável cria o objetivo - whose data it is stays to choose with more than one person`() {
+        val app = HealthScreens(compose)
+        app.goals()
+        assertTrue(app.hasControl("Você") && app.hasControl("Theo"))
+    }
+
+    @Test
     fun `(RF-SAU-OBJETIVO-007) C02 Aviso de saúde - before creating, the app does not replace a professional`() {
         val app = HealthScreens(compose)
         app.goals("theo")
@@ -54,6 +63,8 @@ class RfSauObjetivo007ScreenTest {
         val app = HealthScreens(compose, World(viewer = "theo"))
         app.goals()
         app.sees("Nadar 50 m contínuos")
+        // Only him to choose: "De quem são os dados" is not there (RN-SAU-OBJETIVO-008).
+        assertFalse(app.hasControl("Você"))
         app.goal("g-theo-swim")
         app.tap("Mais ações")
         app.tap("Editar nome, alvo ou prazo")
