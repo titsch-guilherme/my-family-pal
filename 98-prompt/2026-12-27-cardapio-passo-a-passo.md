@@ -33,3 +33,7 @@ Guilherme, no chat do projeto (16:11 UTC):
 Guilherme, nesta thread (16:14 UTC):
 
 > No cardápio coloque uma ação para limpar  o planejamento do dia, e outro para descartar o cardápio como um todo
+
+Guilherme, nesta thread (16:20 UTC):
+
+> R35 aprovado
