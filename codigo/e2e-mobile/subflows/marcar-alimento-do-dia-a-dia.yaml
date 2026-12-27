@@ -2,6 +2,7 @@ appId: ${APP_ID}
 name: "marcar um alimento do dia a dia"
 ---
 # Na tela "Alimentos do dia a dia": busca o alimento, informa a quantidade em gramas e volta à lista.
+# No iPhone a linha da lista pode ser um texto só, com o nome e a quantidade.
 # env: BUSCA (o texto digitado), ALIMENTO (o nome na lista, em regex) e GRAMAS.
 - scrollUntilVisible:
     element: "Adicionar alimento"
@@ -30,5 +31,5 @@ name: "marcar um alimento do dia a dia"
 - runFlow: fechar-teclado.yaml
 - tapOn: "Adicionar"
 - extendedWaitUntil:
-    visible: "Tirar ${ALIMENTO}"
+    visible: "(.*, )?Tirar ${ALIMENTO}(, .*)?|${ALIMENTO}, \\d.*"
     timeout: 20000
