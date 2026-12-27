@@ -95,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Piso de segurança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C08 Falta altura, sexo ou idade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C09 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Perder peso | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 
 ## 2. Execuções
 
@@ -111,6 +112,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-25 | `cf77dff3` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747; peso digitado antes de a unidade chegar (DIV-1958): foods 237, teclado 16 |
 | E8 | 2026-12-25 | `719c798e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747, correção da revisão: o peso é limpo só quando a unidade do peso muda; foods 239, recipes 65, menu 112, teclado 16 |
 | E9 | 2026-12-25 | `ac00bd08` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755; no Android, o peso digitado é limpo quando a unidade do peso muda (DIV-1958); suíte do Android com 2.852 testes |
+| E10 | 2026-12-27 | `SHAFIX` | Local (JVM, Gradle) | passou | PR do conserto da DEC-2420; suíte Android do 02 |
 
 ## 3. RNF verificados junto
 
