@@ -5,11 +5,17 @@ import java.time.LocalDate
 
 /** Commands and queries of the health service for goals, progress and body assessments (codigo/contratos/health). */
 interface HealthGateway {
+    /** The session ended: what is kept in memory for the account goes with it (ADR-0038, DIV-2090). */
+    fun signedOut() = Unit
+
     /** The member's local date: the device clock in the HTTP adapter (DEC-120), the seed's day in the fake. */
     fun today(): LocalDate
 
     /** ListGoals + GetProgressHistory of the visible members, with the family's members and the signed-in one. */
     suspend fun snapshot(): MfpResult<HealthSnapshot>
+
+    /** GetProgressHistory of a goal: the ids of what counts for it and of the older entries of its measure (RN-SAU-PROGRESSO-008). */
+    suspend fun goalEntries(goal: Goal): MfpResult<Set<String>>
 
     /** CreateGoal: the initial value becomes the first entry (RN-SAU-OBJETIVO-003). Returns the goal id. */
     suspend fun createGoal(command: CreateGoalCommand): MfpResult<String>

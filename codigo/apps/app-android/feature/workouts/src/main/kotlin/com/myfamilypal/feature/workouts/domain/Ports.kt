@@ -24,6 +24,12 @@ interface ExerciseRepository {
     /** Removes it from every workout that uses it (RN-SAU-EXERCICIO-005). The command answers with the envelope only (DEC-050). */
     suspend fun deleteCustom(exerciseId: String): MfpResult<Unit>
 
+    /** The family's video of the exercise, or null without one (RF-SAU-EXERCICIO-007). */
+    suspend fun video(exerciseId: String): MfpResult<ExerciseVideo?>
+
+    /** Keeps [url] as the family's video, or takes it away (null); answers what the exercise is left with. */
+    suspend fun setVideo(exerciseId: String, url: String?): MfpResult<ExerciseVideo?>
+
     /** How many workouts of the family use the exercise (the warning before deleting). */
     suspend fun workoutsUsing(exerciseId: String): MfpResult<Int>
 }
@@ -37,6 +43,9 @@ interface WorkoutRepository {
 
     suspend fun save(workout: Workout): MfpResult<Workout>
 
+    /** A new workout, in its [placement] of the active plan; without one (or without an active plan) it is free (RN-SAU-TREINO-017). */
+    suspend fun create(workout: Workout, placement: PlanPlacement?): MfpResult<Workout>
+
     suspend fun delete(workoutId: String): MfpResult<Unit>
 
     /** The member's active plan, if any. */
@@ -44,8 +53,26 @@ interface WorkoutRepository {
 
     suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan>
 
+    /** Takes the workout of a day out of the active plan; [position] is the cycle's, or the weekday's from Monday (RF-SAU-TREINO-017). */
+    suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit>
+
+    /** The active plan, the family's saved plans and the free workouts of the member (RF-SAU-TREINO-018). */
+    suspend fun shelf(memberId: String): MfpResult<PlanShelf>
+
+    /** The active plan goes to the saved ones. */
+    suspend fun archivePlan(planId: String): MfpResult<Unit>
+
+    /** A saved plan becomes the member's active one: their own as it was, someone else's as an independent copy. */
+    suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit>
+
+    /** Deletes a saved plan; its workouts stay. */
+    suspend fun deletePlan(planId: String): MfpResult<Unit>
+
     /** Independent copy of a workout or of the whole plan for another member (RN-SAU-TREINO-016). */
     suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult>
+
+    /** What an exercise that enters a workout of the member starts with; the app's own when never changed (RF-SAU-TREINO-019). */
+    suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults>
 
     /** A workout done without the guided session (RF-SAU-TREINO-007 C04); the plan moves on by itself. */
     suspend fun logDone(log: QuickLog): MfpResult<Unit>
@@ -55,6 +82,9 @@ enum class CopyScope { Workout, Plan }
 
 /** Who is looking and their family (outbound port, from the identity service). */
 fun interface HealthMembers {
+    /** The session ended: what is kept in memory for the account goes with it (ADR-0038, DIV-2090). */
+    fun signedOut() = Unit
+
     /** `refresh`: reads the family again instead of answering with what was read before (a member added since then shows). */
     suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer>
 
