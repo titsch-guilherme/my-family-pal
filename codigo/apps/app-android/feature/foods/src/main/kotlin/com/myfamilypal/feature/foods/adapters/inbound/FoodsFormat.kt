@@ -65,7 +65,9 @@ internal object FoodsFormat {
     fun categoryName(id: String?) = NutritionNames.categories.nameOf(id, locale())
     fun allergenName(id: String) = NutritionNames.allergens.nameOf(id, locale())
     fun dietName(id: String) = NutritionNames.diets.nameOf(id, locale())
-    fun measureKindName(id: String) = NutritionNames.measureKinds.nameOf(id, locale())
+    /** "fatia", "porção". The kind a food gets by default is "porção", as in the screens, and not the "Porção padrão" of the catalog (DIV-2224). */
+    fun measureKindName(res: Resources, id: String) =
+        if (id == "serving") res.getString(R.string.nutrition_serving) else lower(NutritionNames.measureKinds.nameOf(id, locale()))
     fun nutrientName(id: String) = NutritionNames.nutrients.firstOrNull { it.id == id }?.name(locale()) ?: id
     fun nutrientUnit(id: String) = NutritionNames.nutrients.firstOrNull { it.id == id }?.unit ?: "g"
     fun nutrientParent(id: String): String? = NutritionNames.nutrients.firstOrNull { it.id == id }?.parent
@@ -73,12 +75,12 @@ internal object FoodsFormat {
     fun lower(text: String) = text.lowercase(locale())
 
     /** "unidade", "copo": the measure's own name, else the kind's name in lower case. */
-    fun measureName(m: Measure) = m.name ?: lower(measureKindName(m.kind))
+    fun measureName(res: Resources, m: Measure) = m.name ?: measureKindName(res, m.kind)
 
     /** Kinds the list shows by name ("1 porção"); other default measures come already named. */
     private val KINDS = setOf("serving", "unit", "slice", "piece", "small", "medium", "large")
 
-    fun defaultMeasureName(value: String) = if (value in KINDS) lower(measureKindName(value)) else value
+    fun defaultMeasureName(res: Resources, value: String) = if (value in KINDS) measureKindName(res, value) else value
 
     /** "12 nov" style short date of an instant (`createdAt`, `changedAt`), on the user's calendar (DIV-1172). */
     fun shortDate(iso: String, zone: ZoneId = ZoneId.systemDefault()): String = runCatching {

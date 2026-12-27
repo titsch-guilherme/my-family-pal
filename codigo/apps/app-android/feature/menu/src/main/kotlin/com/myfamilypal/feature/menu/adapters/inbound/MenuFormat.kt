@@ -113,11 +113,13 @@ internal object MenuFormat {
             }
             return "${num(FoodUnits.shown(s.quantity, liquid))} $unit"
         }
-        return measureText(s.quantity, s.measureName)
+        return measureText(res, s.quantity, s.measureName)
     }
 
     /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
-    private fun measureText(quantity: Double, measureName: String): String {
+    private fun measureText(res: Resources, quantity: Double, measureName: String): String {
+        // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+        if (measureName == "serving") return "${num(quantity)} ${servingUnit(res, quantity)}"
         val known = NutritionNames.measureKinds.associate { it.id to lower(it.name(locale())) } + NutritionNames.universalMeasures.associate { it.id to lower(it.name(locale())) }
         val name = known[measureName] ?: measureName
         val one = if (locale().language == "pt") quantity < 2 else quantity == 1.0
@@ -132,7 +134,7 @@ internal object MenuFormat {
      * [us] units of the preferences.
      */
     fun shoppingAmount(res: Resources, amount: ShoppingAmount, us: Boolean): String {
-        amount.measure?.let { return measureText(upTo(it.quantity, 1.0), it.measureName) }
+        amount.measure?.let { return measureText(res, upTo(it.quantity, 1.0), it.measureName) }
         if (us) {
             val shown = UnitConversion.fromSi(amount.value, if (amount.liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz)
             return "${num(upTo(shown, 0.1), 1)} ${res.getString(if (amount.liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz)}"

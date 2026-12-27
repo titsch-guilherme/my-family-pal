@@ -59,7 +59,7 @@ class RfAliAlimento019MenuTest : MenuScreenTest() {
         try {
             Locale.setDefault(Locale.forLanguageTag("pt-BR"))
             assertEquals(
-                listOf("2 fatias", "2 colheres de sopa", "2 onças fluidas", "2 porções padrão", "2 colheres de chá", "2 pote da vó"),
+                listOf("2 fatias", "2 colheres de sopa", "2 onças fluidas", "2 porções", "2 colheres de chá", "2 pote da vó"),
                 listOf("slice", "tablespoon", "fluid-ounce", "serving", "colher de chá", "pote da vó").map { portion(it) },
             )
             assertEquals("1,5 fatia", portion("slice", 1.5))

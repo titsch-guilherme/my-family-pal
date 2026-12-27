@@ -1,7 +1,9 @@
 package com.myfamilypal.feature.recipes
 
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesFormat
+import com.myfamilypal.feature.recipes.domain.Measure
 import java.util.Locale
+import org.robolectric.RuntimeEnvironment
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -37,20 +39,29 @@ class RfAliReceita008Test : RecipesScreenTest() {
 
     @Test
     fun `(RF-ALI-RECEITA-008) DIV-2034 a medida do ingrediente vai para o plural do idioma`() {
+        val res = RuntimeEnvironment.getApplication().resources
         val saved = Locale.getDefault()
         try {
             Locale.setDefault(Locale.forLanguageTag("pt-BR"))
             assertEquals(
-                listOf("xícaras", "colheres de sopa", "onças fluidas", "porções padrão"),
-                listOf("cup", "tablespoon", "fluid-ounce", "serving").map { RecipesFormat.measureLabel(it, 2.0) },
+                listOf("xícaras", "colheres de sopa", "onças fluidas"),
+                listOf("cup", "tablespoon", "fluid-ounce").map { RecipesFormat.measureLabel(res, it, 2.0) },
             )
-            assertEquals("colher de sopa", RecipesFormat.measureLabel("tablespoon", 1.5))
-            assertEquals(listOf("escumadeiras", "un", "pote da vó", "colheres de chá"), listOf("escumadeira", "un", "pote da vó", "colher de chá").map { RecipesFormat.measureLabel(it, 2.0) })
+            assertEquals("colher de sopa", RecipesFormat.measureLabel(res, "tablespoon", 1.5))
+            assertEquals(listOf("escumadeiras", "un", "pote da vó", "colheres de chá"), listOf("escumadeira", "un", "pote da vó", "colher de chá").map { RecipesFormat.measureLabel(res, it, 2.0) })
             Locale.setDefault(Locale.US)
-            assertEquals(listOf("tablespoons", "fluid ounces", "medium"), listOf("tablespoon", "fluid-ounce", "medium").map { RecipesFormat.measureLabel(it, 2.0) })
-            assertEquals("tablespoons", RecipesFormat.measureLabel("tablespoon", 1.5))
+            assertEquals(listOf("tablespoons", "fluid ounces", "medium"), listOf("tablespoon", "fluid-ounce", "medium").map { RecipesFormat.measureLabel(res, it, 2.0) })
+            assertEquals("tablespoons", RecipesFormat.measureLabel(res, "tablespoon", 1.5))
         } finally {
             Locale.setDefault(saved)
         }
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-008) a medida sem nome é porção, como em Alimentos (DIV-2224)`() {
+        val res = RuntimeEnvironment.getApplication().resources
+        assertEquals("porção (50 g)", RecipesFormat.measureOption(res, Measure("medida-1", "serving", null, 50.0), liquid = false))
+        assertEquals("pote (50 g)", RecipesFormat.measureOption(res, Measure("medida-2", "serving", "pote", 50.0), liquid = false))
+        assertEquals(listOf("porção", "porção", "porções"), listOf(1.0, 1.5, 2.0).map { RecipesFormat.measureLabel(res, "serving", it) })
     }
 }
