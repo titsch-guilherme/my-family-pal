@@ -63,7 +63,19 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Escolha como registrar."
     timeout: 10000
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo texto, e só o campo, que é o segundo, abre o menu.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Como registrar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Como registrar"
+          index: 1
 - tapOn: "Carga e repetições"
 - assertNotVisible: "Escolha como registrar."
 - tapOn: "Salvar e adicionar"
@@ -73,7 +85,10 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "rosca direta"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Escolher Rosca direta"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible: ".*2 exercícios.*"
@@ -88,12 +103,18 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Escolher Subida da casa da Ana"
     timeout: 30000
-- tapOn: "Escolher Subida da casa da Ana"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Subida da casa da Ana"
 - tapOn: "subida da casa"
 - eraseText: 20
 - inputText: "rosca direta"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Escolher Rosca direta"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible:

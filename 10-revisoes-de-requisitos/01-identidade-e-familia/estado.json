@@ -4857,13 +4857,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-054: vale o RF aprovado (RF-SAU-EXERCICIO-004 C04, rodada 2026-12-26-r40 do módulo 03)",
+          "regra": "DEC-054: destino de textos já aprovados para a plataforma que passa a usá-los; nenhum texto muda",
           "divergencias": [
-            "DIV-2159"
+            "DIV-2104"
           ],
-          "hash": "008647adf73ed597",
+          "hash": "0c9f2341cc773101",
           "hash_anterior": "3091bac726e4f446",
-          "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-SAU-EXERCICIO-004 C04, rodada 2026-12-26-r40 do módulo 03)); DIV-2159"
+          "feedback": "correção mecânica (DEC-054: destino de textos já aprovados para a plataforma que passa a usá-los; nenhum texto muda); DIV-2104"
         },
         {
           "rodada": "2026-12-25-r35",
@@ -4886,36 +4886,6 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-054: vale o RF aprovado; só destinos do iPhone acrescentados",
-          "divergencias": [
-            "DIV-535",
-            "DIV-2118",
-            "DIV-2158"
-          ],
-          "hash": "33b462283561c915",
-          "hash_anterior": "008647adf73ed597",
-          "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só destinos do iPhone acrescentados); DIV-535, DIV-2118, DIV-2158"
-        },
-        {
-          "rodada": "2026-12-25-r35",
-          "data": "2026-12-26",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: destino de textos já aprovados para a plataforma que passa a usá-los; nenhum texto muda",
-          "divergencias": [
-            "DIV-2104"
-          ],
-          "hash": "0c9f2341cc773101",
-          "hash_anterior": "3091bac726e4f446",
-          "feedback": "correção mecânica (DEC-054: destino de textos já aprovados para a plataforma que passa a usá-los; nenhum texto muda); DIV-2104"
-        },
-        {
-          "rodada": "2026-12-25-r35",
-          "data": "2026-12-26",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
           "regra": "DEC-054: vale o texto aprovado; só entra o destino ios:workouts",
           "divergencias": [
             "DIV-348"
@@ -4923,6 +4893,20 @@
           "hash": "e92c1b5abac6e7d3",
           "hash_anterior": "3091bac726e4f446",
           "feedback": "correção mecânica (DEC-054: vale o texto aprovado; só entra o destino ios:workouts); DIV-348"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado (RF-SAU-EXERCICIO-004 C04, rodada 2026-12-26-r40 do módulo 03)",
+          "divergencias": [
+            "DIV-2159"
+          ],
+          "hash": "008647adf73ed597",
+          "hash_anterior": "3091bac726e4f446",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-SAU-EXERCICIO-004 C04, rodada 2026-12-26-r40 do módulo 03)); DIV-2159"
         },
         {
           "rodada": "2026-12-25-r35",
@@ -5371,6 +5355,22 @@
           "feedback": "correção mecânica (DEC-003: vale o RF aprovado; o texto do erro geral já existe); DIV-2180"
         },
         {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado; só destinos do iPhone acrescentados",
+          "divergencias": [
+            "DIV-535",
+            "DIV-2118",
+            "DIV-2158"
+          ],
+          "hash": "33b462283561c915",
+          "hash_anterior": "008647adf73ed597",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só destinos do iPhone acrescentados); DIV-535, DIV-2118, DIV-2158"
+        },
+        {
           "rodada": "2026-12-26-r37",
           "data": "2026-12-26",
           "revisor": "Guilherme",
@@ -5387,6 +5387,39 @@
           "hash": "b718dfd8a07fbde5",
           "hash_anterior": "0f6980bb608d2c52",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só cresce a lista de plataformas de textos já aprovados); DIV-2152, DIV-2154, DIV-2158, DIV-2159, DIV-2181"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-348",
+            "DIV-2104",
+            "DIV-2118"
+          ],
+          "hash": "fb5bc193881fa424",
+          "hash_anterior": "0f6980bb608d2c52",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-348, DIV-2104, DIV-2118"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2152",
+            "DIV-2154",
+            "DIV-2158",
+            "DIV-2159"
+          ],
+          "hash": "b718dfd8a07fbde5",
+          "hash_anterior": "fb5bc193881fa424",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2152, DIV-2154, DIV-2158, DIV-2159"
         }
       ],
       "decisao": "aprovado",

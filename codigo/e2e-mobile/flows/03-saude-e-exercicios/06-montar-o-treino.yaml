@@ -65,7 +65,19 @@ onFlowComplete:
 - assertVisible: "Subida no caixote"
 - tapOn: "Quadríceps"
 # Nada vem escolhido em "Como registrar" (EXERCICIO-003 C02).
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo texto, e só o campo, que é o segundo, abre o menu.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Como registrar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Como registrar"
+          index: 1
 - tapOn: "Carga e repetições"
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
