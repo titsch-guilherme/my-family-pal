@@ -110,7 +110,7 @@ describe('HTTP session gateway (x-result answers)', () => {
       const result = { durationMinutes: 58, setCount: 21, volumeKg: 6748, musclesPrimary: [], musclesSecondary: [], records: [], nextWorkoutId: null, createdWorkoutId: null, ...(workoutUpdated === undefined ? {} : { workoutUpdated }) };
       const { http } = fakeHttp({ ...context, FinishWorkoutSession: { status: 'completed', aggregateId: 's-1', result } });
       const saved = await createHttpSessionGateway(http, createHttpHousehold(http)).finishSession(session, { finishedAt: '2026-12-08T13:40:00Z', updateWorkout, useTodayLoadsAsTargets: false, recordedBy: 'm-1' } as never);
-      return saved.workoutChanged ?? false;
+      return saved.workoutEdited ?? false;
     };
     expect(await finish(true, false)).toBe(true);
     expect(await finish(true, true)).toBe(false);

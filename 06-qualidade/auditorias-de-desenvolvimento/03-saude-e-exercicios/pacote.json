@@ -487,7 +487,7 @@
     "TEXTO:summary.saveAsNewHelp": "c15c4cef2308ff91",
     "TEXTO:summary.saveOrDiscard": "54073b8bab34b0a4",
     "TEXTO:summary.saved": "3ed217c816a3ec21",
-    "TEXTO:summary.savedPlain": "988faacd82dd54f3",
+    "TEXTO:summary.savedPlain": "7beb38685b16b6f6",
     "TEXTO:summary.setWeight": "f64b1923766228f9",
     "TEXTO:summary.sets": "c37ff49c832d1464",
     "TEXTO:summary.subtitle": "3aa3a00153f8058b",
@@ -720,7 +720,7 @@
     "TEXTO:summary.bringToWorkout": "d3afa5f4911939dd",
     "TEXTO:summary.saveNewAction": "a5432b2324aa45af",
     "TEXTO:summary.updateAction": "6c1747640cfb7fff",
-    "TEXTO:summary.workoutChanged": "11e8308f7dfeec5b",
+    "TEXTO:summary.workoutChanged": "33871c2e0871354f",
     "TEXTO:summary.workoutUpdated": "e21eca8b033c29fc",
     "TEXTO:exercises.logTypeCountdown": "824792b6a814466a",
     "TEXTO:exercises.logTypeCountdownHint": "2ad2a1295025443a",
@@ -754,7 +754,10 @@
     "TEXTO:session.timeOfSet": "3282ca34ef11366b",
     "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
     "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0",
-    "TEXTO:exercises.deleteOnlyExercise": "6eb6561895bbe1a7"
+    "TEXTO:exercises.deleteOnlyExercise": "6eb6561895bbe1a7",
+    "TEXTO:goals.updated": "af87287d91ecf117",
+    "TEXTO:progress.entryDeleted": "b72a18611d45169e",
+    "TEXTO:summary.workoutEdited": "e020322dfffe8d61"
   },
   "mudancas": [
     {
@@ -9855,6 +9858,60 @@
       "sha": "ea6420fe3b",
       "de": "35fa431d143251b0",
       "para": "82a67e8f87a35795"
+    },
+    {
+      "item": "TEXTO:goals.updated",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T23:35:32",
+      "sha": "f1aa6bf31f",
+      "de": "",
+      "para": "af87287d91ecf117"
+    },
+    {
+      "item": "TEXTO:progress.entryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T23:35:34",
+      "sha": "f1aa6bf31f",
+      "de": "",
+      "para": "b72a18611d45169e"
+    },
+    {
+      "item": "TEXTO:summary.savedPlain",
+      "classe": "decisao",
+      "ref": "DEC-2292",
+      "em": "2026-12-27T23:35:38",
+      "sha": "f1aa6bf31f",
+      "de": "988faacd82dd54f3",
+      "para": "7beb38685b16b6f6"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T23:35:41",
+      "sha": "f1aa6bf31f",
+      "de": "11e8308f7dfeec5b",
+      "para": "f4be414914a4f52e"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T23:37:07",
+      "sha": "f1aa6bf31f",
+      "de": "f4be414914a4f52e",
+      "para": "33871c2e0871354f"
+    },
+    {
+      "item": "TEXTO:summary.workoutEdited",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T23:37:10",
+      "sha": "f1aa6bf31f",
+      "de": "",
+      "para": "e020322dfffe8d61"
     }
   ]
 }

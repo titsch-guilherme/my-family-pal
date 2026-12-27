@@ -155,7 +155,7 @@ class RfSauExecucao017Test {
         open()
         check(UPDATE)
         tap("Atualizar treino")
-        sees("O treino mudou depois que esta sessão começou. Nada foi atualizado.")
+        sees("O treino mudou depois desta sessão. Nada foi atualizado.")
         assertTrue(service.taken.isEmpty())
         doesNotSee("Levar para o treino")
         compose.onNodeWithText("Troca só de hoje", substring = true, useUnmergedTree = true).assertIsDisplayed()

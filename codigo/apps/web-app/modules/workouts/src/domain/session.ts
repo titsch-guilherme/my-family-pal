@@ -131,7 +131,7 @@ export interface FinishResult {
   /** Kept on the device because there was no network. */
   readonly offline: boolean;
   /** An option was asked for and somebody had edited the workout: the session was saved and the workout stayed. */
-  readonly workoutChanged?: boolean;
+  readonly workoutEdited?: boolean;
 }
 
 /* --------------------------------------------------------------------------------------------- sets */

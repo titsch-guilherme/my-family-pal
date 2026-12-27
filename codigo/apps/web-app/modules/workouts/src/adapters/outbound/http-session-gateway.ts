@@ -407,8 +407,8 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
         // The exercises of this workout are now "used": the library list read before is out of date.
         library?.forget?.();
         // Asked for and refused: somebody edited the workout meanwhile (RF-SAU-EXECUCAO-008 C07).
-        const workoutChanged = (options.updateWorkout || options.useTodayLoadsAsTargets) && r.result?.workoutUpdated === false;
-        return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false, ...(workoutChanged ? { workoutChanged } : {}) };
+        const workoutEdited = (options.updateWorkout || options.useTodayLoadsAsTargets) && r.result?.workoutUpdated === false;
+        return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false, ...(workoutEdited ? { workoutEdited } : {}) };
       } catch (e) {
         if (!isOffline(e)) throw e;
         // Nothing of the session goes to the browser's storage (cr01 SAU-007): the draft is in the service. While the

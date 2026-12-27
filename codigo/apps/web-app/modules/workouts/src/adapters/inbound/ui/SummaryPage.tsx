@@ -145,7 +145,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
       }
       setSession(null);
       ended(uc.versionedCommands() > versionedBefore);
-      if (result.workoutChanged) snackbar({ text: `${t.summary.savedPlain} ${t.summary.workoutChanged}` });
+      if (result.workoutEdited) snackbar({ text: `${t.summary.savedPlain} ${t.summary.workoutEdited}` });
       else if (result.next) snackbar({ text: t.summary.saved(result.next.position ? t.workouts.dayWithName(result.next.position, result.next.workoutName) : result.next.workoutName) });
       // Replaces the summary: "back" does not reopen this workout (RF-SAU-EXECUCAO-008 C06).
       navigate(plan, { replace: true });

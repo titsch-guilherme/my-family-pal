@@ -111,7 +111,6 @@ enum T {
     static func goalsPreviousEntries(_ count: Int, _ measure: String) -> String { pick("Os \(count) registros anteriores de \(measure) aparecem no histórico do objetivo.", "The \(count) earlier \(measure) entries appear in the goal's history.") }
     static var goalsCreate: String { pick("Criar objetivo", "Create goal") }
     static func goalsCreated(_ name: String) -> String { pick("Objetivo criado: \(name).", "Goal created: \(name).") }
-    static var goalsUpdated: String { pick("Objetivo atualizado.", "Goal updated.") }
     static var goalsEditTitle: String { pick("Editar objetivo", "Edit goal") }
     static var goalsActionEdit: String { pick("Editar nome, alvo ou prazo", "Edit name, target or deadline") }
     static var goalsComplete: String { pick("Concluir", "Complete") }
@@ -196,7 +195,6 @@ enum T {
     static func progressDeleteBody(_ value: String) -> String { pick("\(value) sai do histórico, e o andamento do objetivo é recalculado.", "\(value) will be removed from the history, and the goal's progress will be recalculated.") }
     static func progressRecorded(_ value: String) -> String { pick("Registro salvo. Faltam \(value) para o alvo.", "Entry saved. \(value) to go.") }
     static var progressRecordedNoGoal: String { pick("Registro salvo.", "Entry saved.") }
-    static var progressEntryDeleted: String { pick("Registro excluído.", "Entry deleted.") }
     static func progressGoalOverline(_ type: String) -> String { pick("Objetivo · \(type)", "Goal · \(type)") }
     static var assessmentNew: String { pick("Nova avaliação", "New assessment") }
     static func assessmentTitle(_ date: String) -> String { pick("Avaliação de \(date)", "Assessment from \(date)") }
