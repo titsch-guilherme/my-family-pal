@@ -67,6 +67,7 @@ public final class SavedSummaryModel {
         do {
             let result = try await useCases.gateway.takeToWorkout(sessionId: sessionId, options: options, key: key)
             settled = true
+            if result == .updated { flow.changedByService = useCases.now }
             // Levada a troca, o exercício de hoje já é o do treino.
             if result == .updated, options.updateWorkout, var c = state.value { c.saved = c.saved.withoutSwaps(); state = .ready(c) }
             notice = result == .updated ? .updated : .workoutChanged

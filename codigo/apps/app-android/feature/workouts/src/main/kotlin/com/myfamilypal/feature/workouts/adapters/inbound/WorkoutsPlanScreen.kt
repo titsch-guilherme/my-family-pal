@@ -134,6 +134,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
                     if (r == SnackbarResult.ActionPerformed) viewModel.undoRemove()
                 }
                 PlanNotice.NotSaved -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.common_network)))
+                PlanNotice.NeedsExercise -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_need_one_exercise)))
                 is PlanNotice.Copied -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_workout_plan_copied, n.targetName)))
                 is PlanNotice.RemovedFromPlan -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_removed_from_plan, n.name)))
                 is PlanNotice.Archived -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_archived, n.planName)))
@@ -158,6 +159,8 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
     val weekly = o?.plan?.model == PlanModel.Weekly
     // On a phone the day covers the overview, so back returns to it before leaving Treinos (RF-APP-NAV-009 C04, DIV-2177).
     BackHandler(enabled = ui?.dayTab == true && !wide) { viewModel.showDay(false) }
+    // The workout on screen. Back in the overview the last one opened is still kept, but the button is not its own (DIV-2294).
+    val shown = ui?.day?.takeIf { if (ui.workoutId != null) ui.dayTab || wide && o?.plan != null else ui.dayTab && !wide }
     HealthFrame(
         title = stringResource(R.string.nav_workouts_section),
         overline = if (other != null) stringResource(R.string.health_overline_member, other.name) else stringResource(R.string.workouts_title),
@@ -166,14 +169,14 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         snackbarAboveDock = true,
         scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.Weekly || it is PlanOverlay.WorkoutActions || it is PlanOverlay.CopyFrom || it is PlanOverlay.NewWorkout || it is PlanOverlay.AddToPlan || it is PlanOverlay.LogDone },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
-        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && (o.nextDay?.workout != null || (ui.workoutId != null && ui.day != null))) ({
+        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && (o.nextDay?.workout != null || shown != null)) ({
             val text = when {
-                ui.workoutId != null || (ui.dayTab && !wide) -> stringResource(R.string.workouts_start_this)
+                shown != null -> stringResource(R.string.workouts_start_this)
                 weekly -> stringResource(R.string.workouts_start)
                 else -> stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
             }
             MfpActionDock(withTabBar = true) {
-                MfpButton(text, { if (ui.workoutId != null || (ui.dayTab && !wide)) viewModel.start() else viewModel.start(o.nextDay?.workout?.id) }, large = true)
+                MfpButton(text, { if (shown != null) viewModel.start(shown.id) else viewModel.start(o.nextDay?.workout?.id) }, large = true)
             }
         }) else if (ui != null && ui.ongoingHere && ui.dayTab && ui.overlay == null) ({
             MfpActionDock(withTabBar = true) { MfpButton(stringResource(R.string.workouts_continue_workout), viewModel::continueSession, large = true) }

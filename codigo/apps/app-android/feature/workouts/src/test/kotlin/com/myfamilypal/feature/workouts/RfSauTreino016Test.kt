@@ -71,8 +71,22 @@ class RfSauTreino016Test {
         advanceUntilIdle()
         val o = assertIs<Load.Ready<PlanUi>>(vm.state.value).value.overview
         assertEquals(THEO, o.member.id)
-        // Theo's own plan: the only target would be himself, who is the source, so the list is empty; from another plan it is [Theo].
-        assertTrue(o.copyTargets.isEmpty())
-        assertEquals(listOf(THEO), com.myfamilypal.feature.workouts.domain.HealthAccess.copyTargets(o.viewer, GUILHERME).map { it.id }, "only their own profile")
+        assertEquals(listOf(THEO), o.copyTargets.map { it.id }, "only their own profile, also when the workout is theirs (DIV-2290)")
+        assertEquals(listOf(THEO), com.myfamilypal.feature.workouts.domain.HealthAccess.copyTargets(o.viewer, GUILHERME).map { it.id })
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-016) C04 A copia para o proprio perfil aparece na tela`() = runTest(main.dispatcher) {
+        val world = HealthWorld().signInAs(THEO)
+        val vm = WorkoutsPlanViewModel(world.workouts, world.exercises)
+        vm.load()
+        advanceUntilIdle()
+        val before = assertIs<Load.Ready<PlanUi>>(vm.state.value).value.overview.workouts
+        vm.openWorkout(before.first().id)
+        vm.openWorkoutActions()
+        vm.copyWorkout()
+        vm.copy()
+        advanceUntilIdle()
+        assertEquals(before.size + 1, assertIs<Load.Ready<PlanUi>>(vm.state.value).value.overview.workouts.size, "the copy is listed without leaving the screen")
     }
 }

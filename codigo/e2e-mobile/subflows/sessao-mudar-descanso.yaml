@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "mudar o descanso de um exercício do treino"
+---
+# No detalhe do treino. env: EXERCICIO (nome inteiro) e DESCANSO (m:ss).
+- runFlow:
+    file: abrir-series.yaml
+    env:
+      EXERCICIO: ${EXERCICIO}
+- runFlow: tocar-descanso-entre-series.yaml
+- eraseText: 6
+- inputText: ${DESCANSO}
+- runFlow: fechar-teclado-da-folha.yaml
+- waitForAnimationToEnd
+- tapOn: "Pronto"
+- extendedWaitUntil:
+    notVisible: "${EXERCICIO} · séries"
+    timeout: 20000
+- waitForAnimationToEnd

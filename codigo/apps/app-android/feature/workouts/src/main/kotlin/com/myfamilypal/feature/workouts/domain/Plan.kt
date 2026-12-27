@@ -148,8 +148,8 @@ object HealthAccess {
     /** Members whose workouts the viewer can open, themself first. */
     fun visibleMembers(viewer: HealthViewer): List<HealthMember> = viewer.members.filter { canManage(viewer, it.id) }
 
-    /** Copy targets of a plan of [sourceMemberId]: whoever the viewer manages, except the source; a dependent only themself. */
+    /** Copy targets of a plan of [sourceMemberId]: whoever the viewer manages, except the source; a dependent only their own profile, also from it (DIV-2290). */
     fun copyTargets(viewer: HealthViewer, sourceMemberId: String): List<HealthMember> =
-        if (viewer.self.dependent) listOfNotNull(viewer.self.takeIf { it.id != sourceMemberId })
+        if (viewer.self.dependent) listOf(viewer.self)
         else visibleMembers(viewer).filter { it.id != sourceMemberId }
 }

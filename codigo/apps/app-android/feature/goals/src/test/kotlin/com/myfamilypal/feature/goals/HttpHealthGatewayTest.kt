@@ -48,6 +48,7 @@ import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Collections
 
 /**
  * The HTTP adapter of the health service (B1 of the PR 68 review): every command body is checked against the JSON
@@ -61,7 +62,8 @@ class HttpHealthGatewayTest {
     /** Captured health requests: the name of the contract and its body or parameters. */
     private class Call(val request: HttpRequestData, val name: String, val body: JsonElement?)
 
-    private val calls = mutableListOf<Call>()
+    /** Synchronized: the snapshot asks for every member at once and the mock engine answers on several threads. */
+    private val calls: MutableList<Call> = Collections.synchronizedList(mutableListOf())
     private var commandAnswer: () -> Pair<String, HttpStatusCode> = { """{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""" to HttpStatusCode.OK }
 
     private var context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
