@@ -20,7 +20,7 @@ import Testing
         #expect(food.measures.first?.name == "pacote" && food.measures.first?.baseAmount == 30)
     }
 
-    @Test("[RF-ALI-ALIMENTO-016] C02 Etapas") func rfAliAlimento016C02() async throws {
+    @Test("[RF-ALI-ALIMENTO-016] C02 Cadastro numa página") func rfAliAlimento016C02() async throws {
         let m = await FoodsWorld().form()
         perServing(m)
         // The serving comes first: without it the form does not validate the serving.
@@ -30,7 +30,18 @@ import Testing
         #expect(m.content!.form.validate().input != nil)
     }
 
-    @Test("[RF-ALI-ALIMENTO-016] C03 Porção sem quantidade") func rfAliAlimento016C03() async throws {
+    @Test("[RF-ALI-ALIMENTO-016] C03 Porção personalizada sem nome") func rfAliAlimento016C03() async throws {
+        let w = FoodsWorld()
+        let m = await w.form()
+        perServing(m)
+        m.edit { $0.servingAmount = "40"; $0.carbsG = "32"; $0.proteinG = "1"; $0.fatG = "5" }
+        #expect(await m.save() == nil)
+        let food = try #require(await w.state().family.first { $0.name == "Biscoito de polvilho" })
+        let measure = try #require(food.measures.first)
+        #expect(measure.kind == "serving" && measure.baseAmount == 40 && measure.name == nil)
+    }
+
+    @Test("[RF-ALI-ALIMENTO-016] Porção sem quantidade é recusada") func servingWithoutAmount() async throws {
         let w = FoodsWorld()
         let m = await w.form()
         perServing(m)
