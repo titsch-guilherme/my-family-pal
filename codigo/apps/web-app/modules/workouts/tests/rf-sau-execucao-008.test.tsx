@@ -140,7 +140,7 @@ describe('RF-SAU-EXECUCAO-008 Falha do serviço', () => {
     await heading('Treino concluído');
     await click('Descartar treino');
     fireDiscard(await screen.findByRole('alertdialog', { name: 'Descartar este treino?' }));
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(fake.state.session.sessions.has(GUILHERME)).toBe(true);
   });
 
@@ -148,7 +148,7 @@ describe('RF-SAU-EXECUCAO-008 Falha do serviço', () => {
     const fake = await open('/workouts/session/summary?state=resumo', { edit: (f) => ((f.session as { finishSession: unknown }).finishSession = async () => Promise.reject(new Error('down'))) });
     await heading('Treino concluído');
     await click('Salvar treino');
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect((screen.getByRole('button', { name: 'Salvar treino' }) as HTMLButtonElement).disabled).toBe(false);
     expect(fake.state.session.sessions.has(GUILHERME)).toBe(true);
   });

@@ -97,7 +97,7 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
         unsent.current = n !== count.current;
         if (uc.hasEnded(shown)) return;
         if (n === count.current) show(confirmed.current);
-        snackbar({ text: t.common.loadError, tone: 'error' });
+        snackbar({ text: t.workouts.saveFailed, tone: 'error' });
       } finally {
         if (n === count.current) setSending(false);
       }

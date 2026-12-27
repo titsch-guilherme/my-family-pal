@@ -148,7 +148,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
       // Replaces the summary: "back" does not reopen this workout (RF-SAU-EXECUCAO-008 C06).
       navigate(plan, { replace: true });
     } catch {
-      snackbar({ text: t.common.loadError, tone: 'error' });
+      snackbar({ text: t.workouts.saveFailed, tone: 'error' });
     } finally {
       ending.current = false;
       setSaving(false);
@@ -166,7 +166,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
       ending.current = false;
       setDiscardingNow(false);
       setDiscarding(false);
-      snackbar({ text: t.common.loadError, tone: 'error' });
+      snackbar({ text: t.workouts.saveFailed, tone: 'error' });
       return;
     }
     setSession(null);
