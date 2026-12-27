@@ -1,0 +1,43 @@
+appId: ${APP_ID}
+name: "reler os Treinos até um texto aparecer"
+---
+# A leitura do serviço atrasa o comando e a visão geral lê uma vez só: enquanto TEXTO não aparece, troca de seção
+# (Objetivos e de volta), como faria uma pessoa, para a tela ler de novo. Termina com TEXTO na tela.
+# env: TEXTO (regex do texto inteiro).
+- waitForAnimationToEnd
+# No iPhone, quem salva a sessão volta ao dia do treino: vai antes para a visão geral.
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Visão geral"
+    commands:
+      - tapOn: "Visão geral"
+      - waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Objetivos"
+    direction: UP
+- scrollUntilVisible:
+    element: ${TEXTO}
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- repeat:
+    times: 5
+    while:
+      notVisible: ${TEXTO}
+    commands:
+      - scrollUntilVisible:
+          element: "Objetivos"
+          direction: UP
+      - tapOn: "Objetivos"
+      - waitForAnimationToEnd
+      - tapOn: "Treinos"
+      - waitForAnimationToEnd
+      - scrollUntilVisible:
+          element: ${TEXTO}
+          direction: DOWN
+          timeout: 8000
+          optional: true
+- extendedWaitUntil:
+    visible: ${TEXTO}
+    timeout: 10000

@@ -1,0 +1,189 @@
+appId: ${APP_ID}
+name: "[RF-SAU-OBJETIVO-001][RF-SAU-EXERCICIO-005] 63 objetivos e histórico de outro adulto"
+tags:
+  - 03-saude-e-exercicios
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 63 — Objetivos e histórico de outro adulto (módulo 03). Caixa preta contra dev (ADR-0066):
+# três contas num aparelho, uma por vez. A Ana faz um treino de agachamento com 60 kg e cria um objetivo de peso; o
+# Bruno, outro adulto, vê os objetivos dela e o histórico do exercício; a Lia, dependente com conta, abre o mesmo
+# exercício e não encontra histórico nenhum, porque só vê o próprio. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-OBJETIVO-001 · C03 Outro adulto
+#   RF-SAU-EXERCICIO-005 · C03 Histórico de outro membro
+#
+# No iPhone o link do convite abre no Safari (PQ-182): a pessoa aceita pelo web-app e segue no app.
+
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - stopApp: com.apple.mobilesafari
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bruno Teste"
+      CONTA: bruno
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+      CONTA: lia
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+
+# A Ana faz uma sessão de agachamento com 60 kg.
+- runFlow:
+    file: ../../subflows/sessao-criar-treino.yaml
+    env:
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "60", REPS: "10" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- tapOn: "Registrar série 2"
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- tapOn: "Registrar série 3"
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 15000
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+
+# E cria um objetivo de peso.
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 30000
+- tapOn: "Criar o primeiro objetivo"
+- runFlow:
+    file: ../../subflows/objetivo-criar-peso.yaml
+    env: { PARTIDA: "70", ALVO: "65", UNIDADE: "kg" }
+
+# Ela cadastra a Lia, com o convite de vínculo, e convida o Bruno.
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- scrollUntilVisible:
+    element: "Compartilhar convite de vínculo"
+    direction: DOWN
+- tapOn: "Compartilhar convite de vínculo"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- evalScript: ${output.linkLia = output.link}
+- extendedWaitUntil:
+    visible: "Vínculo pendente"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Bruno"
+- evalScript: ${output.linkBruno = output.link}
+
+# O Bruno aceita o convite e escolhe a Ana nos Objetivos: vê o objetivo dela (OBJETIVO-001 C03).
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.bruno.email}
+      SENHA: ${output.bruno.senha}
+      LINK: ${output.linkBruno}
+      BOTAO: "Aceitar convite"
+      AREA: "Saúde"
+      SAIR: "sim"
+- tapOn:
+    text: "Saúde"
+    index: -1
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 30000
+- tapOn: "Ana.*"
+- extendedWaitUntil:
+    visible: "Chegar a 65 kg.*"
+    timeout: 30000
+- assertNotVisible: "Nenhum objetivo ainda"
+- takeScreenshot: ${PLAT}-e2e-03-63-objetivos-da-ana
+
+# Com a Ana escolhida, o exercício mostra a última vez dela, e o histórico diz de quem é (EXERCICIO-005 C03).
+- tapOn: "Treinos"
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Ana.*"
+- runFlow:
+    file: ../../subflows/sessao-abrir-historico.yaml
+    env:
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+      ESPERADO: "1RM estimado: 84.kg"
+- tapOn: "Ver histórico"
+- extendedWaitUntil:
+    visible: "Histórico.·.Ana.*"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".*60 × 10.*60 × 12.*60 × 12.*"
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: ${PLAT}-e2e-03-63-historico-da-ana
+- runFlow: ../../subflows/voltar.yaml
+- runFlow: ../../subflows/voltar.yaml
+- runFlow: ../../subflows/voltar.yaml
+
+# A Lia vincula a conta: sem seletor de membros, abre o mesmo exercício e não há histórico, nem o da Ana.
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Bruno"
+      EMAIL: ${output.lia.email}
+      SENHA: ${output.lia.senha}
+      LINK: ${output.linkLia}
+      BOTAO: "Vincular conta"
+      AREA: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- assertNotVisible: "Ana.*"
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "agachamento liv"
+- waitForAnimationToEnd
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Agachamento livre"
+    timeout: 20000
+- tapOn: "Agachamento livre"
+- extendedWaitUntil:
+    visible: "Ilustração do exercício"
+    timeout: 20000
+- waitForAnimationToEnd
+- assertNotVisible: "Sua última vez"
+- scrollUntilVisible:
+    element: "Músculos"
+    direction: DOWN
+- assertNotVisible: "Sua última vez"
+- assertNotVisible: "Ver histórico"
+- takeScreenshot: ${PLAT}-e2e-03-63-exercicio-da-lia

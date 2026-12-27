@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+name: "registrar um valor no objetivo aberto"
+---
+# No detalhe de um objetivo de peso: registra VALOR com a data de DIAS dias atrás e espera a folha fechar.
+# env: VALOR; DIAS (0 fica com hoje).
+- scrollUntilVisible:
+    element: "Registrar peso"
+    direction: DOWN
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: ${VALOR}
+- runFlow: fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      true: ${DIAS != '0'}
+    commands:
+      - runFlow:
+          file: objetivo-escolher-data.yaml
+          env:
+            DIAS: ${DIAS}
+- waitForAnimationToEnd
+- repeat:
+    times: 2
+    while:
+      visible: "Salvar registro"
+    commands:
+      - tapOn:
+          text: "Salvar registro"
+          optional: true
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Salvar registro"
+    timeout: 15000

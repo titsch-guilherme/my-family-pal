@@ -1,0 +1,194 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-016] 45 treinos do dependente e cópias"
+tags:
+  - 03-saude-e-exercicios
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 45 — Treinos do dependente e cópias entre membros (módulo 03). Caixa preta contra dev (ADR-0066): a Ana monta
+# e faz um treino com carga, cria um treino para o dependente Theo, copia o dela para ele, muda o original e confere que
+# a cópia ficou como estava. No fim, copia o treino do Theo para ela e vê os dois na própria lista. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-001 · C01 Lista
+#   RF-SAU-TREINO-008 · C01 Responsável
+#   RF-SAU-TREINO-016 · C02 Copiar para um dependente; C03 Cópia independente
+#
+# Aqui se copiam treinos; a cópia de um plano inteiro entre dois adultos está na jornada 65.
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+
+# O treino da Ana, com 40 kg em todas as séries.
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "agachamento livre"
+      EXERCICIO: "Agachamento livre"
+      NOME: "Corpo todo"
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "Corpo todo"
+- tapOn: "Ações de Agachamento livre"
+- waitForAnimationToEnd
+- tapOn: "Editar séries e descanso.*"
+- extendedWaitUntil:
+    visible: "Agachamento livre · séries"
+    timeout: 10000
+- tapOn: "Carga da série 1"
+- inputText: "40"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- waitForAnimationToEnd
+- tapOn: "Aplicar às séries seguintes.*"
+- tapOn: "Pronto"
+- extendedWaitUntil:
+    visible: "3 × 12.·.40 kg"
+    timeout: 20000
+
+# Ela faz o treino hoje.
+- waitForAnimationToEnd
+- tapOn: "Iniciar este treino"
+- runFlow: ../../subflows/plano-fazer-treino.yaml
+
+# O dependente Theo entra na família.
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Theo"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- tapOn:
+    text: "Saúde"
+    index: -1
+
+# Ana cria um treino para o Theo; ele entra direto na lista dele, sem aprovação, e não na da Ana (TREINO-008 C01).
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Theo"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+      NOME: "Treino do Theo"
+- assertNotVisible: ".*[Aa]prova.*"
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Você"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "(.*, )?Corpo todo(, .*)?"
+- assertNotVisible: "(.*, )?Treino do Theo(, .*)?"
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "Corpo todo"
+
+# "Copiar para…" do treino da Ana: o Theo é o único destino e já vem escolhido, e o app avisa das cargas em branco
+# (TREINO-016 C02).
+- tapOn: "Ações do treino"
+- waitForAnimationToEnd
+- tapOn: "Copiar para…"
+- extendedWaitUntil:
+    visible: "Copiar “Corpo todo” para…"
+    timeout: 10000
+- assertVisible: ".*Dependente.·.as cargas vão em branco"
+- waitForAnimationToEnd
+- tapOn: "Copiar"
+- extendedWaitUntil:
+    notVisible: "Copiar “Corpo todo” para…"
+    timeout: 20000
+
+# Depois da cópia, a Ana põe mais uma série no original.
+- waitForAnimationToEnd
+- tapOn: "Ações de Agachamento livre"
+- waitForAnimationToEnd
+- tapOn: "Editar séries e descanso.*"
+- extendedWaitUntil:
+    visible: "Agachamento livre · séries"
+    timeout: 10000
+- tapOn: "Adicionar série"
+- waitForAnimationToEnd
+- tapOn: "Pronto"
+- extendedWaitUntil:
+    visible: "4 × 12.·.40 kg"
+    timeout: 20000
+
+# No perfil do Theo, a cópia tem as três séries de antes e nenhuma carga (TREINO-016 C02 e C03).
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Theo"
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "Corpo todo"
+- extendedWaitUntil:
+    visible: "3 × 12"
+    timeout: 20000
+- assertVisible: "Agachamento livre"
+- assertNotVisible: ".*40 kg.*"
+- takeScreenshot: ${PLAT}-e2e-03-45-copia-do-theo
+
+# O treino do Theo vai para a Ana, também pelo único destino.
+- tapOn:
+    text: "Visão geral"
+    optional: true
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "Treino do Theo"
+- tapOn: "Ações do treino"
+- waitForAnimationToEnd
+- tapOn: "Copiar para…"
+- extendedWaitUntil:
+    visible: "Copiar “Treino do Theo” para…"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Copiar"
+- extendedWaitUntil:
+    notVisible: "Copiar “Treino do Theo” para…"
+    timeout: 20000
+
+# A lista da Ana: os dois treinos, cada um com a duração estimada e o número de exercícios, e o que ela fez, com "hoje"
+# (TREINO-001 C01).
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Você"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "(.*, )?Treino do Theo(, .*)?"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ".*hoje"
+- assertVisible: "(.*, )?Corpo todo(, .*)?"
+- assertVisible: "(.*, )?Treino do Theo(, .*)?"
+# A linha do segundo treino pode ficar atrás da barra de baixo: rola até o que vem depois da lista.
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+- assertVisible:
+    text: "1 exercício.·.cerca de .* min.*"
+    index: 1
+- takeScreenshot: ${PLAT}-e2e-03-45-lista-de-treinos

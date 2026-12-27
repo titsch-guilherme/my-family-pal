@@ -1,0 +1,43 @@
+appId: ${APP_ID}
+name: "criar um treino de um exercício, com nome"
+---
+# Com a folha "Novo treino" aberta (por "Novo treino", por "Adicionar treino" ou pelo primeiro treino de um plano):
+# escreve o nome, escolhe o exercício e cria. Termina na visão geral.
+# env: BUSCA, EXERCICIO (como em escolher-exercicio) e NOME. LIVRE: "sim" para marcar "Treino livre" numa conta com
+# plano; o treino fica fora da visão geral, na tela Planos de treino.
+- extendedWaitUntil:
+    visible: "Escolher exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: preencher.yaml
+    env:
+      CAMPO: "Nome do treino"
+      TEXTO: ${NOME}
+- waitForAnimationToEnd
+# "Escolher exercícios" fica acima do teclado: fechá-lo sem precisar pode virar "voltar" e sair da folha (jornada 33).
+- runFlow:
+    when:
+      true: ${typeof LIVRE !== 'undefined' && LIVRE == 'sim'}
+    commands:
+      - runFlow: fechar-teclado.yaml
+      - waitForAnimationToEnd
+      - tapOn: "Treino livre"
+      - waitForAnimationToEnd
+- tapOn: "Escolher exercícios"
+- runFlow:
+    file: escolher-exercicio.yaml
+    env:
+      BUSCA: ${BUSCA}
+      EXERCICIO: ${EXERCICIO}
+- tapOn: "Adicionar 1.*"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 30000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      true: ${typeof LIVRE === 'undefined' || LIVRE != 'sim'}
+    file: plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ${NOME}

@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "digitar a carga e registrar a série atual"
+---
+# env: SERIE (número da série atual), CARGA e, se mudarem, REPS.
+- tapOn: "Carga da série ${SERIE}"
+- eraseText: 8
+- inputText: ${CARGA}
+- runFlow:
+    when:
+      true: ${typeof REPS !== 'undefined'}
+    commands:
+      - tapOn: "Repetições da série ${SERIE}"
+      - eraseText: 4
+      - inputText: ${REPS}
+# No iPhone o teclado numérico sobe depois de digitar e leva o botão junto: espera a tecla de apagar e o fim da animação.
+# Num simulador em que o teclado some depois de digitar (sonda do rodar.sh), segue sem ele.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Delete"
+          timeout: 5000
+          optional: true
+      - waitForAnimationToEnd
+- tapOn: "Registrar série"
