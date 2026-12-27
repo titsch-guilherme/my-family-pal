@@ -53,8 +53,9 @@ public enum WorkoutAccess {
     }
 
     /// Destinos de "Copiar para…" (RN-SAU-TREINO-016): outro adulto, dependente de quem é responsável, ou o próprio perfil.
+    /// A dependent only has their own profile, also for a workout of theirs (DIV-2290).
     public static func copyTargets(_ all: [HealthMember], viewer: Viewer, source: String) -> [HealthMember] {
-        if !viewer.isAdult { return all.filter { $0.id == viewer.memberId && $0.id != source } }
+        if !viewer.isAdult { return all.filter { $0.id == viewer.memberId } }
         return visibleMembers(all, viewer: viewer).filter { $0.id != source }
     }
 

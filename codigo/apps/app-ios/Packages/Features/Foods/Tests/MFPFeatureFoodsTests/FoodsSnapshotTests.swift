@@ -36,6 +36,7 @@ import UIKit
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {
         try await Captura.gravar(id, secao: 0) {
             AddFoodView(model: m, snackbar: snackbar, navigator: nil, onBack: {}, onNavigate: { _ in }, sheet: sheet)
+                .environment(\.barcodeReader, FlashlightOfferedReader())
         }
     }
 
@@ -43,7 +44,7 @@ import UIKit
         let mostrar = aviso(notice)
         try await Captura.gravar(id, secao: secao, rolarAte: rolarAte) {
             let _ = mostrar()
-            tela()
+            tela().environment(\.barcodeReader, FlashlightOfferedReader())
         }
     }
 
@@ -621,6 +622,75 @@ import UIKit
         try await gravar("alimentos-criar-porcao", secao: 3) { FoodFormView(model: m, onBack: {}) }
     }
 
+    // The reader opened by a recipe is this module's screen, under Receitas (RF-ALI-RECEITA-013).
+
+    private func leitorDaReceita(_ id: String, _ prepare: (FoodBarcodeModel) async -> Void = { _ in }) async throws {
+        let w = FoodsWorld()
+        let m = FoodBarcodeModel(useCases: w.useCases, changes: w.changes)
+        await m.load()
+        await prepare(m)
+        try await gravar(id, secao: 2) { FoodBarcodeView(model: m, snackbar: snackbar, onBack: {}, onReplace: { _ in }) }
+    }
+
+    @Test("[RF-ALI-RECEITA-013] receitas-ingrediente-leitor")
+    func receitasIngredienteLeitor() async throws { try await leitorDaReceita("receitas-ingrediente-leitor") }
+
+    @Test("[RF-ALI-RECEITA-013] receitas-ingrediente-digitar-codigo")
+    func receitasIngredienteDigitarCodigo() async throws {
+        try await leitorDaReceita("receitas-ingrediente-digitar-codigo") { $0.typeCode(); $0.setCode(unknownCode) }
+    }
+
+    @Test("[RF-ALI-RECEITA-013] receitas-ingrediente-nao-encontrado")
+    func receitasIngredienteNaoEncontrado() async throws {
+        try await leitorDaReceita("receitas-ingrediente-nao-encontrado") { await $0.scanned(unknownCode, format: .ean13) }
+    }
+
+    // The reader over "Escolha o ingrediente" of a composite food (RF-ALI-ALIMENTO-022).
+
+    private func ingredienteDoComposto(_ id: String, _ prepare: (FoodPickerModel) async throws -> Void = { _ in }) async throws {
+        let m = await FoodsWorld().form()
+        m.edit { $0.basis = .ingredients }
+        m.pickIngredient()
+        try await prepare(try #require(m.picker))
+        try await gravar(id, secao: 3) { FoodFormView(model: m, onBack: {}) }
+    }
+
+    private func leitorDoComposto(_ id: String, _ prepare: @escaping (FoodBarcodeModel) async -> Void = { _ in }) async throws {
+        try await ingredienteDoComposto(id) { p in
+            p.readBarcode()
+            let reader = try #require(p.reader)
+            await reader.load()
+            await prepare(reader)
+        }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-escolher-ingrediente")
+    func alimentosEscolherIngrediente() async throws { try await ingredienteDoComposto("alimentos-escolher-ingrediente") }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente")
+    func alimentosIngrediente() async throws {
+        try await ingredienteDoComposto("alimentos-ingrediente") { p in
+            p.debounce = .zero
+            p.setText("Leite integral")
+            await p.task?.value
+            await p.choose(try #require(p.results?.value?.first { $0.name == "Leite integral" }).foodId)
+            p.quantity = "50"
+        }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente-leitor")
+    func alimentosIngredienteLeitor() async throws { try await leitorDoComposto("alimentos-ingrediente-leitor") }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente-digitar-codigo")
+    func alimentosIngredienteDigitarCodigo() async throws {
+        try await leitorDoComposto("alimentos-ingrediente-digitar-codigo") { $0.typeCode(); $0.setCode(unknownCode) }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente-nao-encontrado")
+    func alimentosIngredienteNaoEncontrado() async throws {
+        try await leitorDoComposto("alimentos-ingrediente-nao-encontrado") { await $0.scanned(unknownCode, format: .ean13) }
+    }
+
     @Test("[RF-ALI-ALIMENTO-010] alimentos-medidas")
     func alimentosMedidas() async throws {
         let m = await FoodsWorld().family(paoDeQueijo)
@@ -641,6 +711,15 @@ import UIKit
         let m = await FoodsWorld().detail(paoDeQueijo)
         m.confirmDelete = true
         try await detalhe("alimentos-excluir", m)
+    }
+}
+
+/// The camera after a dark moment: the flashlight stays offered (RF-ALI-DIARIO-004 C02), as the prototype shows the reader.
+private struct FlashlightOfferedReader: BarcodeReader {
+    let access = CameraAccess.granted
+    func requestAccess() async -> CameraAccess { access }
+    func viewfinder(torch: Bool, onRead: @escaping (String, BarcodeFormat) -> Void, onLowLight: @escaping (Bool) -> Void) -> AnyView {
+        AnyView(Color.clear.onAppear { onLowLight(true); onLowLight(false) })
     }
 }
 #endif
