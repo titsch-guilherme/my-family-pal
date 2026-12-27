@@ -44,4 +44,25 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     expect(await screen.findByText('Nenhum objetivo ainda', undefined, { timeout: 5000 })).toBeTruthy();
     expect(screen.queryByRole('link', { name: /Correr 5 km/ })).toBeNull();
   });
+
+  for (const [where, path] of [['na tela do objetivo', '/goals/g-waist'], ['na lista', '/goals?state=excluirSimples']] as const) {
+    it(`[RF-SAU-OBJETIVO-006] C01 excluir ${where}: quando falha, avisa, e o objetivo continua (DIV-2180)`, async () => {
+      const { state } = await renderGoals(path, { variant: 'waistStartOnly', gateway: () => ({ deleteGoal: () => Promise.reject(new Error('no answer')) }) });
+      if (path === '/goals/g-waist') {
+        await click('Mais ações');
+        await click('Excluir');
+      }
+      fireEvent.click(within(await screen.findByRole('dialog', { name: /^Excluir/ })).getByRole('button', { name: 'Excluir' }));
+      expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+      expect(state.goals.some((g) => g.goalId === 'g-waist')).toBe(true);
+    });
+  }
+
+  it('[RF-SAU-OBJETIVO-006] C02 arquivar em vez de excluir: quando falha, avisa (DIV-2180)', async () => {
+    await renderGoals('/goals/g-weight', { gateway: () => ({ updateGoal: () => Promise.reject(new Error('no answer')) }) });
+    await click('Mais ações');
+    await click('Excluir');
+    fireEvent.click(within(await screen.findByRole('dialog', { name: /^Excluir/ })).getByRole('button', { name: 'Arquivar' }));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+  });
 });

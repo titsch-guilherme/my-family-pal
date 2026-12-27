@@ -374,7 +374,7 @@ export function AssessmentPage() {
             <button type="button" className="mfp-button mfp-button--text" onClick={() => setConfirm(false)}>
               {t.assessment.review}
             </button>
-            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending || saveProfile.isPending} onClick={() => void submit().catch(() => snackbar({ text: t.common.loadError, tone: 'error' }))}>
+            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending || saveProfile.isPending} onClick={() => void submit().catch(() => snackbar({ text: t.workouts.saveFailed, tone: 'error' }))}>
               {t.common.save}
             </button>
           </>
@@ -396,6 +396,7 @@ export function AssessmentResultPage() {
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
   const remove = useCommand(uc.deleteBodyAssessment);
+  const snackbar = useSnackbar();
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;
   if (!hh || !member || !history.data) return <LoadState of={[familyRead, history]} />;
@@ -473,7 +474,11 @@ export function AssessmentResultPage() {
               className="mfp-button mfp-button--danger"
               onClick={async () => {
                 setDeleting(false);
-                await remove.mutateAsync([assessmentId!]);
+                try {
+                  await remove.mutateAsync([assessmentId!]);
+                } catch {
+                  return snackbar({ text: t.workouts.saveFailed, tone: 'error' });
+                }
                 navigate(measuresHref);
               }}
             >
