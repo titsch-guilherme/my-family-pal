@@ -5469,6 +5469,20 @@
           "hash": "c01284c6ecd3a9b7",
           "hash_anterior": "fb5bc193881fa424",
           "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-1536"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-1536"
+          ],
+          "hash": "c798faf34c722204",
+          "hash_anterior": "8dac55c5e86af5eb",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-1536"
         }
       ],
       "decisao": "aprovado",
@@ -5476,7 +5490,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8dac55c5e86af5eb"
+      "hash": "c798faf34c722204"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
