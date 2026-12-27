@@ -17,10 +17,18 @@ cd "$RAIZ"
 # Traz a main por cima do que está aberto: só numa worktree separada e limpa, para não tirar o trabalho de ninguém do lugar.
 [ -f .git ] || { echo "Rode numa worktree só da rodada, e não no clone principal." >&2; exit 2; }
 [ -z "$(git status --porcelain)" ] || { echo "A worktree tem mudança sem commit." >&2; exit 2; }
-if pgrep -f 'maestro\.cli' > /dev/null; then echo "Outra thread está com o Maestro neste Mac." >&2; exit 2; fi
+# Outro Maestro no mesmo Mac pode rodar junto, cada um no seu aparelho (DEC-2381). Sem saber o aparelho dos dois, para.
+APARELHO=$([ "$PLAT" = and ] && echo "${MFP_ANDROID_DEVICE:-}" || echo "${MFP_IOS_DEVICE:-}")
+OUTROS=$(pgrep -fl 'maestro\.cli' || true)
+if [ -n "$OUTROS" ]; then
+  [ -n "$APARELHO" ] || { echo "Há outro Maestro neste Mac: diga o aparelho desta rodada (MFP_ANDROID_DEVICE ou MFP_IOS_DEVICE)." >&2; exit 2; }
+  if printf '%s\n' "$OUTROS" | grep -qv -e '--device'; then echo "Há outro Maestro neste Mac sem --device: não dá para saber o aparelho dele." >&2; exit 2; fi
+  if printf '%s\n' "$OUTROS" | grep -q -e "--device[ =]$APARELHO\( \|\$\)"; then echo "O aparelho $APARELHO já está com outro Maestro." >&2; exit 2; fi
+fi
 git fetch -q origin main
 git checkout -q --detach origin/main
 
+INICIO=$(date +%s)
 bash codigo/apps/scripts/firebase-config.sh dev
 if [ "$PLAT" = and ]; then
   (cd codigo/apps/app-android && ${MFP_ANDROID_DEVICE:+env ANDROID_SERIAL="$MFP_ANDROID_DEVICE"} ./gradlew --no-daemon --console=plain :app:installDevDebug)
@@ -32,5 +40,8 @@ else
       -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DERIVADOS" build)
   xcrun simctl install "$SIM" "$DERIVADOS/Build/Products/Dev-iphonesimulator/My Family Pal Dev.app"
 fi
+# O tempo do build vai para o registro das tentativas (DEC-2384).
+MFP_BUILD_S=$(($(date +%s) - INICIO))
+export MFP_BUILD_S
 
 exec "$PYTHON" -I "$AUDITORIA/_ferramentas/jornadas_do_pr.py" --completa "$PLAT" ${MODULO:+--modulo "$MODULO"}

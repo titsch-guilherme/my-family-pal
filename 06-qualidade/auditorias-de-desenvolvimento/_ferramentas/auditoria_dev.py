@@ -287,6 +287,12 @@ def cmd_testes(a) -> None:
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
+            if titulos and na_pasta(s["pasta"], JORNADAS_MOBILE):   # antes da junção: só o que rodou agora
+                try:
+                    n = registrar_tentativas(saida, meta, s["componente"], {titulos[j] for j in pedidas or titulos})
+                    print(f"  tentativas registradas: {n} em {os.path.join(raiz_imagens(), TENTATIVAS)}")
+                except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
+                    print(f"  AVISO: tentativas não registradas ({e})")
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)
@@ -2018,6 +2024,42 @@ def jornadas_sem_resultado(mod: str, s: dict, arq: str) -> list[str]:
     return [j for j, titulo in jornadas_da_suite(mod, s).items() if titulo not in nomes]
 
 
+# Os adaptadores simulados de cada app: fora do app de dev, mas dentro do que a suíte `mock` do Maestro abre.
+# A sessão simulada mora no núcleo: a `01/01-primeiro-acesso`, que cobre o código comum, abre o app de dev e não passa por ela.
+SIMULADOS = {"and": (f"{RAIZ_COMP['app-android']}/app/src/mock", f"{RAIZ_COMP['app-android']}/core/auth/fake/src/main"),
+             "ios": (f"{RAIZ_COMP['app-ios']}/MyFamilyPalMock", f"{RAIZ_COMP['app-ios']}/Packages/Core/Sources/MFPAuthFakes")}
+TENTATIVAS = "tentativas-das-jornadas.jsonl"   # na pasta das imagens, fora do repositório: sobrevive à worktree
+
+
+def registrar_tentativas(xml: str, meta: dict, comp: str, titulos: set[str]) -> int:
+    """Acrescenta uma linha por jornada rodada, com o resultado, o tempo e o motivo da falha (DEC-2384); devolve quantas.
+
+    `titulos`: as jornadas que a rodada pediu. A que não chegou ao XML entra como `sem resultado`. O tempo do build vem de
+    `MFP_BUILD_S` (segundos), que quem compilou o app põe no ambiente; sem ele, fica nulo.
+    """
+    aparelho = os.environ.get({"app-android": "MFP_ANDROID_DEVICE", "app-ios": "MFP_IOS_DEVICE"}[comp], "")
+    build = os.environ.get("MFP_BUILD_S", "")
+    base = {"data": meta["data"], "sha": meta["sha"], "componente": comp, "maquina": os.uname().nodename, "aparelho": aparelho,
+            "carga": round(os.getloadavg()[0], 1), "build_s": int(build) if build.isdigit() else None}
+    try:
+        casos = list(ET.parse(xml).getroot().iter("testcase"))
+    except (ET.ParseError, FileNotFoundError):
+        casos = []
+    linhas = []
+    for tc in casos:
+        falha = next((f for f in (tc.find("failure"), tc.find("error")) if f is not None), None)
+        motivo = "" if falha is None else (falha.get("message") or falha.text or "sem mensagem").strip()[:300]
+        linhas.append({**base, "jornada": tc.get("name", ""), "resultado": "passou" if falha is None else "falhou",
+                       "tempo_s": float(tc.get("time") or 0), "motivo": motivo})
+    for t in sorted(titulos - {l["jornada"] for l in linhas}):
+        linhas.append({**base, "jornada": t, "resultado": "sem resultado", "tempo_s": 0.0, "motivo": f"o comando saiu com {meta['codigo_saida']}"})
+    destino = os.path.join(raiz_imagens(), TENTATIVAS)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with open(destino, "a", encoding="utf-8") as f:   # uma escrita só: threads do mesmo Mac gravam no mesmo arquivo
+        f.write("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in linhas))
+    return len(linhas)
+
+
 def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, pedidas: set[str]) -> dict:
     """Junta em `arq` a rodada de algumas jornadas ao resultado anterior da suíte e devolve o `meta.json` do conjunto.
 
@@ -2059,6 +2101,28 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
             "jornadas": shas, **({"saida_de": sorted(de)} if de else {})}
 
 
+def suite_mock_mudou(sha: str, s: dict) -> bool | None:
+    """Se algo que a suíte da variante `mock` do Maestro usa mudou depois de `sha`; None nas outras suítes (DEC-2380).
+
+    Ela roda `maestro test flows/<pasta>` direto. Conta o que a plataforma dela executa (roteiros, subflows e scripts, com o
+    `config.yaml`), os adaptadores simulados do app e os módulos de cliente que citam os RFs dos títulos ou desenham as
+    seções abertas. Sem módulo conhecido, conta o app inteiro.
+    """
+    m = re.search(r"\bmaestro\b.*\btest (flows/[\w-]+)", s.get("comando", "")) if s.get("pasta") == JORNADAS_MOBILE else None
+    plat = PLATAFORMAS_UI.get(s["componente"])
+    if not m or plat not in SIMULADOS:
+        return None
+    jp, cob = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), _ferramenta("cobertura_e2e", COBERTURA_E2E_PY)
+    fluxos = [f for f in sorted(Path(R, JORNADAS_MOBILE, m[1]).resolve().glob("*.yaml")) if cob.plataformas_da_jornada(f, plat)]
+    if not fluxos:
+        return None
+    arqs = frozenset().union(*(jp.percurso(f, plat)[0] for f in fluxos))
+    rfs = {rf for f in fluxos for nome in cob.nomes_da_jornada(f) for rf in re.findall(r"\[(RF-[A-Z0-9-]+)\]", nome)}
+    area = modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma).union(*(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
+    dela = {f"{JORNADAS_MOBILE}/config.yaml", *(os.path.relpath(a, Path(R).resolve()) for a in arqs)}
+    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat]))))) or mudou_desde(sha, SIMULADOS[plat])
+
+
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
     """(o que impede a suíte de valer como prova, se ela falhou).
 
@@ -2078,8 +2142,10 @@ def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
         out.append(f"suíte {rot} ({mod[:2]}): o comando falhou (saída {saida}), embora nenhum dos {tot['total']} teste(s) do resultado tenha falhado")
     if tot["total"] and (faltam := jornadas_sem_resultado(mod, s, arq)):
         out.append(f"suíte {rot} ({mod[:2]}): resultado parcial, sem {len(faltam)} jornada(s): {', '.join(faltam)}")
-    if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
-        out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
+    velha = suite_mock_mudou(meta.get("sha", ""), s)
+    if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]) if velha is None else velha:
+        o_que = "a pasta mudou" if velha is None else "um roteiro dela ou o código das telas dela mudou"
+        out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; {o_que} depois)")
     return out, bool(tot["falhou"] or saida)
 
 
@@ -2197,9 +2263,10 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
 PRIMEIRO_ACESSO = ("01-identidade-e-familia", "01-primeiro-acesso")   # a jornada curta que prova o código comum do app (DEC-2380)
 
 
-# A seção do app e o módulo de cliente que a desenha: a jornada que toca nela depende dele, mesmo que o RF seja de outro.
+# A seção do app (ou o botão que só ela tem) e o módulo de cliente que a desenha: a jornada que toca nela depende dele, mesmo que o RF seja de outro.
 SECOES = {"Cardápio": "menu", "Lista de compras": "menu", "Receitas": "recipes", "Alimentos": "foods", "Diário": "foods",
-          "Treinos": "workouts", "Objetivos": "goals"}
+          "Treinos": "workouts", "Objetivos": "goals",
+          "Novo treino": "workouts", "Iniciar este treino": "workouts", "Criar: Criar um objetivo": "goals"}   # quem chega pela aba "Saúde" ou pelo Início
 ABRE_SECAO = re.compile(r"""(?:tapOn:\s*(?:\n\s*text:\s*)?|SECAO:\s*)["'](%s)["']\s*$""" % "|".join(SECOES), re.M)
 
 

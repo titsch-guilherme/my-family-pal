@@ -519,8 +519,10 @@ class JourneysOfThePrTest(unittest.TestCase):
     def test_the_real_journeys_count_the_modules_they_read(self):
         ad.modulos_que_citam.cache_clear()
         e2e = Path(ad.raiz(), ad.JORNADAS_MOBILE)
-        for plat, jornada, modulo in (("and", "17-", "menu"), ("ios", "17-", "menu"), ("and", "28-", "menu"), ("and", "30-", "menu"), ("and", "05-", "recipes")):
-            arq = next((e2e / "flows/02-alimentacao").glob(f"{jornada}*.yaml")).resolve()
+        for plat, jornada, modulo in (("and", "17-", "menu"), ("ios", "17-", "menu"), ("and", "28-", "menu"), ("and", "30-", "menu"), ("and", "05-", "recipes"),
+                                      ("and", "../01-identidade-e-familia/08-", "workouts"), ("and", "../07-inicio/01-", "workouts"), ("and", "../07-inicio/01-", "goals")):
+            pasta, _, prefixo = jornada.rpartition("/")
+            arq = next((e2e / "flows/02-alimentacao" / pasta).glob(f"{prefixo}*.yaml")).resolve()
             abre = ad.modulos_das_secoes(jornadas_do_pr.percurso(arq, plat)[0], plat, jornadas_do_pr.linhas_da_plataforma)
             self.assertIn(ad.MODULOS_PLAT[plat].format(m=modulo, M=modulo.capitalize()), abre, jornada)
         for plat in ("and", "ios"):
@@ -612,6 +614,25 @@ class BatchOfPullRequestsTest(unittest.TestCase):
             self.assertFalse(outdated())
             commit("a/two.txt", "fixed after the run")
             self.assertTrue(outdated())
+
+
+class AttemptLogTest(unittest.TestCase):
+    """DEC-2384: every attempt of a journey is kept, with the reason of the failure."""
+
+    def test_each_run_adds_one_line_per_journey_that_was_asked(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.dict(os.environ, {"MFP_ANDROID_DEVICE": "emulator-5554", "MFP_BUILD_S": "95"}):
+            xml = os.path.join(pasta, "s.xml")
+            Path(xml).write_text('<testsuites><testsuite><testcase name="a" time="61.5"/><testcase name="b" time="9"><failure>Element not found: Salvar'
+                                 '</failure></testcase></testsuite></testsuites>', encoding="utf-8")
+            meta = {"sha": "abc", "data": "d", "codigo_saida": 1}
+            self.assertEqual(ad.registrar_tentativas(xml, meta, "app-android", {"a", "b", "c"}), 3)
+            self.assertEqual(ad.registrar_tentativas(os.path.join(pasta, "none.xml"), meta, "app-android", {"a"}), 1)
+            linhas = [json.loads(l) for l in Path(pasta, "shots", ad.TENTATIVAS).read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([(l["jornada"], l["resultado"], l["tempo_s"], l["motivo"]) for l in linhas],
+                         [("a", "passou", 61.5, ""), ("b", "falhou", 9.0, "Element not found: Salvar"),
+                          ("c", "sem resultado", 0.0, "o comando saiu com 1"), ("a", "sem resultado", 0.0, "o comando saiu com 1")])
+        self.assertEqual({(l["aparelho"], l["build_s"], l["sha"]) for l in linhas}, {("emulator-5554", 95, "abc")})
 
 
 class PartialRunTest(unittest.TestCase):
@@ -858,6 +879,59 @@ class SuitesDeJornadaTest(unittest.TestCase):
         fluxo = {"codigo/e2e-mobile/flows/03-a/01-x.yaml": "name: x\ntags:\n  - and\n  - ios\n---\n"}
         declarada = {"componente": "app-android", "nome": "maestro", "comando": "sh scripts/rodar.sh and 03-a saida"}
         self.assertEqual([s["componente"] for s in self.suites(fluxo, [declarada])], ["app-ios"])
+
+
+class MockMaestroSuiteTest(unittest.TestCase):
+    """The old Maestro suites of the `mock` app expire only with what they run and the screens they open (DEC-2380)."""
+    E2E, AND, IOS = "codigo/e2e-mobile", "codigo/apps/app-android", "codigo/apps/app-ios"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        self.suites = {s["componente"]: s for s in ad.config("03-saude-e-exercicios")["suites"] if s["nome"] == "maestro"}
+
+    def expires(self, comp, arquivo):
+        def mudados(ref, pastas):
+            fora = [p.removeprefix(":(exclude)") for p in pastas if p.startswith(":(exclude)")]
+            return {arquivo} if any(ad.na_pasta(arquivo, p) for p in pastas) and not any(ad.na_pasta(arquivo, p) for p in fora) else set()
+        with mock.patch.object(ad, "_arquivos_mudados", mudados), mock.patch.object(ad, "pontas_do_lote", lambda sha: (sha,)), \
+                mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(mudados(sha, list(pastas)))):
+            ad._app_mudou.cache_clear()
+            try:
+                return ad.suite_mock_mudou("abc", self.suites[comp])
+            finally:
+                ad._app_mudou.cache_clear()
+
+    def test_what_the_suite_does_not_run_does_not_expire_it(self):
+        for arq in ("flows/03-saude-e-exercicios/01-novo.yaml", "flows/02-alimentacao/32-x.yaml", "scripts/rodar.sh", "README.md",
+                    "subflows/entrar-conta-de-teste.yaml", "flows/saude-e-exercicios/01-montar-plano.yaml"):   # the last one is iPhone only
+            self.assertFalse(self.expires("app-android", f"{self.E2E}/{arq}"), arq)
+        for arq in ("feature/foods/src/main/A.kt", "feature/workouts/src/test/A.kt", "app/src/main/A.kt"):
+            self.assertFalse(self.expires("app-android", f"{self.AND}/{arq}"), arq)
+
+    def test_what_the_suite_runs_expires_it(self):
+        for arq in ("flows/saude-e-exercicios/fazer-treino-guiado.yaml", "subflows/entrar.yaml", "config.yaml"):
+            self.assertTrue(self.expires("app-android", f"{self.E2E}/{arq}"), arq)
+        for arq in ("feature/workouts/src/main/A.kt", "app/src/mock/kotlin/A.kt", "core/auth/fake/src/main/A.kt"):
+            self.assertTrue(self.expires("app-android", f"{self.AND}/{arq}"), arq)
+        for arq in ("Packages/Features/Workouts/Sources/A.swift", "MyFamilyPalMock/MockDependencies.swift",
+                    "Packages/Core/Sources/MFPAuthFakes/InMemorySessionProvider.swift"):
+            self.assertTrue(self.expires("app-ios", f"{self.IOS}/{arq}"), arq)
+
+    def test_a_subflow_inside_a_subflow_counts_only_where_the_platform_runs_it(self):
+        dentro, fora = f"{self.E2E}/subflows/entrar.yaml", f"{self.E2E}/subflows/abrir-treinos.yaml"
+        self.assertTrue(self.expires("app-ios", dentro))    # through abrir-treinos.yaml, which only the iPhone flows call
+        self.assertTrue(self.expires("app-ios", fora))
+        self.assertFalse(self.expires("app-android", fora))
+
+    def test_the_simulated_adapters_are_where_the_tool_looks(self):
+        """`mudou_desde` skips a folder that does not exist: a renamed one would stop expiring the suite in silence."""
+        for pasta in (p for pastas in ad.SIMULADOS.values() for p in pastas):
+            self.assertTrue(os.path.isdir(os.path.join(ad.R, pasta)), pasta)
+
+    def test_the_other_suites_keep_their_own_rule(self):
+        self.assertIsNone(ad.suite_mock_mudou("abc", {"componente": "app-android", "pasta": self.AND, "comando": "./gradlew test"}))
+        self.assertIsNone(ad.suite_mock_mudou("abc", {"componente": "app-android", "pasta": self.E2E, "comando": "sh scripts/rodar.sh and 03-x"}))
 
 
 class CobrarRfTest(unittest.TestCase):
@@ -1351,6 +1425,22 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual({c["nome"] for c in ad.casos_junit(str(resultado))}, {"a", "b"})
             meta = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))
             self.assertEqual((meta["jornadas"]["a"]["sha"], meta["jornadas"]["b"]["sha"]), ("old", "new"))
+
+    def test_a_run_is_kept_even_when_its_attempts_cannot_be_logged(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a"}), \
+                mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "file", "shots")), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, "file").touch()   # a file where the folder should be: the log cannot be written
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE,
+                     "comando": """echo '<testsuite><testcase name="a"/></testsuite>' > "{saida}\""""}
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas="01-a"))
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+            self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
+            self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
 
 class PastaImagensTest(unittest.TestCase):

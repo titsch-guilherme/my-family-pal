@@ -67,7 +67,10 @@ Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-
 6. **Jornada em aparelho vence só pela área que ela cobre (`DEC-2380`).** O portão de código confere, contando o que mudou depois da rodada no PR **e na `main`**:
    - mudou o fluxo, um subflow ou script por que ela passa ou um módulo das telas dela (os dos RFs que ela cobre e os das seções que ela abre): ela roda de novo;
    - mudou só outra área: ela vale;
-   - mudou o código comum do app (sessão, navegação, rede): ela vale, e o portão pede só a `01/01-primeiro-acesso` naquela plataforma, mesmo que o PR não toque RF. A jornada da navegação, que não tem módulo próprio, roda de novo.
+   - mudou o código comum do app (sessão, navegação, rede): ela vale, e o portão pede só a `01/01-primeiro-acesso` naquela plataforma, mesmo que o PR não toque RF. A jornada da navegação, que não tem módulo próprio, roda de novo;
+   - as suítes antigas da variante `mock` (`app-android/maestro` e `app-ios/maestro`) vencem só com o que elas usam: os roteiros, subflows e scripts delas, os adaptadores simulados e os módulos das telas delas.
+
+   Isto vale para as jornadas que o PR deve, e quem diz quais são é o `jornadas_do_pr.py` (`DEC-2020`). Subflow ou script mudado pede uma jornada que passe por ele, e não todas: as outras só são conferidas no PR que as dever ou na rodada completa.
 
    Anote no PR o SHA da rodada e o head. O portão precisa achar o SHA da rodada no git (`git fetch origin <branch>`); sem ele, a jornada conta como vencida.
 7. **Rodada por lote (`DEC-2382`).** Até quatro PRs aprovados da mesma área que estejam na fila ao mesmo tempo podem dividir uma rodada; ninguém espera para encher o lote. O coordenador escolhe os PRs, e uma thread do Mac monta a branch só de teste, que nunca vira PR:
@@ -111,7 +114,7 @@ As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas 
    - As jornadas saem de uma fila, a mais longa primeiro.
    - Diga sempre qual é o aparelho: `MFP_ANDROID_DEVICE` ou `MFP_IOS_DEVICE`. Dois Maestros no mesmo aparelho derrubam o driver.
    - Se uma jornada falhar por carga sem build rodando, o Air desliga um simulador.
-   - O telefone entra na fila quando o `rodar.sh` souber rodar nele. Cada instalação pede um toque em "Instalar" na tela dele.
+   - O telefone roda com `sh scripts/telefone-android.sh <serial>` na frente do comando (`codigo/e2e-mobile/README.md`, "Telefone Android"). Cada instalação pede um toque em "Instalar" na tela dele.
 3. **Nunca abra um segundo emulador Android no mesmo Mac.** Nem por pouco tempo. O Gradle Managed Devices também abre um emulador: ele só roda na vez dada pelo coordenador e com o `emulator-5554` desligado.
 4. **Limpe ao terminar qualquer atividade Android (`DEC-671`).** Em `codigo/apps/app-android`, veja primeiro se há daemon em uso:
    ```sh
