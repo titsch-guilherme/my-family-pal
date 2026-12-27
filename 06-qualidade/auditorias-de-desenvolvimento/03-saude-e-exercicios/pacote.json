@@ -77,7 +77,7 @@
     "TEXTO:common.nameInvalid": "a7f158ddcf012c62",
     "TEXTO:common.notNow": "045759acae76469c",
     "TEXTO:common.optional": "edbc77457a5be3b6",
-    "TEXTO:common.retry": "5ab68657e3c8c832",
+    "TEXTO:common.retry": "f8736b6b99eaf29c",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:common.undo": "7f5b270ec12e7d33",
     "TEXTO:datePicker.calendar": "e094d1d9105ec2f1",
@@ -608,7 +608,7 @@
     "ROTEIRO": "9ba599dba2e3d73e",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
-    "TEXTO:common.network": "cc3d8e0a5a2e2b52",
+    "TEXTO:common.network": "2d3181208cde3a98",
     "TEXTO:health.perSide": "d87c6b2f399f1aa5",
     "TEXTO:workouts.aboutDuration": "16d101065a9705b3",
     "TEXTO:workouts.activePlanTitle": "27032554e003a5a1",
@@ -9279,6 +9279,24 @@
       "sha": "17557e7707",
       "de": "411361a4d6013ce6",
       "para": "da07d358a6832290"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2163",
+      "em": "2026-12-27T01:18:33",
+      "sha": "bf0d4cbd03",
+      "de": "5ab68657e3c8c832",
+      "para": "f8736b6b99eaf29c"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2186",
+      "em": "2026-12-27T01:18:35",
+      "sha": "bf0d4cbd03",
+      "de": "cc3d8e0a5a2e2b52",
+      "para": "2d3181208cde3a98"
     }
   ]
 }
