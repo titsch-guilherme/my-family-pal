@@ -342,6 +342,8 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const [focusSet, setFocusSet] = useState<number | null>(null);
   const pendingLog = useRef<{ ex: number; set: number; values: SessionSet } | null>(null);
   const [resumeOpen, setResumeOpen] = useState(session.stale);
+  /** The answer to "Descartar" on the way: a second tap would send it again, and the workout could be finished meanwhile. */
+  const [discarding, setDiscarding] = useState(false);
   const plan = withMember(routes.workouts.root(), household, member);
   const summary = withMember(`${sessionPath()}/summary`, household, member);
   const device = uc.device;
@@ -912,23 +914,29 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
         open={resumeOpen}
         title={t.session.resumeTitle}
         body={t.session.resumeBody(workoutName, whenText(session.lastActivityAt, uc.now()), doneSetCount(session), totalSetCount(session))}
-        onClose={() => setResumeOpen(false)}
+        onClose={() => (discarding ? undefined : setResumeOpen(false))}
         actions={
           <>
             <Button
               variant="text"
+              busy={discarding}
               onClick={async () => {
+                if (discarding) return;
+                setDiscarding(true);
                 try {
                   await uc.discard(session);
                   navigate(plan);
                 } catch {
+                  setDiscarding(false);
                   snackbar({ text: t.workouts.saveFailed, tone: 'error' });
                 }
               }}
             >
               {t.common.discard}
             </Button>
-            <Button onClick={() => navigate(summary)}>{t.session.finishWithLogged}</Button>
+            <Button disabled={discarding} onClick={() => navigate(summary)}>
+              {t.session.finishWithLogged}
+            </Button>
           </>
         }
       />
