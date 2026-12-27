@@ -2024,6 +2024,10 @@ def jornadas_sem_resultado(mod: str, s: dict, arq: str) -> list[str]:
     return [j for j, titulo in jornadas_da_suite(mod, s).items() if titulo not in nomes]
 
 
+# Os adaptadores simulados de cada app: fora do app de dev, mas dentro do que a suíte `mock` do Maestro abre.
+# A sessão simulada mora no núcleo: a `01/01-primeiro-acesso`, que cobre o código comum, abre o app de dev e não passa por ela.
+SIMULADOS = {"and": (f"{RAIZ_COMP['app-android']}/app/src/mock", f"{RAIZ_COMP['app-android']}/core/auth/fake/src/main"),
+             "ios": (f"{RAIZ_COMP['app-ios']}/MyFamilyPalMock", f"{RAIZ_COMP['app-ios']}/Packages/Core/Sources/MFPAuthFakes")}
 TENTATIVAS = "tentativas-das-jornadas.jsonl"   # na pasta das imagens, fora do repositório: sobrevive à worktree
 
 
@@ -2097,6 +2101,28 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
             "jornadas": shas, **({"saida_de": sorted(de)} if de else {})}
 
 
+def suite_mock_mudou(sha: str, s: dict) -> bool | None:
+    """Se algo que a suíte da variante `mock` do Maestro usa mudou depois de `sha`; None nas outras suítes (DEC-2380).
+
+    Ela roda `maestro test flows/<pasta>` direto. Conta o que a plataforma dela executa (roteiros, subflows e scripts, com o
+    `config.yaml`), os adaptadores simulados do app e os módulos de cliente que citam os RFs dos títulos ou desenham as
+    seções abertas. Sem módulo conhecido, conta o app inteiro.
+    """
+    m = re.search(r"\bmaestro\b.*\btest (flows/[\w-]+)", s.get("comando", "")) if s.get("pasta") == JORNADAS_MOBILE else None
+    plat = PLATAFORMAS_UI.get(s["componente"])
+    if not m or plat not in SIMULADOS:
+        return None
+    jp, cob = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), _ferramenta("cobertura_e2e", COBERTURA_E2E_PY)
+    fluxos = [f for f in sorted(Path(R, JORNADAS_MOBILE, m[1]).resolve().glob("*.yaml")) if cob.plataformas_da_jornada(f, plat)]
+    if not fluxos:
+        return None
+    arqs = frozenset().union(*(jp.percurso(f, plat)[0] for f in fluxos))
+    rfs = {rf for f in fluxos for nome in cob.nomes_da_jornada(f) for rf in re.findall(r"\[(RF-[A-Z0-9-]+)\]", nome)}
+    area = modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma).union(*(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
+    dela = {f"{JORNADAS_MOBILE}/config.yaml", *(os.path.relpath(a, Path(R).resolve()) for a in arqs)}
+    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat]))))) or mudou_desde(sha, SIMULADOS[plat])
+
+
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
     """(o que impede a suíte de valer como prova, se ela falhou).
 
@@ -2116,8 +2142,10 @@ def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
         out.append(f"suíte {rot} ({mod[:2]}): o comando falhou (saída {saida}), embora nenhum dos {tot['total']} teste(s) do resultado tenha falhado")
     if tot["total"] and (faltam := jornadas_sem_resultado(mod, s, arq)):
         out.append(f"suíte {rot} ({mod[:2]}): resultado parcial, sem {len(faltam)} jornada(s): {', '.join(faltam)}")
-    if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
-        out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
+    velha = suite_mock_mudou(meta.get("sha", ""), s)
+    if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]) if velha is None else velha:
+        o_que = "a pasta mudou" if velha is None else "um roteiro dela ou o código das telas dela mudou"
+        out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; {o_que} depois)")
     return out, bool(tot["falhou"] or saida)
 
 
