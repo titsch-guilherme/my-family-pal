@@ -93,6 +93,17 @@ import ViewInspector
         #expect(try texts(view).contains { $0.hasSuffix("descanso padrão 1:30") })
     }
 
+    @Test("[RF-SAU-EXECUCAO-004] C10 O treino mostra o descanso novo dos exercícios")
+    func usualRestOnScreen() async throws {
+        let w = await World()
+        var legs = await w.workout("w-legs1")
+        for i in legs.items.indices { legs.items[i].restSeconds = 105 }
+        try await w.gateway.saveWorkout(legs)
+        let (view, _) = await day3(w)
+        #expect(try texts(view).contains { $0.hasSuffix("descanso padrão 1:45") })
+        #expect(WorkoutRules.usualRest([]) == WorkoutRules.defaultRestSeconds)
+    }
+
     @Test("[RF-SAU-TREINO-015] C02 Duração estimada na tela")
     func estimateOnScreen() async throws {
         let w = await World()
