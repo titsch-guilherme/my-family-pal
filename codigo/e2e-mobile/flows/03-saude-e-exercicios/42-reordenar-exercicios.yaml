@@ -108,6 +108,7 @@ onFlowComplete:
     timeout: 20000
 
 # "Mover para cima" e "Mover para baixo" mudam a ordem (C02).
+- waitForAnimationToEnd
 - tapOn: "Ações de Rosca direta"
 - waitForAnimationToEnd
 - tapOn: "Mover para cima"
@@ -117,6 +118,7 @@ onFlowComplete:
       text: "Remada curvada com barra"
       below: "Rosca direta"
     timeout: 20000
+- waitForAnimationToEnd
 - tapOn: "Ações de Rosca direta"
 - waitForAnimationToEnd
 - tapOn: "Mover para baixo"
@@ -128,6 +130,7 @@ onFlowComplete:
     timeout: 20000
 
 # Rosca direta e Tríceps corda em superset: subir um leva os dois, na mesma ordem (C03).
+- waitForAnimationToEnd
 - tapOn: "Ações de Rosca direta"
 - waitForAnimationToEnd
 - tapOn: "Fazer superset com…"
@@ -135,6 +138,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "SUPERSET.*"
     timeout: 20000
+- waitForAnimationToEnd
 - tapOn: "Ações de Tríceps corda"
 - waitForAnimationToEnd
 - tapOn: "Mover para cima"
