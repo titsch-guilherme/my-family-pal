@@ -79,6 +79,7 @@ object MfpGlyphs {
     /** Person (choose a member, profile). */
     val Person: ImageVector by lazy { mfpStrokeIcon("Person", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6") }
     private const val CIRCLE = "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0z"
+    private const val EYE = "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z"
     /** Share (upload arrow over a tray): share the invite link. */
     val Share: ImageVector by lazy { mfpStrokeIcon("Share", "M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7") }
     /** Check mark (success EmptyState, "você já faz parte"). */
@@ -99,6 +100,10 @@ object MfpGlyphs {
     val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "$CIRCLE M12 7v5l3 2") }
     /** Padlock (account blocked, restricted environment). */
     val Lock: ImageVector by lazy { mfpStrokeIcon("Lock", "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3") }
+    /** Eye of a password field: shows what was typed. */
+    val Eye: ImageVector by lazy { mfpStrokeIcon("Eye", EYE) }
+    /** The eye struck out: hides it again. */
+    val EyeOff: ImageVector by lazy { mfpStrokeIcon("EyeOff", "$EYE M4 4l16 16") }
     /** Triangle alert: reinforced confirmations (Dialog icon) and Field error. */
     val Warning: ImageVector by lazy { mfpStrokeIcon("Warning", "M12 3 2 21h20zM12 10v5M12 18v.5") }
 

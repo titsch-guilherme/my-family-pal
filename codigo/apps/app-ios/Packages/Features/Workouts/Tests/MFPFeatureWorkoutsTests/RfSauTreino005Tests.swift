@@ -26,6 +26,11 @@ import Testing
         #expect(await m.rename(workoutId: "w-legs1", to: " Pernas A "))
         #expect(await w.workout("w-legs1").name == "Pernas A")
         #expect(!(await m.rename(workoutId: "w-legs1", to: "  ")))
+        // Two quick taps on "Salvar": only one of them closes the screen.
+        async let first = m.rename(workoutId: "w-legs1", to: "Pernas B")
+        async let second = m.rename(workoutId: "w-legs1", to: "Pernas B")
+        let closed = await [first, second]
+        #expect(closed.filter { $0 }.count == 1)
         #expect(await m.deleteWorkout("w-legs1"))
         #expect(await w.gateway.workout("w-legs1") == nil)
         #expect(m.tab == .overview)

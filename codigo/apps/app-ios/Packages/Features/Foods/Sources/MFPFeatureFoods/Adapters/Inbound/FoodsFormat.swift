@@ -51,7 +51,7 @@ enum Fmt {
     static func restrictionName(_ id: String) -> String {
         NutritionNames.restrictions.first { $0.id == id }.map { pt ? $0.ptBR : $0.enUS } ?? id
     }
-    static func measureKindName(_ id: String) -> String { NutritionNames.measureKinds.nameOf(id, pt) }
+    static func measureKindName(_ id: String) -> String { MeasureText.kindName(id, pt: pt) ?? id }
     static func nutrientName(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.name(pt) ?? id }
     static func nutrientUnit(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.unit ?? "g" }
     static func nutrientParent(_ id: String) -> String? { NutritionNames.nutrients.first { $0.id == id }?.parent }

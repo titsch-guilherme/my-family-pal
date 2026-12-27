@@ -85,11 +85,16 @@ public struct GoalsRootView: View {
             }
             form = f
         case .edit(let id):
-            let goal = list.data?.goal(id) ?? progress?.data?.goal(id)
-            form = GoalFormModel(useCases: useCases, session: session, editing: goal)
+            form = GoalFormModel(useCases: useCases, session: session, editing: Self.goalToEdit(id, open: progress, list: list))
         case .assessment:
             if assessment == nil { assessment = AssessmentModel(useCases: useCases, session: session) }
         }
+    }
+
+    /// The goal as the open progress screen shows it: the list below is only read again on the way back, so after one
+    /// change it still holds the goal from before (DIV-2331).
+    static func goalToEdit(_ id: String, open progress: ProgressModel?, list: GoalsListModel) -> Goal? {
+        progress?.data?.goal(id) ?? list.data?.goal(id)
     }
 
     @ViewBuilder private var screen: some View {

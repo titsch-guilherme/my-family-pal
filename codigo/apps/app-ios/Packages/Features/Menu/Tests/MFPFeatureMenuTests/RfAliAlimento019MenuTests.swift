@@ -61,7 +61,7 @@ import Testing
         T.portuguese = true
         let text = { (m: String) in MFmt.foodPortion(FoodServing(2, m)) }
         #expect(["slice", "tablespoon", "fluid-ounce", "serving", "colher de chá", "pote da vó", "escumadeira"].map(text)
-            == ["2 fatias", "2 colheres de sopa", "2 onças fluidas", "2 porções padrão", "2 colheres de chá", "2 pote da vó", "2 escumadeiras"])
+            == ["2 fatias", "2 colheres de sopa", "2 onças fluidas", "2 porções", "2 colheres de chá", "2 pote da vó", "2 escumadeiras"])
         T.portuguese = false
         defer { T.portuguese = true }
         #expect(["slice", "fluid-ounce", "large"].map(text) == ["2 slices", "2 fluid ounces", "2 large"])

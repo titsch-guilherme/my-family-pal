@@ -37,4 +37,15 @@ import Testing
         #expect(Fmt.focus(await w.workout("w-legs1").items) == "Pernas e glúteos")
         #expect(Fmt.focus(await w.workout("w-pull1").items) == "Costas e bíceps")
     }
+
+    @Test("[RF-SAU-TREINO-002] C01 the day header shows the most common rest of the workout, not always 1:30")
+    func usualRest() async throws {
+        let w = await World()
+        var items = Array(await w.workout("w-legs1").items.prefix(3))
+        for (i, rest) in [90, 120, 120].enumerated() { items[i].restSeconds = rest }
+        #expect(WorkoutRules.usualRest(items) == 120)
+        items[2].restSeconds = 60
+        #expect(WorkoutRules.usualRest(items) == 90, "in a tie, the first one")
+        #expect(WorkoutRules.usualRest([]) == WorkoutRules.defaultRestSeconds)
+    }
 }

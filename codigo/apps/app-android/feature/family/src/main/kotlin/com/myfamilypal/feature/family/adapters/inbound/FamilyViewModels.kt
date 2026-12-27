@@ -4,6 +4,9 @@ import com.myfamilypal.core.config.LegalPage
 import com.myfamilypal.core.config.AppConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordPrompt
+import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpError
@@ -90,6 +93,9 @@ internal val NoFamily: MfpError = MfpError.NotFound("no-family")
 /** What the service answers to who is no longer in the family. */
 internal val NotAMember: MfpError = MfpError.Forbidden("not-a-family-member")
 
+/** The reauthentication did not confirm who the person is: nothing was deleted (RF-IDF-AUTH-010 C08). */
+internal val ReauthenticationRefused: MfpError = MfpError.Forbidden("reauthentication-refused")
+
 /** [opening] gets the family and who is looking as soon as they are known, while the members are still on the way. */
 internal suspend fun FamilyUseCases.loadFamily(opening: (FamilyOpening) -> Unit = {}): MfpResult<FamilyData> {
     val context = when (val r = gateway.getMyContext()) {
@@ -131,6 +137,15 @@ internal fun FamilyData.toSnapshot(profiles: Map<String, MemberProfile>, savedAt
 internal fun FamilySnapshot.toData(): FamilyData? {
     val viewer = FamilyRules.viewerOf(context) ?: return null
     return FamilyData(context, viewer, family, members, invites)
+}
+
+/**
+ * The person has just entered a family, by creating it or by an invite (DIV-2213): what was stored is of the family
+ * before, and the app opens offline with the new one from now on, unless there are new terms to accept.
+ */
+private suspend fun FamilySnapshots.enterFamily(newTerms: Boolean) {
+    clear()
+    markFamily(mayOpen = !newTerms)
 }
 
 /** What the family list shows once the read has a command's effect on [subject] (a member, an invite, the family). */
@@ -454,7 +469,12 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
 
 /** Perfil de adulto, dependente ou pendente (RF-IDF-FAMILIA-004 a -008, RF-IDF-MEMBRO-*, RF-IDF-CONVITE-005 a -008). */
 @HiltViewModel
-class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider, env: FamilyDataEnvironment) : FamilyBaseViewModel(useCases, env) {
+class MemberViewModel @Inject constructor(
+    useCases: FamilyUseCases,
+    private val session: SessionProvider,
+    env: FamilyDataEnvironment,
+    private val reauthentication: Reauthentication = Reauthentication(session),
+) : FamilyBaseViewModel(useCases, env) {
     data class Content(val data: FamilyData, val profile: MemberProfile) {
         val member get() = profile.member
         val own get() = member.memberId == data.viewer.memberId
@@ -477,6 +497,14 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     /** Pede login de novo para excluir a conta (RF-IDF-AUTH-010 C04). */
     private val _needsReauth = MutableStateFlow(false)
     val needsReauth: StateFlow<Boolean> = _needsReauth.asStateFlow()
+
+    /** The current password being asked before the account is deleted (RF-IDF-AUTH-010 C05); `null` when it is not. */
+    private val _passwordPrompt = MutableStateFlow<PasswordPrompt?>(null)
+    val passwordPrompt: StateFlow<PasswordPrompt?> = _passwordPrompt.asStateFlow()
+    val forgotPasswordUrl: String get() = reauthentication.forgotPasswordUrl
+
+    /** The signed-in account has a password: "E-mail e senha" in the header of the own profile. */
+    val hasPassword: Boolean get() = session.session.value?.hasPassword == true
 
     fun load(memberId: String) {
         if (this.memberId == memberId) return
@@ -609,7 +637,9 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         act(
             { useCases.deleteAccount() },
             onFailure = { error ->
-                (error.code == REAUTH).also { if (it) _needsReauth.value = true }
+                (error.code == REAUTH).also { asked ->
+                    if (asked) reauthentication.passwordPrompt().let { if (it != null) _passwordPrompt.value = it else _needsReauth.value = true }
+                }
             },
         ) { viewModelScope.launch { session.signOut() } }
     }
@@ -617,9 +647,52 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     fun reauthenticate() {
         _needsReauth.value = false
         viewModelScope.launch {
-            // FL-IDF-AUTH-05 E1: also when the sign-in was with another account (DIV-2140).
-            if (session.reauthenticate() == SignInOutcome.Failed) _actionError.value = MfpError.Unknown()
+            // FL-IDF-AUTH-05 E1: refused, or with another account (DIV-2140), is not the same as without a connection.
+            when (reauthentication.withGoogle()) {
+                SignInOutcome.Refused -> _actionError.value = ReauthenticationRefused
+                SignInOutcome.Failed -> _actionError.value = MfpError.Unknown()
+                else -> Unit
+            }
         }
+    }
+
+    /** The right password deletes the account at once, without repeating the steps (RF-IDF-AUTH-010 C05). */
+    fun deleteWithPassword(password: String) {
+        val prompt = _passwordPrompt.value ?: return
+        if (prompt.busy || !requireOnline()) return
+        _passwordPrompt.value = prompt.copy(problem = null, busy = true)
+        viewModelScope.launch {
+            when (val answer = reauthentication.confirm(password)) {
+                PasswordConfirmation.Wrong, PasswordConfirmation.TooManyAttempts -> _passwordPrompt.value = prompt.copy(problem = answer)
+                PasswordConfirmation.Confirmed -> {
+                    val result = useCases.deleteAccount()
+                    _passwordPrompt.value = null
+                    when (result) {
+                        is MfpResult.Success -> session.signOut()
+                        is MfpResult.Failure -> _actionError.value = result.error
+                    }
+                }
+                else -> {
+                    _passwordPrompt.value = null
+                    _actionError.value = if (answer == PasswordConfirmation.Refused) ReauthenticationRefused else MfpError.Network()
+                }
+            }
+        }
+    }
+
+    /** What was said about the last password is gone once it is edited. */
+    fun editPassword() {
+        _passwordPrompt.update { it?.copy(problem = null) }
+    }
+
+    fun dismissPassword() {
+        _passwordPrompt.value = null
+    }
+
+    /** RF-IDF-AUTH-010 C07: an account with both chooses Google instead. */
+    fun confirmWithGoogle() {
+        _passwordPrompt.value = null
+        _needsReauth.value = true
     }
 
     fun dismissReauth() {
@@ -773,8 +846,14 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
 
 /** Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). */
 @HiltViewModel
-class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider) : FamilyBaseViewModel(useCases) {
+class CreateFamilyViewModel @Inject constructor(
+    useCases: FamilyUseCases,
+    private val session: SessionProvider,
+    private val snapshots: FamilySnapshots? = null,
+) : FamilyBaseViewModel(useCases) {
     data class Content(val displayName: String, val leftFamily: String?)
+
+    private var newTerms = false
 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
@@ -805,6 +884,7 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val context = r.value
+                    newTerms = context != null && FamilyRules.hasNewTerms(context)
                     if (context != null && awaited) NewAccount.awaitingRead = false
                     when {
                         context == null && awaited -> _state.value = Load.Failed(MfpError.NotFound("account-not-registered"))
@@ -832,7 +912,7 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
     fun create() {
         val value = name.value.orEmpty()
         if (!FamilyRules.isValidName(value)) return
-        act({ useCases.createFamily(value) }) {
+        act({ useCases.createFamily(value).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }) {
             LeftFamily.clear()
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
@@ -845,7 +925,12 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
 
 /** Aceitar convite (RF-IDF-CONVITE-004 e -009 a -014). */
 @HiltViewModel
-class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider, config: AppConfig) : FamilyBaseViewModel(useCases) {
+class InviteViewModel @Inject constructor(
+    useCases: FamilyUseCases,
+    private val session: SessionProvider,
+    config: AppConfig,
+    private val snapshots: FamilySnapshots? = null,
+) : FamilyBaseViewModel(useCases) {
     /** Termos e política citados no aceite de quem ainda não tem conta (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
@@ -868,6 +953,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     private var token: String? = null
     private var mustSwitch = false
     private var autoAccept = false
+    private var newTerms = false
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
 
@@ -890,6 +976,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
                 is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
                 is MfpResult.Success -> r.value
             }
+            newTerms = context != null && FamilyRules.hasNewTerms(context)
             if (context?.family == null) {
                 _state.value = State.Ready(preview, registered = context != null)
                 if (autoAccept) {
@@ -928,7 +1015,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     fun accept() {
         val t = token ?: return
         val registered = (state.value as? State.Ready)?.registered ?: true
-        act({ useCases.acceptInvite(t, registerFirst = !registered) }, onFailure = ::handle) {
+        act({ useCases.acceptInvite(t, registerFirst = !registered).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }
@@ -936,7 +1023,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     fun switchAndAccept() {
         val t = token ?: return
         if (state.value !is State.OtherFamily) return
-        act({ useCases.switchFamilyAndAccept(t) }, onFailure = ::handle) {
+        act({ useCases.switchFamilyAndAccept(t).also { if (it is MfpResult.Success) snapshots?.enterFamily(newTerms) } }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }

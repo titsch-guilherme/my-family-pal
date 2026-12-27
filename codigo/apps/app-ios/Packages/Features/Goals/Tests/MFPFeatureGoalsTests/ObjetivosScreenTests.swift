@@ -104,6 +104,28 @@ private let g = FakeGoalsGateway.self
         #expect(after.targetValue == 80 && after.percentComplete == 77 && after.entryCount == goal.entryCount)
     }
 
+    @Test("[RF-SAU-OBJETIVO-004] C01 Alterar alvo: editar de novo pelo detalhe parte do alvo que ele mostra e volta ao de antes")
+    func changeTargetTwice() async throws {
+        let w = World()
+        let session = GoalsSession()
+        let list = GoalsListModel(useCases: w.useCases, session: session)
+        await list.refresh()
+        let progress = ProgressModel(useCases: w.useCases, session: session, subject: .goal(g.weightGoal))
+        // The list was read before the first change and is not read again while the progress is open.
+        for (shown, typed) in [("78", "80"), ("80", "78")] {
+            await progress.refresh()
+            let goal = try #require(GoalsRootView.goalToEdit(g.weightGoal, open: progress, list: list))
+            let m = GoalFormModel(useCases: w.useCases, session: session, editing: goal)
+            await m.refresh()
+            #expect(m.targetText == shown)
+            m.targetText = typed
+            #expect(await m.save())
+            #expect(try await w.goal(g.weightGoal).targetValue == Double(typed))
+        }
+        // From the list, with no progress open, the goal is the one of the list.
+        #expect(GoalsRootView.goalToEdit(g.weightGoal, open: nil, list: list)?.goalId == g.weightGoal)
+    }
+
     @Test("[RF-SAU-OBJETIVO-004] C02 Tipo e unidade: a tela de editar não os oferece, e a partida só se lê")
     func typeIsFixed() async throws {
         let w = World()
