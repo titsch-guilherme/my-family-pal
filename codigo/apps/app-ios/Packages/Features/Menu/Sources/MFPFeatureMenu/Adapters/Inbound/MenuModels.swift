@@ -336,7 +336,9 @@ public final class MenuMealModel: MenuCommandModel {
         func amount(_ i: FlexibleIngredient, _ share: FlexibleIngredient.Share) -> Double? {
             let text = amountText(i, share)
             if text == MFmt.ingredientQuantity(share.amount, liquid: i.liquid) { return share.amount }
-            return MenuRules.parseAmount(text).map { MFmt.storedIngredient($0, liquid: i.liquid) }
+            // The limit is what the service stores, in g or mL: 400 oz fits the field and does not fit it.
+            return MenuRules.parseAmount(text, portuguese: MFmt.pt).map { MFmt.storedIngredient($0, liquid: i.liquid) }
+                .flatMap { $0 <= MenuRules.amountMax ? $0 : nil }
         }
 
         private var amounts: [(share: FlexibleIngredient.Share, foodId: String, typed: Double?)] {

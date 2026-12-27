@@ -73,8 +73,9 @@ import Testing
         #expect(await !m.save())
         m.setAmount(i, "lia", "0")
         #expect(m.content?.invalid == false)
-        // 1250 g shows without the thousands separator, which would be read as a decimal.
         #expect(MFmt.ingredientQuantity(1250, liquid: false) == "1250")
+        m.setAmount(i, "lia", "1.250")  // the thousands separator of the app's language (DEC-2011)
+        #expect(m.content?.changedAmounts == [IngredientAmount("lia", rice, 1250)])
     }
 
     @Test("[RF-ALI-CARDAPIO-014] C08 em onças, mostra e guarda a quantidade convertida (RN-ALI-ALIMENTO-011)")
@@ -89,6 +90,8 @@ import Testing
             #expect(!s.changed)
             m.setAmount(i, "marina", "2")
             #expect(m.content?.changedAmounts == [IngredientAmount("marina", rice, 56.7)])
+            m.setAmount(i, "marina", "400")  // 11,340 g: over what the service stores
+            #expect(m.content?.invalid == true)
         }
     }
 

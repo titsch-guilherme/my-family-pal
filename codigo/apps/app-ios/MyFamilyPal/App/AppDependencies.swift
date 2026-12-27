@@ -148,6 +148,8 @@ final class AppDependencies {
         router.onFamilyChange = { [weak self] in
             await cache.removeAll()
             guard let self else { return }
+            // Only an accepted invite gets here, and the line above took what it had kept (DIV-2210).
+            await family.rememberFamily(true)
             await leftMainArea()
             Task { await self.family.refreshBadge() }
         }

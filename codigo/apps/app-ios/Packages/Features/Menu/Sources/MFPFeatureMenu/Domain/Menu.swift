@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 
 // The family's weekly menu (RF-ALI-CARDAPIO-*), as the Android `Menu.kt` and the web's menu domain: weeks from Monday
 // to Sunday, meals with each member's serving, the coverage of the targets and the service's warning codes (DEC-104).
@@ -273,8 +274,8 @@ public enum MenuRules {
     /// An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018).
     public static let amountMax = 10_000.0
 
-    public static func parseAmount(_ text: String) -> Double? {
-        guard let n = Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")), n >= 0, n <= amountMax else { return nil }
+    public static func parseAmount(_ text: String, portuguese: Bool = false) -> Double? {
+        guard let n = Double(TypedNumber.normalized(text, portuguese: portuguese)), n >= 0, n <= amountMax else { return nil }
         return (n * 100).rounded() / 100
     }
 
