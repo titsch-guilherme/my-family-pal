@@ -1558,7 +1558,8 @@
       ],
       "descricao": "De volta do Google com outra conta: nada foi excluído",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "family/members/m-marina1",

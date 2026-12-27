@@ -2003,6 +2003,7 @@
       "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
+        "ios:account",
         "web:account"
       ]
     },
@@ -3529,6 +3530,7 @@
       "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
+        "ios:family",
         "web:family"
       ]
     },

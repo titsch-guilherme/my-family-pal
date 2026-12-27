@@ -278,12 +278,14 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         func signOut() async {}
     }
 
-    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação que falha, como a de outra conta, mostra o aviso; fechar o navegador não muda nada",
+    @Test("[RF-IDF-AUTH-010] C08 Google recusado ou de outra conta mostra que a conta não foi excluída; fechar o navegador não muda nada",
           arguments: [(SignInOutcome.failed, true), (.restricted, true), (.cancelled, false), (.success, false)])
     func reauthenticationOutcome(outcome: SignInOutcome, warned: Bool) async {
         let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway()), session: Reauthentication(outcome: outcome))
         await model.reauthenticate()
-        #expect(model.error == warned)
+        #expect(model.reauthRefused == warned)
+        #expect(!model.error)
+        #expect(A.profileReauthRefused == "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.")
     }
 
     @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")
