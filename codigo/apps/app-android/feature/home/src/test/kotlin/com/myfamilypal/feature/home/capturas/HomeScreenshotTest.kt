@@ -4,11 +4,12 @@ import android.provider.Settings
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.testing.FakeSessionProvider
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,7 +26,6 @@ import androidx.compose.ui.test.performClick
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
-import com.myfamilypal.core.designsystem.components.LocalMfpAboveNavigation
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
@@ -86,7 +86,7 @@ class Caso(
     val atalhos: List<ShortcutOption> = emptyList(),
     /** Whoever is using the app, when it is not Guilherme. */
     val pessoa: HomeContext? = null,
-    /** What the app shell shows above the navigation. */
+    /** What the app shows between the Home and the navigation. */
     val cartao: (@Composable () -> Unit)? = null,
     /** What the member does before the capture. */
     val agir: Passos.() -> Unit = {},
@@ -161,13 +161,17 @@ class HomeScreenshotTest(private val v: Variante) {
         val vm = HomeViewModel(gateway, preferences, InMemoryHomeStore(), connectivity, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")), { openIn(estado) })
         var offline by mutableIntStateOf(0)
         compose.setContent {
-            CompositionLocalProvider(LocalMfpAboveNavigation provides v.caso.cartao) {
-                MfpTheme(darkTheme = v.escuro) {
-                    MfpNavigationSuite(destinations = destinosDe(estado), selected = "inicio", onSelect = {}, showTabBar = true) {
-                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                            val ui by vm.uiState.collectAsStateWithLifecycle()
-                            LaunchedEffect(Unit) { vm.open(HomeLaunched()) }
-                            HomeScreen(ui, v.caso.atalhos, HomeActions(dismissNotice = vm::dismissNotice, dismissGuide = vm::dismissGuide, offlineAction = { offline++ }), offlineMessage = offline)
+            MfpTheme(darkTheme = v.escuro) {
+                MfpNavigationSuite(destinations = destinosDe(estado), selected = "inicio", onSelect = {}, showTabBar = true) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        val ui by vm.uiState.collectAsStateWithLifecycle()
+                        LaunchedEffect(Unit) { vm.open(HomeLaunched()) }
+                        // As in MfpApp: on a screen with no dock, the card takes its place at the end of the content.
+                        Column {
+                            Box(Modifier.weight(1f)) {
+                                HomeScreen(ui, v.caso.atalhos, HomeActions(dismissNotice = vm::dismissNotice, dismissGuide = vm::dismissGuide, offlineAction = { offline++ }), offlineMessage = offline)
+                            }
+                            v.caso.cartao?.invoke()
                         }
                     }
                 }
