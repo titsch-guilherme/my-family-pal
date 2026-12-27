@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "marcar o exercício achado na busca"
+---
+# A lista se reordena a cada letra digitada: um toque antes de ela assentar marca o exercício vizinho. Dá dois segundos
+# a ela e, no iPhone, confere que o exercício certo ficou marcado (no Android a marca fica em outro elemento).
+# env: EXERCICIO (nome inteiro).
+- extendedWaitUntil:
+    visible: "Escolher ${EXERCICIO}"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      text: "Escolher ${EXERCICIO}"
+      selected: true
+    timeout: 2000
+    optional: true
+- tapOn: "Escolher ${EXERCICIO}"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible:
+            text: "Escolher ${EXERCICIO}"
+            selected: true
+          timeout: 5000

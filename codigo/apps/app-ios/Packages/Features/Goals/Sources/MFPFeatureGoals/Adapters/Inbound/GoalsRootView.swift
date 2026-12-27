@@ -41,7 +41,13 @@ public struct GoalsRootView: View {
         screen
             .onChange(of: stack) { _, s in onDepthChange(!s.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !stack.isEmpty { stack = [] } }
+            // The member left the family: the inner screens were theirs, and the section shows "Você" (DIV-2116).
+            .onChange(of: session.departures) { _, _ in list.closeOpen(); if !stack.isEmpty { stack = [] } }
             .onAppear { prepare(); onDepthChange(!stack.isEmpty) }
+            // Objetivos asks over its own list; Medidas has no list, so it asks here.
+            .mfpDialog(item: Binding(get: { section == .measurements ? list.deleting : nil }, set: { list.deleting = $0 })) { g in
+                goalDeleteDialog(g, model: list) { prepare() }
+            }
     }
 
     private func push(_ s: GoalsScreen) { stack.append(s) }
@@ -100,6 +106,7 @@ public struct GoalsRootView: View {
             if let progress {
                 ProgressDetailView(model: progress, sectionNav: sectionNav, onBack: pop, onMore: { _ in },
                                    onCreateGoal: { push(.create($0)) }) { action, g in
+                    if section == .measurements, let d = progress.data { list.act(on: d) }
                     switch action {
                     case .edit: push(.edit(g.goalId))
                     case .complete: Task { if await list.complete(g) { pop() } }

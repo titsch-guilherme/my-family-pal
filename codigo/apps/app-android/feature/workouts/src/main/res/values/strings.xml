@@ -331,6 +331,7 @@
     <string name="workouts_delete_plan">Delete workout plan</string>
     <string name="workouts_delete_plan_body">The workout plan leaves the saved plans. The %1$s and their sessions stay, in Free workouts.</string>
     <string name="workouts_workout_actions">Workout actions</string>
+    <string name="workouts_need_one_exercise">Pick at least one exercise.</string>
 
     <string name="session_member_workout">%1$s\'s workout</string>
     <string name="session_logged_by_you">logged by you</string>

@@ -8,7 +8,10 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.testing.ContractSchemas
+import com.myfamilypal.core.testing.EN_US
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.core.testing.PT_BR
+import com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource
 import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
 import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
 import com.myfamilypal.feature.workouts.domain.CopyScope
@@ -19,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.PlanPlacement
 import com.myfamilypal.feature.workouts.domain.PlanSlot
@@ -58,6 +62,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import java.io.IOException
 import java.time.Clock
+import java.util.Locale
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -93,7 +98,7 @@ class HttpHealthStoreTest {
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"admin","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-theo","displayName":"Theo","kind":"dependent","status":"active","isGuardianOf":false}],"nextToken":null}"""
-    private val workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
+    private var workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
         "exercises":[{"exerciseId":"pull-up","sets":[{"reps":8},{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"Barra fixa","logType":"reps","equipment":"bodyweight"}],
         "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
     private var plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
@@ -184,6 +189,27 @@ class HttpHealthStoreTest {
     }
 
     @Test
+    fun `(RF-SAU-EXERCICIO-001) C03 Busca no idioma do app depois de trocar o idioma com o app aberto (DIV-2295)`() = runTest {
+        val kept = HttpHealthStore(ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" })), clock, baseCatalog = ExerciseCatalogSource::load)
+        suspend fun row() = kept.exercises.catalog().ok().let { c ->
+            assertEquals(c.exercises.first { it.id == "barbell-bent-over-row" }, kept.exercises.get("barbell-bent-over-row").ok(), "the detail follows the list")
+            c.exercises.first { it.id == "barbell-bent-over-row" }.name to c.vocabulary.muscles[Muscles.BACK]
+        }
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(PT_BR)
+            val portuguese = row()
+            Locale.setDefault(EN_US)
+            assertEquals("Barbell bent-over row" to "Back", row())
+            Locale.setDefault(PT_BR)
+            assertEquals(portuguese, row(), "and back")
+            assertTrue(portuguese.first.startsWith("Remada"), portuguese.first)
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
+    @Test
     fun `(RF-SAU-EXERCICIO-007) the family video is read from the service and changed by its contract`() = runTest {
         val e = store.exercises
         assertEquals(ExerciseVideo("https://youtu.be/abc123XYZ_0", "m-mar", LocalDate.of(2026, 12, 7)), e.video("fam-1").ok(), "the day is the one of the person's time zone")
@@ -194,6 +220,37 @@ class HttpHealthStoreTest {
         assertNull(e.setVideo("fam-1", null).ok())
         assertValid("SetExerciseVideo")
         assertEquals(JsonNull, command("SetExerciseVideo").body!!.jsonObject["url"])
+    }
+
+    /** What the service answers for w-1 with the exercises in [order]: it keeps their order and no id for them. */
+    private fun workoutOf(vararg order: String) = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
+        "exercises":[${order.joinToString { """{"exerciseId":"$it","sets":[{"reps":12}],"restSeconds":90,"supersetGroup":null,"exerciseName":"$it","logType":"weight_reps","equipment":"barbell"}""" }}],
+        "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 Mover para cima e depois para baixo mexe no mesmo exercicio (DIV-2293)`() = runTest {
+        val r = store.workoutRepository
+        workout = workoutOf("row", "curl", "pushdown")
+        val before = r.get("w-1").ok()
+        val curl = before.exercises[1].id
+        val up = r.save(before.copy(exercises = Workouts.move(before.exercises, curl, up = true))).ok()
+        assertEquals(listOf("curl", "row", "pushdown"), up.exercises.map { it.exerciseId })
+
+        workout = workoutOf("curl", "row", "pushdown")
+        val read = r.get("w-1").ok()
+        assertEquals(up.exercises.map { it.id }, read.exercises.map { it.id }, "the service reads the same ids the screen kept")
+        assertEquals(listOf("row", "curl", "pushdown"), Workouts.move(read.exercises, up.exercises.first().id, up = false).map { it.exerciseId })
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 O mesmo exercicio duas vezes no treino tem um id para cada vez (DIV-2293)`() = runTest {
+        val r = store.workoutRepository
+        workout = workoutOf("curl", "row", "curl")
+        val before = r.get("w-1").ok()
+        assertEquals(3, before.exercises.map { it.id }.toSet().size)
+        val moved = r.save(before.copy(exercises = Workouts.move(before.exercises, before.exercises[2].id, up = true))).ok()
+        workout = workoutOf("curl", "curl", "row")
+        assertEquals(r.get("w-1").ok().exercises.map { it.id }, moved.exercises.map { it.id })
     }
 
     @Test

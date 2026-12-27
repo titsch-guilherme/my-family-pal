@@ -63,6 +63,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -82,12 +83,15 @@ class HttpHealthStore(
     private val api: ApiClient,
     private val clock: Clock,
     private val versions: ReadYourWrites = ReadYourWrites(),
-    private val baseCatalog: () -> ExerciseCatalog,
+    private val baseCatalog: (locale: String) -> ExerciseCatalog,
 ) {
-    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, { ExerciseCatalogSource.load() })
+    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, ExerciseCatalogSource::load)
 
     private val mutex = Mutex()
-    private val base: ExerciseCatalog by lazy(baseCatalog)
+    private val bases = ConcurrentHashMap<String, ExerciseCatalog>()
+
+    /** The base catalog in the language of the app now: the person can change it with the app open (DIV-2295). */
+    private val base: ExerciseCatalog get() = locale.let { bases.getOrPut(it) { baseCatalog(it) } }
     @Volatile private var kept = Kept()
 
     /**
@@ -363,16 +367,26 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- workouts and plans
 
+    /**
+     * The service keeps no id for the exercises of a workout, only their order. The id here is the exercise and which of
+     * its appearances it is, not the place: by the place, an exercise that moved took the id of another, and the next
+     * change went to the wrong one (DIV-2293).
+     */
+    private fun List<WorkoutExercise>.identified(workoutId: String): List<WorkoutExercise> {
+        val seen = mutableMapOf<String, Int>()
+        return map { x -> x.copy(id = "$workoutId-${x.exerciseId}-${seen.merge(x.exerciseId, 1, Int::plus)}") }
+    }
+
     private fun Kept.toDomain(w: WorkoutDto): Workout = with(w) {
         knownWorkouts += workoutId
         Workout(
             id = workoutId,
             memberId = memberId,
             name = name,
-            exercises = exercises.mapIndexed { i, x ->
+            exercises = exercises.map { x ->
                 val e = known(x.exerciseId)
                 WorkoutExercise(
-                    id = "$workoutId-$i",
+                    id = x.exerciseId,
                     exerciseId = x.exerciseId,
                     name = x.exerciseName,
                     logType = logTypeOf(x.logType),
@@ -386,7 +400,7 @@ class HttpHealthStore(
                     timerMode = TimerMode.ofKey(x.timerMode),
                     perSide = e?.perSide ?: false,
                 )
-            },
+            }.identified(workoutId),
             manualMinutes = if (estimatedMinutesSource == "manual") estimatedMinutes else null,
             copiedFrom = copiedFrom,
             lastSessionOn = lastSessions[workoutId],
@@ -440,7 +454,7 @@ class HttpHealthStore(
             if (exists) {
                 send("UpdateWorkout", buildJsonObject { put("familyId", familyId); put("workoutId", workout.id); workoutBody(workout) }).map {
                     lastSessions[workout.id] = workout.lastSessionOn
-                    workout
+                    workout.copy(exercises = workout.exercises.identified(workout.id))
                 }
             } else {
                 create(workout, null)
@@ -463,7 +477,7 @@ class HttpHealthStore(
                 val id = a.aggregateId ?: workout.id
                 knownWorkouts += id
                 lastSessions[id] = workout.lastSessionOn
-                workout.copy(id = id)
+                workout.copy(id = id, exercises = workout.exercises.identified(id))
             }
         }
 

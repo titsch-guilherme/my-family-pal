@@ -42,6 +42,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.util.Locale
 import javax.inject.Inject
 
 /** Overlay of the Treinos screen: one sheet or dialog at a time. */
@@ -133,6 +134,8 @@ sealed interface PlanNotice {
     data class RemovedFromPlan(val name: String) : PlanNotice
     data class Archived(val planName: String) : PlanNotice
     data object NotSaved : PlanNotice
+    /** The workout keeps at least one exercise (RN-SAU-TREINO-004). */
+    data object NeedsExercise : PlanNotice
     /** [nextDay]: the day of the structure that comes next, 1-based; null outside a structure plan. */
     data class Logged(val name: String, val date: LocalDate, val today: LocalDate, val nextDay: Int?) : PlanNotice
 }
@@ -173,6 +176,9 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private var undo: Triple<String, WorkoutExercise, Int>? = null
     private var vocabulary: ExerciseVocabulary? = null
 
+    /** The language [vocabulary] was read in: this screen outlives a change of language made in Preferências (DIV-2295). */
+    private var vocabularyLanguage: String? = null
+
     private val ui get() = (_state.value as? Load.Ready)?.value
 
     /**
@@ -187,6 +193,9 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** A read was left out because a change was on its way: whoever ends last reads again. */
     private var behind = false
 
+    /** Moves on with each change the service took: a read that started before it brings the workout or the plan as it was (DIV-2292). */
+    private var changed = 0
+
     /** Moves on when the days on the service stop being the ones a queued move was dragged over. */
     private var daysChanged = 0
 
@@ -196,7 +205,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun <T> inTurn(block: suspend () -> T): T {
         sending++
         try {
-            return writes.withLock { block() }
+            return writes.withLock { block().also { if ((it as Any?) !is MfpResult.Failure) changed++ } }
         } finally {
             sending--
             if (sending == 0 && behind) viewModelScope.launch { refresh() }
@@ -230,12 +239,29 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         load(memberId)
     }
 
+    /** The names of the muscles and equipment in the language of the app now; without an answer, the ones read before. */
+    private suspend fun readVocabulary(): ExerciseVocabulary? {
+        val language = Locale.getDefault().language
+        if (vocabulary == null || vocabularyLanguage != language) {
+            (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.let {
+                vocabulary = it
+                vocabularyLanguage = language
+            }
+        }
+        return vocabulary
+    }
+
     /** [quiet]: without an answer, what is on screen stays, for a read nobody asked for. */
     private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false) {
         val before = ui
-        val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
-        val days = daysChanged
-        val r = workouts.overview(memberId)
+        val v = readVocabulary()
+        var days: Int
+        var r: MfpResult<WorkoutsOverview>
+        do {
+            days = daysChanged
+            val at = changed
+            r = workouts.overview(memberId)
+        } while (at != changed && sending == 0)
         // A read started before the one on screen, and answered after it, would bring old days back.
         if (days < daysShown || keepView && waitsForAnother()) return
         behind = false
@@ -260,11 +286,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun showUpdated(updated: Workout) {
         if (waitsForAnother()) return
         edit { it.copy(overview = it.overview.reordered(updated.id, updated.exercises)) }
+        val at = changed
         for (wait in SETTLE_WAITS) {
             delay(wait)
+            // A later change shows itself: waiting for this one would bring the order before it back (DIV-2292).
+            if (at != changed) return
             val days = daysChanged
             val r = workouts.overview(memberId)
-            if (waitsForAnother()) return
+            if (at != changed || waitsForAnother()) return
             if (days >= daysShown && r is MfpResult.Success && r.value.workouts.firstOrNull { it.id == updated.id }?.exercises == updated.exercises) {
                 val previous = ui?.takeIf { it.overview.member.id == r.value.member.id }
                 if (previous != null) {
@@ -594,6 +623,11 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val day = s.day ?: return
         val index = day.exercises.indexOfFirst { it.id == exerciseId }
         val removed = day.exercises.getOrNull(index) ?: return
+        if (day.exercises.size == 1) {
+            edit { it.copy(overlay = null) }
+            notices.trySend(PlanNotice.NeedsExercise)
+            return
+        }
         change(onDone = {
             undo = Triple(day.id, removed, index)
             notices.trySend(PlanNotice.Removed(removed.name, s.dayNumber, day.name))
@@ -776,10 +810,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val o = s.overlay as? PlanOverlay.Copy ?: return
         val (scope, source) = if (o.workoutId != null) CopyScope.Workout to o.workoutId else CopyScope.Plan to (s.overview.plan?.id ?: return)
         val target = s.overview.copyTargets.firstOrNull { it.id == o.targetId } ?: return
+        // A dependent copies to their own profile: the copy is on this screen, too (RF-SAU-TREINO-016 C04).
+        val here = target.id == s.overview.member.id
         viewModelScope.launch {
-            if (workouts.copy(scope, source, target.id) is MfpResult.Success) {
+            val copied = if (here) planInTurn { workouts.copy(scope, source, target.id) } else workouts.copy(scope, source, target.id)
+            if (copied is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 notices.send(PlanNotice.Copied(target.name))
+                if (here) refresh(keepView = scope == CopyScope.Workout)
             } else notDone(o)
         }
     }

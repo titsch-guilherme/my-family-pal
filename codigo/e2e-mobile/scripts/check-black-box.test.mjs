@@ -20,6 +20,15 @@ test('a flow is a journey only when it signs in with the test account', () => {
   assert.equal(entersForReal('- runFlow: ../../subflows/entrar-conta-de-teste.yaml'), true);
   assert.equal(entersForReal('- runFlow: ../../subflows/entrar-conta-de-teste-no-safari.yaml'), true);
   assert.equal(entersForReal('- runFlow: ../../subflows/abrir-inicio.yaml\n- assertVisible: "Atalhos"'), false);
+  assert.equal(entersForReal('# subflows/entrar-conta-de-teste.yaml'), false);
+});
+
+test('the sign-in may be inside a subflow the flow calls', () => {
+  const folder = join(HERE, 'flows', '03-saude-e-exercicios');
+  assert.equal(entersForReal('- runFlow:\n    file: ../../subflows/conta-em-treinos.yaml', folder), true);
+  assert.equal(entersForReal('- runFlow: ../../subflows/voltar.yaml', folder), false);
+  assert.equal(entersForReal('# - runFlow: ../../subflows/conta-em-treinos.yaml', folder), false);
+  assert.equal(entersForReal('- runFlow: ../../subflows/nao-existe.yaml', folder), false);
 });
 
 test('the debt list is file by file, every file exists and every flow outside it is a real journey', () => {
@@ -32,7 +41,7 @@ test('the debt list is file by file, every file exists and every flow outside it
     for (const name of readdirSync(join(HERE, 'flows', folder))) {
       const file = `flows/${folder}/${name}`;
       if (LEGACY.includes(file)) continue;
-      assert.ok(entersForReal(readFileSync(join(HERE, file), 'utf8')), `${file}: no real sign-in and not on the debt list`);
+      assert.ok(entersForReal(readFileSync(join(HERE, file), 'utf8'), join(HERE, 'flows', folder)), `${file}: no real sign-in and not on the debt list`);
     }
   }
 });
