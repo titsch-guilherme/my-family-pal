@@ -34,10 +34,8 @@ class VariantWiringTest {
     }
 
     @Test
-    fun `(RF-IDF-TESTE-002) dev tem o fluxo de senha de conta de teste e o toggle do Remote Config`() {
-        val config = com.myfamilypal.core.auth.CognitoConfig(BuildConfig.AUTH_DOMAIN, "client", BuildConfig.AUTH_REDIRECT_URI)
-        assertTrue(com.myfamilypal.app.di.VariantTestSignIn.passwordApi(config) != null)
-        assertEquals("auth_password_sign_in_ui_enabled", com.myfamilypal.app.di.VariantTestSignIn.TOGGLE)
+    fun `(RF-IDF-SENHA-009) C03 dev lê o toggle do login por senha no Remote Config`() {
+        assertEquals("auth_password_sign_in_ui_enabled", com.myfamilypal.app.di.LivePasswordLogin.TOGGLE)
         assertTrue(runCatching { Class.forName("com.google.firebase.remoteconfig.FirebaseRemoteConfig") }.isSuccess)
     }
 }

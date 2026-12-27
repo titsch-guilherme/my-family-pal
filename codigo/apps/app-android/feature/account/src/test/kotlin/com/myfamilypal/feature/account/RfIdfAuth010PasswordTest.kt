@@ -1,10 +1,10 @@
 package com.myfamilypal.feature.account
 
 import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SignInOutcome
-import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.account.adapters.inbound.ProfileViewModel
@@ -34,10 +34,9 @@ class RfIdfAuth010PasswordTest {
         val gateway = FakeAccountGateway(noFamily, recentSignIn = false)
         val session = FakeSessionProvider(Session("u-1", null, null, email = "marina@example.test", hasPassword = hasPassword, hasGoogle = hasGoogle))
         val asked = mutableListOf<String>()
-        private val passwords = object : TestSignIn {
+        private val passwords = object : PasswordLogin {
             override val available = MutableStateFlow(on)
-            override suspend fun signIn(email: String, password: String) = SignInOutcome.Failed
-            override suspend fun confirm(password: String): PasswordConfirmation {
+            override suspend fun confirmPassword(password: String): PasswordConfirmation {
                 asked += password
                 if (answer == PasswordConfirmation.Confirmed) gateway.recentSignIn = true
                 return answer
