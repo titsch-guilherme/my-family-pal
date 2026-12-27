@@ -29,4 +29,9 @@ class RfAliAlimento011MenuTest : MenuScreenTest() {
         UnitsInUse.set(UnitChoice.International)
         assertEquals("100 g", portion(100.0, "gram"))
     }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-019) C03 a medida padrão sem nome é porção (DIV-2224)`() {
+        assertEquals(listOf("1 porção", "1,5 porção", "2 porções"), listOf(1.0, 1.5, 2.0).map { portion(it, "serving") })
+    }
 }

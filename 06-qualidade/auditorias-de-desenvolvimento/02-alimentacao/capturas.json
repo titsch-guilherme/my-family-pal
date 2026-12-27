@@ -20072,8 +20072,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:20",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:44",
       "origem": "roborazzi"
     },
     {
@@ -20097,8 +20097,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:20",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:44",
       "origem": "roborazzi"
     },
     {
@@ -20290,8 +20290,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:20",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:44",
       "origem": "roborazzi"
     },
     {
@@ -20315,8 +20315,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:20",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:44",
       "origem": "roborazzi"
     },
     {
@@ -20630,8 +20630,8 @@
       "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
       "roteiro": "receitas-ingrediente-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:44",
       "origem": "roborazzi"
     },
     {
@@ -20651,8 +20651,8 @@
       "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
       "roteiro": "receitas-ingrediente-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:44",
       "origem": "roborazzi"
     },
     {
@@ -20672,8 +20672,8 @@
       "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
       "roteiro": "receitas-ingrediente-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:45",
       "origem": "roborazzi"
     },
     {
@@ -20693,8 +20693,8 @@
       "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
       "roteiro": "receitas-ingrediente-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:45",
       "origem": "roborazzi"
     },
     {
@@ -20714,8 +20714,8 @@
       "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
       "roteiro": "receitas-ingrediente-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:45",
       "origem": "roborazzi"
     },
     {
@@ -20735,8 +20735,8 @@
       "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
       "roteiro": "receitas-ingrediente-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:45",
       "origem": "roborazzi"
     },
     {
@@ -20760,8 +20760,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:45",
       "origem": "roborazzi"
     },
     {
@@ -20785,8 +20785,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "03a7550265",
-      "capturado_em": "2026-12-26T18:25:21",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:14:45",
       "origem": "roborazzi"
     },
     {
@@ -24371,8 +24371,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24395,8 +24395,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24419,8 +24419,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24443,8 +24443,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24467,8 +24467,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24491,8 +24491,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24515,8 +24515,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24539,8 +24539,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29230,8 +29230,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29251,8 +29251,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29272,8 +29272,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29293,8 +29293,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29314,8 +29314,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29335,8 +29335,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29356,8 +29356,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29377,8 +29377,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43046,8 +43046,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43067,8 +43067,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43088,8 +43088,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43109,8 +43109,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43130,8 +43130,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43151,8 +43151,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43172,8 +43172,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43193,8 +43193,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -48316,9 +48316,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:39:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:16:48",
       "origem": "playwright"
     },
     {
@@ -48344,9 +48344,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:39:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:16:54",
       "origem": "playwright"
     },
     {
@@ -48372,9 +48372,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:39:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:16:58",
       "origem": "playwright"
     },
     {
@@ -48400,9 +48400,9 @@
       "tema": "claro",
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:39:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:16:51",
       "origem": "playwright"
     },
     {
@@ -49813,9 +49813,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:43:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:17:02",
       "origem": "playwright"
     },
     {
@@ -49834,9 +49834,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:43:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:17:09",
       "origem": "playwright"
     },
     {
@@ -49855,9 +49855,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:43:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:17:13",
       "origem": "playwright"
     },
     {
@@ -49876,9 +49876,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:43:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14162)",
+      "sha": "4bef308e75",
+      "capturado_em": "2026-12-27T13:17:05",
       "origem": "playwright"
     },
     {

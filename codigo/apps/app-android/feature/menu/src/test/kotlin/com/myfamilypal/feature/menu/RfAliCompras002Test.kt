@@ -48,6 +48,7 @@ class RfAliCompras002Test : MenuScreenTest() {
         fun shown(value: Double, liquid: Boolean = false, measure: ShoppingMeasure? = null) = MenuFormat.shoppingAmount(res, ShoppingAmount(value, liquid, measure), us = false)
         fun measure(quantity: Double, name: String) = shown(100.0, measure = ShoppingMeasure(quantity, "m", name))
         assertEquals("440 g", shown(435.01))
+        assertEquals("2 porções", measure(1.2, "serving"))
         assertEquals("440 g", shown(440.0))
         assertEquals("5 g", shown(0.4))
         assertEquals("1 kg", shown(998.0))

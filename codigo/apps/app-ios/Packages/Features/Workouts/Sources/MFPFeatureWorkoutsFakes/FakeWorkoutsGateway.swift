@@ -248,8 +248,42 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             laggingReads -= 1
             return old.filter { $0.memberId == memberId }
         }
-        return workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
+        var answer = workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
+        if namesItemsByPlace {
+            for w in answer.indices {
+                let id = answer[w].id
+                var groups: [String] = []
+                for g in answer[w].items.compactMap(\.supersetId) where !groups.contains(g) { groups.append(g) }
+                answer[w].items = answer[w].items.enumerated().map { i, x in
+                    WorkoutItem(id: "\(id)-\(i)", exercise: x.exercise, sets: x.sets, restSeconds: x.restSeconds,
+                                supersetId: x.supersetId.flatMap { groups.firstIndex(of: $0) }.map { "ss-\($0 + 1)" })
+                }
+            }
+        }
+        if holdsNextRead {
+            holdsNextRead = false
+            await withCheckedContinuation { heldRead = $0 }
+        }
+        return answer
     }
+
+    private var namesItemsByPlace = false
+    /// The reads name each item and each superset by its place in the workout, as `HTTPWorkoutsGateway` does.
+    public func nameItemsByPlace() { namesItemsByPlace = true }
+
+    private var holdsNextRead = false
+    private var heldRead: CheckedContinuation<Void, Never>?
+    public var readIsHeld: Bool { heldRead != nil }
+    /// The next read of the workouts takes its answer now and gives it only after `releaseRead`.
+    public func holdNextRead() { holdsNextRead = true }
+    public func releaseRead() { heldRead?.resume(); heldRead = nil }
+
+    private var holdsNextSave = false
+    private var heldSave: CheckedContinuation<Void, Never>?
+    public var saveIsHeld: Bool { heldSave != nil }
+    /// The next workout saved reaches the service only after `releaseSave`.
+    public func holdNextSave() { holdsNextSave = true }
+    public func releaseSave() { heldSave?.resume(); heldSave = nil }
 
     var laggingReads = 0
     var lagSnapshot: [Workout]?
@@ -260,9 +294,18 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         laggingReads = reads
     }
 
+    private var saveRefusal: WorkoutsError?
+    /// Every change of a workout is refused with `error`; the reads go on.
+    public func refuseSaves(_ error: WorkoutsError?) { saveRefusal = error }
+
     @discardableResult
     public func saveWorkout(_ w: Workout) async throws -> String {
+        if holdsNextSave {
+            holdsNextSave = false
+            await withCheckedContinuation { heldSave = $0 }
+        }
         try check()
+        if let saveRefusal { throw saveRefusal }
         if workoutsById[w.id] == nil { workoutOrder.append(w.id) }
         workoutsById[w.id] = w
         try answer()
