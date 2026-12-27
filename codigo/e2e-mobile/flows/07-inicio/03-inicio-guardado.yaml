@@ -1,0 +1,96 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-007] 03 início guardado"
+tags:
+  - 07-inicio
+  - and
+onFlowComplete:
+  - setAirplaneMode: disabled
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 03 — O Início abre com o que ficou guardado no aparelho e depois se atualiza (módulo 07, Android). Caixa preta
+# contra dev (ADR-0066): uma conta de teste vazia. Nada é simulado; o modo avião é o do próprio aparelho.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-INI-RESUMO-007 · C03 Abrir já mostra o que estava guardado
+# Como a jornada separa o guardado do que vem do serviço: a Marina abre o Início sem nenhuma refeição, registra uma no
+# Diário e fecha o app sem voltar ao Início. O aparelho guarda o dia vazio; o serviço já tem a refeição. O app abre em
+# modo avião para a resposta não chegar antes da conferência: com a rede ligada, o guardado fica na tela menos de um
+# segundo. Quando a rede volta, o cartão muda sozinho.
+# Só Android: o Maestro não liga o modo avião no simulador do iPhone.
+
+- setAirplaneMode: disabled
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# O Início lê o dia vazio, e é isso que o aparelho guarda.
+- extendedWaitUntil:
+    visible: "(Bom dia|Boa tarde|Boa noite), Marina"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Primeiros passos"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Diário da família, Registre a primeira refeição, Registrar refeição"
+    direction: DOWN
+- waitForAnimationToEnd
+
+# Uma refeição registrada no Diário, sem voltar ao Início.
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- extendedWaitUntil:
+    visible: "Diário"
+    timeout: 20000
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Marmita"
+      KCAL: "600"
+- stopApp
+
+# O app abre com o Início guardado: a hora dos dados e o dia ainda vazio.
+- setAirplaneMode: enabled
+- launchApp
+- extendedWaitUntil:
+    visible: "Sem conexão, mostrando dados de .+"
+    timeout: 30000
+- assertVisible: "(Bom dia|Boa tarde|Boa noite), Marina"
+- scrollUntilVisible:
+    element: "Diário da família, Registre a primeira refeição, Registrar refeição"
+    direction: DOWN
+- assertNotVisible: "Marina Teste, 1 de \\d refeições"
+- takeScreenshot: ${PLAT}-e2e-07-03-inicio-guardado
+
+# A rede volta: o aviso sai e o cartão mostra a refeição, sem puxar para atualizar. A rolagem só traz o cartão de volta se
+# algo acima dele cresceu com os dados novos.
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    notVisible: "Sem conexão, mostrando dados de .+"
+    timeout: 90000
+- extendedWaitUntil:
+    notVisible: "Diário da família, Registre a primeira refeição, Registrar refeição"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Marina Teste, 1 de \\d refeições"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-07-03-inicio-atualizado
