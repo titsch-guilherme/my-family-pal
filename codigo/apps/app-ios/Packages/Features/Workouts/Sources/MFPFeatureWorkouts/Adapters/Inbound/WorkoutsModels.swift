@@ -1586,7 +1586,9 @@ public final class ExerciseModel {
 @Observable @MainActor
 public final class SessionModel {
     public enum Sheet: Equatable, Sendable {
-        case menu, history, swap([Exercise]), permission, add
+        case menu, history, swap([Exercise]), permission, add, note, rest
+        /// A set already done, to be corrected (RF-SAU-EXECUCAO-002 C07).
+        case editSet
         /// "Iniciar treino" com a sessão de outro treino em andamento.
         case conflict(WorkoutSession)
     }
@@ -1596,6 +1598,14 @@ public final class SessionModel {
     /// Na folha de troca, a busca no lugar das sugestões.
     public var swapSearching = false
     public var sheet: Sheet?
+    /// What is typed in the sheets of the note and of the set being corrected, until "Salvar".
+    public var noteText = ""
+    public var setEdit: SummaryModel.Edit?
+    /// The exercise that was on the screen when the note, rest or correction sheet opened. The clock of a set can end
+    /// with the sheet open and make another exercise the current one: the sheet stays on this one.
+    private var sheetExerciseId: String?
+    public var sheetExercise: SessionExercise? { session?.exercises.first { $0.id == sheetExerciseId } }
+    private var sheetExerciseIndex: Int? { session?.exercises.firstIndex { $0.id == sheetExerciseId } }
     /// Série removida (para "Desfazer").
     private var removed: (exercise: SessionExercise, set: Int, value: SessionSet)?
     public let useCases: WorkoutsUseCases
@@ -1729,7 +1739,8 @@ public final class SessionModel {
 
     /// Primeira série da primeira sessão guiada: pede a permissão de notificação (nunca antes).
     public func askPermissionIfNeeded() async {
-        if await !useCases.alerts.notificationsDecided() { sheet = .permission }
+        // Never over a sheet in use (the clock logs a set by itself): the next set asks.
+        if await !useCases.alerts.notificationsDecided(), sheet == nil { sheet = .permission }
     }
 
     public func answerPermission(_ allow: Bool) async {
@@ -1996,6 +2007,53 @@ public final class SessionModel {
         }
     }
 
+    // MARK: Folhas da nota, do descanso e da série já feita
+
+    public func openNote() {
+        guard let e = session?.current else { return }
+        sheetExerciseId = e.id
+        noteText = e.note
+        sheet = .note
+    }
+
+    public func saveNote() {
+        if let i = sheetExerciseIndex { mutate { SessionRules.setNote(&$0, exercise: i, noteText) } }
+        sheet = nil
+    }
+
+    public func openRest() {
+        guard let e = session?.current else { return }
+        sheetExerciseId = e.id
+        sheet = .rest
+    }
+
+    public func changeRest(by seconds: Int) {
+        guard let i = sheetExerciseIndex else { return }
+        let t = now
+        mutate { SessionRules.changeRest(&$0, exercise: i, by: seconds, at: t) }
+    }
+
+    /// Tap on a set already done: volume and records are counted again when it is saved (RF-SAU-EXECUCAO-002 C07).
+    public func openSet(_ set: Int) {
+        guard !isPreview, let e = session?.current, e.sets.indices.contains(set), e.sets[set].done else { return }
+        sheetExerciseId = e.id
+        setEdit = SummaryModel.Edit(e, set: set)
+        sheet = .editSet
+    }
+
+    /// Nil with a field that is empty or that the service refuses ("Salvar" is not available).
+    public var editedSet: LoggedSet? {
+        guard let x = setEdit, let e = session?.exercises.first(where: { $0.id == x.exerciseId }) else { return nil }
+        return x.value(in: e)
+    }
+
+    public func saveSet() {
+        guard let x = setEdit, let v = editedSet, let i = session?.exercises.firstIndex(where: { $0.id == x.exerciseId }) else { return }
+        edit(exercise: i, set: x.set, value: v)
+        setEdit = nil
+        sheet = nil
+    }
+
     public func adjustRest(by seconds: Int) { let t = now; mutate(behindPreview: true) { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
     public func skipRest() { mutate(behindPreview: true) { SessionRules.skipRest(&$0) } }
 
@@ -2080,7 +2138,6 @@ public final class SessionModel {
     }
 
     public func skipExercise() { sheet = nil; mutate { SessionRules.skip(&$0) } }
-    public func setNote(_ text: String) { mutate { SessionRules.setNote(&$0, exercise: $0.currentIndex, text) } }
 
     public func openSwap() async {
         guard let ex = session?.current else { return }
@@ -2130,6 +2187,8 @@ public final class SessionModel {
     /// "Concluir treino": vai para o resumo (a confirmação de séries faltando fica no resumo).
     public func finish() {
         guard !isPreview else { return }
+        // The clock of the last set can end the workout while the person types: what is there is kept.
+        if sheet == .note { saveNote() }
         sheet = nil
         let t = now
         mutate { $0.endedAt = t; $0.rest = nil }
@@ -2249,29 +2308,13 @@ public final class SummaryModel {
     public func editSet(_ exerciseId: String, _ set: Int) {
         guard canCorrect, let e = flow.session?.exercises.first(where: { $0.id == exerciseId }), e.sets.indices.contains(set), e.sets[set].done else { return }
         if edit?.exerciseId == exerciseId, edit?.set == set { edit = nil; return }
-        let v = e.sets[set].value
-        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.loadField) ?? "", reps: v.durationSeconds.map(Fmt.setTime) ?? v.reps.map(String.init) ?? "")
+        edit = Edit(e, set: set)
     }
 
     /// Os valores digitados; nil com um campo vazio ou que não serve ("Pronto" fica indisponível).
     public var editedValue: LoggedSet? {
-        guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }), e.sets.indices.contains(x.set),
-              let count = e.exercise.logType.hasDuration ? Fmt.parseSetTime(x.reps) : Int(x.reps.trimmingCharacters(in: .whitespaces)) else { return nil }
-        var v = e.sets[x.set].value
-        if e.exercise.logType.hasDuration {
-            v.durationSeconds = count
-        } else {
-            guard SessionModel.repsAccepted.contains(count) else { return nil }
-            v.reps = count
-        }
-        // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
-        if e.exercise.logType.hasLoad, x.load != v.loadKg.map(Fmt.loadField) ?? "" {
-            guard let typed = SessionModel.load(x.load) else { return nil }
-            let kg = Fmt.storedLoad(typed)
-            guard SessionModel.loadAccepted.contains(kg) else { return nil }
-            v.loadKg = kg
-        }
-        return v
+        guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }) else { return nil }
+        return x.value(in: e)
     }
 
     /// "Pronto": volume, recordes e 1RM do resumo saem da série corrigida, que fica guardada no aparelho.
@@ -2373,5 +2416,36 @@ public final class SummaryModel {
         flow.sessionWorkout = nil
         flow.reset()
         return true
+    }
+}
+
+/// The fields of a set already done, corrected during the workout or in the summary.
+extension SummaryModel.Edit {
+    init(_ e: SessionExercise, set: Int) {
+        let v = e.sets[set].value
+        exerciseId = e.id; self.set = set
+        load = v.loadKg.map(Fmt.loadField) ?? ""
+        reps = v.durationSeconds.map(Fmt.setTime) ?? v.reps.map(String.init) ?? ""
+    }
+
+    /// Os valores digitados; nil com um campo vazio ou que não serve.
+    @MainActor func value(in e: SessionExercise) -> LoggedSet? {
+        guard e.sets.indices.contains(set),
+              let count = e.exercise.logType.hasDuration ? Fmt.parseSetTime(reps) : Int(reps.trimmingCharacters(in: .whitespaces)) else { return nil }
+        var v = e.sets[set].value
+        if e.exercise.logType.hasDuration {
+            v.durationSeconds = count
+        } else {
+            guard SessionModel.repsAccepted.contains(count) else { return nil }
+            v.reps = count
+        }
+        // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
+        if e.exercise.logType.hasLoad, load != v.loadKg.map(Fmt.loadField) ?? "" {
+            guard let typed = SessionModel.load(load) else { return nil }
+            let kg = Fmt.storedLoad(typed)
+            guard SessionModel.loadAccepted.contains(kg) else { return nil }
+            v.loadKg = kg
+        }
+        return v
     }
 }

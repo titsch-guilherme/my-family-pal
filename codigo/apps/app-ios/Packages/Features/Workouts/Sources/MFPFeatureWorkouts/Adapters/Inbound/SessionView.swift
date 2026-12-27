@@ -231,13 +231,8 @@ public struct SessionView: View {
                 head(e)
                 chips(e)
                 if !model.isPreview, let g = model.loadSuggestion { LoadTip(suggestion: g, onUse: model.suggestionUsable ? { model.useSuggestion() } : nil) }
-                if let note = e.lastNote, !guardian(s) {
-                    Text(Self.boldPrefix(T.sessionLastNote(note), T.sessionLastNoteLabel)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 10).padding(.horizontal, 12)
-                        .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
-                        .padding(.horizontal, MfpSpace.s4).padding(.top, 4).padding(.bottom, MfpSpace.s2)
-                }
+                if let note = e.lastNote, !guardian(s) { noteBox(Text(Self.boldPrefix(T.sessionLastNote(note), T.sessionLastNoteLabel))) }
+                if !e.note.isEmpty { noteBox(Text(T.healthNoteRef(e.note))) }
                 table(e, index: s.currentIndex)
             } else {
                 HealthEmptyState(s.workoutName, message: T.sessionFreeBody, glyph: HealthGlyph.dumbbell)
@@ -269,6 +264,8 @@ public struct SessionView: View {
                 // `.ex-name a`: o nome sublinhado abre o detalhe (RF-SAU-EXECUCAO-005 C08).
                 Button { onDetail(e.exercise.id) } label: {
                     MfpParagraph(e.exercise.name(Fmt.language), .serif, size: 24, style: .title, lineHeight: 1.15, underline: true)
+                        // The paragraph is a UIKit label: it would keep the tap from the button.
+                        .allowsHitTesting(false).contentShape(.rect)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(.isHeader)
@@ -302,12 +299,20 @@ public struct SessionView: View {
         return [muscles, MuscleNames.name(x.equipment).lowercased(with: Fmt.locale), orm].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
+    private func noteBox(_ text: Text) -> some View {
+        text.font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 10).padding(.horizontal, 12)
+            .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+            .padding(.horizontal, MfpSpace.s4).padding(.top, 4).padding(.bottom, MfpSpace.s2)
+    }
+
     private func chips(_ e: SessionExercise) -> some View {
         ChipFlow(spacing: MfpSpace.s2) {
-            MfpChip(T.sessionRestChip(Fmt.clock(e.restSeconds)), action: {}) { MfpStrokeIcon(HealthGlyph.clock, size: 18) }
+            MfpChip(T.sessionRestChip(Fmt.clock(e.restSeconds)), action: { model.openRest() }) { MfpStrokeIcon(HealthGlyph.clock, size: 18) }
                 .disabled(model.isPreview)
             MfpChip(T.sessionHistory, action: { model.sheet = .history }) { MfpStrokeIcon(HealthGlyph.chart, size: 18) }
-            MfpChip(T.healthNote, action: {}) { MfpStrokeIcon(HealthGlyph.note, size: 18) }
+            MfpChip(T.healthNote, action: { model.openNote() }) { MfpStrokeIcon(HealthGlyph.note, size: 18) }
                 .disabled(model.isPreview)
             // "Pular exercício" também nos chips, como o protótipo (RF-SAU-EXECUCAO-005 C04).
             if !model.isPreview, !e.isReplaced {
@@ -347,6 +352,7 @@ public struct SessionView: View {
                             ? .init(load: load ? $model.loadText : nil, reps: $model.repsText, focus: $field, time: timed,
                                     submitLabel: T.sessionLogSet, onSubmit: logTyped)
                             : nil,
+                         editLabel: T.sessionEditSetN(i + 1), onEdit: model.isPreview ? nil : { model.openSet(i) },
                          onCheck: counting ? nil : { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })
             }
             // "Adicionar série" e, ao lado, "Remover série" quando há uma série por fazer que pode sair (RF-SAU-EXECUCAO-003).
@@ -526,6 +532,9 @@ public struct SessionView: View {
             case .history?: history(e)
             case .swap(let list)?: swap(e, list)
             case .add?: addSheet(e)
+            case .note?: noteSheet
+            case .rest?: restSheet(model.sheetExercise ?? e)
+            case .editSet?: editSetSheet(model.sheetExercise ?? e)
             case .permission?: permission(e, s)
             case .conflict(let open)?: conflict(open, s)
             case nil: EmptyView()
@@ -649,6 +658,57 @@ public struct SessionView: View {
             }
             .padding(.top, MfpSpace.s2)
             .padding(.horizontal, MfpSpace.s5)
+        }
+    }
+
+    /// "Nota" do exercício (RF-SAU-EXECUCAO-006 C01), como no Android.
+    private var noteSheet: some View {
+        MfpContainedSheet(model.sheetExercise.map { T.healthJoinDot(T.healthNote, $0.exercise.name(Fmt.language)) } ?? T.healthNote,
+                          closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            MfpField(T.healthNote, text: Binding(get: { model.noteText }, set: { model.noteText = $0 }), maxLength: SessionRules.noteMax,
+                     onSubmit: { model.saveNote() })
+                .padding(.horizontal, MfpSpace.s5).padding(.vertical, MfpSpace.s2)
+        } actions: {
+            MfpButton(T.commonSave, large: true) { model.saveNote() }.padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
+        }
+    }
+
+    /// "Descanso 1:30": o descanso das próximas séries do exercício, de 15 em 15 segundos (RF-SAU-EXECUCAO-004).
+    private func restSheet(_ e: SessionExercise) -> some View {
+        MfpContainedSheet(T.sessionRestChip(Fmt.clock(e.restSeconds)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            HStack(spacing: MfpSpace.s4) {
+                MfpButton(T.sessionMinusSeconds(SessionRules.restStep), variant: .outline) { model.changeRest(by: -SessionRules.restStep) }.fixedSize()
+                    .accessibilityLabel(T.sessionMinusSecondsLabel(SessionRules.restStep))
+                Text(Fmt.clock(e.restSeconds)).font(MfpFont.sans(30, .largeTitle, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                MfpButton(T.sessionPlusSeconds(SessionRules.restStep), variant: .outline) { model.changeRest(by: SessionRules.restStep) }.fixedSize()
+                    .accessibilityLabel(T.sessionPlusSecondsLabel(SessionRules.restStep))
+            }
+            .frame(maxWidth: .infinity).padding(.horizontal, MfpSpace.s5).padding(.vertical, MfpSpace.s2)
+        } actions: {
+            MfpButton(T.commonDone) { model.sheet = nil }.padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
+        }
+    }
+
+    /// Toque numa série já feita (RF-SAU-EXECUCAO-002 C07): os campos dela, como no Android.
+    @ViewBuilder private func editSetSheet(_ e: SessionExercise) -> some View {
+        if let x = model.setEdit {
+            let time = e.exercise.logType.hasDuration
+            MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), T.healthSetN(x.set + 1)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+                HStack(alignment: .top, spacing: 12) {
+                    if e.exercise.logType.hasLoad {
+                        MfpField(T.healthJoinDot(T.healthWeightOfSet(x.set + 1), Fmt.loadUnit),
+                                 text: Binding(get: { model.setEdit?.load ?? "" }, set: { model.setEdit?.load = $0 }), kind: .decimal, maxLength: 7,
+                                 onSubmit: { model.saveSet() })
+                    }
+                    MfpField(time ? T.sessionTimeOfSet(x.set + 1) : T.healthRepsOfSet(x.set + 1),
+                             text: Binding(get: { model.setEdit?.reps ?? "" }, set: { model.setEdit?.reps = $0 }),
+                             kind: time ? .time : .integer, maxLength: time ? 7 : 4, onSubmit: { model.saveSet() })
+                }
+                .padding(.horizontal, MfpSpace.s5).padding(.vertical, MfpSpace.s2)
+            } actions: {
+                MfpButton(T.commonSave, large: true) { model.saveSet() }.disabled(model.editedSet == nil)
+                    .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
+            }
         }
     }
 
