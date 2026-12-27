@@ -331,6 +331,8 @@ export function PlanPage() {
   const plansHref = withParams(`${ROOT}/plans`, keep);
   const compactDay = dayLike;
   const days = plan?.model === 'cycle' ? (plan.cycle ?? []) : [];
+  /** No day fits any more: what adds one is not offered (RN-SAU-TREINO-010, DIV-2176). */
+  const cycleFull = days.length >= MAX_CYCLE_DAYS;
   const others = data ? data.summaries.filter((s) => !s.inActivePlan) : [];
   const summaryOf = (workoutId: string) => data?.summaries.find((s) => s.workoutId === workoutId);
   const workoutMeta = (workoutId: string) => {
@@ -523,9 +525,11 @@ export function PlanPage() {
                       <PlusIcon />
                       {t.workouts.addWorkout}
                     </button>
-                    <button type="button" className="mfp-button mfp-button--text" disabled={takingOut} onClick={() => void saveCycle([...days, { workoutId: null }])}>
-                      {t.workouts.addRest}
-                    </button>
+                    {cycleFull ? null : (
+                      <button type="button" className="mfp-button mfp-button--text" disabled={takingOut} onClick={() => void saveCycle([...days, { workoutId: null }])}>
+                        {t.workouts.addRest}
+                      </button>
+                    )}
                   </div>
                 </>
               ) : null}
@@ -866,7 +870,7 @@ export function PlanPage() {
                 forgetNewWorkoutDraft();
                 navigate(libraryHref({ add: 'new', name, place: placementParam(placement) ?? '', plan: overlay.newPlan?.name ?? '' }));
               }}
-              onExisting={!overlay.newPlan && plan && data.summaries.length ? () => setOverlay({ kind: plan.model === 'weekly' ? 'weekly' : 'addToPlan' }) : undefined}
+              onExisting={!overlay.newPlan && plan && !cycleFull && data.summaries.length ? () => setOverlay({ kind: plan.model === 'weekly' ? 'weekly' : 'addToPlan' }) : undefined}
               onClose={close}
             />
           ) : null}

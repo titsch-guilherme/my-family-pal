@@ -119,6 +119,28 @@ describe('HTTP health gateway follows the health contract', () => {
     expect(contractErrors('RecordBodyAssessment', { familyId: 'f-1', ...body, estimateInputs: { sex: 'male', ageYears: 35.5 } })).not.toBeNull();
   });
 
+  it.each([
+    ['CreateGoal', (g) => g.createGoal({ memberId: 'm-1', type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: 'Chegar a 78 kg', initialValue: 86, targetValue: 78 })],
+    ['RecordProgress', (g) => g.recordProgress({ memberId: 'm-1', measureId: 'body-weight', unit: 'kg', value: 81, date: '2026-12-08' })],
+    ['RecordBodyAssessment', (g) => g.recordBodyAssessment({ memberId: 'm-1', assessmentId: 'a-1', protocolId: null, date: '2026-12-08', measures: [{ measureId: 'circumference-waist', value: 90 }] })],
+  ] as ReadonlyArray<readonly [string, (g: ReturnType<typeof createHttpHealthGateway>) => Promise<unknown>]>)('%s sent again after a lost answer keeps its key (DIV-2084)', async (name, create) => {
+    const { http } = recordingHttp(everyAnswer);
+    const keys: Array<string | undefined> = [];
+    const gateway = createHttpHealthGateway({
+      request: async (request) => {
+        const answer = await http.request<never>(request);
+        if (request.path.endsWith(`/${name}`) && keys.push(request.idempotencyKey) === 1) throw new Error('no answer');
+        return answer;
+      },
+    });
+    await expect(create(gateway)).rejects.toThrow('no answer');
+    await create(gateway);
+    await create(gateway);
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).not.toBe(keys[0]);
+  });
+
   it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-120)', async () => {
     const { http, calls } = recordingHttp(everyAnswer);
     const gateway = createHttpHealthGateway(http);
