@@ -14,6 +14,7 @@ import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.domain.AccountContext
+import com.myfamilypal.feature.account.domain.AccountRules
 import com.myfamilypal.feature.account.domain.StartDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -135,7 +136,10 @@ class AccountStartViewModel @Inject constructor(private val useCases: AccountUse
     }
 }
 
-/** Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011). */
+/**
+ * Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011). An account that accepted an older version sees
+ * "Os termos mudaram" (Termos `novaVersao`, C03) and, refusing, goes back to the intro: its account stays.
+ */
 @HiltViewModel
 class TermsViewModel @Inject constructor(
     private val useCases: AccountUseCases,
@@ -147,7 +151,7 @@ class TermsViewModel @Inject constructor(
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
 
     /** First name from the Google ID token ("Olá, Guilherme"); empty if the provider did not send the name. */
-    val firstName: String = com.myfamilypal.feature.account.domain.AccountRules.firstName(session.session.value?.displayName.orEmpty())
+    val firstName: String = AccountRules.firstName(session.session.value?.displayName.orEmpty())
 
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
@@ -155,6 +159,20 @@ class TermsViewModel @Inject constructor(
     val error: StateFlow<Boolean> = _error.asStateFlow()
     private val _refused = MutableStateFlow(false)
     val refused: StateFlow<Boolean> = _refused.asStateFlow()
+
+    /**
+     * Whether this is a new version for who already has an account; `null` until the account is read. Asking for the first
+     * acceptance of who already has an account, even for a moment, would say that it does not exist.
+     */
+    private val _newVersion = MutableStateFlow<Boolean?>(null)
+    val newVersion: StateFlow<Boolean?> = _newVersion.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val context = (useCases.gateway.getMyContext() as? MfpResult.Success)?.value
+            _newVersion.value = context != null && AccountRules.needsNewAcceptance(context)
+        }
+    }
 
     fun accept() {
         if (_busy.value) return
@@ -164,13 +182,17 @@ class TermsViewModel @Inject constructor(
             NewAccount.userId = session.session.value?.userId
             val r = useCases.acceptTerms()
             _busy.value = false
-            if (r is MfpResult.Success) go(MfpRoute.FamilyCreate, reset = true) else _error.value = true
+            when {
+                r !is MfpResult.Success -> _error.value = true
+                r.value == StartDestination.Home -> go(MfpRoute.Home, reset = true)
+                else -> go(MfpRoute.FamilyCreate, reset = true)
+            }
         }
     }
 
-    /** Refusing does not create an account; the session ends and the person goes back to the intro. */
+    /** Refusing does not create an account ("Conta não criada"); a new version refused signs out, and the account stays. */
     fun refuse() {
-        _refused.value = true
+        if (_newVersion.value == true) backToStart() else _refused.value = true
     }
 
     fun backToStart() {

@@ -131,15 +131,9 @@ public final class MenuWeekModel: MenuCommandModel {
     public var approveOpen = false
     /// The warning stack opens unfolded (the screen opens folded; previews and captures of the state `avisos` open it).
     public var warningsOpen = false
-    private var seenVersion: Int
     /// The week is read from a view that lags a moment behind the command: read again after it, as the web-app (DIV-1176).
     @ObservationIgnored var rereadDelays: [Duration] = [.milliseconds(1500), .milliseconds(2500)]
     @ObservationIgnored private(set) var rereadTask: Task<Void, Never>?
-
-    override init(useCases: MenuUseCases, changes: MenuChanges) {
-        seenVersion = changes.version
-        super.init(useCases: useCases, changes: changes)
-    }
 
     var current: State? { state.value }
     public var menu: WeeklyMenu? { current?.menu.value ?? nil }
@@ -155,15 +149,13 @@ public final class MenuWeekModel: MenuCommandModel {
         state = .ready(s)
     }
 
-    /// On appearing: the first load, or the week again, because what it shows also changes elsewhere: a member's target
-    /// recalculates the coverage of the draft (RF-ALI-MACRO-004 C01). A second read follows a change made in this section.
+    /// On appearing: the first load, or the week again. What it shows also changes elsewhere: a member's target recalculates
+    /// the coverage of the draft (RF-ALI-MACRO-004 C01), and a target or a recipe moves the guide (RF-ALI-CARDAPIO-013 C03,
+    /// DIV-1312).
     public func load() async {
         guard current != nil else { return await loadAll() }
-        let changedHere = changes.version != seenVersion
-        seenVersion = changes.version
         await reloadWeek()
-        guard changedHere else { return }
-        rereadSoon() // the view may lag more than a second behind the meal just saved (DIV-1310)
+        rereadSoon() // the view may lag more than a second behind the change just saved (DIV-1310)
     }
 
     public func retry() async { await loadAll() }

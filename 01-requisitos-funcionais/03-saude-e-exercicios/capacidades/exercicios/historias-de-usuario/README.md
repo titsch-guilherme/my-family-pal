@@ -3,7 +3,7 @@ id: HU-SAU-EXERCICIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # historias-de-usuario — exercicios
@@ -153,6 +153,11 @@ Cenário: Excluir em uso
 
 Cenário: Exercício base não é editável
   Então exercícios base não oferecem editar nem excluir; o usuário pode "Duplicar como exercício da família"
+
+Cenário: Excluir o único exercício de um treino
+  Dado que "Subida no caixote" é o único exercício de um treino da família
+  Quando o adulto confirma a exclusão
+  Então nada é excluído, e o app diz "“Subida no caixote” é o único exercício de um treino. Edite ou exclua esse treino antes."
 ```
 
 **Casos de teste**
@@ -162,6 +167,7 @@ Cenário: Exercício base não é editável
 | C01 Editar | agente, sau | and, ios, web | — | and, ios, web |
 | C02 Excluir em uso | sau | and, ios, web | — | and, ios, web |
 | C03 Exercício base não é editável | sau | and, ios, web | — | and, ios, web |
+| C04 Excluir o único exercício de um treino | sau | and, ios, web | — | — |
 
 ### RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro
 

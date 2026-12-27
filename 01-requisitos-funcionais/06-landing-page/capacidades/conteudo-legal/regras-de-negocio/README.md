@@ -27,4 +27,4 @@ atualizado: 2026-12-08
 |---|---|
 | Cabeçalho do texto legal | "Versão {n}, em vigor desde {data}" |
 | Botão da página de exclusão | "Excluir pelo navegador" |
-| Quem não consegue entrar | "Não consegue mais entrar com a sua conta Google? Escreva para support@my-family-pal.com pedindo a exclusão." (PQ-234) |
+| Quem não consegue entrar | "Não consegue mais entrar na sua conta? Escreva para support@my-family-pal.com pedindo a exclusão." (PQ-234) |

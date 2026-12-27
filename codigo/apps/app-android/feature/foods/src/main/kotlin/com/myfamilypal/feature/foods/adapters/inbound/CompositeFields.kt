@@ -98,7 +98,7 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, errors: Map<FormF
     // An existing food has its own screen for this ("No cardápio", RF-ALI-ALIMENTO-019).
     if (!editing) {
         NutriGroup(stringResource(R.string.foods_menu_meals))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             MenuMealGroup.entries.forEach { g ->
                 MfpCheckbox(FoodsFormat.menuGroupName(res, g), g in form.menuGroups, { on -> onEdit { it.copy(menuGroups = if (on) it.menuGroups + g else it.menuGroups - g) } })
             }

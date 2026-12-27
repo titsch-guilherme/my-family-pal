@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "procurar um produto pelo código digitado"
+---
+# De Adicionar alimento: abre o leitor e troca a câmera por "Digitar o código", que existe com e sem acesso à câmera.
+# env: CODIGO.
+- tapOn: "Código de barras"
+- extendedWaitUntil:
+    visible: "Digitar o código"
+    timeout: 15000
+- tapOn: "Digitar o código"
+- extendedWaitUntil:
+    visible: "Os números embaixo das barras, de 8 a 14 dígitos\\."
+    timeout: 15000
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Código de barras.*"
+- inputText: ${CODIGO}
+- runFlow: fechar-teclado-da-folha.yaml
+- tapOn: "Buscar"

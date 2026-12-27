@@ -9,4 +9,6 @@ export interface AccountGateway {
   getMyContext(call?: Call): Promise<AccountContext | null>;
   registerUserAccount(termsVersion: string): Promise<void>;
   deleteUserAccount(): Promise<void>;
+  /** Ends every session of the account, this one included: sign in again with the new password. */
+  changePassword(currentPassword: string, newPassword: string): Promise<void>;
 }

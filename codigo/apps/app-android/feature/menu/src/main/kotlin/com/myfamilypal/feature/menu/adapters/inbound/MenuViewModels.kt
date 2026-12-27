@@ -208,6 +208,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     fun shown() {
         val s = current()?.takeIf { it.menu is Load.Ready } ?: return
         viewModelScope.launch { fetch(s.weekStart) }
+        rereadSoon() // the coverage of a new target is recalculated a moment later (DIV-1312)
     }
 
     private suspend fun fetch(weekStart: LocalDate) {

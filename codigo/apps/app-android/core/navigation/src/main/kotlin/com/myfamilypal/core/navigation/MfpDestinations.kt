@@ -46,10 +46,10 @@ enum class MfpDestination {
         /** Destino dono de uma rota; `null` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família (APP-P-06). */
         fun of(route: NavKey?): MfpDestination? = when (route) {
             MfpRoute.Home -> Home
-            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, MfpRoute.ShoppingList, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, is MfpRoute.AppRecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, MfpRoute.FoodCreateForRecipe, is MfpRoute.FoodCreateWithCode, MfpRoute.FoodBarcode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
+            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, MfpRoute.ShoppingList, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, is MfpRoute.AppRecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, MfpRoute.FoodCreateForRecipe, is MfpRoute.FoodCreateWithCode, MfpRoute.FoodBarcode, is MfpRoute.IngredientBarcode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
             is MfpRoute.Diary, is MfpRoute.DiaryAdd, is MfpRoute.DiaryMeal, is MfpRoute.DiaryNutrients, is MfpRoute.DiaryEntryEdit, is MfpRoute.MacroTargets, is MfpRoute.MacroTargetsEdit,
             is MfpRoute.MacroTargetsSuggest, is MfpRoute.MacroTargetsHistory, is MfpRoute.MacroTargetsDaily, is MfpRoute.Restrictions, is MfpRoute.RestrictionsDiet, is MfpRoute.RestrictionsAllergies -> Nutrition
-            MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
+            MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.GoalCreate, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
             is MfpRoute.ExerciseHistory, is MfpRoute.ExerciseCreate, is MfpRoute.WorkoutEdit, is MfpRoute.WorkoutSession, is MfpRoute.WorkoutSummary,
             is MfpRoute.MemberGoals, is MfpRoute.GoalDetail, is MfpRoute.MeasureDetail, is MfpRoute.BodyAssessment -> Health
             MfpRoute.Assistant -> Assistant
@@ -61,8 +61,17 @@ enum class MfpDestination {
         /** Tela raiz de um destino ou de uma das suas seções (a barra aparece; o voltar segue RN-APP-NAV-011). */
         fun isRoot(route: NavKey?): Boolean = entries.any { it.root == route || sectionOf(route) in it.sections }
 
-        /** The section a route opens: Receitas with a meal group (the menu guide's "Adicionar") is still the Receitas section. */
-        fun sectionOf(route: NavKey?): NavKey? = if (route is MfpRoute.Recipes) MfpRoute.Recipes() else route
+        /**
+         * The section a route opens: Receitas with a meal group (the menu guide's "Adicionar") is still the Receitas section,
+         * the diary of another member or day ("Ver diário") is still the Diário section (DIV-1628), and Objetivos with the
+         * creation open is still Objetivos.
+         */
+        fun sectionOf(route: NavKey?): NavKey? = when (route) {
+            is MfpRoute.Recipes -> MfpRoute.Recipes()
+            is MfpRoute.Diary -> MfpRoute.Diary()
+            MfpRoute.GoalCreate -> MfpRoute.Goals
+            else -> route
+        }
 
         /**
          * Ordem do membro, válida contra os destinos lançados: tira nomes desconhecidos ou repetidos, põe o Início em

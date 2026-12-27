@@ -307,7 +307,11 @@
         "RF-LND-LEGAL-004",
         "RF-LND-LEGAL-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-LEGAL-004:C01",
+        "RF-LND-LEGAL-004:C04",
+        "RF-LND-LEGAL-004:C05"
+      ],
       "descricao": "Como excluir a conta e os dados",
       "plataformas": [
         "web"
