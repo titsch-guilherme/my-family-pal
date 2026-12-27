@@ -166,15 +166,7 @@ onFlowComplete:
     timeout: 10000
 - assertVisible: "Tempo por lado"
 - tapOn: "Iniciar contagem"
-- runFlow:
-    when:
-      visible: "Quer um aviso quando o descanso acabar?"
-    commands:
-      - tapOn: "Agora não"
-- extendedWaitUntil:
-    visible: "Começar agora"
-    timeout: 5000
-- tapOn: "Começar agora"
+# Os 5 s de "Prepare-se" correm sozinhos: procurar antes por outra coisa pode levar mais do que isso. A jornada 36 pula a preparação.
 - extendedWaitUntil:
     visible: "Prancha lateral, Troque de lado, [0-9]"
     timeout: 80000
