@@ -89,7 +89,11 @@ onFlowComplete:
     direction: UP
     timeout: 30000
 - tapOn: "Tirar o filtro Halteres"
-- assertVisible: "Filtros, 1 ativo"
+# O botão "Filtros" fica acima dos filtros ativos: a rolagem pode parar antes dele.
+- scrollUntilVisible:
+    element: "Filtros, 1 ativo"
+    direction: UP
+    timeout: 30000
 - tapOn: "Tirar o filtro Costas"
 - assertNotVisible: "Filtros ativos"
 - assertVisible: "Filtros"
