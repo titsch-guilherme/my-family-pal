@@ -288,8 +288,11 @@ def cmd_testes(a) -> None:
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
             if titulos and na_pasta(s["pasta"], JORNADAS_MOBILE):   # antes da junção: só o que rodou agora
-                n = registrar_tentativas(saida, meta, s["componente"], {titulos[j] for j in pedidas or titulos})
-                print(f"  tentativas registradas: {n} em {os.path.join(raiz_imagens(), TENTATIVAS)}")
+                try:
+                    n = registrar_tentativas(saida, meta, s["componente"], {titulos[j] for j in pedidas or titulos})
+                    print(f"  tentativas registradas: {n} em {os.path.join(raiz_imagens(), TENTATIVAS)}")
+                except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
+                    print(f"  AVISO: tentativas não registradas ({e})")
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)

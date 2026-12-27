@@ -1373,6 +1373,22 @@ class TestesExecutarTest(unittest.TestCase):
             meta = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))
             self.assertEqual((meta["jornadas"]["a"]["sha"], meta["jornadas"]["b"]["sha"]), ("old", "new"))
 
+    def test_a_run_is_kept_even_when_its_attempts_cannot_be_logged(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a"}), \
+                mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "file", "shots")), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, "file").touch()   # a file where the folder should be: the log cannot be written
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE,
+                     "comando": """echo '<testsuite><testcase name="a"/></testsuite>' > "{saida}\""""}
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas="01-a"))
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+            self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
+            self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
+
 
 class PastaImagensTest(unittest.TestCase):
     """Audit images live outside the repository, one folder per worktree (DEC-602)."""
