@@ -20966,6 +20966,560 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-resumo-treino-ja-salvo-atualizado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoAtualizado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-atualizado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-atualizado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoAtualizado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-atualizado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-livre-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-marcado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:49",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-ja-salvo-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "649fd1ea8b",
+      "capturado_em": "2026-12-26T21:57:49",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-resumo-treino-livre-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",

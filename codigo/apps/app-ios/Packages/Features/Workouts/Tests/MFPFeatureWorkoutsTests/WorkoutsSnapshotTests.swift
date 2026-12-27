@@ -847,6 +847,17 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-007] resumo-treino-livre")
     func resumoLivre() async throws {
         let w = await World()
+        let f = flow(w)
+        f.session = try await sessaoLivre(w)
+        f.stack = [.session, .summary]
+        let m = SummaryModel(useCases: w.uc, flow: f)
+        await m.load()
+        // O estado mostra o momento depois de marcar "Salvar como treino novo" (padrão desmarcado).
+        m.updateWorkout = true
+        try await gravarResumo("resumo-treino-livre", m)
+    }
+
+    private func sessaoLivre(_ w: World) async throws -> WorkoutSession {
         // Treino livre de 24 min: supino inclinado com halteres (20 kg × 10, 10, 8) e crucifixo no cabo (15 kg × 12).
         w.clock.advance(-24 * 60)
         var s = try await w.start(nil)
@@ -860,14 +871,7 @@ import UIKit
         }
         s.rest = nil
         s.endedAt = w.clock.now
-        let f = flow(w)
-        f.session = s
-        f.stack = [.session, .summary]
-        let m = SummaryModel(useCases: w.uc, flow: f)
-        await m.load()
-        // O estado mostra o momento depois de marcar "Salvar como treino novo" (padrão desmarcado).
-        m.updateWorkout = true
-        try await gravarResumo("resumo-treino-livre", m)
+        return s
     }
 
     /// Not a capture: the clock is read again every second on the real screen, which the model tests do not see (DIV-527).
@@ -905,6 +909,54 @@ import UIKit
     func resumoSemRecorde() async throws {
         let w = await World()
         try await gravarResumo("resumo-treino-sem-recorde", try await resumo(w, empty: true))
+    }
+
+    // MARK: Treino já salvo (RF-SAU-EXECUCAO-017)
+
+    private func jaSalvo(_ w: World, _ s: WorkoutSession, livre: Bool = false) async throws -> SavedSummaryModel {
+        let swaps = s.exercises.compactMap { e in e.swappedFrom.map { SavedChanges.Swap(from: $0.name(.ptBR), to: e.exercise.name(.ptBR)) } }
+        let changes = livre ? nil : SavedChanges(swaps: swaps, loadsDiffer: true)
+        await w.gateway.addSaved(savedSession(of: s, workoutName: livre ? nil : "Puxar 1", changes: changes, canSaveAsWorkout: livre))
+        let m = SavedSummaryModel(sessionId: "s-saved", useCases: w.uc, flow: flow(w))
+        await m.load()
+        return m
+    }
+
+    private func gravarJaSalvo(_ id: String, _ m: SavedSummaryModel, tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases) async throws {
+        try await Captura.gravar(id, tamanhos: tamanhos) { SavedSummaryView(model: m, onBack: {}) }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-017] resumo-treino-ja-salvo")
+    func resumoJaSalvo() async throws {
+        let w = await World()
+        try await gravarJaSalvo("resumo-treino-ja-salvo", try await jaSalvo(w, try #require(try await resumo(w).flow.session)))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-017] resumo-treino-ja-salvo-marcado")
+    func resumoJaSalvoMarcado() async throws {
+        let w = await World()
+        let m = try await jaSalvo(w, try #require(try await resumo(w).flow.session))
+        m.updateWorkout = true
+        try await gravarJaSalvo("resumo-treino-ja-salvo-marcado", m)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-017] resumo-treino-ja-salvo-atualizado")
+    func resumoJaSalvoAtualizado() async throws {
+        let w = await World()
+        let m = try await jaSalvo(w, try #require(try await resumo(w).flow.session))
+        m.updateWorkout = true
+        await m.take()
+        // Só no celular, como no roteiro: levada a troca, a linha "Troca só de hoje" sai (como no web e no Android), e o
+        // desenho largo ainda a mostra.
+        try await gravarJaSalvo("resumo-treino-ja-salvo-atualizado", m, tamanhos: [.compact])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-017] resumo-treino-ja-salvo-livre")
+    func resumoJaSalvoLivre() async throws {
+        let w = await World()
+        let m = try await jaSalvo(w, try await sessaoLivre(w), livre: true)
+        m.saveAsNew = true
+        try await gravarJaSalvo("resumo-treino-ja-salvo-livre", m)
     }
 }
 

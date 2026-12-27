@@ -51,6 +51,7 @@ import Testing
             "/CopyWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-2","result":{"workoutIds":["w-2"],"planId":null}}"#,
             "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
             "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
+            "/UpdateWorkoutFromSession": #"{"commandId":"c","status":"completed","aggregateId":"w-1","result":{"workoutId":"w-1","createdWorkoutId":null}}"#,
         ]
     }
 
@@ -105,6 +106,8 @@ import Testing
         _ = try await gw.finishSession(session, options: SaveOptions(updateWorkout: true, useTodayLoads: true))
         _ = try await gw.finishSession(session, options: SaveOptions(newWorkoutName: "Novo"))
         try await gw.discardSession(id: session.id)
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(updateWorkout: true, useTodayLoads: true), key: "k-1")
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(newWorkoutName: "Novo"), key: "k-2")
     }
 
     @Test("SetWorkoutPlan writes rest days and rest positions as workoutId null (required by the contract)")
@@ -132,7 +135,8 @@ import Testing
         }
         #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
                             "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession",
-                            "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
+                            "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan",
+                            "UpdateWorkoutFromSession"])
     }
 
     @Test("[RF-SAU-TREINO-018] C01 ListWorkoutPlans: active, saved and free workouts")

@@ -17,10 +17,16 @@ public struct WorkoutsRootView: View {
     @State private var exercise: ExerciseModel?
     @State private var summary: SummaryModel?
     @State private var plans: PlansModel?
+    @State private var savedSummary: SavedSummaryModel?
+    /// O treino salvo que o app pediu para mostrar ("Abrir resumo" do assistente).
+    let savedSession: String?
+    let onSavedSessionClosed: (_ back: Bool) -> Void
 
+    /// `onSavedSessionClosed`: o resumo pedido saiu da tela; `back` diz que foi por "Voltar".
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, sessionBar: SessionBarModel? = nil,
-                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                savedSession: String? = nil, onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.sectionNav = sectionNav; self.sessionBar = sessionBar; self.onDepthChange = onDepthChange
+        self.savedSession = savedSession; self.onSavedSessionClosed = onSavedSessionClosed
         flow.freeWorkoutName = T.workoutsFreeWorkout
         flow.language = Fmt.language
         _flow = State(initialValue: flow)
@@ -32,15 +38,25 @@ public struct WorkoutsRootView: View {
         // The container is always there: on an empty view (the model of the screen comes in `prepare`) `onAppear` is lost when
         // the section opens straight on an inner screen, and the screen stays blank (DIV-1300).
         ZStack { screen }
-            .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onChange(of: flow.stack) { old, stack in
+                onDepthChange(!stack.isEmpty); prepare()
+                if let savedSession, old.contains(.savedSummary(savedSession)), !stack.contains(.savedSummary(savedSession)) { onSavedSessionClosed(false) }
+            }
+            .onChange(of: savedSession) { _, _ in openSaved() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
-            .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
+            .onAppear { openSaved(); prepare(); onDepthChange(!flow.stack.isEmpty) }
             // "Continuar" on the card of the main screens (RF-SAU-EXECUCAO-015 C01).
             .onChange(of: sessionBar?.requested, initial: true) { _, requested in
                 guard let requested else { return }
                 sessionBar?.requested = nil
                 flow.goOn(with: requested)
             }
+    }
+
+    private func openSaved() {
+        guard let savedSession, !flow.stack.contains(.savedSummary(savedSession)) else { return }
+        flow.stack.removeAll { if case .savedSummary = $0 { true } else { false } }
+        flow.push(.savedSummary(savedSession))
     }
 
     /// Modelos das telas empilhadas, criados ao entrar.
@@ -50,12 +66,13 @@ public struct WorkoutsRootView: View {
         case .exercise(let id), .history(let id): if exercise?.exerciseId != id { exercise = ExerciseModel(exerciseId: id, useCases: useCases, flow: flow) }
         case .summary: if summary == nil { summary = SummaryModel(useCases: useCases, flow: flow) }
         case .plan:
-            summary = nil; plans = nil
+            summary = nil; savedSummary = nil; plans = nil
             // Each "Novo treino" starts without anything chosen.
             if case .newWorkout? = library?.purpose { library = nil }
             Task { await training.refresh() }
         case .plans: if plans == nil { plans = PlansModel(training: training) }
         case .session: summary = nil
+        case .savedSummary(let id): if savedSummary?.sessionId != id { savedSummary = SavedSummaryModel(sessionId: id, useCases: useCases, flow: flow) }
         case .editWorkout: break
         }
     }
@@ -95,6 +112,10 @@ public struct WorkoutsRootView: View {
             if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
         case .plans:
             if let plans { PlansView(model: plans, onBack: { flow.pop() }) }
+        case .savedSummary:
+            if let savedSummary {
+                SavedSummaryView(model: savedSummary, onBack: { onSavedSessionClosed(true); flow.pop() }).id(ObjectIdentifier(savedSummary))
+            }
         case .editWorkout(let id):
             TrainingView(model: training, sectionNav: sectionNav, editing: id, onBack: { flow.pop() }, onOpenLibrary: { flow.push(.library($0)) })
         }

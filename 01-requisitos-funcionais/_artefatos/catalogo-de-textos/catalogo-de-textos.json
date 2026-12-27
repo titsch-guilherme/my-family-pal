@@ -20719,6 +20719,7 @@
       "en-US": "Take to the workout",
       "pt-BR": "Levar para o treino",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20727,6 +20728,7 @@
       "en-US": "Update workout",
       "pt-BR": "Atualizar treino",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20735,6 +20737,7 @@
       "en-US": "Save new workout",
       "pt-BR": "Salvar treino novo",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20743,6 +20746,7 @@
       "en-US": "Workout updated.",
       "pt-BR": "Treino atualizado.",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20751,6 +20755,7 @@
       "en-US": "The workout changed after this session. Nothing was updated.",
       "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
