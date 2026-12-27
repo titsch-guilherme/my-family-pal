@@ -160,6 +160,20 @@ onFlowComplete:
           visible: ".*80,0 kg.*"
           timeout: 30000
       - assertVisible: "Quer transformar isso em um objetivo?.*"
+      # "Agora não" tira a sugestão e não desfaz o registro (PROGRESSO-005 C01); aberta de novo, ela volta.
+      - tapOn: "Agora não"
+      - extendedWaitUntil:
+          notVisible: "Quer transformar isso em um objetivo?.*"
+          timeout: 10000
+      - assertVisible: ".*80,0 kg.*"
+      - tapOn: "Voltar"
+      - extendedWaitUntil:
+          visible: "80,0 kg"
+          timeout: 30000
+      - tapOn: "80,0 kg"
+      - extendedWaitUntil:
+          visible: "Quer transformar isso em um objetivo?.*"
+          timeout: 30000
 
 # Criar o objetivo a partir da medida: alvo igual é recusado; com 78, ele entra na lista.
 - tapOn: "Criar objetivo de peso"
@@ -253,6 +267,14 @@ onFlowComplete:
       platform: iOS
     commands:
       - assertVisible: ".*partida: 80,0 kg.*"
+      # O histórico do objetivo mostra também o registro que já existia, além da partida (PROGRESSO-005 C02).
+      - scrollUntilVisible:
+          element: ".*partida do objetivo"
+          direction: DOWN
+      - assertVisible:
+          text: "80,0 kg.*"
+          below: "Registros"
+          above: ".*partida do objetivo"
 - runFlow:
     when:
       platform: Android

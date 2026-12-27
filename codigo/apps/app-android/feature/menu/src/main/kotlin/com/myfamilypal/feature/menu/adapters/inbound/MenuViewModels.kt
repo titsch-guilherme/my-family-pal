@@ -78,6 +78,9 @@ class MenuChanges @Inject constructor() {
     }
 
     fun take(): MenuNotice? = notice.also { notice = null }
+
+    /** A message not shown yet is the account's (DIV-2212). */
+    fun signedOut() { notice = null }
 }
 
 private fun errorCode(error: MfpError) = if (error is MfpError.Network) "network" else error.code ?: "unknown"

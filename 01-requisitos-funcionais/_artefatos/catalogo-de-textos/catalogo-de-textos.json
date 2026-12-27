@@ -1988,6 +1988,7 @@
       "en-US": "To delete your account, enter your current password.",
       "pt-BR": "Para excluir a conta, digite a sua senha atual.",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -1995,6 +1996,7 @@
       "en-US": "Confirm with Google",
       "pt-BR": "Confirmar com o Google",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -2002,6 +2004,7 @@
       "en-US": "Deleting…",
       "pt-BR": "Excluindo…",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -2009,6 +2012,7 @@
       "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -3514,6 +3518,7 @@
       "en-US": "To delete your account, enter your current password.",
       "pt-BR": "Para excluir a conta, digite a sua senha atual.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3521,6 +3526,7 @@
       "en-US": "Confirm with Google",
       "pt-BR": "Confirmar com o Google",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3528,6 +3534,7 @@
       "en-US": "Deleting…",
       "pt-BR": "Excluindo…",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3535,6 +3542,7 @@
       "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -8071,7 +8079,8 @@
       "pt-BR": "Alimentos do dia a dia",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8083,7 +8092,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8096,7 +8106,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8105,7 +8116,8 @@
       "pt-BR": "O que você come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da sua meta.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8117,7 +8129,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8126,7 +8139,8 @@
       "pt-BR": "alimento composto",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8135,7 +8149,8 @@
       "pt-BR": "A lista aceita até 20 alimentos.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8724,6 +8739,7 @@
         "ios:recipes",
         "web:recipes",
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -8735,6 +8751,7 @@
         "ios:recipes",
         "web:recipes",
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -8788,7 +8805,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ]
     },
     "recipes.instructions": {
@@ -8865,6 +8883,7 @@
       "destinos": [
         "android:foods",
         "android:recipes",
+        "ios:foods",
         "ios:recipes",
         "web:foods",
         "web:recipes"
@@ -8887,7 +8906,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ]
     },
     "recipes.calculated": {
@@ -8925,7 +8945,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ]
     },
     "recipes.editTitle": {
@@ -9748,6 +9769,7 @@
       "pt-BR": "Usar ao gerar o cardápio",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9757,6 +9779,7 @@
       "pt-BR": "Não usado",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9766,6 +9789,7 @@
       "pt-BR": "Usar no cardápio",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9778,6 +9802,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9787,6 +9812,7 @@
       "pt-BR": "Refeições do cardápio salvas.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9796,6 +9822,7 @@
       "pt-BR": "Pelos ingredientes",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9808,6 +9835,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9822,6 +9850,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Porções do alimento composto (RF-ALI-ALIMENTO-021, RN-ALI-ALIMENTO-023; protótipo Alimentos, estados criarCompostoPorcoes e criarCompostoErro, rodada r30). Android e iPhone entram no PR de cada plataforma."
@@ -9835,6 +9864,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9849,6 +9879,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9861,6 +9892,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9870,6 +9902,7 @@
       "pt-BR": "Este alimento já está nos ingredientes.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9879,6 +9912,7 @@
       "pt-BR": "Informe o nome da porção.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9888,6 +9922,7 @@
       "pt-BR": "Os ingredientes podem somar no máximo 5 kg.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9897,6 +9932,7 @@
       "pt-BR": "Um alimento não pode ser feito dele mesmo.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9906,6 +9942,7 @@
       "pt-BR": "Os valores e os alérgenos deste alimento vêm dos ingredientes dele.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9918,6 +9955,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -10650,6 +10688,7 @@
       "destinos": [
         "android:foods",
         "android:recipes",
+        "ios:foods",
         "ios:recipes",
         "web:foods",
         "web:recipes"
@@ -10698,7 +10737,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10725,7 +10765,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10737,7 +10778,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10782,7 +10824,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -15598,9 +15641,10 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03)."
     },
     "menu.closeWarning": {
       "en-US": "Close warning",
@@ -23683,6 +23727,7 @@
       "pt-BR": "Mostrar senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -23694,6 +23739,7 @@
       "pt-BR": "Ocultar senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -23705,6 +23751,7 @@
       "pt-BR": "Esqueci minha senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -23873,6 +23920,7 @@
       "pt-BR": "Muitas tentativas. Espere alguns minutos e tente de novo.",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -24089,6 +24137,7 @@
       "pt-BR": "Senha atual",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"
@@ -24099,6 +24148,7 @@
       "pt-BR": "Senha atual incorreta.",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"

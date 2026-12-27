@@ -186,7 +186,7 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     fireEvent.click(section.getByRole('button', { name: /^Corrigir a série 1/ }));
     fireEvent.change(section.getByLabelText('Série 1 · kg'), { target: { value: '16' } });
     fireEvent.click(section.getByRole('button', { name: 'Pronto' }));
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(section.getByRole('button', { name: /^Corrigir a série 1: 14 kg/ })).toBeTruthy();
     expect(sessionOf(fake).exercises[3]!.sets[0]!.loadKg).toBe(14);
   });
@@ -207,7 +207,7 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     await heading('Tríceps corda');
     await click('Adicionar série');
     await click('Registrar série');
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(await heading('Tríceps corda')).toBeTruthy();
     // The set is still there to log; this time the service takes it, and the summary opens with it.
     await click('Registrar série');

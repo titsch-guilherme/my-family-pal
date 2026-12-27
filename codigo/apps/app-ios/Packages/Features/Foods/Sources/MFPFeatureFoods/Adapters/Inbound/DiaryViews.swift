@@ -56,6 +56,8 @@ struct DiaryDayView: View {
             if model.loadingDay { FoodsLoading(shape: .day, what: T.navDiary) }
         }
         .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
+        // A sheet opened for one member never goes on with another's data (DIV-2148).
+        .onChange(of: day?.memberId) { old, _ in if old != nil { closeSheets() } }
         .task { await model.load() }
     }
 
@@ -63,6 +65,10 @@ struct DiaryDayView: View {
         guard model.canChange() else { return }
         copyTo = meal
         Task { await model.loadCopySources(meal) }
+    }
+
+    private func closeSheets() {
+        pickDate = false; addOpen = false; moreOpen = false; itemOpen = nil; copyTo = nil; planned = nil
     }
 
     private var openSheet: Sheet? {
@@ -259,7 +265,8 @@ private struct DiaryDayContent: View {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     DaySummary(diary: d, day: day) { onNavigate(.targets) }
                 }
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                // `.sx-stack`: 12 between the meals.
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     // A planned day says so above the meals, with "Ver o cardápio" (prototype Diario `futuro`).
                     if day.future && !d.plannedMeals.isEmpty {
                         MfpBanner(T.diaryPlannedBanner, glyph: FoodGlyph.calendar, onDismiss: nil) {
@@ -385,9 +392,9 @@ private struct MealBlock: View {
         // The situation shows once the meal has records (prototype Diario: the dinner still ahead has the range only).
         let status = entries.isEmpty ? nil : summary?.status.map { MfpMealStatus(statusText($0), within: $0 == .within) }
         let items: [MfpMealLogItem] = day.future
-            ? planned.map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion)) }
+            ? planned.map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion, $0.serving)) }
             : entries.map { e in
-                let meta = DiaryFmt.entryMeta(e)
+                let meta = DiaryFmt.dayMeta(day, e)
                 return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta) { onOpen(e) }
             }
         // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
@@ -411,7 +418,7 @@ private struct MealBlock: View {
         var name = AttributedString(p.recipeName)
         name.font = MfpFont.sans(14, .subheadline, .bold)
         text += name
-        text += AttributedString(" · \(DiaryFmt.plannedPortion(p.portion)) · \(DiaryFmt.kcal(p.kcal)) kcal")
+        text += AttributedString(" · \(DiaryFmt.plannedPortion(p.portion, p.serving)) · \(DiaryFmt.kcal(p.kcal)) kcal")
         return text
     }
 }
@@ -472,11 +479,8 @@ struct EditEntryPage: View {
                     }
                 }
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                    }
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                    BigCalories(value: DiaryFmt.kcal(values.kcal))
                     Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
                           T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
                 }
@@ -700,10 +704,7 @@ struct MealDetailView: View {
                     // "Café da manhã · hoje", the total, the range with the status and how much of it (prototype Diario `refeicao`).
                     Panel {
                         Note("\(DiaryFmt.mealName(meal)) · \(Fmt.lower(DiaryFmt.dayTitle(day.date, today: day.today).0))")
-                        HStack(alignment: .lastTextBaseline, spacing: 4) {
-                            Text(DiaryFmt.kcal(sum.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                            Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
-                        }
+                        BigCalories(value: DiaryFmt.kcal(sum.kcal))
                         if summary?.range != nil || summary?.status != nil {
                             HStack {
                                 if let r = summary?.range { Note(T.diaryRecommendedRange(DiaryFmt.kcal(r.minKcal), DiaryFmt.kcal(r.maxKcal))) }

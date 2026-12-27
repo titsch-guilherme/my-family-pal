@@ -84,6 +84,13 @@ class RecipesChanges @Inject constructor() {
     fun draft(id: String): RecipeForm? = drafts[id]
     fun saveDraft(id: String, form: RecipeForm) { drafts[id] = form }
     fun clearDraft(id: String) { drafts.remove(id) }
+
+    /** What was being written or announced is the account's: the next one on this device starts clean (DIV-2212). */
+    fun signedOut() {
+        drafts.clear()
+        unread.clear()
+        notice = null
+    }
 }
 
 abstract class RecipesBaseViewModel(protected val useCases: RecipesUseCases, protected val changes: RecipesChanges) : ViewModel() {

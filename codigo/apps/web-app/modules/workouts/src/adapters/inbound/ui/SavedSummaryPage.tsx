@@ -91,7 +91,7 @@ function SavedSummary({ household, saved }: SavedData) {
       // The workout and the list follow the versions the command answered (ADR-0078).
       void client.invalidateQueries({ queryKey: keys.all });
     } catch {
-      snackbar({ text: t.common.loadError, tone: 'error' });
+      snackbar({ text: t.workouts.saveFailed, tone: 'error' });
     } finally {
       setSending(false);
     }

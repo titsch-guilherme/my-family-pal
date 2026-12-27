@@ -21,4 +21,7 @@ class CreatedFood {
     fun foodId(to: IngredientFor): StateFlow<String?> = waiting.getValue(to).asStateFlow()
     fun give(foodId: String, to: IngredientFor) { waiting.getValue(to).value = foodId }
     fun taken(by: IngredientFor) { waiting.getValue(by).value = null }
+
+    /** A food still waiting for its form is the account's: the next one on this device starts clean (DIV-2212). */
+    fun signedOut() = waiting.values.forEach { it.value = null }
 }
