@@ -12,4 +12,5 @@ resumo: "Rodada r34 do 02 à espera do Guilherme (a r33 aprovou sete perguntas e
 - **Falta:** a decisão do Guilherme na r34. Os textos novos entram no catálogo com o código. As capturas do 02 não foram tocadas (PR 913).
 - **r33, 2026-12-27 13:18 UTC:** Guilherme aprovou ALI-P-58, 59, 60, 62, 63, 64 e 65 e o ADR-0092; recusou a ALI-P-61 e a tela `Cardapio`, com ajustes; 19 itens ficaram sem decisão. Registrado sem propagar.
 - **Ajustes para a r34:** no registro, qualquer ingrediente pode ser tirado ou mudado, sem mexer no cardápio (`RF-ALI-DIARIO-019`, C09 a C13); "Copiar do dia anterior" no passo a passo (`RF-ALI-CARDAPIO-016`, C14 a C17); "gerando" com a cena da apresentação dos módulos e frases (`RF-ALI-CARDAPIO-018`, `RN-ALI-CARDAPIO-023`, quatro cenas novas no `ModuleScene`). Pergunta nova: ALI-P-66 (PQ-2368).
+- `revisao_requisitos.py`: tela rejeitada e refeita que continua em `3-aprovado/` sumia da rodada como já aprovada; agora pede decisão de novo (nos outros módulos nada muda).
 - O ADR-0092 já previa a quantidade por ingrediente no registro e não mudou.

@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-27-r34",
-  "gerado_em": "2026-12-27T13:25:57",
+  "gerado_em": "2026-12-27T13:26:43",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -2193,7 +2193,7 @@
       "titulo": "Cardápio",
       "hash": "083b905ab3095e98",
       "status_doc": "aprovado",
-      "resolvido": "aprovado (em 3-aprovado/)"
+      "resolvido": ""
     },
     "TELA:alimentacao/Diario": {
       "tipo": "TELA",
