@@ -3,6 +3,7 @@ name: "[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004] 51 exe
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -37,7 +38,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "remada"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     notVisible: "Supino reto com barra"
     timeout: 20000
@@ -49,7 +50,7 @@ onFlowComplete:
 - eraseText: 20
 - inputText: "serrote"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Escolher Remada unilateral com halter"
     timeout: 20000
@@ -59,7 +60,7 @@ onFlowComplete:
 - eraseText: 20
 - inputText: "Subida com remada renegada"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000
@@ -82,7 +83,7 @@ onFlowComplete:
 - eraseText: 40
 - inputText: "supino reto com"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Escolher Supino reto com barra"
     timeout: 20000
@@ -108,7 +109,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "remada renegada"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Subida com remada renegada"
     direction: DOWN
@@ -123,7 +124,7 @@ onFlowComplete:
 - eraseText: 30
 - inputText: "supino reto com"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Escolher Supino reto com barra"
     timeout: 20000
@@ -146,7 +147,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "subida com rem"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Subida com remada renegada.*"
     timeout: 20000

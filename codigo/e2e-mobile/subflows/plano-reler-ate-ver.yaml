@@ -5,6 +5,14 @@ name: "reler os Treinos até um texto aparecer"
 # (Objetivos e de volta), como faria uma pessoa, para a tela ler de novo. Termina com TEXTO na tela.
 # env: TEXTO (regex do texto inteiro).
 - waitForAnimationToEnd
+# No iPhone, quem salva a sessão volta ao dia do treino: vai antes para a visão geral.
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Visão geral"
+    commands:
+      - tapOn: "Visão geral"
+      - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Objetivos"
     direction: UP

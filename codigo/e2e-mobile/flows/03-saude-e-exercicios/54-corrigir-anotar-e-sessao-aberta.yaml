@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-006][RF-SAU-EX
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -56,7 +57,11 @@ onFlowComplete:
       EXERCICIO: "Rosca direta"
 - tapOn: "Adicionar 1"
 - extendedWaitUntil:
-    visible: "1 exercício · .*"
+    visible: "Biblioteca de exercícios"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "(.*, )?1 exercício · .*"
+    direction: DOWN
     timeout: 30000
 - runFlow: ../../subflows/sessao-reler-treinos.yaml
 - runFlow:
@@ -163,12 +168,18 @@ onFlowComplete:
     timeout: 15000
 - runFlow: ../../subflows/sessao-reler-treinos.yaml
 - assertVisible: "Treino em andamento"
+# No iPhone a linha do treino é um elemento só, com o nome.
+- scrollUntilVisible:
+    element: "(.*, )?1 exercício · .*"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - repeat:
     times: 3
     while:
       visible: "Criar plano de treino"
     commands:
-      - tapOn: "1 exercício · .*"
+      - tapOn: "(.*, )?1 exercício · .*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Ações de Rosca direta"
@@ -208,8 +219,7 @@ onFlowComplete:
     below: "Repetições"
 - eraseText: 4
 - inputText: "11"
-- waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "Pronto"
     direction: DOWN

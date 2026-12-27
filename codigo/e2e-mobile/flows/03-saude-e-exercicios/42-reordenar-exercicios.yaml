@@ -3,6 +3,7 @@ name: "[RF-SAU-TREINO-012] 42 reordenar os exercícios"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -46,30 +47,39 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Remada curvada com barra"
     direction: DOWN
     timeout: 20000
-- tapOn: "Escolher Remada curvada com barra"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Remada curvada com barra"
 - tapOn: "remada curvada"
 - eraseText: 30
 - inputText: "rosca direta"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Rosca direta"
     direction: DOWN
     timeout: 20000
-- tapOn: "Escolher Rosca direta"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "rosca direta"
 - eraseText: 30
 - inputText: "triceps corda"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Tríceps corda"
     direction: DOWN
     timeout: 20000
-- tapOn: "Escolher Tríceps corda"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Tríceps corda"
 - tapOn: "Adicionar 3"
 - extendedWaitUntil:
     visible: ".*3 exercícios.*"
@@ -142,8 +152,17 @@ onFlowComplete:
 - assertVisible: "SUPERSET.*"
 - takeScreenshot: ${PLAT}-e2e-03-42-superset-movido
 
-# O voltar do Android fecha o treino e mostra a visão geral (DIV-2177). Aberto de novo, ele continua na ordem nova.
-- back
+# O voltar do Android (no iPhone, "Visão geral") fecha o treino e mostra a visão geral (DIV-2177). Aberto de novo, ele continua na ordem nova.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Visão geral"
 - extendedWaitUntil:
     visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000

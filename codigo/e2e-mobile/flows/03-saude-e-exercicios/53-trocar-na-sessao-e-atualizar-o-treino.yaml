@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] 53 trocar
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---

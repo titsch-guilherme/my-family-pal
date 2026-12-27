@@ -3,6 +3,7 @@ name: "[RF-SAU-EXERCICIO-003] 68 criar exercício da família"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -27,7 +28,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "Cadeirinha"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - takeScreenshot: ${PLAT}-e2e-03-68-atalho-na-busca
 - tapOn: "Criar exercício da família"
 - extendedWaitUntil:
@@ -41,7 +42,7 @@ onFlowComplete:
 - tapOn: "Cadeirinha"
 - eraseText: 40
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - waitForAnimationToEnd
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
@@ -63,7 +64,7 @@ onFlowComplete:
       CAMPO: "Nome"
       TEXTO: "Cadeirinha na parede"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - waitForAnimationToEnd
 - assertNotVisible: "Digite um nome de 1 a 80 caracteres\\."
 - scrollUntilVisible:
