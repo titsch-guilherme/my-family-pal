@@ -74,6 +74,8 @@ public final class AppRouter: Navigator {
     public var workoutsDeep = false
     /// The workout in progress asked for from the Home; Treinos opens it and clears it.
     public var workoutToResume: WorkoutToResume?
+    /// The creation of one's own goal asked for from the Home; Objetivos opens it once and clears it.
+    public var creatingGoal = false
     /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
     public var goalsDeep = false
     /// Diário, Alimentos, Receitas ou Cardápio fora da tela raiz (adicionar alimento, detalhe, meta, restrições, receita).
@@ -175,6 +177,10 @@ public final class AppRouter: Navigator {
         case .workouts, .goals, .measurements:
             selectedTab = .health
             sections[.health] = route
+        case .goalCreate:
+            selectedTab = .health
+            sections[.health] = .goals
+            creatingGoal = true
         case .workoutInProgress(let workoutId):
             selectedTab = .health
             sections[.health] = .workouts
@@ -206,6 +212,7 @@ public final class AppRouter: Navigator {
         familyPath = []
         workoutsDeep = false
         goalsDeep = false
+        creatingGoal = false
         foodsDeep = false
         nutritionEntry = nil
         DestinationMember.shared.memberId = nil
@@ -220,6 +227,7 @@ public final class AppRouter: Navigator {
     public func sessionEnded() {
         familyPath = []
         savedWorkout = nil; savedWorkoutOrigin = nil
+        creatingGoal = false
         preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
         DestinationBadges.shared.clearAll()

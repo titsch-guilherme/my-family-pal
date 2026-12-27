@@ -93,9 +93,9 @@ struct GuideCard: View {
         case .recipesPerMeal: .recipes
         case .firstMenu: .menu
         case .firstMeal: .diary
-        // Creating a workout or a goal opens from the module's own screen, as on Android.
+        // Creating a workout opens from the module's own screen, as on Android.
         case .firstWorkout, .workoutPlan: .workouts
-        case .firstGoal: .goals
+        case .firstGoal: .goalCreate
         case .firstProgress: .measurements
         }
     }

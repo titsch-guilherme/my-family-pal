@@ -275,11 +275,22 @@ import Testing
         #expect(r.workoutToResume == WorkoutToResume(workoutId: "W-A"))
     }
 
+    @Test("[RF-INI-PASSOS-004] C04 Criar objetivo opens Objetivos on the creation, once")
+    func createGoal() {
+        let r = router()
+        r.go(to: .goalCreate)
+        #expect(r.selectedTab == .health && r.section(of: .health) == .goals)
+        #expect(r.creatingGoal)
+        r.sessionEnded()
+        #expect(!r.creatingGoal)
+    }
+
     @Test("the routes of the Home's panel belong to the destination of their module (ADR-0051)")
     func panelRoutesHaveOwner() {
         #expect(Tab.of(.memberDiary(memberId: "marina")) == .nutrition)
         #expect(Tab.of(.menuToday) == .nutrition)
         #expect(Tab.of(.workoutInProgress(workoutId: nil)) == .health)
+        #expect(Tab.of(.goalCreate) == .health)
     }
 
     @Test("[RF-APP-NAV-010] C04 Preferências opens over the own profile, and from elsewhere as the Family root's next screen")

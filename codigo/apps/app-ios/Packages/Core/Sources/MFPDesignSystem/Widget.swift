@@ -49,6 +49,7 @@ public struct MfpWidget<Content: View, Foot: View>: View {
     let label: String?
     let module: MfpModule?
     let empty: Bool
+    let art: Bool
     let done: Bool
     let progress: Double
     let streak: MfpWidgetStreak?
@@ -57,10 +58,11 @@ public struct MfpWidget<Content: View, Foot: View>: View {
     let foot: Foot
     @Environment(\.colorScheme) private var scheme
 
-    public init(_ format: MfpWidgetFormat, label: String? = nil, module: MfpModule? = nil, empty: Bool = false, done: Bool = false,
+    /// `art`: the brand's blocks in the corner; an empty widget has them, unless it says otherwise.
+    public init(_ format: MfpWidgetFormat, label: String? = nil, module: MfpModule? = nil, empty: Bool = false, art: Bool? = nil, done: Bool = false,
                 progress: Double = 0, streak: MfpWidgetStreak? = nil, action: (() -> Void)? = nil,
                 @ViewBuilder content: () -> Content, @ViewBuilder foot: () -> Foot) {
-        self.format = format; self.label = label; self.module = module; self.empty = empty; self.done = done
+        self.format = format; self.label = label; self.module = module; self.empty = empty; self.art = art ?? empty; self.done = done
         self.progress = progress; self.streak = streak; self.action = action; self.content = content(); self.foot = foot()
     }
 
@@ -108,7 +110,7 @@ public struct MfpWidget<Content: View, Foot: View>: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background {
             GeometryReader { geo in
-                if empty {
+                if art {
                     let side = min(geo.size.width * 0.34, 112)
                     WidgetBlocks(colors: WidgetPalette.art).frame(width: side, height: side).opacity(scheme == .dark ? 0.35 : 0.9)
                         .position(x: geo.size.width + 10 - side / 2, y: geo.size.height + 10 - side / 2)

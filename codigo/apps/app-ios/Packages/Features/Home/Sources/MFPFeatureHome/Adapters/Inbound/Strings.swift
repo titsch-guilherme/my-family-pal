@@ -19,7 +19,6 @@ enum T {
     static var homeRecipes: String { pick("Receitas", "Recipes") }
     static var homeGoals: String { pick("Objetivos", "Goals") }
     static var profileTitle: String { pick("Seu perfil", "Your profile") }
-    static var homePlaceholderBody: String { pick("Painel do dia da família.", "The family's daily dashboard.") }
     static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
     static var navMeasurements: String { pick("Medidas", "Measurements") }
     static var navMenuSection: String { pick("Cardápio", "Menu") }
@@ -38,7 +37,6 @@ enum T {
     static var nutritionCarbs: String { pick("Carboidrato", "Carbs") }
     static var nutritionProtein: String { pick("Proteína", "Protein") }
     static var nutritionFat: String { pick("Gordura", "Fat") }
-    static var nutritionToday: String { pick("Hoje", "Today") }
     static var nutritionTomorrow: String { pick("Amanhã", "Tomorrow") }
     static var navDiary: String { pick("Diário", "Diary") }
     static var menuStatusDraft: String { pick("Rascunho", "Draft") }
@@ -48,7 +46,6 @@ enum T {
     static var homeLoading: String { pick("Carregando o Início", "Loading Home") }
     static var homeStepsTitle: String { pick("Primeiros passos", "Getting started") }
     static var homeStepAddMembers: String { pick("Adicionar membros", "Add members") }
-    static var homeStepFirstRecipe: String { pick("Cadastrar a primeira receita", "Add your first recipe") }
     static var homeStepFirstWorkout: String { pick("Cadastrar o primeiro treino", "Add your first workout") }
     static var homeStepTalkToAssistant: String { pick("Falar com o assistente", "Talk to the assistant") }
     static var homeDismiss: String { pick("Dispensar", "Dismiss") }
@@ -60,11 +57,8 @@ enum T {
     static var homeNoticeNoMenuAction: String { pick("Gerar cardápio", "Generate menu") }
     static func homeNoticeFailedInvite(_ name: String) -> String { pick("O convite para \(name) não foi entregue", "The invite for \(name) wasn't delivered") }
     static var homeNoticeFailedInviteAction: String { pick("Ver convite", "View invite") }
-    static func homeNextMeal(_ meal: String) -> String { pick("Próxima refeição · \(meal)", "Next meal · \(meal)") }
     static var homeMealLoadError: String { pick("Não foi possível carregar a refeição", "Couldn't load the meal") }
-    static var homeWorkoutLoadError: String { pick("Não foi possível carregar o treino", "Couldn't load the workout") }
     static var homeNoticesLoadError: String { pick("Não foi possível carregar os avisos", "Couldn't load the notices") }
-    static var homeStepsLoadError: String { pick("Não foi possível carregar os primeiros passos", "Couldn't load the getting started steps") }
     static var homeShortcutsTitle: String { pick("Atalhos", "Shortcuts") }
     static var homeAssistantEntry: String { pick("Peça algo ao assistente…", "Ask the assistant something…") }
     static var homeWidgetDiary: String { pick("Diário da família", "Family diary") }
@@ -181,8 +175,5 @@ enum T {
     static var homeGuideActionCreate: String { pick("Criar", "Create") }
     static var homeGuideActionBuild: String { pick("Montar", "Build") }
     static var homeGuideActionTalk: String { pick("Conversar", "Chat") }
-    static func menuRangeSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) de \(month)", "\(month) \(start) to \(end)") }
-    static func menuRangeTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) de \(startMonth) a \(end) de \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
     static var menuGuideDoneStep: String { pick("Feito. ", "Done. ") }
-    static func workoutsNextWorkout(_ when: String) -> String { pick("Próximo treino · \(when)", "Next workout · \(when)") }
 }

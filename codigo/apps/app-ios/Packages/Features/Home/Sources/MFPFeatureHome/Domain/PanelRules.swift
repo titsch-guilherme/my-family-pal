@@ -115,10 +115,11 @@ public func todayMenu(_ menus: [WeekMenu?], now: LocalDateTime) -> TodayMenu? {
     return TodayMenu(draft: week.draft, meals: meals, next: next)
 }
 
-/// `total` are the workouts of the day: rest does not count. `inProgress` is one's own session, for "Voltar ao treino".
+/// `total` are the workouts of the day: rest does not count. `inProgress` is one's own session, and `here` says
+/// it is on this device, the only one with "Voltar ao treino".
 public struct TodayWorkouts: Equatable, Sendable {
     public struct Row: Equatable, Sendable { public let member: PanelMember, state: WorkoutState, workoutName: String?, time: String? }
-    public struct OpenSession: Equatable, Sendable { public let workoutId: String?, sessionId: String? }
+    public struct OpenSession: Equatable, Sendable { public let workoutId: String?, sessionId: String?, here: Bool }
     public let rows: [Row], done: Int, total: Int, inProgress: OpenSession?
 }
 
@@ -134,7 +135,7 @@ public func todayWorkouts(_ members: [PanelMember], health: HomeHealthSummary, m
         rows: rows,
         done: rows.count { $0.state == .done },
         total: rows.count { $0.state != .rest },
-        inProgress: mine?.state == .inProgress ? TodayWorkouts.OpenSession(workoutId: mine?.workoutId, sessionId: mine?.sessionId) : nil
+        inProgress: mine.flatMap { $0.state == .inProgress ? TodayWorkouts.OpenSession(workoutId: $0.workoutId, sessionId: $0.sessionId, here: $0.onThisDevice) : nil }
     )
 }
 

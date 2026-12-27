@@ -59,6 +59,10 @@ public enum WorkoutState: String, Codable, Sendable { case noPlan = "no_plan", r
 
 public struct HealthToday: Codable, Equatable, Sendable {
     public let state: WorkoutState, workoutId: String?, workoutName: String?, time: String?, sessionId: String?
+    /// The session in progress is the one of this device, the only one it can go back to (ADR-0038). The service does not
+    /// say it, and it is not kept with the summary.
+    public internal(set) var onThisDevice = false
+    private enum CodingKeys: CodingKey { case state, workoutId, workoutName, time, sessionId }
     public init(state: WorkoutState, workoutId: String?, workoutName: String?, time: String?, sessionId: String?) {
         self.state = state; self.workoutId = workoutId; self.workoutName = workoutName; self.time = time; self.sessionId = sessionId
     }

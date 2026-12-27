@@ -157,10 +157,56 @@ import Testing
     @Test("[RF-INI-PAINEL-004] C02 treino em andamento")
     func openWorkout() throws {
         let open = Training(state: .inProgress, workout: "Treino A")
-        #expect(todayWorkouts(family, health: health(["guilherme": open]), me: "guilherme")?.inProgress == TodayWorkouts.OpenSession(workoutId: "W", sessionId: "S"))
+        #expect(todayWorkouts(family, health: health(["guilherme": open]), me: "guilherme")?.inProgress == TodayWorkouts.OpenSession(workoutId: "W", sessionId: "S", here: false))
         // "Voltar ao treino" is only for one's own session.
         let others = try #require(todayWorkouts(family, health: health(["marina": open]), me: "guilherme"))
         #expect(others.inProgress == nil)
+    }
+
+    @Test("[RF-INI-PAINEL-004] C02 a sessão aberta neste aparelho só muda o treino de hoje de quem a abriu")
+    func openHere() throws {
+        func mine(_ training: Training, _ open: OpenWorkout?) -> TodayWorkouts? {
+            let summary = health(["guilherme": training, "marina": Training(state: .scheduled)])
+            return todayWorkouts(family, health: summary.withOpenWorkouts(open.map { ["guilherme": $0] } ?? [:]), me: "guilherme")
+        }
+        let today = Training(state: .scheduled, time: "18:00", workout: "Treino A")
+        let open = try #require(mine(today, OpenWorkout(sessionId: "S-HERE", workoutId: "W")))
+        #expect(open.inProgress == TodayWorkouts.OpenSession(workoutId: "W", sessionId: "S-HERE", here: true))
+        #expect(open.rows.map(\.state) == [.inProgress, .scheduled])
+        #expect(open.done == 0 && open.total == 2)
+        // Nothing open, a free workout, another workout, one already done, a day off and no plan: today stays as it was.
+        #expect(mine(today, OpenWorkout(sessionId: "S-HERE", workoutId: nil)) == mine(today, nil))
+        #expect(mine(today, OpenWorkout(sessionId: "S-HERE", workoutId: "OTHER")) == mine(today, nil))
+        for other in [Training(state: .done, workout: "Treino A"), Training(state: .rest), Training()] {
+            #expect(mine(other, OpenWorkout(sessionId: "S-HERE", workoutId: "W")) == mine(other, nil))
+        }
+        #expect(mine(Training(state: .rest), OpenWorkout(sessionId: "S-HERE", workoutId: nil))?.rows.contains { $0.state == .inProgress } == false)
+    }
+
+    @Test("[RF-INI-PAINEL-004] C05 o próximo treino do ciclo, adiantado neste aparelho num dia de folga, aparece em andamento")
+    func aheadOnRestDay() throws {
+        let rest = health(["guilherme": Training(state: .rest, workout: "Treino B")])
+        func mine(_ workoutId: String) -> TodayWorkouts? {
+            todayWorkouts(family, health: rest.withOpenWorkouts(["guilherme": OpenWorkout(sessionId: "S-HERE", workoutId: workoutId)]), me: "guilherme")
+        }
+        let ahead = try #require(mine("W"))
+        #expect(ahead.inProgress == TodayWorkouts.OpenSession(workoutId: "W", sessionId: "S-HERE", here: true))
+        #expect(ahead.done == 0 && ahead.total == 1)
+        // Another workout, on the same day off, is not the one of the plan.
+        #expect(mine("OTHER") == todayWorkouts(family, health: rest, me: "guilherme"))
+    }
+
+    @Test("[RF-INI-PAINEL-004] C06 o treino aberto em outro celular continua no horário até ser salvo")
+    func openElsewhere() throws {
+        func marinas(_ training: Training) throws -> TodayWorkouts {
+            try #require(todayWorkouts(family, health: health(["guilherme": Training(state: .rest), "marina": training]), me: "guilherme"))
+        }
+        // The service keeps the other member's workout as scheduled until it is saved.
+        let open = try marinas(Training(state: .scheduled, time: "18:00", workout: "Treino B"))
+        #expect(open.rows.map(\.state) == [.rest, .scheduled] && open.rows.map(\.time) == [nil, "18:00"])
+        #expect(open.inProgress == nil)
+        let saved = try marinas(Training(state: .done, time: "18:00", workout: "Treino B"))
+        #expect(saved.done == 1 && saved.total == 1)
     }
 
     @Test("[RF-INI-PAINEL-004] C03 ninguém tem plano")

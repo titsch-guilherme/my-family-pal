@@ -42,10 +42,15 @@ public final class GoalsSession {
         self.memberId = memberId; self.destination = destination
     }
 
-    /// The chosen member is not in the family any more: the section goes back to "Você".
-    func memberLeft() {
+    /// The section goes back to "Você".
+    func chooseSelf() {
         memberId = nil
         destination?.memberId = nil
+    }
+
+    /// The chosen member is not in the family any more.
+    func memberLeft() {
+        chooseSelf()
         departures += 1
     }
 

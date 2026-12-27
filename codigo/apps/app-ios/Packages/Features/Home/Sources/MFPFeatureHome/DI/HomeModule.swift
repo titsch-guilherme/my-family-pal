@@ -22,8 +22,10 @@ public struct HomeModule: Sendable {
         HomeModule(gateway: HTTPHomeGateway(client: client), store: DeviceHomeStore(cache: cache))
     }
 
-    @MainActor public func makeModel(preferences: MemberPreferencesStore, connectivity: (any ConnectivityMonitor)?) -> HomeModel {
-        HomeModel(gateway: gateway, preferences: preferences, store: store, connectivity: connectivity, clock: clock)
+    /// `deviceWorkout`: the session a member has open on this device, from the workout module.
+    @MainActor public func makeModel(preferences: MemberPreferencesStore, connectivity: (any ConnectivityMonitor)?,
+                                     deviceWorkout: @escaping DeviceWorkout) -> HomeModel {
+        HomeModel(gateway: gateway, preferences: preferences, store: store, connectivity: connectivity, deviceWorkout: deviceWorkout, clock: clock)
     }
 
     /// `model` from `makeModel`, kept by the app so the Home keeps its data between destinations.

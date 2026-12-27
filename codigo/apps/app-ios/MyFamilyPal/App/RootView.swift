@@ -185,7 +185,8 @@ struct RootView: View {
             // Objetivos e Medidas desenham a própria TopBar com o seletor de seção e os membros abaixo dela.
             NavigationStack {
                 dependencies.goals.makeRootView(section: router.section(of: .health) == .goals ? .goals : .measurements,
-                                                sectionNav: AnyView(healthSections), onDepthChange: { router.goalsDeep = $0 })
+                                                sectionNav: AnyView(healthSections), onDepthChange: { router.goalsDeep = $0 },
+                                                creating: router.creatingGoal, onCreating: { router.creatingGoal = false })
                     .id(router.section(of: .health))
                     .toolbar(.hidden, for: .navigationBar)
             }

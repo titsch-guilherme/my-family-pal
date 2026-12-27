@@ -102,7 +102,7 @@ struct HomeView: View {
         })
     }
 
-    /// What is on screen is not from now: no connection, or the refresh the member asked for failed.
+    /// What is on screen is not from now: no connection, or a refresh failed, whoever asked for it (APP-P-10, DEC-415).
     private var stale: String? {
         guard let savedAt = model.savedAt else { return nil }
         if !model.isOnline { return T.dataOfflineShowing(Self.time(savedAt)) }

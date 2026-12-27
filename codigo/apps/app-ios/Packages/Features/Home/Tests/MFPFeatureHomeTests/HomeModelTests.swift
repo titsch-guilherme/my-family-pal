@@ -59,9 +59,16 @@ import Testing
 
     private func make(_ service: any HomeGateway, _ state: String? = nil, store: any HomeStore = InMemoryHomeStore(),
                       preferences: MemberPreferencesStore = MemberPreferencesStore(), connectivity: (any ConnectivityMonitor)? = nil,
-                      clock: Clock? = nil, at: Date = Date(timeIntervalSince1970: 0)) -> HomeModel {
+                      clock: Clock? = nil, deviceWorkout: @escaping DeviceWorkout = { _ in nil }, at: Date = Date(timeIntervalSince1970: 0)) -> HomeModel {
+        make(service, state, store: store, preferences: preferences, connectivity: connectivity, clock: clock, deviceWorkout: deviceWorkout, wall: { at })
+    }
+
+    private func make(_ service: any HomeGateway, _ state: String? = nil, store: any HomeStore = InMemoryHomeStore(),
+                      preferences: MemberPreferencesStore = MemberPreferencesStore(), connectivity: (any ConnectivityMonitor)? = nil,
+                      clock: Clock? = nil, deviceWorkout: @escaping DeviceWorkout = { _ in nil }, wall: @escaping () -> Date) -> HomeModel {
         let clock = clock ?? Clock(FakeHomeGateway.timeOf(state))
-        return HomeModel(gateway: service, preferences: preferences, store: store, connectivity: connectivity, clock: { clock.now }, wallClock: { at })
+        return HomeModel(gateway: service, preferences: preferences, store: store, connectivity: connectivity, deviceWorkout: deviceWorkout,
+                         clock: { clock.now }, wallClock: wall)
     }
 
     private func started(_ state: String? = nil, launched: HomeLaunched = HomeLaunched()) async -> HomeModel {
@@ -283,6 +290,94 @@ import Testing
         await m.refresh()
         #expect(m.refreshFailed)
         #expect(m.refreshedCount == 2)
+    }
+
+    private final class Wall { var at = Date(timeIntervalSince1970: 1_796_731_200) }
+
+    @Test("[RF-APP-DADOS-003] APP-P-10 a releitura sozinha que falha avisa, com a hora do dado mais antigo na tela (DEC-415)")
+    func automaticRefreshFails() async {
+        let service = Service(), store = InMemoryHomeStore(), wall = Wall(), first = wall.at
+        let m = make(service, store: store, wall: { wall.at })
+        await m.start(HomeLaunched())
+        wall.at = first.addingTimeInterval(3600)
+        await service.set(down: ["health"])
+        await m.start(HomeLaunched())
+        #expect(m.refreshFailed)
+        #expect(m.refreshedCount == 0)
+        #expect(m.savedAt == first)
+        #expect(await store.snapshot()?.savedAt == first)
+        await service.set(down: [])
+        await m.start(HomeLaunched())
+        #expect(!m.refreshFailed)
+        #expect(m.savedAt == wall.at)
+    }
+
+    @Test("[RF-INI-RESUMO-007] C01 a fonte que nunca respondeu mostra o erro no lugar dela, sem o aviso de dado antigo")
+    func neverAnswered() async {
+        let wall = Wall(), m = make(Service(down: ["health"]), wall: { wall.at })
+        await m.start(HomeLaunched())
+        wall.at.addTimeInterval(3600)
+        await m.start(HomeLaunched())
+        #expect(failed(m).contains(.goals))
+        #expect(!m.refreshFailed)
+        #expect(m.savedAt == wall.at)
+    }
+
+    @Test("quem saiu da família não vê os dados dela ao abrir de novo")
+    func leftTheFamily() async {
+        let store = InMemoryHomeStore()
+        await make(FakeHomeGateway(), store: store).start(HomeLaunched())
+        let alone = Service(context: HomeContext(displayName: "Guilherme", familyId: nil, memberId: nil, isAdmin: false))
+        await make(alone, store: store).start(HomeLaunched())
+        let m = make(Service(down: ["all"]), store: store)
+        await m.start(HomeLaunched())
+        #expect(m.panel == nil)
+        let kept = await store.snapshot()
+        #expect(kept != nil && kept?.members == nil && kept?.nutrition == nil)
+    }
+
+    // MARK: The workout open on this device
+
+    /// What the workout module would answer, with whom it was asked about.
+    private actor Device {
+        private(set) var asked: Set<String> = []
+        private var open: [String: OpenWorkout] = [:]
+        func set(_ open: [String: OpenWorkout]) { self.open = open }
+        func answer(_ id: String) -> OpenWorkout? { asked.insert(id); return open[id] }
+    }
+
+    @Test("[RF-INI-PAINEL-004] C02 o treino aberto neste aparelho aparece em andamento, sem rede também, e sai ao ser concluído")
+    func openOnThisDevice() async throws {
+        let service = Service("andamento"), device = Device()
+        let m = make(service, "andamento", deviceWorkout: { await device.answer($0) })
+        await m.start(HomeLaunched())
+        func mine() throws -> HealthToday { try #require(m.panel?.health?.value?.of("M-GUILHERME")).today }
+        let planned = try mine()
+        #expect(planned.state == .scheduled)
+        await device.set(["M-GUILHERME": OpenWorkout(sessionId: "S-HERE", workoutId: planned.workoutId)])
+        // Offline too: the session lives on the device.
+        await service.set(down: ["all"])
+        await m.start(HomeLaunched())
+        #expect(try mine().state == .inProgress && mine().sessionId == "S-HERE" && mine().onThisDevice)
+        await device.set([:])
+        await m.start(HomeLaunched())
+        #expect(try mine() == planned)
+        #expect(await device.asked.contains("M-GUILHERME"))
+    }
+
+    @Test("[RF-INI-PAINEL-004] C02 o treino que conduzo neste aparelho para outro membro aparece em andamento já na primeira abertura")
+    func openForAnother() async throws {
+        let today = try #require(await started("sequenciaZerada").panel?.health?.value)
+        let other = try #require(today.members.first { $0.memberId != "M-GUILHERME" && $0.today.workoutId != nil && $0.today.state == .scheduled })
+        let device = Device(), store = InMemoryHomeStore()
+        await device.set([other.memberId: OpenWorkout(sessionId: "S-OTHER", workoutId: other.today.workoutId)])
+        let m = make(FakeHomeGateway(state: "sequenciaZerada"), "sequenciaZerada", store: store, deviceWorkout: { await device.answer($0) })
+        await m.start(HomeLaunched())
+        let shown = try #require(m.panel?.health?.value)
+        #expect(shown.of(other.memberId)?.today.state == .inProgress)
+        #expect(shown.of("M-GUILHERME")?.today == today.of("M-GUILHERME")?.today)
+        // What the device adds is not kept with what was read.
+        #expect(await store.snapshot()?.health == today)
     }
 
     @Test("a família recém-criada que o serviço ainda não mostra aparece sozinha (DIV-1373)")

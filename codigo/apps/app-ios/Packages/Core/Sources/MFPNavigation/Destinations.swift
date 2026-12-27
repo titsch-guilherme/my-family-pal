@@ -41,7 +41,7 @@ extension Tab {
         case .home: .home
         case .menu, .diary, .recipes, .foods, .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets,
              .memberDiary, .menuToday: .nutrition
-        case .workouts, .workoutInProgress, .savedWorkoutSummary, .goals, .measurements: .health
+        case .workouts, .workoutInProgress, .savedWorkoutSummary, .goals, .goalCreate, .measurements: .health
         case .assistant: .assistant
         case .family, .familyAdd, .familyMember, .account, .navigationSettings,
              .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense, .familyPreferences: .family

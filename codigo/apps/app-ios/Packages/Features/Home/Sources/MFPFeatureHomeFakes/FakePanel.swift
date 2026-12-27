@@ -133,13 +133,18 @@ public struct FakePanel: Sendable {
     }
 
     /// The panel of the state with everything already read ("erroSaude": Health failed).
+    /// The sessions open on this device, by member: one's own in "treinoEmAndamento".
+    public var openWorkouts: [String: OpenWorkout] {
+        state == "treinoEmAndamento" ? [Self.ids[0]: OpenWorkout(sessionId: "S-\(Self.ids[0])", workoutId: Self.plans[0].id)] : [:]
+    }
+
     public func panel(me: String = "M-GUILHERME") -> PanelState {
         let period = SummaryPeriod(today: LocalDate(2026, 12, 8))
         var panel = PanelState(me: me, now: Self.timeOf(state), order: panelOrder(diary: true, menu: true, workouts: true, goals: true))
         panel.members = .ready(panelMembers(members, me: me))
         panel.menus = .ready([menu])
         panel.nutrition = .ready(nutrition(period))
-        panel.health = state == "erroSaude" ? .failed : .ready(health(period))
+        panel.health = state == "erroSaude" ? .failed : .ready(health(period).withOpenWorkouts(openWorkouts))
         panel.keptBest = state == "sequenciaZerada" ? 12 : nil
         panel.celebrating = state == "feito"
         return panel

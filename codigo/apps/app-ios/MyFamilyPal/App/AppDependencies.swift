@@ -122,7 +122,10 @@ final class AppDependencies {
         account = built.account
         family = built.family
         home = built.home
-        homeModel = built.home.makeModel(preferences: router.preferences, connectivity: connectivity)
+        homeModel = built.home.makeModel(preferences: router.preferences, connectivity: connectivity, deviceWorkout: { [useCases = built.workouts.useCases] in
+            // The workout module keeps the open session on the device; the Home shows it in progress (RN-INI-PAINEL-005).
+            await useCases.ongoing(memberId: $0).map { OpenWorkout(sessionId: $0.id, workoutId: $0.workoutId) }
+        })
         cleanup.home = homeModel
         foods = built.foods
         recipes = built.recipes

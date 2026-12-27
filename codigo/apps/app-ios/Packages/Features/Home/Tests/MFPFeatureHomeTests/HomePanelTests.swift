@@ -80,7 +80,7 @@ import ViewInspector
         #expect(seen.generated == 1)
         try tap(v, PanelTags.diary)
         try tap(v, PanelTags.goals)
-        #expect(seen.routes == [.diary, .goals])
+        #expect(seen.routes == [.diary, .goalCreate])
     }
 
     @Test("[RF-INI-PAINEL-002] C03 cada anel abre o diário daquele membro")
@@ -96,6 +96,30 @@ import ViewInspector
         try says(v, PanelTags.workoutToday, "Em andamento", "Voltar ao treino")
         try tap(v, PanelTags.workoutToday)
         #expect(seen.routes == [.workoutInProgress(workoutId: "W-TREINO-A")])
+    }
+
+    @Test("[RF-INI-PAINEL-004] C02 a sessão aberta em outro aparelho não tem para onde voltar: o widget abre Treinos")
+    func ongoingElsewhere() throws {
+        var state = FakePanel(state: "treinoEmAndamento").panel()
+        state.health = .ready(FakePanel(state: "treinoEmAndamento").health(SummaryPeriod(today: LocalDate(2026, 12, 8))))
+        let v = panel(state)
+        try says(v, PanelTags.workoutToday, "Em andamento")
+        let drawn = try v.inspect().find(viewWithAccessibilityIdentifier: PanelTags.workoutToday)
+        #expect((try? drawn.find(text: "Voltar ao treino")) == nil)
+        try tap(v, PanelTags.workoutToday)
+        #expect(seen.routes == [.workouts])
+    }
+
+    @Test("[RF-INI-PASSOS-004] C04 Criar objetivo do guia abre a criação do próprio objetivo")
+    func guideCreatesGoal() throws {
+        let fake = FakePanel(state: "guiaSaude"), period = SummaryPeriod(today: LocalDate(2026, 12, 8))
+        var nutrition = fake.nutrition(period).setup
+        nutrition.adultsWithTargets = nutrition.adults; nutrition.recipesReady = nutrition.recipesRequired
+        nutrition.everHadMenu = true; nutrition.loggedAnyMeal = true
+        let facts = GuideFacts(isAdmin: true, otherMembers: 2, ownConversations: 1, assistantLaunched: true, nutrition: nutrition, health: fake.health(period).setup)
+        let tabs = try #require(setupGuide(facts, dismissed: false))
+        try GuideCard(tabs: tabs, me: "M-GUILHERME", navigate: { seen.routes.append($0) }, dismiss: {}).inspect().find(button: "Criar").tap()
+        #expect(seen.routes == [.goalCreate])
     }
 
     @Test("[RF-INI-RESUMO-007] C01 Saúde com erro não derruba a Alimentação")

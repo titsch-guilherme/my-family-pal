@@ -26,10 +26,13 @@ public final class HomeModel {
     private var earlierDays: Load<Int> = .loading
     private var invites: Load<[FailedInvite]> = .loading
     private var conversations: Load<Int?> = .loading
+    /// The sessions open on this device, by member; never kept with what was read.
+    private var openWorkouts: [String: OpenWorkout] = [:]
     public private(set) var refreshing = false
-    /// When the shown data was read, for "Sem conexão, mostrando dados de 14:32".
+    /// When the oldest data on screen was read, for "Sem conexão, mostrando dados de 14:32".
     public private(set) var savedAt: Date?
-    /// The refresh the member asked for failed in some source, with what was read before still on screen (CMP-003 of cr01).
+    /// Some source failed and what it had read before is still on screen, whoever asked for the read (CMP-003 of cr01,
+    /// DEC-415); or the refresh the member asked for failed in a source that never answered.
     public private(set) var refreshFailed = false
     /// Grows each time a refresh the member asked for ends ("Atualizado", or that it could not, for VoiceOver).
     public private(set) var refreshedCount = 0
@@ -43,19 +46,19 @@ public final class HomeModel {
     @ObservationIgnored let preferences: MemberPreferencesStore
     @ObservationIgnored private let store: any HomeStore
     @ObservationIgnored private let connectivity: (any ConnectivityMonitor)?
+    @ObservationIgnored private let deviceWorkout: DeviceWorkout
     @ObservationIgnored private let clock: () -> LocalDateTime
     @ObservationIgnored private let wallClock: () -> Date
     @ObservationIgnored private var started = false
     /// The latest read; an older one still travelling is ignored when it answers.
     @ObservationIgnored private var reading = 0
-    @ObservationIgnored private var allAnswered = true
     @ObservationIgnored private var reconnect: ReconnectRegistration?
 
     public init(gateway: any HomeGateway, preferences: MemberPreferencesStore, store: any HomeStore = InMemoryHomeStore(),
-                connectivity: (any ConnectivityMonitor)? = nil, clock: @escaping () -> LocalDateTime = { LocalDateTime(Date()) },
-                wallClock: @escaping () -> Date = Date.init) {
+                connectivity: (any ConnectivityMonitor)? = nil, deviceWorkout: @escaping DeviceWorkout = { _ in nil },
+                clock: @escaping () -> LocalDateTime = { LocalDateTime(Date()) }, wallClock: @escaping () -> Date = Date.init) {
         self.gateway = gateway; self.preferences = preferences; self.store = store; self.connectivity = connectivity
-        self.clock = clock; self.wallClock = wallClock
+        self.deviceWorkout = deviceWorkout; self.clock = clock; self.wallClock = wallClock
         now = clock()
         // Back online: refresh on its own (RF-APP-DADOS-003), while the registration is kept.
         reconnect = connectivity?.onReconnect { [weak self] in
@@ -83,12 +86,12 @@ public final class HomeModel {
 
     /// `nil`: nobody to show it to yet, or a person without a family.
     public var panel: PanelState? {
-        guard let me = context.value?.memberId else { return nil }
+        guard let ctx = context.value, ctx.familyId != nil, let me = ctx.memberId else { return nil }
         var panel = PanelState(me: me, now: now, order: order)
         panel.members = members.map { panelMembers($0, me: me) }
         panel.menus = menus
         panel.nutrition = nutrition
-        panel.health = summaries.health ? health : nil
+        panel.health = summaries.health ? health.map { $0.withOpenWorkouts(openWorkouts) } : nil
         panel.earlierDays = earlierDays
         panel.keptBest = preferences.preferences.homeBestStreak?.value
         panel.celebrating = celebrating == now.date && nutrition.value?.date == now.date && panel.today?.complete == true && panel.streak != nil
@@ -139,6 +142,7 @@ public final class HomeModel {
             started = true
             await restore()
         }
+        await readOpenWorkouts(health.value)
         await load()
     }
 
@@ -218,15 +222,13 @@ public final class HomeModel {
     private func readAll(user: Bool) async {
         reading += 1
         let run = reading
-        allAnswered = true
         // What was never read shows its place again; what was read stays while the new answer travels (RF-APP-DADOS-003).
         if context.isReady { refreshing = true } else { context = .loading }
         defer { if run == reading { refreshing = false } }
         guard let ctx = try? await gateway.myContext() else {
             guard run == reading else { return }
             if !context.isReady { context = .failed }
-            allAnswered = false
-            ended(user: user)
+            ended(user: user, [context.isReady ? .stale : .missing])
             return
         }
         guard run == reading else { return }
@@ -234,45 +236,69 @@ public final class HomeModel {
         askAgain()
         context = .ready(ctx)
         guard let familyId = ctx.familyId, let memberId = ctx.memberId else {
-            savedAt = wallClock()
-            ended(user: user)
+            ended(user: user, [.fresh])
+            // Out of the family: what was kept of it does not open again.
+            if await store.snapshot() != nil, run == reading { await keep(ctx) }
             return
         }
+        await readOpenWorkouts(health.value)
+        guard run == reading else { return }
 
         let gateway = self.gateway, shown = summaries, period = SummaryPeriod(today: now.date), weeks = menuWeeks(now)
         // Each widget shows as soon as its own reads answer.
         var reads = [Task { await read(\.members, run) { try await gateway.members(familyId: familyId) } }]
         if launchedHere.nutrition { reads.append(Task { await read(\.menus, run) { try await Self.menus(gateway, familyId, weeks) } }) }
         if shown.nutrition { reads.append(Task { await read(\.nutrition, run) { try await gateway.nutritionSummary(familyId: familyId, period: period) } }) }
-        if shown.health { reads.append(Task { await read(\.health, run) { try await gateway.healthSummary(familyId: familyId, period: period) } }) }
+        if shown.health {
+            // With the sessions open here of the members it brings, so both show at once.
+            reads.append(Task { await read(\.health, run, before: readOpenWorkouts) { try await gateway.healthSummary(familyId: familyId, period: period) } })
+        }
         if ctx.isAdmin { reads.append(Task { await read(\.invites, run) { try await gateway.failedInvites(familyId: familyId) } }) }
         if shown.assistant && !guideDismissed { reads.append(Task { await read(\.conversations, run) { try await gateway.ownConversations() } }) }
-        for one in reads { await one.value }
+        var answers: [Answer] = []
+        for one in reads { answers.append(await one.value) }
         guard run == reading else { return }
-        await readEarlierDays(run, familyId: familyId, memberId: memberId, period: period, withHealth: shown.health)
+        answers.append(await readEarlierDays(run, familyId: familyId, memberId: memberId, period: period, withHealth: shown.health))
         guard run == reading else { return }
+        ended(user: user, answers)
         await keep(ctx)
-        ended(user: user)
         await settle()
     }
 
-    private func ended(user: Bool) {
-        if allAnswered { refreshFailed = false } else if user { refreshFailed = context.isReady }
+    /// How one read ended: `stale` keeps on screen what an earlier read brought; `missing` has nothing to show.
+    private enum Answer { case fresh, stale, missing }
+
+    /// With something of an earlier read still on screen, the time shown stays the one of that read.
+    private func ended(user: Bool, _ answers: [Answer]) {
+        let stale = answers.contains(.stale)
+        if !stale, answers.contains(.fresh) { savedAt = wallClock() }
+        refreshFailed = stale || (user && answers.contains(.missing) && context.isReady)
         if user { refreshedCount += 1 }
     }
 
-    /// One read, shown as soon as it answers. A failed refresh keeps what was shown (RF-APP-DADOS-003); a first read that
-    /// fails shows the widget's error.
-    private func read<T: Sendable>(_ path: ReferenceWritableKeyPath<HomeModel, Load<T>>, _ run: Int, _ ask: @Sendable () async throws -> T) async {
+    /// The sessions open on this device, whatever the services answer: one's own and the ones run here for another member,
+    /// such as a dependent (RN-INI-PAINEL-005).
+    private func readOpenWorkouts(_ health: HomeHealthSummary?) async {
+        guard let me = context.value?.memberId else { return }
+        var open: [String: OpenWorkout] = [:]
+        for id in Set([me] + (health?.members.map(\.memberId) ?? [])) { open[id] = await deviceWorkout(id) }
+        if context.value?.memberId == me { openWorkouts = open }
+    }
+
+    /// One read, shown as soon as it answers and `before` ended. A failed refresh keeps what was shown (RF-APP-DADOS-003); a
+    /// first read that fails shows the widget's error.
+    private func read<T: Sendable>(_ path: ReferenceWritableKeyPath<HomeModel, Load<T>>, _ run: Int, before: ((T) async -> Void)? = nil,
+                                   _ ask: @Sendable () async throws -> T) async -> Answer {
         let answer = try? await ask()
-        guard run == reading else { return }
+        if let answer, run == reading { await before?(answer) }
+        guard run == reading else { return .missing }
         guard let answer else {
-            allAnswered = false
-            if !self[keyPath: path].isReady { self[keyPath: path] = .failed }
-            return
+            if self[keyPath: path].isReady { return .stale }
+            self[keyPath: path] = .failed
+            return .missing
         }
         self[keyPath: path] = .ready(answer)
-        savedAt = wallClock()
+        return .fresh
     }
 
     private nonisolated static func menus(_ gateway: any HomeGateway, _ familyId: String, _ weeks: [LocalDate]) async throws -> [WeekMenu?] {
@@ -285,11 +311,11 @@ public final class HomeModel {
     }
 
     /// A streak that fills the period goes on in the ones before it: read back until the day that broke it.
-    private func readEarlierDays(_ run: Int, familyId: String, memberId: String, period: SummaryPeriod, withHealth: Bool) async {
+    private func readEarlierDays(_ run: Int, familyId: String, memberId: String, period: SummaryPeriod, withHealth: Bool) async -> Answer {
         guard let nutrition = nutrition.value, !withHealth || health.isReady,
-              streakOf(me: memberId, nutrition: nutrition, health: withHealth ? health.value : nil).openEnded else { return }
+              streakOf(me: memberId, nutrition: nutrition, health: withHealth ? health.value : nil).openEnded else { return .fresh }
         let gateway = self.gateway
-        await read(\.earlierDays, run) {
+        return await read(\.earlierDays, run) {
             var days = 0, before = period.before
             while true {
                 let asked = before
@@ -319,6 +345,7 @@ public final class HomeModel {
     private func forget() {
         members = .loading; menus = .loading; nutrition = .loading; health = .loading
         earlierDays = .loading; invites = .loading; conversations = .loading
+        openWorkouts = [:]
         celebrating = nil
     }
 }

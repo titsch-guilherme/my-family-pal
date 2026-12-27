@@ -248,16 +248,16 @@ struct TodayWorkoutWidget: View {
     var body: some View {
         Group {
             if let workouts {
-                let open = workouts.inProgress
+                let here = workouts.inProgress.flatMap { $0.here ? $0 : nil }
                 let items = workouts.rows.map(Self.item)
-                let label = PanelText.sentence([T.homeWidgetWorkoutToday, Self.summary(workouts)] + items.map { "\($0.name) \($0.state)" } + [open == nil ? nil : T.homeWorkoutResume])
+                let label = PanelText.sentence([T.homeWidgetWorkoutToday, Self.summary(workouts)] + items.map { "\($0.name) \($0.state)" } + [here == nil ? nil : T.homeWorkoutResume])
                 let content = Group {
                     MfpWidgetHead(T.homeWidgetWorkoutToday, icon: PanelIcon.health)
                     MfpWidgetLabel(Self.summary(workouts))
                     MfpWidgetList(items)
                 }
-                if let open {
-                    MfpWidget(.rect, label: label, module: .saude, action: { navigate(.workoutInProgress(workoutId: open.workoutId)) }) { content } foot: {
+                if let here {
+                    MfpWidget(.rect, label: label, module: .saude, action: { navigate(.workoutInProgress(workoutId: here.workoutId)) }) { content } foot: {
                         MfpWidgetAction(T.homeWorkoutResume, primary: true)
                     }
                 } else {
@@ -381,7 +381,7 @@ struct TrainingWeekWidget: View {
         let none = week.total == 0
         let value = none ? "0" : week.total == 1 ? T.homeWorkoutWeekCountOne : T.homeWorkoutWeekCount(PanelText.whole(week.total))
         let meta = none ? T.homeWorkoutWeekEmpty : T.homeWorkoutWeekThis
-        MfpWidget(.square, label: PanelText.sentence(T.homeWidgetWorkoutWeek, none ? meta : "\(value) \(meta)"), module: .saude, empty: none, action: { navigate(.workouts) }) {
+        MfpWidget(.square, label: PanelText.sentence(T.homeWidgetWorkoutWeek, none ? meta : "\(value) \(meta)"), module: .saude, empty: none, art: false, action: { navigate(.workouts) }) {
             MfpWidgetHead(T.homeWidgetWorkoutWeek, icon: PanelIcon.bars)
             MfpWidgetValue(value)
             MfpWidgetMeta(meta)
@@ -414,7 +414,7 @@ struct GoalsWidget: View {
                     if let more { MfpWidgetMeta(more, strong: true) }
                 }
             } else {
-                MfpWidget(.circle, label: PanelText.sentence(T.homeWidgetGoals, T.homeGoalsEmpty, T.homeGoalsCreate), module: .saude, empty: true, action: { navigate(.goals) }) {
+                MfpWidget(.circle, label: PanelText.sentence(T.homeWidgetGoals, T.homeGoalsEmpty, T.homeGoalsCreate), module: .saude, empty: true, action: { navigate(.goalCreate) }) {
                     MfpWidgetHead(T.homeWidgetGoals, icon: PanelIcon.goal)
                     MfpWidgetMeta(T.homeGoalsEmpty)
                 } foot: { MfpWidgetAction(T.homeGoalsCreate) }

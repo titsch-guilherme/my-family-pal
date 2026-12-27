@@ -52,6 +52,8 @@ public enum Route: Hashable, Sendable {
     /// Summary of a workout already saved, "Abrir resumo" of the assistant (RF-SAU-EXECUCAO-017).
     case savedWorkoutSummary(sessionId: String)
     case goals
+    /// Creating one's own goal, over Objetivos (the guide of a new family and the empty widget of the Home, RF-INI-PASSOS-004 C04).
+    case goalCreate
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).
     case measurements
     /// Customize navigation (RF-APP-NAV-010), next to the preferences of the own profile.

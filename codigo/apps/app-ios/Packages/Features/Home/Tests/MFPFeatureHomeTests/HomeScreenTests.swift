@@ -183,14 +183,17 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         #expect(has(v, PanelTags.diary) && !has(v, HomeTags.loading))
     }
 
-    @Test("[RF-APP-DADOS-003] a atualização que falha diz de quando são os dados")
+    @Test("[RF-APP-DADOS-003] a atualização que falha diz de quando são os dados, mesmo a que o app fez sozinho (DEC-415)")
     func failedRefresh() async throws {
         let store = InMemoryHomeStore()
         _ = await screen(store: store)
-        let (v, m) = await screen(gateway: Unreachable(), store: store)
+        let (v, m) = await screen(store: store)
         #expect(!(try texts(v).contains { $0.contains("18:42") }))
+        // The read of the opening failed: the person did not ask, and is told all the same (DEC-415).
+        let (failed, _) = await screen(gateway: Unreachable(), store: store)
+        #expect(try texts(failed).contains("Não foi possível atualizar, mostrando dados de 18:42"))
         await m.refresh()
-        #expect(try texts(v).contains("Não foi possível atualizar, mostrando dados de 18:42"))
+        #expect(!(try texts(v).contains { $0.contains("18:42") }))
     }
 
     @Test("[RF-INI-RESUMO-007] C04 sem conexão, a ação que muda dados da família não abre a tela")

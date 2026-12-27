@@ -1,3 +1,4 @@
+import MFPNavigation
 import SwiftUI
 import Testing
 import ViewInspector
@@ -120,4 +121,24 @@ import ViewInspector
         let view = GoalFormView(model: m, sectionNav: AnyView(EmptyView()))
         #expect(try screenTexts(view).contains(T.goalsErrorDeadlinePast) && !m.canContinue)
     }
+
+    #if canImport(AppKit)
+    @Test("[RF-INI-PASSOS-004] C04 Criar objetivo do Início abre a criação do próprio objetivo, mesmo com outro membro escolhido")
+    func fromHome() async throws {
+        let w = World(), destination = DestinationMember()
+        destination.memberId = FakeGoalsGateway.marina
+        let session = GoalsSession(destination: destination)
+        var opened = 0, deep = false
+        let root = GoalsRootView(useCases: w.useCases, section: .goals, session: session, sectionNav: AnyView(EmptyView()),
+                                 onDepthChange: { deep = $0 }, creating: true, onCreating: { opened += 1 })
+        let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 390, height: 844), styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: root)
+        window.orderFrontRegardless()
+        defer { window.close() }
+        await until { deep }
+        #expect(deep && opened == 1)
+        #expect(destination.memberId != FakeGoalsGateway.marina)
+    }
+    #endif
 }
