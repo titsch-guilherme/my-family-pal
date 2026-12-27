@@ -50,7 +50,7 @@ import Testing
         // The service lists it now; the next command drops the copy of the library.
         service.list("x-new", "Cadeirinha da varanda")
         service.list("x-2", "Remada")
-        try await gateway.deleteCustomExercise(id: "x-2")
+        try await gateway.deleteCustomExercise(id: "x-9")
         #expect(try await gateway.exercises().map(\.id) == ["x-1", "x-new", "x-2"])
     }
 

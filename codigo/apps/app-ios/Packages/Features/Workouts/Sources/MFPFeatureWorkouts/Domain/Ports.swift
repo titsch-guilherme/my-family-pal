@@ -6,6 +6,9 @@ public struct WorkoutsError: Error, Equatable, Sendable {
     public let kind: Kind
     public let code: String?
     public init(_ kind: Kind, _ code: String? = nil) { self.kind = kind; self.code = code }
+
+    /// DeleteCustomExercise: some workout has nothing but this exercise (RF-SAU-EXERCICIO-004 C04).
+    public static let onlyExerciseOfWorkout = "exercise-is-only-exercise-of-workout"
 }
 
 /// Item de "Meus treinos" (QRY-ListWorkouts).
@@ -55,6 +58,10 @@ public protocol WorkoutsGateway: Sendable {
     func createCustomExercise(_ e: Exercise) async throws -> Exercise
     func updateCustomExercise(_ e: Exercise) async throws
     func deleteCustomExercise(id: String) async throws
+    /// Who created the exercise and its video (RF-SAU-EXERCICIO-004, -007).
+    func familySide(exerciseId: String) async throws -> ExerciseFamilySide
+    /// Keeps `url` as the family's video, or takes it away (nil); answers what the exercise is left with.
+    func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo?
     /// Quantos treinos da família usam o exercício ("Ele sai de 2 treinos").
     func workoutsUsing(exerciseId: String) async throws -> Int
     func history(memberId: String, exerciseId: String) async throws -> [ExerciseHistoryEntry]
@@ -90,6 +97,8 @@ public protocol WorkoutsGateway: Sendable {
     /// do plano e o treino criado com "salvar como novo", como o serviço respondeu.
     @discardableResult func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish
     func discardSession(id: String) async throws
+    /// A workout done without the guided session (RF-SAU-TREINO-007 C04); the plan moves on by itself.
+    func logSession(_ log: QuickLog) async throws
     /// O resumo de um treino já salvo (RF-SAU-EXECUCAO-017).
     func savedSession(id: String) async throws -> SavedSession
     /// Leva para o treino as mudanças de uma sessão salva; `key` é a mesma ao repetir um pedido que falhou.

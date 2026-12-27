@@ -46,7 +46,9 @@ import Testing
         #expect(WorkoutAccess.copyTargets(all, viewer: try await marina.viewer(), source: World.m).contains { $0.id == World.t })
         let w = await World(viewer: World.lia, withLia: true)
         let members = try await w.gateway.members()
-        #expect(!WorkoutAccess.copyTargets(members, viewer: try await w.viewer(), source: World.m).contains { $0.id == World.t })
+        for source in [World.m, World.lia] {
+            #expect(WorkoutAccess.copyTargets(members, viewer: try await w.viewer(), source: source).map(\.id) == [World.lia], "from \(source) (DIV-2290)")
+        }
         await #expect(throws: WorkoutsError(.forbidden)) {
             try await w.uc.copyWorkout(w.workout("w-marina-a"), to: w.member(World.t), viewer: w.viewer(), members: members)
         }
