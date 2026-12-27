@@ -60,7 +60,9 @@ onFlowComplete:
     timeout: 30000
 
 # A Ana cadastra o produto com o código 7890000000017.
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"
@@ -165,7 +167,9 @@ onFlowComplete:
       AREA: "Alimentação"
 
 # O código do produto da família: ela registra no próprio jantar.
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"

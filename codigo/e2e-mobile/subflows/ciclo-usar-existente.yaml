@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "pôr um treino que já existe no fim do ciclo"
+---
+# Do plano por estrutura: "Adicionar treino" > "Usar um treino que já existe" > TREINO, e espera o ciclo ficar com DIAS.
+# A visão geral, atrás da folha, tem os mesmos nomes: o da folha é o último.
+# env: TREINO e DIAS (como "5 dias").
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+- tapOn: "Adicionar treino"
+- extendedWaitUntil:
+    visible: "Escolher exercícios"
+    timeout: 10000
+- waitForAnimationToEnd
+- hideKeyboard
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Usar um treino que já existe"
+    direction: DOWN
+- tapOn: "Usar um treino que já existe"
+- extendedWaitUntil:
+    notVisible: "Escolher exercícios"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    text: ${TREINO}
+    index: -1
+- waitForAnimationToEnd
+- runFlow:
+    file: plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de ${DIAS}.*"

@@ -11,7 +11,7 @@ name: "abrir um treino pela visão geral"
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ${CARTAO}
       - waitForAnimationToEnd

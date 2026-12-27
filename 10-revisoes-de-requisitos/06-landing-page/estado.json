@@ -285,14 +285,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "065f108396b422bb"
+        },
+        {
+          "rodada": "2026-12-26-r06",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8e364b8e6683767f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-26-r06",
+      "data": "2026-12-26",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "065f108396b422bb"
+      "hash": "8e364b8e6683767f"
     },
     "RF:RF-LND-LEGAL-001": {
       "tipo": "RF",
@@ -417,14 +425,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "469eb24c12618ba2"
+        },
+        {
+          "rodada": "2026-12-26-r06",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "38ad57c81379dc1e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-26-r06",
+      "data": "2026-12-26",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "469eb24c12618ba2"
+      "hash": "38ad57c81379dc1e"
     },
     "RF:RF-LND-LEGAL-005": {
       "tipo": "RF",
@@ -3453,17 +3469,24 @@
           "hash": "18f90f7af74fa7f0",
           "hash_anterior": "cae3d5e20c8bc6d8",
           "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
+        },
+        {
+          "rodada": "2026-12-26-r06",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d742c52dc0333069"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r03",
-      "data": "2026-12-11",
+      "rodada": "2026-12-26-r06",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "18f90f7af74fa7f0",
+      "hash": "d742c52dc0333069",
       "rfs_hash": {
-        "RF-IDF-AUTH-010": null,
-        "RF-LND-LEGAL-004": "469eb24c12618ba2",
+        "RF-LND-LEGAL-004": "38ad57c81379dc1e",
         "RF-LND-LEGAL-005": "65d78f13e5cb9ece"
       }
     },
@@ -4173,14 +4196,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "17f542f75bd90623"
+        },
+        {
+          "rodada": "2026-12-26-r06",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a8913e798ab83067"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-26-r06",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "17f542f75bd90623"
+      "hash": "a8913e798ab83067"
     },
     "CT:RF-LND-LEGAL-005": {
       "tipo": "CT",
@@ -4895,6 +4926,16 @@
       "aprovados": 42,
       "rejeitados": 0,
       "pendentes": 1
+    },
+    {
+      "rodada": "2026-12-26-r06",
+      "gerada_em": "2026-12-26T19:34:43",
+      "itens": 151,
+      "registrada_em": "2026-12-26T19:49:28",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

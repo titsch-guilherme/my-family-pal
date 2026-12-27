@@ -57,9 +57,7 @@
       </sc-if>
 
       <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
-        <sc-if value="{{isAdmin}}">
-          <p class="mfp-text-body-sm mfp-text-secondary">{{helpText}}</p>
-        </sc-if>
+        <p class="mfp-text-body-sm mfp-text-secondary">{{helpText}}</p>
         <ul class="mfp-list" aria-label="Membros da família">
           <sc-for list="{{members}}" as="m" hint-placeholder-count="5">
             <li>

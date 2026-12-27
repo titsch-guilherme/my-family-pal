@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-INI-RESUMO-002-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar o Início no Android
 rf: RF-INI-RESUMO-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android]
 base: ab98f1f1f6fadb12
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # RF-INI-RESUMO-002 · app-android — Pilha de avisos que pedem ação
@@ -280,3 +280,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Tela `inicio/Inicio` (86b205ed→73ea735f) |
 | 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Componente `Widget` (322dbe14→37e87a4e); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→65b2d559); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (63000250→96b2264f); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→02a8cf1e); RN `RN-INI-RESUMO-002` (c5d26302→dcb63ef6) |
+| 2026-12-26 | status a fazer → em implementação | Implementar o Início no Android |

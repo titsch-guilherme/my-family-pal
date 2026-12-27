@@ -1,13 +1,11 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.feature.workouts.adapters.inbound.LoadFailed
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import androidx.compose.foundation.layout.statusBarsPadding
-import com.myfamilypal.core.designsystem.components.MfpButton
-import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpIcons
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
-import com.myfamilypal.core.designsystem.components.MfpTone
 import android.icu.text.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -222,11 +220,7 @@ internal fun SessionLoadState(failed: Boolean, onRetry: () -> Unit, onBack: () -
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
         MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.common_back), onBack)
         if (failed) {
-            MfpEmptyState(
-                stringResource(R.string.workouts_error),
-                tone = MfpTone.Danger,
-                actions = { MfpButton(stringResource(R.string.common_retry), onRetry, modifier = Modifier.fillMaxWidth()) },
-            )
+            LoadFailed(onRetry)
         } else {
             MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading), Modifier.padding(top = 16.dp)) }
         }

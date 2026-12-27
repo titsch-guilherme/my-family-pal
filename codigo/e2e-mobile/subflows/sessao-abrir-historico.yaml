@@ -10,6 +10,7 @@ name: "abrir o detalhe de um exercício já feito, pela biblioteca"
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: ${BUSCA}
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: ${EXERCICIO}

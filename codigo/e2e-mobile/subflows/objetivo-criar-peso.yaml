@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "criar um objetivo de peso"
+---
+# Com "Novo objetivo" aberto no passo 1: peso de PARTIDA a ALVO, sem prazo, com o nome sugerido. Termina na lista.
+# env: PARTIDA, ALVO e UNIDADE ("kg" ou "lb").
+- runFlow:
+    file: objetivo-escolher-tipo.yaml
+    env:
+      TIPO: "Peso corporal"
+- extendedWaitUntil:
+    visible: "PASSO 3 DE 3.*"
+    timeout: 5000
+- waitForAnimationToEnd
+- tapOn: "Valor de partida, ${UNIDADE}"
+- inputText: ${PARTIDA}
+- tapOn: "Alvo, ${UNIDADE}"
+- inputText: ${ALVO}
+- runFlow: fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Criar objetivo"
+    direction: DOWN
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Chegar a ${ALVO} ${UNIDADE}: 0% concluído"
+    timeout: 20000

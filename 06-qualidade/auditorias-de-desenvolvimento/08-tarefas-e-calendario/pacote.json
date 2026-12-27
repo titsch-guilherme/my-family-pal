@@ -14,7 +14,7 @@
     "TELA:Lembretes": "4665b9e03f5c1f21",
     "TELA:QuadroTarefas": "97ae5a33d5fdb76e",
     "TELA:Recompensas": "9cc12bc7f6f3f6ca",
-    "TEXTO:addFood.search": "c9f23b52bee1a59b",
+    "TEXTO:addFood.search": "07fa7160ccc9f1c3",
     "TEXTO:agendas.accessRemoved": "e283bcc5c6600864",
     "TEXTO:agendas.askChoose": "a008a07d3659992f",
     "TEXTO:agendas.askChooseHint": "5320c2e5b78bbc84",
@@ -164,10 +164,10 @@
     "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:common.moreActions": "7a9cf56dc09b0eb4",
-    "TEXTO:common.network": "7d5f79ebad596a25",
+    "TEXTO:common.network": "cc3d8e0a5a2e2b52",
     "TEXTO:common.notNow": "045759acae76469c",
     "TEXTO:common.optional": "edbc77457a5be3b6",
-    "TEXTO:common.retry": "d025101e9a5c78a6",
+    "TEXTO:common.retry": "5ab68657e3c8c832",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:common.undo": "7f5b270ec12e7d33",
     "TEXTO:common.youSuffix": "29c2bdea993683ea",
@@ -2142,6 +2142,33 @@
       "sha": "c953d9521a",
       "de": "99e2eb4bc515ea0b",
       "para": "b0f3569769f0cbe6"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2098",
+      "em": "2026-12-26T10:10:39",
+      "sha": "cabee45d91",
+      "de": "d025101e9a5c78a6",
+      "para": "5ab68657e3c8c832"
+    },
+    {
+      "item": "TEXTO:addFood.search",
+      "classe": "mecanica",
+      "ref": "DIV-2220",
+      "em": "2026-12-26T17:25:59",
+      "sha": "9b516d6b4",
+      "de": "c9f23b52bee1a59b",
+      "para": "07fa7160ccc9f1c3"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2178",
+      "em": "2026-12-26T20:50:29",
+      "sha": "e7daf20b96",
+      "de": "7d5f79ebad596a25",
+      "para": "cc3d8e0a5a2e2b52"
     }
   ]
 }

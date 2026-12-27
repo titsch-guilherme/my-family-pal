@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-015
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-EXECUCAO-015 — Treino em andamento à vista nas telas principais
@@ -17,7 +17,7 @@ Requisito: [RF-SAU-EXECUCAO-015](../../../../01-requisitos-funcionais/03-saude-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 

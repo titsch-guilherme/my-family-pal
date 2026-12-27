@@ -84,3 +84,47 @@ export function EntryScreen({ top, bottom, inlineArt, className, children }: Ent
     </div>
   );
 }
+
+export interface EntryFormProps {
+  /** Back button, above the title. */
+  readonly back: ReactNode;
+  readonly title: string;
+  readonly intro: string;
+  /** Of the form: the submit button sits in `actions`, outside of it, and points here (`form={id}`). */
+  readonly id: string;
+  readonly onSubmit: () => void;
+  readonly children: ReactNode;
+  readonly actions: ReactNode;
+}
+
+/** Entry screen with one form: back button, title and introduction on top, the fields below, the actions at the bottom. */
+export function EntryForm({ back, title, intro, id, onSubmit, children, actions }: EntryFormProps) {
+  return (
+    <EntryScreen
+      top={
+        <>
+          <div className="mfp-entry__head">
+            {back}
+            <div>
+              <h1 className="mfp-text-h1">{title}</h1>
+              <p className="mfp-text-body mfp-text-secondary">{intro}</p>
+            </div>
+          </div>
+          <form
+            id={id}
+            className="mfp-stack mfp-entry__form"
+            aria-label={title}
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              onSubmit();
+            }}
+          >
+            {children}
+          </form>
+        </>
+      }
+      bottom={actions}
+    />
+  );
+}

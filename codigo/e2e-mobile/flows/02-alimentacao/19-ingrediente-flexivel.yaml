@@ -49,7 +49,9 @@ onFlowComplete:
 - runFlow: ../../subflows/voltar-para-familia.yaml
 
 # A meta da Marina; a Lia fica sem meta.
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Definir meta"
