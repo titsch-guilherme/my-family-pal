@@ -6,6 +6,7 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
+import { forgetDependentNotices } from '../src/adapters/inbound/ui/dependent-notice.tsx';
 import { forgetFormDrafts } from '../src/adapters/inbound/ui/form-draft.ts';
 import { createFakeHealthGateway, createFakeState, MARINA, type FakeState, type FakeVariant } from '../src/adapters/outbound/fake-health-gateway.ts';
 import { GoalsDependenciesProvider } from '../src/di/goals-dependencies.tsx';
@@ -26,7 +27,10 @@ export async function renderGoals(
   path: string,
   options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void; readonly keepDrafts?: boolean; readonly gateway?: (real: HealthGateway) => Partial<HealthGateway>; /** What an earlier screen read a moment ago. */ readonly cached?: { readonly household: unknown } } = {},
 ): Promise<Harness> {
-  if (!options.keepDrafts) forgetFormDrafts();
+  if (!options.keepDrafts) {
+    forgetFormDrafts();
+    forgetDependentNotices();
+  }
   const state = options.state ?? createFakeState(options.variant ?? 'default');
   options.edit?.(state);
   const real = createFakeHealthGateway(state);

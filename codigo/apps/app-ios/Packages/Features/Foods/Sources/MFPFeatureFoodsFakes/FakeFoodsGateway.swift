@@ -134,6 +134,18 @@ public actor FakeFoodsGateway: FoodsGateway {
     /// The searches never answer, until the task that asked is cancelled.
     /// Reads of the diary that reached the service, answered or not.
     public private(set) var diaryReads = 0
+    /// Searches by barcode that reached the service, answered or not.
+    public private(set) var lookups = 0
+    private var lookupsHeld = false
+    private var heldLookups: [CheckedContinuation<Void, Never>] = []
+    /// The searches by barcode wait for `answerLookups`.
+    public func holdLookups() { lookupsHeld = true }
+    public func answerLookups() {
+        lookupsHeld = false
+        let waiting = heldLookups
+        heldLookups = []
+        waiting.forEach { $0.resume() }
+    }
     private var searchHangs = false
     public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
     /// A search is waiting for the answer that does not come.
@@ -186,6 +198,8 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {
+        lookups += 1
+        if lookupsHeld { await withCheckedContinuation { heldLookups.append($0) } }
         try check()
         if let f = state.family.first(where: { $0.barcode == barcode }) { return BarcodeLookup(foodId: f.foodId, canCreate: false) }
         if let b = state.base.first(where: { $0.active && $0.barcode == barcode }) { return BarcodeLookup(foodId: b.foodId, canCreate: false) }

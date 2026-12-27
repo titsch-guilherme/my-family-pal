@@ -9,7 +9,8 @@ public struct FoodsRootView: View {
     let changes: FoodsChanges
     let sectionNav: AnyView?
     let onDepthChange: (Bool) -> Void
-    /// The form another section opened (Cadastrar alimento from a recipe) closed: the food registered, or nil when cancelled.
+    /// The form or the reader another section opened (Cadastrar alimento and Código de barras from a recipe) closed: the food
+    /// registered or found, or nil when cancelled.
     let onCreateDone: ((String?) -> Void)?
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
@@ -37,7 +38,7 @@ public struct FoodsRootView: View {
     }
 
     private func prepare() {
-        models.prepare(flow.screen, useCases: useCases, changes: changes)
+        models.prepare(flow.screen, asked: flow.answersRequest, useCases: useCases, changes: changes)
         if let notice = changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(notice))) }
     }
 
@@ -65,10 +66,11 @@ final class FoodsScreenModels {
     var family: FamilyFoodModel?
     var barcode: FoodBarcodeModel?
 
-    func prepare(_ screen: FoodsScreen?, useCases: FoodsUseCases, changes: FoodsChanges) {
+    /// `asked`: another section waits for the food of this screen.
+    func prepare(_ screen: FoodsScreen?, asked: Bool = false, useCases: FoodsUseCases, changes: FoodsChanges) {
         switch screen {
         case .detail(let id): if detail?.foodId != id { detail = FoodDetailModel(foodId: id, useCases: useCases, changes: changes) }
-        case .create(let code): if form == nil || form?.foodId != nil || form?.barcode != code { form = FoodFormModel(foodId: nil, barcode: code, useCases: useCases, changes: changes) }
+        case .create(let code): if form == nil || form?.foodId != nil || form?.barcode != code { form = FoodFormModel(foodId: nil, barcode: code, byLabel: asked && code != nil, useCases: useCases, changes: changes) }
         case .edit(let id): if form?.foodId != id || form?.saved == true { form = FoodFormModel(foodId: id, useCases: useCases, changes: changes) }
         case .measures(let id), .allergens(let id): family = FamilyFoodModel(foodId: id, useCases: useCases, changes: changes)
         case .menuMeals(let id): family = FamilyFoodModel(foodId: id, baseAllowed: true, useCases: useCases, changes: changes)
@@ -103,9 +105,19 @@ struct FoodsCatalogScreen: View {
         case .menuMeals:
             if let m = models.family { FoodMenuMealsView(model: m, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         case .barcode:
-            if let m = models.barcode { FoodBarcodeView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onReplace: { flow.replace($0) }) }
+            if let m = models.barcode { FoodBarcodeView(model: m, snackbar: snackbar, onBack: closeReader, onReplace: replaceReader) }
         default:
             EmptyView()
         }
+    }
+
+    /// Without a food, who asked for it stays as it was (RF-ALI-RECEITA-013 C05).
+    private func closeReader() {
+        if let onCreateDone, flow.answersRequest { onCreateDone(nil) } else { flow.pop() }
+    }
+
+    /// The food found is the answer of who asked; the form with the code answers when it closes.
+    private func replaceReader(_ next: FoodsScreen) {
+        if case .detail(let foodId) = next, let onCreateDone, flow.answersRequest { onCreateDone(foodId) } else { flow.replace(next) }
     }
 }

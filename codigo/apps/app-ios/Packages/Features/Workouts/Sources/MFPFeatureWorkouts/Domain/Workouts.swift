@@ -56,7 +56,6 @@ public enum WorkoutBlock: Sendable, Equatable {
 
 public enum WorkoutRules {
     public static let defaultRestSeconds = 90
-
     public static let nameMax = 60
     public static let defaultNewSets = 3
 
