@@ -149,10 +149,12 @@ final class AppDependencies {
         }
         // Another family on the same account (DIV-2101): neither the modules nor the device keep the previous one (ADR-0038).
         router.onFamilyChange = { [weak self] in
+            // Only an accepted invite gets here, and it has just kept whether the app may open without a connection
+            // (not with new terms to accept, RF-IDF-AUTH-011 C03): erasing the rest does not take that (DIV-2210).
+            let mayOpen = await self?.family.hasSavedFamily() ?? false
             await cache.removeAll()
             guard let self else { return }
-            // Only an accepted invite gets here, and the line above took what it had kept (DIV-2210).
-            await family.rememberFamily(true)
+            await family.rememberFamily(mayOpen)
             await leftMainArea()
             Task { await self.family.refreshBadge() }
         }
