@@ -1185,6 +1185,14 @@ class PortaoTest(unittest.TestCase):
             ad.portao_de_codigo(SimpleNamespace(alvo="03"))
         self.assertIn("gate 03 --fechamento", str(e.exception))
 
+    def test_counting_the_capability_leaves_the_captures_of_other_rfs_out_of_the_pr_list(self):
+        def cobra(*_):
+            ad.A_REFAZER.setdefault(("01-x", "ios"), set()).add("de-outro-rf")
+            return {"completos": 0}
+        with mock.patch.dict(ad.A_REFAZER, {("01-x", "ios"): {"do-pr"}}, clear=True), mock.patch.object(ad, "qualidade_da_capacidade", cobra):
+            self.assertEqual(ad.contagem_da_capacidade("01-x", "c", {}, {}, []), {"completos": 0})
+            self.assertEqual(ad.A_REFAZER, {("01-x", "ios"): {"do-pr"}})
+
     def test_every_rf_has_one_capability(self):
         ad.R = ad.raiz()
         ad.carregar_modulos()
