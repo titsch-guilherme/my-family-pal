@@ -653,20 +653,4 @@ class HttpHealthStoreTest {
         assertEquals(listOf(SetTarget(durationSeconds = 1200)), added.sets)
         assertEquals(120, added.restSeconds)
     }
-
-    @Test
-    fun `(RF-SAU-EXERCICIO-001) C03 the library follows the language changed with the app open`() = runTest {
-        val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" }))
-        val library = HttpHealthStore(api, clock) { com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource.load() }.exercises
-        suspend fun row() = library.catalog().ok().exercises.first { it.id == "barbell-bent-over-row" }.name
-        val before = java.util.Locale.getDefault()
-        try {
-            java.util.Locale.setDefault(java.util.Locale.forLanguageTag("pt-BR"))
-            assertEquals("Remada curvada com barra", row())
-            java.util.Locale.setDefault(java.util.Locale.US)
-            assertEquals("Barbell bent-over row", row())
-        } finally {
-            java.util.Locale.setDefault(before)
-        }
-    }
 }

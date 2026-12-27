@@ -42,7 +42,6 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.util.Locale
 import javax.inject.Inject
 
 /** Overlay of the Treinos screen: one sheet or dialog at a time. */
@@ -174,8 +173,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     val notice = notices.receiveAsFlow()
     private var memberId: String? = null
     private var undo: Triple<String, WorkoutExercise, Int>? = null
-    /** The names of muscles and equipment, with the language they are in: read again when the app language changes (DIV-1622). */
-    private var vocabulary: Pair<String, ExerciseVocabulary>? = null
+    private var vocabulary: ExerciseVocabulary? = null
 
     private val ui get() = (_state.value as? Load.Ready)?.value
 
@@ -247,7 +245,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
      */
     private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false, entering: Boolean = false) {
         val before = ui
-        val v = vocabulary()
+        val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
         var days: Int
         var r: MfpResult<WorkoutsOverview>
         do {
@@ -275,12 +273,6 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             }
             is MfpResult.Failure -> if (!quiet) _state.value = Load.Failed(r.error)
         }
-    }
-
-    private suspend fun vocabulary(): ExerciseVocabulary? {
-        val language = Locale.getDefault().language
-        vocabulary?.takeIf { it.first == language }?.let { return it.second }
-        return (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = language to it }
     }
 
     /**

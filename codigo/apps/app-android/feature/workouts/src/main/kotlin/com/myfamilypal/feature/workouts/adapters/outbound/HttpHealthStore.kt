@@ -87,14 +87,7 @@ class HttpHealthStore(
     @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, { ExerciseCatalogSource.load() })
 
     private val mutex = Mutex()
-    @Volatile private var readBase: Pair<String, ExerciseCatalog>? = null
-
-    /** The base catalog in the app language: read again when the language changes with the app open (DIV-1622). */
-    private val base: ExerciseCatalog
-        get() {
-            val tag = locale
-            return readBase?.takeIf { it.first == tag }?.second ?: baseCatalog().also { readBase = tag to it }
-        }
+    private val base: ExerciseCatalog by lazy(baseCatalog)
     @Volatile private var kept = Kept()
 
     /**
