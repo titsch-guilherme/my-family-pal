@@ -10,4 +10,13 @@ name: "ir para uma seção de Alimentação"
 - scrollUntilVisible:
     element: "Seções de alimentação"
     direction: UP
+# Uma fresta da barra embaixo do cabeçalho já conta como visível, e as seções ainda não aparecem: rola o resto.
+- runFlow:
+    when:
+      notVisible: ${SECAO}
+    commands:
+      - swipe:
+          start: "50%,45%"
+          end: "50%,65%"
+      - waitForAnimationToEnd
 - tapOn: ${SECAO}

@@ -10,6 +10,7 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import { entryKey, goalFromCreation, parseDecimal, type GoalType, type NewGoal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, type MeasureDef } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { DependentNotice } from './dependent-notice.tsx';
 import { useFormDraft } from './form-draft.ts';
 import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, shownSymbol, skinfoldTitle, toStored, useUnitsChange } from './format.ts';
 import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold, useUpdateGoal } from './state.ts';
@@ -278,6 +279,8 @@ export function GoalCreatePage() {
           </>
         ) : null}
       </div>
+      {/* Not only from the list: "Medidas" and the choice of person above come here too. */}
+      <DependentNotice household={hh} member={member} open={!proto} onCancel={() => navigate(back)} />
     </Screen>
   );
 }
@@ -348,6 +351,7 @@ export function GoalEditPage() {
         <GoalsDateField label={t.goals.deadline} optionalLabel={t.common.optional} value={deadline ?? ''} today={uc.today()} shortcuts="deadline" onChange={(next) => setEdits({ ...edits, deadline: next })} />
         <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setEdits({ ...edits, title: e.target.value })} />
       </div>
+      <DependentNotice household={hh} member={member} open onCancel={() => navigate(back)} />
     </Screen>
   );
 }

@@ -29,7 +29,7 @@ import UIKit
     }
 
     private func formulario(_ id: String, _ m: RecipeFormModel) async throws {
-        try await Captura.gravar(id, secao: 2) { RecipeFormView(model: m, snackbar: snackbar, onBack: {}, onCreated: { _ in }, onCreateFood: {}) }
+        try await Captura.gravar(id, secao: 2) { RecipeFormView(model: m, snackbar: snackbar, onBack: {}, onCreated: { _ in }, onCreateFood: {}, onReadBarcode: {}) }
     }
 
     @Test("[RF-ALI-RECEITA-001] receitas-lista")
@@ -74,6 +74,13 @@ import UIKit
 
     @Test("[RF-ALI-RECEITA-003] receitas-criar")
     func receitasCriar() async throws { try await formulario("receitas-criar", await RecipesWorld().form()) }
+
+    @Test("[RF-ALI-RECEITA-013] receitas-escolher-ingrediente")
+    func receitasEscolherIngrediente() async throws {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        try await formulario("receitas-escolher-ingrediente", m)
+    }
 
     @Test("[RF-ALI-RECEITA-008] receitas-ingrediente")
     func receitasIngrediente() async throws {

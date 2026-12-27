@@ -29,16 +29,21 @@ import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.storage.LocalCache
+import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyViewModel
 import com.myfamilypal.feature.family.adapters.inbound.DATA_PROGRESS_TAG
 import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.toSnapshot
 import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
 import com.myfamilypal.feature.family.adapters.outbound.SnapshotStoredFamily
 import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.adapters.inbound.loadFamily
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.MemberItem
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -392,6 +397,46 @@ class DataAndConnectionTest {
             compose.waitForIdle()
             assertNull(w.snapshots.value, "leave=$leave")
             assertFalse(runBlocking { SnapshotStoredFamily(w.snapshots).exists() })
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) who creates a family or accepts an invite opens the app offline with it (DIV-2213)`() {
+        for (create in listOf(true, false)) for (oldTerms in listOf(false, true)) {
+            val w = World("u-casey")
+            val gateway = object : FamilyGateway by w.gateway {
+                override suspend fun getMyContext() = when (val r = w.gateway.getMyContext()) {
+                    is MfpResult.Success -> MfpResult.Success(if (oldTerms) r.value?.copy(termsAcceptedVersion = "terms-0.0") else r.value)
+                    is MfpResult.Failure -> r
+                }
+            }
+            val useCases = FamilyUseCases(gateway)
+            if (create) {
+                CreateFamilyViewModel(useCases, w.session, w.snapshots).also { compose.waitForIdle() }.run { setName("Família de Casey"); create() }
+            } else {
+                InviteViewModel(useCases, w.session, testConfig, w.snapshots).also { it.load(PEDRO_TOKEN) }.also { compose.waitForIdle() }.accept()
+            }
+            compose.waitForIdle()
+            assertNotNull(w.state.users.getValue("u-casey").familyId, "create=$create")
+            assertEquals(!oldTerms, runBlocking { SnapshotStoredFamily(w.snapshots).exists() }, "create=$create, oldTerms=$oldTerms")
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) who changes family by an invite has nothing stored of the one before (DIV-2213)`() {
+        for (accepted in listOf(true, false)) {
+            val w = World("u-casey")
+            val created = (runBlocking { w.useCases.createFamily("Família de Casey") } as MfpResult.Success).value
+            val before = (runBlocking { w.useCases.loadFamily() } as MfpResult.Success).value
+            runBlocking { w.snapshots.write(before.toSnapshot(emptyMap(), World.NOW.toEpochMilli())) }
+            val vm = InviteViewModel(w.useCases, w.session, testConfig, w.snapshots).apply { load(PEDRO_TOKEN) }
+            compose.waitForIdle()
+            if (!accepted) w.state.families.values.flatMap { it.invites }.first { it.token == PEDRO_TOKEN }.status = "revoked"
+            vm.switchAndAccept()
+            compose.waitForIdle()
+            assertEquals(if (accepted) "f-1" else created, w.state.users.getValue("u-casey").familyId)
+            assertEquals(!accepted, w.snapshots.value != null, "accepted=$accepted")
+            assertTrue(runBlocking { SnapshotStoredFamily(w.snapshots).exists() })
         }
     }
 

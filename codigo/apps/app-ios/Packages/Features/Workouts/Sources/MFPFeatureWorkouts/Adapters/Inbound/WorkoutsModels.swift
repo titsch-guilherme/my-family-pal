@@ -25,12 +25,50 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case saved(nextDay: Int?, nextName: String?)
     /// Série removida na execução, com "Desfazer".
     case setRemoved
+    /// "Pernas 1 registrado hoje. O próximo é o Dia 5."; no `nextDay` outside a plan by structure.
+    case logged(name: String, at: Date, nextDay: Int?)
     /// "Pernas 1 saiu do plano e está em Treinos livres."
     case removedFromPlan(workout: String)
     /// "Empurrar, puxar e pernas foi guardado. …"
     case archived(plan: String)
     /// A change of the plan that the service did not take.
     case notSaved
+    /// A command on a workout, or a copy, that the service refused or did not answer (DIV-2181).
+    case failed
+}
+
+/// "Registrar treino feito" (RF-SAU-TREINO-007 C04, C05): date, time and minutes as typed. `tried` shows what is wrong after
+/// the first "Registrar"; `saving` while it is sent, and `failed` when the service did not take it.
+public struct LogDoneForm: Equatable, Sendable {
+    public let workout: Workout
+    public let sessionId: String
+    /// When the sheet opened, to the minute.
+    public let now: Date
+    public var day: Date
+    public var time: String
+    public var minutes: String
+    public var tried = false
+    public var saving = false
+    public var failed = false
+    private let start: [String]
+
+    init(workout: Workout, sessionId: String, now: Date) {
+        let cal = Fmt.calendar
+        let c = cal.dateComponents([.hour, .minute], from: now)
+        self.workout = workout; self.sessionId = sessionId
+        self.now = cal.dateInterval(of: .minute, for: now)?.start ?? now
+        day = self.now
+        time = String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+        minutes = String(workout.estimatedMinutes)
+        start = [time, minutes]
+    }
+
+    public var at: Date? { QuickLogRules.moment(day, time: time, calendar: Fmt.calendar) }
+    public var dayOk: Bool { QuickLogRules.validDay(day, now: now, calendar: Fmt.calendar) }
+    /// Only one of the two is shown as wrong: the time of a day already refused does not matter.
+    public var timeOk: Bool { at.map { !dayOk || $0 <= now } ?? false }
+    public var minutesOk: Bool { QuickLogRules.validMinutes(minutes) }
+    public var changed: Bool { !Fmt.calendar.isDate(day, inSameDayAs: now) || [time, minutes] != start }
 }
 
 /// Onde o usuário está dentro de Treinos.
@@ -234,6 +272,8 @@ public final class TrainingModel {
         case conflict(WorkoutSession, pending: Workout?)
         /// Ações do treino do dia: editar, copiar para…, excluir.
         case workoutActions
+        /// "Registrar treino feito" do treino do dia; o que foi digitado fica em `logDone`.
+        case logDone
         /// "Copiar para…" do treino do dia.
         case copyWorkout
         /// Confirmação de "Excluir treino".
@@ -270,6 +310,8 @@ public final class TrainingModel {
     public private(set) var offlineSession: WorkoutSession?
     public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
     public var sheet: Sheet?
+    /// What is typed in "Registrar treino feito"; it counts only while `sheet` is `.logDone`.
+    public var logDone: LogDoneForm?
     /// The form of `Sheet.newWorkout`.
     public var newWorkout: NewWorkoutForm?
     /// The form of `Sheet.week`.
@@ -277,7 +319,7 @@ public final class TrainingModel {
     public private(set) var busy = false
     public var actionError: WorkoutsError?
     /// Para "Desfazer" a remoção.
-    private var undo: (workout: Workout, member: HealthMember)?
+    private var undo: (item: WorkoutItem, index: Int, workoutId: String)?
     public let useCases: WorkoutsUseCases
     public let flow: WorkoutsFlow
 
@@ -292,13 +334,28 @@ public final class TrainingModel {
     /// even if it is not the one this device expected.
     private var written: [String: (workout: Workout, before: Workout?, at: Date)] = [:]
     private static let writtenWindow: TimeInterval = 15
+    /// The last of `written` that the service took: what stays when it refuses an order shown before it answered.
+    @ObservationIgnored private var taken: [String: (workout: Workout, before: Workout?, at: Date)] = [:]
     /// The same for the order of the days: `plan` is shown while the reading side still answers one of the orders `before` it.
     /// Two days moved in a row leave two of them.
     private var writtenPlan: (before: [WorkoutPlan], plan: WorkoutPlan, at: Date)?
     private var catchingUp = false
+    /// A read that started before a change and answers after it shows the workouts of before: it is made again (DIV-2292).
+    @ObservationIgnored private var changes = 0
+    /// Two reads on their way: the one that started later stays on the screen, whichever answers last.
+    @ObservationIgnored private var reads = 0
+    @ObservationIgnored private var shownRead = 0
 
     /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
-    public func remember(_ w: Workout, over before: Workout? = nil) { written[w.id] = (w, before, useCases.now) }
+    public func remember(_ w: Workout, over before: Workout? = nil) {
+        show(w, over: before)
+        taken[w.id] = written[w.id]
+    }
+
+    private func show(_ w: Workout, over before: Workout? = nil) {
+        written[w.id] = (w, before, useCases.now)
+        changes += 1
+    }
 
     /// The service has no id for an item: each read names them by place, so what counts is what the person sees.
     private static func same(_ a: Workout, _ b: Workout) -> Bool {
@@ -323,15 +380,27 @@ public final class TrainingModel {
         remember(w, over: before)
     }
 
+    /// The workouts read, with the exercises named as in the ones `shown` (DIV-2293).
+    private static func keepingIds(_ fetched: TrainingOverview, of shown: (String) -> Workout?) -> TrainingOverview {
+        var d = fetched
+        for read in fetched.workouts {
+            guard let known = shown(read.id) else { continue }
+            var same = read
+            same.items = WorkoutRules.keepingIds(read.items, of: known.items)
+            if same.items != read.items { d = d.replacing(same) }
+        }
+        return d
+    }
+
     /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
     private func applyWritten(_ fetched: TrainingOverview) -> (TrainingOverview, behind: Bool) {
-        var d = fetched
+        var d = Self.keepingIds(fetched) { id in written[id]?.workout ?? state.value?.workouts.first { $0.id == id } }
         var behind = false
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
-            guard let read = fetched.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
+            guard let read = d.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
             let caughtUp = Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
-            if caughtUp { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
+            if caughtUp { written[id] = nil; taken[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
         if let w = writtenPlan {
             // By the days alone: the last done position is a guess of this device until the service answers.
@@ -366,13 +435,21 @@ public final class TrainingModel {
 
     private func refresh(catchingUp: Bool) async {
         rememberTaken()
+        reads += 1
+        let read = reads, before = changes
         // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
         let chosen = flow.destination?.memberId ?? flow.memberId
         do {
-            show(try await useCases.overview(memberId: chosen, calendar: Fmt.calendar), catchingUp: catchingUp)
+            let fetched = try await useCases.overview(memberId: chosen, calendar: Fmt.calendar)
+            guard read > shownRead else { return }
+            guard before == changes else { return await refresh(catchingUp: catchingUp) }
+            shownRead = read
+            show(fetched, catchingUp: catchingUp)
         } catch {
             if let chosen, asWorkoutsError(error).kind == .forbidden, let own = try? await useCases.overview(memberId: nil, calendar: Fmt.calendar),
                !own.members.contains(where: { $0.id == chosen }) {
+                guard read > shownRead else { return }
+                shownRead = read
                 // The chosen member is not in the family any more: back to "Você", with nothing open that was theirs (DIV-2116).
                 sheet = nil
                 undo = nil
@@ -405,6 +482,7 @@ public final class TrainingModel {
         flow.memberId = member
         flow.destination?.memberId = member
         tab = .overview
+        changes += 1
         await refresh()
     }
 
@@ -417,13 +495,86 @@ public final class TrainingModel {
         }
     }
 
+    /// The guided session of the workout shown is open: it goes on from there, with no quick log (RF-SAU-TREINO-007 C06).
+    public var ongoingHere: Bool {
+        guard let id = selectedDay?.workout?.id else { return false }
+        return data?.ongoing?.workoutId == id
+    }
+
+    /// "Registrar como feito": the sheet starts with now and the estimate of the workout (RF-SAU-TREINO-007 C04).
+    public func openLogDone() {
+        guard let w = selectedDay?.workout, !ongoingHere else { return }
+        logDone = LogDoneForm(workout: w, sessionId: useCases.ids.uuid(), now: useCases.now)
+        sheet = .logDone
+    }
+
+    /// "Registrar": the day shows "feito hoje" and the plan moves on; refused, the sheet stays with what was typed.
+    public func saveLogDone() async {
+        guard sheet == .logDone, let d = data, var form = logDone, !form.saving else { return }
+        form.tried = true; form.failed = false
+        guard let at = form.at, form.dayOk, form.timeOk, form.minutesOk else { logDone = form; return }
+        form.saving = true
+        logDone = form
+        let next = PlanRules.positionDone(d.plan, workoutId: form.workout.id)
+            .flatMap { PlanRules.next(d.plan?.cycle ?? [], lastDone: $0)?.position }
+        do {
+            try await useCases.logDone(form.workout, sessionId: form.sessionId, at: at, minutes: Int(form.minutes.trimmingCharacters(in: .whitespaces)),
+                                       member: d.member, viewer: d.viewer, calendar: Fmt.calendar)
+            changes += 1
+            sheet = nil
+            logDone = nil
+            flow.flash = .logged(name: form.workout.name, at: at, nextDay: next.map { $0 + 1 })
+            await refresh()
+        } catch {
+            logDone?.saving = false
+            logDone?.failed = true
+        }
+    }
+
     public func item(_ id: String) -> WorkoutItem? { selectedDay?.workout?.items.first { $0.id == id } }
 
+    @ObservationIgnored private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    /// The commands go one at a time, in the order they were made: one made while another is on its way waits for it, and
+    /// starts from what it left, instead of being lost (DIV-2105, DIV-2151).
+    private func takeTurn() async {
+        if busy { await withCheckedContinuation { waiting.append($0) } } else { busy = true }
+    }
+
+    private func endTurn() {
+        if waiting.isEmpty { busy = false } else { waiting.removeFirst().resume() }
+    }
+
+    /// What a command made over `asked` starts from when its turn comes: always the same member, even with another one
+    /// chosen meanwhile.
+    private func latest(_ asked: TrainingOverview) async -> TrainingOverview {
+        if let d = data, d.member.id == asked.member.id { return d }
+        guard let read = try? await useCases.overview(memberId: asked.member.id, calendar: Fmt.calendar) else { return asked }
+        // The command names the exercises as the screen it was made on did (DIV-2293).
+        return Self.keepingIds(read) { id in asked.workouts.first { $0.id == id } }
+    }
+
+    @ObservationIgnored private var running: Set<String> = []
+
+    /// What a sheet or a dialog asks for goes once: a second tap while it closes does nothing (DIV-2183).
+    private func once(_ name: String, _ block: () async -> Bool) async -> Bool {
+        guard running.insert(name).inserted else { return false }
+        defer { running.remove(name) }
+        return await block()
+    }
+
     private func act(_ block: () async throws -> Void) async -> Bool {
-        guard !busy else { return false }
-        busy = true; actionError = nil
-        defer { busy = false }
-        do { try await block(); await refresh(); return true } catch { actionError = asWorkoutsError(error); return false }
+        await takeTurn()
+        actionError = nil
+        defer { endTurn() }
+        do { try await block() } catch {
+            actionError = asWorkoutsError(error)
+            flow.flash = .failed
+            return false
+        }
+        changes += 1
+        await refresh()
+        return true
     }
 
     /// Reads again until `done` says the reading side of the service caught up with a command (DIV-219).
@@ -438,6 +589,7 @@ public final class TrainingModel {
     /// Reads until the plan is no longer `before`, and goes back to the overview: the days may have moved.
     func planChanged(from before: WorkoutPlan?, member: String) async {
         await settle { $0.member.id != member || $0.plan != before }
+        guard data?.member.id == member else { return }
         openedDay = nil
         tab = .overview
     }
@@ -445,46 +597,76 @@ public final class TrainingModel {
     /// A command that changes the active plan: closes what is open and says when it was not saved.
     @discardableResult
     private func changePlan(_ block: (TrainingOverview) async throws -> Void) async -> Bool {
-        guard let d = data, !busy else { return false }
+        guard let asked = data else { return false }
         sheet = nil
-        busy = true; actionError = nil
-        defer { busy = false }
+        await takeTurn()
+        actionError = nil
+        defer { endTurn() }
+        let d = await latest(asked)
         do { try await block(d) } catch {
             let e = asWorkoutsError(error)
             actionError = e
             if e.code == WorkoutsUseCases.planNeedsAWorkout { sheet = .planNeedsWorkout } else { flow.flash = .notSaved }
             return false
         }
+        changes += 1
         await planChanged(from: d.plan, member: d.member.id)
         return true
     }
 
     private func update(_ change: (inout Workout) -> Void) async -> Bool {
-        guard let d = data, var w = selectedDay?.workout else { return false }
-        change(&w)
-        let saved = w
+        guard let id = selectedDay?.workout?.id else { return false }
+        return await update(id, change)
+    }
+
+    private func update(_ workoutId: String, _ change: (inout Workout) -> Void) async -> Bool {
+        guard let asked = data else { return false }
         return await act {
-            try await useCases.updateWorkout(saved, member: d.member, viewer: d.viewer)
-            remember(saved)
+            guard var w = await latest(asked).workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
+            change(&w)
+            try await useCases.updateWorkout(w, member: asked.member, viewer: asked.viewer)
+            remember(w)
+            // Shown even when the read after it fails: the next change starts from here and would undo this one.
+            if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(w)) }
         }
     }
 
+    /// A change of a workout asked from another screen, which shows the error itself: it waits its turn and starts from the
+    /// latest workout, like the others (DIV-2188). `block` gives the workout to save, or `nil` when there is nothing to do.
+    func change(_ workoutId: String, _ block: (Workout, TrainingOverview) async throws -> Workout?) async throws {
+        guard let asked = data else { throw WorkoutsError(.notFound) }
+        await takeTurn()
+        defer { endTurn() }
+        let d = await latest(asked)
+        guard let w = d.workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
+        guard let updated = try await block(w, d) else { return }
+        try await useCases.updateWorkout(updated, member: asked.member, viewer: asked.viewer)
+        // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
+        remember(updated)
+        if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(updated)) }
+        await refresh()
+    }
+
     public func remove(itemId: String) async {
-        guard let d = data, let w = selectedDay?.workout, let day = selectedDay, let it = item(itemId) else { return }
+        guard let day = selectedDay, let w = day.workout, let i = w.items.firstIndex(where: { $0.id == itemId }) else { return }
+        let it = w.items[i]
         sheet = nil
         if await update({ $0.items.removeAll { $0.id == itemId } }) {
-            undo = (w, d.member)
+            undo = (it, i, w.id)
             flow.flash = .removed(exercise: it.exercise.name(flow.language), day: day.position + 1)
         }
     }
 
     public func undoRemove() async {
-        guard let u = undo, let d = data else { return }
+        guard let u = undo else { return }
         undo = nil
         flow.flash = nil
-        _ = await act {
-            try await useCases.updateWorkout(u.workout, member: u.member, viewer: d.viewer)
-            remember(u.workout)
+        // Only the exercise comes back: what was changed after it left stays.
+        let fresh = useCases.ids.uuid()
+        _ = await update(u.workoutId) { w in
+            var item = u.item
+            if w.items.contains(where: { $0.id == item.id }) { item.id = fresh }
+            w.items.insert(item, at: min(u.index, w.items.count))
         }
     }
 
@@ -499,8 +681,15 @@ public final class TrainingModel {
         let items = WorkoutRules.moveBlock(w.items, from: from, to: to)
         guard items != w.items else { return }
         w.items = items
+        // On the screen already: a read that answers before the service has the new order does not take it back (DIV-2292).
+        show(w)
         state = .ready(d.replacing(w))
-        if !(await update { $0.items = items }) { await refresh() }
+        // Only the order: what another change did to the items stays.
+        let order = Dictionary(items.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a })
+        if !(await update { w in w.items.sort { (order[$0.id] ?? items.count) < (order[$1.id] ?? items.count) } }) {
+            if let kept = written[w.id], Self.same(kept.workout, w) { written[w.id] = taken[w.id] }
+            await refresh()
+        }
     }
 
     public func move(itemId: String, before targetId: String) async {
@@ -512,8 +701,10 @@ public final class TrainingModel {
         sheet = nil
         guard let items = selectedDay?.workout?.items, let i = items.firstIndex(where: { $0.id == itemId }) else { return }
         let other = i + 1 < items.count ? items[i + 1].id : (i > 0 ? items[i - 1].id : nil)
-        guard let other, let grouped = WorkoutRules.makeSuperset(items, itemId, with: other, groupId: useCases.ids.uuid()) else { return }
-        _ = await update { $0.items = grouped }
+        let group = useCases.ids.uuid()
+        guard let other, WorkoutRules.makeSuperset(items, itemId, with: other, groupId: group) != nil else { return }
+        // Over what the change before it left: the items on the screen may still have an exercise that is on its way out.
+        _ = await update { $0.items = WorkoutRules.makeSuperset($0.items, itemId, with: other, groupId: group) ?? $0.items }
     }
 
     public func ungroup(_ supersetId: String) async {
@@ -553,7 +744,7 @@ public final class TrainingModel {
     public func copyPlan(to target: HealthMember) async {
         guard let d = data, let plan = d.plan else { return }
         sheet = nil
-        if await act({ try await useCases.copyPlan(plan, to: target, viewer: d.viewer, members: d.members) }) {
+        if await once("copy plan \(target.id)", { await act { try await useCases.copyPlan(plan, to: target, viewer: d.viewer, members: d.members) } }) {
             flow.flash = .copied(member: target.name)
         }
     }
@@ -561,7 +752,7 @@ public final class TrainingModel {
     public func copyWorkout(to target: HealthMember) async {
         guard let d = data, let w = selectedDay?.workout else { return }
         sheet = nil
-        _ = await act { try await useCases.copyWorkout(w, to: target, viewer: d.viewer, members: d.members) }
+        _ = await once("copy workout \(target.id)") { await act { try await useCases.copyWorkout(w, to: target, viewer: d.viewer, members: d.members) } }
     }
 
     /// Treino aberto em "Editar treino".
@@ -570,15 +761,10 @@ public final class TrainingModel {
     /// "Salvar" de "Editar treino": o nome novo (os exercícios e as séries já são salvos ao mudar).
     @discardableResult
     public func rename(workoutId: String, to name: String) async -> Bool {
-        guard let d = data, var w = workout(workoutId) else { return false }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return false }
-        w.name = trimmed
-        let saved = w
-        return await act {
-            try await useCases.updateWorkout(saved, member: d.member, viewer: d.viewer)
-            remember(saved)
-        }
+        guard workout(workoutId) != nil, !trimmed.isEmpty else { return false }
+        // A second tap would close the screen that comes after this one, too.
+        return await once("rename \(workoutId)") { await update(workoutId) { $0.name = trimmed } }
     }
 
     /// "Excluir treino" confirmado: sai do plano; as sessões registradas ficam (RF-SAU-TREINO-005).
@@ -586,7 +772,7 @@ public final class TrainingModel {
     public func deleteWorkout(_ id: String) async -> Bool {
         guard let d = data, let w = workout(id) else { return false }
         sheet = nil
-        let ok = await act { try await useCases.deleteWorkout(w, member: d.member, viewer: d.viewer) }
+        let ok = await once("delete \(id)") { await act { try await useCases.deleteWorkout(w, member: d.member, viewer: d.viewer) } }
         if ok { tab = .overview }
         return ok
     }
@@ -602,10 +788,10 @@ public final class TrainingModel {
             sheet = .week
             return
         }
-        await changePlan {
+        _ = await once("create plan") { await changePlan {
             let cycle = $0.workouts.prefix(PlanRules.maxPositions).map { CycleSlot.workout($0.id) }
             try await useCases.createPlan(name: trimmed, model: .cycle(cycle), member: $0.member, viewer: $0.viewer)
-        }
+        } }
     }
 
     // MARK: Novo treino (RF-SAU-TREINO-003 C05 a C09)
@@ -636,30 +822,53 @@ public final class TrainingModel {
         if case .weekly? = data?.plan?.model { openWeek() } else { sheet = .addToPlan }
     }
 
-    public func addToPlan(_ workoutId: String) async { await append(.workout(workoutId)) }
+    public func addToPlan(_ workoutId: String) async { _ = await once("add \(workoutId)") { await append(.workout(workoutId)); return true } }
     /// A day of the cycle dragged, or moved by its accessibility actions, to another position (RF-SAU-TREINO-010 C07). The list
     /// changes at once, and the day that was open goes with its workout.
+    /// Another day can be moved before the last one is saved.
     public func moveDay(from: Int, to: Int) async {
-        guard let d = data, let plan = d.plan, plan.isCycle, !busy else { return }
+        guard let d = data, let plan = d.plan, plan.isCycle else { return }
         let moved = PlanRules.movingDay(from, to: to, in: plan)
         guard moved != plan else { return }
-        let opened = openedDay
-        openedDay = opened.map { $0 < d.days.count ? PlanRules.position($0, movingDay: from, to: to) : $0 }
+        if savedOrder == nil { savedOrder = (plan, openedDay) }
+        let opened = openedDay.map { $0 < d.days.count ? PlanRules.position($0, movingDay: from, to: to) : $0 }
+        openedDay = opened
+        // Written before it is saved: a read in the middle does not bring back the order from before.
+        let earlier = writtenPlan.flatMap { $0.plan.id == plan.id ? $0.before : nil } ?? []
+        writtenPlan = (earlier + [plan], moved, useCases.now)
         state = .ready(d.reordered(moved))
+        moves += 1
+        let mine = moves
         let ok = await act {
-            try await useCases.savePlan(moved, member: d.member, viewer: d.viewer)
-            let earlier = writtenPlan.flatMap { $0.plan.id == plan.id ? $0.before : nil } ?? []
-            writtenPlan = (earlier + [plan], moved, useCases.now)
+            guard let now = await latest(d).plan, now.id == plan.id, now.isCycle else { throw WorkoutsError(.conflict) }
+            let order = PlanRules.ordering(now, like: moved)
+            try await useCases.savePlan(order, member: d.member, viewer: d.viewer)
+            savedOrder = (order, opened)
+            // A later move shows its own order, which has this one.
+            if mine == moves { writtenPlan = ((writtenPlan?.before ?? earlier + [plan]) + (now.model == order.model ? [] : [now]), order, useCases.now) }
         }
+        guard mine == moves else { return }
+        let last = savedOrder
+        savedOrder = nil
         if !ok {
-            openedDay = opened
-            state = .ready(d)
+            writtenPlan = nil
+            if let last, let shown = data, shown.plan?.id == plan.id {
+                openedDay = last.opened
+                state = .ready(shown.reordered(last.plan))
+            }
             flow.flash = .notSaved
+            await refresh()
         }
     }
 
+    @ObservationIgnored private var moves = 0
+    /// The last order the service took while days are being moved, and the day open in it: what comes back if a move fails.
+    @ObservationIgnored private var savedOrder: (plan: WorkoutPlan, opened: Int?)?
+
     /// "Adicionar folga" no fim do ciclo.
     public func addRest() async { await append(.rest) }
+    /// Tried again after a lost answer, it sends the same list again, so the day enters once. Read again since, the person sees
+    /// that day, and one more is a new wish.
     private func append(_ slot: CycleSlot) async {
         await changePlan { d in
             guard let plan = d.plan else { return }
@@ -678,7 +887,7 @@ public final class TrainingModel {
     public func saveWeek() async {
         guard let form = week, form.valid else { return }
         if form.newPlan == nil, data?.plan?.model == form.model { sheet = nil; return }
-        await changePlan { d in
+        _ = await once("save week") { await changePlan { d in
             if let name = form.newPlan {
                 try await useCases.createPlan(name: name, model: form.model, member: d.member, viewer: d.viewer)
             } else if var plan = d.plan {
@@ -686,13 +895,14 @@ public final class TrainingModel {
                 plan.lastDonePosition = nil
                 try await useCases.savePlan(plan, member: d.member, viewer: d.viewer)
             }
-        }
+        } }
     }
 
     /// "Por estrutura", from a weekly plan.
     public func useStructure() async {
         await changePlan { d in
-            guard let plan = d.plan else { return }
+            // A second tap, or asked again after a lost answer: the plan is already as asked.
+            guard let plan = d.plan, !plan.isCycle else { return }
             try await useCases.savePlan(PlanRules.byStructure(plan), member: d.member, viewer: d.viewer)
         }
     }
@@ -705,17 +915,21 @@ public final class TrainingModel {
     }
 
     public func removeFromPlan(position: Int) async {
-        guard let name = data?.day(at: position)?.workout?.name else { return }
-        let ok = await changePlan { d in
+        guard let removed = data?.day(at: position)?.workout else { return }
+        let name = removed.name
+        let ok = await once("remove from plan") { await changePlan { d in
             guard let plan = d.plan else { return }
+            // A change that was on its way may have moved the day.
+            let same = d.day(at: position)?.workout?.id == removed.id
+            guard let position = same ? position : d.days.first(where: { $0.workout?.id == removed.id })?.position else { throw WorkoutsError(.notFound) }
             try await useCases.removeFromPlan(plan, position: position, member: d.member, viewer: d.viewer)
-        }
+        } }
         if ok { flow.flash = .removedFromPlan(workout: name) }
     }
 
     public func archivePlan() async {
         guard let plan = data?.plan else { return }
-        if await changePlan({ _ in try await useCases.gateway.archivePlan(id: plan.id) }) { flow.flash = .archived(plan: plan.name) }
+        if await once("archive", { await changePlan { _ in try await useCases.archivePlan(id: plan.id) } }) { flow.flash = .archived(plan: plan.name) }
     }
 
     /// Opens the detail of a workout, in the plan or free.
@@ -735,13 +949,13 @@ public final class TrainingModel {
     }
 
     public func copy(from source: PlanSource) async {
-        await changePlan { d in try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
+        _ = await once("copy from") { await changePlan { d in try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) } }
     }
 
     /// "Iniciar treino": o próximo (overview) ou o dia aberto. Havendo sessão em andamento, pergunta.
     @discardableResult
     public func start(replacing: Bool = false) async -> Bool {
-        guard let d = data, !busy else { return false }
+        guard let d = data else { return false }
         // Na visão geral começa o próximo; no dia, o dia aberto.
         let workout = tab == .overview ? d.next?.workout : selectedDay?.workout
         return await begin(workout, member: d.member, viewer: d.viewer, replacing: replacing)
@@ -752,9 +966,15 @@ public final class TrainingModel {
         return await begin(nil, member: d.member, viewer: d.viewer, replacing: false)
     }
 
+    @ObservationIgnored private var starting = false
+
     private func begin(_ workout: Workout?, member: HealthMember, viewer: Viewer, replacing: Bool) async -> Bool {
-        busy = true
-        defer { busy = false }
+        guard !starting else { return false }
+        starting = true
+        await takeTurn()
+        defer { starting = false; endTurn() }
+        // With the changes that were still being saved.
+        let workout = workout.map { w in data?.workouts.first { $0.id == w.id } ?? w }
         do {
             let s = try await useCases.start(workout: workout, member: member, viewer: viewer, freeName: flow.freeWorkoutName, replacing: replacing)
             sheet = nil
@@ -768,6 +988,8 @@ public final class TrainingModel {
             return false
         } catch {
             actionError = asWorkoutsError(error)
+            sheet = nil
+            flow.flash = .failed
             return false
         }
     }
@@ -919,6 +1141,28 @@ public final class LibraryModel {
         await refresh()
     }
 
+    /// Chosen on its own page (a new copy, for example).
+    public func pick(_ e: Exercise) {
+        known[e.id] = e
+        if !selected.contains(e.id) { selected.append(e.id) }
+    }
+
+    /// Changed on its own page: the chosen ones on top of the list do not come from the search.
+    public func changed(_ e: Exercise) {
+        if known[e.id] != nil { known[e.id] = e }
+        results = results.map { $0.id == e.id ? e : $0 }
+        sent = nil
+    }
+
+    /// Deleted on its own page: it leaves the chosen ones and the list. The key of a creation without an answer goes too,
+    /// since the service would answer it with an exercise that is gone.
+    public func forget(_ id: String) {
+        selected.removeAll { $0 == id }
+        known[id] = nil
+        results.removeAll { $0.id == id }
+        sent = nil
+    }
+
     /// "Limpar": takes every filter off and keeps the sheet open.
     public func clearFilters() async {
         regions = []; equipment = []
@@ -934,25 +1178,45 @@ public final class LibraryModel {
         }
     }
 
+    /// The workout as it was when adding exercises to it had no answer, and which ones: the service may have taken them (DIV-2155).
+    private var unansweredAdding: (before: Workout, exercises: [String])?
+
     /// "Adicionar N ao Dia 3": entram no fim do dia, com os padrões de série do dono do treino.
     public func addSelected(to training: TrainingModel) async -> Bool {
-        guard case .addToDay(let position) = purpose, let d = training.data,
-              let w = d.day(at: position)?.workout else { return false }
+        guard case .addToDay(let position) = purpose, !savingWorkout,
+              let id = training.data?.day(at: position)?.workout?.id else { return false }
+        savingWorkout = true
+        defer { savingWorkout = false }
         let picked = await selectedExercises
-        var updated = w
         let ids = useCases.ids
+        var before: Workout?
         do {
-            // Os padrões são do dono do treino; sem conseguir lê-los, nada entra com outro valor (RN-SAU-TREINO-019).
-            let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
-            updated.items = WorkoutRules.append(picked, to: w.items, defaults: defaults) { _ in ids.uuid() }
-            try await useCases.updateWorkout(updated, member: d.member, viewer: d.viewer)
+            try await training.change(id) { w, d in
+                before = w
+                if let sent = unansweredAdding, sent.before.id == w.id, sent.exercises == picked.map(\.id),
+                   w.items.map(\.exercise.id) == sent.before.items.map(\.exercise.id) + sent.exercises { return nil }
+                // Os padrões são do dono do treino; sem conseguir lê-los, nada entra com outro valor (RN-SAU-TREINO-019).
+                let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
+                var updated = w
+                updated.items = WorkoutRules.append(picked, to: w.items, defaults: defaults) { _ in ids.uuid() }
+                return updated
+            }
+            unansweredAdding = nil
             selected = []
-            // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
-            training.remember(updated)
-            await training.refresh()
             return true
-        } catch { actionError = asWorkoutsError(error); return false }
+        } catch {
+            let e = asWorkoutsError(error)
+            unansweredAdding = e.kind == .network ? before.map { ($0, picked.map(\.id)) } : nil
+            actionError = e
+            return false
+        }
     }
+
+    private struct NewWorkoutContent: Equatable {
+        let name: String, memberId: String, exercises: [Exercise], defaults: TrainingDefaults, placement: PlanPlacement?, newPlan: String?
+    }
+    /// The new workout sent without an answer yet: its key and its items, whose ids are part of what is sent.
+    private var sentWorkout: (content: NewWorkoutContent, id: String, items: [WorkoutItem], planMayExist: Bool)?
 
     /// "Adicionar N" de Novo treino: os escolhidos viram o treino do membro, com o nome e o lugar escolhidos antes
     /// (RF-SAU-TREINO-003, DIV-211). O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
@@ -967,8 +1231,22 @@ public final class LibraryModel {
         do {
             let place = dropsPlace ? nil : draft.placement
             let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
-            let w = try await useCases.createWorkout(name: draft.name, items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() },
-                                                     for: d.member, viewer: d.viewer, placement: place, newPlan: draft.newPlan)
+            // Tried again after a lost answer, the same workout goes with the same key. Changed, it is another command: the
+            // service refuses a key that comes back with other content (DIV-2155).
+            let content = NewWorkoutContent(name: draft.name, memberId: d.member.id, exercises: picked, defaults: defaults, placement: place, newPlan: draft.newPlan)
+            let sending = if let sentWorkout, sentWorkout.content == content { sentWorkout } else {
+                (content: content, id: ids.uuid(), items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() },
+                 planMayExist: false)
+            }
+            sentWorkout = sending
+            let w = try await useCases.createWorkout(id: sending.id, name: draft.name, items: sending.items, for: d.member, viewer: d.viewer,
+                                                     placement: place, newPlan: draft.newPlan, planMayExist: sending.planMayExist) {
+                switch $0 {
+                case .undone: sentWorkout = nil
+                case .unanswered: sentWorkout?.planMayExist = true
+                }
+            }
+            sentWorkout = nil
             selected = []
             let inPlan = place != nil || draft.newPlan != nil
             await training.settle { o in inPlan ? o.days.contains { $0.workout?.id == w.id } : o.workouts.contains { $0.id == w.id } }
@@ -983,24 +1261,13 @@ public final class LibraryModel {
         }
     }
 
-    /// The family exercise being created (RF-SAU-EXERCICIO-003): up to 3 main muscles. Nothing comes chosen, as on the web:
-    /// what the prototype shows filled in is its example.
-    struct Draft {
-        var name = ""
-        var primary: [MuscleGroup] = []
-        var equipment: Equipment = .other
-        var log: LogChoice?
-        /// "Mais…" was tapped: every muscle instead of the first four.
-        var allMuscles = false
-        /// "Salvar" was tapped with something missing: the fields say what (C02).
-        var checked = false
-
-        var nameError: String? { checked && !(1...ExerciseRules.nameMax).contains(trimmed.count) ? T.exercisesNameInvalid : nil }
-        var logError: String? { checked && log == nil ? T.exercisesLogTypeRequired : nil }
-        private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    /// The family exercise being created (RF-SAU-EXERCICIO-003).
+    var draft = ExerciseDraft()
+    private struct NewExercise: Equatable {
+        let name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool?
     }
-
-    var draft = Draft()
+    /// What was sent without an answer yet, and its key.
+    private var sent: (content: NewExercise, id: String)?
     private var saving = false
     enum SaveResult: Equatable { case saved, incomplete, busy, failed }
 
@@ -1019,11 +1286,19 @@ public final class LibraryModel {
     public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()
-            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
+            // Tried again after a lost answer, the same exercise goes with the same key. Changed, it is another command: the
+            // service refuses a key that comes back with other content.
+            let content = NewExercise(name: name, primary: primary, equipment: equipment, logType: logType, stopwatch: stopwatch)
+            let id = sent?.content == content ? sent!.id : useCases.newId()
+            sent = (content, id)
+            let e = try await useCases.createCustomExercise(id: id, name: name, primary: primary, equipment: equipment, logType: logType,
                                                                stopwatch: stopwatch, createdBy: viewer.memberId)
+            sent = nil
             known[e.id] = e
             selected.append(e.id)
             creating = false
+            // The new one is already chosen: the search it came from is over (DIV-2330).
+            query = ""
             await refresh()
             return e
         } catch { actionError = asWorkoutsError(error); return nil }
@@ -1076,7 +1351,7 @@ public final class PlansModel {
     public func archive(_ p: PlanSummary) async {
         guard let memberId else { return }
         let before = training.data?.plan
-        guard await command({ try await useCases.gateway.archivePlan(id: p.id) }) else { return }
+        guard await command({ try await useCases.archivePlan(id: p.id) }) else { return }
         await training.planChanged(from: before, member: memberId)
         training.flow.flash = .archived(plan: p.name)
         training.flow.pop()
@@ -1092,7 +1367,7 @@ public final class PlansModel {
     }
 
     public func delete(_ p: PlanSummary) async {
-        guard await command({ try await useCases.gateway.deletePlan(id: p.id) }) else { return }
+        guard await command({ try await useCases.deletePlan(id: p.id) }) else { return }
         // It is gone now, even while the reading side still lists it (DIV-219).
         if let s = state.value { state = .ready(PlanShelf(active: s.active, saved: s.saved.filter { $0.id != p.id }, free: s.free)) }
     }
@@ -1108,12 +1383,23 @@ public final class PlansModel {
 public final class ExerciseModel {
     public enum Metric: Equatable, Sendable, CaseIterable { case oneRepMax, heaviest, volume }
     public struct Content: Equatable, Sendable {
-        public let exercise: Exercise
+        public fileprivate(set) var exercise: Exercise
         public let history: [ExerciseHistoryEntry]
-        public let records: [PersonalRecord]
+        public fileprivate(set) var records: [PersonalRecord]
         public let viewer: Viewer
+        /// Whose history it is.
+        public let member: HealthMember?
+        /// The card "Vídeo da família" (RF-SAU-EXERCICIO-007); nil leaves it out.
+        public var video: FamilyVideo?
     }
     public private(set) var state: Load<Content> = .loading
+    private var members: [HealthMember] = []
+    /// The sheet "Vídeo de execução"; its errors go away when the link changes.
+    public private(set) var editingVideo = false
+    public var videoLink = "" { didSet { if videoLink != oldValue { videoInvalid = false; videoFailed = false } } }
+    public private(set) var videoInvalid = false
+    public private(set) var videoFailed = false
+    public private(set) var videoBusy = false
     public var metric: Metric = .oneRepMax
     public let exerciseId: String
     public let useCases: WorkoutsUseCases
@@ -1125,13 +1411,61 @@ public final class ExerciseModel {
 
     public func refresh() async {
         do {
-            let e = try await useCases.exercise(exerciseId)
+            var e = try await useCases.exercise(exerciseId)
             let viewer = try await useCases.gateway.viewer()
-            let member = try await useCases.gateway.members().first { $0.id == (flow.memberId ?? viewer.memberId) }
+            // A video that could not be read leaves its card out; the rest of the detail stays.
+            async let reading = readFamilySide()
+            members = try await useCases.gateway.members()
+            let member = members.first { $0.id == (flow.memberId ?? viewer.memberId) }
             var history: [ExerciseHistoryEntry] = []
             if let member { history = try await useCases.history(of: member, exerciseId: exerciseId, viewer: viewer) }
-            state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer))
-        } catch { state = .failed(asWorkoutsError(error)) }
+            let side = await reading
+            // The library does not say who created it, and a dependent only changes what they created (RN-SAU-EXERCICIO-003).
+            e.createdBy = side?.createdBy ?? e.createdBy
+            state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer,
+                                   member: member, video: side.flatMap { FamilyVideo($0.video, members: members, viewer: viewer) }))
+        } catch {
+            // What was already read of this same person stays on the screen; otherwise it says that it could not load.
+            if let shown = state.value, shown.member?.id == (flow.memberId ?? shown.viewer.memberId) { return }
+            state = .failed(asWorkoutsError(error))
+        }
+    }
+
+    /// "Tentar de novo": the skeleton again, then the reading.
+    public func retry() async {
+        state = .loading
+        await refresh()
+    }
+
+    private func readFamilySide() async -> ExerciseFamilySide? { try? await useCases.gateway.familySide(exerciseId: exerciseId) }
+
+    public func editVideo() {
+        guard state.value?.video?.canChange == true, !videoBusy else { return }
+        videoLink = ""; videoInvalid = false; videoFailed = false
+        editingVideo = true
+    }
+
+    public func closeVideo() { editingVideo = false }
+
+    /// "Salvar": a link that is not of YouTube stays in the field with the error, and nothing is sent (C03).
+    public func saveVideo() async {
+        guard editingVideo else { return }
+        guard VideoLink.normalize(videoLink) != nil else { videoInvalid = true; return }
+        if await changeVideo(videoLink) { editingVideo = false } else { videoFailed = true }
+    }
+
+    /// false when it failed; with no sheet open, the screen says it in a snackbar.
+    public func removeVideo() async -> Bool { await changeVideo(nil) }
+
+    private func changeVideo(_ link: String?) async -> Bool {
+        guard case .ready(var c) = state, !videoBusy else { return true }
+        videoBusy = true
+        defer { videoBusy = false }
+        do {
+            c.video = FamilyVideo(try await useCases.setVideo(exerciseId: exerciseId, link: link, viewer: c.viewer), members: members, viewer: c.viewer)
+            state = .ready(c)
+            return true
+        } catch { return false }
     }
 
     /// Pontos do gráfico, da sessão mais antiga para a mais recente.
@@ -1145,9 +1479,105 @@ public final class ExerciseModel {
         }
     }
 
-    public func duplicate() async -> Exercise? {
-        guard let c = state.value else { return nil }
-        return try? await useCases.duplicateAsFamily(c.exercise, language: flow.language, createdBy: c.viewer.memberId)
+    // MARK: Family exercise (RF-SAU-EXERCICIO-004)
+
+    public enum FormKind: Equatable, Sendable { case edit, duplicate }
+    /// The form is open, to change the family exercise or to copy this one.
+    public private(set) var form: FormKind?
+    var draft = ExerciseDraft()
+    /// Workouts that lose the exercise: the confirmation is open.
+    public var deleting: Int?
+    public private(set) var busy = false
+    private var deleted = false
+    /// The copy that was asked for and has no answer yet, and its key.
+    private var sent: (content: Exercise, id: String)?
+
+    public enum SaveResult: Equatable, Sendable {
+        case edited(Exercise), copied(Exercise), incomplete, failed
+        /// Already saving, or the person left the form before the answer.
+        case ignored
+    }
+
+    public var canEdit: Bool { state.value.map { ExerciseRules.canEdit($0.exercise, viewer: $0.viewer) } ?? false }
+    public var canDelete: Bool { state.value.map { ExerciseRules.canDelete($0.exercise, viewer: $0.viewer) } ?? false }
+
+    public func open(_ kind: FormKind) {
+        guard let c = state.value, kind == .duplicate || canEdit else { return }
+        draft = ExerciseDraft(c.exercise, language: flow.language)
+        form = kind
+    }
+
+    public func closeForm() { form = nil }
+
+    /// "Salvar": with something missing the fields say so, and a failure keeps the form open with what was typed.
+    public func save() async -> SaveResult {
+        guard let c = state.value, let kind = form, !busy else { return .ignored }
+        guard let changed = draft.applied(to: c.exercise) else { return .incomplete }
+        busy = true
+        defer { busy = false }
+        do {
+            switch kind {
+            case .edit:
+                try await useCases.updateCustomExercise(changed, viewer: c.viewer)
+                if var now = state.value {
+                    now.exercise = changed
+                    now.records = Records.personalRecords(now.history, equipment: changed.equipment)
+                    state = .ready(now)
+                }
+                form = nil
+                return .edited(changed)
+            case .duplicate:
+                // Asked again after a lost answer, the same copy goes with the same key. Changed, it is another command, and
+                // once made, asking again is another copy (DIV-2119).
+                let id = sent?.content == changed ? sent!.id : useCases.newId()
+                sent = (changed, id)
+                let copy = try await useCases.duplicateAsFamily(changed, id: id, language: flow.language, createdBy: c.viewer.memberId)
+                sent = nil
+                guard form == kind else { return .ignored }
+                form = nil
+                return .copied(copy)
+            }
+        } catch { return .failed }
+    }
+
+    /// Counts the workouts and opens the confirmation. Without the count it stays closed and answers false: "em nenhum
+    /// treino" would be a guess (DIV-2018).
+    public func askDelete() async -> Bool {
+        guard let c = state.value, canDelete, !busy else { return true }
+        busy = true
+        defer { busy = false }
+        guard let count = try? await useCases.deletionImpact(c.exercise) else { return false }
+        deleting = count
+        return true
+    }
+
+    public enum DeleteResult: Equatable, Sendable {
+        case deleted, failed
+        /// Some workout has nothing but this exercise: nothing was deleted (C04).
+        case onlyExercise
+        /// A second tap: the first one is on its way or already took it out.
+        case ignored
+    }
+
+    public func delete() async -> DeleteResult {
+        guard let c = state.value, !busy, !deleted else { return .ignored }
+        busy = true
+        defer { busy = false }
+        deleting = nil
+        do { try await useCases.deleteCustomExercise(c.exercise, viewer: c.viewer) } catch {
+            return (error as? WorkoutsError)?.code == WorkoutsError.onlyExerciseOfWorkout ? .onlyExercise : .failed
+        }
+        deleted = true
+        return .deleted
+    }
+
+    /// What the page says when the deletion did not happen.
+    func notice(_ result: DeleteResult) -> String? {
+        switch result {
+        case .deleted, .ignored: nil
+        case .failed: T.commonNetwork
+        case .onlyExercise: T.exercisesDeleteOnlyExercise(state.value?.exercise.name(Fmt.language) ?? "")
+        }
     }
 }
 

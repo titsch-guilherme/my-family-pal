@@ -52,6 +52,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.font.FontWeight
@@ -255,6 +256,19 @@ fun MfpEntryNote(text: String, modifier: Modifier = Modifier) {
             .padding(horizontal = 17.5.dp, vertical = 15.5.dp), // 1.5 border + padding 14/16
         style = TextStyle(fontFamily = MaterialTheme.typography.bodyMedium.fontFamily, fontSize = 14.sp, lineHeight = 21.sp, lineHeightStyle = com.myfamilypal.core.designsystem.theme.CssLineHeight),
         color = c.textSecondary,
+    )
+}
+
+/** Link on its own line (mfp-link): the body text, in underlined `text-link`. */
+@Composable
+fun MfpLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Text(
+        buildAnnotatedString {
+            withLink(LinkAnnotation.Clickable(text, TextLinkStyles(SpanStyle(color = c.textLink, textDecoration = TextDecoration.Underline))) { onClick() }) { append(text) }
+        },
+        modifier,
+        style = MaterialTheme.typography.bodyLarge,
     )
 }
 
