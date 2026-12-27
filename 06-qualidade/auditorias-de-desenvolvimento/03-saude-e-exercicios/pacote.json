@@ -694,7 +694,7 @@
     "TEXTO:workouts.newWorkoutDayHelp": "d322e69c95d11b85",
     "TEXTO:workouts.newWorkoutNoPlan": "a1eb114dfb9595bb",
     "TEXTO:workouts.newWorkoutPlanFull": "893a23e75c67bd1a",
-    "TEXTO:workouts.saveFailed": "411361a4d6013ce6",
+    "TEXTO:workouts.saveFailed": "da07d358a6832290",
     "TEXTO:workouts.useExistingWorkout": "375450875e453b6f",
     "TEXTO:workouts.workoutPlanActions": "0cb38aae00cae99f",
     "TEXTO:workouts.workoutPlanCopied": "ff341ac65c1091b5",
@@ -7694,6 +7694,15 @@
       "sha": "14ee9866f7",
       "de": "e834b800df2250e7",
       "para": "5ae122aa6a364ae8"
+    },
+    {
+      "item": "TEXTO:workouts.saveFailed",
+      "classe": "mecanica",
+      "ref": "DIV-2180",
+      "em": "2026-12-27T01:34:57",
+      "sha": "17557e7707",
+      "de": "411361a4d6013ce6",
+      "para": "da07d358a6832290"
     }
   ]
 }

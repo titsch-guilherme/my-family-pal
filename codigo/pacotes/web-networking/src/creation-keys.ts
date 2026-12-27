@@ -7,8 +7,11 @@ import { newIdempotencyKey } from './ids.ts';
  * known key with another body). In memory only.
  */
 export interface CreationKeys<Creation extends string> {
-  /** Sends a creation with the key of the same one that got no answer, or a new key. */
-  creating<T>(name: Creation, body: object, send: (key: string) => Promise<T>): Promise<T>;
+  /**
+   * Sends a creation with the key of the same one that got no answer, or a new key. `shown`: what the person was looking
+   * at, for a command that goes by position: with the list already updated, the same position is another item.
+   */
+  creating<T>(name: Creation, body: object, send: (key: string) => Promise<T>, shown?: unknown): Promise<T>;
   /** A command was answered: the creations it may have changed get a new key. */
   answered(name: string): void;
 }
@@ -26,8 +29,8 @@ export function createCreationKeys<Creation extends string>(
     for (const [id, creation] of unanswered) if (undoneBy[creation.name].includes(name)) unanswered.delete(id);
   };
   return {
-    async creating(name, body, send) {
-      const id = `${name} ${JSON.stringify(body)}`;
+    async creating(name, body, send, shown) {
+      const id = `${name} ${JSON.stringify([body, shown])}`;
       const creation = unanswered.get(id) ?? { name, key: newKey() };
       // Kept before sending, for whoever leaves the screen meanwhile and tries again.
       unanswered.set(id, creation);

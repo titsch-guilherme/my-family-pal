@@ -25143,7 +25143,8 @@
       "pt-BR": "Não foi possível salvar. Tente de novo.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:goals"
       ],
       "nota": "Editor do treino, quando o serviço não responde (RF-SAU-TREINO-003 e -010)."
     },

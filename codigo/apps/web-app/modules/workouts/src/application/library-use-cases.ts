@@ -89,7 +89,7 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
 
     /* the family's plans (RF-SAU-TREINO-017, -018) */
     plans: (memberId: string, call?: Call) => library.listWorkoutPlans(memberId, call),
-    removeFromPlan: (planId: string, at: { readonly position: number } | { readonly weekday: Weekday }) => library.removeWorkoutFromPlan(planId, at),
+    removeFromPlan: (planId: string, at: { readonly position: number } | { readonly weekday: Weekday }, shown?: ReadonlyArray<unknown>) => library.removeWorkoutFromPlan(planId, at, shown),
     archivePlan: (planId: string) => library.archiveWorkoutPlan(planId),
     choosePlan: (memberId: string, planId: string) => library.chooseWorkoutPlan(memberId, planId),
     deletePlan: (planId: string) => library.deleteWorkoutPlan(planId),

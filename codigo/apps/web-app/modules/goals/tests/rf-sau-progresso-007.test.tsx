@@ -37,7 +37,7 @@ describe('RF-SAU-PROGRESSO-007 Registrar uma avaliação corporal', () => {
     await click('Salvar avaliação');
     await click('Salvar como avaliação livre');
     await confirm();
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Salvar' }));
     await waitFor(() => expect(sent).toHaveLength(2));
     expect(sent[1]!.assessmentId).toBe(sent[0]!.assessmentId);

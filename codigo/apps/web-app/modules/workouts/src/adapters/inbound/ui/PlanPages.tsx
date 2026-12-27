@@ -19,7 +19,7 @@ import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, mov
 import { MAX_CYCLE_DAYS, firstPlan, placementOf, placementParam } from '../../../domain/new-workout.ts';
 import { doneExerciseCount, type SessionProgress } from '../../../domain/session.ts';
 import { TEAM_AUTHOR, type ExerciseSummary, type Household, type Member, type Plan, type PlanDay, type Weekday, type Workout, type WorkoutExercise } from '../../../domain/workouts.ts';
-import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar, problemCode } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
 import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetSheet, SwapSheet } from './plan-sheets.tsx';
 import { useLoadUnit } from './load-unit.ts';
@@ -50,7 +50,6 @@ type Overlay =
 const countText = (n: number, one: (n: number) => string, many: (n: number) => string) => (n === 1 ? one(n) : many(n));
 const exercisesText = (n: number) => countText(n, t.workouts.countExercisesOne, t.workouts.countExercises);
 /** The error code of a refused command (`problem.code`). */
-const problemCode = (e: unknown): string | undefined => (e as { problem?: { code?: string } } | null)?.problem?.code;
 /** The place chosen in the plan is no longer there (RN-SAU-TREINO-017). */
 const PLACE_REFUSED: ReadonlySet<string> = new Set(['plan-placement-invalid', 'plan-cycle-full']);
 const timeOf = (iso: string) => new Intl.DateTimeFormat(uiLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
@@ -281,6 +280,8 @@ export function PlanPage() {
   // Where the workout on screen is in the active plan, to take it out (RF-SAU-TREINO-017).
   const cycleAt = workout && plan?.cycle ? (position !== null && plan.cycle[position]?.workoutId === workout.workoutId ? position : plan.cycle.findIndex((d) => d.workoutId === workout.workoutId)) : -1;
   const inPlanAt: { readonly position: number } | { readonly weekday: Weekday } | null = plan?.model === 'cycle' ? (cycleAt >= 0 ? { position: cycleAt } : null) : weekday ? { weekday } : null;
+  /** The confirmation closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const takeOutOfPlan = async () => {
     if (!plan || !workout || !inPlanAt) return;
     close();
@@ -290,7 +291,7 @@ export function PlanPage() {
       const taken = await inOrder(async () => {
         // The day goes by its position: after an order that was not saved, it would be another one.
         if (refused.current !== before) return false;
-        await takeOut.mutateAsync([plan.planId, inPlanAt]);
+        await takeOut.mutateAsync([plan.planId, inPlanAt, plan.cycle ?? plan.days ?? []]);
         return true;
       });
       if (!taken) return;
@@ -299,7 +300,7 @@ export function PlanPage() {
     } catch (e) {
       // The plan keeps at least one workout: the way to stop following it is to archive it (RF-SAU-TREINO-017 C03).
       if (problemCode(e) === 'plan-needs-a-workout') return setOverlay({ kind: 'needsWorkout' });
-      throw e;
+      return notSaved();
     } finally {
       setTakingOut(false);
     }
@@ -324,7 +325,11 @@ export function PlanPage() {
   const archivePlan = async () => {
     if (!plan) return;
     close();
-    await inOrder(() => archive.mutateAsync([plan.planId]));
+    try {
+      await inOrder(() => archive.mutateAsync([plan.planId]));
+    } catch {
+      return notSaved();
+    }
     snackbar({ text: t.workouts.archived(plan.name) });
     if (onScreen.current) setParams(keep);
   };
@@ -678,7 +683,7 @@ export function PlanPage() {
               <button
                 type="button"
                 className={listItemClass(false, 'mfp-list-item--interactive')}
-                onClick={() => (plan.model === 'cycle' ? setOverlay({ kind: 'weekly' }) : (close(), void savePlan({ name: plan.name, model: 'cycle', cycle: weekOf(plan.days).map((d) => ({ workoutId: d.workoutId })) })))}
+                onClick={() => (plan.model === 'cycle' ? setOverlay({ kind: 'weekly' }) : (close(), void savePlan({ name: plan.name, model: 'cycle', cycle: weekOf(plan.days).map((d) => ({ workoutId: d.workoutId })) }).catch(notSaved)))}
               >
                 <ListItemContent leading={<ListItemIcon><PlanIcon /></ListItemIcon>} title={plan.model === 'cycle' ? t.workouts.planByWeekday : t.workouts.workoutPlanByStructure} />
               </button>
@@ -759,6 +764,8 @@ export function PlanPage() {
                   await inOrder(() => remove.mutateAsync([workoutId]));
                   // It leaves the plan as well, also from an order still on screen.
                   setCycleDraft((shown) => (shown ? { ...shown, cycle: shown.cycle.filter((day) => day.workoutId !== workoutId) } : shown));
+                } catch {
+                  return notSaved();
                 } finally {
                   setTakingOut(false);
                 }
@@ -882,7 +889,7 @@ export function PlanPage() {
               if (data.summaries.length === 0) return setOverlay({ kind: 'newWorkout', newPlan: { name, model } });
               if (model === 'weekly') return setOverlay({ kind: 'weekly', newPlan: name });
               close();
-              await savePlan({ name, model, cycle: data.summaries.slice(0, MAX_CYCLE_DAYS).map((s) => ({ workoutId: s.workoutId })) });
+              await savePlan({ name, model, cycle: data.summaries.slice(0, MAX_CYCLE_DAYS).map((s) => ({ workoutId: s.workoutId })) }).catch(notSaved);
             }}
           />
           <CopyFromFamilySheet open={overlay?.kind === 'copyFrom'} household={hh} member={member} onClose={close} />
@@ -893,7 +900,7 @@ export function PlanPage() {
             onClose={close}
             onSave={async (days) => {
               close();
-              await savePlan({ name: (overlay?.kind === 'weekly' ? overlay.newPlan : undefined) ?? plan?.name ?? t.workouts.activeWorkoutPlan, model: 'weekly', days });
+              await savePlan({ name: (overlay?.kind === 'weekly' ? overlay.newPlan : undefined) ?? plan?.name ?? t.workouts.activeWorkoutPlan, model: 'weekly', days }).catch(notSaved);
             }}
           />
           <Sheet open={overlay?.kind === 'addToPlan'} title={t.workouts.addWorkout} onClose={close} closeLabel={t.common.close}>
@@ -1302,6 +1309,7 @@ export function WorkoutEditPage() {
   const [errors, setErrors] = useState<{ name?: boolean; exercises?: boolean }>({});
   const create = useCommand(uc.createWorkout);
   const createPlan = useCommand(uc.setPlan);
+  const snackbar = useSnackbar();
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const save = useCommand(uc.saveExercises);
@@ -1523,7 +1531,11 @@ export function WorkoutEditPage() {
               onClick={async () => {
                 if (!workoutId) return;
                 close();
-                await remove.mutateAsync([workoutId]);
+                try {
+                  await remove.mutateAsync([workoutId]);
+                } catch {
+                  return snackbar({ text: t.workouts.saveFailed, tone: 'error' });
+                }
                 if (onScreen.current) navigate(withParams(ROOT, keep));
               }}
             >

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // RF-SAU-TREINO-017 — Tirar um treino do plano de treino.
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GUILHERME, MARINA, NOW } from '../src/adapters/outbound/fake-household.ts';
 import { recordFakeSession } from '../src/adapters/outbound/fake-library-gateway.ts';
 import { button, renderWorkouts } from './harness.tsx';
@@ -51,11 +51,15 @@ describe('RF-SAU-TREINO-017', () => {
 
   it('[RF-SAU-TREINO-017] C02 Tirar do plano semanal', async () => {
     const fake = await renderWorkouts(`/workouts?member=${MARINA}&workout=w-marina-b`, { protoStates: false });
+    const remove = vi.spyOn(fake.library, 'removeWorkoutFromPlan');
+    const week = structuredClone(fake.state.library.plans.find((p) => p.planId === 'p-marina')!.days);
     const d = await takeOut(/Tirar “B/ as unknown as string);
     expect(d.getByText('Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.')).toBeTruthy();
     fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
     await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-marina')!.days!.find((x) => x.weekday === 'wed')!.workoutId).toBeNull());
     expect(fake.state.library.workouts.has('w-marina-b')).toBe(true);
+    // The week on screen goes along: another workout put on that day later is another removal (DIV-2180).
+    expect(remove).toHaveBeenCalledWith('p-marina', { weekday: 'wed' }, week);
   });
 
   it('[RF-SAU-TREINO-017] C03 Último treino do ciclo', async () => {
@@ -144,5 +148,22 @@ describe('RF-SAU-TREINO-017', () => {
     // Puxar 1 is now Dia 1 and the last done; the next is still Pernas 1, the one after it.
     const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     await waitFor(() => expect(within(days.getByRole('link', { name: /Pernas 1/ })).getByText('Próximo')).toBeTruthy());
+  });
+
+  it('[RF-SAU-TREINO-017] C01 Tirar do plano: quando falha, avisa, e o dia continua (DIV-2180)', async () => {
+    await renderWorkouts('/workouts?day=3', { protoStates: false, edit: (f) => void Object.assign(f.library, { removeWorkoutFromPlan: () => Promise.reject(new Error('no answer')) }) });
+    const d = await takeOut('Tirar “Pernas 1” do plano?');
+    fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect(screen.queryByText('Pernas 1 saiu do plano e está em Treinos livres.')).toBeNull();
+  });
+
+  it('[RF-SAU-TREINO-017] C03 arquivar pelo plano: quando falha, avisa, e o plano continua (DIV-2180)', async () => {
+    const fake = await renderWorkouts('/workouts', { protoStates: false, edit: (f) => void Object.assign(f.library, { archiveWorkoutPlan: () => Promise.reject(new Error('no answer')) }) });
+    fireEvent.click(await button('Ações do plano de treino'));
+    fireEvent.click(await button(/^Arquivar/));
+    fireEvent.click(within(await screen.findByRole('dialog', { name: /^Arquivar/ })).getByRole('button', { name: 'Arquivar' }));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect(fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.active).toBe(true);
   });
 });
