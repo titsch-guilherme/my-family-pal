@@ -130,6 +130,27 @@ import ViewInspector
         #expect(!later.offered)
     }
 
+    @Test("[RF-SAU-EXECUCAO-017] C02 O plano relê até mostrar o que foi levado, com a leitura do serviço atrasada (DIV-2302)")
+    func planCatchesUp() async throws {
+        let w = await World()
+        let m = await open(w, savedSession(of: try await finished(w), workoutName: "Puxar 1", changes: SavedChanges(other: true)))
+        let training = TrainingModel(useCases: w.uc, flow: m.flow)
+        m.flow.memberId = World.g
+        await training.refresh()
+        m.updateWorkout = true
+        await m.take()
+        #expect(m.notice == .updated)
+        // O serviço já mudou o treino, e a próxima leitura ainda traz o antigo.
+        await w.gateway.lagReads(1)
+        var changed = await w.workout("w-pull1")
+        changed.items.removeLast()
+        _ = try await w.gateway.saveWorkout(changed)
+        await training.refresh()
+        let shown = { training.data?.workouts.first { $0.id == "w-pull1" }?.items.count }
+        await until { shown() == changed.items.count }
+        #expect(shown() == changed.items.count)
+    }
+
     @Test("[RF-SAU-EXECUCAO-017] C07 Treino livre: o pedido repetido leva a mesma chave")
     func freeWorkout() async throws {
         let w = await World()

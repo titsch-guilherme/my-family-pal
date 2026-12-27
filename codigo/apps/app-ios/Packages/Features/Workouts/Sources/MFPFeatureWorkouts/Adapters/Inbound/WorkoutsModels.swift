@@ -161,6 +161,9 @@ public final class WorkoutsFlow {
     public var sessionWorkout: Workout?
     /// What the session just saved took to its workout, for the plan to show before the reading side does (DIV-2301).
     var taken: (session: WorkoutSession, options: SaveOptions, workout: Workout?)?
+    /// When the service last changed the list of workouts in a way this device cannot work out: a workout created from a free
+    /// session, or one changed from the summary of a saved session. The plan reads again for a while (DIV-2302).
+    var changedByService: Date?
     /// O treino mostrado sem começar (RF-SAU-EXECUCAO-001 C05). Enquanto existe, a execução mostra ele, e não a sessão em
     /// andamento, e nada é guardado.
     public var preview: WorkoutPreview?
@@ -333,8 +336,11 @@ public final class TrainingModel {
                 behind = true
             } else { writtenPlan = nil }
         }
-        return (d, behind)
+        return (d, behind || rereads)
     }
+
+    /// The reads in 1, 2 and 4 s of `catchUp` fit in this window.
+    private var rereads: Bool { flow.changedByService.map { useCases.now.timeIntervalSince($0) < 8 } ?? false }
 
     private func catchUp() {
         guard !catchingUp else { return }
@@ -342,7 +348,7 @@ public final class TrainingModel {
         Task { [weak self] in
             for wait in [1_000, 2_000, 4_000] {
                 try? await Task.sleep(for: .milliseconds(wait))
-                guard let self, !self.written.isEmpty || self.writtenPlan != nil else { break }
+                guard let self, !self.written.isEmpty || self.writtenPlan != nil || self.rereads else { break }
                 await self.refresh(catchingUp: true)
             }
             self?.catchingUp = false
@@ -1881,6 +1887,7 @@ public final class SummaryModel {
                 return false
             }
             if options.updateWorkout || options.useTodayLoads { flow.taken = (closing, options, flow.sessionWorkout) }
+            if options.newWorkoutName != nil { flow.changedByService = useCases.now }
             // Salvo: a tela fecha já; o próximo treino do aviso vem depois, se a rede deixar.
             flow.session = nil
             flow.sessionWorkout = nil

@@ -212,6 +212,10 @@ import Testing
         return (w, training, SummaryModel(useCases: w.uc, flow: f))
     }
 
+    private func until(_ done: () -> Bool) async {
+        for _ in 0..<400 where !done() { try? await Task.sleep(for: .milliseconds(5)) }
+    }
+
     private func shown(_ m: TrainingModel, _ id: String) throws -> Workout { try #require(m.data?.workouts.first { $0.id == id }) }
 
     @Test("[RF-SAU-EXECUCAO-008] C02 A troca levada para o treino aparece no plano ao voltar do resumo")
@@ -273,6 +277,26 @@ import Testing
         #expect(await summary.save())
         await training.refresh()
         #expect(try shown(training, "w-pull1").items == before)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] O treino livre salvo como treino novo entra na lista sem sair da tela (DIV-2302)")
+    func newWorkoutShows() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        let training = TrainingModel(useCases: w.uc, flow: f)
+        await training.refresh()
+        var s = try await w.start(nil)
+        SessionRules.addExercise(&s, try #require(BaseExerciseCatalog.all.first { $0.names.pt == "Prancha" }), id: "x1", history: nil)
+        SessionRules.logCurrentSet(&s, value: LoggedSet(durationSeconds: 30), at: w.clock.now)
+        f.session = s
+        await w.gateway.lagReads(2)
+        let summary = SummaryModel(useCases: w.uc, flow: f)
+        summary.updateWorkout = true
+        summary.newWorkoutName = "Core rápido"
+        #expect(await summary.save())
+        await training.refresh()
+        await until { training.data?.workouts.contains { $0.name == "Core rápido" } == true }
+        #expect(training.data?.workouts.contains { $0.name == "Core rápido" } == true)
     }
 
     /// O serviço não tem id de item: cada leitura os nomeia de novo. Alcançada a leitura, o treino guardado sai do caminho.
