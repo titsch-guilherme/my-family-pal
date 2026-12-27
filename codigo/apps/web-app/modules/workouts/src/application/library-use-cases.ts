@@ -20,6 +20,9 @@ export interface PlanOverview {
 }
 
 export function createLibraryUseCases(library: LibraryGateway, household: HouseholdGateway) {
+  /** By workout, the exercises it would have after an "Adicionar ao treino" that got no answer. */
+  const adding = new Map<string, { readonly chosen: string; readonly after: string }>();
+  const idsOf = (list: ReadonlyArray<{ readonly exerciseId: string }>) => list.map((e) => e.exerciseId).join(' ');
   return {
     getHousehold: household.getHousehold,
     today: () => household.today(),
@@ -59,8 +62,16 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     // Or with what the owner of the workout chose as defaults (RF-SAU-TREINO-019).
     async addExercises(workoutId: string, chosen: ReadonlyArray<ExerciseSummary>) {
       const workout = await library.getWorkout(workoutId);
+      // The whole list goes again, so the key of the command does not help: ask the workout if the last try got there (DIV-2084).
+      const last = adding.get(workoutId);
+      if (last && last.chosen === idsOf(chosen) && last.after === idsOf(workout.exercises)) {
+        adding.delete(workoutId);
+        return;
+      }
       const defaults = await library.getTrainingDefaults(workout.memberId);
+      adding.set(workoutId, { chosen: idsOf(chosen), after: idsOf([...workout.exercises, ...chosen]) });
       await library.updateWorkout(workoutId, workoutInput(workout, [...workout.exercises, ...chosen.map((e) => newWorkoutExercise(e, defaults))]));
+      adding.delete(workoutId);
     },
     /** RF-SAU-TREINO-007 C04, C05: the workout done without the guided session. */
     logDone: (log: QuickLog) => library.logWorkoutSession(log),

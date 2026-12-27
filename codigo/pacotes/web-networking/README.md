@@ -23,6 +23,7 @@ Cliente HTTP dos frontends web. Porta `HttpClient` + adaptador `fetch` que injet
 | `query<TResult>(client, { service, major? = 1, name, params?, signal? })` | `GET /api/<service>/v<major>/queries/<name>?<params>` → `TResult` |
 | `HttpError` | `kind: 'http' \| 'network' \| 'timeout' \| 'aborted' \| 'invalid-response'`, `status?`, `problem?: ProblemDetails`, `correlationId`, `isClientError`, `isUnauthorized` |
 | `isHttpError`, `isProblemDetails` | type guards |
+| `createCreationKeys(undoneBy)` | `creating(name, body, send)` repete a chave da mesma criação que ficou sem resposta (DIV-2084); `answered(name)` a esquece depois de um comando que possa ter mudado o que ela fez |
 | `newIdempotencyKey()`, `createCorrelationId()`, `createTraceparent()`, `TRACEPARENT_PATTERN` | geradores (WebCrypto) |
 
 Cabeçalhos enviados em toda requisição: `Authorization: Bearer` (se houver sessão e `authenticated !== false`), `X-Correlation-Id` (UUID por requisição), `traceparent` (W3C, novo trace por requisição), `Accept: application/json, application/problem+json`. `Idempotency-Key` só em commands: **gere uma chave por tentativa de ação do usuário** (clique) e repasse-a nas retentativas da mesma ação; `command()` gera uma se não receber.

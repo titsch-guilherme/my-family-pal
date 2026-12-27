@@ -16,6 +16,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
 import auditoria_dev as ad  # noqa: E402
 import cobertura_e2e  # noqa: E402
+import jornadas_do_pr  # noqa: E402
 
 RF_A, RF_B = "RF-IDF-SOBRE-006", "RF-IDF-SOBRE-001"
 
@@ -332,6 +333,12 @@ class SuitesDoPrTest(unittest.TestCase):
         self.assertEqual(run("codigo/e2e-web/journeys/03-a/01-x.spec.mjs"), ["web sem resultado"])
         self.assertEqual(run("codigo/e2e-mobile/flows/03-a/01-x.yaml"), [])
 
+    def test_the_suite_of_the_journeys_against_dev_is_not_owed_whole(self):
+        """DEC-2020: the pull request owes only the journeys its changes pick; the complete run covers the rest."""
+        s = {"componente": "app-ios", "nome": "e2e", "pasta": self.E2E, "comando": 'sh scripts/rodar.sh ios 03-a "x"'}
+        self.assertEqual(ad.suites_do_pr({"03-a": {"suites": [s]}}, ["app-ios"], {"03-a"}, {f"{self.E2E}/flows/03-a/01-x.yaml"},
+                                         lambda m, x: (["03 e2e sem resultado"], True), lambda m: True), [])
+
     def test_a_module_without_journeys_does_not_owe_the_journey_suite(self):
         """DEC-662: the E2E that does not exist yet waits for the quality gate."""
         e = {("02-c", "maestro"): (["02 maestro sem resultado"], False)}
@@ -445,6 +452,48 @@ class SuiteStateTest(unittest.TestCase):
 
     def test_an_empty_result_of_a_command_that_ended_well_is_not_a_failure(self):
         self.assertEqual(self.state("", 0), (["suíte app-android/unit-jvm (03): resultado vazio (saída 0)"], False))
+
+
+class JourneysOfThePrTest(unittest.TestCase):
+    """DEC-2020: each journey the change picks needs a passing run that the pull request did not outdate."""
+
+    MOD, SCREEN = "03-a", "codigo/apps/app-android/feature/a"
+
+    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back"):
+        with tempfile.TemporaryDirectory() as raiz:
+            fluxo = Path(raiz, "codigo/e2e-mobile/flows/03-a/01-x.yaml")
+            sub = Path(raiz, "codigo/e2e-mobile/subflows/s.yaml")
+            for p, texto in ((fluxo, f'appId: x\nname: "[{RF_A}] 01 x"\ntags:\n  - and\n---\n- runFlow: ../../subflows/s.yaml\n'),
+                             (sub, f"appId: x\n---\n{passo}\n")):
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(texto, encoding="utf-8")
+            casos = [{"nome": nome, "status": status, "sha": "abc"}] if status else []
+            ferramentas = {"jornadas_do_pr": jornadas_do_pr, "cobertura_e2e": cobertura_e2e}
+            with mock.patch.object(ad, "R", raiz), mock.patch.object(ad, "_ferramenta", lambda n, _: ferramentas[n]), \
+                    mock.patch.object(ad, "_mudou_no_pr", lambda sha, base, pastas, fora=(): bool(set(pastas) & set(mudou))):
+                return ad.falta_das_jornadas("and", {(self.MOD, "01-x"): list(motivos)}, [{"rf": RF_A}], "base",
+                                             lambda mod: {"casos_de_jornada": {"app-android": casos}}, lambda mod, rf: ([self.SCREEN], []))
+
+    def test_a_passing_run_is_enough(self):
+        self.assertEqual(self.owed(), [])
+
+    def test_a_missing_or_failed_run_blocks_and_says_why_the_journey_was_picked(self):
+        self.assertEqual(self.owed(status=None), [f"jornada 03/01-x em Android: sem resultado — {RF_A}"])
+        self.assertIn("não passou", self.owed(status="falhou")[0])
+        self.assertIn("sem resultado", self.owed(nome="another journey")[0])
+
+    def test_what_the_pull_request_changes_after_the_run_outdates_it(self):
+        for f in ("codigo/e2e-mobile/flows/03-a/01-x.yaml", "codigo/e2e-mobile/subflows/s.yaml", self.SCREEN,
+                  "codigo/e2e-mobile/scripts/rodar.sh", "codigo/e2e-mobile/config.yaml"):
+            self.assertIn("depois da rodada", self.owed(mudou=[f])[0], f)
+
+    def test_the_invite_link_script_only_counts_for_a_journey_that_opens_a_link(self):
+        script = "codigo/e2e-mobile/scripts/link-do-convite.sh"
+        self.assertEqual(self.owed(mudou=[script]), [])
+        self.assertIn("depois da rodada", self.owed(mudou=[script], passo="- openLink: x")[0])
+
+    def test_the_screen_only_counts_when_an_rf_picked_the_journey(self):
+        self.assertEqual(self.owed(mudou=[self.SCREEN], motivos=["passa por `subflows/s.yaml`"]), [])
 
 
 class PartialRunTest(unittest.TestCase):
@@ -1081,6 +1130,27 @@ class TestesExecutarTest(unittest.TestCase):
                 with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
                     ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None))
                 self.assertEqual(resultado.exists(), existe)
+
+    def test_a_partial_run_that_is_interrupted_leaves_the_previous_result(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a", "02-b": "b"}), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+            resultado.parent.mkdir(parents=True)
+            antes = '<testsuites><testsuite><testcase name="a"/><testcase name="b"/></testsuite></testsuites>'
+            resultado.write_text(antes, encoding="utf-8")
+            Path(f"{resultado}.meta.json").write_text('{"sha": "old", "codigo_saida": 0}', encoding="utf-8")
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ".", "comando": """echo '<testsuite><testcase name="b"/></testsuite>' > "{saida}\""""}
+            pedido = SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas="02-b")
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                with mock.patch.object(ad.subprocess, "run", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+                    ad.cmd_testes(pedido)
+                self.assertEqual(resultado.read_text(encoding="utf-8"), antes)
+                ad.cmd_testes(pedido)
+            self.assertEqual({c["nome"] for c in ad.casos_junit(str(resultado))}, {"a", "b"})
+            meta = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))
+            self.assertEqual((meta["jornadas"]["a"]["sha"], meta["jornadas"]["b"]["sha"]), ("old", "new"))
 
 
 class PastaImagensTest(unittest.TestCase):

@@ -40,6 +40,8 @@ node scripts/check-black-box.mjs                    # só a verificação de cai
 
 **Quais jornadas rodar num PR (`DEC-2020`):** `jornadas_do_pr.py` lista as do que o PR muda, com o comando que as roda e guarda o resultado para a auditoria ([auditorias de desenvolvimento](../../06-qualidade/auditorias-de-desenvolvimento/README.md), passo 1). A escolha segue os `runFlow` e `runScript` de cada fluxo e o `when: platform:`; escreva o caminho do subflow por extenso, sem variável.
 
+**Rodada completa (`DEC-2021`):** `sh scripts/rodada-completa.sh and 02-alimentacao` (ou `ios`; sem o módulo, roda todos) traz a `main` numa worktree só dela, compila e instala o app `dev` e roda as jornadas. O responsável a dispara ao fechar cada módulo; não há agenda. Sem outro build ao mesmo tempo e com a tampa aberta. O resumo fica em `06-qualidade/auditorias-de-desenvolvimento/_local/rodada-completa-<plataforma>.md`, com cada jornada que falhou; quem a conserta está em [`ways-of-working`](../../08-governanca/ways-of-working.md) §3.
+
 **Trava de caixa preta (CI, job `caixa-preta` de `ci-e2e.yml`):** todo PR roda `check-black-box.mjs`. Fluxo novo é jornada real (entra por `subflows/entrar-conta-de-teste.yaml`) ou vira teste nativo com dados simulados no app; fluxo na variante Mock não entra. A lista `LEGACY` do verificador é a dívida dos fluxos mock que ainda existem, arquivo por arquivo: só diminui (o PR falha se ela crescer em relação à base, ou se listar arquivo que já saiu).
 
 O emulador e o simulador são divididos com outras threads no Mac: confira que estão livres antes de rodar.
