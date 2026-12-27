@@ -2120,7 +2120,7 @@ def suite_mock_mudou(sha: str, s: dict) -> bool | None:
     rfs = {rf for f in fluxos for nome in cob.nomes_da_jornada(f) for rf in re.findall(r"\[(RF-[A-Z0-9-]+)\]", nome)}
     area = modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma).union(*(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
     dela = {f"{JORNADAS_MOBILE}/config.yaml", *(os.path.relpath(a, Path(R).resolve()) for a in arqs)}
-    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat]))))) or mudou_desde(sha, SIMULADOS[plat])
+    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat])))), plat=plat) or mudou_desde(sha, SIMULADOS[plat])
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
@@ -2298,16 +2298,46 @@ def pontas_do_lote(sha: str) -> tuple[str, ...]:
 
 
 @functools.lru_cache(maxsize=None)
-def _app_mudou(sha: str, pastas: tuple, fora: tuple = ()) -> bool:
+def _igual_na_plataforma(ref: str, f: str, plat: str) -> bool:
+    """Se o roteiro `f` executa em `plat` o mesmo que em `ref`: só mudou comentário, ou o que é da outra plataforma.
+
+    Ficam de fora os blocos com `when: platform` da outra e a etiqueta dela. Arquivo novo, apagado ou que não é YAML do
+    Maestro conta como mudado.
+    """
+    if not (na_pasta(f, JORNADAS_MOBILE) and f.endswith(".yaml") and "/" in f[len(JORNADAS_MOBILE) + 1:] and os.path.isfile(os.path.join(R, f))):
+        return False
+    antes = git("show", f"{ref}:{f}")
+    if not antes:
+        return False
+    jp, outra = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), {"and": "ios", "ios": "and"}[plat]
+
+    def executa(texto: str) -> list[str]:
+        linhas = [l.rstrip() for l in jp.linhas_da_plataforma(texto, plat)]
+        corpo = next((i for i, l in enumerate(linhas) if l.startswith("---")), 0)
+        return [l for i, l in enumerate(linhas) if i >= corpo or not re.fullmatch(rf"\s*-\s*{outra}", l)]
+
+    return executa(antes) == executa(rr.ler(f))
+
+
+def jornadas_alteradas(alterados, base: str, plat: str) -> set[str]:
+    """Os arquivos de `codigo/e2e-mobile` que o PR muda no que a plataforma executa, relativos à pasta."""
+    return {os.path.relpath(f, JORNADAS_MOBILE) for f in alterados if na_pasta(f, JORNADAS_MOBILE) and not _igual_na_plataforma(base, f, plat)}
+
+
+@functools.lru_cache(maxsize=None)
+def _app_mudou(sha: str, pastas: tuple, fora: tuple = (), plat: str = "") -> bool:
     """Se o app ou o roteiro mudou nas `pastas` depois de `sha`, pelo PR ou pela `main`. SHA que o git não acha conta como mudado.
 
     Na rodada de um lote (DEC-2382), cada PR entra sem o código dos outros: só conta o arquivo que não está como em nenhuma
-    das `pontas_do_lote`.
+    das `pontas_do_lote`. Com `plat`, o roteiro que mudou só para a outra plataforma também não conta.
     """
     if not sha:
         return True
     onde = [*pastas, *(f":(exclude){p}" for p in fora)]
-    mudados = [_arquivos_mudados(p, onde) for p in pontas_do_lote(sha)]
+    mudados = []
+    for p in pontas_do_lote(sha):
+        fs = _arquivos_mudados(p, onde)
+        mudados.append(fs if fs is None or not plat else {f for f in fs if not _igual_na_plataforma(p, f, plat)})
     return None in mudados or any(codigo_do_app(f) for f in set.intersection(*mudados))
 
 
@@ -2375,7 +2405,7 @@ def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], resultad
         codigo = [(tuple(sorted({*dela, *area})), ()), *([comum] if vence_com_comum else [])]
         if not area and not any(rf.startswith("RF-APP-") for rf in rfs):
             codigo.append((app, ()))   # ninguém disse em que módulo ela mora (nem RF, nem seção): conta o app inteiro
-        if any(_app_mudou(c["sha"], *x) for c in casos for x in codigo):
+        if any(_app_mudou(c["sha"], *x, plat=plat) for c in casos for x in codigo):
             out.append(f"{rot}: a jornada ou o código da área dela mudou depois da rodada{porque}")
             return False
         return not vence_com_comum and any(_app_mudou(c["sha"], *comum) for c in casos)
@@ -2390,7 +2420,6 @@ def jornadas_do_portao(alterados: set[str], tocados: set[str], mapa: dict[str, s
     """Os bloqueios de `falta_das_jornadas` no Android e no iOS, para o PR da worktree."""
     jp, out = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), []
     matriz = jp.matriz_completa()
-    das_jornadas = {os.path.relpath(f, JORNADAS_MOBILE) for f in alterados if na_pasta(f, JORNADAS_MOBILE)}
     resultados = functools.lru_cache(maxsize=None)(carregar_testes)
 
     def pastas(mod: str, rf: str, plat: str) -> tuple[list[str], list[str]]:
@@ -2399,7 +2428,7 @@ def jornadas_do_portao(alterados: set[str], tocados: set[str], mapa: dict[str, s
 
     for plat in ("and", "ios"):
         muda_app = any(na_pasta(f, x) for f in alterados for x in RAIZ_PLAT[plat])
-        js, _ = jp.escolher(Path(R, JORNADAS_MOBILE), plat, das_jornadas, tocados, matriz, muda_app, muda_codigo_comum(alterados, plat))
+        js, _ = jp.escolher(Path(R, JORNADAS_MOBILE), plat, jornadas_alteradas(alterados, BASE_DO_PR or "", plat), tocados, matriz, muda_app, muda_codigo_comum(alterados, plat))
         out += falta_das_jornadas(plat, js, matriz, resultados, functools.partial(pastas, plat=plat))
     return out
 

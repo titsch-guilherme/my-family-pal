@@ -616,6 +616,45 @@ class BatchOfPullRequestsTest(unittest.TestCase):
             self.assertTrue(outdated())
 
 
+class OtherPlatformScriptTest(unittest.TestCase):
+    """DEC-2380: a script changed only for the iPhone owes and expires nothing on Android."""
+    F = f"{ad.JORNADAS_MOBILE}/flows/03-a/01-x.yaml"
+    BASE = "name: x\ntags:\n  - and\n---\n- back\n- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - tapOn: \"A\"\n"
+
+    def changed(self, texto):
+        with tempfile.TemporaryDirectory() as raiz:
+            g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+            p = Path(raiz, self.F)
+            p.parent.mkdir(parents=True)
+            p.write_text(self.BASE, encoding="utf-8")
+            g("init", "-qb", "main")
+            g("add", "-A")
+            g("commit", "-qm", "base")
+            sha = g("rev-parse", "HEAD")
+            p.unlink() if texto is None else p.write_text(texto, encoding="utf-8")
+            jp = ad._ferramenta("jornadas_do_pr", ad.JORNADAS_DO_PR_PY)
+            out = []
+            with mock.patch.object(ad, "R", raiz), mock.patch.object(ad.rr, "ler", lambda f: Path(raiz, f).read_text(encoding="utf-8")), \
+                    mock.patch.object(ad, "_ferramenta", lambda *_: jp):
+                for plat in ("and", "ios"):
+                    for f in (ad._app_mudou, ad._igual_na_plataforma, ad.pontas_do_lote):
+                        f.cache_clear()
+                        self.addCleanup(f.cache_clear)
+                    vence = ad._app_mudou(sha, (self.F,), plat=plat)
+                    self.assertEqual(vence, bool(ad.jornadas_alteradas({self.F}, sha, plat)))
+                    out += [plat] if vence else []
+            return out
+
+    def test_only_the_platform_that_runs_the_change_counts_it(self):
+        self.assertEqual(self.changed(self.BASE.replace('"A"', '"B"')), ["ios"])
+        self.assertEqual(self.changed(self.BASE.replace("  - and\n", "  - and\n  - ios\n")), ["ios"])
+        self.assertEqual(self.changed("# note\n" + self.BASE), [])
+        self.assertEqual(self.changed(self.BASE.replace("- back", "- hideKeyboard")), ["and", "ios"])
+
+    def test_a_script_that_is_gone_counts_on_both(self):
+        self.assertEqual(self.changed(None), ["and", "ios"])
+
+
 class AttemptLogTest(unittest.TestCase):
     """DEC-2384: every attempt of a journey is kept, with the reason of the failure."""
 
