@@ -153,6 +153,17 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Copiar “Treino da Lia” para…"
     timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Visão geral"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+- extendedWaitUntil:
+    visible:
+      text: "Treino da Lia"
+      index: 1
+    timeout: 20000
 
 # A sessão salva está no histórico do exercício, e nada ali a exclui (EXECUCAO-010 C02).
 - runFlow:

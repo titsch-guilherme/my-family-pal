@@ -794,10 +794,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val o = s.overlay as? PlanOverlay.Copy ?: return
         val (scope, source) = if (o.workoutId != null) CopyScope.Workout to o.workoutId else CopyScope.Plan to (s.overview.plan?.id ?: return)
         val target = s.overview.copyTargets.firstOrNull { it.id == o.targetId } ?: return
+        // A dependent copies to their own profile: the copy is on this screen, too (RF-SAU-TREINO-016 C04).
+        val here = target.id == s.overview.member.id
         viewModelScope.launch {
-            if (workouts.copy(scope, source, target.id) is MfpResult.Success) {
+            val copied = if (here) planInTurn { workouts.copy(scope, source, target.id) } else workouts.copy(scope, source, target.id)
+            if (copied is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 notices.send(PlanNotice.Copied(target.name))
+                if (here) refresh(keepView = scope == CopyScope.Workout)
             } else notDone(o)
         }
     }
