@@ -31,6 +31,7 @@ e2e-mobile/
 - **Aparelho dividido:** antes de rodar, confira que o aparelho da vez está livre (`pgrep -fl maestro.cli` mostra o `--device` de cada um) e diga o seu em `MFP_ANDROID_DEVICE` ou `MFP_IOS_DEVICE`. Aparelhos diferentes do mesmo Mac rodam juntos (`DEC-2381`); duas execuções no mesmo aparelho derrubam o driver.
 - **Antes de rodar (`DEC-2384`):** `node scripts/checar-roteiro.mjs flows/<módulo>/<jornada>.yaml` avisa dos erros que mais derrubam jornada: toque no rótulo em vez do campo, `hideKeyboard` no iPhone e aba da barra sem `index: -1`. Só avisa; o `rodar.sh` e a CI também mostram a lista. As falhas de uma rodada são corrigidas juntas, antes de repetir.
 - **Tentativas (`DEC-2384`):** a rodada pelo `auditoria_dev.py testes` grava uma linha por jornada em `my-family-pal-screenshots/tentativas-das-jornadas.jsonl`, ao lado do clone principal: resultado, tempo, motivo da falha, aparelho e carga do Mac. Quem compilou o app exporta `MFP_BUILD_S` com os segundos do build; o `rodada-completa.sh` faz isso sozinho.
+- **Simulador perdido (`DEC-2387`):** se o Maestro perde o simulador do iPhone no meio da rodada ("Device became unreachable"), o `auditoria_dev.py testes` reinicia esse simulador, volta a deixar o teclado de software na tela e roda, uma única vez, a jornada que caiu e as que não começaram. Pede `MFP_IOS_DEVICE` com o UDID. Jornada que falha por outro motivo não é repetida, e as duas tentativas ficam no registro.
 
 ```bash
 cd codigo/e2e-mobile

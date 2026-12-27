@@ -248,7 +248,7 @@ def cmd_testes(a) -> None:
         sys.exit("`--jornadas` pede `--executar`.")
     if a.executar:
         so = set(a.componentes.split(",")) if a.componentes else None
-        rodou = False
+        rodou, retomar = False, []
         for s in cfg["suites"]:
             if so and s["componente"] not in so and f"{s['componente']}/{s['nome']}" not in so:   # componente ou componente/suíte
                 continue
@@ -297,6 +297,8 @@ def cmd_testes(a) -> None:
                         print(f"  falha guardada em {onde}")
                 except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
                     print(f"  AVISO: tentativas não registradas ({e})")
+                if s["componente"] == "app-ios" and (faltam := jornadas_a_retomar(saida, r.stdout + r.stderr, {j: titulos[j] for j in pedidas or titulos})):
+                    retomar.append((f"{s['componente']}/{s['nome']}", faltam))
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)
@@ -314,6 +316,14 @@ def cmd_testes(a) -> None:
                 n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
                                            cap.get("dados", "app com adaptadores simulados"))
                 print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+        for suite, faltam in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
+            if getattr(a, "retomada", False):
+                print(f"  AVISO: o Maestro perdeu o simulador de novo; faltam: {', '.join(faltam)}")
+            elif reiniciar_simulador(os.environ.get("MFP_IOS_DEVICE", "")):
+                print(f"↻ {suite}: o Maestro perdeu o simulador; reiniciado, roda uma vez o que faltou: {', '.join(faltam)}")
+                cmd_testes(argparse.Namespace(**{**vars(a), "componentes": suite, "jornadas": ",".join(faltam), "retomada": True}))
+            else:
+                print(f"  AVISO: o Maestro perdeu o simulador, que não foi reiniciado (MFP_IOS_DEVICE com o UDID?); faltam: {', '.join(faltam)}")
         if pedidas and not rodou:
             sys.exit(f"Nenhuma suíte de jornadas de {mod}, nos componentes pedidos, tem todas estas: {', '.join(pedidas)}. "
                      "Jornada que só roda numa plataforma pede `--componentes`.")
@@ -322,6 +332,52 @@ def cmd_testes(a) -> None:
     for x in xs:
         t = resumo_junit([x])
         print(f"  {os.path.basename(x)}: {t['passou']} passou / {t['falhou']} falhou / {t['pulou']} pulou")
+
+
+APARELHO_PERDIDO = re.compile(r"DeviceUnreachable|Device (?:became )?unreachable", re.I)   # o Maestro, e não a jornada
+
+
+def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[str]:
+    """As jornadas que o Maestro não terminou porque perdeu o simulador: a que caiu e as que nem começaram (DEC-2384).
+
+    `saida`: o que o comando escreveu; `titulos`: {jornada: título} das que a rodada pediu. Sem perda do aparelho, nada:
+    jornada que falhou por outro motivo nunca é repetida sozinha. As que vêm depois da queda param em segundos com
+    "Unknown error" (03/57 e 03/61, 2026-12-27): só nesse lugar, isso também é a perda.
+    """
+    try:
+        casos = {tc.get("name", ""): tc for tc in ET.parse(xml).getroot().iter("testcase")}
+    except (ET.ParseError, FileNotFoundError):
+        casos = {}
+
+    caidas = set()
+    for n, tc in sorted(casos.items(), key=lambda c: c[1].get("timestamp") or ""):
+        motivo = " ".join(f"{f.get('message') or ''} {f.text or ''}" for f in (*tc.findall("failure"), *tc.findall("error")))
+        if APARELHO_PERDIDO.search(motivo) or (caidas and "Unknown error" in motivo):
+            caidas.add(n)
+    if not caidas and (casos or not APARELHO_PERDIDO.search(saida)):
+        return []
+    return [j for j, t in titulos.items() if t in caidas or t not in casos]
+
+
+def reiniciar_simulador(udid: str) -> bool:
+    """Desliga e liga o simulador `udid`, e só ele; False se não há UDID ou se ele não voltou em 3 minutos.
+
+    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28), e sem o teclado as jornadas
+    que digitam falham: ela é desligada de novo aqui.
+    """
+    if not udid:
+        return False
+    try:
+        subprocess.run(["xcrun", "simctl", "shutdown", udid], capture_output=True, timeout=60)   # já desligado sai com erro, e serve
+        if subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True, timeout=180).returncode != 0:
+            return False
+        for dominio in ("com.apple.keyboard.preferences", "com.apple.Preferences"):
+            if subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", dominio, "AutomaticMinimizationEnabled", "-bool", "false"],
+                              capture_output=True, timeout=30).returncode != 0:
+                print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
+        return True
+    except (OSError, subprocess.TimeoutExpired):
+        return False
 
 
 def disponivel(req: str, pasta: str) -> bool:
