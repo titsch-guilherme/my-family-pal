@@ -23,8 +23,9 @@ onFlowComplete:
 #   RF-INI-PAINEL-012 · C01 Semana do cardápio
 #   RF-INI-PASSOS-003 · C02 Dispensar vale só para quem dispensou
 #   RF-INI-ATALHO-002 · C03 Atalhos valem em todos os aparelhos do membro (o segundo aparelho é o app sem dados)
-# Fora desta lista: a pilha de avisos (RESUMO-002 C02 a C04) pede um convite que falhou no envio, que dev não produz; a
-# entrada do assistente (RESUMO-005 C01) não está lançada no app de dev; e o Início guardado (RESUMO-007 C03).
+# Fora desta lista: a pilha de avisos (RESUMO-002 C02 a C04) pede um convite expirado, e o convite vale 7 dias enquanto a
+# conta de teste vive 24 horas; a entrada do assistente (RESUMO-005 C01) espera o assistente no app Android; e o Início
+# guardado (RESUMO-007 C03) está na jornada 03.
 
 # Pré-voo: duas contas de teste vazias. Marina cria a família, com a dependente Lia e o convite do Rui.
 - runScript:
