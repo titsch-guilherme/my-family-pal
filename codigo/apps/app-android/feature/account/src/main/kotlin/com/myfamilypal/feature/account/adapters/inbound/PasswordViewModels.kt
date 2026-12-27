@@ -24,7 +24,12 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** What the e-mail and password screens share: one request at a time, and what it answered. */
-abstract class PasswordScreenViewModel(protected val passwords: PasswordLogin, val flow: PasswordFlow) : AccountBaseViewModel() {
+abstract class PasswordScreenViewModel(
+    protected val passwords: PasswordLogin,
+    val flow: PasswordFlow,
+    /** Opened over the own profile, by who has to confirm "Excluir conta" and forgot the password (RF-IDF-AUTH-010 C05). */
+    protected val signedIn: Boolean = false,
+) : AccountBaseViewModel() {
     protected val busyState = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = busyState.asStateFlow()
     protected val problemState = MutableStateFlow<PasswordProblem?>(null)
@@ -32,7 +37,16 @@ abstract class PasswordScreenViewModel(protected val passwords: PasswordLogin, v
 
     init {
         // Opened again by the system with the toggle off (RF-IDF-SENHA-009 C01).
-        if (!passwords.available.value) go(MfpRoute.Intro, reset = true)
+        if (!passwords.available.value && !signedIn) go(MfpRoute.Intro, reset = true)
+    }
+
+    private val _finished = MutableStateFlow(signedIn && !passwords.available.value)
+    /** Nothing more to do here: back to the profile it was opened from. */
+    val finished: StateFlow<Boolean> = _finished.asStateFlow()
+
+    protected fun backToProfile() {
+        flow.clear()
+        _finished.value = true
     }
 
     /** Runs `request`, unless another one is on its way or `refusal` says that the form is not ready. */
@@ -127,7 +141,7 @@ class CreateAccountViewModel @Inject constructor(
 }
 
 /** A screen that asks for the code sent by e-mail, and for another one after the wait (RN-IDF-SENHA-006). */
-abstract class CodeViewModel(passwords: PasswordLogin, flow: PasswordFlow) : PasswordScreenViewModel(passwords, flow) {
+abstract class CodeViewModel(passwords: PasswordLogin, flow: PasswordFlow, signedIn: Boolean = false) : PasswordScreenViewModel(passwords, flow, signedIn) {
     private val _code = MutableStateFlow("")
     val code: StateFlow<String> = _code.asStateFlow()
     private val _resending = MutableStateFlow(false)
@@ -208,7 +222,18 @@ class ForgotPasswordViewModel @Inject constructor(
     passwords: PasswordLogin,
     private val gateway: PasswordGateway,
     flow: PasswordFlow,
-) : PasswordScreenViewModel(passwords, flow) {
+    session: SessionProvider,
+) : PasswordScreenViewModel(passwords, flow, signedIn = session.session.value != null) {
+    init {
+        val own = session.session.value?.email
+        if (own != null && flow.state.value.codeFor == null) flow.update { PasswordFlow.State(email = own) }
+    }
+
+    /** Nothing typed over the profile is left for the entry screen. */
+    override fun onCleared() {
+        if (signedIn) flow.clear()
+    }
+
     fun submit() {
         val email = flow.state.value.email
         send(PasswordProblem.EmailInvalid.takeUnless { PasswordRules.isEmail(email) }) {
@@ -230,7 +255,8 @@ class NewPasswordViewModel @Inject constructor(
     passwords: PasswordLogin,
     private val gateway: PasswordGateway,
     flow: PasswordFlow,
-) : CodeViewModel(passwords, flow) {
+    session: SessionProvider,
+) : CodeViewModel(passwords, flow, signedIn = session.session.value != null) {
     private val _password = MutableStateFlow("")
     val password: StateFlow<String> = _password.asStateFlow()
 
@@ -250,7 +276,12 @@ class NewPasswordViewModel @Inject constructor(
         val typed = _password.value
         submitCode(PasswordRules.refusal(typed, email)) { code ->
             val refused = gateway.confirmPasswordReset(email, code, typed)
-            if (refused == null) {
+            if (refused == null && signedIn) {
+                // Only the same account: the e-mail of another one never switches the session under the open profile. The
+                // password is already the new one, so if this fails the profile just asks for it again.
+                passwords.confirmPassword(typed)
+                backToProfile()
+            } else if (refused == null) {
                 when (passwords.signInWithPassword(email, typed)) {
                     PasswordOutcome.Success -> enter()
                     PasswordOutcome.Blocked -> Unit

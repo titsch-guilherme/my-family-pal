@@ -372,7 +372,6 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
         )
     }
     passwordPrompt?.let { prompt ->
-        val uriHandler = LocalUriHandler.current
         MfpPasswordDialog(
             MfpPasswordDialogTexts(
                 title = stringResource(R.string.profile_reauth_title),
@@ -391,7 +390,10 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
             busy = prompt.busy,
             onEdit = viewModel::editPassword,
             onSubmit = viewModel::deleteWithPassword,
-            onForgot = { uriHandler.openUri(viewModel.forgotPasswordUrl) },
+            onForgot = {
+                viewModel.dismissPassword()
+                navigator.navigate(MfpRoute.PasswordForgot)
+            },
             onGoogle = viewModel::confirmWithGoogle,
             onDismiss = viewModel::dismissPassword,
         )

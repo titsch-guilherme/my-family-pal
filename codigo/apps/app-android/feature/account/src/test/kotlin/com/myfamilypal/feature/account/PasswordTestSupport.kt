@@ -63,7 +63,8 @@ class PasswordWorld(on: Boolean = true) : PasswordLogin, PasswordGateway {
     fun intro() = IntroViewModel(FakeSessionProvider(session = null, token = null), config, this, this, flow)
     fun create() = CreateAccountViewModel(this, this, flow, config)
     fun changePassword() = ChangePasswordViewModel(account, this, this, change)
-    fun forgot() = ForgotPasswordViewModel(this, this, flow)
+    private val nobody = FakeSessionProvider(session = null, token = null)
+    fun forgot(session: FakeSessionProvider = nobody) = ForgotPasswordViewModel(this, this, flow, session)
 
     /** After "Criar conta", or after the sign-in of who had not confirmed (`terms = false`). */
     fun confirm(terms: Boolean = true, sentSecondsAgo: Int = 12, resent: Boolean = false): ConfirmEmailViewModel {
@@ -71,8 +72,8 @@ class PasswordWorld(on: Boolean = true) : PasswordLogin, PasswordGateway {
         return ConfirmEmailViewModel(this, this, flow)
     }
 
-    fun newPassword(sentSecondsAgo: Int = 12): NewPasswordViewModel {
+    fun newPassword(sentSecondsAgo: Int = 12, session: FakeSessionProvider = nobody): NewPasswordViewModel {
         flow.update { it.copy(email = ANA, codeFor = CodeFor.Reset, codeSentAt = time - sentSecondsAgo * 1000L) }
-        return NewPasswordViewModel(this, this, flow)
+        return NewPasswordViewModel(this, this, flow, session)
     }
 }

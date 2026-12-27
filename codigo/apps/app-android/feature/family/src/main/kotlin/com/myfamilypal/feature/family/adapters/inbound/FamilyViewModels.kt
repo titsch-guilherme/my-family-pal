@@ -505,7 +505,6 @@ class MemberViewModel @Inject constructor(
     /** The current password being asked before the account is deleted (RF-IDF-AUTH-010 C05); `null` when it is not. */
     private val _passwordPrompt = MutableStateFlow<PasswordPrompt?>(null)
     val passwordPrompt: StateFlow<PasswordPrompt?> = _passwordPrompt.asStateFlow()
-    val forgotPasswordUrl: String get() = reauthentication.forgotPasswordUrl
 
     /** The signed-in account has a password: "E-mail e senha" in the header of the own profile. */
     val hasPassword: Boolean get() = passwordChange.hasPassword

@@ -348,10 +348,36 @@ class PasswordViewModelsTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-010) C05 a password forgotten in Excluir conta is made over the profile, without switching the account`() = runTest(main.dispatcher) {
+        for (answer in listOf(PasswordConfirmation.Confirmed, PasswordConfirmation.Refused)) {
+            val w = PasswordWorld().apply { current = answer }
+            assertEquals("", w.flow.state.value.email)
+            val forgot = w.forgot(w.account)
+            assertEquals(ANA, w.flow.state.value.email)
+            assertFalse(forgot.finished.value)
+            val vm = w.newPassword(session = w.account)
+            val navs = navsOf(vm)
+            vm.setCode("482913")
+            vm.setPassword(GOOD_PASSWORD)
+            vm.submit()
+            advanceUntilIdle()
+            assertEquals(listOf("reset $ANA 482913 $GOOD_PASSWORD", "check $GOOD_PASSWORD"), w.calls)
+            assertTrue(vm.finished.value)
+            assertTrue(navs.isEmpty())
+            assertEquals(PasswordFlow.State(), w.flow.state.value)
+        }
+        // The toggle went off: back to the profile, never to the entry screen.
+        val off = PasswordWorld(on = false)
+        val closed = off.forgot(off.account)
+        assertTrue(closed.finished.value)
+        assertTrue(navsOf(closed).isEmpty())
+    }
+
+    @Test
     fun `(RF-IDF-SENHA-002, RF-IDF-SENHA-009) C01 a screen opened again without its code, or with the toggle off, starts over`() = runTest(main.dispatcher) {
         val w = PasswordWorld()
         assertEquals(listOf(AccountNav(MfpRoute.Intro, reset = true)), navsOf(ConfirmEmailViewModel(w, w, w.flow)))
-        assertEquals(listOf(AccountNav(MfpRoute.PasswordForgot)), navsOf(NewPasswordViewModel(w, w, w.flow)))
+        assertEquals(listOf(AccountNav(MfpRoute.PasswordForgot)), navsOf(NewPasswordViewModel(w, w, w.flow, FakeSessionProvider(session = null))))
         val off = PasswordWorld(on = false)
         assertEquals(listOf(AccountNav(MfpRoute.Intro, reset = true)), navsOf(off.create()))
         assertEquals(listOf(AccountNav(MfpRoute.Intro, reset = true)), navsOf(off.forgot()))

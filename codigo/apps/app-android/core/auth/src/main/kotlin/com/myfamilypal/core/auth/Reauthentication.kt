@@ -24,8 +24,6 @@ data class PasswordPrompt(val withGoogleToo: Boolean, val problem: PasswordConfi
 class Reauthentication(
     private val session: SessionProvider,
     private val passwords: PasswordLogin = NoPasswordLogin,
-    /** Where "Esqueci minha senha" goes: the page of the web app, while this app has no screen for it (RF-IDF-SENHA-004). */
-    val forgotPasswordUrl: String = "",
 ) {
     /** What to ask of an account with a password; `null` when it is Google that confirms. */
     fun passwordPrompt(): PasswordPrompt? {

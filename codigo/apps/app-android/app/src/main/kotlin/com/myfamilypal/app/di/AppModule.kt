@@ -34,8 +34,7 @@ object AppModule {
     fun provideReauthentication(
         session: com.myfamilypal.core.auth.SessionProvider,
         passwords: com.myfamilypal.core.auth.PasswordLogin,
-        config: AppConfig,
-    ): com.myfamilypal.core.auth.Reauthentication = com.myfamilypal.core.auth.Reauthentication(session, passwords, config.forgotPasswordUrl)
+    ): com.myfamilypal.core.auth.Reauthentication = com.myfamilypal.core.auth.Reauthentication(session, passwords)
 
     /** One for the whole app: "Trocar senha" tells the own profile that the password changed (RF-IDF-SENHA-007). */
     @Provides

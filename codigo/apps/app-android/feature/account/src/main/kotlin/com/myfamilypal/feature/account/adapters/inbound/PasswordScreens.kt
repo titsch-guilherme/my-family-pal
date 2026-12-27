@@ -345,6 +345,9 @@ fun ForgotPasswordRoute(viewModel: ForgotPasswordViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val problem by viewModel.problem.collectAsStateWithLifecycle()
     val typed by viewModel.flow.state.collectAsStateWithLifecycle()
+    val finished by viewModel.finished.collectAsStateWithLifecycle()
+    val navigator = LocalMfpNavigator.current
+    LaunchedEffect(finished) { if (finished) navigator.back() }
     CollectNavigation(viewModel.navigation)
     PasswordFrame(
         title = stringResource(R.string.password_forgot_title),
@@ -375,6 +378,15 @@ fun NewPasswordRoute(viewModel: NewPasswordViewModel = hiltViewModel()) {
     val resendRefused by viewModel.resendRefused.collectAsStateWithLifecycle()
     val typed by viewModel.flow.state.collectAsStateWithLifecycle()
     val password by viewModel.password.collectAsStateWithLifecycle()
+    val finished by viewModel.finished.collectAsStateWithLifecycle()
+    val navigator = LocalMfpNavigator.current
+    LaunchedEffect(finished) {
+        if (finished) {
+            // "Esqueci minha senha" is right below this screen.
+            navigator.back()
+            navigator.back()
+        }
+    }
     CollectNavigation(viewModel.navigation)
     PasswordFrame(
         title = stringResource(R.string.password_new_password_title),

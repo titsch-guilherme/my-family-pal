@@ -7,7 +7,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordPrompt
 import androidx.compose.foundation.layout.Arrangement
@@ -261,7 +260,7 @@ private fun actionWidth(): Modifier = if (LocalWideDetail.current) Modifier else
 /** "Confirme que é você" with the current password (PerfilAdulto · reautenticarSenha*, RF-IDF-AUTH-010 C05 to C07). */
 @Composable
 private fun DeleteWithPassword(prompt: PasswordPrompt, vm: MemberViewModel, deletesFamily: Boolean) {
-    val uriHandler = LocalUriHandler.current
+    val navigator = LocalMfpNavigator.current
     MfpPasswordDialog(
         MfpPasswordDialogTexts(
             title = stringResource(R.string.adult_reauth_title),
@@ -280,7 +279,10 @@ private fun DeleteWithPassword(prompt: PasswordPrompt, vm: MemberViewModel, dele
         busy = prompt.busy,
         onEdit = vm::editPassword,
         onSubmit = vm::deleteWithPassword,
-        onForgot = { uriHandler.openUri(vm.forgotPasswordUrl) },
+        onForgot = {
+            vm.dismissPassword()
+            navigator.navigate(MfpRoute.PasswordForgot)
+        },
         onGoogle = vm::confirmWithGoogle,
         onDismiss = vm::dismissPassword,
     )

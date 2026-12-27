@@ -267,8 +267,12 @@ class TermsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val context = (useCases.gateway.getMyContext() as? MfpResult.Success)?.value
-            _newVersion.value = context != null && AccountRules.needsNewAcceptance(context)
+            when (val r = useCases.gateway.getMyContext()) {
+                is MfpResult.Success -> _newVersion.value = r.value?.let(AccountRules::needsNewAcceptance) ?: false
+                // Without the account there is no telling which of the two texts is true: the start says that it could not
+                // be read and offers to try again.
+                is MfpResult.Failure -> go(MfpRoute.AccountStart, reset = true)
+            }
         }
     }
 
@@ -334,7 +338,6 @@ class ProfileViewModel @Inject constructor(
     private val _passwordPrompt = MutableStateFlow<PasswordPrompt?>(null)
     /** The current password being asked before the account is deleted (RF-IDF-AUTH-010 C05); `null` when it is not. */
     val passwordPrompt: StateFlow<PasswordPrompt?> = _passwordPrompt.asStateFlow()
-    val forgotPasswordUrl: String get() = reauthentication.forgotPasswordUrl
 
     init {
         refresh()
