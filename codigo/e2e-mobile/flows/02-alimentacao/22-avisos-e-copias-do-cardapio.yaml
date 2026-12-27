@@ -134,9 +134,23 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Meta de proteína de Marina Teste não atendida"
     direction: DOWN
-- tapOn:
-    text: "Fechar aviso"
-    rightOf: "Meta de proteína de Marina Teste não atendida"
+# O `rightOf` só compara a posição horizontal: com o aviso da refeição vazia também na tela, o primeiro "Fechar aviso" é o
+# dele. No iPhone, onde os dois cabem juntos, o botão certo é o que fica abaixo do texto daquele aviso.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Fechar aviso"
+          rightOf: "Meta de proteína de Marina Teste não atendida"
+          below: "Não há receitas para .*: a refeição ficou vazia\\."
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "Fechar aviso"
+          rightOf: "Meta de proteína de Marina Teste não atendida"
 - extendedWaitUntil:
     notVisible: "Meta de proteína de Marina Teste não atendida"
     timeout: 15000
@@ -330,14 +344,33 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Repetir o almoço de sábado em"
     timeout: 15000
-- tapOn: "Refeição: Almoço"
-- extendedWaitUntil:
-    visible: "Jantar"
-    timeout: 10000
-- tapOn: "Jantar"
-- extendedWaitUntil:
-    visible: "Refeição: Jantar"
-    timeout: 10000
+# No iPhone o rótulo é o nome do campo, e o valor vem à parte.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Refeição"
+      - extendedWaitUntil:
+          visible: "Jantar"
+          timeout: 10000
+      - tapOn: "Jantar"
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          notVisible: "Lanche da tarde"
+          timeout: 10000
+      - assertVisible: "Jantar"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Refeição: Almoço"
+      - extendedWaitUntil:
+          visible: "Jantar"
+          timeout: 10000
+      - tapOn: "Jantar"
+      - extendedWaitUntil:
+          visible: "Refeição: Jantar"
+          timeout: 10000
 - tapOn: "Domingo.*"
 - takeScreenshot: ${PLAT}-e2e-02-22-repetir-em-outra-refeicao
 - scrollUntilVisible:
