@@ -23,6 +23,10 @@ export interface WorkoutExercise {
   readonly supersetGroup: number | null;
   readonly skipped: boolean;
   readonly note?: string;
+  /** Exercise of the workout this one took the place of; `null` when it was added today. */
+  readonly replacesExerciseId?: string | null;
+  /** Swapped after some of its sets: it stays only with them (RN-SAU-EXECUCAO-006). */
+  readonly replaced?: boolean;
 }
 
 export interface Rest {
@@ -149,13 +153,13 @@ export const restLeft = (rest: Rest, now: number): number => Math.max(0, Math.ce
 
 /**
  * After a set of `index`, the rest of the exercise begins. In a superset the next exercise comes without rest, and the round
- * ends with the sum of the rests (RN-SAU-EXECUCAO-005). Nothing rests after the last set of the workout.
+ * ends with the sum of the rests, without the exercise that was swapped (RN-SAU-EXECUCAO-005). Nothing rests after the last set of the workout.
  */
 function afterSet(workout: Workout, index: number, at: number): Workout {
   const group = superset(workout, index);
   const left = (other: number) => !isFinished(workout.exercises[other] as WorkoutExercise);
   const sameRound = group.slice(group.indexOf(index) + 1).find(left);
-  const seconds = sameRound === undefined ? group.reduce((sum, other) => sum + (workout.exercises[other]?.restSeconds ?? 0), 0) : 0;
+  const seconds = sameRound === undefined ? group.reduce((sum, other) => sum + (workout.exercises[other]?.replaced ? 0 : (workout.exercises[other]?.restSeconds ?? 0)), 0) : 0;
   return {
     ...workout,
     current: sameRound ?? group.find(left) ?? nextExercise(workout, group.at(-1) ?? index),

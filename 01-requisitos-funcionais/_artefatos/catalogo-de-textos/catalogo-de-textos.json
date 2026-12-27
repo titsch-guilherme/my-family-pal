@@ -8079,7 +8079,8 @@
       "pt-BR": "Alimentos do dia a dia",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8091,7 +8092,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8104,7 +8106,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8113,7 +8116,8 @@
       "pt-BR": "O que você come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da sua meta.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8125,7 +8129,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8134,7 +8139,8 @@
       "pt-BR": "alimento composto",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8143,7 +8149,8 @@
       "pt-BR": "A lista aceita até 20 alimentos.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
@@ -8732,6 +8739,7 @@
         "ios:recipes",
         "web:recipes",
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -8743,6 +8751,7 @@
         "ios:recipes",
         "web:recipes",
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -8796,7 +8805,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ]
     },
     "recipes.instructions": {
@@ -8873,6 +8883,7 @@
       "destinos": [
         "android:foods",
         "android:recipes",
+        "ios:foods",
         "ios:recipes",
         "web:foods",
         "web:recipes"
@@ -8895,7 +8906,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ]
     },
     "recipes.calculated": {
@@ -8933,7 +8945,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ]
     },
     "recipes.editTitle": {
@@ -9756,6 +9769,7 @@
       "pt-BR": "Usar ao gerar o cardápio",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9765,6 +9779,7 @@
       "pt-BR": "Não usado",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9774,6 +9789,7 @@
       "pt-BR": "Usar no cardápio",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9786,6 +9802,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9795,6 +9812,7 @@
       "pt-BR": "Refeições do cardápio salvas.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
@@ -9804,6 +9822,7 @@
       "pt-BR": "Pelos ingredientes",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9816,6 +9835,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9830,6 +9850,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Porções do alimento composto (RF-ALI-ALIMENTO-021, RN-ALI-ALIMENTO-023; protótipo Alimentos, estados criarCompostoPorcoes e criarCompostoErro, rodada r30). Android e iPhone entram no PR de cada plataforma."
@@ -9843,6 +9864,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9857,6 +9879,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9869,6 +9892,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9878,6 +9902,7 @@
       "pt-BR": "Este alimento já está nos ingredientes.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9887,6 +9912,7 @@
       "pt-BR": "Informe o nome da porção.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9896,6 +9922,7 @@
       "pt-BR": "Os ingredientes podem somar no máximo 5 kg.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9905,6 +9932,7 @@
       "pt-BR": "Um alimento não pode ser feito dele mesmo.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9914,6 +9942,7 @@
       "pt-BR": "Os valores e os alérgenos deste alimento vêm dos ingredientes dele.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9926,6 +9955,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -10658,6 +10688,7 @@
       "destinos": [
         "android:foods",
         "android:recipes",
+        "ios:foods",
         "ios:recipes",
         "web:foods",
         "web:recipes"
@@ -10706,7 +10737,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10733,7 +10765,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10745,7 +10778,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10790,7 +10824,8 @@
         "ios:recipes",
         "web:recipes",
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -15606,9 +15641,10 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03)."
     },
     "menu.closeWarning": {
       "en-US": "Close warning",
