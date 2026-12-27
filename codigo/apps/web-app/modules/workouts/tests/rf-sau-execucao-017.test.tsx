@@ -125,7 +125,7 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     await openSaved('jaSalvo', {}, (f) => ((f.session as { takeToWorkout: unknown }).takeToWorkout = async () => Promise.reject(new Error('down'))));
     await click(UPDATE, 'checkbox');
     await click('Atualizar treino');
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(button('Atualizar treino').disabled).toBe(false);
   });
 });

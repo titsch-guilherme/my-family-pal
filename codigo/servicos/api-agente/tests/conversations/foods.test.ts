@@ -76,7 +76,9 @@ describe('foods of the family, with the real services', () => {
   it('gets a measure of its own', async () => {
     const { world, foodId } = await setup();
     expect(await ask(world, 'add_food_measure', { foodId, measure: { kind: 'slice', baseAmount: 50 } })).toMatchObject({ title: 'Pão da casa', meta: 'Fatia = 50 g' });
-    expect((await foodOf(world, 'Pão da casa'))?.measures).toMatchObject([{ baseAmount: 50 }]);
+    // The measure without a name is "Porção", as in the apps (DEC-2222).
+    expect(await ask(world, 'add_food_measure', { foodId, measure: { kind: 'serving', baseAmount: 40 } })).toMatchObject({ meta: 'Porção = 40 g' });
+    expect((await foodOf(world, 'Pão da casa'))?.measures).toMatchObject([{ baseAmount: 50 }, { baseAmount: 40 }]);
     expect(await refused(world, 'add_food_measure', { foodId, measure: { kind: 'custom', baseAmount: 50 } })).toContain('needs a name');
   });
 

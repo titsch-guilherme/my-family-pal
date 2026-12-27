@@ -105,11 +105,11 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 | PQ | Proposta em | Parte ainda aberta |
 |---|---|---|
 | PQ-038 | ADR-0024; RNF-CUSTOS-006; RNF-AGENTE-CUSTOS-001 | Responsável aceitou a recomendação de custo (2026-12-07); resta o provedor/modelo (ADR-0024, adiado) e os números reais de tokens |
-| PQ-039 | RNF-PRIV-007; RNF-AGENTE-PRIV-001 (90 dias, a validar) | Decisão aceita em 2026-12-07; resta desativar o histórico e a validação jurídica (PQ-052; PQ-050 adiada) |
+| PQ-039 | RNF-PRIV-007; RNF-AGENTE-PRIV-001 (90 dias, a validar) | Decisão aceita em 2026-12-07; resta desativar o histórico; prazos em PQ-052 |
 | PQ-046 | ADR-0052 (laço próprio sobre a API Converse) | — |
 | PQ-047 | ADR-0024 (Guardrails); RNF-AGENTE-CUSTOS-001 | Calibração dos limites |
 | PQ-048 | ADR-0007 | Aceita em 2026-12-07: a PoC do AgentCore decide o lock-in |
-| PQ-052 | RNF-PRIV-007; ADR-0014; `03-arquitetura/01-sistema/04-dados` §5 | Validação jurídica; auditoria (RNF diz "a definir", ADR-0014 e dados propõem 1 ano); cardápios passados e versões de metas |
+| PQ-052 | RNF-PRIV-007; ADR-0014; `03-arquitetura/01-sistema/04-dados` §5 | Auditoria (RNF diz "a definir", ADR-0014 e dados propõem 1 ano); cardápios passados e versões de metas |
 | PQ-057 | ADR-0015 (tempo de vida dos tokens) | Teste de intrusão; política de sessão do backoffice (proposta: access 15 min, refresh 8 h, ociosidade 30 min — `05-seguranca-e-autenticacao` §3, `RNF-ADMIN-SEG-002`) |
 | PQ-070 | ADR-0001 | — |
 | PQ-076 | ADR-0011 | — |

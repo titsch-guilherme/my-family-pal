@@ -42,6 +42,52 @@ describe('RF-SAU-TREINO-012', () => {
     expect(ids(fake)).toEqual(before);
   });
 
+  it('[RF-SAU-TREINO-012] C02 a leitura que começou antes da mudança e responde depois não traz a ordem antiga (DIV-2292)', async () => {
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    const update = fake.library.updateWorkout.bind(fake.library);
+    const read = fake.library.getWorkout.bind(fake.library);
+    let changes = 0;
+    fake.library.updateWorkout = async (...args) => {
+      const result = await update(...args);
+      const saved = fake.state.library.workouts.get('w-legs-1')!;
+      changes += 1;
+      // The service stamps the workout at every change; the in-memory one has a fixed clock.
+      fake.state.library.workouts.set('w-legs-1', { ...saved, updatedAt: new Date(Date.parse(saved.updatedAt) + changes * 1000).toISOString() });
+      return result;
+    };
+    // The read that is on its way when the second change is made: it holds the order from before that change.
+    const late: Array<() => void> = [];
+    let hold = false;
+    fake.library.getWorkout = async (id, options) => {
+      const now = structuredClone(await read(id, options));
+      if (id === 'w-legs-1' && hold) await new Promise<void>((resolve) => late.push(resolve));
+      return now;
+    };
+    const names = () => within(screen.getByRole('list', { name: 'Exercícios do dia' })).getAllByRole('listitem').map((li) => li.querySelector('.tp-ex__name')?.textContent);
+    fireEvent.click(await button('Ações de Leg press 45°'));
+    fireEvent.click(await button('Mover para cima'));
+    await waitFor(() => expect(changes).toBe(1));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    hold = true;
+    // One of the reads that follow every command (`settle`).
+    await waitFor(() => expect(late.length).toBeGreaterThan(0), { timeout: 4000 });
+    hold = false;
+    expect(names().slice(0, 2)).toEqual(['Leg press 45°', 'Agachamento livre']);
+    fireEvent.click(await button('Ações de Leg press 45°'));
+    fireEvent.click(await button('Mover para baixo'));
+    await waitFor(() => expect(names().slice(0, 2)).toEqual(['Agachamento livre', 'Leg press 45°']));
+    await waitFor(() => expect(changes).toBe(2));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const seen = new Set<string>();
+    const watch = new MutationObserver(() => seen.add(names().slice(0, 2).join()));
+    watch.observe(document.body, { childList: true, subtree: true, characterData: true });
+    for (const answer of late.splice(0)) answer();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    watch.disconnect();
+    expect([...seen].filter((x) => x.startsWith('Leg press'))).toEqual([]);
+    expect(names().slice(0, 2)).toEqual(['Agachamento livre', 'Leg press 45°']);
+  });
+
   it('[RF-SAU-TREINO-012] C02 Reordenar sem arrastar (acessibilidade)', async () => {
     const fake = await renderWorkouts('/workouts?workout=w-legs-1');
     fireEvent.click(await button('Ações de Leg press 45°'));
