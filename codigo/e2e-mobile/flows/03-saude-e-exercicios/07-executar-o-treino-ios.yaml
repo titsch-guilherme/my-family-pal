@@ -17,13 +17,12 @@ onFlowComplete:
 #                         C08 Registrar ao fechar o teclado; C10 Carga da série anterior
 #   RF-SAU-EXECUCAO-002 · C01 Valores sugeridos
 #   RF-SAU-EXECUCAO-003 · C02 Remover série
-#   RF-SAU-EXECUCAO-004 · C01 Descanso automático; C02 Ajustar e pular; C09 Pausar o descanso
+#   RF-SAU-EXECUCAO-004 · C01 Descanso automático; C02 Ajustar e pular; C06 Superset; C09 Pausar o descanso;
+#                         C10 Guardar o novo descanso
 #   RF-SAU-EXECUCAO-005 · C01 Ir para outro exercício; C02 Trocar na hora; C04 Pular exercício
 #   RF-SAU-EXECUCAO-007 · C01 Resumo; C03 Séries não feitas; C05 Ir ao resumo e voltar;
 #                         C06 Corrigir uma série no resumo
 #   RF-SAU-EXECUCAO-008 · C03 Atualizar as cargas alvo; C06 Voltar depois de salvar
-# Fora desta lista: "Usar 1:45 sempre" vale nas séries seguintes da sessão, mas "Atualizar o treino com essas
-# mudanças" não leva o novo descanso ao treino (DIV-230), então EXECUCAO-004 C10 fica de fora.
 #
 # Os valores do Gherkin (14 kg, descanso de 1:00) são do exemplo; aqui valem a carga digitada e o descanso padrão de
 # 1:30 do treino novo.
@@ -171,8 +170,7 @@ onFlowComplete:
 - assertTrue: ${maestro.copiedText == output.pausado}
 - copyTextFrom:
     text: "[0-9]+:[0-9]{2} de treino"
-# O relógio do treino que o iPhone expõe à leitura de tela pode chegar um instante atrasado: lê de novo, por até uns
-# 10 segundos, antes de concluir que ele parou.
+# O relógio do treino já parou na tela por defeito do app, não por atraso da leitura (DIV-527, corrigida). Lê de novo, por até uns 10 segundos, antes de concluir que ele parou.
 - repeat:
     times: 10
     while:
@@ -442,6 +440,8 @@ onFlowComplete:
     text: "20"
     below: "kg"
     leftOf: "12"
+# "Usar 1:45 sempre" foi ao treino com "Atualizar o treino com essas mudanças" (EXECUCAO-004 C10, DIV-230).
+- assertVisible: "Descanso 1:45"
 - tapOn: "Registrar série"
 - extendedWaitUntil:
     visible: "DESCANSO"
@@ -494,3 +494,26 @@ onFlowComplete:
     timeout: 20000
 - assertVisible: "Barra fixa"
 - assertNotVisible: "Puxada na polia"
+
+# Superset da Rosca direta (descanso 1:45) com a Barra fixa (1:30): a série da rosca leva à barra sem descanso, e a da
+# barra começa o descanso com a soma dos dois, 3:15 (EXECUCAO-004 C06).
+- tapOn: "Ações de Rosca direta"
+- waitForAnimationToEnd
+- tapOn: "Fazer superset com…"
+- extendedWaitUntil:
+    visible: "SUPERSET.*"
+    timeout: 20000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2( · .*)?"
+    timeout: 20000
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 5000
+- assertNotVisible: "DESCANSO"
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- assertVisible: "03:[01][0-9]"

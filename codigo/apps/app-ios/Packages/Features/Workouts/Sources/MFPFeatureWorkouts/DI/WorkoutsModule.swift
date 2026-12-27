@@ -39,8 +39,11 @@ public final class WorkoutsModule: Sendable {
     /// Raiz de Saúde → Treinos; `sectionNav` é o seletor de seção do destino Saúde (o app o desenha) e `onDepthChange`
     /// avisa quando a tela sai da raiz (para esconder a TabBar no celular).
     /// `sessionBar`: o cartão do treino em andamento, que pede para abrir a execução (RF-SAU-EXECUCAO-015).
-    @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), sessionBar: SessionBarModel? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        WorkoutsRootView(useCases: useCases, flow: WorkoutsFlow(destination: .shared), sectionNav: sectionNav, sessionBar: sessionBar, onDepthChange: onDepthChange)
+    /// `savedSession`: abre o resumo desse treino já salvo (RF-SAU-EXECUCAO-017).
+    @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), sessionBar: SessionBarModel? = nil, savedSession: String? = nil,
+                                        onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+        WorkoutsRootView(useCases: useCases, flow: WorkoutsFlow(destination: .shared), sectionNav: sectionNav, sessionBar: sessionBar, savedSession: savedSession,
+                         onSavedSessionClosed: onSavedSessionClosed, onDepthChange: onDepthChange)
     }
 
     /// O treino em andamento para as telas principais do app (RF-SAU-EXECUCAO-015).

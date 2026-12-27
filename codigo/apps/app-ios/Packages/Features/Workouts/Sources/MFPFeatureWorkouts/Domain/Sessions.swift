@@ -119,6 +119,8 @@ public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
     public var pausedTotal: Double?
     /// Supersets mudados na sessão (RF-SAU-EXECUCAO-005 C07): a sessão não segue mais os do treino.
     public var regrouped: Bool?
+    /// The clock of the set done by time that is running (RF-SAU-EXECUCAO-016); one at a time.
+    public var timer: SetTimer?
     public init(id: String, memberId: String, recordedBy: String, workoutId: String?, workoutName: String, startedAt: Date,
                 exercises: [SessionExercise], currentIndex: Int = 0) {
         self.id = id; self.memberId = memberId; self.recordedBy = recordedBy; self.workoutId = workoutId; self.workoutName = workoutName
@@ -228,6 +230,7 @@ public enum SessionRules {
         s.exercises[e].sets[i].done = true
         // Fazer uma série de um exercício pulado o traz de volta.
         s.exercises[e].skipped = false
+        SetTimerRules.drop(&s, exercise: e, set: i)
         s.exercises[e].sets[i].completedAt = s.exercises[e].sets[i].completedAt ?? now
         recomputeRecords(&s, exercise: e)
         s.lastActivityAt = now
@@ -368,6 +371,7 @@ public enum SessionRules {
     /// Remove uma série ainda não feita, sem confirmação; devolve o que precisa para "Desfazer".
     public static func removeSet(_ s: inout WorkoutSession, exercise e: Int, set i: Int) -> SessionSet? {
         guard s.exercises.indices.contains(e), s.exercises[e].sets.indices.contains(i), !s.exercises[e].sets[i].done else { return nil }
+        SetTimerRules.drop(&s, exercise: e, set: i)
         return s.exercises[e].sets.remove(at: i)
     }
 
@@ -425,6 +429,7 @@ public enum SessionRules {
     public static func skip(_ s: inout WorkoutSession) {
         guard let e = s.current, !e.isReplaced else { return }
         s.exercises[s.currentIndex].skipped = true
+        SetTimerRules.drop(&s, exercise: s.currentIndex)
         let from = s.currentIndex
         if let next = nextPending(s, after: from), next != from { s.currentIndex = next }
         s.rest = nil
@@ -471,6 +476,8 @@ public enum SessionRules {
         new.addedToday = ex.addedToday
         new.swappedFrom = ex.addedToday || original.id == exercise.id ? nil : original
         new.restChanged = ex.restChanged
+        // A clock belongs to the set that started it: it goes, and the ones further on follow their exercise.
+        SetTimerRules.drop(&s, exercise: at)
         guard ex.doneCount > 0 else {
             new.note = ex.note
             new.extraSet = ex.extraSet
@@ -485,11 +492,13 @@ public enum SessionRules {
         s.currentIndex = at + 1
         // O descanso é do lugar: "Usar {tempo} sempre" passa a valer para quem entrou.
         if let from = s.rest?.from, from >= at { s.rest?.from = from + 1 }
+        if let t = s.timer, t.exercise > at { s.timer?.exercise += 1 }
     }
 
     /// O de antes recebe de volta as séries que faltam, e o que estava no lugar dele sai da sessão.
     private static func swapBack(_ s: inout WorkoutSession) {
         let at = s.currentIndex
+        SetTimerRules.drop(&s, exercise: at)
         let leaving = s.exercises.remove(at: at)
         s.currentIndex = at - 1
         var back = s.exercises[at - 1]
@@ -504,6 +513,7 @@ public enum SessionRules {
         if back.note.isEmpty { back.note = leaving.note }
         s.exercises[at - 1] = back
         if let from = s.rest?.from, from >= at { s.rest?.from = from - 1 }
+        if let t = s.timer, t.exercise > at { s.timer?.exercise -= 1 }
     }
 
     /// Os que a troca não oferece: os que já estão na sessão. O que acabou de ser trocado é a exceção, enquanto quem está no
@@ -514,7 +524,7 @@ public enum SessionRules {
         return Set(s.exercises.indices.filter { $0 != back }.map { s.exercises[$0].exercise.id })
     }
 
-    /// Adicionar exercício na hora: entra depois do atual, com 3 séries (RF-SAU-EXECUCAO-005 C03).
+    /// Adicionar exercício na hora: entra depois do atual, com 3 séries (RF-SAU-EXECUCAO-005 C03); com cronômetro, uma.
     public static func addExercise(_ s: inout WorkoutSession, _ exercise: Exercise, id: String, history: [ExerciseHistoryEntry]?) {
         var ex = sessionExercise(id: id, item: WorkoutRules.newSessionItem(id: id, exercise: exercise), history: history ?? [])
         if history == nil { ex.historyRead = false }
@@ -522,6 +532,7 @@ public enum SessionRules {
         // Depois de um trocado hoje vem sempre quem tomou o lugar dele.
         let at = s.exercises.isEmpty ? 0 : taker(of: s.currentIndex, in: s) + 1
         s.exercises.insert(ex, at: at)
+        if let t = s.timer, t.exercise >= at { s.timer?.exercise += 1 }
         s.currentIndex = at
         if let from = s.rest?.from, from >= at { s.rest?.from = from + 1 }
         splitSupersets(&s)
@@ -626,6 +637,14 @@ public struct SessionSummary: Sendable, Equatable {
     public let secondary: Set<MuscleGroup>
     public let exercises: [ExerciseRow]
 
+    /// O resumo que o serviço guardou de um treino salvo (RF-SAU-EXECUCAO-017).
+    public init(durationMinutes: Int, volumeKg: Double, sets: Int, primary: Set<MuscleGroup>, secondary: Set<MuscleGroup>, exercises done: [SessionExercise]) {
+        self.durationMinutes = durationMinutes; self.volumeKg = volumeKg; self.sets = sets
+        self.primary = primary; self.secondary = secondary
+        records = done.reduce(0) { $0 + $1.sets.filter(\.record).count }
+        exercises = Self.rows(done)
+    }
+
     public init(_ s: WorkoutSession, endedAt: Date) {
         // O tempo em pausa não entra na duração (RN-SAU-EXECUCAO-014).
         durationMinutes = max(0, Int((SessionPause.elapsed(s, at: endedAt) / 60).rounded()))
@@ -636,7 +655,12 @@ public struct SessionSummary: Sendable, Equatable {
         let p = Set(worked.flatMap(\.exercise.primary))
         primary = p
         secondary = Set(worked.flatMap(\.exercise.secondary)).subtracting(p)
-        exercises = worked.map { ex in
+        exercises = Self.rows(worked)
+    }
+
+    /// Só os exercícios com série feita, e só as séries feitas.
+    private static func rows(_ exercises: [SessionExercise]) -> [ExerciseRow] {
+        exercises.filter { $0.doneCount > 0 }.map { ex in
             ExerciseRow(exercise: ex, rows: ex.sets.enumerated().filter(\.element.done).map { i, set in
                 Row(index: i, set: set, oneRepMax: ex.exercise.logType.hasLoad ? OneRepMax.estimate(loadKg: set.value.loadKg, reps: set.value.reps) : nil)
             })
@@ -646,6 +670,30 @@ public struct SessionSummary: Sendable, Equatable {
 
 /// O que aparece fora do app durante a sessão (Live Activity no iOS, ADR-0039; aviso do fim do descanso).
 public struct SessionGlance: Sendable, Equatable, Codable {
+    /// The clock of the set outside the app (RF-SAU-EXECUCAO-016 C11). The system counts from the dates by itself; while
+    /// the person takes position, it shows the time about to start.
+    public struct Clock: Sendable, Equatable, Codable, Hashable {
+        public let stopwatch: Bool
+        public let startsAt: Date
+        /// Zero of the countdown, of this side; nil in a stopwatch.
+        public let endsAt: Date?
+        public let targetSeconds: Int?
+        /// The first of two sides: the action changes sides.
+        public let firstSide: Bool
+        /// Standing still: the seconds on display.
+        public let pausedSeconds: Int?
+
+        init(_ t: SetTimer) {
+            let target = Double(t.targetSeconds ?? 0)
+            let start = t.phase == .run ? t.startedAt : t.startedAt.addingTimeInterval(Double(SetTimerRules.prepareSeconds))
+            stopwatch = t.stopwatch; targetSeconds = t.targetSeconds; startsAt = start
+            endsAt = t.stopwatch ? nil : start.addingTimeInterval(target)
+            firstSide = t.perSide && t.firstSide == nil
+            // The reading of a paused clock does not depend on the time.
+            pausedSeconds = !t.isPaused ? nil : t.phase == .run ? SetTimerRules.read(t, at: t.startedAt).seconds : t.targetSeconds
+        }
+    }
+
     public let memberId: String
     public let workoutName: String
     public let exerciseName: String
@@ -660,18 +708,24 @@ public struct SessionGlance: Sendable, Equatable, Codable {
     /// O treino em pausa, e o que faltava do descanso quando ele parou.
     public let paused: Bool
     public let restPausedLeft: Int?
+    public let durationSeconds: Int?
+    public let clock: Clock?
 
     public init?(_ s: WorkoutSession, language: AppLanguage) {
-        guard s.state == .inProgress, let ex = s.current else { return nil }
+        // A clock running is what the person wants to see, also with another exercise on screen.
+        let timed = s.timer.flatMap { s.exercises.indices.contains($0.exercise) ? $0 : nil }
+        guard s.state == .inProgress, let ex = timed.map({ s.exercises[$0.exercise] }) ?? s.current else { return nil }
+        clock = timed.map(Clock.init)
         memberId = s.memberId
         workoutName = s.workoutName
         exerciseName = ex.exercise.name(language)
         setCount = ex.sets.count
-        let index = ex.currentSetIndex ?? max(0, ex.sets.count - 1)
+        let index = timed?.set ?? ex.currentSetIndex ?? max(0, ex.sets.count - 1)
         setNumber = min(ex.sets.count, index + 1)
         let set = ex.sets.indices.contains(index) ? ex.sets[index].value : LoggedSet()
         loadKg = set.loadKg
         reps = set.reps
+        durationSeconds = timed?.targetSeconds ?? set.durationSeconds
         let held = s.rest?.isPaused == true
         restEndsAt = held ? nil : s.rest?.endsAt
         restTotalSeconds = s.rest?.totalSeconds
@@ -711,6 +765,7 @@ public enum SessionPause {
         guard s.pausedAt == nil else { return }
         s.pausedAt = now
         if var r = s.rest { hold(&r, withWorkout: true, at: now); s.rest = r }
+        if var t = s.timer { SetTimerRules.hold(&t, withWorkout: true, at: now); s.timer = t }
         s.lastActivityAt = now
     }
 
@@ -720,6 +775,7 @@ public enum SessionPause {
         s.pausedTotal = pausedSeconds(s, at: now)
         s.pausedAt = nil
         if var r = s.rest, r.pausedWithWorkout == true { release(&r, at: now); s.rest = r }
+        if var t = s.timer, t.pausedWithWorkout == true { SetTimerRules.release(&t, at: now); s.timer = t }
         s.lastActivityAt = now
     }
 

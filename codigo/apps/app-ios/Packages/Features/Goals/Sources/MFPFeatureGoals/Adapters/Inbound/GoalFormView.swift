@@ -7,6 +7,7 @@ public struct GoalFormView: View {
     let sectionNav: AnyView
     let onBack: () -> Void
     let onDone: () -> Void
+    @State private var snackbar = MfpSnackbarCenter()
 
     /// Medidas mais comuns em objetivos, mostradas antes de "Ver as 25 medidas" (as do protótipo aprovado).
     static let featured = ["circumference-waist", "circumference-abdomen", "circumference-arm-flexed-right",
@@ -20,11 +21,13 @@ public struct GoalFormView: View {
 
     public var body: some View {
         HealthPage(title: editing ? T.goalsEditTitle : T.goalsNew, overline: T.navHealth, onBack: back, sectionNav: sectionNav,
-                   data: model.data, select: { id in Task { await model.select(member: id) } }, form: true, spacing: 10) {
-            if editing { editFields } else { steps }
+                   data: model.data, select: { id in Task { await model.select(member: id) } }, form: true, spacing: 10,
+                   snackbar: snackbar) {
+            if model.data == nil { GoalsNotRead(model: model) } else if editing { editFields } else { steps }
         } dock: {
-            GoalsDock(dockTitle, disabled: !model.canContinue, busy: model.busy) { primary() }
+            if model.data != nil { GoalsDock(dockTitle, disabled: !model.canContinue, busy: model.busy) { primary() } }
         }
+        .goalsNotice(model.session, on: snackbar)
         .task { if model.state == .loading { await model.refresh() } }
     }
 
