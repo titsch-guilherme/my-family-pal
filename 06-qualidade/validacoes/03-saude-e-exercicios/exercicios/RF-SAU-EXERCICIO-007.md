@@ -100,7 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-25 | `325a22391` | Local Linux (nuvem): capturas no Chromium | passou | [PR 774](https://github.com/titsch-guilherme/my-family-pal/pull/774), depois do contrato `GetExercise` atual |
 | E6 | 2026-12-26 | `7a02a887c` | Local Linux (nuvem): Vitest (api-agente) | passou | [PR 811](https://github.com/titsch-guilherme/my-family-pal/pull/811), `tests/conversations/workouts.test.ts` |
 | E7 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105; o iPhone ainda não tem o vídeo do exercício |
-| E8 | 2026-12-26 | `961d0fa405` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/historico-e-recordes-ios`; app-ios workouts 300, goals 105, core 131, capturas 99 e 3 jornadas simuladas do Maestro |
+| E8 | 2026-12-26 | `961d0fa405` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911), branch `claude/historico-e-recordes-ios`; app-ios workouts 300, goals 105, core 131, capturas 99 e 3 jornadas simuladas do Maestro |
 
 ## 3. RNF verificados junto
 

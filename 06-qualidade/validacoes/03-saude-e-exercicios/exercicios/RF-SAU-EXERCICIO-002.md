@@ -92,7 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-24 | `d8ebaf719` | Local Linux (nuvem): Vitest (contratos 596; serviço: command-side 259, query-side 122; web-app: workouts 314, goals 116, ui-web 117) e capturas no Chromium | passou | [PR 439](https://github.com/titsch-guilherme/my-family-pal/pull/439), com a `main` em `141fb32fa` |
 | E15 | 2026-12-24 | `b573c3946` | Local Linux (nuvem): Vitest (api-agente) | passou | PR titsch-guilherme/my-family-pal#626 (teste do assistente, DEC-1030) |
 | E16 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
-| E17 | 2026-12-26 | `961d0fa405` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/historico-e-recordes-ios`; app-ios workouts 300, goals 105, core 131, capturas 99 e 3 jornadas simuladas do Maestro |
+| E17 | 2026-12-26 | `961d0fa405` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911), branch `claude/historico-e-recordes-ios`; app-ios workouts 300, goals 105, core 131, capturas 99 e 3 jornadas simuladas do Maestro |
 
 ## 3. RNF verificados junto
 

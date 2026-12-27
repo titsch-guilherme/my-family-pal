@@ -122,7 +122,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-23 | `1742fe70` | Local Linux (Vitest) | passou | PR titsch-guilherme/my-family-pal#424; suítes do serviço: command-side 241 e query-side 100, todas passaram, com a recusa de data de mais de 30 dias |
 | E12 | 2026-12-23 | `7b18ad13` | Local Linux (Vitest; capturas no Chromium) | passou | PR titsch-guilherme/my-family-pal#424; web-app: workouts 281 testes e as capturas da tela de planos |
 | E13 | 2026-12-24 | `650171fd2` | Local macOS: JVM (Gradle), Roborazzi, Maestro simulado e jornadas do Android contra dev (emulador de referência) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561); Android: 798 testes do módulo 03, 2 fluxos simulados e as jornadas do 03 |
-| E14 | 2026-12-26 | `f5b6b904e` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/registrar-feito-ios`; app-ios workouts 332 testes e 256 capturas da tela de treinos, 3 de "registrado" aceitas na DEC-2112 |
+| E14 | 2026-12-26 | `f5b6b904e` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911), branch `claude/registrar-feito-ios`; app-ios workouts 332 testes e 256 capturas da tela de treinos, 3 de "registrado" aceitas na DEC-2112 |
 
 ## 3. RNF verificados junto
 

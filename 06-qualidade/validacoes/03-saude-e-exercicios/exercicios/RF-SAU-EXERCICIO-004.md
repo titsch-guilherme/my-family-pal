@@ -102,8 +102,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-25 | `347e081e3` | Local Linux (nuvem): JVM, Gradle, com capturas Roborazzi | passou | PR titsch-guilherme/my-family-pal#776; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2019): treinos, metas e design system 821 |
 | E17 | 2026-12-26 | `66b043a24` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#868; o serviço recusa excluir o único exercício de um treino (C04, rodada r40): command-side 324 |
 | E18 | 2026-12-27 | `df2055b3cb` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#906; suítes inteiras no web: workouts 485, goals 170, teclado 25; o app avisa quando o comando falha e mantém o que foi digitado (DIV-2180, DIV-2085); 31 capturas refeitas, ≥ 98,7%; C04 com o texto próprio |
-| E19 | 2026-12-26 | `e9f555219` | Local (swift test, macOS) | passou | branch `claude/editar-exercicio-ios`; editar, duplicar pelo formulário e excluir na página do exercício (DIV-2158): app-ios workouts 311 testes; a jornada 09 ainda não rodou no iPhone |
-| E20 | 2026-12-26 | `5666e3508` | Local (swift test, macOS) | passou | branch `claude/editar-exercicio-ios`, com a main; o texto do C04 (DIV-2159) e o segundo toque em "Excluir" (DIV-2182): app-ios workouts 313 testes; a jornada 09 ainda não rodou no iPhone |
+| E19 | 2026-12-26 | `e9f555219` | Local (swift test, macOS) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911), branch `claude/editar-exercicio-ios`; editar, duplicar pelo formulário e excluir na página do exercício (DIV-2158): app-ios workouts 311 testes; a jornada 09 ainda não rodou no iPhone |
+| E20 | 2026-12-26 | `5666e3508` | Local (swift test, macOS) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911), branch `claude/editar-exercicio-ios`, com a main; o texto do C04 (DIV-2159) e o segundo toque em "Excluir" (DIV-2182): app-ios workouts 313 testes; a jornada 09 ainda não rodou no iPhone |
 
 ## 3. RNF verificados junto
 

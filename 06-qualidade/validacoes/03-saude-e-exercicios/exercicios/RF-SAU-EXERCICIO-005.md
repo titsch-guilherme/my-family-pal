@@ -98,7 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-24 | `1ad55406f` | Local (JVM, Gradle) | passou | PR das sessões ordenadas por instante; módulos Android do 03 |
 | E14 | 2026-12-24 | `fff300362` | Local (swift test, macOS) | passou | [PR 623](https://github.com/titsch-guilherme/my-family-pal/pull/623); Workouts 251 (com os três testes deste RF), goals 104, core 116, capturas do 03 92 e 3 jornadas Maestro sobre dados em memória |
 | E15 | 2026-12-25 | `8e0acff8f` | Local (Vitest) | passou | [PR 681](https://github.com/titsch-guilherme/my-family-pal/pull/681); `workoutName` em cada sessão do `GetExerciseHistory`; command-side 299, query-side 174 |
-| E16 | 2026-12-26 | `961d0fa405` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/historico-e-recordes-ios`; app-ios workouts 300, goals 105, core 131, capturas 99 e 3 jornadas simuladas do Maestro |
+| E16 | 2026-12-26 | `961d0fa405` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911), branch `claude/historico-e-recordes-ios`; app-ios workouts 300, goals 105, core 131, capturas 99 e 3 jornadas simuladas do Maestro |
 
 ## 3. RNF verificados junto
 
