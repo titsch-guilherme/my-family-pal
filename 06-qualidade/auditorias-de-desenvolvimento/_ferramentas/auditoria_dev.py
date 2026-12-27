@@ -287,6 +287,9 @@ def cmd_testes(a) -> None:
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
+            if titulos and na_pasta(s["pasta"], JORNADAS_MOBILE):   # antes da junção: só o que rodou agora
+                n = registrar_tentativas(saida, meta, s["componente"], {titulos[j] for j in pedidas or titulos})
+                print(f"  tentativas registradas: {n} em {os.path.join(raiz_imagens(), TENTATIVAS)}")
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)
@@ -2018,6 +2021,38 @@ def jornadas_sem_resultado(mod: str, s: dict, arq: str) -> list[str]:
     return [j for j, titulo in jornadas_da_suite(mod, s).items() if titulo not in nomes]
 
 
+TENTATIVAS = "tentativas-das-jornadas.jsonl"   # na pasta das imagens, fora do repositório: sobrevive à worktree
+
+
+def registrar_tentativas(xml: str, meta: dict, comp: str, titulos: set[str]) -> int:
+    """Acrescenta uma linha por jornada rodada, com o resultado, o tempo e o motivo da falha (DEC-2384); devolve quantas.
+
+    `titulos`: as jornadas que a rodada pediu. A que não chegou ao XML entra como `sem resultado`. O tempo do build vem de
+    `MFP_BUILD_S` (segundos), que quem compilou o app põe no ambiente; sem ele, fica nulo.
+    """
+    aparelho = os.environ.get({"app-android": "MFP_ANDROID_DEVICE", "app-ios": "MFP_IOS_DEVICE"}[comp], "")
+    build = os.environ.get("MFP_BUILD_S", "")
+    base = {"data": meta["data"], "sha": meta["sha"], "componente": comp, "maquina": os.uname().nodename, "aparelho": aparelho,
+            "carga": round(os.getloadavg()[0], 1), "build_s": int(build) if build.isdigit() else None}
+    try:
+        casos = list(ET.parse(xml).getroot().iter("testcase"))
+    except (ET.ParseError, FileNotFoundError):
+        casos = []
+    linhas = []
+    for tc in casos:
+        falha = next((f for f in (tc.find("failure"), tc.find("error")) if f is not None), None)
+        motivo = "" if falha is None else (falha.get("message") or falha.text or "sem mensagem").strip()[:300]
+        linhas.append({**base, "jornada": tc.get("name", ""), "resultado": "passou" if falha is None else "falhou",
+                       "tempo_s": float(tc.get("time") or 0), "motivo": motivo})
+    for t in sorted(titulos - {l["jornada"] for l in linhas}):
+        linhas.append({**base, "jornada": t, "resultado": "sem resultado", "tempo_s": 0.0, "motivo": f"o comando saiu com {meta['codigo_saida']}"})
+    destino = os.path.join(raiz_imagens(), TENTATIVAS)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with open(destino, "a", encoding="utf-8") as f:   # uma escrita só: threads do mesmo Mac gravam no mesmo arquivo
+        f.write("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in linhas))
+    return len(linhas)
+
+
 def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, pedidas: set[str]) -> dict:
     """Junta em `arq` a rodada de algumas jornadas ao resultado anterior da suíte e devolve o `meta.json` do conjunto.
 
@@ -2197,9 +2232,10 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
 PRIMEIRO_ACESSO = ("01-identidade-e-familia", "01-primeiro-acesso")   # a jornada curta que prova o código comum do app (DEC-2380)
 
 
-# A seção do app e o módulo de cliente que a desenha: a jornada que toca nela depende dele, mesmo que o RF seja de outro.
+# A seção do app (ou o botão que só ela tem) e o módulo de cliente que a desenha: a jornada que toca nela depende dele, mesmo que o RF seja de outro.
 SECOES = {"Cardápio": "menu", "Lista de compras": "menu", "Receitas": "recipes", "Alimentos": "foods", "Diário": "foods",
-          "Treinos": "workouts", "Objetivos": "goals"}
+          "Treinos": "workouts", "Objetivos": "goals",
+          "Novo treino": "workouts", "Iniciar este treino": "workouts", "Criar: Criar um objetivo": "goals"}   # quem chega pela aba "Saúde" ou pelo Início
 ABRE_SECAO = re.compile(r"""(?:tapOn:\s*(?:\n\s*text:\s*)?|SECAO:\s*)["'](%s)["']\s*$""" % "|".join(SECOES), re.M)
 
 
