@@ -529,7 +529,12 @@ public struct MemberHealth: Equatable, Sendable {
     public func history(of measure: MeasureKey) -> [ProgressEntry] {
         ProgressRules.newestFirst(entries.filter { $0.memberId == member.memberId && $0.measure.same(as: measure) })
     }
-    public func name(of memberId: String) -> String? { members.first { $0.memberId == memberId }?.displayName }
+    /// What the service sends when the team recorded the entry (RN-BKO-API-004).
+    public static let teamAuthor = "Equipe My Family Pal"
+    /// Who recorded an entry: a member or the team. Nil for someone who left the family, known only by the id.
+    public func authorName(_ createdBy: String) -> String? {
+        createdBy == Self.teamAuthor ? createdBy : members.first { $0.memberId == createdBy }?.displayName
+    }
 
     /// Objetivos ativos que contam a medida (RN-SAU-PROGRESSO-008).
     public func activeGoals(for measure: MeasureKey) -> [Goal] { goals.filter { $0.status == .active && $0.measure.same(as: measure) } }

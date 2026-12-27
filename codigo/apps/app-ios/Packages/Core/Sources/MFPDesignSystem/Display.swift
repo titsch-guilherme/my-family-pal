@@ -451,6 +451,16 @@ public final class MfpDocks {
     public init() {}
     public var height: CGFloat { heights.values.max() ?? 0 }
     func set(_ id: UUID, _ height: CGFloat?) { if heights[id] != height { heights[id] = height } }
+
+    /// The docks on screen that show what stays above the navigation (`MfpAboveDock`): while one screen gives place to
+    /// another there are two, and only the one that came last draws it.
+    private var carriers: [UUID] = []
+    /// A dock on screen shows it, so the app does not.
+    public var carriesAboveNavigation: Bool { !carriers.isEmpty }
+    func carries(_ id: UUID) -> Bool { carriers.last == id }
+    func setCarrier(_ id: UUID, _ on: Bool) {
+        if on, !carriers.contains(id) { carriers.append(id) } else if !on, carriers.contains(id) { carriers.removeAll { $0 == id } }
+    }
 }
 
 extension EnvironmentValues {
@@ -469,7 +479,14 @@ public struct MfpActionDock<Content: View>: View {
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
 
     public var body: some View {
-        let regular = sizeClass == .regular
+        MfpAboveDock { dock(regular: sizeClass == .regular) }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0; docks?.set(id, $0) }
+            // A destination that leaves the screen stays mounted: only the dock on screen counts.
+            .onAppear { if height > 0 { docks?.set(id, height) } }
+            .onDisappear { docks?.set(id, nil) }
+    }
+
+    private func dock(regular: Bool) -> some View {
         HStack(spacing: MfpSpace.s3) {
             if regular { Spacer(minLength: 0) }
             // Regular: o botão (que é de bloco por padrão) fica do tamanho do rótulo, com no mínimo 220 pt (flex: none).
@@ -487,10 +504,6 @@ public struct MfpActionDock<Content: View>: View {
             LinearGradient(stops: [.init(color: MfpColor.bgApp.opacity(0), location: 0), .init(color: MfpColor.bgApp, location: 0.28)],
                            startPoint: .top, endPoint: .bottom)
         )
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0; docks?.set(id, $0) }
-        // A destination that leaves the screen stays mounted: only the dock on screen counts.
-        .onAppear { if height > 0 { docks?.set(id, height) } }
-        .onDisappear { docks?.set(id, nil) }
     }
 }
 

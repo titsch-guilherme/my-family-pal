@@ -49,7 +49,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "Subida da casa da Ana"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000
@@ -63,7 +63,19 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Escolha como registrar."
     timeout: 10000
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo texto, e só o campo, que é o segundo, abre o menu.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Como registrar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Como registrar"
+          index: 1
 - tapOn: "Carga e repetições"
 - assertNotVisible: "Escolha como registrar."
 - tapOn: "Salvar e adicionar"
@@ -72,8 +84,11 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "rosca direta"
-- hideKeyboard
-- tapOn: "Escolher Rosca direta"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible: ".*2 exercícios.*"
@@ -84,16 +99,22 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "subida da casa"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Escolher Subida da casa da Ana"
     timeout: 30000
-- tapOn: "Escolher Subida da casa da Ana"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Subida da casa da Ana"
 - tapOn: "subida da casa"
 - eraseText: 20
 - inputText: "rosca direta"
-- hideKeyboard
-- tapOn: "Escolher Rosca direta"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible:
@@ -109,7 +130,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "subida da casa"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Da família"
     timeout: 20000
@@ -126,7 +147,7 @@ onFlowComplete:
     env:
       ATUAL: "Subida da casa da Ana"
       NOVO: "Subida da varanda da Ana"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     notVisible: "Editar exercício"
@@ -177,7 +198,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "subida da varanda"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Da família"
     timeout: 20000
@@ -246,7 +267,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "subida da varanda da ana"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000

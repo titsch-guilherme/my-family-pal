@@ -18,7 +18,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -200,6 +202,8 @@ private fun EditBody(ui: WorkoutEditUi, vm: WorkoutEditViewModel) {
             HorizontalDivider(color = c.borderDefault)
         } } }
     }
+    // Without exercises "Salvar" is off: this says why (RF-SAU-TREINO-003 C03, DIV-2291).
+    if (ui.exercises.isEmpty()) Text(stringResource(R.string.workouts_need_one_exercise), style = bodySm(), color = c.dangerFg, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     Text(stringResource(R.string.workouts_estimated_duration, duration(Workouts.estimatedMinutes(ui.workout.copy(exercises = ui.exercises)))), style = bodySm(), color = c.textSecondary)
     MfpButton(stringResource(R.string.workouts_add_exercise), vm::addExercise, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add, modifier = Modifier.fillMaxWidth())
     MfpButton(stringResource(R.string.workouts_delete_workout), vm::askDelete, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())

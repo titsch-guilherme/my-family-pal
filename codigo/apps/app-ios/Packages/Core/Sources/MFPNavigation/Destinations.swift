@@ -40,7 +40,7 @@ extension Tab {
         switch route {
         case .home: .home
         case .menu, .diary, .recipes, .foods, .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets: .nutrition
-        case .workouts, .goals, .measurements: .health
+        case .workouts, .savedWorkoutSummary, .goals, .measurements: .health
         case .assistant: .assistant
         case .family, .familyAdd, .familyMember, .account, .navigationSettings,
              .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense, .familyPreferences: .family

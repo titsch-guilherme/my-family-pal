@@ -201,8 +201,22 @@ class WorkoutsScreenTest {
         // A workout that loses its last exercise cannot be saved.
         val before = exercises(LEGS1)
         before.forEach { e -> x.tapLabel("Ações de ${e.name}"); if (x.count("Remover do dia") == 1) x.tap("Remover do dia") }
+        x.sees("Escolha ao menos um exercício.")
         x.tap("Salvar")
         assertTrue(exercises(LEGS1).isNotEmpty())
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-003) C03 O unico exercicio do treino nao sai pelo detalhe`() {
+        x.plan()
+        x.tap("Adicionar treino")
+        val id = create("Prancha")
+        val before = exercises(id)
+        day(world.workout(id).name)
+        x.tapLabel("Ações de Prancha")
+        x.tap("Remover do dia")
+        x.sees("Escolha ao menos um exercício.", "Prancha")
+        assertEquals(before, exercises(id))
     }
 
     @Test

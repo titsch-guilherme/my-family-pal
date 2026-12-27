@@ -331,6 +331,7 @@
     <string name="workouts_delete_plan">Excluir plano de treino</string>
     <string name="workouts_delete_plan_body">O plano de treino some dos planos guardados. Os %1$s e as sessões ficam, em Treinos livres.</string>
     <string name="workouts_workout_actions">Ações do treino</string>
+    <string name="workouts_need_one_exercise">Escolha ao menos um exercício.</string>
 
     <string name="session_member_workout">Treino do %1$s</string>
     <string name="session_logged_by_you">registrado por você</string>

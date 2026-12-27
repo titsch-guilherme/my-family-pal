@@ -1,0 +1,124 @@
+import MFPDesignSystem
+import SwiftUI
+
+/// ResumoTreino de um treino já salvo (`jaSalvo`, `jaSalvoMarcado`, `jaSalvoAtualizado`, `jaSalvoLivre`), como o assistente
+/// o abre (RF-SAU-EXECUCAO-017): os mesmos números, só para ler, e o cartão "Levar para o treino".
+public struct SavedSummaryView: View {
+    @Bindable var model: SavedSummaryModel
+    let onBack: () -> Void
+    @State private var snackbar: MfpSnackbarCenter
+    @Environment(\.mfpLeadingNavigationWidth) private var leadingInset
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    public init(model: SavedSummaryModel, onBack: @escaping () -> Void) {
+        self.model = model; self.onBack = onBack
+        // Como no SummaryView, o aviso que já existe nasce na tela.
+        let center = MfpSnackbarCenter()
+        if let n = model.notice { center.show(Self.message(n)) }
+        _snackbar = State(initialValue: center)
+    }
+
+    public var body: some View {
+        GeometryReader { geo in
+            VStack(spacing: 0) {
+                MfpTopBar("", overline: overline, backLabel: T.commonBack, onBack: onBack).healthPageTop(sizeClass)
+                switch model.state {
+                case .loading:
+                    MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
+                        .padding(.horizontal, HealthPage.margin(sizeClass)).frame(maxHeight: .infinity, alignment: .top)
+                case .failed:
+                    HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) {
+                        MfpButton(T.commonRetry, fullWidth: false) { Task { await model.load() } }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                case .ready(let c):
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840) }
+                            .frame(maxWidth: HealthPage.content, alignment: .leading)
+                            .padding(.horizontal, HealthPage.margin(sizeClass))
+                            .padding(.top, MfpSpace.s2)
+                            .padding(.bottom, model.offered ? 96 : MfpSpace.s6)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .safeAreaInset(edge: .bottom, spacing: 0) { if model.offered { dock } }
+                }
+            }
+            .background(MfpColor.bgApp)
+        }
+        .overlay {
+            // Centrado na janela inteira, como no SummaryView; com o botão na tela, fica acima dele.
+            Color.clear.mfpSnackbar(snackbar)
+                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: model.offered ? -84 : -12)
+                .allowsHitTesting(snackbar.current != nil)
+        }
+        .onChange(of: model.notice) { _, notice in if let notice { snackbar.show(Self.message(notice)) } }
+        .task { if model.state.value == nil { await model.load() } }
+    }
+
+    private static func message(_ n: SavedSummaryModel.Notice) -> MfpSnackbarMessage {
+        switch n {
+        case .updated: MfpSnackbarMessage(T.summaryWorkoutUpdated)
+        case .workoutChanged: MfpSnackbarMessage(T.summaryWorkoutChanged, error: true)
+        case .failed: MfpSnackbarMessage(T.workoutsError, error: true)
+        }
+    }
+
+    private var overline: String {
+        guard let s = model.state.value?.saved else { return "" }
+        return T.healthJoinDot(s.workoutName ?? T.workoutsFreeWorkout, Fmt.weekdayDayMonth(s.performedAt))
+    }
+
+    @ViewBuilder private func content(_ c: SavedSummaryModel.Content, wide: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            MfpParagraph(T.summaryTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1).accessibilityAddTraits(.isHeader)
+            if !c.viewerName.isEmpty {
+                Text(SummaryNumbers.praise(c.viewerName, records: c.saved.summary.records))
+                    .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14)
+            }
+        }
+        SummaryNumbers(summary: c.saved.summary, wide: wide, regular: sizeClass == .regular)
+        if model.offered { options(c.saved) }
+    }
+
+    private func options(_ s: SavedSession) -> some View {
+        MfpCard {
+            Text(T.summaryBringToWorkout).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 10) {
+                if model.offersNewWorkout {
+                    MfpCheckbox(T.summarySaveAsNew, isOn: $model.saveAsNew, description: T.summarySaveAsNewHelp)
+                    if model.saveAsNew { MfpField(T.workoutsWorkoutName, text: $model.newWorkoutName, maxLength: 60) }
+                } else {
+                    if model.offersUpdate { MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: Self.lines(s)) }
+                    if model.offersLoads { MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads) }
+                }
+            }
+            .padding(.top, 4)
+        }
+        .disabled(model.busy)
+    }
+
+    /// Uma linha por mudança com nome: trocas, descansos e supersets.
+    static func lines(_ s: SavedSession) -> String? {
+        guard let c = s.changes else { return nil }
+        let all = c.swaps.map { T.summaryUpdateWorkoutHelp($0.from, $0.to, s.workoutName ?? "") }
+            + c.rests.map { T.healthJoinDot($0.exercise, T.sessionRestChip(Fmt.clock($0.seconds))) }
+            + c.supersets.map { T.healthJoinDot(T.workoutsSuperset, Fmt.list($0)) }
+        return all.isEmpty ? nil : all.joined(separator: "\n")
+    }
+
+    private var dock: some View {
+        let regular = sizeClass == .regular
+        return HStack(spacing: 10) {
+            if regular { Spacer(minLength: 0) }
+            MfpButton(model.offersNewWorkout ? T.summarySaveNewAction : T.summaryUpdateAction, busy: model.busy, large: true) { Task { await model.take() } }
+                .disabled(!model.canTake && !model.busy)
+                .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
+        }
+        .padding(.horizontal, regular ? MfpSpace.s6 : MfpSpace.s4)
+        .padding(.vertical, MfpSpace.s3)
+        .background(LinearGradient(stops: [.init(color: MfpColor.bgApp.opacity(0), location: 0), .init(color: MfpColor.bgApp, location: 0.28)],
+                                   startPoint: .top, endPoint: .bottom))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.summaryBringToWorkout)
+    }
+}
