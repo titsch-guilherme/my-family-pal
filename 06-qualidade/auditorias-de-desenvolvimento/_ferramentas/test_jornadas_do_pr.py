@@ -83,6 +83,20 @@ class ChoiceTest(unittest.TestCase):
         self.assertEqual({m for m, _ in jp.jornadas(self.e2e, "and")}, {MOD})
 
 
+class CompleteRunSummaryTest(unittest.TestCase):
+    def test_names_each_journey_that_did_not_pass(self):
+        texto, passou = jp.resumo_da_rodada("and", {MOD: {"01-a": "passou", "02-b": "falhou", "03-c": "sem resultado"}}, "abc", "d")
+        self.assertFalse(passou)
+        self.assertIn("1 de 3 jornadas passaram", texto)
+        self.assertIn(f"| `{MOD}/02-b` | falhou |", texto)
+        self.assertIn(f"| `{MOD}/03-c` | sem resultado |", texto)
+
+    def test_a_clean_run(self):
+        texto, passou = jp.resumo_da_rodada("ios", {MOD: {"01-a": "passou"}}, "abc", "d")
+        self.assertTrue(passou)
+        self.assertNotIn("| Jornada |", texto)
+
+
 class RepositoryTest(unittest.TestCase):
     def test_every_file_a_journey_names_exists(self):
         """A reference the reader gets wrong would drop a journey from the list without a word."""
