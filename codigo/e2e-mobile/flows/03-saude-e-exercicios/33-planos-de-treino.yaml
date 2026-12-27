@@ -46,10 +46,10 @@ onFlowComplete:
     timeout: 30000
 - tapOn: "Criar plano de treino"
 - runFlow:
-    file: ../../subflows/preencher.yaml
+    file: ../../subflows/tocar-campo.yaml
     env:
       CAMPO: "Nome"
-      TEXTO: "Plano da jornada"
+- inputText: "Plano da jornada"
 - runFlow:
     file: ../../subflows/salvar-dialogo.yaml
     env:

@@ -42,19 +42,22 @@ onFlowComplete:
     timeout: 30000
 
 # Treino com um exercício de carga e um de peso corporal, sem alvo de carga e sem sessão anterior.
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "rosca direta"
-- hideKeyboard
-- tapOn: "Escolher Rosca direta"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "rosca direta"
 - eraseText: 20
 - inputText: "barra fixa"
-- hideKeyboard
-- tapOn: "Escolher Barra fixa"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Barra fixa"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible: ".*2 exercícios.*"
