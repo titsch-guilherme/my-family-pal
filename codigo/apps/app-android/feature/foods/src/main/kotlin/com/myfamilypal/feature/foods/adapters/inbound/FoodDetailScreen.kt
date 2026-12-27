@@ -188,7 +188,7 @@ private fun SheetAction(icon: androidx.compose.ui.graphics.vector.ImageVector, t
 private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: ActionError?, onChoose: (String) -> Unit, onMenuMeals: () -> Unit) {
     val f = c.food
     if (c.family) {
-        val createdBy = f.createdBy?.let { stringResource(R.string.foods_created_by, c.context.memberNames[it] ?: it, FoodsFormat.shortDate(f.createdAt.orEmpty())) }
+        val createdBy = f.createdBy?.let(c.context::authorName)?.let { stringResource(R.string.foods_created_by, it, FoodsFormat.shortDate(f.createdAt.orEmpty())) }
         val barcode = f.barcode?.let { stringResource(R.string.foods_barcode_line, it) }
         Note(listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, f.brand.takeIf { f.branded }, createdBy, barcode).joinToString(" · "))
         RestrictionBadges(f)
