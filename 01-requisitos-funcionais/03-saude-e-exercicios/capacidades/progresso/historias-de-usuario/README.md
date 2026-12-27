@@ -3,7 +3,7 @@ id: HU-SAU-PROGRESSO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-10
+atualizado: 2026-12-27
 ---
 
 # historias-de-usuario — progresso
@@ -114,6 +114,7 @@ Cenário: Dependente com conta vinculada
 Cenário: Exclusão confirmada
   Quando o dono escolhe "Excluir" no registro de 7/12 e confirma
   Então o registro é removido, o valor atual e o gráfico são recalculados
+  E o app mostra "Registro excluído."
 
 Cenário: Registro inicial
   Quando o dono tenta excluir o registro inicial do objetivo
@@ -165,7 +166,7 @@ Cenário: Com objetivo ativo da mesma medida
 
 **Como** responsável, **quero** registrar o progresso do dependente, e **como** dependente com conta vinculada, **quero** registrar o meu próprio, **para** acompanhar sem depender de ninguém.
 
-- Origem: pedido (iteração 3); (decidido em 2026-12-07, PQ-026). Regras: `RN-SAU-PROGRESSO-002`; `RN-IDF-MEMBRO-005`, `-007`.
+- Origem: pedido (iteração 3); (decidido em 2026-12-07, PQ-026). Regras: `RN-SAU-PROGRESSO-002`; `RN-SAU-OBJETIVO-008`; `RN-IDF-MEMBRO-005`, `-007`.
 
 ```gherkin
 Cenário: Responsável registra
@@ -177,6 +178,7 @@ Cenário: Dependente com conta registra o próprio
   Dado que "Theo" tem conta vinculada
   Quando registra o próprio peso
   Então o registro é salvo, com Theo como autor
+  E a escolha "De quem são os dados" não aparece, porque só há uma pessoa
 
 Cenário: Dependente não registra de outro
   Quando Theo tenta registrar para outro membro
@@ -193,7 +195,7 @@ Cenário: Quem não é da família
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Responsável registra | agente, sau | and, ios, web | — | and, ios, web |
-| C02 Dependente com conta registra o próprio | sau | and, ios, web | — | and, ios, web |
+| C02 Dependente com conta registra o próprio | sau | and, ios, web | and, ios, web | and, ios, web |
 | C03 Dependente não registra de outro | sau | and, ios, web | — | and, ios, web |
 | C04 Quem não é da família | sau | and, ios, web | — | and, ios, web |
 

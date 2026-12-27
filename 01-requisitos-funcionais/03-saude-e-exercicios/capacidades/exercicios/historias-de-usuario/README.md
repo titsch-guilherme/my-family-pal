@@ -3,7 +3,7 @@ id: HU-SAU-EXERCICIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # historias-de-usuario — exercicios
@@ -130,7 +130,7 @@ Cenário: Exercício por tempo (proposta, 2026-12-24)
 |---|---|---|---|---|
 | C01 Criar | agente, sau | and, ios, web | — | and, ios, web |
 | C02 Campos mínimos | sau | and, ios, web | — | and, ios, web |
-| C03 Sem grupo muscular | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Sem grupo muscular | — | and, ios, web | and, ios, web | web |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | — | and, ios, web | and, ios, web | and, ios, web |
 | C05 Exercício por tempo (proposta, 2026-12-24) | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 
