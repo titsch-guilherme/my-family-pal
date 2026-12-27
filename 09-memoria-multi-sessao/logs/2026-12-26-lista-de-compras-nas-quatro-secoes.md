@@ -10,4 +10,5 @@ resumo: "Rodada r32 do 02 aprovada pelo Guilherme (DEC-2230): RF-ALI-COMPRAS-008
 - **Aprovação:** Guilherme, 2026-12-26 18:06 UTC, os oito itens da r32 (DEC-2230).
 - **Web:** `ShoppingListLink` e `useShoppingListBack` em `web-navigation`, usados por Diário, Receitas, Alimentos e Cardápio; a seção de origem vai no estado da navegação, e sem ela "Voltar" leva ao Cardápio. `shopping.title` ganhou os destinos `web:foods` e `web:recipes` (DIV-2230), sem texto novo.
 - **Android:** `ShoppingListButton` em Diário, Alimentos e Receitas; a volta à origem já vinha da pilha de navegação. "Ver cardápio", na lista vazia, usava "voltar" e iria à seção errada: agora abre o Cardápio. `shopping.title` ganhou os destinos `android:foods` e `android:recipes` (DIV-2231).
-- **Falta:** as jornadas E2E do web e do Android, e o iPhone. O serviço não muda.
+- **Jornada do web:** passo novo na `14-lista-de-compras`; a suíte web do 02 passou contra dev, 26 de 26.
+- **Falta:** o iPhone (o ícone, e "Ver cardápio" da lista vazia, que lá também só volta uma tela) e o passo novo da jornada Maestro `20-lista-de-compras`. O serviço não muda.
