@@ -85,7 +85,7 @@ onFlowComplete:
 # O botão da confirmação fica abaixo do texto dela.
 - tapOn:
     text: "Sair da conta"
-    below: "Você pode entrar de novo com a mesma conta Google quando quiser\\."
+    below: "Você pode entrar de novo quando quiser\\."
 - extendedWaitUntil:
     visible: "Entrar com e-mail"
     timeout: 30000
