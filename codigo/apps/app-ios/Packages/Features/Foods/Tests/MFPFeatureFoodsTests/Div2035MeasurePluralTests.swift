@@ -22,6 +22,13 @@ import Testing
         #expect(written(same, pt: true) == same)
     }
 
+    @Test("[RF-ALI-DIARIO-006] C05 palavras curtas também mudam; siglas de três letras ficam")
+    func shortWords() {
+        #expect(written(["ovo", "noz", "pé", "pá", "lua"], pt: true) == ["ovos", "nozes", "pés", "pás", "luas"])
+        #expect(written(["cda", "jar", "can"], pt: true) == ["cda", "jar", "can"])
+        #expect(written(["jar", "can", "box", "egg"], pt: false) == ["jars", "cans", "boxes", "eggs"])
+    }
+
     @Test("[RF-ALI-DIARIO-006] C05 em português, as medidas do catálogo base não ganham plural inventado")
     func baseCatalog() {
         let same = ["roll", "container", "cracker", "order", "shell", "pepper", "tbsp", "jumbo", "mini"]
