@@ -275,7 +275,7 @@ Depende de: EP-04, EP-05. Bloqueado por: restrição de rede (PQ-064) e RF da te
 | Rótulos de privacidade das lojas, política para público infantil | RNF-IOS-PRIV-001 |
 | DPO e canal do titular; plano de resposta a incidentes | RNF-PRIV-010/012 |
 
-Bloqueado por: validação jurídica de LGPD, consentimento, retenção, políticas de público infantil.
+Bloqueado por: consentimento, retenção, políticas de público infantil.
 
 Atualização (revisão geral, 2026-12-13): o módulo 01 já tem "Sair da família", "Excluir conta" e o aviso ao marcar dependente. Faltam:
 

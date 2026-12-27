@@ -46,8 +46,15 @@ const valuesOf = ({ kcal, proteinG, carbsG, fatG }: Values, locale: Locale): str
 const nutrientsOf = (nutrients: Nutrients | undefined, locale: Locale): string =>
   joined(...Object.entries(nutrients ?? {}).map(([id, value]) => `${NUTRIENTS[id]?.[locale] ?? id} ${numberLabel(value, locale)} ${NUTRIENTS[id]?.unit ?? ''}`.trim()));
 
+/** The kind that a food gets by default is "Porção", as in the apps, and not the "Porção padrão" of the catalog (DEC-2222). */
+const kindOf = (kind: string, locale: Locale): string => {
+  if (kind !== 'serving') return FOOD_KINDS[kind]?.[locale] ?? kind;
+  const serving = textOf('nutrition.serving', locale);
+  return serving.charAt(0).toLocaleUpperCase(locale) + serving.slice(1);
+};
+
 const measureOf = ({ kind, name, baseAmount }: Measure, state: State, reader: Reader): string =>
-  textOf('foods.measureEquals', reader.locale, { measure: name ?? FOOD_KINDS[kind]?.[reader.locale] ?? kind, amount: amountOf(baseAmount, state, reader) });
+  textOf('foods.measureEquals', reader.locale, { measure: name ?? kindOf(kind, reader.locale), amount: amountOf(baseAmount, state, reader) });
 
 const fittingDiets = (notFor: readonly string[] = []): string[] => Object.keys(FOOD_TRAITS.diets).filter((id) => !notFor.includes(id));
 
