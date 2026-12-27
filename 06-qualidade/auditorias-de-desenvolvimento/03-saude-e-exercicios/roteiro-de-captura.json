@@ -2675,6 +2675,7 @@
       "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
       "plataformas": [
         "web",
+        "and",
         "ios"
       ],
       "web": {
@@ -2699,6 +2700,7 @@
       "descricao": "Cartão Continuar com o descanso correndo",
       "plataformas": [
         "web",
+        "and",
         "ios"
       ],
       "web": {

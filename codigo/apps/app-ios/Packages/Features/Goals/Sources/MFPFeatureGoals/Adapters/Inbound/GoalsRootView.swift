@@ -41,6 +41,8 @@ public struct GoalsRootView: View {
         screen
             .onChange(of: stack) { _, s in onDepthChange(!s.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !stack.isEmpty { stack = [] } }
+            // The member left the family: the inner screens were theirs, and the section shows "Você" (DIV-2116).
+            .onChange(of: session.departures) { _, _ in list.closeOpen(); if !stack.isEmpty { stack = [] } }
             .onAppear { prepare(); onDepthChange(!stack.isEmpty) }
             // Objetivos asks over its own list; Medidas has no list, so it asks here.
             .mfpDialog(item: Binding(get: { section == .measurements ? list.deleting : nil }, set: { list.deleting = $0 })) { g in
@@ -83,11 +85,16 @@ public struct GoalsRootView: View {
             }
             form = f
         case .edit(let id):
-            let goal = list.data?.goal(id) ?? progress?.data?.goal(id)
-            form = GoalFormModel(useCases: useCases, session: session, editing: goal)
+            form = GoalFormModel(useCases: useCases, session: session, editing: Self.goalToEdit(id, open: progress, list: list))
         case .assessment:
             if assessment == nil { assessment = AssessmentModel(useCases: useCases, session: session) }
         }
+    }
+
+    /// The goal as the open progress screen shows it: the list below is only read again on the way back, so after one
+    /// change it still holds the goal from before (DIV-2331).
+    static func goalToEdit(_ id: String, open progress: ProgressModel?, list: GoalsListModel) -> Goal? {
+        progress?.data?.goal(id) ?? list.data?.goal(id)
     }
 
     @ViewBuilder private var screen: some View {

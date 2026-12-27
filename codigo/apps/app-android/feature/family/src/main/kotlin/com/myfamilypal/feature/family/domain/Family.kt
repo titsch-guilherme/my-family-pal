@@ -23,6 +23,8 @@ data class MyContext(
     val termsAcceptedAt: String? = null,
     /** Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01). */
     val removedFromFamilyName: String? = null,
+    /** Version in force on the service (cr01 IDF-003); `null` from services older than that field. */
+    val currentTermsVersion: String? = null,
 )
 
 data class FamilySummary(val familyId: String, val name: String, val adminMemberIds: List<String>, val activeMemberCount: Int)
@@ -79,6 +81,10 @@ object FamilyRules {
     fun viewerOf(context: MyContext): Viewer? = context.family?.let {
         Viewer(it.familyId, it.memberId, isAdmin = it.kind == MemberKind.Adult && it.role == MemberRole.Admin, isDependent = it.kind == MemberKind.Dependent)
     }
+
+    /** A version of the terms other than the accepted one is in force (RN-IDF-AUTH-011). */
+    fun hasNewTerms(context: MyContext): Boolean =
+        context.termsAcceptedVersion != null && context.termsAcceptedVersion != (context.currentTermsVersion?.takeIf { it.isNotBlank() } ?: CURRENT_TERMS_VERSION)
 
     /** You first; then the service order. */
     fun ordered(members: List<MemberItem>, viewer: Viewer): List<MemberItem> =

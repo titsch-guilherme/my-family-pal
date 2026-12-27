@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 class RfAliAlimento016Test : FoodsScreenTest() {
     private fun perServing() {
@@ -42,7 +43,22 @@ class RfAliAlimento016Test : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-ALIMENTO-016) C03 Porção sem quantidade`() {
+    fun `(RF-ALI-ALIMENTO-016) C03 Porção personalizada sem nome`() {
+        perServing()
+        s.fill(compose, "Porção do rótulo, g", "40")
+        s.fill(compose, "Carboidrato, g", "32")
+        s.fill(compose, "Proteína, g", "1")
+        s.fill(compose, "Gordura, g", "5")
+        s.exists("cria a medida “porção = 40 g”", substring = true)
+        s.click("Salvar")
+        val measure = assertNotNull(s.world.state.family.firstOrNull { it.name == "Biscoito de polvilho" }).measures.first()
+        assertEquals("serving", measure.kind)
+        assertEquals(40.0, measure.baseAmount)
+        assertTrue(measure.name.isNullOrBlank(), "expected no name, got \"${measure.name}\"")
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-016) porção do rótulo sem quantidade é recusada`() {
         perServing()
         s.fill(compose, "Carboidrato, g", "24")
         s.fill(compose, "Proteína, g", "0,3")

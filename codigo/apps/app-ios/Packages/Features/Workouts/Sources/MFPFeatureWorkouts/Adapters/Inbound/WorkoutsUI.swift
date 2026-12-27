@@ -149,10 +149,10 @@ struct LiveLayer<Content: View>: View {
 }
 
 extension View {
-    /// Teclado numérico com vírgula nos campos de carga (só no iOS).
-    @ViewBuilder func decimalKeyboard() -> some View {
+    /// Teclado numérico com vírgula nos campos de carga; no de tempo, o que tem ":" (só no iOS).
+    @ViewBuilder func decimalKeyboard(time: Bool = false) -> some View {
         #if os(iOS)
-        keyboardType(.decimalPad)
+        keyboardType(time ? .numbersAndPunctuation : .decimalPad)
         #else
         self
         #endif

@@ -212,8 +212,8 @@
     "TEXTO:common.name": "eb23c6b48867fa6a",
     "TEXTO:common.nameHelp": "7500943e31e1e82e",
     "TEXTO:common.nameInvalid": "a7f158ddcf012c62",
-    "TEXTO:common.network": "7d5f79ebad596a25",
-    "TEXTO:common.retry": "d025101e9a5c78a6",
+    "TEXTO:common.network": "2d3181208cde3a98",
+    "TEXTO:common.retry": "f8736b6b99eaf29c",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:common.signOut": "f5a682fdaba075e2",
     "TEXTO:common.you": "b7bca906f107b451",
@@ -784,6 +784,15 @@
       "para": "a0a3af6f5369e27d"
     },
     {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2098",
+      "em": "2026-12-26T10:10:34",
+      "sha": "cabee45d91",
+      "de": "d025101e9a5c78a6",
+      "para": "5ab68657e3c8c832"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-2191",
@@ -1333,15 +1342,6 @@
       "para": "b22916e875c4d9fd"
     },
     {
-      "item": "ROTEIRO",
-      "classe": "mecanica",
-      "ref": "DIV-2191",
-      "em": "2026-12-26T20:19:40",
-      "sha": "e706f499ae",
-      "de": "3306525b9be19ead",
-      "para": "7d4214764e0d2194"
-    },
-    {
       "item": "TEXTO:common.nameInvalid",
       "classe": "mecanica",
       "ref": "DIV-348",
@@ -1403,6 +1403,42 @@
       "sha": "55c606273a",
       "de": "309af70fabded2ef",
       "para": "089e9fb0aa00da0b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T20:19:40",
+      "sha": "e706f499ae",
+      "de": "3306525b9be19ead",
+      "para": "7d4214764e0d2194"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2178",
+      "em": "2026-12-26T20:50:09",
+      "sha": "e7daf20b96",
+      "de": "7d5f79ebad596a25",
+      "para": "cc3d8e0a5a2e2b52"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2186",
+      "em": "2026-12-27T01:37:28",
+      "sha": "c0e9171a0c",
+      "de": "cc3d8e0a5a2e2b52",
+      "para": "2d3181208cde3a98"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2163",
+      "em": "2026-12-27T01:37:30",
+      "sha": "c0e9171a0c",
+      "de": "5ab68657e3c8c832",
+      "para": "f8736b6b99eaf29c"
     }
   ]
 }

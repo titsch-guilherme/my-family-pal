@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { measureLabel } from '../src/adapters/inbound/ui/diary/diary-format.ts';
+import { measureOption } from '../src/adapters/inbound/ui/diary/EditEntryPage.tsx';
+import { measureName } from '../src/adapters/inbound/ui/format.ts';
 import { click, family, formReady, heading, renderFoods, type } from './harness.tsx';
 
 afterEach(cleanup);
@@ -57,5 +59,12 @@ describe('RF-ALI-ALIMENTO-010 Medidas do alimento', () => {
     expect(measureLabel('large', 2)).toBe('large');
     expect(measureLabel('slice', 2)).toBe('slices');
     document.documentElement.lang = 'pt-BR';
+  });
+
+  it('[RF-ALI-ALIMENTO-010] DIV-2224: the measure without a name is "porção" in the food and in "Quanto?"', () => {
+    const portion = { measureId: 'medida-1', kind: 'serving' as const, baseAmount: 50 };
+    expect(measureName(portion)).toBe('porção');
+    expect(measureOption(portion, 'g')).toBe('porção (50 g)');
+    expect(measureName({ ...portion, name: 'pote' })).toBe('pote');
   });
 });
