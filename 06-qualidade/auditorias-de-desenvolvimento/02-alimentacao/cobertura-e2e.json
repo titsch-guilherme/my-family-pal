@@ -1499,6 +1499,195 @@
       "situacao": "a-cobrir"
     },
     {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C01",
+      "titulo": "Limpar o dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C01",
+      "titulo": "Limpar o dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C01",
+      "titulo": "Limpar o dia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C03",
+      "titulo": "Escolher de novo depois de limpar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C03",
+      "titulo": "Escolher de novo depois de limpar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C03",
+      "titulo": "Escolher de novo depois de limpar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C04",
+      "titulo": "O diário não muda",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C04",
+      "titulo": "O diário não muda",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-019",
+      "cenario": "C04",
+      "titulo": "O diário não muda",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C01",
+      "titulo": "Descartar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C01",
+      "titulo": "Descartar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C01",
+      "titulo": "Descartar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C03",
+      "titulo": "O diário não muda",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C03",
+      "titulo": "O diário não muda",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C03",
+      "titulo": "O diário não muda",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C04",
+      "titulo": "A lista de compras acompanha",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C04",
+      "titulo": "A lista de compras acompanha",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C04",
+      "titulo": "A lista de compras acompanha",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C05",
+      "titulo": "Criar outro depois de descartar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C05",
+      "titulo": "Criar outro depois de descartar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-020",
+      "cenario": "C05",
+      "titulo": "Criar outro depois de descartar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-ALI-ALIMENTO-001",
       "cenario": "C01",
       "titulo": "Busca encontra itens do catálogo base e da família",
@@ -4165,6 +4354,27 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "23-planejado-no-diario-e-metas"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C06",
+      "titulo": "Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C06",
+      "titulo": "Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C06",
+      "titulo": "Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
