@@ -48,12 +48,11 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Adicionar treino"
 - runFlow:
-    file: ../../subflows/plano-criar-treino.yaml
+    file: ../../subflows/plano-criar-treino-livre.yaml
     env:
       BUSCA: "flexão de br"
       EXERCICIO: "Flexão de braços"
       NOME: "Livre da Ana"
-      LIVRE: "sim"
 - scrollUntilVisible:
     element: "Objetivos"
     direction: UP
@@ -289,10 +288,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Ações do plano de treino"
     timeout: 30000
+# Quem faz a cópia é a Ana, então o plano dela não diz "montado por".
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
     env:
-      TEXTO: ".*montado por Bruno.*"
+      TEXTO: "Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.próximo: Dia 1, Pernas do Bruno"
 - assertVisible: "Plano do Bruno"
 
 # O plano do Bruno não muda: continua guardado, com os mesmos dois treinos; e o da Ana foi para os guardados.

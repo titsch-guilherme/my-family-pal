@@ -25,4 +25,7 @@ name: "criar um plano por estrutura com todos os treinos da conta"
     file: plano-reler-ate-ver.yaml
     env:
       TEXTO: "Por estrutura.·.Ciclo de ${DIAS}.*"
-- assertVisible: ${PLANO}
+# Com quatro treinos ou mais, a lista rolada esconde o nome do plano: volta ao topo do cartão.
+- scrollUntilVisible:
+    element: ${PLANO}
+    direction: UP

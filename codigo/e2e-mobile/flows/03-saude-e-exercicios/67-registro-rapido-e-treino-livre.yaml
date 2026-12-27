@@ -46,12 +46,11 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Adicionar treino"
 - runFlow:
-    file: ../../subflows/plano-criar-treino.yaml
+    file: ../../subflows/plano-criar-treino-livre.yaml
     env:
       BUSCA: "agachamento liv"
       EXERCICIO: "Agachamento livre"
       NOME: "Pernas de vez em quando"
-      LIVRE: "sim"
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
     env:

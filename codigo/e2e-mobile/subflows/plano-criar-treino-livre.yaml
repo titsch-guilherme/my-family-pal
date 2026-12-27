@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: "criar um treino livre de um exercício, com nome"
+---
+# Como plano-criar-treino, para uma conta com plano: marca "Treino livre", e o treino fica fora da visão geral, na tela
+# Planos de treino.
+# env: BUSCA, EXERCICIO (como em escolher-exercicio) e NOME.
+- extendedWaitUntil:
+    visible: "Escolher exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: preencher.yaml
+    env:
+      CAMPO: "Nome do treino"
+      TEXTO: ${NOME}
+- waitForAnimationToEnd
+# "Treino livre" e "Escolher exercícios" ficam acima do teclado: fechá-lo pode virar "voltar" e sair da folha (33 e 65).
+- tapOn: "Treino livre"
+- waitForAnimationToEnd
+- tapOn: "Escolher exercícios"
+- runFlow:
+    file: escolher-exercicio.yaml
+    env:
+      BUSCA: ${BUSCA}
+      EXERCICIO: ${EXERCICIO}
+- tapOn: "Adicionar 1.*"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 30000
+- waitForAnimationToEnd
