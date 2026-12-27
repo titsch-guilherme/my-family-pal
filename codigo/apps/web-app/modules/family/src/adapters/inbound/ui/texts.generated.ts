@@ -70,7 +70,7 @@ export const PT_BR = {
     error: 'Não foi possível criar a família. Verifique a conexão e tente de novo.',
     left: (family: string) => `Você não faz mais parte da família ${family}.`,
     signOutTitle: 'Sair da conta neste dispositivo?',
-    signOutBody: 'Você pode entrar de novo com a mesma conta Google quando quiser.',
+    signOutBody: 'Você pode entrar de novo quando quiser.',
     profile: (name: string) => `Seu perfil: ${name}`,
   },
   badge: {
@@ -471,7 +471,7 @@ export const EN_US: Texts = {
     error: "Couldn't create the family. Check your connection and try again.",
     left: (family: string) => `You're no longer part of ${family}.`,
     signOutTitle: 'Sign out on this device?',
-    signOutBody: 'You can sign in again with the same Google account whenever you want.',
+    signOutBody: 'You can sign in again whenever you want.',
     profile: (name: string) => `Your profile: ${name}`,
   },
   badge: {

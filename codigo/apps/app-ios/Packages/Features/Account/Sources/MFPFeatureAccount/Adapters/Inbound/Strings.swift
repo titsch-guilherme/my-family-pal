@@ -60,7 +60,7 @@ enum A {
     static var profileCreateFamily: String { pick("Criar sua família", "Create your family") }
     static var profileSignOut: String { pick("Sair da conta", "Sign out") }
     static var profileSignOutTitle: String { pick("Sair da conta neste dispositivo?", "Sign out on this device?") }
-    static var profileSignOutBody: String { pick("Você pode entrar de novo com a mesma conta Google quando quiser.", "You can sign in again with the same Google account whenever you want.") }
+    static var profileSignOutBody: String { pick("Você pode entrar de novo quando quiser.", "You can sign in again whenever you want.") }
     static var profileDelete: String { pick("Excluir conta", "Delete account") }
     static var profileDeleteTitle: String { pick("Excluir sua conta?", "Delete your account?") }
     static var profileDeleteItem1: String { pick("Sua conta e os dados ligados a ela serão excluídos.", "Your account and the data linked to it will be deleted.") }
