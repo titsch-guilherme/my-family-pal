@@ -60,8 +60,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Objetivo sem registros além do inicial | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C02 Objetivo com histórico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C02 Objetivo com histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E17 | passou |
-| C01 Objetivo sem registros além do inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Objetivo com histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Objetivo sem registros além do inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C01 Objetivo sem registros além do inicial | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Objetivo com histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Objetivo com histórico | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +88,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-24 | `da4070798` | Nuvem (Linux): Vitest e Chromium | passou | DIV-1630: web-app goals 118, workouts 317, ui-web 117, teclado 16; capturas web da tela refeitas, ≥ 99,7% |
 | E16 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105 |
 | E17 | 2026-12-26 | `065a4578a` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 819](https://github.com/titsch-guilherme/my-family-pal/pull/819); app-android unit-jvm 835; servico-saude 302+179, web-app workouts 411, goals 128 |
+| E18 | 2026-12-26 | `e51367787` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 165, core 134, snapshots 94; 328 capturas da tela refeitas e comparadas com o protótipo |
+| E19 | 2026-12-26 | `e51367787` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#821: web-app goals 128, ui-web 135; capturas web claras da tela refeitas e comparadas com o protótipo; o web não muda no PR |
+| E20 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
 
 ## 3. RNF verificados junto
 

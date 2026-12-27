@@ -64,9 +64,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sem grupo muscular | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
 | C03 Sem grupo muscular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Sem grupo muscular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
-| C01 Criar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C02 Campos mínimos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C03 Sem grupo muscular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C01 Criar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E17 | passou |
+| C01 Criar | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C01 Criar | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iOS) | E17 | passou |
+| C02 Campos mínimos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E17 | passou |
+| C02 Campos mínimos | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C03 Sem grupo muscular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E17 | passou |
+| C03 Sem grupo muscular | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C03 Sem grupo muscular | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iOS) | E17 | passou |
 | C01 Criar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Campos mínimos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Sem grupo muscular | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
@@ -75,10 +80,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Roborazzi) | E16 | passou |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
-| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iOS) | E17 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
-| C05 Exercício por tempo (proposta, 2026-12-24) | ios | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Exercício por tempo (proposta, 2026-12-24) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E17 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iOS) | E17 | passou |
 | C01 Criar | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |
@@ -108,6 +116,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105 |
 | E15 | 2026-12-26 | `6dec92556` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816); app-android unit-jvm 882; servico-saude 302+179, web-app workouts 411, goals 128 |
 | E16 | 2026-12-26 | `a44c6e28cf` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#852: app-android unit-jvm 1055 (03), 0 falhas; nada vem escolhido em "Como registrar" e os campos que faltam são destacados (DIV-2149); 198 capturas refeitas, todas ≥ 95% |
+| E17 | 2026-12-26 | `fc7ffb407` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 850](https://github.com/titsch-guilherme/my-family-pal/pull/850); app-ios workouts 278, snapshots 94, core 131, goals 105 |
 
 ## 3. RNF verificados junto
 

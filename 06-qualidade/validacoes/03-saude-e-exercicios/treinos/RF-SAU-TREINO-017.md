@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-TREINO-017
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, web-app]
+afeta: [servico-saude, app-ios, web-app]
 rf: RF-SAU-TREINO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-26
@@ -66,6 +66,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Tirar do plano semanal | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Último treino do ciclo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C04 O próximo continua certo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Tirar do plano por estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Último treino do ciclo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 O próximo continua certo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 Tirar do plano semanal | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-20 | `5fea750a2` | Local (Vitest; capturas no Chromium) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); web-app: workouts 259 testes, capturas dos estados r31 da tela de planos |
 | E3 | 2026-12-25 | `d26d20c15` | Local (Vitest; capturas no Chromium) | passou | [PR 690](https://github.com/titsch-guilherme/my-family-pal/pull/690); web-app: workouts 403, goals 119, ui-web 135, 47 capturas |
 | E4 | 2026-12-26 | `9ff8eae78` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 810](https://github.com/titsch-guilherme/my-family-pal/pull/810); app-android unit-jvm 882; serviço de saúde 302 e 179, web-app workouts 411 |
+| E5 | 2026-12-26 | `567e81c57` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 319 testes e 240 capturas da tela de treinos |
 
 ## 3. RNF verificados junto
 

@@ -22,7 +22,6 @@ Sons próprios do My Family Pal. **Rascunho.** O app só toca som quando um requ
 - **Forma:** os dois sons têm **4,0 s** e a mesma forma (pedido do Guilherme em 2026-12-19, revisão r29): três pulsos curtos de aviso com **1 s de intervalo**, em 0,0 s, 1,0 s e 2,0 s, com ataque de 8 ms e queda de 60 ms, e um **sinal de descanso completo** de 900 ms em 3,0 s, com queda suave. O app começa a tocar quando faltam 3 s, então o sinal longo cai no fim do descanso.
   - **Clássico** (`rest-countdown.wav`, padrão): pulsos de 160 ms em **880 Hz** com um harmônico leve, o som da r01, e o sinal final também em 880 Hz.
   - **Grave** (`rest-countdown-grave.wav`): pulsos de 150 ms em **523 Hz** (dó 5) e o sinal final em **659 Hz** (mi 5).
-- **Transição:** o `rest-countdown.wav` deste diretório ainda é o da r01 (3,0 s, sem o sinal final), porque o app do iPhone o empacota direto daqui. Ele é trocado pelo de 4,0 s no PR do som do iPhone.
 - **Formato:** WAV PCM linear, 16 bits, mono, 44,1 kHz. Serve direto como som de notificação local no iOS (que aceita até 30 s em WAV, AIFF ou CAF) e no Android (canal de notificação com som próprio). Para o web, a mesma fonte pode ser convertida em build.
 - **Canal de áudio:** **separado do canal de música** (pedido do responsável). A música ou o podcast da pessoa **não para**: no máximo abaixa durante o som.
 
