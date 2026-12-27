@@ -1,0 +1,317 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-016][RF-SAU-TREINO-018][RF-SAU-TREINO-019] 65 planos entre adultos"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 65 — Planos entre dois adultos (módulo 03, Android). Caixa preta contra dev (ADR-0066): duas contas num
+# aparelho, uma por vez. O Bruno entra na família da Ana, muda os próprios padrões de série e monta um plano; a Ana monta
+# um treino para ele, copia o plano dela para o perfil dele, vê os planos guardados da família e escolhe o do Bruno.
+# Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-016 · C01 Copiar para outro adulto
+#   RF-SAU-TREINO-018 · C01 Tela de planos de treino; C04 Escolher o plano guardado de outra pessoa
+#   RF-SAU-TREINO-019 · C04 Padrões de quem monta para outro; C07 Outro adulto não muda os padrões
+# A recusa do serviço à mudança dos padrões de outro adulto não tem tela que a peça: fica nos testes do serviço.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bruno Teste"
+      CONTA: bruno
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+
+# A Ana tem um plano com um treino, já feito uma vez, e uma folga; e um treino livre.
+- runFlow:
+    file: ../../subflows/plano-criar-plano.yaml
+    env:
+      PLANO: "Plano da Ana"
+      BUSCA: "barra fix"
+      EXERCICIO: "Barra fixa"
+      NOME: "Costas da Ana"
+- scrollUntilVisible:
+    element: "Adicionar folga"
+    direction: DOWN
+- tapOn: "Adicionar folga"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de 2 dias.·.1 treino, 1 folga.*"
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+- tapOn: "Adicionar treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino-livre.yaml
+    env:
+      BUSCA: "flexão de br"
+      EXERCICIO: "Flexão de braços"
+      NOME: "Livre da Ana"
+- scrollUntilVisible:
+    element: "Objetivos"
+    direction: UP
+- tapOn: "Iniciar treino.·.Dia 1"
+- runFlow: ../../subflows/plano-fazer-treino.yaml
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ".*hoje"
+
+# Ela convida o Bruno, que aceita e vira membro adulto.
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Bruno"
+- evalScript: ${output.linkBruno = output.link}
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.bruno.email}
+      SENHA: ${output.bruno.senha}
+      LINK: ${output.linkBruno}
+      BOTAO: "Aceitar convite"
+      AREA: "Saúde"
+
+# O Bruno passa os próprios padrões para 2 séries e monta o plano dele.
+- tapOn:
+    text: "Família"
+    index: -1
+- extendedWaitUntil:
+    visible: "Bruno.* \\(você\\)"
+    timeout: 20000
+- tapOn: "Bruno.* \\(você\\)"
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Padrões de treino"
+    timeout: 20000
+- tapOn: "Padrões de treino"
+- extendedWaitUntil:
+    visible: "Valem para os exercícios que entrarem nos seus treinos daqui em diante\\..*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Séries"
+      TEXTO: "2"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "2 × 12 · 2 × 60 s por tempo · descanso 1:30"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/plano-criar-plano.yaml
+    env:
+      PLANO: "Plano do Bruno"
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+      NOME: "Pernas do Bruno"
+
+# A Ana, com os padrões dela em 3 séries, monta um treino para o Bruno: valem os 2 dele (TREINO-019 C04).
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Bruno.*"
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn:
+    text: "Saúde"
+    index: -1
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Bruno.*"
+- extendedWaitUntil:
+    visible: "Plano do Bruno"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+- tapOn: "Adicionar treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "supino reto com"
+      EXERCICIO: "Supino reto com barra"
+      NOME: "Peito para o Bruno"
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "Peito para o Bruno"
+- scrollUntilVisible:
+    element: "Supino reto com barra"
+    direction: DOWN
+- assertVisible:
+    text: "2 × 12.*"
+    below: "Supino reto com barra"
+- takeScreenshot: ${PLAT}-e2e-03-65-padroes-do-bruno
+
+# No perfil do Bruno, a Ana não encontra "Padrões de treino" (TREINO-019 C07).
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Bruno.*"
+- extendedWaitUntil:
+    visible: "Os adultos da família veem e editam as informações uns dos outros.*"
+    timeout: 15000
+- assertNotVisible: "Padrões de treino"
+- scrollUntilVisible:
+    element: "Remover da família"
+    direction: DOWN
+- assertNotVisible: "Padrões de treino"
+- takeScreenshot: ${PLAT}-e2e-03-65-perfil-do-bruno
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# "Copiar para…" no plano dela, com o Bruno como destino: o plano dele fica guardado (TREINO-016 C01).
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Você"
+- tapOn:
+    text: "Visão geral"
+    optional: true
+- scrollUntilVisible:
+    element: "Ações do plano de treino"
+    direction: UP
+- extendedWaitUntil:
+    visible: "Plano da Ana"
+    timeout: 20000
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: "Copiar para…"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Copiar para…"
+- extendedWaitUntil:
+    visible: "Copiar “Plano da Ana” para…"
+    timeout: 10000
+- assertVisible: "Adulto.·.substitui o plano ativo, que fica guardado"
+- waitForAnimationToEnd
+- tapOn: "Copiar"
+- extendedWaitUntil:
+    notVisible: "Copiar “Plano da Ana” para…"
+    timeout: 20000
+
+# No perfil do Bruno, o plano ativo é a cópia, "montado por Ana", com o treino e sem a sessão que a Ana fez.
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Bruno.*"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Plano da Ana"
+- assertVisible: "Por estrutura.·.1 treino e 1 folga.·.montado por Ana.*"
+- scrollUntilVisible:
+    element: "Costas da Ana"
+    direction: DOWN
+- assertNotVisible: "hoje"
+- takeScreenshot: ${PLAT}-e2e-03-65-copia-no-bruno
+
+# "Planos de treino" da Ana: o plano ativo, o guardado do Bruno com o dono e o resumo, e o treino livre dela
+# (TREINO-018 C01).
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Você"
+- scrollUntilVisible:
+    element: "Ações do plano de treino"
+    direction: UP
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: "Guardados da família e treinos livres"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Guardados da família e treinos livres"
+- extendedWaitUntil:
+    visible: "Plano de treino ativo"
+    timeout: 30000
+- assertVisible:
+    text: "Plano da Ana"
+    below: "Plano de treino ativo"
+- extendedWaitUntil:
+    visible: "Planos guardados da família"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Bruno.*.·.Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.guardado em .*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Livre da Ana"
+    direction: DOWN
+- assertVisible:
+    text: "Livre da Ana"
+    below: "Treinos livres"
+- takeScreenshot: ${PLAT}-e2e-03-65-planos-de-treino
+
+# Ela escolhe o plano guardado do Bruno: recebe uma cópia, que vira o plano ativo dela (TREINO-018 C04).
+- scrollUntilVisible:
+    element: "Plano do Bruno"
+    direction: UP
+- tapOn: "Plano do Bruno"
+- extendedWaitUntil:
+    visible: "Usar uma cópia"
+    timeout: 10000
+- assertVisible: "Você recebe uma cópia independente, sem o histórico de Bruno.*"
+- waitForAnimationToEnd
+- tapOn: "Usar uma cópia"
+- extendedWaitUntil:
+    visible: "Ações do plano de treino"
+    timeout: 30000
+# Quem faz a cópia é a Ana, então o plano dela não diz "montado por".
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.próximo: Dia 1, Pernas do Bruno"
+- assertVisible: "Plano do Bruno"
+
+# O plano do Bruno não muda: continua guardado, com os mesmos dois treinos; e o da Ana foi para os guardados.
+- scrollUntilVisible:
+    element: "Ações do plano de treino"
+    direction: UP
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: "Guardados da família e treinos livres"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Guardados da família e treinos livres"
+- extendedWaitUntil:
+    visible: "Planos guardados da família"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Bruno.*.·.Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.guardado em .*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Você.·.Por estrutura.·.Ciclo de 2 dias.·.1 treino, 1 folga.·.guardado em .*"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-03-65-plano-do-bruno-escolhido

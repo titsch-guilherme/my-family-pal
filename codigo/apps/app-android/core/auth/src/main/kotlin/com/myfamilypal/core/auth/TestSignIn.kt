@@ -14,6 +14,9 @@ interface TestSignIn {
 
     /** [SignInOutcome.Failed] for every refusal, without saying which part was wrong (RN-IDF-TESTE-007). */
     suspend fun signIn(email: String, password: String): SignInOutcome
+
+    /** The current password of who is signed in, before a destructive action (RN-IDF-SENHA-014). Never ends the session. */
+    suspend fun confirm(password: String): PasswordConfirmation = PasswordConfirmation.Failed
 }
 
 object NoTestSignIn : TestSignIn {
@@ -25,9 +28,15 @@ object NoTestSignIn : TestSignIn {
 class ToggledTestSignIn(private val passwords: PasswordSignIn, override val available: StateFlow<Boolean>) : TestSignIn {
     override suspend fun signIn(email: String, password: String): SignInOutcome =
         if (available.value) passwords.signInWithPassword(email, password) else SignInOutcome.Failed
+
+    override suspend fun confirm(password: String): PasswordConfirmation =
+        if (available.value) passwords.confirmPassword(password) else PasswordConfirmation.Failed
 }
 
 /** What a session provider with a password flow offers ([CognitoSessionProvider] with a [PasswordAuthApi]). */
-fun interface PasswordSignIn {
+interface PasswordSignIn {
     suspend fun signInWithPassword(email: String, password: String): SignInOutcome
+
+    /** Signs in again as the account of the live session ([TestSignIn.confirm]). */
+    suspend fun confirmPassword(password: String): PasswordConfirmation
 }

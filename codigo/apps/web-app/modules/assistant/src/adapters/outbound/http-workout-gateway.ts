@@ -16,6 +16,8 @@ interface WireExercise {
   readonly supersetGroup?: number | null;
   readonly note?: string;
   readonly skipped?: boolean;
+  readonly replacesExerciseId?: string | null;
+  readonly replaced?: boolean;
 }
 interface WireSession {
   readonly sessionId: string;
@@ -80,7 +82,7 @@ const restOf = (rest: DeviceRecord['rest']): Rest | null =>
   rest ? { endsAt: rest.endsAt, totalSeconds: rest.totalSeconds, ...(rest.paused ? { pausedLeftMs: rest.paused.leftMs } : {}) } : null;
 
 const wireExercises = ({ exercises }: Workout) =>
-  exercises.map(({ exerciseId, name, sets, restSeconds, supersetGroup, note, skipped }) => ({
+  exercises.map(({ exerciseId, name, sets, restSeconds, supersetGroup, note, skipped, replacesExerciseId, replaced }) => ({
     exerciseId,
     exerciseName: name,
     sets: sets.map((set, setIndex) => ({ setIndex, ...set })),
@@ -88,12 +90,16 @@ const wireExercises = ({ exercises }: Workout) =>
     supersetGroup,
     ...(note ? { note } : {}),
     ...(skipped ? { skipped } : {}),
+    // The swap was made on the workout screen: without it, the service would take the exercise that left as one of the workout.
+    ...(replacesExerciseId === undefined ? {} : { replacesExerciseId }),
+    ...(replaced ? { replaced } : {}),
   }));
 
 export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
-  // Every call to the health service says the time zone of the device (DEC-120).
+  // Every call to the health service says the time zone of the device (DEC-120) and the language of the app, in which the
+  // service names the exercises: the browser would send its own (DIV-2086).
   const http: HttpClient = {
-    request: (request) => client.request({ ...request, headers: { ...request.headers, 'X-Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone } }),
+    request: (request) => client.request({ ...request, headers: { ...request.headers, 'X-Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone, 'Accept-Language': uiLocale() } }),
   };
   const written = readYourWritesOf(client);
   const names = new Map<string, Promise<WireDetail | undefined>>();
@@ -130,13 +136,16 @@ export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
   };
 
   const detailOf = (exerciseId: string): Promise<WireDetail | undefined> => {
-    const known = names.get(exerciseId);
+    // The language may change with the page open.
+    const locale = uiLocale();
+    const key = `${locale}|${exerciseId}`;
+    const known = names.get(key);
     if (known) return known;
-    const detail = read<WireDetail>('GetExercise', { exerciseId, locale: uiLocale() }).catch(() => {
-      names.delete(exerciseId);
+    const detail = read<WireDetail>('GetExercise', { exerciseId, locale }).catch(() => {
+      names.delete(key);
       return undefined;
     });
-    names.set(exerciseId, detail);
+    names.set(key, detail);
     return detail;
   };
 
@@ -161,6 +170,8 @@ export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
       supersetGroup: wire.supersetGroup ?? null,
       skipped: wire.skipped ?? false,
       ...(wire.note ? { note: wire.note } : {}),
+      ...(wire.replacesExerciseId === undefined ? {} : { replacesExerciseId: wire.replacesExerciseId }),
+      ...(wire.replaced ? { replaced: true } : {}),
     };
   };
 

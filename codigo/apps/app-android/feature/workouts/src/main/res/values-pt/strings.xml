@@ -331,6 +331,7 @@
     <string name="workouts_delete_plan">Excluir plano de treino</string>
     <string name="workouts_delete_plan_body">O plano de treino some dos planos guardados. Os %1$s e as sessões ficam, em Treinos livres.</string>
     <string name="workouts_workout_actions">Ações do treino</string>
+    <string name="workouts_need_one_exercise">Escolha ao menos um exercício.</string>
 
     <string name="session_member_workout">Treino do %1$s</string>
     <string name="session_logged_by_you">registrado por você</string>
@@ -514,5 +515,11 @@
     <string name="workouts_model_cycle_help">Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.</string>
     <string name="workouts_model_weekly_help">Cada treino num dia fixo da semana, com horário se quiser.</string>
     <string name="workouts_save_failed">Não foi possível salvar. Tente de novo.</string>
+    <string name="workouts_session_bar_label">Treino em andamento: %1$s, %2$s, %3$s. Continuar</string>
+    <string name="workouts_session_bar_paused_label">Treino pausado: %1$s, %2$s, %3$s. Continuar</string>
+    <string name="workouts_session_bar_paused">Pausado</string>
+    <string name="workouts_session_bar_rest_spoken">descanso de %1$s segundos</string>
+    <string name="workouts_session_bar_minute">1 minuto</string>
+    <string name="workouts_session_bar_minutes">%1$s minutos</string>
     <string name="workouts_place_refused">O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.</string>
 </resources>

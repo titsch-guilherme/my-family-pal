@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-ALI-ALIMENTO-002 Buscar alimento por código de barras
@@ -55,20 +55,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Produto encontrado pela câmera | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Produto encontrado pela câmera | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Produto encontrado pela câmera | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Produto encontrado pela câmera | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Produto encontrado pela câmera | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Produto encontrado pela câmera | web | — | N/A — o web não lê pela câmera (ADR-0048): "Código de barras" abre "Digitar o código", coberto pelos outros casos (DEC-741) | — | — | — |
+| C01 Produto encontrado pela câmera | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/LateBarcodeAnswerTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Código digitado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Código digitado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C02 Código digitado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Código digitado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Código digitado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Acesso à câmera negado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Acesso à câmera negado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Acesso à câmera negado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Acesso à câmera negado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Acesso à câmera negado | web | — | N/A — o web não lê pela câmera (ADR-0048): "Código de barras" abre "Digitar o código", coberto pelos outros casos (DEC-741) | — | — | — |
 | C04 Código inválido | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Código inválido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C04 Código inválido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Código inválido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Código digitado | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-codigo-de-barras.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Código digitado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/LateBarcodeAnswerTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C04 Código inválido | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-codigo-de-barras.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
@@ -80,6 +82,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-18 | `7f3eb4881` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#320; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E4 | 2026-12-26 | `1f65f17f7` | Local (JVM, Gradle) | passou | DIV-2222: resposta que chega depois de "Voltar" é ignorada; PR do Android da DIV-2222; suítes de `feature:foods` e do app mock, na nuvem (branch `claude/project-thread-hh46n3`) |
+| E5 | 2026-12-26 | `b2502e634` | Local (JVM, Gradle) | passou | DIV-2222, correção da revisão do PR titsch-guilherme/my-family-pal#898: a câmera que lê o código de novo não reabre "Quanto?"; suíte JVM do Android inteira, na nuvem |
+| E6 | 2026-12-27 | `2eac6e441` | Local (swift test, macOS) | passou | DIV-2222 no iPhone, nos dois leitores: resposta que chega depois de "Voltar" é ignorada, e o código lido de novo durante a busca não é buscado outra vez; PR do iPhone do RF-ALI-RECEITA-013; suítes Core (132), Foods (271) e Recipes (68), num Mac; a câmera é simulada nos testes |
+| E7 | 2026-12-27 | `485f4f6ca` | Local (swift test, macOS) | passou | suítes do iPhone na MMB: Core (159), Foods (271), Recipes (69), Menu (105) e 128 capturas, sem falha; a câmera é simulada nos testes; PR titsch-guilherme/my-family-pal#915; a jornada 02/11 passou contra dev no simulador, no mesmo SHA, na segunda tentativa |
 
 ## 3. RNF verificados junto
 

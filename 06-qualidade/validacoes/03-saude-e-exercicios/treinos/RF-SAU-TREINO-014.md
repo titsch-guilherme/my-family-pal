@@ -61,13 +61,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Troca mantém as séries | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E15 | passou |
 | C02 Troca mantém as séries | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C02 Troca mantém as séries | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` | Local (Vitest) | E15 | passou |
-| C01 Sugestões de troca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C02 Troca mantém as séries | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C01 Sugestões de troca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Sugestões de troca | ios | mockado (SwiftUI com ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014ScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Troca mantém as séries | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Troca mantém as séries | ios | mockado (SwiftUI com ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014ScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C01 Sugestões de troca | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
-| C01 Sugestões de troca | ios | mockado (SwiftUI com ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Troca mantém as séries | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C02 Troca mantém as séries | and | mockado (view models do plano e da biblioteca, store em memória com leitura atrasada) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014ReopenTest.kt` | Local (JVM, Gradle) | E15 | passou |
-| C02 Troca mantém as séries | ios | mockado (SwiftUI com ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
 
 ## 2. Execuções
 
@@ -90,6 +90,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-19 | `9af3705bf` | Local macOS: Gradle JVM (Android, 753 testes) e Vitest (web-app: treinos 248, objetivos 105, ui-web 90) | passou | branch `claude/modulo-03-android-troca-releitura` (troca feita pela biblioteca que sumia ao reabrir o plano no Android, achada pela jornada E2E 03/06 do PR 361) |
 | E14 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105 |
 | E15 | 2026-12-26 | `0607609b6` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 680](https://github.com/titsch-guilherme/my-family-pal/pull/680); app-android unit-jvm 827; servico-saude 302+179, web-app workouts 411, goals 128 |
+| E16 | 2026-12-26 | `9fd3b5748` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 857](https://github.com/titsch-guilherme/my-family-pal/pull/857): a troca no plano entre repetição e tempo usa o alvo padrão do novo (DIV-1584); app-ios: Core 131, Workouts 292, Goals 105, capturas do 03 92 e Core no simulador 32 |
+| E17 | 2026-12-26 | `46f9289ef` | CI ci-servicos (Vitest) | passou | [run 51929536640](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51929536640), no [PR 857](https://github.com/titsch-guilherme/my-family-pal/pull/857), que não muda o serviço |
+| E18 | 2026-12-26 | `46f9289ef` | CI ci-app-android (Gradle JVM) | passou | [run 51929536439](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51929536439), no [PR 857](https://github.com/titsch-guilherme/my-family-pal/pull/857), que não muda o Android |
+| E19 | 2026-12-26 | `46f9289ef` | CI ci-web-app (Vitest) | passou | [run 51929536376](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51929536376), no [PR 857](https://github.com/titsch-guilherme/my-family-pal/pull/857), que não muda o web |
 
 ## 3. RNF verificados junto
 

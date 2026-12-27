@@ -8,6 +8,8 @@ import { click, type } from './steps.ts';
 
 afterEach(cleanup);
 
+const NOTICE = 'Antes de criar um objetivo para o Theo';
+
 describe('RF-SAU-OBJETIVO-007 Gerenciar os objetivos de um dependente', () => {
   it('[RF-SAU-OBJETIVO-007] C01 Responsável cria o objetivo', async () => {
     const { state } = await renderGoals('/goals?member=m-theo');
@@ -30,9 +32,46 @@ describe('RF-SAU-OBJETIVO-007 Gerenciar os objetivos de um dependente', () => {
     expect(within(dialog).getByText(/não substitui a orientação/)).toBeTruthy();
   });
 
+  it('[RF-SAU-OBJETIVO-007] C02 o aviso aparece ao editar e não se repete depois de "Entendi"', async () => {
+    const { state } = await renderGoals('/goals/g-theo-swim?member=m-theo');
+    await click('Mais ações');
+    await click('Editar nome, alvo ou prazo', 'link');
+    await screen.findByRole('dialog', { name: NOTICE });
+    // "Cancelar" leaves the goal as it was, back on the list.
+    await click('Cancelar');
+    await click('Novo objetivo para o Theo');
+    await screen.findByRole('dialog', { name: NOTICE });
+    await click('Entendi');
+    await screen.findByRole('radiogroup', { name: 'Tipo de objetivo' });
+    await click('Voltar', 'link');
+    // Accepted for Theo: neither another creation nor an edit asks again.
+    await click('Novo objetivo para o Theo');
+    await screen.findByRole('radiogroup', { name: 'Tipo de objetivo' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await click('Voltar', 'link');
+    await click(/Nadar 50 m/, 'link');
+    await click('Mais ações');
+    await click('Editar nome, alvo ou prazo', 'link');
+    await screen.findByLabelText('Alvo');
+    type('Alvo', '60');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await click('Salvar');
+    await waitFor(() => expect(state.goals.find((g) => g.goalId === 'g-theo-swim')?.targetValue).toBe(60));
+  });
+
+  it('[RF-SAU-OBJETIVO-007] C02 o aviso aparece também ao criar a partir de uma medida', async () => {
+    await renderGoals('/goals/new?member=m-theo&measure=body-weight');
+    await screen.findByRole('dialog', { name: NOTICE });
+    await click('Entendi');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByLabelText('Valor de partida')).toBeTruthy();
+  });
+
   it('[RF-SAU-OBJETIVO-007] C03 Dependente com conta vinculada', async () => {
     const { state } = await renderGoals('/goals/g-theo-swim/edit', { variant: 'theoViewer' });
     await screen.findByLabelText('Alvo');
+    // The notice is the guardian's (DEC-643).
+    expect(screen.queryByRole('dialog')).toBeNull();
     type('Alvo', '60');
     await click('Salvar');
     await waitFor(() => expect(state.goals.find((g) => g.goalId === 'g-theo-swim')?.targetValue).toBe(60));

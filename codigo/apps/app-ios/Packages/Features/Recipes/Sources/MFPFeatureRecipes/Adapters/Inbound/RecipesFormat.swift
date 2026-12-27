@@ -84,7 +84,7 @@ enum RFmt {
     static func measureOption(_ m: Measure, liquid: Bool) -> String {
         let universal = NutritionNames.universalMeasures.first { $0.id == m.measureId }
         if let universal, m.measureId == "gram" || m.measureId == "milliliter" { return lower(universal.name(pt)) }
-        let name = universal.map { lower($0.name(pt)) } ?? m.name ?? lower(NutritionNames.measureKinds.nameOf(m.kind, pt))
+        let name = universal.map { lower($0.name(pt)) } ?? m.name ?? MeasureText.kindName(m.kind, pt: pt) ?? m.kind
         return "\(name) (\(num(m.baseAmount, 2)) \(unit(liquid)))"
     }
 

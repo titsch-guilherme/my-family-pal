@@ -1,0 +1,80 @@
+package com.myfamilypal.core.designsystem.components
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** SessionBar and its place on the screen: above the ActionDock when there is one, once only (RF-SAU-EXECUCAO-015). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], qualifiers = "w390dp-h844dp")
+class MfpSessionBarTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-015) C07 o cartao e um botao so`() {
+        var taps = 0
+        compose.setContent { MfpTheme { MfpSessionBar("Puxar 1", "12:04", "Exercício 3 de 7", "Continuar", "Treino em andamento", { taps++ }) } }
+        compose.onAllNodes(hasClickAction()).assertCountEquals(1)
+        compose.onNodeWithContentDescription("Treino em andamento").assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).performClick()
+        assertEquals(1, taps)
+        val card = compose.onNodeWithTag(MFP_SESSION_BAR_TAG).getUnclippedBoundsInRoot()
+        assertEquals(12.dp, card.left)
+        assertEquals(378.dp, card.right)
+    }
+
+    @Test
+    @Config(qualifiers = "w1000dp-h800dp")
+    fun `(RF-SAU-EXECUCAO-015) C05 na tela larga o cartao fica no centro, com 640`() {
+        compose.setContent { MfpTheme { MfpSessionBar("Puxar 1", "12:04", "Exercício 3 de 7", "Continuar", "Treino em andamento", {}) } }
+        val card = compose.onNodeWithTag(MFP_SESSION_BAR_TAG).getUnclippedBoundsInRoot()
+        assertEquals(180.dp, card.left)
+        assertEquals(820.dp, card.right)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-015) C01 com ActionDock o cartao fica acima dela, uma vez so`() {
+        val docks = MfpDocks()
+        var withDock by mutableStateOf(true)
+        compose.setContent {
+            MfpTheme {
+                CompositionLocalProvider(
+                    LocalMfpDocks provides docks,
+                    LocalMfpAboveNavigation provides { MfpSessionBar("Puxar 1", "12:04", "Exercício 3 de 7", "Continuar", "Treino em andamento", {}) },
+                ) {
+                    Column { if (withDock) MfpActionDock { MfpButton("Adicionar", {}) } else Text("Sem dock") }
+                }
+            }
+        }
+        compose.onAllNodesWithTag(MFP_SESSION_BAR_TAG).assertCountEquals(1)
+        assertTrue(docks.carriesAboveNavigation)
+        assertTrue(compose.onNodeWithTag(MFP_SESSION_BAR_TAG).getUnclippedBoundsInRoot().bottom < compose.onNodeWithText("Adicionar").getUnclippedBoundsInRoot().top)
+        withDock = false
+        compose.waitForIdle()
+        assertEquals(false, docks.carriesAboveNavigation)
+    }
+}

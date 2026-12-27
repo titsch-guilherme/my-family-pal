@@ -37,6 +37,9 @@ public enum Route: Hashable, Sendable {
     case diaryLogRecipe(recipeId: String)
     /// Alimentos → Cadastrar alimento ("Cadastrar alimento" while choosing an ingredient, RF-ALI-RECEITA-003 C05).
     case foodCreate
+    /// Alimentos → Ler código de barras ("Código de barras" while choosing an ingredient, RF-ALI-RECEITA-013): the food found
+    /// or registered goes back to the recipe.
+    case ingredientBarcode
     /// Receitas → Nova receita ("Nova receita" of the menu without recipes, RF-ALI-CARDAPIO-002 C03).
     case recipeCreate
     /// Receitas on a meal group (`breakfast`, `lunchAndDinner`, `snacks`), the web's `?meal=` ("Adicionar" of the menu
@@ -45,6 +48,8 @@ public enum Route: Hashable, Sendable {
     /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
     case memberTargets(memberId: String)
     case workouts
+    /// Summary of a workout already saved, "Abrir resumo" of the assistant (RF-SAU-EXECUCAO-017).
+    case savedWorkoutSummary(sessionId: String)
     case goals
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).
     case measurements

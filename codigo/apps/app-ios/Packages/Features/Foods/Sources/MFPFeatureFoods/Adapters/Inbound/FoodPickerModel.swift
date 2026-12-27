@@ -14,19 +14,28 @@ public final class FoodPickerModel {
     public var quantity = ""
     public private(set) var tried = false
 
+    /// "Código de barras" over the search (RF-ALI-ALIMENTO-022), and the registration of the product nobody has.
+    public private(set) var reader: FoodBarcodeModel?
+    public private(set) var register: FoodFormModel?
+
     @ObservationIgnored var debounce: Duration = .milliseconds(300)
     @ObservationIgnored private(set) var task: Task<Void, Never>?
+    /// The waits between reads of a food just registered, about 8 s in all.
+    @ObservationIgnored var createdDelays: [Duration] = [.seconds(1), .seconds(1), .seconds(2), .seconds(4)]
     private var foodId: String?
     private let context: FoodsContext
     private let exclude: String?
     private let taken: Set<String>
     private let useCases: FoodsUseCases
+    private let changes: FoodsChanges?
     private let finish: (FoodIngredient?) -> Void
 
     /// `exclude`: a food that must not be offered (the composite being edited). `taken`: foods already chosen, refused
-    /// with a message. `finish` gets the ingredient, or nil when the person gives up.
-    init(context: FoodsContext, exclude: String?, taken: Set<String>, useCases: FoodsUseCases, finish: @escaping (FoodIngredient?) -> Void) {
-        self.context = context; self.exclude = exclude; self.taken = taken; self.useCases = useCases; self.finish = finish
+    /// with a message. `changes`: offers "Código de barras" beside the search; without it only the name finds a food (the
+    /// daily foods, DEC-2220). `finish` gets the ingredient, or nil when the person gives up.
+    init(context: FoodsContext, exclude: String?, taken: Set<String>, useCases: FoodsUseCases, changes: FoodsChanges? = nil,
+         finish: @escaping (FoodIngredient?) -> Void) {
+        self.context = context; self.exclude = exclude; self.taken = taken; self.useCases = useCases; self.changes = changes; self.finish = finish
     }
 
     // MARK: Search
@@ -60,18 +69,61 @@ public final class FoodPickerModel {
         }
     }
 
+    // MARK: Barcode
+
+    public var readsBarcode: Bool { changes != nil }
+
+    public func readBarcode() {
+        guard let changes else { return }
+        reader = FoodBarcodeModel(useCases: useCases, changes: changes)
+    }
+
+    /// "Voltar" and "Buscar pelo nome": the search is as it was.
+    public func closeReader() { reader = nil }
+
+    /// The reader gives way to the quantity of the food found or to the registration with the code (RN-ALI-ALIMENTO-024).
+    func replaceReader(_ next: FoodsScreen) async {
+        guard let changes else { return }
+        reader = nil
+        switch next {
+        case .detail(let id): await choose(id)
+        case .create(let code): register = FoodFormModel(foodId: nil, barcode: code, byLabel: true, useCases: useCases, changes: changes)
+        default: break
+        }
+    }
+
+    /// The registration closed: the new food goes to the quantity; without one, back to the search.
+    func closeRegister() async {
+        let made = register?.saved == true ? register?.savedId : nil
+        register = nil
+        guard let made else { return }
+        _ = changes?.take() // the quantity shows the food itself
+        await choose(made, justCreated: true)
+    }
+
     // MARK: Quantity
 
-    public func choose(_ id: String) async {
+    /// `justCreated`: the read may not have the food yet, so "not found" is asked again.
+    public func choose(_ id: String, justCreated: Bool = false) async {
         foodId = id
         food = .loading
         quantity = ""
         tried = false
         let answer: Load<FoodDetail>
-        do { answer = .ready(try await useCases.food(context, id)) } catch { answer = .failed(asFoodsError(error)) }
+        do { answer = .ready(try await read(id, delays: justCreated ? createdDelays : [])) } catch { answer = .failed(asFoodsError(error)) }
         guard foodId == id else { return }
         if let f = answer.value { measureId = f.defaultMeasure?.measureId ?? (f.liquid ? "milliliter" : "gram") }
         food = answer
+    }
+
+    private func read(_ id: String, delays: [Duration]) async throws -> FoodDetail {
+        for delay in delays {
+            do { return try await useCases.food(context, id) } catch {
+                guard asFoodsError(error).code == "food-not-found", foodId == id else { throw error }
+            }
+            try await Task.sleep(for: delay)
+        }
+        return try await useCases.food(context, id)
     }
 
     public func retryFood() async { if let foodId { await choose(foodId) } }

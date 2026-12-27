@@ -136,15 +136,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Peso · sem prazo"
     timeout: 20000
-# O iPhone mostra a aba "Ativos" marcada; o Android só mostra as abas quando há objetivo concluído ou arquivado, e a
-# lista padrão é a dos ativos.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - assertVisible:
-          text: "Ativos"
-          selected: true
+# As abas só aparecem quando há objetivo concluído ou arquivado; a lista padrão é a dos ativos (DIV-2114).
+- assertNotVisible: "Ativos"
 - assertVisible: "Chegar a 78 kg: 0% concluído"
 - tapOn: "Peso · sem prazo"
 # No iPhone cada número é lido junto com o rótulo ("Atual, 86,0 kg"); no Android são dois textos no mesmo bloco.
@@ -294,9 +287,7 @@ onFlowComplete:
       - extendedWaitUntil:
           visible: "Peso · sem prazo"
           timeout: 20000
-      - assertVisible:
-          text: "Ativos"
-          selected: true
+      - assertNotVisible: "Ativos"
       - assertVisible: "Chegar a 78 kg: 100% concluído"
       - assertNotVisible: "Você chegou a 78 kg!"
       - tapOn: "Peso · sem prazo"
@@ -343,15 +334,9 @@ onFlowComplete:
       - extendedWaitUntil:
           visible: "Peso · sem prazo"
           timeout: 20000
-      - tapOn: "Concluídos"
+      # Sem objetivo fechado, as abas saem e o objetivo está de novo na lista dos ativos.
       - extendedWaitUntil:
-          notVisible: "Chegar a 78 kg"
+          notVisible: "Concluídos"
           timeout: 20000
-      - tapOn: "Ativos"
-      - extendedWaitUntil:
-          visible: "Chegar a 78 kg.*"
-          timeout: 20000
-      - assertVisible:
-          text: "Ativos"
-          selected: true
+      - assertVisible: "Chegar a 78 kg: 100% concluído"
       - takeScreenshot: ${PLAT}-e2e-03-03-objetivo-reativado
