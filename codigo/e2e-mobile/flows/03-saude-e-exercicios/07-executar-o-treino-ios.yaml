@@ -125,10 +125,11 @@ onFlowComplete:
 - tapOn: "Carga da série 1"
 - inputText: "20"
 # O teclado numérico sobe depois de digitar e leva o botão junto; mirar antes disso toca onde o botão estava. Espera a
-# tecla de apagar do teclado e o fim da animação.
+# tecla de apagar do teclado e o fim da animação. Num simulador em que o teclado some depois de digitar, segue sem ele.
 - extendedWaitUntil:
     visible: "Delete"
     timeout: 5000
+    optional: true
 - waitForAnimationToEnd
 - tapOn: "Registrar série"
 # No iPhone a folha do aviso sobe com animação: espera por ela antes de decidir.
