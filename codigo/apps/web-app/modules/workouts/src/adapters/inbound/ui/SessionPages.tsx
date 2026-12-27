@@ -253,8 +253,9 @@ function Preview({ household, member, workoutId, exercise, onStart }: { readonly
   return <ActiveSessionView household={household} member={member} session={workout} setSession={(s) => s && setWorkout(s)} onStart={onStart} />;
 }
 
+type OverlayKind = 'menu' | 'history' | 'note' | 'rest' | 'swap' | 'add' | 'permission';
 type Overlay =
-  | { readonly kind: 'menu' | 'history' | 'note' | 'rest' | 'swap' | 'add' | 'permission' }
+  | { readonly kind: OverlayKind; /** The exercise it was opened for: the clock of a set may end meanwhile and take the screen to another one (DIV-2341). */ readonly of?: string }
   | null;
 
 const initialOverlay = (proto: string | null): Overlay =>
@@ -317,6 +318,12 @@ const shownLoad = (ex: SessionExercise, set: number): string => {
 const shownSet = (ex: SessionExercise, set: number): SessionSet => {
   const load = suggestedLoad(ex, set);
   return load === undefined ? ex.sets[set]! : { ...ex.sets[set]!, loadKg: load };
+};
+
+/** An exercise of the session, whatever its position: a swap or an exercise added before it changes the position. */
+const exerciseKey = (exercises: ActiveSession['exercises'], e: number): string => {
+  const id = exercises[e]?.exerciseId;
+  return `${id}#${exercises.slice(0, e).filter((x) => x.exerciseId === id).length}`;
 };
 
 interface SessionViewProps extends ViewProps {
@@ -424,12 +431,8 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     }
   }, [remaining, rest, device, restExercise, restSetIndex]);
 
-  // What was typed belongs to the exercise, not to its position: a swap or an exercise added before it changes the position.
-  const draftsOf = (e: number) => {
-    const all = latest.current.exercises;
-    const id = all[e]?.exerciseId;
-    return `${id}#${all.slice(0, e).filter((x) => x.exerciseId === id).length}:`;
-  };
+  // What was typed belongs to the exercise, not to its position.
+  const draftsOf = (e: number) => `${exerciseKey(latest.current.exercises, e)}:`;
   const key = (e: number, s: number, field: 'load' | 'reps') => `${draftsOf(e)}${s}:${field}`;
   const draftOf = (e: number, s: number, field: 'load' | 'reps', fallback: string) => drafts[key(e, s, field)] ?? fallback;
 
@@ -437,13 +440,15 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     const prefix = `${draftsOf(e)}${s === undefined ? '' : `${s}:`}`;
     setDrafts((d) => Object.fromEntries(Object.entries(d).filter(([k]) => !k.startsWith(prefix))));
   };
-  const doLog = (e: number, s: number, values: SessionSet, at?: number) => {
+  const doLog = (e: number, s: number, values: SessionSet, at?: number, behindSheet = false) => {
     pulsed.current = null;
     setFocusSet(null);
     clearDrafts(e, s);
     void run((x) => uc.logged(x, e, s, values, at), (x) => uc.saveSet(x, e, s));
     // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
-    if (latest.current.exercises.every(isFinished)) void openSummary();
+    if (!latest.current.exercises.every(isFinished)) return;
+    if (behindSheet) summaryDue.current = true;
+    else void openSummary();
   };
   const typedValues = (e: number, s: number): SessionSet | null => {
     const exercise = latest.current.exercises[e]!;
@@ -529,9 +534,25 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   };
   const swipe = useSwipe(previous, following);
 
+  /* the sheet and its exercise, which is not always the one on screen; one that left the session (its change was refused) closes it */
+  const sheetAt = overlay?.of === undefined ? index : session.exercises.findIndex((_, i) => exerciseKey(session.exercises, i) === overlay.of);
+  const sheet = sheetAt < 0 ? null : overlay;
+  const sheetEx = session.exercises[sheetAt];
+  /** Opens a sheet for the exercise on screen or, from "Mais ações", for the one its menu is about. */
+  const openSheet = (kind: OverlayKind) => setOverlay({ kind, ...(sheet?.of !== undefined ? { of: sheet.of } : ex ? { of: exerciseKey(session.exercises, index) } : {}) });
+  /** The clock logged the last set with a sheet open: what is written there comes first, and the summary opens when it closes. */
+  const summaryDue = useRef(false);
+  const sheetOpen = sheet !== null;
+  useEffect(() => {
+    if (sheetOpen || !summaryDue.current) return;
+    summaryDue.current = false;
+    if (latest.current.exercises.every(isFinished)) void openSummary();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheetOpen]);
+
   /* clock of the set done by time (RF-SAU-EXECUCAO-016): device state, so it does not wait for the service, unless it also resumes the workout */
   const mode = ex ? timerModeOf(ex) : null;
-  const { reading, announcement } = useSetClock({ session, started, now: uc.now, device, onFinished: (timer, seconds, at) => doLog(timer.exercise, timer.set, { durationSeconds: seconds }, at) });
+  const { reading, announcement } = useSetClock({ session, started, now: uc.now, device, onFinished: (timer, seconds, at) => doLog(timer.exercise, timer.set, { durationSeconds: seconds }, at, sheet !== null) });
   const timing = reading?.timer.exercise === index ? reading : null;
   const changeClock = (edit: (s: ActiveSession) => ActiveSession) => void (latest.current.pausedAt ? change(edit) : keep(edit));
   const startClock = () => {
@@ -576,7 +597,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   /* main action: with the keyboard open the rest shrinks to one line (with its own "Pular") and the set can be logged */
   let main: { label: string; secondary?: boolean; onClick: () => void };
   if (onStart) main = { label: t.session.startWorkout, onClick: onStart };
-  else if (!ex) main = { label: t.workouts.addExercise, onClick: () => setOverlay({ kind: 'add' }) };
+  else if (!ex) main = { label: t.workouts.addExercise, onClick: () => openSheet('add') };
   else if (timing) main = { label: clockAction(timing), onClick: nextOfClock };
   else if (resting && !typing) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
   else if (allDone || (current < 0 && index === total - 1)) main = { label: t.session.finish, onClick: () => void openSummary() };
@@ -595,6 +616,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   })();
 
   const group = ex ? supersetNow(session, index) : [];
+  const sheetGroup = sheetEx ? supersetNow(session, sheetAt) : [];
   const kept = restToKeep(session);
   const groupRestSeconds = groupRest(session, index);
   // What comes before the rest; on the last of the group, the one before it. With every set done there is nothing to alternate.
@@ -628,7 +650,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
             t.session.overview(total, setCount)
           )}
         </p>
-        <button type="button" className={iconButtonClass()} aria-label={t.session.exerciseActions} disabled={!ex} onClick={() => setOverlay({ kind: 'menu' })}>
+        <button type="button" className={iconButtonClass()} aria-label={t.session.exerciseActions} disabled={!ex} onClick={() => openSheet('menu')}>
           <Icon d={ICON.more} />
         </button>
       </div>
@@ -676,13 +698,13 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                   </div>
                 </div>
                 <div className="mfp-sx-chips">
-                  <Chip mode="action" icon={<Icon d={ICON.clock} />} disabled={!started} onClick={() => setOverlay({ kind: 'rest' })}>
+                  <Chip mode="action" icon={<Icon d={ICON.clock} />} disabled={!started} onClick={() => openSheet('rest')}>
                     {t.session.restChip(formatRest(ex.restSeconds))}
                   </Chip>
-                  <Chip mode="action" icon={<Icon d={ICON.chart} />} onClick={() => setOverlay({ kind: 'history' })}>
+                  <Chip mode="action" icon={<Icon d={ICON.chart} />} onClick={() => openSheet('history')}>
                     {t.session.history}
                   </Chip>
-                  <Chip mode="action" icon={<Icon d={ICON.note} />} disabled={!started} onClick={() => setOverlay({ kind: 'note' })}>
+                  <Chip mode="action" icon={<Icon d={ICON.note} />} disabled={!started} onClick={() => openSheet('note')}>
                     {t.health.note}
                   </Chip>
                   {started && !ex.replaced ? (
@@ -796,7 +818,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           ) : null}
         </div>
         <div className="mfp-sx-dock">
-          <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex || !started || !!ex.replaced} onClick={() => setOverlay({ kind: 'swap' })}>
+          <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex || !started || !!ex.replaced} onClick={() => openSheet('swap')}>
             <Icon d={ICON.swap} />
           </button>
           <Button size="lg" variant={main.secondary ? 'secondary' : 'primary'} onClick={main.onClick}>
@@ -805,29 +827,29 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
         </div>
       </div>
 
-      {ex ? (
-        <Sheet open={overlay?.kind === 'menu'} title={ex.exerciseName} onClose={() => setOverlay(null)} closeLabel={t.common.close}>
+      {sheetEx ? (
+        <Sheet open={sheet?.kind === 'menu'} title={sheetEx.exerciseName} onClose={() => setOverlay(null)} closeLabel={t.common.close}>
           <ul className="mfp-list">
             {started ? (
               <>
-                {ex.replaced ? null : (
+                {sheetEx.replaced ? null : (
                   <li>
-                    <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.swap} /></ListItemIcon>} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => setOverlay({ kind: 'swap' })} />
+                    <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.swap} /></ListItemIcon>} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => openSheet('swap')} />
                   </li>
                 )}
                 <li>
-                  <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.plus} /></ListItemIcon>} title={t.session.addAfter} onClick={() => setOverlay({ kind: 'add' })} />
+                  <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.plus} /></ListItemIcon>} title={t.session.addAfter} onClick={() => openSheet('add')} />
                 </li>
-                {!ex.replaced && (group.length > 1 || canLinkSuperset(session, index)) ? (
+                {!sheetEx.replaced && (sheetGroup.length > 1 || canLinkSuperset(session, sheetAt)) ? (
                   <li>
                     <ListItem
                       as="button"
                       leading={<ListItemIcon><Icon d={ICON.link} /></ListItemIcon>}
-                      title={group.length > 1 ? t.workouts.undoSuperset : t.session.supersetWithNext}
+                      title={sheetGroup.length > 1 ? t.workouts.undoSuperset : t.session.supersetWithNext}
                       meta={t.session.supersetHint}
                       onClick={() => {
                         setOverlay(null);
-                        void change((x) => (group.length > 1 ? unlinkSuperset(x, index) : linkSuperset(x, index)));
+                        void change((x) => (sheetGroup.length > 1 ? unlinkSuperset(x, sheetAt) : linkSuperset(x, sheetAt)));
                       }}
                     />
                   </li>
@@ -835,7 +857,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
               </>
             ) : null}
             <li>
-              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.chart} /></ListItemIcon>} title={t.session.viewHistory} onClick={() => setOverlay({ kind: 'history' })} />
+              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.chart} /></ListItemIcon>} title={t.session.viewHistory} onClick={() => openSheet('history')} />
             </li>
             <li>
               <ListItem
@@ -852,37 +874,37 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           </ul>
         </Sheet>
       ) : null}
-      {ex && overlay?.kind === 'history' ? <HistorySheet member={member} household={household} exercise={ex} onClose={() => setOverlay(null)} /> : null}
-      {ex && overlay?.kind === 'note' ? <NoteSheet exercise={ex} onClose={() => setOverlay(null)} onSave={(note) => void change((x) => setNote(x, index, note))} /> : null}
-      {ex && overlay?.kind === 'rest' ? (
+      {sheetEx && sheet?.kind === 'history' ? <HistorySheet member={member} household={household} exercise={sheetEx} onClose={() => setOverlay(null)} /> : null}
+      {sheetEx && sheet?.kind === 'note' ? <NoteSheet exercise={sheetEx} onClose={() => setOverlay(null)} onSave={(note) => void change((x) => setNote(x, sheetAt, note))} /> : null}
+      {sheetEx && sheet?.kind === 'rest' ? (
         <RestSheet
-          exercise={ex}
+          exercise={sheetEx}
           onClose={() => setOverlay(null)}
-          onChange={(seconds) => void change((x) => setExerciseRest(x, index, seconds))}
+          onChange={(seconds) => void change((x) => setExerciseRest(x, sheetAt, seconds))}
         />
       ) : null}
-      {overlay?.kind === 'swap' || overlay?.kind === 'add' ? (
+      {sheet?.kind === 'swap' || sheet?.kind === 'add' ? (
         <ChoiceSheet
-          mode={overlay.kind}
+          mode={sheet.kind}
           session={session}
-          exercise={ex ?? null}
-          {...(proto === 'adicionarNaHora' && overlay.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : proto === 'trocarBusca' && overlay.kind === 'swap' ? { initialText: PROTO_SWAP_SEARCH } : {})}
+          exercise={sheetEx ?? null}
+          {...(proto === 'adicionarNaHora' && sheet.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : proto === 'trocarBusca' && sheet.kind === 'swap' ? { initialText: PROTO_SWAP_SEARCH } : {})}
           onClose={() => setOverlay(null)}
           onPick={(choice) => {
             setOverlay(null);
             setEditing(null);
             setFocusSet(null);
-            if (overlay.kind === 'swap') clearDrafts(index);
-            if (overlay.kind === 'swap') {
+            if (sheet.kind === 'swap') clearDrafts(sheetAt);
+            if (sheet.kind === 'swap') {
               const to = choice.exercise;
-              const startsOver = !choice.last && swapStartsOver(session, index, to);
-              void change((x) => swapExercise(x, index, to, choice.last ?? {}));
+              const startsOver = !choice.last && swapStartsOver(session, sheetAt, to);
+              void change((x) => swapExercise(x, sheetAt, to, choice.last ?? {}));
               // The swap does not wait for the history: the values of the last session come when they are read.
               if (startsOver) void uc.lastSet(member.memberId, to).then((last) => void (Object.keys(last).length > 0 && change((x) => withLastValues(x, to.exerciseId, last))));
             } else
               void change((x) => {
-                const added = addExerciseAfter(x, index, { ...choice.exercise, restSeconds: 90 }, choice.last ?? {});
-                return { ...added, current: x.exercises.length === 0 ? 0 : index + 1 };
+                const added = addExerciseAfter(x, sheetAt, { ...choice.exercise, restSeconds: 90 }, choice.last ?? {});
+                return { ...added, current: x.exercises.length === 0 ? 0 : sheetAt + 1 };
               });
           }}
         />

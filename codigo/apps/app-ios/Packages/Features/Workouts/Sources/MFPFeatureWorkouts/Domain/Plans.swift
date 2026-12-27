@@ -94,6 +94,13 @@ public enum PlanRules {
         return nil
     }
 
+    /// The position a quick log of `workoutId` counts as done in a plan by structure (RN-SAU-TREINO-010): the first one with
+    /// the workout from the next of the plan on, the same the service picks. Nil when it is not in the cycle.
+    public static func positionDone(_ plan: WorkoutPlan?, workoutId: String) -> Int? {
+        guard let plan, plan.isCycle, let start = next(plan.cycle, lastDone: plan.lastDonePosition)?.position else { return nil }
+        return plan.cycle.indices.map { (start + $0) % plan.cycle.count }.first { plan.cycle[$0].workoutId == workoutId }
+    }
+
     /// Arrastar uma posição (RF-SAU-TREINO-010 C06): as posições são renumeradas; o histórico não muda.
     public static func move(_ cycle: [CycleSlot], from: Int, to: Int) -> [CycleSlot] {
         guard cycle.indices.contains(from), cycle.indices.contains(to) else { return cycle }
@@ -109,6 +116,23 @@ public enum PlanRules {
         var p = plan
         p.model = .cycle(move(plan.cycle, from: from, to: to))
         p.lastDonePosition = plan.lastDonePosition.map { position($0, movingDay: from, to: to) }
+        return p
+    }
+
+    /// `plan` in the order of `other`, which may have been made before `plan` changed: its new days stay at the end, and the
+    /// ones it no longer has stay out.
+    public static func ordering(_ plan: WorkoutPlan, like other: WorkoutPlan) -> WorkoutPlan {
+        var left = plan.cycle
+        var order: [CycleSlot] = []
+        var done: Int?
+        for (i, slot) in other.cycle.enumerated() {
+            guard let at = left.firstIndex(of: slot) else { continue }
+            if i == other.lastDonePosition { done = order.count }
+            order.append(left.remove(at: at))
+        }
+        var p = plan
+        p.model = .cycle(order + left)
+        p.lastDonePosition = done
         return p
     }
 

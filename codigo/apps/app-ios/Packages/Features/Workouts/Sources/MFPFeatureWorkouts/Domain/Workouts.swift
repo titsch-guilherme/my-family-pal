@@ -56,14 +56,6 @@ public enum WorkoutBlock: Sendable, Equatable {
 
 public enum WorkoutRules {
     public static let defaultRestSeconds = 90
-
-    /// "descanso padrão 1:30" of a workout: the rest most of its exercises have, the first of them in a tie.
-    public static func usualRest(_ items: [WorkoutItem]) -> Int {
-        var count: [Int: Int] = [:]
-        for i in items { count[i.restSeconds, default: 0] += 1 }
-        guard let most = count.values.max() else { return defaultRestSeconds }
-        return items.first { count[$0.restSeconds] == most }?.restSeconds ?? defaultRestSeconds
-    }
     public static let nameMax = 60
     public static let defaultNewSets = 3
 
@@ -76,6 +68,13 @@ public enum WorkoutRules {
         if trimmed.isEmpty { e.append(.nameRequired) } else if trimmed.count > nameMax { e.append(.nameTooLong) }
         if items.isEmpty { e.append(.noExercises) } else if items.count > 50 { e.append(.tooManyExercises) }
         return e
+    }
+
+    /// The most common rest of a workout, for the day header ("descanso padrão 1:30"); in a tie, the one that comes first.
+    public static func usualRest(_ items: [WorkoutItem]) -> Int {
+        let counts = Dictionary(items.map { ($0.restSeconds, 1) }, uniquingKeysWith: +)
+        guard let most = counts.values.max() else { return defaultRestSeconds }
+        return items.first { counts[$0.restSeconds] == most }?.restSeconds ?? defaultRestSeconds
     }
 
     /// Duração estimada (RN-SAU-TREINO-015): por série, 3 s por repetição (ou a duração) + descanso; + 60 s por
