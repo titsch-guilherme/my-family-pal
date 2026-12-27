@@ -60,6 +60,9 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const [newName, setNewName] = useState<string>(t.workouts.freeWorkout);
   const [all, setAll] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [discardingNow, setDiscardingNow] = useState(false);
+  /** Saving or discarding is on its way: two taps in the same moment still see the state of before. */
+  const ending = useRef(false);
   const { run, sending } = useSessionChanges(member.memberId, session, setSession);
   const [offline, setOffline] = useState(!!session.unsynced);
   // Leaving the summary by any way (an exercise, a swipe, the browser's back) keeps the note in the session (C05), and
@@ -122,6 +125,8 @@ function Summary({ household, member, session, setSession }: { readonly househol
   };
 
   const save = async () => {
+    if (ending.current) return;
+    ending.current = true;
     setConfirming(false);
     setSaving(true);
     try {
@@ -145,14 +150,21 @@ function Summary({ household, member, session, setSession }: { readonly househol
     } catch {
       snackbar({ text: t.common.loadError, tone: 'error' });
     } finally {
+      ending.current = false;
       setSaving(false);
     }
   };
   const discard = async () => {
+    // One or the other: discarded while it was being saved, the session was kept all the same (DIV-2082).
+    if (ending.current) return;
+    ending.current = true;
     const versionedBefore = uc.versionedCommands();
+    setDiscardingNow(true);
     try {
       await uc.discard(session);
     } catch {
+      ending.current = false;
+      setDiscardingNow(false);
       setDiscarding(false);
       snackbar({ text: t.common.loadError, tone: 'error' });
       return;
@@ -191,7 +203,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
               </Button>
             ) : (
               <>
-                <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.summary.discardWorkout} onClick={() => setDiscarding(true)}>
+                <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.summary.discardWorkout} disabled={saving} onClick={() => setDiscarding(true)}>
                   <Icon d={ICON.trash} />
                 </button>
                 <Button size="lg" disabled={none || saving || sending || (saveAsNew && !newName.trim())} busy={saving || sending} onClick={() => (pending ? setConfirming(true) : void save())}>
@@ -229,7 +241,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
                 <Button variant="text" onClick={() => setDiscarding(false)}>
                   {t.common.cancel}
                 </Button>
-                <Button variant="danger" onClick={() => void discard()}>
+                <Button variant="danger" busy={discardingNow} onClick={() => void discard()}>
                   {t.common.discard}
                 </Button>
               </>
