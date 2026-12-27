@@ -141,22 +141,6 @@ onFlowComplete:
     visible: "Ações de Agachamento livre"
     timeout: 15000
 - waitForAnimationToEnd
-# No Android o detalhe do treino volta sozinho para a visão geral um instante depois (DIV-1615): abre-o de novo.
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - runFlow: ../../subflows/sessao-reler-treinos.yaml
-      - repeat:
-          times: 3
-          while:
-            visible: "Criar plano de treino"
-          commands:
-            - tapOn: "2 exercícios.· .*"
-            - waitForAnimationToEnd
-      - extendedWaitUntil:
-          visible: "Ações de Agachamento livre"
-          timeout: 20000
 - tapOn: "Agachamento livre"
 - extendedWaitUntil:
     visible: "Exercício 2 de 2( · .*)?"

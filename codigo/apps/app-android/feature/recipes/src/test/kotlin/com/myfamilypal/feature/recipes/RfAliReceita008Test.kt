@@ -1,7 +1,10 @@
 package com.myfamilypal.feature.recipes
 
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesFormat
+import com.myfamilypal.feature.recipes.domain.Measure
+import org.robolectric.RuntimeEnvironment
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
 /** RF-ALI-RECEITA-008: an ingredient in a measure of the food (prototype Receitas, state `ingrediente`). */
@@ -31,5 +34,13 @@ class RfAliReceita008Test : RecipesScreenTest() {
         s.click("Medida")
         s.exists("onça (28,35 g)")
         s.absent("colher de sopa", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-008) a medida sem nome é porção, como em Alimentos (DIV-2224)`() {
+        val res = RuntimeEnvironment.getApplication().resources
+        assertEquals("porção (50 g)", RecipesFormat.measureOption(res, Measure("medida-1", "serving", null, 50.0), liquid = false))
+        assertEquals("pote (50 g)", RecipesFormat.measureOption(res, Measure("medida-2", "serving", "pote", 50.0), liquid = false))
+        assertEquals(listOf("porção", "porção", "porções"), listOf(1.0, 1.5, 2.0).map { RecipesFormat.measureLabel(res, "serving", it) })
     }
 }
