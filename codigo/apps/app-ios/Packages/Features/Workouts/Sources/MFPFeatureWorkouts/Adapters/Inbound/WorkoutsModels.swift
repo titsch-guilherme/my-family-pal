@@ -334,10 +334,16 @@ public final class TrainingModel {
     /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
     private func applyWritten(_ fetched: TrainingOverview) -> (TrainingOverview, behind: Bool) {
         var d = fetched
+        for read in fetched.workouts {
+            guard let shown = written[read.id]?.workout ?? state.value?.workouts.first(where: { $0.id == read.id }) else { continue }
+            var same = read
+            same.items = WorkoutRules.keepingIds(read.items, of: shown.items)
+            if same.items != read.items { d = d.replacing(same) }
+        }
         var behind = false
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
-            guard let read = fetched.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
+            guard let read = d.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
             if Self.same(read, entry.workout) { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
         if let w = writtenPlan {
@@ -562,7 +568,12 @@ public final class TrainingModel {
         undo = nil
         flow.flash = nil
         // Only the exercise comes back: what was changed after it left stays.
-        _ = await update(u.workoutId) { $0.items.insert(u.item, at: min(u.index, $0.items.count)) }
+        let fresh = useCases.ids.uuid()
+        _ = await update(u.workoutId) { w in
+            var item = u.item
+            if w.items.contains(where: { $0.id == item.id }) { item.id = fresh }
+            w.items.insert(item, at: min(u.index, w.items.count))
+        }
     }
 
     public func move(itemId: String, by delta: Int) async {

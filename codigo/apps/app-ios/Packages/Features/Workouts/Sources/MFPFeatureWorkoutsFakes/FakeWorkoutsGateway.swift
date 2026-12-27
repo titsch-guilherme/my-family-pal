@@ -246,13 +246,25 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             laggingReads -= 1
             return old.filter { $0.memberId == memberId }
         }
-        let answer = workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
+        var answer = workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
+        if namesItemsByPlace {
+            for w in answer.indices {
+                let id = answer[w].id
+                answer[w].items = answer[w].items.enumerated().map { i, x in
+                    WorkoutItem(id: "\(id)-\(i)", exercise: x.exercise, sets: x.sets, restSeconds: x.restSeconds, supersetId: x.supersetId)
+                }
+            }
+        }
         if holdsNextRead {
             holdsNextRead = false
             await withCheckedContinuation { heldRead = $0 }
         }
         return answer
     }
+
+    private var namesItemsByPlace = false
+    /// The reads name each item by its place in the workout, as `HTTPWorkoutsGateway` does.
+    public func nameItemsByPlace() { namesItemsByPlace = true }
 
     private var holdsNextRead = false
     private var heldRead: CheckedContinuation<Void, Never>?
