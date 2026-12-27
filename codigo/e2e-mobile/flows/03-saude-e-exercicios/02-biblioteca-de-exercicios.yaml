@@ -15,7 +15,8 @@ onFlowComplete:
 #   RF-SAU-TREINO-001    · C02 Sem treinos
 #   RF-SAU-EXERCICIO-001 · C02 Filtrar por grupo muscular e equipamento; C04 Nada encontrado; C07 Filtros recolhidos
 #                          (só Android por enquanto: o iPhone ainda mostra os filtros abertos na tela)
-#   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base
+#   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base; C03 Como o tempo é contado (só Android por enquanto: no
+#                          iPhone o código entra com a página do exercício)
 #   RF-SAU-EXERCICIO-004 · C03 Exercício base não é editável
 # Fora desta lista: criar o exercício da família (EXERCICIO-003; a lista da biblioteca nem sempre mostra o exercício
 # novo depois de salvar, como a DIV-174 viu no web) e a ordem por relevância da busca (o Maestro não compara posições
@@ -145,6 +146,53 @@ onFlowComplete:
 - assertVisible: "Como fazer"
 - assertVisible: "Deite no banco.*"
 - tapOn: "Voltar"
+
+# Como o tempo é contado: a ficha da Prancha diz contagem regressiva, e a da Corrida, cronômetro (EXERCICIO-002 C03). A
+# busca usa o começo do nome para o toque não cair no próprio campo.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "supino reto"
+      - eraseText: 20
+      - inputText: "pranch"
+      - hideKeyboard
+      - scrollUntilVisible:
+          element: "Prancha"
+          direction: DOWN
+          timeout: 30000
+      - tapOn: "Prancha"
+      - extendedWaitUntil:
+          visible: "Ilustração do exercício"
+          timeout: 20000
+      - assertVisible: "Tempo com contagem regressiva"
+      - tapOn: "Voltar"
+      - scrollUntilVisible:
+          element: "pranch"
+          direction: UP
+          timeout: 30000
+      - tapOn: "pranch"
+      - eraseText: 20
+      - inputText: "corrid"
+      - hideKeyboard
+      - scrollUntilVisible:
+          element: "Corrida"
+          direction: DOWN
+          timeout: 30000
+      - tapOn: "Corrida"
+      - extendedWaitUntil:
+          visible: "Ilustração do exercício"
+          timeout: 20000
+      - assertVisible: "Distância e tempo \\(cronômetro\\)"
+      - tapOn: "Voltar"
+      - scrollUntilVisible:
+          element: "corrid"
+          direction: UP
+          timeout: 30000
+      - tapOn: "corrid"
+      - eraseText: 20
+      - inputText: "supino reto"
+      - hideKeyboard
 
 # Nada encontrado: o aviso e "Criar exercício da família" com o nome preenchido (EXERCICIO-001 C04).
 - tapOn: "supino reto"
