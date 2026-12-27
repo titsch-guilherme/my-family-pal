@@ -63,6 +63,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Filtrar por grupo muscular e equipamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E20 | passou |
 | C03 Busca no idioma do app | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E20 | passou |
 | C03 Busca no idioma do app | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E20 | passou |
+| C03 Busca no idioma do app | and | mockado (cliente HTTP com respostas gravadas) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E22 | passou |
+| C03 Busca no idioma do app | and | unidade (tela Treinos) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlanLanguageTest.kt` | Local (JVM, Gradle) | E22 | passou |
 | C03 Busca no idioma do app | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E20 | passou |
 | C04 Nada encontrado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E20 | passou |
 | C04 Nada encontrado | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E20 | passou |
@@ -131,6 +133,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105 |
 | E20 | 2026-12-26 | `7a02a887c` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 811](https://github.com/titsch-guilherme/my-family-pal/pull/811); app-android unit-jvm 850; serviço de saúde 302 e 179, web-app workouts 411 |
 | E21 | 2026-12-26 | `fc7ffb407` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 850](https://github.com/titsch-guilherme/my-family-pal/pull/850); app-ios workouts 278, snapshots 94, core 131, goals 105 |
+| E22 | 2026-12-27 | `1ab8aef65` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR do idioma dos exercícios (`DIV-2295`): app-android unit-jvm 1169 no 03; o idioma trocado com o app aberto vale nos nomes de exercícios, músculos e equipamentos |
 
 ## 3. RNF verificados junto
 
