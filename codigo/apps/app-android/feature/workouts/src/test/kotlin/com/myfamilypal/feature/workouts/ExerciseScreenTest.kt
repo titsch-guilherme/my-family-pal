@@ -61,6 +61,14 @@ class ExerciseScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXERCICIO-002) C03 Como o tempo e contado na tela`() {
+        x.detail("plank", GUILHERME)
+        x.sees("Prancha", "Registro", "Tempo com contagem regressiva")
+        x.detail("running", GUILHERME)
+        x.sees("Corrida", "Registro", "Distância e tempo (cronômetro)")
+    }
+
+    @Test
     fun `(RF-SAU-EXERCICIO-003) C01 Criar na tela`() {
         x.open(MfpRoute.ExerciseCreate(name = "Subida no degrau com mochila"))
         x.tap("Mais…")
