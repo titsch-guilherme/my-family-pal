@@ -225,6 +225,7 @@ onFlowComplete:
       - waitForAnimationToEnd
       - tapOn: "Ex\\.: depois do treino"
       - inputText: "Depois da corrida"
+      - waitForAnimationToEnd
       - hideKeyboard
       - waitForAnimationToEnd
       - assertNotVisible: "Em qual.*"

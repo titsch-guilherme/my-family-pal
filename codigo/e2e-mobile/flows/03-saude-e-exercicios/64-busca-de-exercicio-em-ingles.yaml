@@ -23,6 +23,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Remada curvada com barra"
@@ -78,6 +79,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Search by name"
 - inputText: "row"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     notVisible: ".*[Bb]ench press.*"
@@ -90,6 +92,7 @@ onFlowComplete:
 - tapOn: "row"
 - eraseText: 10
 - inputText: "bent-over row"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Barbell bent-over row"

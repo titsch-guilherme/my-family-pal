@@ -169,6 +169,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "agachamento liv"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Agachamento livre"

@@ -36,6 +36,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     notVisible: "Supino reto com barra"
@@ -47,6 +48,7 @@ onFlowComplete:
 - tapOn: "remada"
 - eraseText: 20
 - inputText: "serrote"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Escolher Remada unilateral com halter"
@@ -56,6 +58,7 @@ onFlowComplete:
 - tapOn: "serrote"
 - eraseText: 20
 - inputText: "Subida com remada renegada"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
@@ -78,6 +81,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - eraseText: 40
 - inputText: "supino reto com"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Escolher Supino reto com barra"
@@ -103,6 +107,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada renegada"
+- waitForAnimationToEnd
 - hideKeyboard
 - scrollUntilVisible:
     element: "Escolher Subida com remada renegada"
@@ -117,6 +122,7 @@ onFlowComplete:
 - tapOn: "remada renegada"
 - eraseText: 30
 - inputText: "supino reto com"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Escolher Supino reto com barra"
@@ -139,6 +145,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "subida com rem"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Subida com remada renegada.*"

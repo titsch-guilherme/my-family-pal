@@ -9,6 +9,7 @@ name: "registrar um valor no objetivo aberto (Android)"
 - tapOn: "Registrar peso"
 - tapOn: "Peso, kg"
 - inputText: ${VALOR}
+- waitForAnimationToEnd
 - hideKeyboard
 - runFlow:
     when:

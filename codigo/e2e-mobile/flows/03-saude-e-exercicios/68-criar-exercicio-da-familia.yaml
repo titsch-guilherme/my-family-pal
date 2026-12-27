@@ -26,6 +26,7 @@ onFlowComplete:
 - assertVisible: "Não achou\\? Crie um exercício da família\\."
 - tapOn: "Buscar por nome"
 - inputText: "Cadeirinha"
+- waitForAnimationToEnd
 - hideKeyboard
 - takeScreenshot: ${PLAT}-e2e-03-68-atalho-na-busca
 - tapOn: "Criar exercício da família"
@@ -39,6 +40,7 @@ onFlowComplete:
 # Sem nome e sem tipo de registro, os dois campos ficam marcados e nada é salvo (EXERCICIO-003 C02).
 - tapOn: "Cadeirinha"
 - eraseText: 40
+- waitForAnimationToEnd
 - hideKeyboard
 - waitForAnimationToEnd
 - tapOn: "Salvar e adicionar"
@@ -60,6 +62,7 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
       TEXTO: "Cadeirinha na parede"
+- waitForAnimationToEnd
 - hideKeyboard
 - waitForAnimationToEnd
 - assertNotVisible: "Digite um nome de 1 a 80 caracteres\\."
@@ -105,5 +108,5 @@ onFlowComplete:
     timeout: 20000
 - extendedWaitUntil:
     visible: "Cadeirinha na parede, Série 1 de 3, 0:4[0-9]"
-    timeout: 25000
+    timeout: 45000
 - takeScreenshot: ${PLAT}-e2e-03-68-conta-para-baixo

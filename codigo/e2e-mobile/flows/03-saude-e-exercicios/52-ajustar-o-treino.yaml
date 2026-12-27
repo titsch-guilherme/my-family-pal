@@ -112,7 +112,7 @@ onFlowComplete:
 # A leitura do serviço pode chegar com a ordem de antes e trocar a lista debaixo do toque (família da DIV-243): espera.
 - extendedWaitUntil:
     visible: "Ordem salva"
-    timeout: 8000
+    timeout: 25000
     optional: true
 - waitForAnimationToEnd
 - tapOn: "Ações de Prancha"

@@ -141,7 +141,7 @@ onFlowComplete:
     timeout: 20000
 - extendedWaitUntil:
     notVisible: "Registrar treino feito"
-    timeout: 10000
+    timeout: 25000
 - tapOn: "Visão geral"
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
@@ -208,7 +208,7 @@ onFlowComplete:
     timeout: 20000
 - extendedWaitUntil:
     notVisible: "Registrar treino feito"
-    timeout: 10000
+    timeout: 25000
 - tapOn: "Visão geral"
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml

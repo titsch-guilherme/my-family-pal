@@ -15,12 +15,13 @@ name: "criar um treino de um exercício, com nome"
       CAMPO: "Nome do treino"
       TEXTO: ${NOME}
 - waitForAnimationToEnd
-- hideKeyboard
-- waitForAnimationToEnd
+# "Escolher exercícios" fica acima do teclado: fechá-lo sem precisar pode virar "voltar" e sair da folha (jornada 33).
 - runFlow:
     when:
       true: ${typeof LIVRE !== 'undefined' && LIVRE == 'sim'}
     commands:
+      - hideKeyboard
+      - waitForAnimationToEnd
       - tapOn: "Treino livre"
       - waitForAnimationToEnd
 - tapOn: "Escolher exercícios"

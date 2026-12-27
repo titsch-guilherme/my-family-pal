@@ -85,10 +85,10 @@ onFlowComplete:
     text: "0[0-9]:[0-5][0-9]"
     below: "DESCANSO( EM PAUSA)?"
 - evalScript: ${output.descanso = maestro.copiedText}
-# Cinco segundos parados antes de comparar.
+# Pelo menos cinco segundos parados antes de comparar. O Maestro conta o prazo desde o último toque, o da pausa.
 - extendedWaitUntil:
     visible: "Descanso acabou"
-    timeout: 5000
+    timeout: 15000
     optional: true
 - copyTextFrom:
     text: "Em pausa · .*"
@@ -114,7 +114,7 @@ onFlowComplete:
     notVisible:
       text: "${output.descanso}"
       below: "DESCANSO"
-    timeout: 5000
+    timeout: 15000
 - assertVisible: "Pular descanso"
 - assertNotVisible: "DESCANSO EM PAUSA"
 

@@ -84,6 +84,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 # Só parte do nome: o nome inteiro na busca faria o toque cair no campo.
 - inputText: "barra fix"
+- waitForAnimationToEnd
 - hideKeyboard
 - extendedWaitUntil:
     visible: "Barra fixa"

@@ -208,6 +208,7 @@ onFlowComplete:
     below: "Repetições"
 - eraseText: 4
 - inputText: "11"
+- waitForAnimationToEnd
 - hideKeyboard
 - scrollUntilVisible:
     element: "Pronto"
