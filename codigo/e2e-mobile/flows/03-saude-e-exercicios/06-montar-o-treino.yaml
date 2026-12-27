@@ -53,7 +53,8 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "Subida no caixote"
-- hideKeyboard
+# No iPhone o hideKeyboard do Maestro toca na lista e abre um exercício: aqui o teclado fecha pela tecla de retorno.
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 10000
@@ -79,18 +80,27 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - eraseText: 40
 - inputText: "remada curvada"
-- hideKeyboard
-- tapOn: "Escolher Remada curvada com barra"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Remada curvada com barra"
 - tapOn: "remada curvada"
 - eraseText: 20
 - inputText: "rosca direta"
-- hideKeyboard
-- tapOn: "Escolher Rosca direta"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "rosca direta"
 - eraseText: 20
 - inputText: "triceps corda"
-- hideKeyboard
-- tapOn: "Escolher Tríceps corda"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Tríceps corda"
 - tapOn: "Adicionar 4"
 - extendedWaitUntil:
     visible: ".*4 exercícios.*"
@@ -133,28 +143,28 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - tapOn: "Aplicar às séries seguintes.*"
-# O teclado move a folha: cada toque espera ela parar, senão o número cai no campo de antes.
+# O teclado move a folha, e o número pode cair no campo de antes: o passo confere o próprio campo e tenta de novo.
 - waitForAnimationToEnd
-- tapOn: "Repetições da série 1"
-- waitForAnimationToEnd
-- eraseText: 4
-- inputText: "13"
-- waitForAnimationToEnd
-- tapOn: "Repetições da série 2"
-- waitForAnimationToEnd
-- eraseText: 4
-- inputText: "9"
-- waitForAnimationToEnd
-- tapOn: "Repetições da série 3"
-- waitForAnimationToEnd
-- eraseText: 4
-- inputText: "11"
-- waitForAnimationToEnd
-- tapOn: "Repetições da série 4"
-- waitForAnimationToEnd
-- eraseText: 4
-- inputText: "11"
-- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Repetições da série 1"
+      VALOR: "13"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Repetições da série 2"
+      VALOR: "9"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Repetições da série 3"
+      VALOR: "11"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Repetições da série 4"
+      VALOR: "11"
 - waitForAnimationToEnd
 - assertVisible:
     text: "40"
@@ -220,7 +230,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "remada unilateral"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Remada unilateral com halter"
 - tapOn: "Trocar"
 - extendedWaitUntil:
