@@ -1,0 +1,166 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-012] 42 reordenar os exercícios"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 42 — Reordenar os exercícios do treino (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia monta um treino com três exercícios, muda a ordem pelo menu e move um superset inteiro. Nada é simulado.
+#
+# Cobre (requisito · caso):
+#   RF-SAU-TREINO-012 · C02 Reordenar sem arrastar (acessibilidade); C03 Superset se move junto
+# Fora desta lista: C01 Arrastar, que fica nos testes de tela: o Maestro não segura o exercício antes de arrastar.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Iris Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Treino com três exercícios, na ordem em que foram escolhidos.
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- tapOn: "Buscar por nome"
+- inputText: "remada curvada"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Remada curvada com barra"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Remada curvada com barra"
+- tapOn: "remada curvada"
+- eraseText: 30
+- inputText: "rosca direta"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Rosca direta"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Rosca direta"
+- tapOn: "rosca direta"
+- eraseText: 30
+- inputText: "triceps corda"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Tríceps corda"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Tríceps corda"
+- tapOn: "Adicionar 3"
+- extendedWaitUntil:
+    visible: ".*3 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino|Criar plano de treino"
+    commands:
+      - tapOn: ".*3 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      text: "Rosca direta"
+      below: "Remada curvada com barra"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      text: "Tríceps corda"
+      below: "Rosca direta"
+    timeout: 20000
+
+# "Mover para cima" e "Mover para baixo" mudam a ordem (C02).
+- tapOn: "Ações de Rosca direta"
+- waitForAnimationToEnd
+- tapOn: "Mover para cima"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      text: "Remada curvada com barra"
+      below: "Rosca direta"
+    timeout: 20000
+- tapOn: "Ações de Rosca direta"
+- waitForAnimationToEnd
+- tapOn: "Mover para baixo"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      text: "Rosca direta"
+      below: "Remada curvada com barra"
+    timeout: 20000
+
+# Rosca direta e Tríceps corda em superset: subir um leva os dois, na mesma ordem (C03).
+- tapOn: "Ações de Rosca direta"
+- waitForAnimationToEnd
+- tapOn: "Fazer superset com…"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "SUPERSET.*"
+    timeout: 20000
+- tapOn: "Ações de Tríceps corda"
+- waitForAnimationToEnd
+- tapOn: "Mover para cima"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      text: "Remada curvada com barra"
+      below: "Tríceps corda"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      text: "Tríceps corda"
+      below: "Rosca direta"
+    timeout: 20000
+- assertVisible: "SUPERSET.*"
+- takeScreenshot: ${PLAT}-e2e-03-42-superset-movido
+
+# Fechado e aberto de novo, o treino continua na ordem nova.
+- tapOn: "Visão geral"
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      notVisible: "Iniciar este treino"
+    commands:
+      - tapOn:
+          text: ".*3 exercícios.*"
+          optional: true
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      text: "Remada curvada com barra"
+      below: "Tríceps corda"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      text: "Tríceps corda"
+      below: "Rosca direta"
+    timeout: 20000

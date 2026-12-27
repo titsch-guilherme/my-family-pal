@@ -548,7 +548,8 @@
       "cenario": "C10",
       "titulo": "Guardar o novo descanso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-executar-o-treino"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -752,7 +753,8 @@
       "cenario": "C09",
       "titulo": "Trocar com séries já feitas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "40-trocar-com-series-feitas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -774,7 +776,8 @@
       "cenario": "C11",
       "titulo": "Voltar ao exercício trocado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "40-trocar-com-series-feitas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -1246,7 +1249,8 @@
       "cenario": "C03",
       "titulo": "A escolha vale em todos os aparelhos",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "38-som-do-fim-do-descanso"
     },
     {
       "rf": "RF-SAU-EXECUCAO-014",
@@ -1268,7 +1272,8 @@
       "cenario": "C01",
       "titulo": "Cartão Continuar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "41-treino-em-andamento"
     },
     {
       "rf": "RF-SAU-EXECUCAO-015",
@@ -1290,7 +1295,8 @@
       "cenario": "C01",
       "titulo": "Iniciar a contagem regressiva",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-serie-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1312,7 +1318,8 @@
       "cenario": "C02",
       "titulo": "Contagem chega ao fim",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-serie-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1334,7 +1341,8 @@
       "cenario": "C03",
       "titulo": "Parar antes do fim",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-serie-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1356,7 +1364,8 @@
       "cenario": "C04",
       "titulo": "Um lado de cada vez",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "43-tempo-digitado-e-por-lado"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1378,7 +1387,8 @@
       "cenario": "C05",
       "titulo": "Registrar com o cronômetro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-serie-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1400,7 +1410,8 @@
       "cenario": "C07",
       "titulo": "Pausar o relógio da série",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-serie-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1422,7 +1433,8 @@
       "cenario": "C08",
       "titulo": "Cancelar sem registrar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-serie-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1444,7 +1456,8 @@
       "cenario": "C09",
       "titulo": "Digitar o tempo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "43-tempo-digitado-e-por-lado"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1466,7 +1479,8 @@
       "cenario": "C12",
       "titulo": "App fechado durante a contagem",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-serie-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1692,7 +1706,8 @@
       "cenario": "C07",
       "titulo": "Filtros recolhidos (pedido de 2026-12-15, EXR-01)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -2093,7 +2108,8 @@
       "cenario": "C01",
       "titulo": "Adicionar o vídeo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-video-do-exercicio"
     },
     {
       "rf": "RF-SAU-EXERCICIO-007",
@@ -2115,7 +2131,8 @@
       "cenario": "C05",
       "titulo": "Trocar ou tirar o vídeo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-video-do-exercicio"
     },
     {
       "rf": "RF-SAU-EXERCICIO-007",
@@ -3524,7 +3541,8 @@
       "cenario": "C05",
       "titulo": "Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-planos-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3546,7 +3564,8 @@
       "cenario": "C06",
       "titulo": "Entra no plano por padrão (decidido em 2026-12-15, TRE-06)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-planos-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3678,7 +3697,8 @@
       "cenario": "C03",
       "titulo": "Folga",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "44-plano-por-estrutura-ao-semanal"
     },
     {
       "rf": "RF-SAU-TREINO-006",
@@ -3986,7 +4006,8 @@
       "cenario": "C08",
       "titulo": "Trocar o modelo do plano",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "44-plano-por-estrutura-ao-semanal"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -4008,7 +4029,8 @@
       "cenario": "C09",
       "titulo": "Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-planos-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -4124,7 +4146,8 @@
       "cenario": "C02",
       "titulo": "Reordenar sem arrastar (acessibilidade)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "42-reordenar-exercicios"
     },
     {
       "rf": "RF-SAU-TREINO-012",
@@ -4146,7 +4169,8 @@
       "cenario": "C03",
       "titulo": "Superset se move junto",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "42-reordenar-exercicios"
     },
     {
       "rf": "RF-SAU-TREINO-012",
@@ -4260,7 +4284,8 @@
       "cenario": "C02",
       "titulo": "Troca mantém as séries",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-montar-o-treino"
     },
     {
       "rf": "RF-SAU-TREINO-014",
@@ -4415,7 +4440,8 @@
       "cenario": "C01",
       "titulo": "Tirar do plano por estrutura",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-planos-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-017",
@@ -4459,7 +4485,8 @@
       "cenario": "C02",
       "titulo": "Arquivar o plano ativo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-planos-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-018",
@@ -4481,7 +4508,8 @@
       "cenario": "C03",
       "titulo": "Escolher um plano guardado próprio",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-planos-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-018",
@@ -4525,7 +4553,8 @@
       "cenario": "C01",
       "titulo": "Mudar os padrões",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-padroes-de-serie"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4547,7 +4576,8 @@
       "cenario": "C02",
       "titulo": "Exercício por tempo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-padroes-de-serie"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4569,7 +4599,8 @@
       "cenario": "C03",
       "titulo": "Sem preferência",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-padroes-de-serie"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4613,7 +4644,8 @@
       "cenario": "C05",
       "titulo": "Responsável define os do dependente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-padroes-de-serie"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4635,7 +4667,8 @@
       "cenario": "C06",
       "titulo": "Valor fora do limite",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-padroes-de-serie"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4679,7 +4712,8 @@
       "cenario": "C08",
       "titulo": "Exercício com cronômetro (proposta, 2026-12-24)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-padroes-de-serie"
     },
     {
       "rf": "RF-SAU-TREINO-019",
