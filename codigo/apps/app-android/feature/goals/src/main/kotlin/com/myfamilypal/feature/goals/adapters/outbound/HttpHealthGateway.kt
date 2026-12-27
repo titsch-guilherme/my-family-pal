@@ -175,6 +175,11 @@ class HttpHealthGateway(
         )
     }
 
+    override suspend fun goalEntries(goal: Goal): MfpResult<Set<String>> = withFamily { ctx ->
+        query<ProgressHistoryResponse>("GetProgressHistory", mapOf("familyId" to ctx.familyId, "memberId" to goal.memberId, "goalId" to goal.id))
+            .map { r -> r.items.map { it.entryId }.toSet() }
+    }
+
     private data class MemberData(val goals: List<Goal>, val entries: List<ProgressEntry>, val assessments: List<BodyAssessment>)
 
     private suspend fun memberData(familyId: String, memberId: String): MfpResult<MemberData> = coroutineScope {
@@ -371,6 +376,7 @@ class HttpHealthGateway(
             statusChangedAt = if (goalStatus == GoalStatus.Active) null else statusChangedAt?.let(Instant::parse),
             closedValue = if (goalStatus == GoalStatus.Active) null else currentValue,
             createdAt = created,
+            entryCount = entryCount,
         )
     }
 
@@ -471,6 +477,7 @@ internal data class GoalDto(
     val status: String,
     val createdAt: String? = null,
     val statusChangedAt: String? = null,
+    val entryCount: Int = 1,
 )
 
 @Serializable
