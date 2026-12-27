@@ -98,6 +98,11 @@ onFlowComplete:
     visible: "Adicionar série"
     timeout: 10000
 - assertVisible: "23,75"
+# O resumo também tem a barra de páginas: enquanto ele sai da tela, o toque pega a barra dele, por baixo das ações.
+- extendedWaitUntil:
+    notVisible: "Treino concluído"
+    timeout: 10000
+- waitForAnimationToEnd
 - tapOn: "Última página: resumo do treino"
 - extendedWaitUntil:
     visible: "Treino concluído"
