@@ -75,6 +75,7 @@ import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.menu.R
@@ -157,8 +158,8 @@ private fun ShoppingContent(s: ShoppingViewModel.State, online: Boolean, vm: Sho
             module = MfpModule.Alimentacao,
             actions = {
                 MfpButton(stringResource(R.string.shopping_add), { adding = true }, Modifier.fillMaxWidth(), enabled = online)
-                // The list opens from the menu, which is the screen below.
-                MfpButton(stringResource(R.string.shopping_view_menu), navigator::back, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                // The list opens from any section (RF-ALI-COMPRAS-008), so the menu may not be the screen below.
+                MfpButton(stringResource(R.string.shopping_view_menu), { navigator.replace(MfpRoute.Menu) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
             },
         )
         return

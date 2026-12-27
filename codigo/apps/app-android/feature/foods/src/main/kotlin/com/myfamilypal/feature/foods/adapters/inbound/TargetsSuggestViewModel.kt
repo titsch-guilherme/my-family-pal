@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods.adapters.inbound
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.FoodsContext
@@ -103,7 +104,7 @@ class SuggestionChoices(val prefill: SuggestionPrefill, val form: SuggestionForm
         val HEIGHT_CM = 50.0..272.0
 
         fun number(text: String, range: ClosedFloatingPointRange<Double>, toStored: (Double) -> Double = { it }): Double? =
-            text.trim().replace(',', '.').toDoubleOrNull()?.let(toStored)?.takeIf { it in range }
+            typedNumber(text).toDoubleOrNull()?.let(toStored)?.takeIf { it in range }
     }
 }
 

@@ -44,8 +44,8 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-AddFoodToFamilyCatalog` | adulto da família | `baseFoodId`, `defaultMeasure`, `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-FoodCreated` | `add_food_to_family_catalog` | nenhuma | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-009 |
 | `CMD-CreateFood` | adulto da família | `name`, `brand`, `barcode`, `state`, `category`, `basis`, `values`, `nutrients`, `measures`, `allergens`, `notForDiets` | `EVT-FoodCreated` | `create_food` | nenhuma | RF-ALI-ALIMENTO-005, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-016, RF-ALI-RESTRICAO-006 |
 | `CMD-UpdateFood` | adulto da família | `foodId`, `name`, `brand`, `category`, `values`, `nutrients`, `measures` | `EVT-FoodUpdated` | `update_food` | nenhuma | RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-009, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013 |
-| `CMD-CreateCompositeFood` | adulto da família | `name`, `category`, `servingName`, `ingredients`, `menuMeals` | `EVT-FoodCreated`, `EVT-FoodMenuMealsSet` | não exposto | nenhuma | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019 |
-| `CMD-UpdateCompositeFood` | adulto da família | `foodId`, `name`, `category`, `servingName`, `ingredients` | `EVT-FoodUpdated`, `EVT-RecipeUpdated` | não exposto | nenhuma | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-006 |
+| `CMD-CreateCompositeFood` | adulto da família | `name`, `category`, `servingName`, `servings`, `ingredients`, `menuMeals` | `EVT-FoodCreated`, `EVT-FoodMenuMealsSet` | não exposto | nenhuma | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019, RF-ALI-ALIMENTO-021 |
+| `CMD-UpdateCompositeFood` | adulto da família | `foodId`, `name`, `category`, `servingName`, `servings`, `ingredients` | `EVT-FoodUpdated`, `EVT-RecipeUpdated` | não exposto | nenhuma | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-021 |
 | `CMD-DeleteFood` | adulto da família | `foodId` | `EVT-FoodDeleted` | `delete_food` | simples | RF-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-009 |
 | `CMD-AddFoodMeasure` | adulto da família | `foodId`, `measure` | `EVT-FoodUpdated` | `add_food_measure` | nenhuma | RF-ALI-ALIMENTO-010 |
 | `CMD-SetFoodAllergens` | adulto da família | `foodId`, `allergens`, `notForDiets` | `EVT-FoodUpdated` | `set_food_allergens` | nenhuma | RF-ALI-RESTRICAO-006 |
@@ -88,6 +88,8 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `QRY-ListRecentAndFavoriteItems` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | Recentes do membro (até 20, últimos 30 dias, com a última quantidade) e favoritos da família, para a busca do diário. | não exposto | RF-ALI-DIARIO-009, RF-ALI-DIARIO-017 |
 | `QRY-GetDietaryRestrictions` | self; outro adulto da família; guardian (dependente); dependent com conta (as próprias) | Dieta e alergias do membro, com o que cada uma exclui. | `get_dietary_restrictions` | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003, RF-ALI-RESTRICAO-005 |
 | `QRY-GetShoppingList` | qualquer membro da família com conta, inclusive o dependente | Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo. | `get_shopping_list` | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 |
+
+**Rota pública, fora do CQRS (`DEC-1714`):** `GET /api/nutrition/v1/open-data/open-food-facts` redireciona, sem login, para o arquivo da cópia aberta dos produtos de marca (`RN-IDF-SOBRE-009`, `RF-IDF-SOBRE-005`). Não lê nem devolve dado de família, e só existe onde há produtos de marca.
 
 ## Eventos
 

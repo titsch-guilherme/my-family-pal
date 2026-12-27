@@ -41,6 +41,14 @@ public enum DataSource: CaseIterable, Sendable {
         case .usda: URL(string: "https://creativecommons.org/publicdomain/zero/1.0/")!
         }
     }
+
+    /// The adapted data anyone can download, one address for every environment (RN-IDF-SOBRE-009).
+    public var openCopy: URL? {
+        switch self {
+        case .openFoodFacts: URL(string: "https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts")!
+        case .usda: nil
+        }
+    }
 }
 
 /// FAQ topics in the order of the catalog (`about.faqTopics`) and the destination each one is about (nil: always).

@@ -39,6 +39,24 @@ describe('rules of the tools', () => {
     expect(upload).toMatchObject({ code: 'idempotency-key-reuse' });
   });
 
+  it('[RF-BKO-AUDIT-001] C04 Falha também é registrada: an action of another role still reaches the API, which records it, and the code comes back', async () => {
+    const sent: string[] = [];
+    const callTool = createCallTool({
+      api: {
+        send: ({ path }) => {
+          sent.push(path);
+          return Promise.resolve({ status: 403, body: { code: 'role_not_allowed' }, retryAfterSeconds: undefined });
+        },
+      },
+      passkeys: { has: async () => true },
+      budget: new CallBudget(20),
+      approvalUrl: (id) => id,
+    });
+    const call = callTool({ tool: toolNamed('block_user'), args: { userId: 'marina', reason: REASON }, operator, correlationId: 'cor-1', traceparent: 'tp' });
+    await expect(call).rejects.toMatchObject({ code: 'role_not_allowed' });
+    expect(sent).toEqual([operationOf('block_user').path]);
+  });
+
   it('[RF-BKO-USOIA-001] C01 Tela de parâmetros: gives the values in force, with who changed them and the exceptions', async () => {
     const change = { at: '2026-12-01T12:00:00.000Z', by: 'Rafa' };
     const settings = { monthlyCapUsd: 3, requestLimits: { toolCalls: 12 }, exceptions: [{ familyId: 'f1', monthlyCapUsd: 5 }], lastChanges: { monthlyCap: change } };

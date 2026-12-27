@@ -56,6 +56,15 @@ public enum NutritionContracts {
     public static let getMenuSetupGuide = q("GetMenuSetupGuide")
     public static let dismissMenuSetupGuide = c("DismissMenuSetupGuide")
     public static let dismissMenuWarnings = c("DismissMenuWarnings")
+
+    public static let getShoppingList = q("GetShoppingList")
+    public static let prepareShoppingList = c("PrepareShoppingList")
+    public static let addShoppingItems = c("AddShoppingItems")
+    public static let updateShoppingItem = c("UpdateShoppingItem")
+    public static let setShoppingItemsChecked = c("SetShoppingItemsChecked")
+    public static let removeShoppingItem = c("RemoveShoppingItem")
+    public static let clearCheckedShoppingItems = c("ClearCheckedShoppingItems")
+    public static let restoreShoppingItems = c("RestoreShoppingItems")
 }
 
 // MARK: - Foods
@@ -90,6 +99,8 @@ public struct FoodDetailDTO: Codable, Equatable, Sendable {
     public let state: String?
     public let category: String?, per100: MacrosDTO, nutrientsPer100: [String: Double]?, measures: [MeasureDTO]?, defaultMeasureId: String?
     public let split: SplitDTO?, allergens: [String]?, notForDiets: [String]?, verified: Bool?, barcode: String?, createdBy: String?, createdAt: String?
+    /// Only in a base item: the family already copied it (RF-ALI-ALIMENTO-004 C02).
+    public let inFamily: Bool?
 }
 
 public struct BarcodeLookupDTO: Codable, Equatable, Sendable { public let foodId: String?; public let canCreate: Bool }

@@ -71,7 +71,9 @@ struct FoodsPage<Content: View, Dock: View>: View {
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .overlay(alignment: .bottomTrailing) {
-                if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
+                // The prototypes leave the FAB out while a snackbar shows (Diario `removido`, `comiPlanejado`): it would sit
+                // half behind the message; it comes back when the message goes.
+                if let fab, snackbar?.current == nil { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock: with the bare EmptyView the ScrollView lost its height and

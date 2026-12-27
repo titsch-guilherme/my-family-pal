@@ -63,29 +63,33 @@ class HttpFoodsGatewayCompositeTest {
 
     @Test
     fun `RF-ALI-ALIMENTO-018 a new composite is sent with its ingredients and menu meals`() = runTest {
-        val r = gateway().createCompositeFood("f-1", CompositeFoodInput("Café com leite", "1 xícara", listOf(sugar), "beverages", listOf(Meal.Breakfast)))
+        val r = gateway().createCompositeFood("f-1", CompositeFoodInput("Café com leite", "1 xícara", listOf(sugar), "beverages", listOf(Meal.Breakfast), servings = 5))
         assertEquals("food-1", assertIs<MfpResult.Success<String>>(r).value)
         val body = valid("CreateCompositeFood")
         assertEquals(setOf("foodId", "measureId", "quantity"), body["ingredients"]!!.jsonArray[0].jsonObject.keys)
         assertEquals("breakfast", body["menuMeals"]!!.jsonArray[0].jsonPrimitive.content)
+        assertEquals("5", body["servings"]!!.jsonPrimitive.content)
     }
 
     @Test
     fun `RF-ALI-ALIMENTO-018 an edit does not send the menu meals`() = runTest {
-        val r = gateway().updateCompositeFood("f-1", "food-1", CompositeFoodInput("Café com leite", "1 xícara", listOf(sugar), menuMeals = listOf(Meal.Lunch)))
+        val r = gateway().updateCompositeFood("f-1", "food-1", CompositeFoodInput("Café com leite", "1 xícara", listOf(sugar), menuMeals = listOf(Meal.Lunch), servings = 2))
         assertIs<MfpResult.Success<Unit>>(r)
-        assertTrue("menuMeals" !in valid("UpdateCompositeFood"))
+        val body = valid("UpdateCompositeFood")
+        assertTrue("menuMeals" !in body)
+        assertEquals("2", body["servings"]!!.jsonPrimitive.content)
     }
 
     @Test
     fun `RF-ALI-ALIMENTO-018 the composition is read with the food`() = runTest {
         val r = gateway(
             """{"foodId":"food-1","source":"family","name":"Café","state":"solid","per100":{"kcal":35,"proteinG":1,"carbsG":6,"fatG":1},"measures":[],"split":{"carbs":0,"protein":0,"fat":0},"verified":false,"menuMeals":[],
-              "composition":{"servingName":"1 xícara","servingAmount":10,"partialNutrients":[],"ingredients":[{"foodId":"alimento-acucar","measureId":"gram","name":"Açúcar","measureName":"gram","quantity":10,"values":{"kcal":38.7,"proteinG":0,"carbsG":10,"fatG":0},"baseAmount":10,"baseUnit":"g"}]}}""",
+              "composition":{"servingName":"1 xícara","servingAmount":10,"servings":5,"partialNutrients":[],"ingredients":[{"foodId":"alimento-acucar","measureId":"gram","name":"Açúcar","measureName":"gram","quantity":10,"values":{"kcal":38.7,"proteinG":0,"carbsG":10,"fatG":0},"baseAmount":10,"baseUnit":"g"}]}}""",
         ).getFood("f-1", "food-1")
         val composition = assertIs<MfpResult.Success<com.myfamilypal.feature.foods.domain.FoodDetail>>(r).value.composition
         assertEquals("1 xícara", composition?.servingName)
         assertEquals(listOf(sugar), composition?.ingredients)
+        assertEquals(5, composition?.servings)
     }
 
     @Test

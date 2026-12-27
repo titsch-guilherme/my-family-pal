@@ -530,7 +530,8 @@ private struct DockMinWidth: Layout {
 // MARK: - Cluster
 
 /// `mfp-cluster`: itens lado a lado que quebram linha quando falta espaço (`spacing` na horizontal e na vertical),
-/// como as ações do perfil no painel de detalhe da lista-detalhe. Cada item fica no tamanho ideal.
+/// como as ações do perfil no painel de detalhe da lista-detalhe. Cada item fica no tamanho ideal, até a largura do
+/// contêiner: o item mais largo que ele quebra o texto por dentro (DIV-2040), como um selo de alérgeno de nome comprido.
 public struct MfpCluster: Layout {
     let spacing: CGFloat
     public init(spacing: CGFloat = MfpSpace.s2) { self.spacing = spacing }
@@ -539,7 +540,8 @@ public struct MfpCluster: Layout {
         var rows: [[(Int, CGSize)]] = [[]]
         var x: CGFloat = 0
         for (i, view) in subviews.enumerated() {
-            let size = view.sizeThatFits(.unspecified)
+            let ideal = view.sizeThatFits(.unspecified)
+            let size = ideal.width > width ? view.sizeThatFits(ProposedViewSize(width: width, height: nil)) : ideal
             if x > 0 && x + size.width > width { rows.append([]); x = 0 }
             rows[rows.count - 1].append((i, size))
             x += size.width + spacing

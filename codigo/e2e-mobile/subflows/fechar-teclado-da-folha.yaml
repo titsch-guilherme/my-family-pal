@@ -8,7 +8,10 @@ name: "fechar o teclado numérico de uma folha"
     when:
       platform: Android
     commands:
+      # Com o teclado ainda subindo, o comando vira "voltar" e sai da tela.
+      - waitForAnimationToEnd
       - hideKeyboard
+      - waitForAnimationToEnd
 - runFlow:
     when:
       platform: iOS

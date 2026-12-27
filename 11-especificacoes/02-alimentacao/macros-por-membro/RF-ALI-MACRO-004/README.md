@@ -4,14 +4,14 @@ status: gerado
 rf: RF-ALI-MACRO-004
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-004 — Alterar meta de macros
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-MACRO-004](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario/README.md#rf-ali-macro-004--alterar-meta-de-macros) · capacidade `macros-por-membro` · revisão: aprovado em 2026-12-12-r02 · registro de validação: `06-qualidade/validacoes/02-alimentacao/macros-por-membro/RF-ALI-MACRO-004.md`
+Requisito: [RF-ALI-MACRO-004](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario/README.md#rf-ali-macro-004--alterar-meta-de-macros) · capacidade `macros-por-membro` · revisão: aprovado em 2026-12-25-r27 · registro de validação: `06-qualidade/validacoes/02-alimentacao/macros-por-membro/RF-ALI-MACRO-004.md`
 
 ## Specs por componente
 

@@ -44,6 +44,11 @@ public struct MfpBanner<Actions: View>: View {
     let glyph: String?
     let link: (text: String, url: URL)?
     let actions: Actions
+    private var tight = false
+
+    /// The body right under the title, without the 2 pt between them (`mfp-banner__body` with
+    /// `margin: 0`, as the warnings of the menu).
+    public func tightBody() -> Self { var c = self; c.tight = true; return c }
 
     /// - Parameter glyph: icon of the prototype for this message (`MfpGlyph`: link, clock, lock…); defaults to the
     ///   tone's icon (alert circle for warning and danger, info circle otherwise); `MfpGlyph.none` for the banners the
@@ -74,10 +79,10 @@ public struct MfpBanner<Actions: View>: View {
                     .frame(width: 20, height: 20)
                     .foregroundStyle(tone.foreground).padding(.top, 1).accessibilityHidden(true)
             }
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: tight ? 0 : 2) {
                 if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground).mfpLineHeight(1.4, size: 15) }
                 Text(styledMessage).font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 14)
-                if Actions.self != EmptyView.self { MfpFlexRow(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
+                if Actions.self != EmptyView.self { MfpFlexRow(spacing: MfpSpace.s2) { actions }.padding(.top, tight ? 12 : 10) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
@@ -88,7 +93,7 @@ public struct MfpBanner<Actions: View>: View {
                     .accessibilityLabel(dismissLabel)
             }
         }
-        .padding(.vertical, 14)
+        .padding(.top, 14).padding(.bottom, tight ? 15 : 14)
         .padding(.horizontal, MfpSpace.s4)
         .background(tone.background, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(tone.foreground.opacity(0.28)) }
@@ -535,7 +540,8 @@ public final class MfpSnackbarCenter {
 
     public func dismiss() { timer?.cancel(); current = nil; action = nil }
 
-    func performAction() { let run = action; dismiss(); run?() }
+    /// What the button of the message does.
+    public func performAction() { let run = action; dismiss(); run?() }
 
     private static var voiceOverRunning: Bool {
         #if canImport(UIKit)
@@ -580,6 +586,7 @@ struct MfpSnackbarView: View {
         .foregroundStyle(MfpColor.textInverse)
         .padding(.leading, MfpSpace.s4).padding(.trailing, 6).padding(.vertical, 6)
         .frame(minHeight: 48)
+        .fixedSize(horizontal: false, vertical: true)  // 56 with an action, also over a screen that offers it no height
         .background(MfpColor.bgInverse, in: .rect(cornerRadius: MfpRadius.md))
         .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
     }

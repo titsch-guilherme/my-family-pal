@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-MACRO-011-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-MACRO-011
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: aa85ff647553130e
-atualizado: 2026-12-24
+base: bb784dfd3309ae77
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-011 · web-app — Restaurar a distribuição padrão
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | MetaNutricional |
 | Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
@@ -201,8 +201,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1674** (2026-12-24): **A linha "Alimentos do dia a dia" aparece também na meta de outro adulto e na meta sugerida que ficou antiga.** O protótipo `MetaNutricional` não a tinha nos estados `outroAdulto` e `antiga`; entra nos dois, no protótipo e no web, porque quem vê e altera a meta vê e altera a lista (`RN-ALI-MACRO-017`)
 - **DEC-1676** (2026-12-24): **Escolhas de desenho das receitas do app, no serviço e no web.** (a) "Do app" é um filtro que liga e desliga ao lado das refeições: as refeições filtram as receitas do app; "Todas" e "Favoritas" voltam às da família. (b) Depois de "Adicionar à família", a pessoa continua na receita do app, e o botão vira "Ver na fa…
 - **DEC-1691** (2026-12-24): **`ci-web-app` e `ci-servicos` rodam num job só cada**, no lugar de um job por pacote mais `changes`, `matrix complete` e `resultado`. Rodam os mesmos pacotes e as mesmas checagens, e o job se chama `resultado`. O motivo é a fila do GitHub: 522 jobs à espera em 2026-12-24, 207 deles do `ci-web-app`. A revisar pelo r…
+- **DEC-1940** (2026-12-25): **O aviso "A meta de … mudou" (`RF-ALI-MACRO-004` C02) fica logo depois de "Ninguém da família tem meta" e antes de refeição vazia na pilha de avisos do cardápio.** Gerar o cardápio de novo com a meta nova pode resolver os avisos que vêm depois. A rodada r27 aprovou o aviso e não disse a posição. A `RN-ALI-CARDAPIO-…
 - **DEC-1951** (2026-12-25): **A meta sugerida aceita o gasto em repouso na mesma faixa do perfil de saúde: 500 a 10.000 kcal por dia.** O contrato `CalculateSuggestedMacroTargets.v1` aceitava 800 a 4.000, sem regra que pedisse isso, e a tela aceita e traz preenchido qualquer valor do perfil. Quem tinha 600 ou 5.000 kcal recebia erro com um val…
-- **DEC-1952** (2026-12-25): **No catálogo de receitas vazio, vale o texto do protótipo aprovado: o botão é "Criar receita".** O cenário do `RF-ALI-RECEITA-001` C03 cita "Nova receita", que nos protótipos e nos apps é o título da tela que o botão abre. A ação é a mesma, então a jornada que toca em "Criar receita" e chega a "Nova receita" cobre…
+- **DEC-1955** (2026-12-25): **"Porção inválida" fala da medida do alimento da família (rodada r29 do 02).** O caso `RF-ALI-ALIMENTO-004` C03 pedia editar a porção padrão para zero, e nenhum app tem esse campo. Passa a ser: adicionar uma medida com quantidade zero ou negativa é recusado, com o pedido de um valor maior que 0. A camada E2E contin…
+- **DEC-2011** (2026-12-25): **Nos campos de número da alimentação, o separador de milhar do idioma do app, seguido de exatamente três algarismos, é lido como milhar:** em português o ponto ("1.500" é 1500, "1.500,5" é 1500,5) e em inglês a vírgula ("1,500" é 1500). Antes "1.500" era lido como 1,5, sem aviso. Os outros pontos e vírgulas continu…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -210,7 +212,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-MACRO-012` | **Distribuição padrão:** a do objetivo nutricional do membro (perder, manter ou ganhar peso), ou a de "Manter peso" para quem não tem objetivo, conforme `_artefatos/catalogo-de-objetivos-nutricionais`. "Restaurar padrão" volta os % ao padrão e, em meta calculada, as calorias à última sugestão. |
+| `RN-ALI-MACRO-012` | **Distribuição padrão:** a do objetivo nutricional do membro (perder, manter ou ganhar peso), ou a de "Manter peso" para quem não tem objetivo, conforme `_artefatos/catalogo-de-objetivos-nutricionais`. "Restaurar a distribuição do objetivo" volta os % ao padrão. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/regras-de-negocio/README.md).
 
@@ -224,7 +226,6 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Restaurar | cobre | E2E | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-011.test.tsx` |
-| C02 Meta calculada | cobre | E2E | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-011.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-MACRO-011] <título do cenário>`, para `grep -r RF-ALI-MACRO-011 codigo/` achar todos.
 
@@ -241,9 +242,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-MACRO-011` | `3417ad88e457ab5a` |
-| Cenário | `Meta calculada` | `0950a57cfd902873` |
-| Cenário | `Restaurar` | `6d74ec56ee995fe8` |
-| RN | `RN-ALI-MACRO-012` | `4484ca1719654991` |
+| Cenário | `Restaurar` | `8801fc0dd0721a62` |
+| RN | `RN-ALI-MACRO-012` | `b1df6c06d5dea7b2` |
 | Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 | Tela | `alimentacao/MetaNutricional` | `8159be00175bf881` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -287,3 +287,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1011dd1d→38dbbf3a) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/MetaNutricional` (38dbbf3a→f803fac3) |
 | 2026-12-24 | base alterada | Tela `alimentacao/MetaNutricional` (f803fac3→8159be00) |
+| 2026-12-26 | base alterada | Cenário `Meta calculada` (removido); Cenário `Restaurar` (6d74ec56→8801fc0d); RN `RN-ALI-MACRO-012` (4484ca17→b1df6c06) |
+| 2026-12-26 | status a atualizar → implementada |  |

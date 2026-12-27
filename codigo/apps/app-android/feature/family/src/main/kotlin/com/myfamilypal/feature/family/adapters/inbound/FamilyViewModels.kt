@@ -460,6 +460,16 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     }
 
     private var memberId: String? = null
+
+    /** The dependent's training defaults, read when the guardian opens them (RF-SAU-TREINO-019 C05). */
+    val training = TrainingDefaultsEditor(useCases, viewModelScope)
+
+    fun openTraining() {
+        val c = content ?: return
+        training.clearError()
+        training.load(c.data.viewer.familyId, c.member.memberId)
+    }
+
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
 
@@ -602,7 +612,10 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun reauthenticate() {
         _needsReauth.value = false
-        viewModelScope.launch { session.signIn() }
+        viewModelScope.launch {
+            // FL-IDF-AUTH-05 E1: also when the sign-in was with another account (DIV-2140).
+            if (session.reauthenticate() == SignInOutcome.Failed) _actionError.value = MfpError.Unknown()
+        }
     }
 
     fun dismissReauth() {

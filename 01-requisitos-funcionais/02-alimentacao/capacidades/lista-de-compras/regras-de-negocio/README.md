@@ -3,7 +3,7 @@ id: RN-ALI-COMPRAS
 status: proposto
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # regras-de-negocio — lista-de-compras
@@ -28,6 +28,7 @@ atualizado: 2026-12-24
 | RN-ALI-COMPRAS-014 | **Várias pessoas ao mesmo tempo:** cada mudança vale por item, então duas pessoas marcando itens diferentes não se atrapalham. No mesmo item, vale a última mudança. A tela atualiza ao abrir, ao voltar para o app e ao puxar (`RN-APP-DADOS-001`, `-003`); não há aviso em tempo real. | derivado | RF-ALI-COMPRAS-001, -005 |
 | RN-ALI-COMPRAS-015 | **Sem conexão:** a lista guardada continua visível, com o aviso padrão, e não dá para mudar nada, como no resto do app (`RN-APP-DADOS-004`, `-005`) (decidido em 2026-12-23, ALI-P-44). | `RN-APP-DADOS-005` | RF-ALI-COMPRAS-001 |
 | RN-ALI-COMPRAS-016 | **Limite:** até 300 itens a comprar. No limite, "Adicionar item" explica que é preciso comprar ou remover algo; os itens do cardápio entram mesmo assim. | derivado | RF-ALI-COMPRAS-004 |
+| RN-ALI-COMPRAS-017 | **Por onde se abre a lista:** o ícone "Lista de compras" fica no topo das quatro seções da Alimentação (Diário, Cardápio, Receitas e Alimentos), à direita do título e antes de "Mais ações", em todos os tamanhos de tela e para todo membro com conta. No Diário de outro membro, o ícone abre a mesma lista, que é da família. Continua visível com a seção vazia, carregando ou sem conexão. As telas internas (as que têm "Voltar") não mostram o ícone. "Voltar" na lista leva à seção de onde a pessoa veio; aberta por um link direto, leva ao Cardápio. "Ver lista", ao aprovar o cardápio, continua igual. | pedido (2026-12-26) | RF-ALI-COMPRAS-008 |
 
 ## Estados do item
 

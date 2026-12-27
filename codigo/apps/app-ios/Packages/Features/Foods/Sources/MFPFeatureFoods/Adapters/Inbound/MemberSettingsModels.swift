@@ -89,8 +89,9 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
     }
 }
 
-/// RF-ALI-MACRO-001 to -005, -008, -009, -011.
-@MainActor
+/// RF-ALI-MACRO-001 to -005, -008, -009, -011. `@Observable` here too: the parent's macro does not reach `goalSplit` and
+/// `kept`, and the view would not redraw when they change (review of PR 752).
+@Observable @MainActor
 public final class TargetsModel: MemberDataModel<MemberTargets> {
     public init(useCases: FoodsUseCases, changes: FoodsChanges) {
         super.init(useCases: useCases, changes: changes) { u, c, m in try await u.targets(c, member: m, history: true) }
@@ -106,6 +107,16 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
     public private(set) var kept: Set<String> = TargetsModel.keptStale
     private static var keptStale: Set<String> = []
     public func keep(_ key: String) { Self.keptStale.insert(key); kept = Self.keptStale }
+
+    /// Split of the member's weight goal (RN-ALI-MACRO-012, DIV-1952): "Restaurar a distribuição do objetivo" and the
+    /// `default_split` origin use it. Without an active goal, and for a dependent, the "Manter peso" split.
+    public private(set) var goalSplit: PercentSplit = DiaryRules.defaultSplit
+
+    public func loadGoalSplit() async {
+        guard let s = current, !s.dependent else { goalSplit = DiaryRules.defaultSplit; return }
+        let goal = try? await useCases.suggest(s.context, member: s.memberId, SuggestionParams()).prefill?.goal
+        goalSplit = goalSplitOf(goal)
+    }
 
     /// The draft of "Alterar meta": the suggestion "Ajustar" opened it with, once, else the target in force.
     public func takeDraft() -> Targets? { defer { changes.draftTargets = nil }; return changes.draftTargets }
@@ -273,7 +284,6 @@ func splitOf(_ t: Targets) -> PercentSplit {
 
 func splitText(_ s: PercentSplit) -> String { "\(s.carbs)/\(s.protein)/\(s.fat)" }
 
-/// Text of a whole number field ("" when empty).
 /// A whole number as the field shows it, with the thousands separator of either language ("2.200" in Portuguese,
 /// "2,200" in English), back to plain digits; any other text is returned as typed (review of PR 402).
 func withoutThousands(_ text: String) -> String {
@@ -282,6 +292,7 @@ func withoutThousands(_ text: String) -> String {
     return t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: "")
 }
 
+/// Text of a whole number field ("" when empty).
 func wholeText(_ v: Double?) -> String {
     guard let v else { return "" }
     return v == v.rounded(.down) ? String(Int(v)) : String(v)
@@ -342,13 +353,12 @@ public struct TargetsForm: Equatable, Sendable {
         tried = false
     }
 
-    public mutating func restoreSplit() {
-        let d = DiaryRules.defaultSplit
+    public mutating func restoreSplit(_ d: PercentSplit = DiaryRules.defaultSplit) {
         pctCarbs = String(d.carbs); pctProtein = String(d.protein); pctFat = String(d.fat)
     }
 
     /// The command's input, or nil with `tried` set to show what is wrong.
-    public mutating func input() -> TargetsInput? {
+    public mutating func input(goal: PercentSplit = DiaryRules.defaultSplit) -> TargetsInput? {
         tried = true
         if !percentMode {
             guard gramsOk, anyMacro else { return nil }
@@ -356,6 +366,12 @@ public struct TargetsForm: Equatable, Sendable {
         }
         guard kcalOk, sum == 100, let g = fromPercent else { return nil }
         return TargetsInput(percentMode: true, kcal: k, proteinG: Double(g.protein), carbsG: Double(g.carbs), fatG: Double(g.fat), percent: split,
-                            origin: split == DiaryRules.defaultSplit ? .defaultSplit : .manual)
+                            origin: split == goal ? .defaultSplit : .manual)
     }
+}
+
+/// The split of a weight goal in catalogo-de-objetivos-nutricionais (perder peso 45/25/30); nil is "Manter peso".
+func goalSplitOf(_ goal: WeightGoal?) -> PercentSplit {
+    guard let goal, let s = NutritionNames.goals.first(where: { $0.id == goal.catalogId })?.split, s.count == 3 else { return DiaryRules.defaultSplit }
+    return PercentSplit(carbs: s[0], protein: s[1], fat: s[2])
 }

@@ -211,6 +211,12 @@
     <string name="preferences_units_training_load">Carga dos treinos</string>
     <string name="preferences_units_food">Alimentos</string>
     <string name="preferences_units_fixed_note">Energia fica sempre em kcal, e dobras cutâneas, em mm.</string>
+    <string name="preferences_rest_sound">Som do fim do descanso</string>
+    <string name="preferences_rest_sound_body">Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.</string>
+    <string name="preferences_rest_sound_classic">Clássico</string>
+    <string name="preferences_rest_sound_classic_detail">Três toques e um sinal longo no fim. É o padrão.</string>
+    <string name="preferences_rest_sound_low">Grave</string>
+    <string name="preferences_rest_sound_low_detail">Os mesmos toques, em tons mais baixos.</string>
     <string name="preferences_training">Padrões de treino</string>
     <string name="preferences_training_meta">%1$s × %2$s · %1$s × %3$s s por tempo · descanso %4$s</string>
     <string name="preferences_training_body">Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.</string>
@@ -346,6 +352,8 @@
     <string name="about_usda_name">USDA FoodData Central</string>
     <string name="about_source_link">Ver a fonte</string>
     <string name="about_license_link">Ver a licença</string>
+    <string name="about_off_open_copy_body">A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.</string>
+    <string name="about_open_data_link">Baixar os dados</string>
     <string name="about_offline">Sem conexão. Esta página abre quando a internet voltar.</string>
     <string name="about_faq_topics_item1">Família e convites</string>
     <string name="about_faq_topics_item2">Alimentação</string>

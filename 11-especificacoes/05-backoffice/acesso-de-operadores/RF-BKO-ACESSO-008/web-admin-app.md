@@ -7,7 +7,7 @@ rf: RF-BKO-ACESSO-008
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 0d7738394ac95ae4
+base: 1d0cbe34a013c720
 atualizado: 2026-12-25
 ---
 
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r23 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | Entrar, Operadores |
+| Telas em `3-aprovado` | ✅ | Entrar, MinhaConta, Operadores |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
 **Pronta.**
 
@@ -44,6 +44,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Contrato | Papel neste componente | Schema | Catálogo |
 |---|---|---|---|
 | `CMD-AdminResetOperatorFactors` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminResetOperatorFactors.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `QRY-AdminListMyPasskeys` | consulta (`GET`); respeita a consistência eventual | [AdminListMyPasskeys.v1.json](../../../../codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `CMD-AdminRemoveMyPasskey` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminRemoveMyPasskey.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 
 Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
 
@@ -52,6 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md) | `entrar`, `primeiroAcesso`, `codigoReserva`, `recuperar`, `autorizarCliente`, `aprovarAcao`, `acaoAprovada`, `acaoRecusada`, `pedidoInvalido`, `reautenticar`, `sessaoExpirada`, `semAcesso` | compact, medium, expanded, large | [Entrar.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html) | 3-aprovado |
+| [MinhaConta](../../../../05-design/telas/3-aprovado/backoffice/MinhaConta/README.md) | `lista`, `soEste`, `desconectar`, `desconectado`, `sairDeTodos`, `passkeyCadastrada`, `duasPasskeys`, `removerPasskey`, `passkeyRemovida` | compact, medium, expanded, large | [MinhaConta.dc.html](../../../../05-design/telas/3-aprovado/backoffice/MinhaConta/MinhaConta.dc.html) | 3-aprovado |
 | [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) | `lista`, `convidar`, `convidado`, `mudarPapel`, `papelMudado`, `desativar`, `desativado`, `redefinir`, `redefinido`, `clientes`, `semPermissao` | compact, medium, expanded, large | [Operadores.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
@@ -62,10 +65,16 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Entrar | medium | sem navegação | 1 | 2 colunas | — | o próprio |
 | Entrar | expanded | sem navegação | 1 | 2 colunas | — | o próprio |
 | Entrar | large | sem navegação | 1 | 2 colunas | — | o próprio |
+| MinhaConta | compact | NavigationRail | 1 | — | — | o próprio |
+| MinhaConta | medium | NavigationRail | 1 | — | — | o próprio |
+| MinhaConta | expanded | NavigationRail | 1 | — | — | o próprio |
+| MinhaConta | large | rail expandido (gaveta) | 1 | — | — | o próprio |
 | Operadores | compact | NavigationRail | 1 | — | — | o próprio |
 | Operadores | medium | NavigationRail | 1 | — | — | o próprio |
 | Operadores | expanded | NavigationRail | 1 | — | — | o próprio |
 | Operadores | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+
+- MinhaConta: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -95,6 +104,16 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Entrar | `mfp-dialog` | — | `Dialog` | ✓ |
 | Entrar | `mfp-field` | — | `Field` | ✓ |
 | Entrar | `mfp-segmented` | — | `Segmented` | falta |
+| MinhaConta | `mfp-badge` | `success`, `warning` | `Badge` | ✓ |
+| MinhaConta | `mfp-banner` | `warning` | `Banner` | ✓ |
+| MinhaConta | `mfp-button` | `danger`, `outline`, `sm`, `text` | `Button` | ✓ |
+| MinhaConta | `mfp-data-table` | — | `DataTable` | falta |
+| MinhaConta | `mfp-dialog` | — | `Dialog` | ✓ |
+| MinhaConta | `mfp-inline-confirm` | — | `InlineConfirm` | falta |
+| MinhaConta | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| MinhaConta | `mfp-segmented` | — | `Segmented` | falta |
+| MinhaConta | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| MinhaConta | `mfp-top-bar` | — | `TopBar` | ✓ |
 | Operadores | `mfp-badge` | `success`, `warning` | `Badge` | ✓ |
 | Operadores | `mfp-banner` | `warning` | `Banner` | ✓ |
 | Operadores | `mfp-button` | `danger`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
@@ -151,7 +170,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Regra | Texto |
 |---|---|
 | `RN-BKO-ACESSO-002` | **Fatores aceitos:** passkey com verificação do usuário (biometria ou PIN), que sozinha satisfaz o MFA, é a forma preferida; código de aplicativo autenticador (TOTP) é o método de reserva e é usado como segundo fator. Não há SMS, código por e-mail nem passkey sem verificação do usuário. Todo operador tem os dois métodos cadastrados. |
-| `RN-BKO-ACESSO-008` | **Recuperação:** com um dos dois métodos o operador troca o outro sozinho; sem nenhum, só um administrador da plataforma redefine (com motivo), o que gera um novo convite. Não existe recuperação por e-mail nem por senha. |
+| `RN-BKO-ACESSO-008` | **Recuperação:** com um dos dois métodos o operador troca o outro sozinho; sem nenhum, só um administrador da plataforma redefine (com motivo), o que gera um novo convite. Não existe recuperação por e-mail nem por senha. A passkey é trocada em Minha conta: a nova é cadastrada primeiro, e remover uma pede outra passkey usada nos últimos 5 minutos. A última nunca sai. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/regras-de-negocio/README.md).
 
@@ -167,6 +186,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Entrar com o método de reserva e trocar a passkey | provável N/A | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-008.test.tsx` |
 | C02 Perdeu os dois métodos | provável N/A | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-008.test.tsx` |
 | C03 Sem autoatendimento | provável N/A | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-008.test.tsx` |
+| C04 A última passkey não sai | cobre | Mockado | `codigo/apps/web-admin-app/tests/rf-bko-acesso-008.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-ACESSO-008] <título do cenário>`, para `grep -r RF-BKO-ACESSO-008 codigo/` achar todos.
 
@@ -183,13 +203,17 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-BKO-ACESSO-008` | `bf1fe926a6d6c9ac` |
+| Cenário | `A última passkey não sai` | `db47145dcb0140b9` |
 | Cenário | `Entrar com o método de reserva e trocar a passkey` | `7682f44e94f785ca` |
 | Cenário | `Perdeu os dois métodos` | `5a5b3dc9f35e4922` |
 | Cenário | `Sem autoatendimento` | `b30e6f4bdda858ea` |
 | RN | `RN-BKO-ACESSO-002` | `e3b80cfda8c9176a` |
-| RN | `RN-BKO-ACESSO-008` | `c6823c013ed9215f` |
+| RN | `RN-BKO-ACESSO-008` | `cc9491fda62a3126` |
+| Contrato | `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` | `d53fa7e39152a224` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json` | `c00b9e47613141e3` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` | `b94a64a45f6ebfc9` |
 | Tela | `backoffice/Entrar` | `537eeb110e209a8a` |
+| Tela | `backoffice/MinhaConta` | `595927a004b0187a` |
 | Tela | `backoffice/Operadores` | `6bb4d88ee2f47abd` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -221,3 +245,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (b5ab2be2→38b3e4fb) |
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |
 | 2026-12-25 | status a fazer → implementada |  |
+| 2026-12-25 | status implementada → em implementação |  |
+| 2026-12-25 | base alterada; status em implementação → a atualizar | Cenário `A última passkey não sai` (novo); Contrato `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` (novo); Contrato `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` (novo); RN `RN-BKO-ACESSO-008` (c6823c01→cc9491fd); Tela `backoffice/MinhaConta` (novo) |
+| 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-25 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` (324fa473→d53fa7e3); Contrato `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` (6b0314d9→b94a64a4) |
+| 2026-12-25 | status a atualizar → implementada |  |

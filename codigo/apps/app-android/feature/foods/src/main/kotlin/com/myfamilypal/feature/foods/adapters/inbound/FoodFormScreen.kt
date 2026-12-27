@@ -31,6 +31,7 @@ import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.navigation.FoodUnits
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FieldError
 import com.myfamilypal.feature.foods.domain.FoodForm
@@ -48,8 +49,8 @@ private val FORM_NUTRIENTS = listOf("fiber", "sugars", "sodium")
  * (CompositeFoodForm.kt). Prototype Alimentos, states `criar`, `criarPorcao` and `criarComposto`.
  */
 @Composable
-fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(), barcode: String? = null, forRecipe: Boolean = false) {
-    LaunchedEffect(foodId) { viewModel.load(foodId, barcode, forRecipe) }
+fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(), barcode: String? = null, ingredientFor: IngredientFor? = null) {
+    LaunchedEffect(foodId) { viewModel.load(foodId, barcode, ingredientFor) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
@@ -60,7 +61,7 @@ fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(
     OnUnitsChange(FoodUnits.us) { viewModel.edit { it.copy(servingAmount = "") } }
     step?.let { s ->
         val chosen = (state as? Load.Ready)?.value?.form?.ingredients.orEmpty().map { it.foodId }.toSet()
-        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onDone = viewModel::ingredientChosen)
+        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onBarcode = viewModel::scanIngredient, onDone = viewModel::ingredientChosen)
         return
     }
     FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save)
@@ -107,6 +108,7 @@ internal fun errorText(error: FieldError?): String? = when (error) {
     FieldError.MacrosOver100 -> stringResource(R.string.foods_error_macros_over100)
     FieldError.Positive -> stringResource(R.string.foods_error_positive)
     FieldError.Barcode -> stringResource(R.string.foods_error_barcode)
+    FieldError.Servings -> stringResource(R.string.recipes_servings_invalid)
     FieldError.ServingName -> stringResource(R.string.foods_error_serving_name_required)
     null -> null
 }
@@ -142,7 +144,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
         if (!c.editing) {
             MfpSegmentedControl(
                 label = stringResource(R.string.foods_how_to_enter),
-                options = listOf(stringResource(R.string.foods_per100g), stringResource(R.string.foods_per_label_serving), stringResource(R.string.foods_by_ingredients)),
+                options = listOfNotNull(stringResource(R.string.foods_per100g), stringResource(R.string.foods_per_label_serving), if (c.byIngredients) stringResource(R.string.foods_by_ingredients) else null),
                 selected = form.basis.ordinal,
                 onSelect = { i -> onEdit { it.copy(basis = FormBasis.entries[i]) } },
                 wrap = true,
@@ -170,7 +172,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
         name()
         category()
         basis()
-        CompositeFields(form, c.editing, errors[FormField.ServingName], Modifier.at(FormField.ServingName), onEdit, onAddIngredient)
+        CompositeFields(form, c.editing, errors, { Modifier.at(it) }, onEdit, onAddIngredient)
     } else if (form.perServing) {
         name()
         barcode()

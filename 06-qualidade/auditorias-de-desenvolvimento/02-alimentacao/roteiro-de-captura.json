@@ -844,12 +844,14 @@
    "rfs": [
     "RF-ALI-ALIMENTO-001",
     "RF-ALI-ALIMENTO-012",
-    "RF-ALI-ALIMENTO-015"
+    "RF-ALI-ALIMENTO-015",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-001:C01",
     "RF-ALI-ALIMENTO-012:C02",
-    "RF-ALI-ALIMENTO-015:C01"
+    "RF-ALI-ALIMENTO-015:C01",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Catálogo: família e base, por categoria",
    "plataformas": [
@@ -1588,11 +1590,13 @@
    "tela": "Alimentos",
    "estado": "criarComposto",
    "rfs": [
-    "RF-ALI-ALIMENTO-018"
+    "RF-ALI-ALIMENTO-018",
+    "RF-ALI-ALIMENTO-021"
    ],
    "criterios": [
-    "C01",
-    "C03"
+    "RF-ALI-ALIMENTO-018:C01",
+    "RF-ALI-ALIMENTO-018:C03",
+    "RF-ALI-ALIMENTO-021:C03"
    ],
    "descricao": "Cadastrar alimento composto pelos ingredientes",
    "plataformas": [
@@ -1711,6 +1715,588 @@
     ]
    },
    "como_chegar": "Alimentos, estado `criarComposto` do protótipo: \"Pelos ingredientes\" no cadastro de alimento"
+  },
+  {
+   "id": "alimentos-criar-composto-porcoes",
+   "tela": "Alimentos",
+   "estado": "criarCompostoPorcoes",
+   "rolar_ate": "Rende (porções)",
+   "rfs": [
+    "RF-ALI-ALIMENTO-021"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alimento composto dividido em porções",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Carne moída refogada"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Carne moída"
+      }
+     },
+     {
+      "clicar": "Carne moída"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Cebola"
+      }
+     },
+     {
+      "clicar": "Cebola"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Sal"
+      }
+     },
+     {
+      "clicar": "Sal"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "2"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Pimenta-do-reino"
+      }
+     },
+     {
+      "clicar": "Pimenta-do-reino"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Páprica"
+      }
+     },
+     {
+      "clicar": "Páprica"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "marcar": "Almoço e jantar"
+     },
+     {
+      "preencher": {
+       "campo": "Rende (porções)",
+       "valor": "5"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 porção"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarCompostoPorcoes` do protótipo: \"Pelos ingredientes\" com \"Rende (porções)\" em 5"
+  },
+  {
+   "id": "alimentos-criar-composto-erro",
+   "tela": "Alimentos",
+   "estado": "criarCompostoErro",
+   "rolar_ate": "Rende (porções)",
+   "rfs": [
+    "RF-ALI-ALIMENTO-021"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Alimento composto com número de porções inválido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Carne moída refogada"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Carne moída"
+      }
+     },
+     {
+      "clicar": "Carne moída"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Cebola"
+      }
+     },
+     {
+      "clicar": "Cebola"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Sal"
+      }
+     },
+     {
+      "clicar": "Sal"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "2"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Pimenta-do-reino"
+      }
+     },
+     {
+      "clicar": "Pimenta-do-reino"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Páprica"
+      }
+     },
+     {
+      "clicar": "Páprica"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "marcar": "Almoço e jantar"
+     },
+     {
+      "preencher": {
+       "campo": "Rende (porções)",
+       "valor": "0"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 porção"
+      }
+     },
+     {
+      "clicar": "Salvar"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarCompostoErro` do protótipo: \"Rende (porções)\" em 0 e \"Salvar\""
+  },
+  {
+   "id": "alimentos-escolher-ingrediente",
+   "tela": "Alimentos",
+   "estado": "escolherIngrediente",
+   "rfs": [
+    "RF-ALI-ALIMENTO-022"
+   ],
+   "criterios": [
+    "C04"
+   ],
+   "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "clicar": {
+       "texto": "Escolha o ingrediente",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `escolherIngrediente` do protótipo: Escolher o ingrediente pelo nome ou pelo código de barras"
+  },
+  {
+   "id": "alimentos-ingrediente-leitor",
+   "tela": "Alimentos",
+   "estado": "leitorIngrediente",
+   "rfs": [
+    "RF-ALI-ALIMENTO-022"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ler o código de barras do ingrediente",
+   "plataformas": [
+    "and",
+    "ios"
+   ],
+   "como_chegar": "Alimentos, estado `leitorIngrediente` do protótipo: Ler o código de barras do ingrediente"
+  },
+  {
+   "id": "alimentos-ingrediente-digitar-codigo",
+   "tela": "Alimentos",
+   "estado": "digitarCodigoIngrediente",
+   "rfs": [
+    "RF-ALI-ALIMENTO-022"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Digitar o código do ingrediente",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "clicar": "Código de barras"
+     },
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Digitar o código",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `digitarCodigoIngrediente` do protótipo: Digitar o código do ingrediente"
+  },
+  {
+   "id": "alimentos-ingrediente-nao-encontrado",
+   "tela": "Alimentos",
+   "estado": "naoEncontradoIngrediente",
+   "rfs": [
+    "RF-ALI-ALIMENTO-022"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Código do ingrediente não encontrado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "clicar": "Código de barras"
+     },
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Buscar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Não encontramos o código"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `naoEncontradoIngrediente` do protótipo: Código do ingrediente não encontrado"
+  },
+  {
+   "id": "alimentos-ingrediente",
+   "tela": "Alimentos",
+   "estado": "ingrediente",
+   "rfs": [
+    "RF-ALI-ALIMENTO-022"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Quantidade do ingrediente do alimento composto",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Leite integral"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": "Leite integral"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "50"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "50 mL = 31 kcal"
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `ingrediente` do protótipo: Quantidade do ingrediente do alimento composto"
   },
   {
    "id": "alimentos-medidas",
@@ -1860,10 +2446,12 @@
    ],
    "descricao": "Alimento em uso: o app recusa e lista as receitas que o usam",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/alimento-pao-de-queijo-da-vo",
@@ -1897,7 +2485,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. Android e iPhone: falta o teste de captura (DIV-1656)."
+   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. iPhone: falta o teste de captura (DIV-1656)."
   },
   {
    "id": "cardapio-semana",
@@ -1907,7 +2495,8 @@
     "RF-ALI-CARDAPIO-001",
     "RF-ALI-CARDAPIO-003",
     "RF-ALI-CARDAPIO-008",
-    "RF-ALI-COMPRAS-001"
+    "RF-ALI-COMPRAS-001",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-001:C01",
@@ -1915,7 +2504,8 @@
     "RF-ALI-CARDAPIO-003:C02",
     "RF-ALI-CARDAPIO-003:C03",
     "RF-ALI-CARDAPIO-008:C01",
-    "RF-ALI-COMPRAS-001:C01"
+    "RF-ALI-COMPRAS-001:C01",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Semana aprovada com a cobertura das metas",
    "plataformas": [
@@ -2614,10 +3204,12 @@
    ],
    "descricao": "Refeições de hoje com o cardápio em rascunho",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "menu/today",
@@ -3001,7 +3593,8 @@
     "RF-ALI-DIARIO-013",
     "RF-ALI-DIARIO-014",
     "RF-ALI-DIARIO-016",
-    "RF-ALI-DIARIO-006"
+    "RF-ALI-DIARIO-006",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-DIARIO-001:C01",
@@ -3009,7 +3602,8 @@
     "RF-ALI-DIARIO-014:C01",
     "RF-ALI-DIARIO-014:C02",
     "RF-ALI-DIARIO-016:C01",
-    "RF-ALI-DIARIO-006:C03"
+    "RF-ALI-DIARIO-006:C03",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Hoje, com meta",
    "plataformas": [
@@ -3040,7 +3634,8 @@
    ],
    "descricao": "Dia sem registros",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary?persona=dia-vazio",
@@ -4008,11 +4603,13 @@
    "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit",
@@ -4333,12 +4930,14 @@
    "estado": "lista",
    "rfs": [
     "RF-ALI-RECEITA-001",
-    "RF-ALI-RESTRICAO-005"
+    "RF-ALI-RESTRICAO-005",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-RECEITA-001:C01",
     "RF-ALI-RECEITA-001:C02",
-    "RF-ALI-RESTRICAO-005:C02"
+    "RF-ALI-RESTRICAO-005:C02",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Receitas da família, com aviso de restrição",
    "plataformas": [
@@ -4590,16 +5189,170 @@
    "como_chegar": "Receitas, estado `criar` do protótipo: Criar receita com as refeições em que se aplica"
   },
   {
+   "id": "receitas-escolher-ingrediente",
+   "tela": "Receitas",
+   "estado": "escolherIngrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-013"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "clicar": {
+       "texto": "Escolha o ingrediente",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `escolherIngrediente` do protótipo: Escolher o ingrediente pelo nome ou pelo código de barras"
+  },
+  {
+   "id": "receitas-ingrediente-leitor",
+   "tela": "Receitas",
+   "estado": "leitorIngrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-013"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ler o código de barras do ingrediente",
+   "plataformas": [
+    "and",
+    "ios"
+   ],
+   "como_chegar": "Receitas, estado `leitorIngrediente` do protótipo: Ler o código de barras do ingrediente"
+  },
+  {
+   "id": "receitas-ingrediente-digitar-codigo",
+   "tela": "Receitas",
+   "estado": "digitarCodigoIngrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-013"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Digitar o código do ingrediente",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "clicar": "Código de barras"
+     },
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Digitar o código",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `digitarCodigoIngrediente` do protótipo: Digitar o código do ingrediente"
+  },
+  {
+   "id": "receitas-ingrediente-nao-encontrado",
+   "tela": "Receitas",
+   "estado": "naoEncontradoIngrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-013"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Código do ingrediente não encontrado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "clicar": "Código de barras"
+     },
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Buscar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Não encontramos o código"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `naoEncontradoIngrediente` do protótipo: Código do ingrediente não encontrado"
+  },
+  {
    "id": "receitas-ingrediente",
    "tela": "Receitas",
    "estado": "ingrediente",
    "rfs": [
     "RF-ALI-RECEITA-008",
-    "RF-ALI-RECEITA-012"
+    "RF-ALI-RECEITA-012",
+    "RF-ALI-RECEITA-013"
    ],
    "criterios": [
     "RF-ALI-RECEITA-008:C01",
-    "RF-ALI-RECEITA-012:C02"
+    "RF-ALI-RECEITA-012:C02",
+    "RF-ALI-RECEITA-013:C02"
    ],
    "descricao": "Ingrediente numa medida do alimento",
    "plataformas": [
@@ -4723,12 +5476,14 @@
    "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
-   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário. No Android a foto é da folha de medidas aberta, que o protótipo não desenha: também é só evidência; a tela sem a folha é comparada em `receitas-ingrediente`",
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário. No Android e no iPhone a foto é da folha de medidas aberta, que o protótipo não desenha: também é só evidência; a tela sem a folha é comparada em `receitas-ingrediente`",
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "recipes/new",

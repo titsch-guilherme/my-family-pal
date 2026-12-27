@@ -121,13 +121,12 @@ struct DiaryDayView: View {
     }
 
     private func itemSheet(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> some View {
-        let who = DiaryFmt.who(day, entry)
         let firstMeta = DiaryFmt.entryMeta(entry).components(separatedBy: " · ").first ?? ""
         let title = [entry.name, firstMeta].filter { !$0.isEmpty }.joined(separator: " · ")
         return MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { itemOpen = nil }) {
             VStack(spacing: MfpSpace.s2) {
-                TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
-                       meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
+                // Who logged it and when shows on "Alterar registro" (prototype Diario `editar`), not on this row (`itemAcoes`).
+                TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint) {
                     itemOpen = nil
                     guard model.canChange() else { return }
                     Task { await model.startEdit(entry) }
@@ -354,7 +353,7 @@ struct DaySummary: View {
         } else {
             MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),
                              centerUnit: day.date == day.today ? T.diaryKcalToday : "kcal", hint: T.diarySetTargetHint) {
-                MfpButton(T.diarySetTarget, variant: .secondary, size: .small, fullWidth: false, action: onTargets)
+                MfpButton(T.diarySetTarget, variant: .secondary, fullWidth: false, action: onTargets)
             }
         }
     }
@@ -435,7 +434,7 @@ struct EditEntryPage: View {
 
     init(model: DiaryModel, entry: DiaryEntry, who: String, close: @escaping () -> Void) {
         self.model = model; self.entry = entry; self.who = who; self.close = close
-        _quantity = State(initialValue: Fmt.num(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId), 2))
+        _quantity = State(initialValue: Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)))
         _measureId = State(initialValue: entry.measureId ?? "")
         _meal = State(initialValue: entry.meal)
     }
@@ -443,8 +442,8 @@ struct EditEntryPage: View {
     var body: some View {
         let hasQuantity = entry.kind != .quick
         // Typed in oz or fl oz for the plain measures in US (RN-ALI-ALIMENTO-011); untouched, as logged.
-        let untouched = quantity == Fmt.num(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId), 2) && measureId == (entry.measureId ?? "")
-        let q = untouched ? (entry.quantity ?? 1) : DiaryFmt.parseQuantity(quantity).map { FoodUnits.storedQuantity($0, measureId) }
+        let untouched = quantity == Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)) && measureId == (entry.measureId ?? "")
+        let q = untouched ? (entry.quantity ?? 1) : DiaryFmt.parseQuantity(quantity).flatMap { FoodUnits.storedQuantity($0, measureId) }
         let food = model.editFood.flatMap { entry.kind == .food && $0.foodId == entry.sourceId ? $0 : nil }
         let measures = food.map(DiaryFmt.recordableMeasures) ?? []
         let measure = measures.first { $0.measureId == measureId }
@@ -457,7 +456,8 @@ struct EditEntryPage: View {
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
         FoodsPage(title: T.diaryEditEntry, large: true, onBack: close) {
             Panel {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                // The prototype's `h2` and `.sx-note` keep 12 pt between them (`margin-block-end` of the heading).
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     PanelHeading(entry.name)
                     Note(T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt)))
                 }
@@ -474,7 +474,7 @@ struct EditEntryPage: View {
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                         Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     }
                     Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
@@ -539,7 +539,8 @@ struct CopyMealSheet: View {
                 : "\(T.diaryCopyMealFromOtherDay) · \(DiaryFmt.mealName(toMeal))"
             MfpContainedSheet(title, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    Note(T.diaryCopyHint)
+                    // Prototype Diario `copiarRefeicao`: the hint inset from the rows and 24 pt above them.
+                    Note(T.diaryCopyHint).padding(.horizontal, 15).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s3)
                     if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
                     if other {
                         let (dayTitle, subtitle) = DiaryFmt.dayTitle(otherDate, today: day.today)
@@ -547,11 +548,12 @@ struct CopyMealSheet: View {
                         PickerField(label: T.nutritionMeal, value: otherMeal.rawValue, options: mealOptions) { picking = .meal }
                         MfpButton(T.diaryCopyTo, busy: model.busy) { copy(otherDate, otherMeal) }
                     } else {
-                        switch model.copySources {
-                        case .loading: FoodsLoading(what: T.navDiary)
-                        case .failed: EmptyView()
-                        case .ready(let sources):
-                            VStack(spacing: 4) {
+                        // 8 pt between the rows, "Escolher outra data" included.
+                        VStack(spacing: MfpSpace.s2) {
+                            switch model.copySources {
+                            case .loading: FoodsLoading(what: T.navDiary)
+                            case .failed: EmptyView()
+                            case .ready(let sources):
                                 ForEach(sources, id: \.date) { s in
                                     let names = s.entries.enumerated().map { $0.offset == 0 ? $0.element.name : Fmt.lower($0.element.name) }.joined(separator: ", ")
                                     let kcal = s.entries.reduce(0) { $0 + $1.values.kcal }
@@ -559,11 +561,11 @@ struct CopyMealSheet: View {
                                            meta: "\(names) · \(DiaryFmt.kcal(kcal)) kcal") { copy(s.date, toMeal) }
                                 }
                             }
+                            TapRow(title: T.diaryPickAnotherDate) { other = true }
                         }
-                        TapRow(title: T.diaryPickAnotherDate) { other = true }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s4)
+                .padding(.horizontal, 20)
             }
         }
     }
@@ -692,8 +694,9 @@ struct MealDetailView: View {
             let sums = sumNutrients(entries)
             // Total and split on the left; from the expanded size the items, the nutrients and "Adicionar à refeição" on
             // the right (prototype Diario `refeicao`, `sx-split`).
+            // 12 pt between the panels of a column (`sx-stack`), 16 pt between the columns.
             DiarySplit {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     // "Café da manhã · hoje", the total, the range with the status and how much of it (prototype Diario `refeicao`).
                     Panel {
                         Note("\(DiaryFmt.mealName(meal)) · \(Fmt.lower(DiaryFmt.dayTitle(day.date, today: day.today).0))")
@@ -725,14 +728,14 @@ struct MealDetailView: View {
                         }
                     }
                 }
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     // The items as in the day's meal: name and measure, the calories on the right.
                     Panel {
                         PanelHeading(T.diaryItems)
                         VStack(spacing: 0) {
                             ForEach(entries) { e in
                                 HStack(spacing: MfpSpace.s3) {
-                                    VStack(alignment: .leading, spacing: 2) {
+                                    VStack(alignment: .leading, spacing: 0) {
                                         Text(e.name).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
                                         let meta = DiaryFmt.entryMeta(e)
                                         if !meta.isEmpty { Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
@@ -740,7 +743,7 @@ struct MealDetailView: View {
                                     Spacer(minLength: MfpSpace.s2)
                                     Text("\(DiaryFmt.kcal(e.values.kcal)) kcal").font(MfpFont.sans(15, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                                 }
-                                .padding(.horizontal, MfpSpace.s4).padding(.vertical, 6)
+                                .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
                                 .accessibilityElement(children: .combine)
                             }
                         }
@@ -752,7 +755,11 @@ struct MealDetailView: View {
                         ForEach(partialNotes(sums), id: \.self) { FactsNote($0) }
                     }
                     if day.canLog {
-                        MfpButton(T.diaryAddToMeal, variant: .secondary) { if model.canChange() { onNavigate(.add(meal: meal)) } }
+                        // As the prototype's `mfp-cluster`: as wide as its text, with the plus, at the column's start.
+                        MfpButton(T.diaryAddToMeal, variant: .secondary, glyph: MfpGlyph.add, fullWidth: false) {
+                            if model.canChange() { onNavigate(.add(meal: meal)) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }

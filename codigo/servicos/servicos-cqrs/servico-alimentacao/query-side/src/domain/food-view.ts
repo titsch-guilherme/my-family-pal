@@ -59,6 +59,8 @@ export const nameIn = (food: FoodValues & { readonly names?: BaseFoodView['names
 export interface Composition {
   readonly servingName: string;
   readonly servingMeasureId: string;
+  /** Absent when the ingredients make one serving (RN-ALI-ALIMENTO-023). */
+  readonly servings?: number;
   readonly ingredients: RecipeRecord['ingredients'];
   readonly partialNutrients: ReadonlyArray<string>;
 }
@@ -144,9 +146,10 @@ function nutrientsFor(per100: Readonly<Record<string, number>> | undefined, amou
   return { nutrients: Object.fromEntries(entries.map(([id, value]) => [id, round2((value * amount) / 100)])) };
 }
 
-const compositionOf = ({ servingName, servingMeasureId, ingredients, partialNutrients }: Composition, food: FoodValues) => ({
+const compositionOf = ({ servingName, servingMeasureId, servings = 1, ingredients, partialNutrients }: Composition, food: FoodValues) => ({
   servingName,
   servingAmount: food.measures.find((m) => m.measureId === servingMeasureId)!.baseAmount,
+  servings,
   ingredients: ingredientLines(ingredients),
   partialNutrients: [...partialNutrients],
 });

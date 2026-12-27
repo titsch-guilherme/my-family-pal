@@ -1,5 +1,6 @@
 // Fixtures of a journey of the backoffice: test operators created in the pre-flight and deleted at the end, pass or fail,
 // and a device with a passkey authenticator, as the phone or the computer of a person has (RF-BKO-ACESSO-001).
+import { randomUUID } from 'node:crypto';
 import { test as base, expect } from '@playwright/test';
 import { loadAdminEnv, loadEnv } from './env.mjs';
 import { createTestAccount, deleteTestAccount } from './test-accounts.mjs';
@@ -15,6 +16,12 @@ export const test = base.extend({
         const operator = await createTestOperator(env, name, roles);
         created.push(operator);
         return operator;
+      },
+      /** An address of a test operator, for one that is invited in the dashboard: no message is ever sent to it, and it is deleted too. */
+      newAddress: () => {
+        const email = `e2e-${randomUUID()}@my-family-pal.com`;
+        created.push({ email });
+        return email;
       },
     });
     for (const operator of created) await deleteTestOperator(env, operator.email);

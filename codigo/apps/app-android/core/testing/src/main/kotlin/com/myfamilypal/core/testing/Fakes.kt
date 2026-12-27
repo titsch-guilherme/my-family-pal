@@ -28,6 +28,11 @@ class FakeSessionProvider(
         }
         return nextSignIn
     }
+    var reauthentications = 0
+    override suspend fun reauthenticate(): SignInOutcome {
+        reauthentications++
+        return nextSignIn
+    }
     override suspend fun signOut() {
         signOuts++
         token = null

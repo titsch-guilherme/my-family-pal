@@ -134,6 +134,9 @@ test('[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][R
     expect(sources[1]).toMatch(/usda\.gov$/);
     expect(licences[0]).toMatch(/opendatacommons\.org$/);
     expect(licences[1]).toMatch(/creativecommons\.org$/);
+    // The open copy has one address, the one of prod, in every environment (RN-IDF-SOBRE-009).
+    await expect(data.getByText('A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.')).toBeVisible();
+    await expect(data.getByRole('link', { name: 'Baixar os dados' })).toHaveAttribute('href', 'https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts');
   });
 
   await test.step('bibliotecas: nome, versão e licença de cada uma, em ordem alfabética, com as fontes e os ícones; o texto completo abre e volta', async () => {

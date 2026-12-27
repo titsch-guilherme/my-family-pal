@@ -1,9 +1,10 @@
 // Create your family (RF-IDF-FAMILIA-001/-003, RF-IDF-AUTH-005/-008): for whoever signs in without a family and
 // without an invite. The field comes filled with "Família de {primeiro nome}"; empty name disables the button.
 
-import { Avatar, Banner, BrandLogo, Button, Dialog, EmptyState, EntryScreen, Field, ProgressBar } from '@mfp/ui';
+import { Avatar, Banner, BannerIcon, BrandLogo, Button, Dialog, EmptyState, EntryScreen, Field, ProgressBar } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
+import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -12,12 +13,20 @@ import { SETTLE_DELAYS_MS, enterFamily, leftFamilyName, problemCode, useAction, 
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from './texts.ts';
 
+/** The link of "Tem um convite?" (CriarFamilia). */
+const LINK = 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1';
+
 export function CreateFamilyPage() {
   const context = useMyContext();
   const useCases = useFamilyUseCases();
   const session = useSessionProvider();
   const navigate = useNavigate();
   const left = leftFamilyName(useQueryClient(), context.data);
+  // Whoever left the family, or was removed from it, lands here: nothing of it stays in this browser (ADR-0038).
+  // Going straight to another family by an invite is in AcceptInvitePage.
+  useEffect(() => {
+    if (left) forgetFamilyStorage();
+  }, [left]);
   const [name, setName] = useState<string | null>(null);
   const create = useAction(useCases.createFamily, (created, client) => enterFamily(client, created, normalizeName(name ?? '')));
   const [signingOut, setSigningOut] = useState(false);
@@ -115,7 +124,7 @@ export function CreateFamilyPage() {
           </p>
         </div>
         <Field label={t.create.nameLabel} value={value} maxLength={NAME_MAX_LENGTH} onChange={(event) => setName(event.target.value)} help={t.create.nameHelp} enterKeyHint="done" />
-        <Banner tone="info" title={t.create.inviteTitle}>
+        <Banner tone="info" icon={<BannerIcon circle={false} path={LINK} />} title={t.create.inviteTitle}>
           {t.create.inviteBody}
         </Banner>
       </form>
@@ -125,7 +134,7 @@ export function CreateFamilyPage() {
             {problemCode(create.error) === 'invalid-name' ? t.common.nameInvalid : t.create.error}
           </Banner>
         ) : null}
-        <Button type="submit" form="create-family-form" size="lg" block disabled={!isValidName(value) || create.busy} busy={create.busy}>
+        <Button type="submit" form="create-family-form" size="lg" block disabled={!isValidName(value)} busy={create.busy}>
           {create.busy ? t.create.submitting : t.create.submit}
         </Button>
         <Button variant="text" block onClick={() => setSigningOut(true)}>

@@ -10,6 +10,7 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import { ADULT_AGE, ageOn, entryKey, latestAdultBirthDate, parseDecimal, type AssessmentProtocolId, type HealthProfileChanges, type Household, type Sex } from '../../../domain/health.ts';
 import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
+import { useFormDraft } from './form-draft.ts';
 import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, skinfoldTitle, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
 import { useCommand, useGoals, useHealthProfile, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
@@ -77,7 +78,7 @@ function protoSetup(proto: string | null) {
 /** /measurements/assessment — a new body assessment. */
 export function AssessmentPage() {
   const household = useHousehold();
-  const [paramMember] = useMemberParam(household.data);
+  const [paramMember, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const member = proto === 'dependente' && household.data ? (household.data.members.find((m) => m.kind === 'dependent') ?? paramMember) : paramMember;
   const uc = useGoalsUseCases();
@@ -117,8 +118,21 @@ export function AssessmentPage() {
     }
     if (profile.data.birthDate) setBirthDate(profile.data.birthDate);
   }, [profile.data, profileLoaded]);
+  const draftKey = household.data && member && !proto ? [household.data.viewerMemberId, member.memberId].join('|') : null;
+  const forgetDraft = useFormDraft('new-assessment', draftKey, { choice, step, values, date, fieldSex, sex, birthDate, profileLoaded, moreLimbs, allMeasures }, (kept, changed) => {
+    setChoice(kept.choice);
+    setStep(kept.step);
+    setValues(Object.fromEntries(Object.entries(kept.values).map(([id, value]) => [id, changed(measureById(id)?.unit ?? '') ? '' : value])));
+    setDate(kept.date);
+    setFieldSex(kept.fieldSex);
+    setSex(kept.sex);
+    setBirthDate(kept.birthDate);
+    setProfileLoaded(kept.profileLoaded);
+    setMoreLimbs(kept.moreLimbs);
+    setAllMeasures(kept.allMeasures);
+  });
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh: Household = household.data;
   const forMember = memberQuery(hh, member);
   const dependent = member.kind === 'dependent';
@@ -166,6 +180,7 @@ export function AssessmentPage() {
         ...(estimateInputs ? { estimateInputs } : {}),
       },
     ]);
+    forgetDraft();
     navigate(`${routes.measurements.root()}/assessment/${assessmentId}${forMember}`);
   };
   const onDock = (event?: FormEvent) => {
@@ -370,7 +385,7 @@ export function AssessmentResultPage() {
   useUnitsChoice();
   const { assessmentId } = useParams();
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const history = useHistory(member ? { memberId: member.memberId } : null);
   const goals = useGoals(member?.memberId, 'active');
@@ -379,7 +394,7 @@ export function AssessmentResultPage() {
   const remove = useCommand(uc.deleteBodyAssessment);
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;
-  if (!hh || !member || !history.data) return <LoadState of={[household, history]} />;
+  if (!hh || !member || !history.data) return <LoadState of={[familyRead, history]} />;
   const entries = history.data.items.filter((e) => e.assessmentId === assessmentId);
   const forMember = memberQuery(hh, member);
   const measuresHref = `${routes.measurements.root()}${forMember}`;

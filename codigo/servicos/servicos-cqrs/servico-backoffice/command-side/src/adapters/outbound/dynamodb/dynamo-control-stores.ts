@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { DeleteCommand, GetCommand, PutCommand, UpdateCommand, type GetCommandOutput } from '@aws-sdk/lib-dynamodb';
+import { DeleteCommand, GetCommand, PutCommand, UpdateCommand, type GetCommandOutput, type UpdateCommandOutput } from '@aws-sdk/lib-dynamodb';
 import { DynamoCallCounter, DynamoConfirmationStore, DynamoConnectionStore, type AwsClientLike } from '@mfp/admin-kit/aws';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { ConflictError } from '@mfp/service-kit/errors';
@@ -28,14 +28,16 @@ export const createDynamoControlStores = (client: AwsClientLike, table: string, 
         return item ? { lastAccessAt: new Date(item.lastAccessAt as string), passkeys: (item.passkeys as number | undefined) ?? 0 } : undefined;
       },
       async note(operatorId, { lastAccessAt, passkeys }) {
-        await client.send(
+        const { Attributes: before } = (await client.send(
           new UpdateCommand({
             TableName: table,
             Key: { PK: `ACTIVITY#${operatorId}` },
+            ReturnValues: 'ALL_OLD',
             UpdateExpression: passkeys === undefined ? 'SET lastAccessAt = :at' : 'SET lastAccessAt = :at, passkeys = :passkeys',
             ExpressionAttributeValues: { ':at': lastAccessAt.toISOString(), ...(passkeys === undefined ? {} : { ':passkeys': passkeys }) },
           }),
-        );
+        )) as UpdateCommandOutput;
+        return (before?.passkeys as number | undefined) ?? 0;
       },
       async forgetPasskeys(operatorId) {
         try {

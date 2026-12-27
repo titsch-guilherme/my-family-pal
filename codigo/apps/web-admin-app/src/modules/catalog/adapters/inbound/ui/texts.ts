@@ -48,6 +48,8 @@ export const failureText = (error: unknown): string => {
       return t.opsCatalog.versionConflict;
     case 'invalid-values':
       return t.opsCatalog.invalidValues;
+    case 'duplicate-barcode':
+      return t.opsCatalog.duplicateBarcode;
     case 'role-not-allowed':
       return t.ops.notAllowed;
     case 'outcome-unknown':

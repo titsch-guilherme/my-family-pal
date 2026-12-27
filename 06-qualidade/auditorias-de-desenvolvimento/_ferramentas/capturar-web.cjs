@@ -13,6 +13,7 @@
 // `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
 // No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
 // capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
+// `rolar_ate` = texto que fica no meio da tela, para o estado que só aparece abaixo da primeira dobra (`rolagem.cjs`).
 // Passos: clicar, preencher, marcar, esperar, ausente, tecla, pausa, topo, desfocar, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 //
@@ -26,6 +27,7 @@
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { rolarAte } = require('./rolagem.cjs');
 
 const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768], large: [1440, 900] };
 
@@ -119,8 +121,8 @@ const puxar = (alvo) => alvo.evaluate(async (el) => {
 
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
-  // Campo de busca (`type="search"`) tem o papel searchbox. O campo de data não tem papel: vale o rótulo, com o valor `AAAA-MM-DD`.
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).or(page.locator('input[type="date"]').and(page.getByLabel(p.preencher.campo, { exact: true }))).first().fill(p.preencher.valor);
+  // Campo de busca (`type="search"`) tem o papel searchbox. Os de data e de senha não têm papel: vale o rótulo (a data com o valor `AAAA-MM-DD`).
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).or(page.locator('input[type="date"], input[type="password"]').and(page.getByLabel(p.preencher.campo, { exact: true }))).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());
@@ -150,6 +152,8 @@ async function passo(page, p, base) {
   if (p.sessao) return page.evaluate((v) => { for (const [k, x] of Object.entries(v)) sessionStorage.setItem(k, String(x)); }, p.sessao);
   // `{"zoom": {"percentual": 200, "janela": [640, 1136]}}`: o zoom do navegador, que deixa menos px para a página (RNF-USAB-005).
   if (p.zoom) return page.setViewportSize({ width: Math.round(p.zoom.janela[0] * 100 / p.zoom.percentual), height: Math.round(p.zoom.janela[1] * 100 / p.zoom.percentual) });
+  // `{"bloquear_copia": true}`: o navegador recusa escrever na área de transferência (RF-IDF-CONVITE-015).
+  if (p.bloquear_copia) return page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('blocked', 'NotAllowedError')); });
   // `{"tocar": "Texto"}`: toca também no controle indisponível (`aria-disabled`), que responde com um aviso.
   if (p.tocar) return (await localizar(page, p.tocar)).click({ force: true });
   // `{"puxar": "Texto na tela"}`: puxa a lista para atualizar, com o dedo sobre esse texto.
@@ -253,6 +257,8 @@ async function fecharCookies(page, modo = 'recusar') {
           ]));
           // Página inteira: volta ao topo (um passo pode ter rolado até o rodapé; o cabeçalho fixo sairia no meio da imagem).
           if (inteira) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300); }
+          // `rolar_ate` no item: o estado só aparece abaixo da primeira dobra.
+          else if (c.rolar_ate) { await rolarAte(page.locator('body'), c.rolar_ate); await page.waitForTimeout(300); }
           await page.screenshot({ path: png, fullPage: inteira });
         };
         // `{"capturar": true}` no meio dos passos: a imagem sai ali (o estado do protótipo) e o vídeo segue o fluxo até o fim.

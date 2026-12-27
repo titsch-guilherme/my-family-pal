@@ -2,10 +2,13 @@
 // (03-cqrs-e-eventos), the same shape as the identity service: write table Stream -> EventBridge Pipe (outbox items
 // only, enriched into the CloudEvent) -> environment bus -> rule `mfp.nutrition.*` -> SQS (+ DLQ) -> projector -> read table.
 // Built with the helpers of cqrs-service.ts under the construct ids it always had, so no logical id changes (cr01 TRV-004).
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { Duration, Stack, Validations, type StackProps } from 'aws-cdk-lib';
 import * as triggers from 'aws-cdk-lib/triggers';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
+import type { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
@@ -65,6 +68,14 @@ const readLoadFiles = (fn: lambda.Function, bucket: s3.IBucket): void => {
   });
 };
 
+const BRANDED_MANIFEST = fileURLToPath(new URL('../../../ferramentas-de-carga/alimentos-de-marca/artefato/manifesto.json', import.meta.url));
+
+/** Prod only gets a load whose file is offered to anyone, with its license inside (RN-IDF-SOBRE-009 d, ALI-P-55). */
+export const assertOpenCopy = (manifest = BRANDED_MANIFEST): void => {
+  const { versao, arquivos, copiaAberta } = JSON.parse(readFileSync(manifest, 'utf8')) as { versao: string; arquivos: { chave: string }[]; copiaAberta?: { chave: string } };
+  if (!arquivos.some((a) => a.chave === copiaAberta?.chave)) throw new Error(`prod: the load ${versao} of branded products has no open copy (RN-IDF-SOBRE-009).`);
+};
+
 export class AlimentacaoStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: AlimentacaoStackProps) {
     super(scope, id, props);
@@ -79,6 +90,7 @@ export class AlimentacaoStack extends Stack {
     const fn = serviceFunctions(this, prefix, config, common);
 
     const branded = config.brandedFoods && props.brandedTable ? { table: props.brandedTable, bucket: s3.Bucket.fromBucketName(this, 'LoadBucket', config.brandedFoods.bucket) } : undefined;
+    if (branded && config.name === 'prod') assertOpenCopy();
     const searchMemory = branded ? 1024 : undefined;
     /** Who searches also keeps the name index of the products in memory, read from the load bucket. */
     const readBranded = (handler: lambda.Function, { searches }: { readonly searches: boolean }) => {
@@ -166,8 +178,9 @@ export class AlimentacaoStack extends Stack {
       dataExport(this, prefix, personalData, { bus: props.bus, alarms: props.alarms, service: SERVICE, exports: props.exports, key: props.key, tables: [props.writeTable.tableArn, props.readTable.tableArn], pseudonym });
     }
 
-    // Routes (ADR-0018 paths), all behind the JWT authorizer.
-    serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+    // Routes (ADR-0018 paths), behind the JWT authorizer.
+    const { queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+    if (branded) this.openCopyRoute(props.api, queries);
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
     if (props.management) {
@@ -178,6 +191,21 @@ export class AlimentacaoStack extends Stack {
       // branded product is no suggestion, and the operators' queue points to the product.
       for (const reader of this.baseCatalogManagement(config, props.management, props, fn, pseudonym)) readBranded(reader, { searches: false });
     }
+  }
+
+  /**
+   * The open copy of the branded products (RN-IDF-SOBRE-009): public, because the ODbL gives it to anyone. The query
+   * function redirects to a file of ~46 MB, so the route has a low limit of its own. It limits the signed addresses, not
+   * the bytes: each address can be downloaded any number of times in its 60 seconds.
+   */
+  private openCopyRoute(api: apigw.HttpApi, integration: HttpLambdaIntegration): void {
+    const path = `/api/${SLUG}/v1/open-data/open-food-facts`;
+    const routes = api.addRoutes({ path, methods: [apigw.HttpMethod.GET], integration });
+    const stage = api.defaultStage?.node.defaultChild as apigw.CfnStage | undefined;
+    if (!stage) return;
+    // `RouteSettings` is a free-form map in the L1: CloudFormation's own (PascalCase) keys.
+    stage.routeSettings = { ...((stage.routeSettings as Record<string, unknown> | undefined) ?? {}), [`GET ${path}`]: { ThrottlingBurstLimit: 5, ThrottlingRateLimit: 0.1 } };
+    for (const route of routes) stage.node.addDependency(route);
   }
 
   /**

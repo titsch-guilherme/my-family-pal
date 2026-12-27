@@ -48,16 +48,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
 
 # Treino com um exercício de carga e um de peso corporal, sem alvo de carga e sem sessão anterior.
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "rosca direta"
 - hideKeyboard
@@ -76,7 +75,7 @@ onFlowComplete:
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
@@ -344,13 +343,15 @@ onFlowComplete:
     timeout: 10000
 - assertNotVisible: "Resumo do treino"
 - assertNotVisible: "Treino concluído"
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 # O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
 - waitForAnimationToEnd
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
@@ -415,7 +416,7 @@ onFlowComplete:
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd

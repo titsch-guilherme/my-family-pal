@@ -141,10 +141,9 @@ public struct WorkoutsUseCases: Sendable {
 
     /// `calendar`: fuso do membro, para o dia da semana do plano semanal.
     public func overview(memberId: String?, calendar: Calendar = .current) async throws -> TrainingOverview {
-        async let viewerTask = gateway.viewer()
-        async let membersTask = gateway.members()
-        let viewer = try await viewerTask
-        let members = WorkoutAccess.visibleMembers(try await membersTask, viewer: viewer)
+        // In this order: the members are those of the family just read.
+        let viewer = try await gateway.viewer()
+        let members = WorkoutAccess.visibleMembers(try await gateway.members(), viewer: viewer)
         let id = memberId ?? viewer.memberId
         guard let member = members.first(where: { $0.id == id }) else { throw WorkoutsError(.forbidden) }
         async let workoutsTask = gateway.workouts(memberId: id)
@@ -258,6 +257,7 @@ public struct WorkoutsUseCases: Sendable {
     /// treino de quem saiu à próxima conta. A fila de envio fica.
     public func signedOut() async {
         for s in await store.open() { await ended(s) }
+        await gateway.signedOut()
     }
 
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.

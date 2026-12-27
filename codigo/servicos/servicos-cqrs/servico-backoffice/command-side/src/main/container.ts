@@ -4,17 +4,18 @@ import { approveActionRequest, getActionRequest } from '../application/action-re
 import { exportAuditLog, searchAuditLog } from '../application/audit-log.ts';
 import { changeOperatorRoles, deactivateOperator, inviteOperator, resetOperatorFactors, signOutEverywhere } from '../application/commands.ts';
 import { listConnectedClients, revokeConnectedClient } from '../application/connected-clients.ts';
+import { listMyPasskeys, removeMyPasskey } from '../application/passkeys.ts';
 import { getMyOperator, listOperators } from '../application/queries.ts';
 import { createTestOperatorHandlers, type TestOperatorHandlers } from '../application/test-operators.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/command-routes.ts';
 import type { QueryHandlers } from '../adapters/inbound/http/query-routes.ts';
-import type { AuditTrail, ControlStores, ExportStore, OperatorDirectory, PasskeyCounter, TestOperatorDirectory } from '../ports/backoffice.ts';
+import type { AuditTrail, ControlStores, ExportStore, OperatorDirectory, OwnPasskeys, TestOperatorDirectory } from '../ports/backoffice.ts';
 import type { Config } from './config.ts';
 
 /** What the composition builds for the environment: AWS here, memory in `local.ts`. */
 export interface Adapters {
   readonly operators: OperatorDirectory & TestOperatorDirectory;
-  readonly passkeys: PasskeyCounter;
+  readonly passkeys: OwnPasskeys;
   readonly stores: ControlStores;
   readonly trail: AuditTrail;
   readonly exports: ExportStore;
@@ -48,7 +49,7 @@ const awsAdapters = async (config: Config, clock: Clock): Promise<Adapters> => {
   if (!config.operators || !config.exportBucket) throw new Error(`STORE=${config.store}: the AWS composition only builds AWS adapters; the in-memory ones live in main/local.ts (ADR-0067)`);
   const { createCognitoClient, createDocumentClient } = await import('@mfp/admin-kit/aws');
   const { CognitoOperatorDirectory } = await import('../adapters/outbound/cognito/cognito-operator-directory.ts');
-  const { CognitoPasskeyCounter } = await import('../adapters/outbound/cognito/cognito-passkey-counter.ts');
+  const { CognitoOwnPasskeys } = await import('../adapters/outbound/cognito/cognito-own-passkeys.ts');
   const { DynamoAuditTrail } = await import('../adapters/outbound/dynamodb/dynamo-audit-trail.ts');
   const { S3ExportStore } = await import('../adapters/outbound/s3/s3-export-store.ts');
   const { createDynamoControlStores } = await import('../adapters/outbound/dynamodb/dynamo-control-stores.ts');
@@ -57,7 +58,7 @@ const awsAdapters = async (config: Config, clock: Clock): Promise<Adapters> => {
   const documents = createDocumentClient();
   return {
     operators: new CognitoOperatorDirectory(cognito, userPoolId),
-    passkeys: new CognitoPasskeyCounter(cognito),
+    passkeys: new CognitoOwnPasskeys(cognito),
     stores: createDynamoControlStores(documents, controlTable),
     trail: new DynamoAuditTrail(documents, auditTable),
     exports: new S3ExportStore(config.exportBucket, clock),
@@ -75,7 +76,8 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const clientDeps = { operators, connections, clients: config.mcpClients, clock };
   const actionDeps = { confirmations: stores.confirmations, clients: config.mcpClients, clock };
   const auditDeps = { trail, operators, clock };
-  const queryDeps = { operators, passkeys, activity: stores.activity, clock };
+  const queryDeps = { operators, passkeys, activity: stores.activity, trail, ids, clock };
+  const passkeyDeps = { passkeys, activity: stores.activity, adminLock: stores.adminLock, clock };
   return {
     config,
     claims: overrides.claims ?? authorizerClaims,
@@ -90,6 +92,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       invite: inviteOperator(commandDeps),
       changeRoles: changeOperatorRoles(commandDeps),
       deactivate: deactivateOperator(commandDeps),
+      removeMyPasskey: removeMyPasskey(passkeyDeps),
       resetFactors: resetOperatorFactors(commandDeps),
       signOut: signOutEverywhere(commandDeps),
       revokeClient: revokeConnectedClient(clientDeps),
@@ -99,6 +102,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       getActionRequest: getActionRequest(actionDeps),
       getMyOperator: getMyOperator(queryDeps),
       listConnectedClients: listConnectedClients(clientDeps),
+      listMyPasskeys: listMyPasskeys(passkeyDeps),
       listOperators: listOperators(queryDeps),
       searchAuditLog: searchAuditLog(auditDeps),
     },

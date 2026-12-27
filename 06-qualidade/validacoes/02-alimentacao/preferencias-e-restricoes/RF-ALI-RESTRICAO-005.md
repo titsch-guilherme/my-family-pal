@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-r
 afeta: []
 rf: RF-ALI-RESTRICAO-005
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-RESTRICAO-005 Avisos de restrição no alimento, na receita e no diário
@@ -69,7 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Receita | ali | — | N/A — o aviso é da tela, com os alérgenos do QRY-GetFood e as restrições do QRY-GetDietaryRestrictions (DEC-115) | — | — | — |
 | C02 Receita | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliRestricao005Test.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliRestricao005Tests.swift` | Local (swift test, macOS) | E1 | passou |
-| C02 Receita | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-restricao-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Receita | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-restricao-005.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Alimento sem informação | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-restricao-005.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Detalhe do alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliRestricao005FoodTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Detalhe do alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005FoodTests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -88,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-13 | `d1d4c9c3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-24 | `d95dcedb1` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`): os dados do aviso, no query-side do `servico-alimentacao` |
+| E5 | 2026-12-25 | `56efd1211` | Local (Vitest) | passou | PR do selo de alérgeno dentro do cartão (branch `claude/project-thread-x5gbw7`, DIV-2040); C02 no web, com o `nutrition-badges.test.ts` do shell |
 
 ## 3. RNF verificados junto
 

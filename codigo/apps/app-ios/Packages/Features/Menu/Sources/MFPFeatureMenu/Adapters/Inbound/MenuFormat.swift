@@ -157,17 +157,26 @@ struct WarningView: Equatable, Identifiable {
     var targetOf: String? = nil
     var recipes = false
     var setTargets = false
+    var generate = false
     var codes: [String] = []
 }
 
 /// The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
-/// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+/// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out. A target changed after
+/// the draft was generated asks for a new one; a dependent sees only the notice of their own target (RN-ALI-MACRO-009).
 func warningViews(_ codes: [String], context: MenuContext) -> [WarningView] {
     let warnings = codes.compactMap { code in MenuRules.parseWarning(code).map { (code: code, warning: $0) } }
+        .filter { context.canEdit || $0.warning == .targetsChanged(memberId: context.memberId) }
     var out: [WarningView] = []
     let noTargets = warnings.filter { $0.warning == .noTargets }
     if !noTargets.isEmpty {
         out.append(WarningView(id: "no-targets", title: T.menuNoTargetsTitle, body: T.menuNoTargetsBody, setTargets: true, codes: noTargets.map(\.code)))
+    }
+    for w in warnings {
+        if case .targetsChanged(let memberId) = w.warning {
+            out.append(WarningView(id: "targets-changed:\(memberId)", title: T.menuTargetChangedTitle(context.name(memberId)), body: T.menuTargetChangedBody,
+                                   generate: context.canEdit, codes: [w.code]))
+        }
     }
     for w in warnings {
         if case .noRecipes(let meal) = w.warning {

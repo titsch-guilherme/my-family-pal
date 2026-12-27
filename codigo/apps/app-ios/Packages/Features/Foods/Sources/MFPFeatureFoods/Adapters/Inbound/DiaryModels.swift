@@ -45,6 +45,10 @@ public final class DiaryModel: FoodsCommandModel {
     public var onNotice: (FoodsNotice, (() -> Void)?) -> Void = { _, _ in }
     private var seenVersion: Int
     private var asked: (String?, DiaryDay?)?
+    /// Reads of the day in the order they were asked, and the newest one whose diary and favorites are on screen.
+    @ObservationIgnored private var reads = 0
+    @ObservationIgnored private var lastRead = 0
+    @ObservationIgnored private var lastFavorites = 0
 
     /// The connection (ADR-0042): offline the diary is read only (RN-ALI-DIARIO-019). Without one, always online.
     @ObservationIgnored public var connectivity: (any ConnectivityMonitor)?
@@ -121,18 +125,30 @@ public final class DiaryModel: FoodsCommandModel {
         rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.refresh() }
     }
 
+    /// The day shows as soon as it answers, without waiting for the favorites, and an answer older than the one on screen is
+    /// dropped: after logging, the total never goes back (RF-ALI-DIARIO-003).
     private func fetch(_ d: Day) async {
+        reads += 1
+        let read = reads
         let result: Result<FoodDiary, Error>
         do { result = .success(try await useCases.day(d.context, member: d.memberId, date: d.date)) } catch { result = .failure(error) }
-        let favorites = (try? await useCases.favorites(d.context, member: d.memberId))?.favorites ?? []
-        guard var now = day, now.memberId == d.memberId, now.date == d.date else { return }
-        switch result {
-        case .success(let diary): now.diary = .ready(diary)
-        case .failure(let e): if now.diary.value == nil { now.diary = .failed(asFoodsError(e)) }
+        if var now = shown(d), read > lastRead {
+            switch result {
+            case .success(let diary): now.diary = .ready(diary); lastRead = read
+            case .failure(let e): if now.diary.value == nil { now.diary = .failed(asFoodsError(e)) }
+            }
+            state = .ready(now)
         }
+        guard shown(d) != nil else { return }
+        let favorites = (try? await useCases.favorites(d.context, member: d.memberId))?.favorites ?? []
+        guard var now = shown(d), read >= lastFavorites else { return }
+        lastFavorites = read
         now.favorites = Set(favorites.map(\.id))
         state = .ready(now)
     }
+
+    /// What is on screen, when it is still the member and the date of `d`.
+    private func shown(_ d: Day) -> Day? { day.flatMap { $0.memberId == d.memberId && $0.date == d.date ? $0 : nil } }
 
     private func changed() async {
         changes.changed()

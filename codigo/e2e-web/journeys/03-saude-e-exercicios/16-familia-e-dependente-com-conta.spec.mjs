@@ -166,6 +166,8 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
       await bruno.reload();
       await expect(activePlan(bruno)).toContainText('Plano da Ana', { timeout: 8_000 });
     }).toPass({ timeout: 40_000 });
+    // The plan says who built it when it was not its owner.
+    await expect(activePlan(bruno)).toContainText('montado por Ana');
     const workout = main(bruno).getByRole('link', { name: /Força da Ana/ }).first();
     await expect(workout).toBeVisible();
     await expect(workout).not.toContainText('hoje');
@@ -215,7 +217,8 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
     await expect(own.getByText('Treino da Lia')).toHaveCount(0);
     await expect(whoseWorkouts(own)).toHaveCount(0);
     await own.goto(at(`workouts/exercises/barbell-bench-press/history?member=${ana}`));
-    await expect(own.getByText('Histórico · você')).toBeVisible(SETTLED);
+    // Someone the Theo's family does not show: an error, never the history of another person nor his own (DIV-2144).
+    await expect(own.getByRole('heading', { name: 'Não foi possível carregar' })).toBeVisible(SETTLED);
     await expect(own.getByText('40 × 12')).toHaveCount(0);
   });
 
@@ -253,6 +256,29 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
     await expect(title(own, 'Medidas')).toBeVisible(SETTLED);
     await expect(main(own).getByRole('link', { name: /^Peso .* 50,0 kg$/ })).toBeVisible(SETTLED);
     await expect(whoseData(own).getByRole('link', { name: /Ana|Bruno|Lia/ })).toHaveCount(0);
+  });
+
+  await test.step('Ana registra o peso do Theo: para ele, o registro diz quem fez (PROGRESSO-006 C01, PROGRESSO-002)', async () => {
+    await section(page, 'Medidas');
+    await whoseData(page).getByRole('link', { name: /^Theo/ }).click();
+    await expect(main(page).getByRole('link', { name: /^Peso .* 50,0 kg$/ })).toBeVisible(SETTLED);
+    await button(page, 'Registrar medida').click();
+    const sheet = page.getByRole('dialog', { name: 'Registrar medida' });
+    await sheet.getByRole('textbox', { name: 'Peso' }).fill('51');
+    await button(sheet, 'Salvar registro').click();
+    const entries = (of) => of.getByRole('list', { name: 'Registros' }).getByRole('listitem');
+    for (const [who, author] of [[page, 'registrado por você'], [own, 'registrado por Ana']]) {
+      const weight = main(who).getByRole('link', { name: /^Peso .* 51,0 kg$/ });
+      // The Theo has the list open since before: another person's record comes with the next read.
+      await expect(async () => {
+        if (who === own) await own.reload();
+        await expect(weight).toBeVisible({ timeout: 8_000 });
+      }).toPass({ timeout: 40_000 });
+      await weight.click();
+      await expect(entries(who).filter({ hasText: '51,0' })).toContainText(author, SETTLED);
+      // What the Theo recorded himself has no author on it.
+      await expect(entries(who).filter({ hasText: '50,0' })).not.toContainText('registrado por');
+    }
   });
 
   await test.step('Carla, de outra família, abre as medidas da Ana pelo endereço e só chega às dela, vazias (PROGRESSO-006 C04)', async () => {

@@ -86,6 +86,18 @@ import UIKit
         try await formulario("receitas-ingrediente", m)
     }
 
+    /// The open list of measures, which the prototype does not draw: evidence of the scenario only.
+    @Test("[RF-ALI-RECEITA-008] receitas-ingrediente-medidas")
+    func receitasIngredienteMedidas() async throws {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        await m.search("aveia")
+        let oats = try #require(m.foods?.value?.first { $0.name == "Aveia em flocos" })
+        await m.chooseFood(oats.foodId)
+        m.choosingMeasure = true
+        try await formulario("receitas-ingrediente-medidas", m)
+    }
+
     @Test("[RF-ALI-RECEITA-012] receitas-ingrediente-flexivel")
     func receitasIngredienteFlexivel() async throws {
         let m = await RecipesWorld().form()

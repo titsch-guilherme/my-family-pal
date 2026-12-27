@@ -59,6 +59,21 @@ import Testing
         #expect(T.addFoodNewFood == "Novo alimento" && T.addFoodNewRecipe == "Nova receita")
     }
 
+    @Test("[RF-ALI-DIARIO-003] C04 Cadastrar a partir da busca: volta com o item novo na lista (DIV-1311)") func rfAliDiario003C04Back() async throws {
+        let w = FoodsWorld()
+        let m = await w.add()
+        let text = "biscoito de polvilho"
+        m.setText(text)
+        await m.runSearch(try #require(m.current).context, text)
+        #expect(m.current?.search?.value?.foods.isEmpty == true)
+        let form = await w.form()
+        form.edit { $0.name = "Biscoito de polvilho"; $0.carbsG = "80"; $0.proteinG = "2"; $0.fatG = "15" }
+        #expect(await form.save() == nil)
+        await m.load()
+        #expect(m.current?.search?.value?.foods.map(\.name) == ["Biscoito de polvilho"])
+        #expect(m.current?.text == text)
+    }
+
     @Test("[RF-ALI-DIARIO-003] C05 Quantidade inválida") func rfAliDiario003C05() async throws {
         let w = FoodsWorld()
         let m = await w.add()
@@ -80,5 +95,37 @@ import Testing
         // The warning does not block: after the confirmation it is logged.
         await m.log([h.chosen])
         #expect(await logged(w, "lia").last?.name == "Paçoca")
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C01 o total do dia aparece sem esperar os favoritos")
+    func dayBeforeFavorites() async throws {
+        let w = FoodsWorld { $0.favoritesDelay = .seconds(20) }
+        let m = DiaryModel(useCases: w.useCases, changes: w.changes)
+        let load = Task { await m.load() }
+        defer { load.cancel() }
+        for _ in 0..<200 where m.day?.diary.value == nil { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(m.day?.diary.value?.totals.kcal ?? 0 > 0)
+        #expect(m.day?.favorites.isEmpty == true)
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C01 uma leitura antiga que chega depois não cobre o total novo")
+    func olderReadDoesNotReplaceTheNewer() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let entry = try #require(m.day?.diary.value?.entries.first)
+        let reads = await w.gateway.diaryReads
+        await w.gateway.update { $0.diaryDelay = .seconds(1) }
+        let old = Task { await m.refresh() }
+        while await w.gateway.diaryReads == reads { await Task.yield() }
+        await w.gateway.update { s in
+            s.diaryDelay = .zero
+            s.entries.removeAll { $0.entry.entryId == entry.entryId }
+        }
+        await m.refresh()
+        let total = m.day?.diary.value?.totals
+        #expect(m.day?.diary.value?.entries.contains { $0.entryId == entry.entryId } == false)
+        await old.value
+        #expect(m.day?.diary.value?.totals == total)
+        #expect(m.day?.diary.value?.entries.contains { $0.entryId == entry.entryId } == false)
     }
 }

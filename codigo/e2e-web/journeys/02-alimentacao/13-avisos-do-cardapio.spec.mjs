@@ -1,12 +1,16 @@
 // Journey 13 — The warnings of the weekly menu, stacked and closed (module 02, nutrition). Black box against the real
 // dev environment (ADR-0066): Ana creates the family and invites Bruno, sets a target one food cannot reach and
-// generates the menu; she closes a warning, which stays closed for her and open for Bruno, until he adjusts a meal.
+// generates the menu; she closes a warning, which stays closed for her and open for Bruno, until he adjusts a meal. Then
+// she sets a target with the split of that food: the draft says the target changed, and generating again meets it.
 // Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-ALI-CARDAPIO-009 · C04 Vários avisos viram um; C05 Dispensar um aviso; C06 O aviso dispensado volta quando o
 //                         cardápio muda
+//   RF-ALI-CARDAPIO-003 · C01 Cobertura do dia (the seal of a target met)
+//   RF-ALI-MACRO-004    · C02 Rascunho avisa que a meta mudou
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
+import { fillTargets } from '../../support/nutrition.mjs';
 
 const FOOD = 'Bolo de fubá';
 const TARGET = /Meta de \S+ de Ana Teste não atendida/;
@@ -16,6 +20,7 @@ const main = (page) => page.getByRole('main');
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
 const warnings = (page) => main(page).getByRole('status').filter({ has: page.getByRole('button', { name: 'Fechar aviso' }) });
 const targetWarning = (page) => warnings(page).filter({ hasText: TARGET });
+const targetChanged = (page) => main(page).getByRole('status').filter({ hasText: /A meta de Ana Teste mudou/ });
 const more = (page) => main(page).getByRole('button', { name: /^Mais \d+ avisos?$/ });
 
 const openMenu = async (page, env) => {
@@ -28,7 +33,7 @@ const openStack = async (page) => {
   if (await more(page).count()) await more(page).click();
 };
 
-test('[RF-ALI-CARDAPIO-009] 13 avisos do cardápio', async ({ page, env, accounts, browser }) => {
+test('[RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-009][RF-ALI-MACRO-004] 13 avisos do cardápio', async ({ page, env, accounts, browser }) => {
   test.setTimeout(600_000);
   const ana = await accounts.create('Ana Teste');
   const adult = await accounts.create('Bruno Teste');
@@ -119,6 +124,34 @@ test('[RF-ALI-CARDAPIO-009] 13 avisos do cardápio', async ({ page, env, account
       await openStack(page);
       await expect(targetWarning(page)).toBeVisible({ timeout: 3_000 });
     }).toPass({ timeout: 60_000 });
+  });
+
+  await test.step('Ana muda a meta para a proporção do alimento: o rascunho avisa os dois adultos que a meta mudou (MACRO-004 C02)', async () => {
+    await expect(targetChanged(page)).toHaveCount(0);
+    await expect(main(page).getByText('Meta atendida')).toHaveCount(0);
+    await page.goto(`${env.appUrl}diary/targets`);
+    await main(page).getByRole('link', { name: 'Alterar a meta' }).click();
+    // 50 : 2 : 5, the split of the food in every meal, so the calories and the three macros can all be met.
+    await fillTargets(page, { carbs: 250, protein: 10, fat: 25 });
+    for (const p of [page, bruno]) {
+      await expect(async () => {
+        await openMenu(p, env);
+        await openStack(p);
+        await expect(targetChanged(p)).toBeVisible({ timeout: 3_000 });
+      }).toPass({ timeout: 60_000 });
+    }
+  });
+
+  await test.step('gerar pelo aviso: ele sai e a cobertura da Ana ganha o selo "Meta atendida" (MACRO-004 C02, CARDAPIO-003 C01)', async () => {
+    await targetChanged(page).getByRole('button', { name: 'Gerar cardápio' }).click();
+    const sheet = page.getByRole('dialog', { name: /^Gerar cardápio/ });
+    await sheet.getByRole('button', { name: 'Gerar', exact: true }).click();
+    await expect(sheet).toBeHidden(SETTLED);
+    await expect(main(page).getByText('Meta atendida')).toBeVisible(SETTLED);
+    await openStack(page);
+    await expect(targetChanged(page)).toHaveCount(0);
+    await page.reload();
+    await expect(main(page).getByText('Meta atendida')).toBeVisible(SETTLED);
   });
 
   await brunoContext.close();

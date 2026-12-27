@@ -72,6 +72,8 @@ data class FoodDetailDto(
     val menuMeals: List<String> = emptyList(),
     /** Only in a composite food (RF-ALI-ALIMENTO-018). */
     val composition: CompositionDto? = null,
+    /** Only in a base item: the family already copied it (RF-ALI-ALIMENTO-004 C02). */
+    val inFamily: Boolean = false,
 )
 
 @Serializable
@@ -86,7 +88,7 @@ data class CompositionIngredientDto(
     val baseUnit: String,
 )
 
-@Serializable data class CompositionDto(val servingName: String, val servingAmount: Double, val ingredients: List<CompositionIngredientDto> = emptyList())
+@Serializable data class CompositionDto(val servingName: String, val servingAmount: Double, val ingredients: List<CompositionIngredientDto> = emptyList(), val servings: Int = 1)
 
 @Serializable data class FoodBasisDto(val kind: String, val servingAmount: Double? = null)
 
@@ -119,6 +121,7 @@ data class CreateCompositeFoodBody(
     val category: String? = null,
     val menuMeals: List<String>? = null,
     val locale: String? = null,
+    val servings: Int? = null,
 )
 
 @Serializable
@@ -130,6 +133,7 @@ data class UpdateCompositeFoodBody(
     val ingredients: List<CompositeIngredientBody>? = null,
     val category: String? = null,
     val locale: String? = null,
+    val servings: Int? = null,
 )
 
 @Serializable data class FoodIdResult(val foodId: String)
@@ -512,6 +516,7 @@ object NutritionContracts {
     val addRecipeToFamily = c("AddRecipeToFamily")
 
     val getWeeklyMenu = q("GetWeeklyMenu")
+    val getHomeNutritionSummary = q("GetHomeNutritionSummary")
     val generateWeeklyMenu = c("GenerateWeeklyMenu")
     val updateMenuMeal = c("UpdateMenuMeal")
     val approveWeeklyMenu = c("ApproveWeeklyMenu")

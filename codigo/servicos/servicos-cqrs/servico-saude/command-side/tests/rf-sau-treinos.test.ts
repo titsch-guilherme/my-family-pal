@@ -410,6 +410,37 @@ describe('RF-SAU-TREINO-010 Plano por estrutura (ciclo)', () => {
     expect(h.doc<Session>('SESSION', done.sessionId)).toEqual(before);
   });
 
+  it.each([
+    ['levar o treino feito para o fim', 'abc', 0, 'bca', 2],
+    ['trazer outro treino para antes do feito', 'abc', 0, 'cab', 1],
+    ['mover a folga', 'abc-', 2, 'a-bc', 3],
+    ['reordenar com treinos repetidos', 'abab', 2, 'baba', 3],
+    ['só tirar uma posição repetida antes da feita', 'abaca', 2, 'baca', 1],
+    ['só acrescentar no começo', 'abc', 1, 'cabc', 2],
+    ['tirar o treino feito passa ao anterior', 'abc', 1, 'ac', 0],
+    ['tirar o primeiro, feito, passa ao último', 'abc', 0, 'bc', 1],
+    ['trocar o treino feito por outro no lugar', 'abc', 1, 'adc', 1],
+    ['nenhum treino do ciclo antigo', 'ab', 1, 'c', null],
+    ['nada muda no ciclo', 'abca', 3, 'abca', 3],
+    ['levar para o fim o treino feito que se repete', 'abac', 0, 'baca', 3],
+    ['trazer para o começo o treino feito que se repete', 'abac', 2, 'aabc', 1],
+    ['trocar no lugar o treino feito que se repete', 'abac', 2, 'abdc', 2],
+    ['tirar a segunda vez do treino feito passa ao anterior', 'abac', 2, 'abc', 1],
+    ['tirar a primeira vez do treino feito passa ao último', 'abac', 0, 'bac', 2],
+  ])('[RF-SAU-TREINO-010] C07 Reordenar o ciclo: a última posição feita acompanha o treino (%s)', async (_, before, last, after, expected) => {
+    const h = await makeHarness();
+    const ids: Record<string, string | null> = { ...(await abc(h)), d: await h.simpleWorkout('guilherme', 'Treino D', EX.bench), '-': null };
+    const cycle = (days: string) => [...days].map((day) => ids[day] ?? null);
+    const planId = await cyclePlan(h, cycle(before));
+    for (let position = 0; position <= last; position += 1) {
+      const workoutId = cycle(before)[position];
+      if (workoutId) await quickLog(h, workoutId, `2026-12-0${position + 1}T10:00:00.000Z`);
+    }
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(last);
+    await cyclePlan(h, cycle(after), 'guilherme', planId);
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(expected);
+  });
+
   it('[RF-SAU-TREINO-010] C08 Trocar o modelo do plano', async () => {
     const h = await makeHarness();
     const { a, b, c } = await abc(h);

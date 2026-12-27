@@ -24,11 +24,31 @@ name: "trocar o número de um campo"
     when:
       platform: iOS
       true: ${typeof ESQUERDA === 'undefined'}
+      notVisible: "${CAMPO}, .+"
     commands:
       - tapOn: ${CAMPO}
       - doubleTapOn:
           text: ${CAMPO}
           point: "84%,50%"
+      - eraseText: 10
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "84%,50%"
+# Com a unidade dentro do campo ("Quanto?, g"), o número encosta no fim dele, antes da unidade.
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof ESQUERDA === 'undefined'}
+      visible: "${CAMPO}, .+"
+    commands:
+      - tapOn: "${CAMPO}, .+"
+      - doubleTapOn:
+          text: "${CAMPO}, .+"
+          point: "97%,50%"
+      - eraseText: 10
+      - doubleTapOn:
+          text: "${CAMPO}, .+"
+          point: "97%,50%"
 - eraseText: 10
 - runFlow:
     when:

@@ -4,11 +4,14 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.latte
+import com.myfamilypal.feature.foods.pot
 import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
+import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.foods.noTarget
 import com.myfamilypal.feature.foods.staleTarget
@@ -63,6 +66,29 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         private fun diario(rf: String, id: String, abas: Boolean = true, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 1, abas, roteiro)
         private fun adicionar(rf: String, id: String, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 1, false, roteiro)
         private fun alimentos(rf: String, id: String, abas: Boolean = false, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 3, abas, roteiro)
+
+        private fun receitas(id: String, roteiro: FoodsScreens.() -> Unit) = Caso(listOf("RF-ALI-RECEITA-013"), id, 2, false, roteiro)
+
+        /** The prototype draws the flashlight, which is offered in low light (ADR-0048 item 5). */
+        private fun FoodsScreens.ingredientReader(ingredientFor: IngredientFor) {
+            barcode(ingredientFor)
+            world.reader.lowLight(true)
+            idle()
+            world.reader.lowLight(false)
+            idle()
+        }
+
+        private fun FoodsScreens.ingredientCode(ingredientFor: IngredientFor) {
+            barcode(ingredientFor)
+            click("Digitar o código")
+            type("Código de barras", UNKNOWN_CODE)
+        }
+
+        private fun FoodsScreens.ingredientNotFound(ingredientFor: IngredientFor) {
+            barcode(ingredientFor)
+            world.reader.read(UNKNOWN_CODE)
+            idle()
+        }
 
         private fun FoodsScreens.escolherDois() {
             add(meal = "afternoon_snack")
@@ -136,6 +162,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
             diario("RF-ALI-DIARIO-002", "diario-futuro-sem-cardapio") { diary(member = "marina", date = "2026-12-14") },
             diario("RF-ALI-DIARIO-002", "diario-outra-data") { diary(date = "2026-12-10") },
+            diario("RF-ALI-DIARIO-001", "diario-vazio") {
+                world.state.diary.entries = world.state.diary.entries.filterNot { it.memberId == "guilherme" && it.date == DIARY_TODAY }
+                diary()
+            },
             diario("RF-ALI-DIARIO-014", "diario-acima") {
                 world.state.diary.aboveTarget()
                 diary(member = "marina")
@@ -320,11 +350,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Adicionar ao catálogo da família")
                 list()
             },
-            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
+            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the detail opens without the action.
             alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {
                 world.state.family = world.state.family + world.state.base.first { it.foodId == ARROZ }.copy(foodId = "copia-arroz", fromBaseFoodId = ARROZ)
                 detail(ARROZ)
-                click("Adicionar ao catálogo da família")
                 exists("Já está no catálogo da família")
                 absent("Adicionar ao catálogo da família")
             },
@@ -395,6 +424,43 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Lanches")
                 scrollToTop()
             },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-escolher-ingrediente") {
+                form()
+                click("Pelos ingredientes")
+                click("Adicionar ingrediente")
+            },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente") {
+                form()
+                click("Pelos ingredientes")
+                click("Adicionar ingrediente")
+                type("Buscar alimento", "leite integral")
+                clickLast("Leite integral")
+                type("Quanto?", "50")
+            },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente-leitor") { ingredientReader(IngredientFor.CompositeFood) },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente-digitar-codigo") { ingredientCode(IngredientFor.CompositeFood) },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente-nao-encontrado") { ingredientNotFound(IngredientFor.CompositeFood) },
+            // The reader of a recipe is this module's screen, under Receitas (RF-ALI-RECEITA-013).
+            receitas("receitas-ingrediente-leitor") { ingredientReader(IngredientFor.Recipe) },
+            receitas("receitas-ingrediente-digitar-codigo") { ingredientCode(IngredientFor.Recipe) },
+            receitas("receitas-ingrediente-nao-encontrado") { ingredientNotFound(IngredientFor.Recipe) },
+            alimentos("RF-ALI-ALIMENTO-021", "alimentos-criar-composto-porcoes") {
+                form()
+                pot()
+                pick("Categoria", "Carne bovina")
+                click("Almoço e jantar")
+                type("Rende (porções)", "5")
+                scrollToMiddle("Rende (porções)")
+            },
+            alimentos("RF-ALI-ALIMENTO-021", "alimentos-criar-composto-erro") {
+                form()
+                pot()
+                pick("Categoria", "Carne bovina")
+                click("Almoço e jantar")
+                type("Rende (porções)", "0")
+                click("Salvar")
+                scrollToMiddle("Rende (porções)")
+            },
             alimentos("RF-ALI-ALIMENTO-010", "alimentos-medidas") {
                 measures(PAO_DE_QUEIJO)
                 type("Equivale a, g", "120")
@@ -405,6 +471,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")
+                click("Excluir")
+            },
+            // A food in use: the refusal names the recipes that have it.
+            alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir-em-uso") {
+                detail(PAO_DE_QUEIJO)
+                tap("Mais ações")
+                click("Excluir")
                 click("Excluir")
             },
         )

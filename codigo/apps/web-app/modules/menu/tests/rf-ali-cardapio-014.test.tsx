@@ -120,6 +120,15 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
     expect(rice('Marina').value).toBe('1250');
   });
 
+  it('[RN-ALI-CARDAPIO-018] "1.500" digitado em português é 1500 (DEC-2011)', async () => {
+    const h = await renderMenu(lunch, { persona: 'flexible' });
+    await panel();
+    fireEvent.change(rice('Marina'), { target: { value: '1.500' } });
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalledTimes(1));
+    expect(h.calls.updateMeal.mock.calls[0]![2]).toEqual({ date: SATURDAY, meal: 'lunch', ingredientAmounts: [{ memberId: 'marina', foodId: RICE, amount: 1500 }] });
+  });
+
   it('[RF-ALI-CARDAPIO-014] C11 Receita sem ingrediente flexível: as telas continuam como antes', async () => {
     await renderMenu(lunch);
     await screen.findByRole('region', { name: 'Porções' });

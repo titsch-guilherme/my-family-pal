@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods
 
+import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.Meal
 import java.time.LocalDateTime
@@ -36,6 +37,17 @@ class RfAliDiario003Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-003) C02 Trocar a medida - o ponto do milhar digitado em português é lido como milhar`() {
+        s.add()
+        s.openFood("pão it", "Pão italiano")
+        s.click("Medida")
+        s.clickLast("grama", substring = true)
+        s.type("Quanto?", "1.500")
+        s.clickLast("Registrar")
+        assertEquals(1500.0, s.logged().last().quantity) // never 1.5 g (DEC-2011)
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-003) C03 Escolher outra refeição`() {
         s.world.now = LocalDateTime.of(2026, 12, 12, 8, 0)
         s.add()
@@ -53,6 +65,24 @@ class RfAliDiario003Test : FoodsScreenTest() {
         s.exists("Cadastrar o quê?")
         s.exists("Novo alimento")
         s.exists("Nova receita")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-003) C04 Cadastrar a partir da busca - volta com o item novo na lista (DIV-1311)`() {
+        val vm = s.add(meal = "dinner")
+        s.type("Buscar alimento ou receita", "biscoito de polvilho")
+        s.exists("Nada encontrado para “biscoito de polvilho”")
+        s.form()
+        s.fill(compose, "Nome", "Biscoito de polvilho")
+        s.fill(compose, "Carboidrato, g", "80")
+        s.fill(compose, "Proteína, g", "2")
+        s.fill(compose, "Gordura, g", "15")
+        s.click("Salvar")
+        s.show { AddFoodRoute("guilherme", "2026-12-12", "dinner", null, vm) }
+        s.idle(1_500)
+        s.absent("Nada encontrado para “biscoito de polvilho”")
+        assertTrue(s.hasLabel("Escolher Biscoito de polvilho"))
+        s.exists("Alimento salvo.")
     }
 
     @Test

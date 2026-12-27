@@ -3,7 +3,7 @@ id: HU-ALI-ALIMENTO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-26
 ---
 
 # historias-de-usuario — catalogo-de-alimentos
@@ -127,9 +127,9 @@ Cenário: Já adicionado
   Então a ação não é oferecida e o app mostra "Já está no catálogo da família"
 
 Cenário: Porção inválida
-  Dado que o alimento já é da família
-  Quando edita a porção padrão para zero ou um valor negativo
-  Então o app recusa e indica o valor mínimo
+  Dado que "Iogurte natural integral" já é da família
+  Quando o usuário adiciona a ele uma medida com quantidade zero ou negativa
+  Então o app recusa e pede um valor maior que 0
 ```
 
 **Casos de teste**
@@ -659,3 +659,96 @@ Cenário: Produto com dados ruins fica fora
 | C05 Mesmo código nas duas fontes | ali | — | — | — |
 | C06 Nome do produto em português | ali | — | — | — |
 | C07 Produto com dados ruins fica fora | ali | — | — | — |
+
+### RF-ALI-ALIMENTO-021 — Dividir o alimento composto em porções
+
+**Como** membro adulto, **quero** dizer quantas porções rende o que preparei com os ingredientes, **para** registrar a porção que comi em vez da panela inteira.
+
+- Origem: pedido do responsável em 2026-12-25, com as telas do Android: "adicionar um campo para definir quantas porções tem", "em vez de logar a panela, cadastrar que essa quantidade de ingredientes tem 5 porções". Completa o `RF-ALI-ALIMENTO-018`. Regras: `RN-ALI-ALIMENTO-023`, `RN-ALI-ALIMENTO-020`. Tela: `Alimentos` (estados `criarComposto`, com 1 porção, `criarCompostoPorcoes` e `criarCompostoErro`).
+
+```gherkin
+Cenário: Panela dividida em porções
+  Dado que "Marina" está cadastrando "Carne moída refogada" com ingredientes que somam 613,19 g e 865 kcal
+  Quando ela informa 5 em "Rende (porções)" e dá à porção o nome "1 porção"
+  Então a porção "1 porção (122,64 g)" tem 173 kcal
+  E "1 porção" vira a medida padrão do alimento
+
+Cenário: Registrar uma porção no diário
+  Dado o alimento composto "Carne moída refogada", que rende 5 porções
+  Quando "Guilherme" registra 1 porção dele no diário
+  Então o diário soma 173 kcal, e não as 865 kcal da panela inteira
+
+Cenário: Uma porção quando nada é informado
+  Quando "Marina" cadastra um alimento composto sem mexer em "Rende (porções)"
+  Então o campo está com 1
+  E a porção é a soma dos ingredientes
+
+Cenário: Mudar as porções de um alimento que já existe
+  Dado o alimento composto "Carne moída refogada", cadastrado com 1 porção e já registrado no diário
+  Quando "Marina" edita o alimento e informa 5 em "Rende (porções)"
+  Então a porção passa a ter 122,64 g e 173 kcal
+  E os registros do diário já feitos ficam como estavam
+
+Cenário: Número de porções inválido
+  Dado que "Marina" está cadastrando um alimento composto
+  Quando ela informa 0, 51 ou 2,5 em "Rende (porções)" e toca em "Salvar"
+  Então vê "Informe de 1 a 50 porções." no campo
+  E o alimento não é salvo
+
+Cenário: Só a parte da porção na lista de compras
+  Dado "Carne moída refogada", que rende 5 porções e leva 454 g de carne moída
+  Quando o cardápio aprovado usa 2 porções dela
+  Então a lista de compras conta dois quintos da carne moída
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Panela dividida em porções | ali | — | and, ios, web | and, ios, web |
+| C02 Registrar uma porção no diário | ali | — | — | and, ios, web |
+| C03 Uma porção quando nada é informado | ali | — | and, ios, web | — |
+| C04 Mudar as porções de um alimento que já existe | ali | — | — | and, ios, web |
+| C05 Número de porções inválido | ali | — | and, ios, web | and, ios, web |
+| C06 Só a parte da porção na lista de compras | ali | — | — | — |
+
+### RF-ALI-ALIMENTO-022 — Escolher o ingrediente do alimento composto pelo código de barras
+
+**Como** membro adulto, **quero** achar o ingrediente pelo código de barras da embalagem, **para** montar o alimento composto com o produto que tenho em mãos, sem digitar o nome dele.
+
+- Origem: pedido do responsável em 2026-12-26, com a tela do Android: "Tanto na receita quanto no criar alimento por ingredientes adicione a busca por código de barras para buscar o ingrediente". Completa o `RF-ALI-ALIMENTO-018`. Regras: `RN-ALI-ALIMENTO-024`, `RN-ALI-ALIMENTO-006`, `RN-ALI-ALIMENTO-008`. Tela: `Alimentos` (estados `escolherIngrediente`, `leitorIngrediente`, `digitarCodigoIngrediente`, `naoEncontradoIngrediente` e `ingrediente`).
+
+```gherkin
+Cenário: Produto encontrado pela câmera
+  Dado que "Marina" está montando o alimento composto "Café com leite" e tocou em "Adicionar ingrediente"
+  Quando toca em "Código de barras" e aponta a câmera para o código de "Leite integral"
+  Então o app abre a quantidade do ingrediente, com "Leite integral" escolhido
+  E, ao tocar em "Adicionar", ele entra nos ingredientes com a quantidade informada
+
+Cenário: Código digitado
+  Dado que "Marina" está em "Escolha o ingrediente"
+  Quando informa o número do código em "Digitar o código" e toca em "Buscar"
+  Então o resultado é o mesmo da leitura pela câmera
+
+Cenário: Código não encontrado
+  Dado que o código 7891000100103 não existe nos catálogos
+  Quando "Marina" o lê ou digita em "Escolha o ingrediente"
+  Então o app mostra "Não encontramos o código 7891000100103" e oferece "Cadastrar com este código" e "Buscar pelo nome"
+  E, depois de cadastrar o produto, ela volta à quantidade do ingrediente, com o produto novo escolhido
+  E o que já tinha preenchido continua lá
+
+Cenário: Desistir do código
+  Dado que "Marina" abriu o leitor ou "Digitar o código" a partir de "Escolha o ingrediente"
+  Quando toca em "Voltar" ou em "Buscar pelo nome"
+  Então volta a "Escolha o ingrediente"
+  E nada do que já tinha preenchido se perde
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Produto encontrado pela câmera | — | — | and, ios | — | câmera fora do E2E; o código digitado (C02) cobre a busca |
+| C02 Código digitado | — | web | and, ios, web | and, ios, web | no web só se digita o código (ADR-0048, DEC-741) |
+| C03 Código não encontrado | — | web | and, ios, web | and, ios, web | — |
+| C04 Desistir do código | — | and, ios, web | — | and, ios, web | — |

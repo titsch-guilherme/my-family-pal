@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.domain
 
+import com.myfamilypal.core.common.typedNumber
 import kotlin.math.floor
 import kotlin.math.roundToLong
 
@@ -64,6 +65,8 @@ data class FoodDetail(
     val menuMeals: List<Meal> = emptyList(),
     /** Only in a composite food (RF-ALI-ALIMENTO-018). */
     val composition: Composition? = null,
+    /** Only in a base item: the family already copied it (RF-ALI-ALIMENTO-004 C02). */
+    val inFamily: Boolean = false,
 ) {
     /** The groups of the screen that [menuMeals] touches (RN-ALI-ALIMENTO-021). */
     val menuGroups: Set<MenuMealGroup> get() = MenuMealGroup.of(menuMeals)
@@ -144,7 +147,7 @@ object FoodRules {
 
     /** "4,2" and "4.2" are both 4.2; blank is null; anything else is NaN. */
     fun parseDecimal(text: String): Double? {
-        val t = text.trim().replace(',', '.')
+        val t = typedNumber(text)
         if (t.isEmpty()) return null
         return if (Regex("""^\d+(\.\d+)?$""").matches(t)) t.toDouble() else Double.NaN
     }
@@ -158,9 +161,9 @@ object FoodRules {
 
 // ------------------------------------------------------------------------------------------- form rules
 
-enum class FieldError { Required, Name, Positive, MacrosOver100, Barcode, ServingName }
+enum class FieldError { Required, Name, Positive, MacrosOver100, Barcode, Servings, ServingName }
 
-enum class FormField { Name, Kcal, ProteinG, CarbsG, FatG, ServingAmount, Barcode, ServingName }
+enum class FormField { Name, Kcal, ProteinG, CarbsG, FatG, ServingAmount, Barcode, Servings, ServingName }
 
 /** How the values of a food are given; [Ingredients] makes a composite one (RF-ALI-ALIMENTO-018). */
 enum class FormBasis { Per100, PerServing, Ingredients }
@@ -178,6 +181,8 @@ data class FoodForm(
     val barcode: String = "",
     val servingAmount: String = "",
     val servingName: String = "",
+    /** "Rende (porções)" of a composite food (RF-ALI-ALIMENTO-021). */
+    val servings: String = "1",
     val ingredients: List<FoodIngredient> = emptyList(),
     val menuGroups: Set<MenuMealGroup> = emptySet(),
 ) {
@@ -187,7 +192,8 @@ data class FoodForm(
     companion object {
         /** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): per 100, or by its ingredients if it is a composite one. */
         fun from(food: FoodDetail): FoodForm {
-            fun text(n: Double) = (if (n == floor(n)) n.toLong().toString() else n.toString()).replace('.', ',')
+            // Two decimals, as the form is saved: three after the mark would be read back as thousands (DEC-2011).
+            fun text(n: Double) = FoodRules.round2(n).let { if (it == floor(it)) it.toLong().toString() else it.toString() }.replace('.', ',')
             return FoodForm(
                 name = food.name,
                 category = food.category.orEmpty(),
@@ -200,6 +206,7 @@ data class FoodForm(
                 barcode = food.barcode.orEmpty(),
                 basis = if (food.composition != null) FormBasis.Ingredients else FormBasis.Per100,
                 servingName = food.composition?.servingName.orEmpty(),
+                servings = (food.composition?.servings ?: 1).toString(),
                 ingredients = food.composition?.ingredients.orEmpty(),
             )
         }

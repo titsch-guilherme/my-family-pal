@@ -7,7 +7,7 @@ rf: RF-BKO-ACESSO-004
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 92570f60ab45c6b0
+base: 00d3e28ea7fa6788
 atualizado: 2026-12-25
 ---
 
@@ -29,7 +29,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Telas em `3-aprovado` | ✅ | Entrar, FichaUsuario |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-atender-suporte |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 14 publicados |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 15 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-22 |
 
 **Pronta.**
@@ -51,6 +51,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | `CMD-AdminResetOperatorFactors` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminResetOperatorFactors.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `QRY-AdminGetActionRequest` | consulta (`GET`); respeita a consistência eventual | [AdminGetActionRequest.v1.json](../../../../codigo/contratos/backoffice/admin/queries/AdminGetActionRequest.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminApproveActionRequest` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminApproveActionRequest.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminApproveActionRequest.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `CMD-AdminRemoveMyPasskey` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminRemoveMyPasskey.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminGrantMemberMcpAccess` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminGrantMemberMcpAccess.v1.json](../../../../codigo/contratos/family/admin/commands/AdminGrantMemberMcpAccess.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminSetAssistantMonthlyCap` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminSetAssistantMonthlyCap.v1.json](../../../../codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `CMD-AdminSetFamilyAssistantCapException` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminSetFamilyAssistantCapException.v1.json](../../../../codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
@@ -164,6 +165,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1468** (2026-12-24): **O PR dos clientes conectados entra com dois casos do `RF-BKO-ACESSO-003` adiados.** "Sair de todos os aparelhos" entrega o C04, e por isso o portão cobra o RF inteiro. No painel, ficam adiados C01 (conectar o MCP com a sessão já aberta), C02 (login de um script) e a captura `bko-entrar-autorizar-cliente`: a autori…
 - **DEC-1469** (2026-12-24): **A lista de ferramentas do MCP do backoffice usa os papéis que a API de gestão devolve em `AdminGetMyOperator`, e não os do token.** Em `dev`, o primeiro cliente real conectou e recebeu zero ferramentas: a lista era filtrada pelo `cognito:groups` do token, que não trouxe nenhum papel. A API já lê os papéis do pool…
 - **DEC-1489** (2026-12-24): **A medida da DEC-1204 vale também para as fichas do usuário e da família.** No roteiro de captura do módulo 05, `prototipo_ocultar` esconde das telas `FichaUsuario` e `FichaFamilia` só as partes do protótipo que nenhum PR entregou ainda: Lotes e Trilha no menu; os botões das ações no cabeçalho e nos membros, até o…
+- **DEC-1492** (2026-12-24): **O pedido do titular aparece na ficha enquanto o arquivo existe.** A ficha mostra o número, a data do pedido e o prazo por 7 dias depois da exportação; depois disso só a trilha guarda. `AdminGetUser.openPrivacyRequests` ganha o `exportId`, para o painel achar o arquivo de novo
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -171,7 +173,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-ACESSO-005` | **Reautenticação:** ações irreversíveis (remover membro, excluir conta, desativar operador, redefinir métodos de outro operador) e as que dão acesso ao backoffice (convidar operador e mudar papel) exigem passkey usada nos últimos 5 minutos. No MCP, a passkey é pedida no navegador e vale só para a ação aprovada (`RN-BKO-MCP-004`). Na API, a reautenticação abre no navegador. |
+| `RN-BKO-ACESSO-005` | **Reautenticação:** ações irreversíveis (remover membro, excluir conta, desativar operador, redefinir métodos de outro operador, remover uma passkey própria) e as que dão acesso ao backoffice (convidar operador e mudar papel) exigem passkey usada nos últimos 5 minutos. No MCP, a passkey é pedida no navegador e vale só para a ação aprovada (`RN-BKO-MCP-004`). Na API, a reautenticação abre no navegador. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/regras-de-negocio/README.md).
 
@@ -208,7 +210,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Excluir conta pede a passkey` | `5c7062b2c2018839` |
 | Cenário | `Pelo MCP` | `5b13ca30d6042554` |
 | Cenário | `Reautenticação recente` | `5d4aeb9a0044558a` |
-| RN | `RN-BKO-ACESSO-005` | `4e88c7447e8a33d3` |
+| RN | `RN-BKO-ACESSO-005` | `c9381bfb7e22ca0e` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminRemoveToolConfirmationOverride.v1.json` | `0902211a921ed77f` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminResumeAssistant.v1.json` | `c14ce522ccc6de6b` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json` | `8b785f786480afd8` |
@@ -218,6 +220,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` | `5f4ea2c53394dd74` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminApproveActionRequest.v1.json` | `dd22639c356b08d2` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
+| Contrato | `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` | `d53fa7e39152a224` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json` | `c00b9e47613141e3` |
 | Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetActionRequest.v1.json` | `85fcc6375a51ac4a` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminDeleteUserAccount.v1.json` | `e36db12c67100b10` |
@@ -261,3 +264,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `backoffice/FichaUsuario` (3391510e→14dd3083) |
 | 2026-12-25 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |
 | 2026-12-25 | base alterada | Componente `Chip` (novo); Contrato `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` (55d0eac6→93a24d43); Contrato `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` (1562e207→5f4ea2c5); Tela `backoffice/FichaUsuario` (14dd3083→b81ded37) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` (novo); RN `RN-BKO-ACESSO-005` (4e88c744→c9381bfb) |

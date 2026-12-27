@@ -103,6 +103,9 @@ public struct MfpTabBar: View {
                             .lineLimit(look.lineLimit)
                             .minimumScaleFactor(look.minimumScaleFactor)
                             .dynamicTypeSize(look.textSize)
+                            // "Alimentação" in bold is a little wider than its fifth of a 393 pt bar: as in the prototype,
+                            // the label overflows into the item's margin instead of ending in "…".
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                     .padding(.vertical, 4)
                     .padding(.horizontal, 2)

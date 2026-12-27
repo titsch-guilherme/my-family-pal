@@ -92,3 +92,6 @@ export const sessionOf = (request: FastifyRequest): Session => {
   if (!request.operatorSession) throw new UnauthorizedError();
   return request.operatorSession;
 };
+
+/** The token of the caller, already checked by the authorizer. */
+export const accessTokenOf = (request: FastifyRequest): string => (request.headers.authorization ?? '').replace(/^Bearer\s+/i, '');

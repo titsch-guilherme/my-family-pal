@@ -27,14 +27,14 @@ const storage = (): Storage | null => {
 };
 
 // Persona of the approved prototypes (05-design): synthetic data.
-const DEFAULT_USER: SessionUser = { subject: 'dev-user', name: 'Guilherme', email: 'guilherme@exemplo.com' };
+export const DEV_USER: SessionUser = { subject: 'dev-user', name: 'Guilherme', email: 'guilherme@exemplo.com' };
 
 export function createDevSessionProvider(options: DevSessionProviderOptions = {}): SessionProvider {
   const store = createInMemorySessionStore();
   const session: Session = {
     accessToken: options.accessToken ?? 'dev-access-token',
     expiresAt: Number.MAX_SAFE_INTEGER,
-    user: options.user ?? DEFAULT_USER,
+    user: options.user ?? DEV_USER,
   };
   return {
     getSnapshot: store.getSnapshot,

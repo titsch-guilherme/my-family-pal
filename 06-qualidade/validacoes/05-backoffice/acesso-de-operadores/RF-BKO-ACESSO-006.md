@@ -52,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Convidar operador | admin | mockado | `codigo/apps/web-admin-app/tests/operators.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Convidar operador | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Convidar operador | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/01-equipe-com-acesso.spec.mjs` | dev (Playwright) | E5 | passou |
 | C02 Mudar papel | admin | mockado | `codigo/apps/web-admin-app/tests/operators.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Mudar papel | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Mudar papel | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E3 | passou |
@@ -77,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `be4516f3c` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#502; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-25 | `4995aebfa` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#657; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E4 | 2026-12-25 | `768e2f010` | dev (Playwright, deploy de `20a7a4321`) | passou | PR do acesso perdido e das jornadas de saída; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E5 | 2026-12-25 | `de7838d86` | dev (Playwright, deploy de `20a7a4321`) | passou | PR da Trilha; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -99,4 +101,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova o seu lado com o pool em memória (linhas `bko`), e o painel prova os cinco casos com a API simulada. A jornada 01 prova C03 em dev, com o Cognito real: o painel que a pessoa desativada tinha aberto para, e o que ela fez continua na trilha. Falta a jornada do C01.
+O serviço prova o seu lado com o pool em memória (linhas `bko`), e o painel prova os cinco casos com a API simulada. A jornada 01 prova C03 em dev, com o Cognito real: o painel que a pessoa desativada tinha aberto para, e o que ela fez continua na trilha. Ela também prova C01 até o convite pendente na lista; a chegada do e-mail não, porque nada é enviado a operador de teste.

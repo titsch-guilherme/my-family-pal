@@ -35,6 +35,20 @@ import MFPFeatureAccountFakes
         #expect(vault.value == nil)
         #expect(await AppLaunch.route(cognito.provider(vault)) == .intro)
     }
+
+    @Test("[RF-IDF-AUTH-006] C01 uma falha passageira do /oauth2/token na renovação não é recusa: a sessão continua e o app não é avisado de um fim",
+          arguments: [(429, ""), (500, ""), (503, "<html></html>"), (200, "<html></html>")])
+    func passingFailureKeepsTheSession(status: Int, body: String) async {
+        let cognito = StubCognito(status: status, body: body)
+        let vault = Vault(Tokens(accessToken: jwt(#"{"sub":"s-1","mfp:uid":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1",
+                                 expiresAt: Date(timeIntervalSince1970: 1)))
+        let ended = Vault(nil)
+        let session = AppSession(inner: cognito.provider(vault)) { ended.save(vault.value ?? Tokens(accessToken: "", idToken: nil, refreshToken: nil, expiresAt: .now)) }
+        #expect(await session.accessToken() == nil)
+        #expect(vault.value?.refreshToken == "r-1")
+        #expect(await session.currentSession()?.userId == "u-1")
+        #expect(ended.value == nil)
+    }
 }
 
 private func jwt(_ claims: String) -> String {

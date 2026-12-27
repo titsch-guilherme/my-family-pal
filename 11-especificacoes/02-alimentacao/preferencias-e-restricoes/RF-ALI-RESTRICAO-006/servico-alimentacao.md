@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-006
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: a55df7d50b9e5b91
-atualizado: 2026-12-25
+base: 9a8f264573691278
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-RESTRICAO-006 · servico-alimentacao — Marcar alérgenos e dietas de um alimento da família
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -63,7 +63,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Marcar ao cadastrar | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts` |
+| C01 Marcar depois de cadastrar | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts` |
 | C02 Alimento do catálogo base | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-RESTRICAO-006] <título do cenário>`, para `grep -r RF-ALI-RESTRICAO-006 codigo/` achar todos.
@@ -80,9 +80,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-RESTRICAO-006` | `4ecf6a1cda66b396` |
+| RF | `RF-ALI-RESTRICAO-006` | `cac64fbc226c0762` |
 | Cenário | `Alimento do catálogo base` | `b5dd108bee4e2857` |
-| Cenário | `Marcar ao cadastrar` | `eaf850dd4d8dca9a` |
+| Cenário | `Marcar depois de cadastrar` | `724802bb5ecde258` |
 | RN | `RN-ALI-RESTRICAO-003` | `e32d3dc0a386967a` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodAllergens.v1.json` | `c7f06da8f081d202` |
@@ -104,3 +104,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3) |
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-25 | status em implementação → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Cenário `Marcar ao cadastrar` (removido); Cenário `Marcar depois de cadastrar` (novo); RF `RF-ALI-RESTRICAO-006` (4ecf6a1c→cac64fbc) |
+| 2026-12-26 | status a atualizar → implementada |  |

@@ -1,7 +1,8 @@
 appId: ${APP_ID}
 name: "tocar num campo de texto"
 ---
-# No Android o rótulo e o campo são dois elementos com o mesmo texto, e o campo é o segundo; no iPhone é um só.
+# No Android o rótulo e o campo são dois elementos com o mesmo texto, e o campo é o segundo. No iPhone depende da tela:
+# em algumas é um só; nas outras o toque no rótulo não abre o teclado, então a jornada toca no segundo, se houver.
 # env: CAMPO (em regex).
 - runFlow:
     when:
@@ -14,4 +15,19 @@ name: "tocar num campo de texto"
     when:
       platform: iOS
     commands:
-      - tapOn: ${CAMPO}
+      - runFlow:
+          when:
+            visible:
+              text: ${CAMPO}
+              index: 1
+          commands:
+            - tapOn:
+                text: ${CAMPO}
+                index: 1
+      - runFlow:
+          when:
+            notVisible:
+              text: ${CAMPO}
+              index: 1
+          commands:
+            - tapOn: ${CAMPO}

@@ -87,8 +87,12 @@ public protocol Navigator: Sendable {
     @MainActor func go(to route: Route)
     /// A rota existe nesta variante do app? Telas escondem atalhos para destinos que a variante não mostra (ADR-0051).
     @MainActor func allows(_ route: Route) -> Bool
+    /// The person now belongs to another family, on the same account: nothing on screen may stay from the previous one.
+    /// Returns when what the device kept of that family is erased.
+    @MainActor func familyChanged() async
 }
 
 extension Navigator {
     @MainActor public func allows(_ route: Route) -> Bool { true }
+    @MainActor public func familyChanged() async {}
 }

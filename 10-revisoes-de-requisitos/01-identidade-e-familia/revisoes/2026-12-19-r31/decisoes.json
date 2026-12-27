@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-19-r31",
+  "gerado_em": "2026-12-19T11:01:42",
+  "exportado_em": "2026-12-19T16:18:10Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-19 16:18 UTC (\"Ambos aprovados\"), depois das versões standalone das rodadas r29 do 03 e r31 do 01 enviadas às 16:03 UTC.",
+  "itens": {
+    "TELA:identidade-e-familia/Preferencias": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f2c2e9c74bdcf09c",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Preferencias",
+      "titulo": "20. Preferências"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "32cf1337bd497186",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    }
+  }
+}

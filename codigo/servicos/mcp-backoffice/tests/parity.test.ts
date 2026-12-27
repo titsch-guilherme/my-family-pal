@@ -9,7 +9,7 @@ import { toolsFrom } from '../src/domain/tool.ts';
 import { call, connect, contracts, fakeApi, samples, testApp, tools } from './helpers.ts';
 
 const operations = tools.flatMap((tool) => Object.values(tool.operations));
-const DASHBOARD_ONLY = ['backoffice/AdminApproveActionRequest', 'backoffice/AdminGetActionRequest'];
+const DASHBOARD_ONLY = ['backoffice/AdminApproveActionRequest', 'backoffice/AdminGetActionRequest', 'backoffice/AdminListMyPasskeys', 'backoffice/AdminRemoveMyPasskey'];
 const readContract = (path: string) => JSON.parse(readFileSync(new URL(`../../../contratos/${path}`, import.meta.url), 'utf8')) as AdminContract;
 
 describe('parity with the management API', () => {
@@ -18,7 +18,7 @@ describe('parity with the management API', () => {
     const inFolder = all.filter(({ tool }) => tool !== null).map(({ id }) => id);
     expect(inFolder.length).toBeGreaterThan(80);
     expect(operations.map(({ id }) => id).toSorted()).toEqual(inFolder.toSorted());
-    // An AI client may not approve its own request (RN-BKO-MCP-002): no other operation is left out.
+    // An AI client may not approve its own request nor touch the operator's passkeys (RN-BKO-MCP-002): no other is left out.
     expect(all.filter(({ tool }) => tool === null).map(({ id }) => id).toSorted()).toEqual(DASHBOARD_ONLY);
   });
 

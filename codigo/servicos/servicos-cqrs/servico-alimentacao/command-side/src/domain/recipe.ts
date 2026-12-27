@@ -93,8 +93,9 @@ const checkName = (name: string): string => {
   return trimmed;
 };
 
-const checkServings = (servings: number): number => {
-  if (!Number.isInteger(servings) || servings < 1 || servings > SERVINGS_MAX) fail('invalid-servings', `A recipe makes 1 to ${SERVINGS_MAX} servings.`);
+/** 1 to 50 servings, for a recipe and for a composite food (RN-ALI-RECEITA-002, RN-ALI-ALIMENTO-023). */
+export const checkServings = (servings: number): number => {
+  if (!Number.isInteger(servings) || servings < 1 || servings > SERVINGS_MAX) fail('invalid-servings', `The ingredients make 1 to ${SERVINGS_MAX} servings.`);
   return servings;
 };
 

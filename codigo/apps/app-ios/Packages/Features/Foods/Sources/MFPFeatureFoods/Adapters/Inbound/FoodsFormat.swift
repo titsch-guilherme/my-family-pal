@@ -15,6 +15,11 @@ enum Fmt {
         value.formatted(.number.precision(.fractionLength(0...digits)).rounded(rule: .toNearestOrAwayFromZero).locale(locale))
     }
 
+    /// A number the app writes in a field, without the thousands separator: the field reads "1.500" as one and a half.
+    static func typed(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...2)).rounded(rule: .toNearestOrAwayFromZero).grouping(.never).locale(locale))
+    }
+
     /// Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g").
     static func grams(_ value: Double) -> String { num(value, abs(value) < 1 && value != 0 ? 1 : 0) }
 
@@ -110,8 +115,15 @@ enum FoodUnits {
     /// The quantity of a measure as typed on the screen: in oz or fl oz for the plain measures in US, else as kept.
     static func typedQuantity(_ stored: Double, _ measureId: String?) -> Double { plainBase(measureId).map { shown(stored, $0) } ?? stored }
 
-    /// The quantity typed for a measure, as kept: back to g or mL for the plain measures.
-    static func storedQuantity(_ typed: Double, _ measureId: String?) -> Double { plainBase(measureId).map { stored(typed, $0) } ?? typed }
+    /// The most the service takes, as kept (`maximum` of `quantity` in the commands of `codigo/contratos/nutrition`).
+    static let maxQuantity = 10_000.0
+
+    /// The quantity typed for a measure, as kept: back to g or mL for the plain measures. Nil above the limit, which in oz
+    /// comes sooner.
+    static func storedQuantity(_ typed: Double, _ measureId: String?) -> Double? {
+        let kept = plainBase(measureId).map { stored(typed, $0) } ?? typed
+        return kept <= maxQuantity ? kept : nil
+    }
 
     /// The weight of a measure in a line, whole in g or mL, one decimal in oz or fl oz ("100 g", "3,5 oz").
     static func baseAmountText(_ value: Double, _ base: String) -> String { "\(Fmt.num(shown(value, base), us ? 1 : 0)) \(label(base))" }

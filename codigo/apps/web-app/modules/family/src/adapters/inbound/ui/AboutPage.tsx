@@ -146,7 +146,7 @@ const FAQ: Record<FaqTopicId, { readonly questions: () => readonly string[]; rea
   food: { questions: () => t.about.faqFoodQuestions, answers: () => t.about.faqFoodAnswers },
   health: { questions: () => t.about.faqHealthQuestions, answers: () => t.about.faqHealthAnswers },
   assistant: { questions: () => t.about.faqAssistantQuestions, answers: () => t.about.faqAssistantAnswers },
-  account: { questions: () => t.about.faqAccountQuestions, answers: () => t.about.faqAccountAnswers },
+  account: { questions: () => t.about.faqAccountQuestions, answers: () => t.about.faqAccountAnswersWithPassword },
 };
 const TOPIC_INDEX: Record<FaqTopicId, number> = { family: 0, food: 1, health: 2, assistant: 3, account: 4 };
 
@@ -206,6 +206,11 @@ export function AboutLicensesPage() {
               <p className="mfp-text-body-sm mfp-text-secondary" style={{ marginTop: 6 }}>
                 {bodies[s.id]}
               </p>
+              {'openCopy' in s ? (
+                <p className="mfp-text-body-sm mfp-text-secondary" style={{ marginTop: 6 }}>
+                  {t.about.offOpenCopyBody}
+                </p>
+              ) : null}
               <div className="mfp-about-links">
                 <a className="mfp-button mfp-button--text mfp-button--sm" href={s.source} target="_blank" rel="noopener" onClick={guard}>
                   {t.about.sourceLink}
@@ -213,6 +218,11 @@ export function AboutLicensesPage() {
                 <a className="mfp-button mfp-button--text mfp-button--sm" href={s.license} target="_blank" rel="noopener" onClick={guard}>
                   {t.about.licenseLink}
                 </a>
+                {'openCopy' in s ? (
+                  <a className="mfp-button mfp-button--text mfp-button--sm" href={s.openCopy} target="_blank" rel="noopener" onClick={guard}>
+                    {t.about.openDataLink}
+                  </a>
+                ) : null}
               </div>
             </section>
           ))}

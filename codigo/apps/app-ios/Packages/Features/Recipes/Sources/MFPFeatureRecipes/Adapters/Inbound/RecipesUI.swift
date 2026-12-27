@@ -359,7 +359,8 @@ struct AllergenBadges: View {
     var body: some View {
         let badges = allergenBadgeTexts(allergens, excluded: excluded, member: member)
         if lead != nil || !badges.isEmpty {
-            HStack(spacing: MfpSpace.s2) {
+            // Wraps onto new lines as the food detail's badges (DIV-2040, PR 779): several allergens do not squeeze side by side.
+            MfpCluster(spacing: MfpSpace.s2) {
                 if let lead { MfpBadge(lead, tone: .success) }
                 ForEach(badges, id: \.text) { MfpBadge($0.text, tone: .warning) }
             }

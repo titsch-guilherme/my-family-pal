@@ -99,7 +99,8 @@ class RfAliCardapio014Test : MenuScreenTest() {
     @Test
     fun `(RN-ALI-CARDAPIO-018) a quantidade digitada aceita vírgula e não tem limite além do que o serviço guarda`() {
         assertEquals(listOf(60.0, 1.65, 0.0, 10000.0), listOf(" 60 ", "1,65", "0", "10000").map(MenuRules::parseAmount))
-        for (text in listOf("", "abc", "-1", "10000,1", "1e3", "5f", "NaN", "1.250,5")) assertNull(MenuRules.parseAmount(text), text)
+        assertEquals(listOf(1250.0, 1250.5), listOf("1.250", "1.250,5").map(MenuRules::parseAmount)) // the point of the thousands (DEC-2011)
+        for (text in listOf("", "abc", "-1", "10000,1", "1e3", "5f", "NaN")) assertNull(MenuRules.parseAmount(text), text)
     }
 
     @Test

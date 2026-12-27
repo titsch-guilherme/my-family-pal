@@ -2,9 +2,10 @@
 // §2). Account-wide alarms replace the per-resource ones; a component adds an alarm only for what the account-wide
 // ones cannot see (a DLQ in prod, the API). Every alarm notifies the environment topic created by
 // `mfp-<env>-observability`; in dev it is e-mail only.
-import { Duration } from 'aws-cdk-lib';
+import { Duration, Stack } from 'aws-cdk-lib';
 import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import * as actions from 'aws-cdk-lib/aws-cloudwatch-actions';
+import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as sns from 'aws-cdk-lib/aws-sns';
 import type * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
@@ -111,3 +112,19 @@ export const apiLatencyAlarm = (scope: Construct, target: AlarmTarget, id: strin
     comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
   });
 };
+
+/**
+ * Lets the alarms of the topic's account publish to it. `enforceSSL` writes a topic policy, which replaces the default
+ * one: without this statement the alarm fires and no e-mail leaves, with no error in the stack.
+ */
+export function allowAlarmsToPublish(topic: sns.Topic): void {
+  topic.addToResourcePolicy(
+    new iam.PolicyStatement({
+      sid: 'AlarmsPublish',
+      principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
+      actions: ['sns:Publish'],
+      resources: [topic.topicArn],
+      conditions: { StringEquals: { 'aws:SourceAccount': Stack.of(topic).account } },
+    }),
+  );
+}

@@ -7,6 +7,7 @@ const REFUSAL: Readonly<Record<string, CatalogRefusalReason>> = {
   version_conflict: 'version-conflict',
   concurrent_update: 'version-conflict',
   role_not_allowed: 'role-not-allowed',
+  duplicate_barcode: 'duplicate-barcode',
   'macros-over-100': 'invalid-values',
 };
 

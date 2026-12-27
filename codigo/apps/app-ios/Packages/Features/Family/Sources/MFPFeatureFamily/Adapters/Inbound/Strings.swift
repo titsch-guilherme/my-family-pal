@@ -335,6 +335,8 @@ enum T {
     static var aboutUsdaName: String { pick("USDA FoodData Central", "USDA FoodData Central") }
     static var aboutSourceLink: String { pick("Ver a fonte", "View source") }
     static var aboutLicenseLink: String { pick("Ver a licença", "View license") }
+    static var aboutOffOpenCopyBody: String { pick("A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.", "The copy we use, with our adaptations, is open to download under the same license. It's a large file.") }
+    static var aboutOpenDataLink: String { pick("Baixar os dados", "Download the data") }
     static var aboutOffline: String { pick("Sem conexão. Esta página abre quando a internet voltar.", "No connection. This page opens when you're back online.") }
     static var aboutFaqTopicsItem1: String { pick("Família e convites", "Family and invites") }
     static var aboutFaqTopicsItem2: String { pick("Alimentação", "Food") }

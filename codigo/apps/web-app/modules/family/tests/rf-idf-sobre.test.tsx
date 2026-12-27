@@ -248,6 +248,21 @@ describe('RF-IDF-SOBRE-005 Atribuições de dados e conteúdo', () => {
     expect(click.defaultPrevented).toBe(true);
     expect(await screen.findByText('Sem conexão. Esta página abre quando a internet voltar.')).toBeTruthy();
   });
+
+  it('[RF-IDF-SOBRE-005] C06 Baixar a cópia aberta: only Open Food Facts, one public address; offline, the notice and nothing opens', async () => {
+    await renderFamily('/family/about/licenses');
+    const card = (await screen.findByText('Open Food Facts')).closest('.mfp-card') as HTMLElement;
+    expect(card.textContent).toContain('A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.');
+    const links = screen.getAllByRole('link', { name: 'Baixar os dados' });
+    expect(links).toEqual([within(card).getByRole('link', { name: 'Baixar os dados' })]);
+    expect(links[0]!.getAttribute('href')).toBe('https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts');
+    expect(links[0]!.getAttribute('target')).toBe('_blank');
+    setOnline(false);
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    links[0]!.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(await screen.findByText('Sem conexão. Esta página abre quando a internet voltar.')).toBeTruthy();
+  });
 });
 
 describe('RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades', () => {
