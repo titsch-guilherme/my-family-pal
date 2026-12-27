@@ -39,6 +39,9 @@ sealed interface HealthMessage {
     data class GoalCreated(val title: String) : HealthMessage
     data class Recorded(val metric: Metric, val remaining: Double?) : HealthMessage
     data object Saved : HealthMessage
+
+    /** The command failed: nothing was kept, and the person tries again (DIV-2178). */
+    data object NotSaved : HealthMessage
 }
 
 sealed interface HealthEffect {
@@ -113,6 +116,9 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
 
     protected val locale: Locale get() = Locale.getDefault()
 
+    /** A sheet over the screen shows [actionError] itself: the Snackbar of the screen would sit behind it. */
+    protected open val showsOwnError: Boolean get() = false
+
     protected fun emit(effect: HealthEffect) {
         effects.trySend(effect)
     }
@@ -144,6 +150,13 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             }
             onRefreshed()
         }
+    }
+
+    /** "Tentar de novo" on a screen that could not be read: it shows the loading meanwhile, not the error (DIV-2098). */
+    fun retry() {
+        if (_snapshot.value !is Load.Failed) return
+        _snapshot.value = Load.Loading
+        refresh()
     }
 
     protected open suspend fun read(): MfpResult<HealthSnapshot> = useCases.snapshot()
@@ -190,7 +203,11 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
                     onSuccess(result.value)
                     onRefreshed()
                 }
-                is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
+                // Never silent: the person has to know that nothing was kept (DIV-2178).
+                is MfpResult.Failure -> if (!onFailure(result.error)) {
+                    _actionError.value = result.error
+                    if (!showsOwnError) emit(HealthEffect.Snackbar(HealthMessage.NotSaved))
+                }
             }
             _busy.value = false
         }

@@ -109,11 +109,11 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
 
     suspend fun delete(exerciseId: String): MfpResult<Int> {
         val viewer = members.viewer().orFail { return it }
-        val current = exercises.get(exerciseId).orFail { return it }
+        val current = exercises.get(exerciseId).orFail { return it.orGone(0) }
         if (!canEdit(viewer, current)) return MfpResult.Failure(MfpError.Forbidden(BASE_READ_ONLY))
         // DeleteCustomExercise answers with the envelope only (DEC-050): the count comes from the query before.
         val using = exercises.workoutsUsing(exerciseId).orFail { return it }
-        exercises.deleteCustom(exerciseId).orFail { return it }
+        exercises.deleteCustom(exerciseId).orFail { return it.orGone(using) }
         return MfpResult.Success(using)
     }
 
@@ -127,10 +127,15 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
     companion object {
         const val FORBIDDEN = "HEALTH_FORBIDDEN"
         const val INVALID = "EXERCISE_INVALID"
+        /** The service refuses to delete the only exercise of a workout (RN-SAU-EXERCICIO-005). */
+        const val ONLY_EXERCISE_OF_WORKOUT = "exercise-is-only-exercise-of-workout"
         const val INVALID_VIDEO = "EXERCISE_VIDEO_INVALID"
         const val BASE_READ_ONLY = "EXERCISE_BASE_READ_ONLY"
     }
 }
+
+/** Deleting what the service no longer has is done: the answer of the attempt that deleted it may have been lost (DIV-2099). */
+internal fun <T> MfpResult.Failure.orGone(value: T): MfpResult<T> = if (error is MfpError.NotFound) MfpResult.Success(value) else this
 
 internal inline fun <T> MfpResult<T>.orFail(onFailure: (MfpResult.Failure) -> Nothing): T = when (this) {
     is MfpResult.Success -> value
