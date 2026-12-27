@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: esperar o teclado voltar depois de digitar
+---
+# No simulador do iPhone o teclado some enquanto o Maestro digita e volta em seguida por cima da tela (README, "Teclado do
+# simulador iOS"): sem esperar por ele, o toque no campo seguinte cai no teclado, e o número entra no campo anterior.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Delete"
+          timeout: 5000
+          optional: true
+      - waitForAnimationToEnd

@@ -68,10 +68,12 @@ onFlowComplete:
 - waitForAnimationToEnd
 - eraseText: 6
 - inputText: "45"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Tempo da série 2"
 - waitForAnimationToEnd
 - eraseText: 6
 - inputText: "45"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Tempo da série 3"
 - waitForAnimationToEnd
 - eraseText: 6
