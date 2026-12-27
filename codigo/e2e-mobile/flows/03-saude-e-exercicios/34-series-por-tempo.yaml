@@ -47,12 +47,24 @@ onFlowComplete:
 # Um exercício da família que conta para baixo (EXERCICIO-003 C05). "Cadeirinha na parede" já existe na biblioteca.
 - tapOn: "Buscar por nome"
 - inputText: "cadeirinha da varanda"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Criar exercício da família"
 - extendedWaitUntil:
     visible: "Como registrar"
     timeout: 10000
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo texto, e só o campo, que é o segundo, abre o menu.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Como registrar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Como registrar"
+          index: 1
 - tapOn: "Tempo com contagem regressiva"
 - assertVisible: "O tempo é a meta: conta para baixo e avisa no fim, como a prancha."
 - tapOn: "Salvar"
@@ -64,27 +76,39 @@ onFlowComplete:
 - tapOn: "cadeirinha da varanda"
 - eraseText: 30
 - inputText: "prancha"
-- hideKeyboard
-- tapOn: "Escolher Prancha"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Prancha"
 - tapOn: "prancha"
 - eraseText: 30
 - inputText: "prancha lateral"
-- hideKeyboard
-- tapOn: "Escolher Prancha lateral"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Prancha lateral"
 - tapOn: "prancha lateral"
 - eraseText: 30
 - inputText: "corrida"
-- hideKeyboard
-- tapOn: "Escolher Corrida"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Corrida"
 - tapOn: "corrida"
 - eraseText: 30
 - inputText: "cadeirinha da varanda"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
     when:
       visible: "Adicionar 3"
     commands:
-      - tapOn: "Escolher cadeirinha da varanda"
+      - runFlow:
+          file: ../../subflows/marcar-exercicio.yaml
+          env:
+            EXERCICIO: "cadeirinha da varanda"
 - tapOn: "Adicionar 4"
 - extendedWaitUntil:
     visible: ".*4 exercícios.*"
