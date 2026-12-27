@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-016
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-ALI-ALIMENTO-016 Cadastrar alimento com os valores de uma porção do rótulo
@@ -57,15 +57,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Valores por porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Valores por porção | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Valores por porção | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Valores por porção | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Valores por porção | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Cadastro numa página | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Cadastro numa página | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C02 Cadastro numa página | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Cadastro numa página | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Cadastro numa página | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Porção personalizada sem nome | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Porção personalizada sem nome | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Porção personalizada sem nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Porção personalizada sem nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 Porção personalizada sem nome | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `5c4c41780` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#748; 12 testes do serviço e do web, e a jornada do web contra dev |
 | E4 | 2026-12-27 | `a8fe7da31` | Local (JVM, Gradle) | passou | PR do Android do C03 (branch `claude/project-thread-hh46n3`); suíte unitária do app inteira (3.453 testes), na nuvem |
 | E5 | 2026-12-27 | `2eac6e441` | Local (swift test, macOS) | passou | PR do iPhone do RF-ALI-RECEITA-013; suítes Core (132), Foods (271) e Recipes (68), num Mac; a câmera é simulada nos testes |
+| E6 | 2026-12-27 | `485f4f6ca` | Local (swift test, macOS) | passou | suítes do iPhone na MMB: Core (159), Foods (271), Recipes (69), Menu (105) e 128 capturas, sem falha; a câmera é simulada nos testes; PR titsch-guilherme/my-family-pal#915; a jornada 02/01 passou contra dev no simulador, no mesmo SHA |
 
 ## 3. RNF verificados junto
 
