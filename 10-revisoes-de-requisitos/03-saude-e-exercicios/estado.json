@@ -991,17 +991,18 @@
       "id": "saude-e-exercicios/ExecucaoTreino",
       "titulo": "Execução guiada do treino",
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r38",
-      "data": "2026-12-26",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bf699a3a9f545954",
+      "hash": "25a2722492bbdc34",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
         "RF-SAU-EXECUCAO-004": "f619151abfc7ebd2",
-        "RF-SAU-EXECUCAO-005": "902334a24b6b22d3",
+        "RF-SAU-EXECUCAO-005": "c2710143176826b4",
         "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
@@ -1200,6 +1201,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bf699a3a9f545954"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "925dd14cf87a3bdd"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "25a2722492bbdc34",
+          "hash_anterior": "925dd14cf87a3bdd",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
         }
       ]
     },
@@ -1880,14 +1905,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8bbd6bd8957ef621"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a46b5161ca595d48"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "data": "2026-12-16",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8bbd6bd8957ef621"
+      "hash": "a46b5161ca595d48"
     },
     "RF:RF-SAU-EXECUCAO-009": {
       "tipo": "RF",
@@ -2023,14 +2056,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f4c2ae21efeb15eb"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "26a22465dff77ab9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r39",
-      "data": "2026-12-26",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f4c2ae21efeb15eb"
+      "hash": "26a22465dff77ab9"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -2372,14 +2413,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0113a7f7dfb832d0"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e86d58f3641cdbdd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r10",
-      "data": "2026-12-12",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0113a7f7dfb832d0"
+      "hash": "e86d58f3641cdbdd"
     },
     "RF:RF-SAU-OBJETIVO-003": {
       "tipo": "RF",
@@ -2414,14 +2463,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "500c5e86e69e2ae5"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a9707cc7c7e18656"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "500c5e86e69e2ae5"
+      "hash": "a9707cc7c7e18656"
     },
     "RF:RF-SAU-OBJETIVO-005": {
       "tipo": "RF",
@@ -2485,14 +2542,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9f5f041b707d6dd0"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3deda94b15355108"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9f5f041b707d6dd0"
+      "hash": "3deda94b15355108"
     },
     "CAP:objetivos": {
       "tipo": "CAP",
@@ -2530,14 +2595,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0d9e8e14df3c9069"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "725a6d51e29940d6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r10",
-      "data": "2026-12-12",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0d9e8e14df3c9069"
+      "hash": "725a6d51e29940d6"
     },
     "RF:RF-SAU-PROGRESSO-001": {
       "tipo": "RF",
@@ -2614,14 +2687,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "11437d11734b117d"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "855e035f6055e8d7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "11437d11734b117d"
+      "hash": "855e035f6055e8d7"
     },
     "RF:RF-SAU-PROGRESSO-005": {
       "tipo": "RF",
@@ -2664,14 +2745,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "66e641056a0f013e"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bdbd9b07b87ecce4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r14",
-      "data": "2026-12-13",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "66e641056a0f013e"
+      "hash": "bdbd9b07b87ecce4"
     },
     "CAP:progresso": {
       "tipo": "CAP",
@@ -2725,14 +2814,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "466e93a34df85e62"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cfbc654b10f3ccea"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "466e93a34df85e62"
+      "hash": "cfbc654b10f3ccea"
     },
     "RF:RF-SAU-TREINO-001": {
       "tipo": "RF",
@@ -3123,11 +3220,11 @@
       "id": "CAP-SAU-TREINO",
       "titulo": "treinos",
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r35",
-      "data": "2026-12-24",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b5b7f98fec8e7f4f",
+      "hash": "01294408206d4cd6",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -3184,6 +3281,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b5b7f98fec8e7f4f"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "01294408206d4cd6"
         }
       ]
     },
@@ -3881,23 +3986,47 @@
           "hash": "d41b5bf0cb2d1786",
           "hash_anterior": "ef6feba960dd9924",
           "feedback": "correção mecânica (DEC-054: vale o componente SessionBar aprovado na r31 (cartão acima da ActionDock)); DIV-539"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1ac5c3504aff267a"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "20b03e47f0d6a97d",
+          "hash_anterior": "1ac5c3504aff267a",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d41b5bf0cb2d1786",
+      "hash": "20b03e47f0d6a97d",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
-        "RF-SAU-OBJETIVO-002": "0113a7f7dfb832d0",
-        "RF-SAU-OBJETIVO-004": "500c5e86e69e2ae5",
+        "RF-SAU-OBJETIVO-002": "e86d58f3641cdbdd",
+        "RF-SAU-OBJETIVO-004": "a9707cc7c7e18656",
         "RF-SAU-OBJETIVO-005": "9a5aa5e62f94625c",
         "RF-SAU-OBJETIVO-006": "0a700181987496be",
-        "RF-SAU-OBJETIVO-007": "9f5f041b707d6dd0",
+        "RF-SAU-OBJETIVO-007": "3deda94b15355108",
         "RF-SAU-PROGRESSO-009": "201ec02cd24b5ee3"
       }
     },
@@ -3961,23 +4090,48 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9f43ec4e93a66890"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ba7f26300ab9146e"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "9c383552f704c384",
+          "hash_anterior": "ba7f26300ab9146e",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9f43ec4e93a66890",
+      "hash": "9c383552f704c384",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-OBJETIVO-003": "edf83a745f0e8abd",
-        "RF-SAU-OBJETIVO-007": "9f5f041b707d6dd0",
+        "RF-SAU-OBJETIVO-007": "3deda94b15355108",
         "RF-SAU-PROGRESSO-001": "bd7a6b98574b86cb",
         "RF-SAU-PROGRESSO-002": "5c0f5510ab916e35",
         "RF-SAU-PROGRESSO-003": "d337c88370ef1ff8",
-        "RF-SAU-PROGRESSO-004": "11437d11734b117d",
+        "RF-SAU-PROGRESSO-004": "855e035f6055e8d7",
         "RF-SAU-PROGRESSO-005": "30ffdea98eb6e0c3",
-        "RF-SAU-PROGRESSO-006": "66e641056a0f013e",
+        "RF-SAU-PROGRESSO-006": "bdbd9b07b87ecce4",
         "RF-SAU-PROGRESSO-009": "201ec02cd24b5ee3"
       }
     },
@@ -5014,14 +5168,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a2cfe329b8d419f1"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d504275eb8324d2a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "data": "2026-12-16",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a2cfe329b8d419f1"
+      "hash": "d504275eb8324d2a"
     },
     "CT:RF-SAU-EXECUCAO-009": {
       "tipo": "CT",
@@ -5183,14 +5345,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "76321c771b53f1b8"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "073ba6039106c892"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r35",
-      "data": "2026-12-24",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "76321c771b53f1b8"
+      "hash": "073ba6039106c892"
     },
     "CT:RF-SAU-EXERCICIO-004": {
       "tipo": "CT",
@@ -5296,14 +5466,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f132d36e359714c5"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e54743dbf50a09cd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f132d36e359714c5"
+      "hash": "e54743dbf50a09cd"
     },
     "CT:RF-SAU-OBJETIVO-003": {
       "tipo": "CT",
@@ -5527,14 +5705,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3a080341ab9b53fe"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9756b313037c07d4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3a080341ab9b53fe"
+      "hash": "9756b313037c07d4"
     },
     "CT:RF-SAU-PROGRESSO-007": {
       "tipo": "CT",
@@ -6931,14 +7117,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ba1389487a6ae662"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "95b460efe385f2c8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r36",
-      "data": "2026-12-24",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ba1389487a6ae662"
+      "hash": "95b460efe385f2c8"
     },
     "CT:RF-SAU-EXECUCAO-017": {
       "tipo": "CT",
@@ -6995,6 +7189,191 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "70eb9c4b1d3c133c"
+    },
+    "PQ:SAU-P-38": {
+      "tipo": "PQ",
+      "id": "SAU-P-38",
+      "titulo": "Quem já tem um objetivo ativo de uma medida cria outro da mesma medida. O valor inicial do novo conta para o que já existia? Hoje fica só no novo, e os dois podem mostrar valores atuais diferentes (PQ-2290)",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "17136c15ec88cca3"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "e449070b31d46ccb",
+          "hash_anterior": "17136c15ec88cca3",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e449070b31d46ccb"
+    },
+    "PQ:SAU-P-39": {
+      "tipo": "PQ",
+      "id": "SAU-P-39",
+      "titulo": "Se alguém edita o treino durante a sessão, o resumo ainda oferece \"Atualizar o treino\"? Hoje oferece, e aceitar pode trazer de volta um exercício que a outra pessoa tirou (PQ-1533)",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "50e4b8e01a997a8e"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "022be0ae2050954d",
+          "hash_anterior": "50e4b8e01a997a8e",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "022be0ae2050954d"
+    },
+    "PQ:SAU-P-40": {
+      "tipo": "PQ",
+      "id": "SAU-P-40",
+      "titulo": "Quem é o autor de um treino ou plano copiado: quem copiou ou quem montou o original? (PQ-2291)",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "368fea03ec6c336b"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "6c5ffb6761848129",
+          "hash_anterior": "368fea03ec6c336b",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6c5ffb6761848129"
+    },
+    "PQ:SAU-P-41": {
+      "tipo": "PQ",
+      "id": "SAU-P-41",
+      "titulo": "Na conta de um dependente, Objetivos e Progresso mostram a escolha \"De quem são os dados\" só com ele. A fileira continua? (DIV-2185)",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5e0dad19ccbe9ea9"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "607ea214d4e870c6",
+          "hash_anterior": "5e0dad19ccbe9ea9",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "607ea214d4e870c6"
+    },
+    "PQ:SAU-P-42": {
+      "tipo": "PQ",
+      "id": "SAU-P-42",
+      "titulo": "O que o app diz ao editar um objetivo e ao excluir um registro? No iPhone aparece \"Salvar\" e \"Registro salvo.\" (DIV-2187)",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f50cfb92c74909a7"
+        },
+        {
+          "rodada": "2026-12-27-r41",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)",
+          "divergencias": [
+            "DIV-2107",
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "7021facefdde73c0",
+          "hash_anterior": "f50cfb92c74909a7",
+          "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r41",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7021facefdde73c0"
     }
   },
   "rodadas": [
@@ -7454,7 +7833,15 @@
       "rodada": "2026-12-27-r41",
       "gerada_em": "2026-12-27T12:31:44",
       "itens": 219,
-      "registrada_em": null
+      "registrada_em": "2026-12-27T12:34:20",
+      "revisor": "Guilherme",
+      "aprovados": 23,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-27T12:34:20",
+        "confirmado_por": "Guilherme, cartão da thread 'Fechar a Saúde no Android', 2026-12-27 12:33 UTC (Aprovar tudo)"
+      }
     }
   ],
   "auditorias": [
