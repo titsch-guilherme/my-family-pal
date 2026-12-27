@@ -14,7 +14,7 @@ public struct SetTarget: Sendable, Equatable, Hashable, Codable {
 
 /// Exercício do treino: aponta para a biblioteca e guarda séries, descanso e o grupo de superset.
 public struct WorkoutItem: Sendable, Equatable, Identifiable, Hashable {
-    public let id: String
+    public internal(set) var id: String
     public var exercise: Exercise
     public var sets: [SetTarget]
     public var restSeconds: Int
@@ -111,6 +111,33 @@ public enum WorkoutRules {
             } else { out.append(.single(items[i])); i += 1 }
         }
         return out
+    }
+
+    /// The service does not name the items of a workout, and what is read has their place as the id: after a change of order
+    /// the same id would be another exercise, under a sheet that is open. The items of `read` keep the ids of the same
+    /// exercises in `shown` (DIV-2293), and their supersets keep theirs, which the service numbers by place too (DIV-2332).
+    public static func keepingIds(_ read: [WorkoutItem], of shown: [WorkoutItem]) -> [WorkoutItem] {
+        var left = shown
+        let known = read.map { item in left.firstIndex { $0.exercise.id == item.exercise.id }.map { left.remove(at: $0).id } }
+        var taken = Set(known.compactMap { $0 })
+        var groups: [String: String] = [:]
+        for (item, id) in zip(read, known) {
+            guard let group = item.supersetId, groups[group] == nil, let id,
+                  let old = shown.first(where: { $0.id == id })?.supersetId, !groups.values.contains(old) else { continue }
+            groups[group] = old
+        }
+        for group in read.compactMap(\.supersetId) where groups[group] == nil {
+            var fresh = group
+            while groups.values.contains(fresh) { fresh += "+" }
+            groups[group] = fresh
+        }
+        return zip(read, known).map { item, id in
+            var out = item
+            out.supersetId = item.supersetId.flatMap { groups[$0] }
+            if let id { out.id = id; return out }
+            while !taken.insert(out.id).inserted { out.id += "+" }
+            return out
+        }
     }
 
     /// Descanso de um superset: a soma dos descansos do grupo (RN-SAU-TREINO-013).
