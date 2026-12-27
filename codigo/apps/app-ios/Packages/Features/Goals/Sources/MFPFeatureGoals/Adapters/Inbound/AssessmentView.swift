@@ -9,6 +9,7 @@ public struct AssessmentView: View {
     let onViewMeasures: () -> Void
     @State var confirming = false
     @State var deleting = false
+    @State private var snackbar = MfpSnackbarCenter()
 
     /// Medidas de circunferências mostradas antes de "Mais N medidas" (as do protótipo aprovado).
     static let circumferenceFirst = 12
@@ -44,16 +45,21 @@ public struct AssessmentView: View {
 
     public var body: some View {
         HealthPage(title: title, overline: overline, onBack: back, sectionNav: AnyView(EmptyView()), data: nil, select: { _ in },
-                   form: true) {
-            switch model.step {
-            case .chooseProtocol: protocolStep
-            case .values: valuesStep
-            case .profile: profileStep
-            case .result: resultStep
+                   form: true, snackbar: snackbar) {
+            if data == nil {
+                GoalsNotRead(model: model)
+            } else {
+                switch model.step {
+                case .chooseProtocol: protocolStep
+                case .values: valuesStep
+                case .profile: profileStep
+                case .result: resultStep
+                }
             }
         } dock: {
-            dock
+            if data != nil { dock }
         }
+        .goalsNotice(model.session, on: snackbar)
         .task { if model.state == .loading { await model.refresh() } }
         .mfpDialog(isPresented: $confirming) { confirmDialog }
         .mfpDialog(isPresented: $deleting) { deleteDialog }
@@ -278,7 +284,7 @@ public struct AssessmentView: View {
         return MfpDialog(T.assessmentConfirmTitle(GFmt.day(model.date)), actions: [
             MfpDialogAction(T.assessmentReview) { confirming = false },
             MfpDialogAction(T.commonSave, variant: .primary, busy: model.busy) {
-                Task { if await model.save() { confirming = false } }
+                Task { _ = await model.save(); confirming = false }
             },
         ], onDismiss: { confirming = false }) {
             MfpDialogBody(estimates ? T.assessmentConfirmBody(name, valuesSummary) : T.assessmentConfirmBodyNoEstimate(name, valuesSummary))
@@ -292,7 +298,7 @@ public struct AssessmentView: View {
         let list = est ? T.assessmentDeleteItemsSkinfold(skin) : T.assessmentDeleteItemsMeasures(entries.count)
         return MfpDialog(T.assessmentDeleteTitle(model.saved.map { GFmt.day($0.date) } ?? ""), actions: [
             MfpDialogAction(T.commonCancel) { deleting = false },
-            MfpDialogAction(T.commonDelete, variant: .danger, busy: model.busy) { Task { if await model.deleteSaved() { deleting = false; onBack() } } },
+            MfpDialogAction(T.commonDelete, variant: .danger, busy: model.busy) { Task { let done = await model.deleteSaved(); deleting = false; if done { onBack() } } },
         ], onDismiss: { deleting = false }) {
             MfpDialogBody(T.assessmentDeleteBody(entries.count, list))
         }
