@@ -717,11 +717,11 @@
     "TEXTO:exercises.videoOutside": "4cea31f54e408aa2",
     "TEXTO:exercises.videoTitle": "5398b7ffb6c7083c",
     "TEXTO:exercises.watchVideo": "fde4b8196c51a72d",
-    "TEXTO:summary.bringToWorkout": "d06aa86b85b9aad6",
-    "TEXTO:summary.saveNewAction": "b6c86e88b9afd034",
-    "TEXTO:summary.updateAction": "b831a2126af27d08",
-    "TEXTO:summary.workoutChanged": "effd1b69573c6551",
-    "TEXTO:summary.workoutUpdated": "67db2e905586b321",
+    "TEXTO:summary.bringToWorkout": "d3afa5f4911939dd",
+    "TEXTO:summary.saveNewAction": "a5432b2324aa45af",
+    "TEXTO:summary.updateAction": "6c1747640cfb7fff",
+    "TEXTO:summary.workoutChanged": "11e8308f7dfeec5b",
+    "TEXTO:summary.workoutUpdated": "e21eca8b033c29fc",
     "TEXTO:exercises.logTypeCountdown": "824792b6a814466a",
     "TEXTO:exercises.logTypeCountdownHint": "2ad2a1295025443a",
     "TEXTO:exercises.logTypeDistance": "069000fea0033c9a",
@@ -9200,6 +9200,51 @@
       "para": "5ff1fa0ab129f182"
     },
     {
+      "item": "TEXTO:summary.bringToWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-1536",
+      "em": "2026-12-26T22:00:46",
+      "sha": "0d69e1f7cf",
+      "de": "d06aa86b85b9aad6",
+      "para": "d3afa5f4911939dd"
+    },
+    {
+      "item": "TEXTO:summary.saveNewAction",
+      "classe": "mecanica",
+      "ref": "DIV-1536",
+      "em": "2026-12-26T22:00:47",
+      "sha": "0d69e1f7cf",
+      "de": "b6c86e88b9afd034",
+      "para": "a5432b2324aa45af"
+    },
+    {
+      "item": "TEXTO:summary.updateAction",
+      "classe": "mecanica",
+      "ref": "DIV-1536",
+      "em": "2026-12-26T22:00:49",
+      "sha": "0d69e1f7cf",
+      "de": "b831a2126af27d08",
+      "para": "6c1747640cfb7fff"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1536",
+      "em": "2026-12-26T22:00:50",
+      "sha": "0d69e1f7cf",
+      "de": "effd1b69573c6551",
+      "para": "11e8308f7dfeec5b"
+    },
+    {
+      "item": "TEXTO:summary.workoutUpdated",
+      "classe": "mecanica",
+      "ref": "DIV-1536",
+      "em": "2026-12-26T22:00:51",
+      "sha": "0d69e1f7cf",
+      "de": "67db2e905586b321",
+      "para": "e21eca8b033c29fc"
+    },
+    {
       "item": "TEXTO:workouts.sessionBarLabel",
       "classe": "mecanica",
       "ref": "DIV-2104",
@@ -9272,15 +9317,6 @@
       "para": "c85208ee031e4e5e"
     },
     {
-      "item": "TEXTO:workouts.saveFailed",
-      "classe": "mecanica",
-      "ref": "DIV-2180",
-      "em": "2026-12-27T01:34:57",
-      "sha": "17557e7707",
-      "de": "411361a4d6013ce6",
-      "para": "da07d358a6832290"
-    },
-    {
       "item": "TEXTO:common.retry",
       "classe": "mecanica",
       "ref": "DIV-2163",
@@ -9297,6 +9333,15 @@
       "sha": "bf0d4cbd03",
       "de": "cc3d8e0a5a2e2b52",
       "para": "2d3181208cde3a98"
+    },
+    {
+      "item": "TEXTO:workouts.saveFailed",
+      "classe": "mecanica",
+      "ref": "DIV-2180",
+      "em": "2026-12-27T01:34:57",
+      "sha": "17557e7707",
+      "de": "411361a4d6013ce6",
+      "para": "da07d358a6832290"
     }
   ]
 }
