@@ -48,7 +48,7 @@ private let mine = TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, rest
         let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await training.refresh()
         let before = Set(training.data?.workouts.map(\.id) ?? [])
-        let model = LibraryModel(purpose: .newWorkout, useCases: w.uc, flow: WorkoutsFlow(memberId: member))
+        let model = LibraryModel(purpose: .newWorkout(NewWorkoutDraft(name: "Treino A")), useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await model.refresh()
         for id in picked { model.toggle(id) }
         guard await model.createWorkout(in: training) else {

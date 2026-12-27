@@ -57,6 +57,7 @@
     <string name="nutrition_yesterday">Ontem</string>
     <string name="nutrition_tomorrow">Amanhã</string>
 
+    <string name="add_food_barcode">Código de barras</string>
     <string name="add_food_new_recipe">Nova receita</string>
     <string name="add_food_nothing_found">Nada encontrado para “%1$s”</string>
     <string name="add_food_nothing_found_body">Cadastre o alimento ou crie a receita para a família usar sempre.</string>
@@ -146,6 +147,8 @@
     <string name="menu_range_two_months">%1$s de %2$s a %3$s de %4$s</string>
     <string name="menu_range_short_same_month">%1$s a %2$s %3$s</string>
     <string name="menu_range_short_two_months">%1$s %2$s a %3$s %4$s</string>
+
+    <string name="shopping_title">Lista de compras</string>
 
     <string name="recipes_in_menu_edit_note">Esta receita está no cardápio de %1$s. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.</string>
     <string name="recipes_from_app">Do app</string>

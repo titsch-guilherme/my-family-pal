@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -76,6 +78,7 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
     private val ui get() = (_state.value as? Load.Ready)?.value
 
     fun load(workoutId: String) {
+        _state.leaveFailure()
         viewModelScope.launch {
             _state.value = when (val r = workouts.workout(workoutId)) {
                 // Back from the library ("Adicionar exercício"), the name being typed stays.
@@ -110,16 +113,27 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
             edit { it.copy(busy = true) }
             when (workouts.update(s.workout.id, s.name, s.exercises)) {
                 is MfpResult.Success -> effects.send(HealthEffect.Back)
-                is MfpResult.Failure -> edit { it.copy(busy = false) }
+                is MfpResult.Failure -> {
+                    edit { it.copy(busy = false) }
+                    effects.send(HealthEffect.NotSaved)
+                }
             }
         }
     }
 
+    /** The deletion was sent, and it was not refused: another touch must neither send it again nor go back twice. */
+    private var deleteSent = false
+
     /** "Excluir": the workout leaves the plan; its sessions stay (RF-SAU-TREINO-005). */
     fun delete() {
         val s = ui ?: return
+        if (deleteSent) return
+        deleteSent = true
         viewModelScope.launch {
-            if (workouts.delete(s.workout.id) is MfpResult.Success) effects.send(HealthEffect.Back)
+            val deleted = workouts.delete(s.workout.id) is MfpResult.Success
+            deleteSent = deleted
+            edit { it.copy(deleting = false) }
+            effects.send(if (deleted) HealthEffect.Back else HealthEffect.NotSaved)
         }
     }
 }
@@ -127,20 +141,22 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
 @Composable
 fun WorkoutEditRoute(route: MfpRoute.WorkoutEdit, viewModel: WorkoutEditViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
+    val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
     LaunchedEffect(route) { viewModel.load(route.workoutId) }
     val ui = (state as? Load.Ready)?.value
     HealthFrame(
         title = stringResource(R.string.workouts_edit_title),
         overline = ui?.workout?.name,
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::addExercise) },
         scrim = ui?.menuFor != null,
         dock = if (ui != null) ({
             MfpActionDock { MfpButton(stringResource(R.string.common_save), viewModel::save, large = true, enabled = ui.valid, busy = ui.busy) }
         }) else null,
     ) {
-        if (ui != null) EditBody(ui, viewModel)
+        LoadBody(state, { viewModel.load(route.workoutId) }) { EditBody(it, viewModel) }
     }
     if (ui != null) {
         ui.menuFor?.let { id -> ui.exercises.firstOrNull { it.id == id } }?.let { e ->

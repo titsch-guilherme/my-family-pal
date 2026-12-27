@@ -25,6 +25,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCard
@@ -86,9 +88,12 @@ private fun ProgressContent(vm: ProgressViewModel) {
     when (val s = snapshot) {
         is Load.Ready -> ProgressScreen(vm, s.value, snackbar)
         is Load.Failed -> HealthFrame(stringResource(R.string.goals_title), snackbar, onBack = LocalMfpNavigator.current::back) {
-            MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+            LoadFailed(vm::retry)
         }
-        Load.Loading -> HealthFrame("", snackbar) {}
+        // First load with nothing stored: the skeleton after 300 ms (RN-APP-DADOS-007).
+        Load.Loading -> HealthFrame("", snackbar, onBack = LocalMfpNavigator.current::back) {
+            MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
+        }
     }
 }
 
@@ -382,8 +387,8 @@ private fun entryMeta(e: ProgressEntry, s: HealthSnapshot, goal: Goal?, count: I
     val loc = locale()
     val parts = mutableListOf(if (today) stringResource(R.string.progress_today, shortDate(e.date, loc)) else shortDate(e.date, loc))
     if (e.authorId != e.memberId) {
-        parts += if (e.authorId == s.viewerId) stringResource(R.string.progress_recorded_by_you)
-        else stringResource(R.string.progress_recorded_by, s.member(e.authorId)?.name ?: "")
+        if (e.authorId == s.viewerId) parts += stringResource(R.string.progress_recorded_by_you)
+        else s.authorName(e.authorId)?.let { parts += stringResource(R.string.progress_recorded_by, it) }
     }
     if (e.source == EntrySource.EstimatedFromSkinfolds) parts += stringResource(R.string.progress_estimated_from_skinfolds)
     e.note?.let { parts += stringResource(R.string.health_note_ref, it) }
@@ -401,6 +406,13 @@ private fun entryErrors(vm: ProgressViewModel, form: EntryForm): Pair<String?, S
     return value to date
 }
 
+/** The last command of the sheet failed (DIV-2178). */
+@Composable
+private fun ActionError(vm: ProgressViewModel) {
+    val error by vm.actionError.collectAsStateWithLifecycle()
+    if (error != null) MfpBanner(stringResource(R.string.common_network), tone = MfpTone.Danger)
+}
+
 @Composable
 private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metric: Metric, goal: Goal?, busy: Boolean, today: java.time.LocalDate) {
     val (valueError, dateError) = entryErrors(vm, sheet.form)
@@ -409,6 +421,7 @@ private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metr
         HealthDock(stringResource(R.string.progress_save_entry), vm::saveRecord, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
     }) {
         SheetForm {
+        ActionError(vm)
         MfpField(
             label = name.withoutUnitSuffix(),
             value = sheet.form.value,
@@ -464,12 +477,13 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
         }
     }) {
         SheetForm {
+        ActionError(vm)
         if (initial) {
             Text(stringResource(R.string.progress_start_entry_body, goal!!.title), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
         } else {
-            val author = if (entry.authorId == s.viewerId) stringResource(R.string.health_you_lower) else s.member(entry.authorId)?.name ?: ""
+            val author = if (entry.authorId == s.viewerId) stringResource(R.string.health_you_lower) else s.authorName(entry.authorId)
             val time = DateTimeFormatter.ofPattern("H:mm", loc).format(entry.createdAt.atZone(ZoneId.systemDefault()))
-            Text(stringResource(R.string.progress_entry_meta, author, shortDate(entry.date, loc), time), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
+            if (author != null) Text(stringResource(R.string.progress_entry_meta, author, shortDate(entry.date, loc), time), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
         }
         MfpField(
             label = name,
@@ -528,7 +542,8 @@ fun MeasurementsRoute(memberId: String?, viewModel: MeasurementsViewModel = hilt
     if (s == null) {
         HealthFrame(stringResource(R.string.nav_measurements), snackbar, overline = stringResource(R.string.nav_health)) {
             SectionTabs(HealthSection.Measures, null, null)
-            if (snapshot is Load.Failed) MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+            if (snapshot is Load.Failed) LoadFailed(viewModel::retry)
+            else MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
         }
         return
     }

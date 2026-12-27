@@ -212,6 +212,7 @@ function RecordSheet(props: {
   const [date, setDate] = useState(props.initial?.date ?? props.today);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const snackbar = useSnackbar();
   const [touched, setTouched] = useState(!!props.initial);
   useUnitsChange((changed) => {
     if (!changed(props.unit)) return;
@@ -237,6 +238,9 @@ function RecordSheet(props: {
           setBusy(true);
           try {
             await props.onSave(parsed, date, note.trim());
+          } catch {
+            // The sheet stays open with what was typed (DIV-2085).
+            snackbar({ text: t.workouts.saveFailed, tone: 'error' });
           } finally {
             setBusy(false);
           }
@@ -281,6 +285,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
     if (changed(entry.unit)) setValue(inputNumber(entry.value, entry.unit));
   });
   const [busy, setBusy] = useState(false);
+  const snackbar = useSnackbar();
   const start = !!entry.isGoalInitial && !!series.goal;
   const typed = parseDecimal(value);
   const parsed = typed === null ? null : toStored(typed, entry.unit);
@@ -298,6 +303,9 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
           setBusy(true);
           try {
             await props.onSave(entry, parsed, date, start ? null : note.trim() || null);
+          } catch {
+            // The sheet stays open with what was typed (DIV-2085).
+            snackbar({ text: t.workouts.saveFailed, tone: 'error' });
           } finally {
             setBusy(false);
           }
@@ -347,6 +355,8 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
   const updateEntry = useCommand(uc.updateProgressEntry);
   const removeEntry = useCommand(uc.deleteProgressEntry);
   const updateGoal = useUpdateGoal();
+  /** The confirmation closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const removeGoal = useDeleteGoal();
   const seeded = useRef(false);
   const fix = canFixEntries(household);
@@ -386,7 +396,11 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
   const setStatus = async (next: GoalStatus) => {
     setOverlay(null);
     if (!goal) return;
-    await updateGoal.mutateAsync([goal.goalId, { status: next }]);
+    try {
+      await updateGoal.mutateAsync([goal.goalId, { status: next }]);
+    } catch {
+      return notSaved();
+    }
     navigate(`${routes.goals.root()}?${new URLSearchParams({ ...(member.memberId !== household.viewerMemberId ? { member: member.memberId } : {}), ...(next === 'active' ? {} : { status: next }) }).toString()}`);
   };
 
@@ -463,7 +477,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
               onClick={async () => {
                 if (overlay?.kind !== 'delete') return;
                 setOverlay(null);
-                await removeEntry.mutateAsync([overlay.entry.entryId]);
+                await removeEntry.mutateAsync([overlay.entry.entryId]).catch(notSaved);
               }}
             >
               {t.common.delete}
@@ -497,7 +511,11 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
         onArchive={() => void setStatus('archived')}
         onDelete={async (g) => {
           setOverlay(null);
-          await removeGoal.mutateAsync([g.goalId]);
+          try {
+            await removeGoal.mutateAsync([g.goalId]);
+          } catch {
+            return notSaved();
+          }
           navigate(props.back);
         }}
       />

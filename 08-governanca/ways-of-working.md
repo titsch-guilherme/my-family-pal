@@ -1,7 +1,7 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696, DEC-2250, DEC-2251, DEC-2252]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696, DEC-2020, DEC-2021, DEC-2250, DEC-2251, DEC-2252]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-26
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
@@ -49,7 +49,7 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 |---|---|---|---|
 | 1. Requisito e protótipo | Módulo | `/auditar-requisito` e rodada de `/revisar-requisito` | Responsável |
 | 2. Começar o código | Módulo | `auditoria_dev.py pre-voo` e `pronto`, com o pacote carimbado (regras 19 e 20) | O comando |
-| 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`) | O comando |
+| 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`). Do Maestro, ele cobra só as jornadas do que o PR muda (`DEC-2020`) | O comando |
 | 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, na nuvem, com o log dentro do PR (`DEC-600`, `DEC-792`). Entra na vez da fila da área dele, com a `main` trazida uma vez (`DEC-2250`) | Thread de revisão, sem pedir ok ao responsável (`DEC-601`, `DEC-791`); a ordem é do coordenador |
 | 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada contra dev (Maestro no Mac; Playwright onde a thread roda, desde que o ambiente tenha a `MFP_E2E_TEST_KEY`). **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
 | 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Exige a jornada de cada caso E2E rodada e passando contra dev (`DEC-663`) | O comando |
@@ -72,6 +72,7 @@ Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-
    git diff --stat <sha-da-rodada> HEAD -- codigo/apps/app-ios codigo/e2e-mobile ':(exclude,glob)codigo/apps/app-ios/**/*Tests/**'
    ```
    Com diferença, a jornada roda de novo, salvo se o PR só acrescenta ramos fora das jornadas. O portão de código só olha `codigo/e2e-mobile`, então portão verde não dispensa esta conferência.
+7. **Jornadas do Maestro (`DEC-2020`, `DEC-2021`).** No PR, só as que o `jornadas_do_pr.py` lista pelo diff; a conferência do item 6 vale para cada uma delas. A suíte inteira roda na `main` só quando o responsável a dispara, ao fechar cada módulo (`codigo/e2e-mobile/scripts/rodada-completa.sh`); nenhuma thread a agenda nem a começa sozinha. Depois dela, o coordenador lê o resumo e dá cada falha a uma thread: a do PR que mexeu no fluxo desde a última rodada que passou ou, sem um PR claro, a de E2E. A dona conserta ou reverte antes de seguir com trabalho novo.
 
 **Exceção de portão** é só do responsável, vale para um PR e vira `DEC` (`DEC-523`, `DEC-612`). A thread primeiro resolve a dívida dos RFs que toca (`DEC-662`). Se não conseguir, o PR espera e ela manda a lista do que falta.
 

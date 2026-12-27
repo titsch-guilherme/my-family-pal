@@ -26,17 +26,40 @@ public struct TrainingOverview: Sendable, Equatable {
     public let plan: WorkoutPlan?
     public let days: [PlanDay]
     public let workouts: [Workout]
-    /// Treinos fora do plano ("Outros treinos").
+    /// "Treinos livres": the workouts outside the active plan (all of them without a plan), the last done first.
     public let others: [Workout]
     public let next: PlanDay?
     public let ongoing: WorkoutSession?
     public var isEmpty: Bool { workouts.isEmpty && plan == nil }
+    /// "montado por …": the team or another member. Nil when the member built it, or when the author left the family and
+    /// only the id is known.
+    public var planAuthor: String? {
+        guard let by = plan?.createdBy, by != member.id else { return nil }
+        return by == WorkoutPlan.teamAuthor ? by : members.first { $0.id == by }?.name
+    }
     /// Os treinos fora do plano como dias soltos, numerados depois dos dias do plano (DEC-192).
     public var looseDays: [PlanDay] {
         others.enumerated().map { i, w in PlanDay(position: days.count + i, workout: w, isNext: false, isSuggestedRest: false, isLast: false, loose: true) }
     }
     /// O dia do plano ou o treino solto na posição.
     public func day(at position: Int) -> PlanDay? { days.first { $0.position == position } ?? looseDays.first { $0.position == position } }
+
+    /// The days of a plan by structure, with the next one and the suggested rests (RN-SAU-TREINO-010).
+    static func cycleDays(_ plan: WorkoutPlan, workouts: [Workout]) -> [PlanDay] {
+        let n = PlanRules.next(plan.cycle, lastDone: plan.lastDonePosition)
+        return plan.cycle.enumerated().map { i, slot in
+            PlanDay(position: i, workout: slot.workoutId.flatMap { id in workouts.first { $0.id == id } }, isNext: n?.position == i,
+                    isSuggestedRest: n?.suggestedRests.contains(i) ?? false, isLast: i == plan.cycle.count - 1)
+        }
+    }
+
+    /// The same overview with the days of the cycle in the order of `plan`: what the person just did, before the reading side
+    /// of the service has it.
+    func reordered(_ plan: WorkoutPlan) -> TrainingOverview {
+        let days = Self.cycleDays(plan, workouts: workouts)
+        return TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days, workouts: workouts, others: others,
+                                next: days.first(where: \.isNext), ongoing: ongoing)
+    }
 
     /// A mesma visão com o treino trocado onde ele aparece (lista, dias do plano, soltos e próximo). Serve para mostrar o
     /// que a pessoa acabou de salvar enquanto o lado de leitura do serviço ainda devolve a versão anterior (DIV-219).
@@ -69,6 +92,8 @@ public struct WorkoutsUseCases: Sendable {
     public let ids: any IDGenerator
     private let currentUser: @Sendable () async -> String?
     private let closed = ClosedSessions()
+    /// A session on this device started, changed or ended.
+    public let sessionChanges = SessionChanges()
     /// `currentUser`: the signed-in user; the upload queue is kept per user, so another account on the device never sends it.
     public init(gateway: any WorkoutsGateway, store: any SessionStore, alerts: any RestAlerts, clock: any MFPClock, ids: any IDGenerator,
                 currentUser: @escaping @Sendable () async -> String? = { nil }) {
@@ -97,11 +122,12 @@ public struct WorkoutsUseCases: Sendable {
 
     /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
     public func createCustomExercise(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
-                                     logType: LogType?, createdBy: String) async throws -> Exercise {
+                                     logType: LogType?, stopwatch: Bool? = nil, createdBy: String) async throws -> Exercise {
         let errors = ExerciseRules.validate(name: name, logType: logType, primary: primary, secondary: secondary)
         guard errors.isEmpty, let logType else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
         let e = Exercise(id: ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
-                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy)
+                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy,
+                         stopwatch: stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
@@ -109,7 +135,8 @@ public struct WorkoutsUseCases: Sendable {
     public func duplicateAsFamily(_ base: Exercise, language: AppLanguage, createdBy: String) async throws -> Exercise {
         var e = base
         e = Exercise(id: ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
-                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy)
+                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy,
+                     stopwatch: e.stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
@@ -141,10 +168,9 @@ public struct WorkoutsUseCases: Sendable {
 
     /// `calendar`: fuso do membro, para o dia da semana do plano semanal.
     public func overview(memberId: String?, calendar: Calendar = .current) async throws -> TrainingOverview {
-        async let viewerTask = gateway.viewer()
-        async let membersTask = gateway.members()
-        let viewer = try await viewerTask
-        let members = WorkoutAccess.visibleMembers(try await membersTask, viewer: viewer)
+        // In this order: the members are those of the family just read.
+        let viewer = try await gateway.viewer()
+        let members = WorkoutAccess.visibleMembers(try await gateway.members(), viewer: viewer)
         let id = memberId ?? viewer.memberId
         guard let member = members.first(where: { $0.id == id }) else { throw WorkoutsError(.forbidden) }
         async let workoutsTask = gateway.workouts(memberId: id)
@@ -154,14 +180,8 @@ public struct WorkoutsUseCases: Sendable {
         var days: [PlanDay] = []
         var next: PlanDay?
         if let plan, plan.isCycle {
-            let n = PlanRules.next(plan.cycle, lastDone: plan.lastDonePosition)
-            for (i, slot) in plan.cycle.enumerated() {
-                let w = slot.workoutId.flatMap { wid in workouts.first { $0.id == wid } }
-                let day = PlanDay(position: i, workout: w, isNext: n?.position == i, isSuggestedRest: n?.suggestedRests.contains(i) ?? false,
-                                  isLast: i == plan.cycle.count - 1)
-                if day.isNext { next = day }
-                days.append(day)
-            }
+            days = TrainingOverview.cycleDays(plan, workouts: workouts)
+            next = days.first(where: \.isNext)
         }
         if let plan, case .weekly(let slots) = plan.model {
             // Semanal: segunda a domingo; o próximo é o primeiro dia com treino a partir de agora.
@@ -181,7 +201,7 @@ public struct WorkoutsUseCases: Sendable {
         let inPlan = Set((plan?.cycle.compactMap(\.workoutId) ?? []) + (plan.map(PlanRules.weeklyWorkoutIds) ?? []))
         let ongoing = await store.load(memberId: id)
         return TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days, workouts: workouts,
-                                others: workouts.filter { !inPlan.contains($0.id) }, next: next,
+                                others: FreeWorkout.recentFirst(workouts.filter { !inPlan.contains($0.id) }) { $0.lastSessionAt }, next: next,
                                 ongoing: ongoing?.state == .inProgress ? ongoing : nil)
     }
 
@@ -194,14 +214,25 @@ public struct WorkoutsUseCases: Sendable {
         }
     }
 
-    /// Cria um treino (RF-SAU-TREINO-003): recusa sem exercício; dependente com conta só para o próprio perfil.
-    public func createWorkout(name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil) async throws -> Workout {
+    /// Cria um treino (RF-SAU-TREINO-003): recusa sem exercício; dependente com conta só para o próprio perfil. It goes to
+    /// its `placement` of the active plan; with `newPlan` (a name) it is the first workout of a new plan: a cycle of one day,
+    /// or the week with that day (RF-SAU-TREINO-010).
+    public func createWorkout(name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil,
+                              placement: PlanPlacement? = nil, newPlan: String? = nil) async throws -> Workout {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         let errors = WorkoutRules.validate(name: name, items: items)
         guard errors.isEmpty else { throw WorkoutsError(.validation, "\(errors[0])") }
         var w = Workout(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
                         items: items, createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
-        w.id = try await gateway.saveWorkout(w)
+        w.id = try await gateway.createWorkout(w, placement: newPlan == nil ? placement : nil)
+        if let newPlan {
+            let model: PlanModel = if case .weekday(let day)? = placement { .weekly(PlanRules.weekly([day: w.id])) } else { .cycle([.workout(w.id)]) }
+            do { try await createPlan(name: newPlan, model: model, member: member, viewer: viewer) } catch {
+                // Trying again makes the workout again: the one without its plan does not stay behind.
+                try? await gateway.deleteWorkout(id: w.id)
+                throw error
+            }
+        }
         return w
     }
 
@@ -220,8 +251,43 @@ public struct WorkoutsUseCases: Sendable {
 
     public func savePlan(_ p: WorkoutPlan, member: HealthMember, viewer: Viewer) async throws {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        if p.isCycle, !PlanRules.validate(name: p.name, cycle: p.cycle).isEmpty { throw WorkoutsError(.validation) }
+        try Self.check(p)
         try await gateway.savePlan(p)
+    }
+
+    /// A plan has a name and at least one workout (RN-SAU-TREINO-005, -010).
+    private static func check(_ p: WorkoutPlan) throws {
+        let ok = p.isCycle ? PlanRules.validate(name: p.name, cycle: p.cycle).isEmpty : NewWorkouts.validName(p.name) && !PlanRules.weeklyWorkoutIds(p).isEmpty
+        guard ok else { throw WorkoutsError(.validation) }
+    }
+
+    /// "Criar plano de treino" (RF-SAU-TREINO-006, -010): it becomes the active one.
+    @discardableResult
+    public func createPlan(name: String, model: PlanModel, member: HealthMember, viewer: Viewer) async throws -> String {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        let p = WorkoutPlan(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), model: model,
+                            createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
+        try Self.check(p)
+        return try await gateway.createPlan(p)
+    }
+
+    /// One more day at the end of the cycle: "Usar um treino que já existe" or "Adicionar folga".
+    public func append(_ slot: CycleSlot, to plan: WorkoutPlan, member: HealthMember, viewer: Viewer) async throws {
+        var p = plan
+        p.model = .cycle(plan.cycle + [slot])
+        try await savePlan(p, member: member, viewer: viewer)
+    }
+
+    // MARK: Fora do plano e planos guardados (RF-SAU-TREINO-017, -018)
+
+    /// Refusals of the service that the screens answer (`codigo/contratos/health`).
+    public static let planNeedsAWorkout = "plan-needs-a-workout"
+    public static let placeRefused: Set<String> = ["plan-placement-invalid", "plan-cycle-full"]
+
+    public func removeFromPlan(_ plan: WorkoutPlan, position: Int, member: HealthMember, viewer: Viewer) async throws {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        guard PlanRules.removingDay(position, from: plan) != nil else { throw WorkoutsError(.validation, Self.planNeedsAWorkout) }
+        try await gateway.removeFromPlan(plan, position: position)
     }
 
     /// "Copiar para…" (RF-SAU-TREINO-016): só para destinos permitidos.
@@ -275,6 +341,16 @@ public struct WorkoutsUseCases: Sendable {
                                    freeName: freeName, history: [:])
         s.member = .init(name: member.name, dependent: member.isDependent)
         await store.save(s)
+        sessionChanges.send()
+        return s
+    }
+
+    /// O treino antes de começar (RF-SAU-EXECUCAO-001 C05): as séries e os alvos, sem guardar nada no aparelho.
+    public func preview(_ workout: Workout, member: HealthMember, viewer: Viewer, exercise: Int) -> WorkoutSession {
+        var s = SessionRules.start(id: "preview-\(workout.id)", workout: workout, memberId: member.id, recordedBy: viewer.memberId, at: now,
+                                   freeName: "", history: [:])
+        s.member = .init(name: member.name, dependent: member.isDependent)
+        SessionRules.go(&s, to: exercise)
         return s
     }
 
@@ -282,6 +358,7 @@ public struct WorkoutsUseCases: Sendable {
     public func persist(_ s: WorkoutSession, language: AppLanguage) async {
         guard await !closed.contains(s.id) else { return }
         await store.save(s)
+        sessionChanges.send()
         await alerts.sessionChanged(s, language: language)
     }
 
@@ -328,6 +405,7 @@ public struct WorkoutsUseCases: Sendable {
     private func ended(_ s: WorkoutSession) async {
         await closed.add(s.id)
         await store.clear(memberId: s.memberId)
+        sessionChanges.send()
         await alerts.sessionEnded()
     }
 

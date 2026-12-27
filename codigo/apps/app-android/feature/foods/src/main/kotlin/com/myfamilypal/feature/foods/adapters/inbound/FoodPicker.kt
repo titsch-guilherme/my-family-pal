@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodSummary
@@ -70,12 +71,19 @@ class FoodPicker(private val useCases: FoodsUseCases, private val scope: Corouti
         }
     }
 
-    fun choose(foodId: String) {
+    /** [justCreated]: the read may not have the food yet, so "not found" is asked again for about 8 s. */
+    fun choose(foodId: String, justCreated: Boolean = false) {
         val s = _state.value ?: return
         val context = context ?: return
         _state.value = s.copy(foodId = foodId, food = Load.Loading)
         scope.launch {
-            val food = useCases.food(context, foodId).load { it }
+            var read = useCases.food(context, foodId)
+            for (wait in if (justCreated) CREATED_DELAYS_MS else emptyList()) {
+                if ((read as? MfpResult.Failure)?.error?.code != "food-not-found") break
+                delay(wait)
+                read = useCases.food(context, foodId)
+            }
+            val food = read.load { it }
             val now = _state.value
             if (now?.foodId == foodId) _state.value = now.copy(food = food)
         }
@@ -95,5 +103,9 @@ class FoodPicker(private val useCases: FoodsUseCases, private val scope: Corouti
     private fun <T, R> MfpResult<T>.load(map: (T) -> R): Load<R> = when (this) {
         is MfpResult.Success -> Load.Ready(map(value))
         is MfpResult.Failure -> Load.Failed(error)
+    }
+
+    private companion object {
+        val CREATED_DELAYS_MS = listOf(1_000L, 1_000L, 2_000L, 4_000L)
     }
 }
