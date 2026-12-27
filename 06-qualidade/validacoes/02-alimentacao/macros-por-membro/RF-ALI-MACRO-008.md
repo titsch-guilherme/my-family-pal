@@ -63,7 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
-| E4 | 2026-12-27 | `SHAFIX` | Local (JVM, Gradle) | passou | PR do conserto da DEC-2420; suíte Android do 02 |
+| E4 | 2026-12-27 | `7a033a2c4` | Local (JVM, Gradle) | passou | PR do conserto da DEC-2420; suíte Android do 02: 3831 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 
