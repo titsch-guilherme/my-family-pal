@@ -1,0 +1,105 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-010] 09 excluir a conta com a senha atual"
+tags:
+  - 01-identidade-e-familia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 09 — Excluir a conta de quem entra com senha (módulo 01, Android). Caixa preta contra dev (ADR-0066): o último
+# login tem mesmo mais que os cinco minutos que o servidor aceita (RN-IDF-AUTH-010), e a jornada espera por isso, como
+# quem está com o app aberto há um tempo. Nada é simulado. É a mesma jornada 06 do web.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-AUTH-010 · C05 Conta com senha
+# No caminho ela também vê o C06 (senha atual errada), que a matriz não pede das jornadas.
+# Só Android: no iPhone, "Excluir conta" ainda não pede a senha (DIV-2194).
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+
+# O servidor recusa a exclusão quando o último login passou de 5 minutos: a espera leva 5 min 15 s, com o perfil aberto.
+- extendedWaitUntil:
+    visible: "texto que nunca aparece, só para esperar"
+    timeout: 315000
+    optional: true
+
+# A confirmação reforçada leva ao pedido da senha atual. Conta que só tem senha não vê o Google.
+- tapOn: "Excluir conta"
+- extendedWaitUntil:
+    visible: "Excluir sua conta e a família\\?"
+    timeout: 10000
+- tapOn: "Excluir conta e família"
+- extendedWaitUntil:
+    visible: "Confirme que é você"
+    timeout: 30000
+- assertVisible: "Para excluir a conta, digite a sua senha atual."
+- assertVisible: "Esqueci minha senha"
+- assertNotVisible: "Confirmar com o Google"
+- takeScreenshot: ${PLAT}-e2e-01-09-pede-a-senha
+
+# Senha errada: o aviso aparece e a conta continua.
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Senha atual"
+      TEXTO: "senha-errada-de-proposito-1!"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Excluir conta e família"
+- extendedWaitUntil:
+    visible: "Senha atual incorreta."
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-01-09-senha-errada
+
+# Senha certa: a conta é excluída na hora, sem repetir os passos, e a pessoa volta à entrada.
+# O toque no meio do campo põe o cursor no meio da senha errada, e apagar só tira o que vem antes dele: o toque no fim da
+# linha, antes do botão "Mostrar senha", põe o cursor no fim.
+- tapOn:
+    text: "Senha atual"
+    index: 1
+    point: "80%,50%"
+- eraseText: 80
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Senha atual"
+      TEXTO: ${output.conta.senha}
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Excluir conta e família"
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 60000
+- takeScreenshot: ${PLAT}-e2e-01-09-conta-excluida
+
+# A conta não existe mais: a mesma senha não entra.
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "E-mail ou senha incorretos."
+    timeout: 30000

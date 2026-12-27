@@ -60,6 +60,8 @@ export const servingUnit = (servings: number) => (new Intl.PluralRules(uiLocale(
 
 /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
 function measureText(quantity: number, measureName: string): string {
+  // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+  if (measureName === 'serving') return `${num(quantity)} ${servingUnit(quantity)}`;
   const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
   const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
   const known = measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
