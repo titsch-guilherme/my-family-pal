@@ -32853,9 +32853,9 @@
       "tema": "claro",
       "descricao": "Ações do exercício: trocar, superset, mover, remover",
       "roteiro": "treinos-plano-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "09665e56a0",
-      "capturado_em": "2026-12-26T06:42:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17344)",
+      "sha": "0699688cdb",
+      "capturado_em": "2026-12-27T11:20:40",
       "origem": "playwright"
     },
     {
@@ -32978,9 +32978,9 @@
       "tema": "claro",
       "descricao": "Arrastar um exercício para mudar a ordem",
       "roteiro": "treinos-plano-arrastar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "09665e56a0",
-      "capturado_em": "2026-12-26T06:42:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17344)",
+      "sha": "0699688cdb",
+      "capturado_em": "2026-12-27T11:20:33",
       "origem": "playwright"
     },
     {
@@ -33020,9 +33020,9 @@
       "tema": "claro",
       "descricao": "Arrastar um exercício para mudar a ordem",
       "roteiro": "treinos-plano-arrastar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "09665e56a0",
-      "capturado_em": "2026-12-26T06:42:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17344)",
+      "sha": "0699688cdb",
+      "capturado_em": "2026-12-27T11:20:36",
       "origem": "playwright"
     },
     {
@@ -33702,9 +33702,9 @@
       "tema": "claro",
       "descricao": "Exercício removido, com Desfazer",
       "roteiro": "treinos-plano-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "09665e56a0",
-      "capturado_em": "2026-12-26T06:42:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17344)",
+      "sha": "0699688cdb",
+      "capturado_em": "2026-12-27T11:20:43",
       "origem": "playwright"
     },
     {
