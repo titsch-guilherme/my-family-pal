@@ -282,6 +282,8 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
                     !entering || shown !== before -> shown
                     // The workout that was open was deleted in its own screen: back to the overview.
                     shown?.day?.id.let { id -> id != null && r.value.workouts.none { it.id == id } } -> null
+                    // The plan was archived or changed for another one: its open day is not a day of the new one.
+                    shown?.workoutId == null && shown?.overview?.plan?.id != r.value.plan?.id -> null
                     else -> shown?.copy(overlay = null)
                 }
                 val names = v ?: previous?.vocabulary ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())
