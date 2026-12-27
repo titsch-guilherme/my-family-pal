@@ -6,7 +6,7 @@
     "TELA:DadosEConexao": "025b2951c1eb445e",
     "TELA:NavegacaoPrincipal": "0c1053d92ff36da2",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
-    "TEXTO:common.back": "9e6fd4d0027fdbd6",
+    "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.retry": "f8736b6b99eaf29c",
@@ -79,7 +79,7 @@
     "TEXTO:password.forgotTitle": "57b2ab95f67609ed",
     "TEXTO:password.haveAccount": "cf08338d7a0a09eb",
     "TEXTO:password.hidePassword": "c49ec7191871e7e9",
-    "TEXTO:password.inviteAccept": "5f5bbe6ce51a303c",
+    "TEXTO:password.inviteAccept": "dd835322e5662f53",
     "TEXTO:password.inviteSignIn": "dedfb4f2a74183d2",
     "TEXTO:password.lengthMissing": "5d5405b841d0f8c4",
     "TEXTO:password.lengthOk": "a239398ceaff6a2c",
@@ -740,6 +740,24 @@
       "sha": "c0e9171a0c",
       "de": "5ab68657e3c8c832",
       "para": "f8736b6b99eaf29c"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-2241",
+      "em": "2026-12-27T14:38:06",
+      "sha": "1ff3e53795",
+      "de": "9e6fd4d0027fdbd6",
+      "para": "a9a1333d41f442b2"
+    },
+    {
+      "item": "TEXTO:password.inviteAccept",
+      "classe": "mecanica",
+      "ref": "DIV-2241",
+      "em": "2026-12-27T14:38:09",
+      "sha": "1ff3e53795",
+      "de": "5f5bbe6ce51a303c",
+      "para": "dd835322e5662f53"
     }
   ]
 }

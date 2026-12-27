@@ -226,6 +226,17 @@ class InvitesTest {
     }
 
     @Test
+    fun `(RF-IDF-SENHA-003) C07 de volta do login com e-mail e senha, o convite é aceito sem segundo toque`() = runTest(main.dispatcher) {
+        val w = World("u-pedro")
+        val vm = InviteViewModel(w.useCases, w.session, testConfig)
+        val effects = effectsOf(vm)
+        vm.load(PEDRO_TOKEN, accepts = true)
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+        assertEquals("f-1", w.state.users.getValue("u-pedro").familyId)
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-011) C01 pessoa nova aceita os termos ao aceitar o convite`() = runTest(main.dispatcher) {
         val w = World("u-nova")
         val vm = invite(w, PEDRO_TOKEN)

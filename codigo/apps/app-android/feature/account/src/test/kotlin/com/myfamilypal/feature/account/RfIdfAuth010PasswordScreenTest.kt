@@ -13,10 +13,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SignInOutcome
-import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -42,8 +42,11 @@ import kotlin.test.assertNull
 class RfIdfAuth010PasswordScreenTest {
     @get:Rule val compose = createComposeRule()
 
-    private object NoNavigation : MfpNavigator {
-        override fun navigate(route: MfpRoute) = Unit
+    private val opened = mutableListOf<MfpRoute>()
+    private val navigation = object : MfpNavigator {
+        override fun navigate(route: MfpRoute) {
+            opened += route
+        }
         override fun back() = Unit
     }
 
@@ -54,16 +57,15 @@ class RfIdfAuth010PasswordScreenTest {
     /** Opens the profile and goes through the reinforced confirmation, more than 5 minutes after the sign-in. */
     private fun askToDelete(hasPassword: Boolean = true, hasGoogle: Boolean = false): FakeSessionProvider {
         val session = FakeSessionProvider(Session("u-1", null, null, email = "marina@example.test", hasPassword = hasPassword, hasGoogle = hasGoogle))
-        val passwords = object : TestSignIn {
+        val passwords = object : PasswordLogin {
             override val available = MutableStateFlow(true)
-            override suspend fun signIn(email: String, password: String) = SignInOutcome.Failed
-            override suspend fun confirm(password: String): PasswordConfirmation {
+            override suspend fun confirmPassword(password: String): PasswordConfirmation {
                 if (answer == PasswordConfirmation.Confirmed) gateway.recentSignIn = true
                 return answer
             }
         }
         val vm = ProfileViewModel(AccountUseCases(gateway), session, reauthentication = Reauthentication(session, passwords))
-        compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides NoNavigation) { MfpTheme { ProfileRoute(vm) } } }
+        compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigation) { MfpTheme { ProfileRoute(vm) } } }
         compose.onNodeWithText("Excluir conta").performScrollTo().performClick()
         inDialog("Excluir minha conta").performClick()
         compose.onNodeWithText("Confirme que é você").assertExists()
@@ -102,6 +104,16 @@ class RfIdfAuth010PasswordScreenTest {
         inDialog("Excluir minha conta").assertIsEnabled()
         assertEquals(noFamily, gateway.context)
         assertEquals(0, session.signOuts)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C05 Esqueci minha senha opens its screen and asks for the password again later`() {
+        askToDelete()
+        compose.onNodeWithText("Esqueci minha senha").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf<MfpRoute>(MfpRoute.PasswordForgot), opened)
+        compose.onNodeWithText("Confirme que é você").assertDoesNotExist()
+        assertEquals(noFamily, gateway.context)
     }
 
     @Test

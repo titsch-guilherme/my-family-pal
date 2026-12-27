@@ -155,6 +155,30 @@ class MfpNavStateTest {
     }
 
     @Test
+    fun `(RF-IDF-SENHA-003) C07 from the invite to the entry screen, and back to the same invite once signed in`() {
+        val signIn = MfpRoute.InviteSignIn("tok", "Guilherme")
+        val nav = MfpNavState(MfpRoute.Invite("tok"))
+        nav.navigate(signIn)
+        assertTrue(nav.inEntryFlow)
+        assertTrue(nav.back())
+        assertEquals(MfpRoute.Invite("tok"), nav.top)
+
+        nav.navigate(signIn)
+        nav.navigate(MfpRoute.PasswordForgot)
+        nav.reset(MfpRoute.Intro)
+        assertEquals(listOf(MfpRoute.Invite("tok"), signIn), nav.backStack)
+
+        nav.navigate(MfpRoute.PasswordCreateAccount)
+        nav.reset(MfpRoute.AccountStart)
+        assertEquals(listOf<Any>(MfpRoute.Invite("tok", accepts = true)), nav.backStack)
+        // The next sign-in is an ordinary one.
+        nav.reset(MfpRoute.Intro)
+        assertEquals(MfpRoute.Intro, nav.top)
+        nav.reset(MfpRoute.AccountStart)
+        assertEquals(MfpRoute.AccountStart, nav.top)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-015) C01 Continuar não deixa duas execuções do mesmo treino na pilha`() {
         val nav = app()
         nav.navigate(MfpRoute.Workouts)
