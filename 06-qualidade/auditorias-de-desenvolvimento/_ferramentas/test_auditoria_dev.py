@@ -912,10 +912,22 @@ class MockMaestroSuiteTest(unittest.TestCase):
     def test_what_the_suite_runs_expires_it(self):
         for arq in ("flows/saude-e-exercicios/fazer-treino-guiado.yaml", "subflows/entrar.yaml", "config.yaml"):
             self.assertTrue(self.expires("app-android", f"{self.E2E}/{arq}"), arq)
-        for arq in ("feature/workouts/src/main/A.kt", "app/src/mock/kotlin/A.kt"):
+        for arq in ("feature/workouts/src/main/A.kt", "app/src/mock/kotlin/A.kt", "core/auth/fake/src/main/A.kt"):
             self.assertTrue(self.expires("app-android", f"{self.AND}/{arq}"), arq)
-        for arq in ("Packages/Features/Workouts/Sources/A.swift", "MyFamilyPalMock/MockDependencies.swift"):
+        for arq in ("Packages/Features/Workouts/Sources/A.swift", "MyFamilyPalMock/MockDependencies.swift",
+                    "Packages/Core/Sources/MFPAuthFakes/InMemorySessionProvider.swift"):
             self.assertTrue(self.expires("app-ios", f"{self.IOS}/{arq}"), arq)
+
+    def test_a_subflow_inside_a_subflow_counts_only_where_the_platform_runs_it(self):
+        dentro, fora = f"{self.E2E}/subflows/entrar.yaml", f"{self.E2E}/subflows/abrir-treinos.yaml"
+        self.assertTrue(self.expires("app-ios", dentro))    # through abrir-treinos.yaml, which only the iPhone flows call
+        self.assertTrue(self.expires("app-ios", fora))
+        self.assertFalse(self.expires("app-android", fora))
+
+    def test_the_simulated_adapters_are_where_the_tool_looks(self):
+        """`mudou_desde` skips a folder that does not exist: a renamed one would stop expiring the suite in silence."""
+        for pasta in (p for pastas in ad.SIMULADOS.values() for p in pastas):
+            self.assertTrue(os.path.isdir(os.path.join(ad.R, pasta)), pasta)
 
     def test_the_other_suites_keep_their_own_rule(self):
         self.assertIsNone(ad.suite_mock_mudou("abc", {"componente": "app-android", "pasta": self.AND, "comando": "./gradlew test"}))

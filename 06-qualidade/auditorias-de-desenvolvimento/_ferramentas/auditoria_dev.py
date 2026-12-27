@@ -2025,7 +2025,9 @@ def jornadas_sem_resultado(mod: str, s: dict, arq: str) -> list[str]:
 
 
 # Os adaptadores simulados de cada app: fora do app de dev, mas dentro do que a suíte `mock` do Maestro abre.
-SIMULADOS = {"and": f"{RAIZ_COMP['app-android']}/app/src/mock", "ios": f"{RAIZ_COMP['app-ios']}/MyFamilyPalMock"}
+# A sessão simulada mora no núcleo: a `01/01-primeiro-acesso`, que cobre o código comum, abre o app de dev e não passa por ela.
+SIMULADOS = {"and": (f"{RAIZ_COMP['app-android']}/app/src/mock", f"{RAIZ_COMP['app-android']}/core/auth/fake/src/main"),
+             "ios": (f"{RAIZ_COMP['app-ios']}/MyFamilyPalMock", f"{RAIZ_COMP['app-ios']}/Packages/Core/Sources/MFPAuthFakes")}
 TENTATIVAS = "tentativas-das-jornadas.jsonl"   # na pasta das imagens, fora do repositório: sobrevive à worktree
 
 
@@ -2118,7 +2120,7 @@ def suite_mock_mudou(sha: str, s: dict) -> bool | None:
     rfs = {rf for f in fluxos for nome in cob.nomes_da_jornada(f) for rf in re.findall(r"\[(RF-[A-Z0-9-]+)\]", nome)}
     area = modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma).union(*(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
     dela = {f"{JORNADAS_MOBILE}/config.yaml", *(os.path.relpath(a, Path(R).resolve()) for a in arqs)}
-    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat]))))) or mudou_desde(sha, [SIMULADOS[plat]])
+    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat]))))) or mudou_desde(sha, SIMULADOS[plat])
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
