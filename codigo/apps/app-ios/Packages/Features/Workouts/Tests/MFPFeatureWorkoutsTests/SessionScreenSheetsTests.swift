@@ -88,6 +88,19 @@ import ViewInspector
         #expect(m.noteText == "banco no furo 4")
     }
 
+    @Test("[RF-SAU-EXECUCAO-006] C02 A nota do treino, digitada no resumo, vai com a sessão salva")
+    func sessionNote() async throws {
+        let (w, session, _) = try await pullover()
+        let m = SummaryModel(useCases: w.uc, flow: session.flow)
+        await m.load()
+        let view = SummaryView(model: m, onSaved: {}, onDiscarded: {})
+        let field = try view.inspect().find(MfpField.self, where: { (try? $0.find(text: T.summaryNoteLabel)) != nil })
+        try field.find(ViewType.TextField.self).setInput("Dormi mal")
+        #expect(m.note == "Dormi mal")
+        #expect(await m.save())
+        #expect(await w.gateway.finished.first?.note == "Dormi mal")
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] \"Descanso\" muda o descanso das próximas séries, de 0:00 a 10:00")
     func rest() async throws {
         let (_, m, i) = try await pullover()
