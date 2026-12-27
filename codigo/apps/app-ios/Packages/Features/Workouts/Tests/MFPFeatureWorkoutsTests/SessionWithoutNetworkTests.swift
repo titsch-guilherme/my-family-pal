@@ -336,6 +336,26 @@ import Testing
         #expect(await w.store.open().isEmpty)
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C04 Durante o descarte, nada do resumo guarda o treino de volta")
+    func nothingWritesWhileDiscarding() async throws {
+        let w = await World()
+        let (model, flow, _) = try await opened(w)
+        model.logCurrentSet()
+        model.finish()
+        let summary = SummaryModel(useCases: w.uc, flow: flow)
+        let gate = AsyncStream<Void>.makeStream()
+        flow.write { for await _ in gate.stream {} } // a write on its way holds the discard
+        let discarding = Task { await summary.discard() }
+        #expect(await eventually { flow.closing })
+        #expect(!summary.canCorrect)
+        summary.note = "Ombro melhor"
+        summary.backToWorkout()
+        gate.continuation.finish()
+        #expect(await discarding.value)
+        await flow.settled()
+        #expect(await w.store.open().isEmpty)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C01 Salvar logo depois da última série fecha o treino")
     func saveRightAfterLogging() async throws {
         let w = await World()
