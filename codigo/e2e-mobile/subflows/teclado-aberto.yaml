@@ -12,3 +12,13 @@ name: o teclado continua aberto no campo
       - extendedWaitUntil:
           visible: "space|espaço|Espaço"
           timeout: 5000
+          # O simulador às vezes não traz o teclado de volta (2026-12-27, jornada 00/01), e isso não é defeito do app: a
+          # jornada segue e a ação é tocada onde está. A captura `aviso-...` leva o aviso ao resultado da jornada: nessa
+          # rodada, a ação acima do teclado (RF-APP-TELA-001 C02) fica provada só pelo KeyboardAndSheetUITests (DEC-2385).
+          optional: true
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            notVisible: "space|espaço|Espaço"
+          commands:
+            - takeScreenshot: aviso-sem-teclado-${CAMPO}
