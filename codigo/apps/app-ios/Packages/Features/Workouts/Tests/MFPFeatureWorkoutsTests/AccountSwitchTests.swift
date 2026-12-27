@@ -14,12 +14,15 @@ import Testing
         private var held: [CheckedContinuation<Void, Never>] = []
         private var holding = false
         func enter(_ id: String) { lock.withLock { member = id } }
+        private var offline = false
+        func disconnect() { lock.withLock { offline = true } }
         func hold() { lock.withLock { holding = true } }
         var waiting: Int { lock.withLock { held.count } }
         func release() { let all = lock.withLock { holding = false; defer { held = [] }; return held }; all.forEach { $0.resume() } }
 
         func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
             let id = lock.withLock { member }
+            if lock.withLock({ offline }) { throw URLError(.notConnectedToInternet) }
             if lock.withLock({ holding }) { await withCheckedContinuation { c in lock.withLock { held.append(c) } } }
             let body = Self.answer(request.url!.lastPathComponent, member: id)
             return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!)
@@ -98,5 +101,25 @@ import Testing
         let exercises = try await exercisesOfNextAccount { _ = try await $0.createCustomExercise(FakeWorkoutsGateway.boxStepUp) }
         #expect(exercises.map(\.id) == ["x-m-bruno"])
         #expect(exercises.map(\.primary) == [[.chest]])
+    }
+
+    @Test("(DIV-2101) Quem troca de família por convite, sem sair da conta, vê a família nova, os membros e os exercícios dela")
+    func anotherFamilyOnTheSameAccount() async throws {
+        let (_, gateway, transport) = await world()
+        #expect(try await gateway.viewer().familyId == "f-m-ana")
+        #expect(try await gateway.exercises().map(\.id) == ["x-m-ana"])
+        transport.enter("m-ana-2")
+        #expect(try await gateway.viewer() == Viewer(familyId: "f-m-ana-2", memberId: "m-ana-2", kind: .adult, isAdmin: false))
+        #expect(try await gateway.exercises().map(\.id) == ["x-m-ana-2"])
+    }
+
+    @Test("(DIV-2101) Sem rede, a pessoa já lida continua valendo; depois de sair da conta, não")
+    func offlineKeepsThePerson() async throws {
+        let (useCases, gateway, transport) = await world()
+        _ = try await gateway.viewer()
+        transport.disconnect()
+        #expect(try await gateway.viewer().memberId == "m-ana")
+        await useCases.signedOut()
+        await #expect(throws: WorkoutsError.self) { try await gateway.viewer() }
     }
 }
