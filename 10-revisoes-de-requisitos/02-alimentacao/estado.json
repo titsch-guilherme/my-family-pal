@@ -4338,14 +4338,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9e32d06fb86a3b6a"
+        },
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "No \"gerando\" vamos melhorar a UX usando o mesmo conceito de animação do onboarding, e também vamos fazer uma visão como no \"The Sims\" que tinha exibia varias frazes do que estava sendo feito para dar a sensação de progresso",
+          "hash": "ea1b1aeb13f86d54"
         }
       ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-26-r32",
-      "data": "2026-12-26",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "9e32d06fb86a3b6a",
+      "feedback": "No \"gerando\" vamos melhorar a UX usando o mesmo conceito de animação do onboarding, e também vamos fazer uma visão como no \"The Sims\" que tinha exibia varias frazes do que estava sendo feito para dar a sensação de progresso",
+      "hash": "ea1b1aeb13f86d54",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "71cb1c0d8f6a01b3",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -9192,6 +9200,195 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "597aec38f501c92a"
+    },
+    "PQ:ALI-P-58": {
+      "tipo": "PQ",
+      "id": "ALI-P-58",
+      "titulo": "Numa receita com ingrediente flexível, se mudar só os flexíveis **não fecha a meta**, o app muda a porção como último recurso?",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "95362ea76272adc8"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "95362ea76272adc8"
+    },
+    "PQ:ALI-P-59": {
+      "tipo": "PQ",
+      "id": "ALI-P-59",
+      "titulo": "Até onde o app pode **aumentar ou diminuir** um ingrediente flexível sozinho? Hoje vai de metade ao dobro da receita (`ALI-P-38`)",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "caa3cfd57c2f41fb"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "caa3cfd57c2f41fb"
+    },
+    "PQ:ALI-P-60": {
+      "tipo": "PQ",
+      "id": "ALI-P-60",
+      "titulo": "No diário, o prato vira **um registro com os ingredientes dentro** ou **um registro separado para cada ingrediente**?",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3744169ee4590c0e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3744169ee4590c0e"
+    },
+    "PQ:ALI-P-61": {
+      "tipo": "PQ",
+      "id": "ALI-P-61",
+      "titulo": "Ao registrar, dá para ajustar também os ingredientes que **não são flexíveis**?",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "no caso do diário é possivel sim, eu posso não ter um ingrediente e nao ter usado no dia, nao deve impactar o cardapio, apenas o log no diario",
+          "hash": "5520a626e5624cb4"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "no caso do diário é possivel sim, eu posso não ter um ingrediente e nao ter usado no dia, nao deve impactar o cardapio, apenas o log no diario",
+      "hash": "5520a626e5624cb4"
+    },
+    "PQ:ALI-P-62": {
+      "tipo": "PQ",
+      "id": "ALI-P-62",
+      "titulo": "No passo a passo, cada tela é **um dia com todas as refeições** ou **uma refeição por vez**?",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "ao passar no dia adicionar uma \"copiar do dia anterior\" para copiar no almoco a refeição que foi feita na janta pr exemplo, no primeiro dia ele pega do cardapio anterior se houver",
+          "hash": "60b9e6dbd15004b6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "ao passar no dia adicionar uma \"copiar do dia anterior\" para copiar no almoco a refeição que foi feita na janta pr exemplo, no primeiro dia ele pega do cardapio anterior se houver",
+      "hash": "60b9e6dbd15004b6"
+    },
+    "PQ:ALI-P-63": {
+      "tipo": "PQ",
+      "id": "ALI-P-63",
+      "titulo": "O que acontece com as refeições que a pessoa **não escolheu** no passo a passo?",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2976569f79e89afb"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2976569f79e89afb"
+    },
+    "PQ:ALI-P-64": {
+      "tipo": "PQ",
+      "id": "ALI-P-64",
+      "titulo": "Se a pessoa **sai no meio** do passo a passo, onde ficam as escolhas?",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3b5ce5c1b8b56fc9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3b5ce5c1b8b56fc9"
+    },
+    "PQ:ALI-P-65": {
+      "tipo": "PQ",
+      "id": "ALI-P-65",
+      "titulo": "O **alimento composto** também pode ter ingrediente flexível?",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b8411ba6372006d1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b8411ba6372006d1"
+    },
+    "ADR:ADR-0092": {
+      "tipo": "ADR",
+      "id": "ADR-0092",
+      "titulo": "Montagem do cardápio com prévia do dia no serviço, barra calculada no aparelho e ingredientes congelados no diário",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r33",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "096a1e8d7f8c41f4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r33",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "096a1e8d7f8c41f4"
     }
   },
   "rodadas": [
@@ -9591,7 +9788,11 @@
       "rodada": "2026-12-27-r33",
       "gerada_em": "2026-12-27T13:07:55",
       "itens": 331,
-      "registrada_em": null
+      "registrada_em": "2026-12-27T13:18:18",
+      "revisor": "Guilherme",
+      "aprovados": 8,
+      "rejeitados": 2,
+      "pendentes": 19
     }
   ],
   "auditorias": [
