@@ -881,6 +881,47 @@ class SuitesDeJornadaTest(unittest.TestCase):
         self.assertEqual([s["componente"] for s in self.suites(fluxo, [declarada])], ["app-ios"])
 
 
+class MockMaestroSuiteTest(unittest.TestCase):
+    """The old Maestro suites of the `mock` app expire only with what they run and the screens they open (DEC-2380)."""
+    E2E, AND, IOS = "codigo/e2e-mobile", "codigo/apps/app-android", "codigo/apps/app-ios"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        self.suites = {s["componente"]: s for s in ad.config("03-saude-e-exercicios")["suites"] if s["nome"] == "maestro"}
+
+    def expires(self, comp, arquivo):
+        def mudados(ref, pastas):
+            fora = [p.removeprefix(":(exclude)") for p in pastas if p.startswith(":(exclude)")]
+            return {arquivo} if any(ad.na_pasta(arquivo, p) for p in pastas) and not any(ad.na_pasta(arquivo, p) for p in fora) else set()
+        with mock.patch.object(ad, "_arquivos_mudados", mudados), mock.patch.object(ad, "pontas_do_lote", lambda sha: (sha,)), \
+                mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(mudados(sha, list(pastas)))):
+            ad._app_mudou.cache_clear()
+            try:
+                return ad.suite_mock_mudou("abc", self.suites[comp])
+            finally:
+                ad._app_mudou.cache_clear()
+
+    def test_what_the_suite_does_not_run_does_not_expire_it(self):
+        for arq in ("flows/03-saude-e-exercicios/01-novo.yaml", "flows/02-alimentacao/32-x.yaml", "scripts/rodar.sh", "README.md",
+                    "subflows/entrar-conta-de-teste.yaml", "flows/saude-e-exercicios/01-montar-plano.yaml"):   # the last one is iPhone only
+            self.assertFalse(self.expires("app-android", f"{self.E2E}/{arq}"), arq)
+        for arq in ("feature/foods/src/main/A.kt", "feature/workouts/src/test/A.kt", "app/src/main/A.kt"):
+            self.assertFalse(self.expires("app-android", f"{self.AND}/{arq}"), arq)
+
+    def test_what_the_suite_runs_expires_it(self):
+        for arq in ("flows/saude-e-exercicios/fazer-treino-guiado.yaml", "subflows/entrar.yaml", "config.yaml"):
+            self.assertTrue(self.expires("app-android", f"{self.E2E}/{arq}"), arq)
+        for arq in ("feature/workouts/src/main/A.kt", "app/src/mock/kotlin/A.kt"):
+            self.assertTrue(self.expires("app-android", f"{self.AND}/{arq}"), arq)
+        for arq in ("Packages/Features/Workouts/Sources/A.swift", "MyFamilyPalMock/MockDependencies.swift"):
+            self.assertTrue(self.expires("app-ios", f"{self.IOS}/{arq}"), arq)
+
+    def test_the_other_suites_keep_their_own_rule(self):
+        self.assertIsNone(ad.suite_mock_mudou("abc", {"componente": "app-android", "pasta": self.AND, "comando": "./gradlew test"}))
+        self.assertIsNone(ad.suite_mock_mudou("abc", {"componente": "app-android", "pasta": self.E2E, "comando": "sh scripts/rodar.sh and 03-x"}))
+
+
 class CobrarRfTest(unittest.TestCase):
     """What one RF owes: only in the components the PR changes, and the missing E2E case waits for the quality gate."""
 
