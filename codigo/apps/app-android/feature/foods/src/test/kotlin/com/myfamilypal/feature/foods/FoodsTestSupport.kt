@@ -24,6 +24,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -167,10 +168,10 @@ class FoodsScreens(
     }
 
     fun list() = FoodsListViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
-    fun barcode() = FoodBarcodeViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodBarcodeRoute(vm) } }
+    fun barcode(ingredientFor: IngredientFor? = null) = FoodBarcodeViewModel(world.diary, world.useCases, world.changes, world.createdFood).also { vm -> show { FoodBarcodeRoute(vm, ingredientFor) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
-    fun form(id: String? = null, barcode: String? = null, forRecipe: Boolean = false) =
-        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, forRecipe) } }
+    fun form(id: String? = null, barcode: String? = null, ingredientFor: IngredientFor? = null) =
+        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, ingredientFor) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun menuMeals(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMenuMealsRoute(id, vm) } }

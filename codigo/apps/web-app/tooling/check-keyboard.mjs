@@ -199,6 +199,23 @@ for (const [route, width] of [['diary/targets', 1280], ['diary/targets', 360], [
   await page.context().close();
 }
 
+// --- Entry screens in a short window (DIV-2240): centered only when they fit, so that the scroll reaches the top.
+for (const [width, height] of [[700, 480], [1000, 420], [700, 1200]]) {
+  const page = await open('auth/sign-in?session=password', { width, height });
+  const pane = page.locator('.mfp-entry__pane');
+  await pane.waitFor();
+  const seen = await pane.evaluate((el) => {
+    el.scrollTop = 0;
+    const drawn = [...el.children].map((child) => child.getBoundingClientRect()).filter((r) => r.height > 0);
+    return { pane: el.getBoundingClientRect().top, content: drawn[0].top, left: el.getBoundingClientRect().bottom - drawn.at(-1).bottom };
+  });
+  const above = seen.content - seen.pane;
+  check(`Entry screen on ${width} x ${height}: the top of the content is in reach`, above >= 0, seen);
+  // The drawing of the window it fits in does not change.
+  if (height === 1200) check(`Entry screen on ${width} x ${height}: the content is centered`, Math.abs(above - seen.left) <= 2, seen);
+  await page.context().close();
+}
+
 await browser.close();
 const failures = results.filter((r) => !r.ok);
 if (junit) {

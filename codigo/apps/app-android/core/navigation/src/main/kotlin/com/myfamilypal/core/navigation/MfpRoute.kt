@@ -54,7 +54,10 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object FoodBarcode : MfpRoute
 
     /** "Cadastrar com este código" of the barcode reader: the form with the code filled in (RF-ALI-ALIMENTO-008). */
-    @Serializable data class FoodCreateWithCode(val barcode: String) : MfpRoute
+    @Serializable data class FoodCreateWithCode(val barcode: String, val ingredientFor: IngredientFor? = null) : MfpRoute
+
+    /** "Código de barras" of "Escolha o ingrediente": the food found or registered goes back to the form (RN-ALI-ALIMENTO-024). */
+    @Serializable data class IngredientBarcode(val ingredientFor: IngredientFor) : MfpRoute
     @Serializable data class FoodEdit(val foodId: String) : MfpRoute
     @Serializable data class FoodMeasures(val foodId: String) : MfpRoute
     @Serializable data class FoodAllergens(val foodId: String) : MfpRoute

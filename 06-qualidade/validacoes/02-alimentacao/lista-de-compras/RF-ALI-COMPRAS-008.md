@@ -78,6 +78,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Voltar para a seção de origem | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Tela interna não mostra o ícone | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Tela interna não mostra o ícone | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-compras-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Ícone nas quatro seções | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ícone nas quatro seções | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ícone nas quatro seções | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ícone nas quatro seções | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C02 Abrir a lista pelo Diário | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Abrir a lista pelo Diário | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Voltar para a seção de origem | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Tela interna não mostra o ícone | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Tela interna não mostra o ícone | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-26 | `df32c9c32` | Local (Vitest, Chromium) | passou | PR da branch `claude/project-thread-628hi2`; web-app: `foods` 301 de 301, `recipes` 80 de 80, `menu` 132 de 132 e `web-navigation` 84 de 84; capturas de Diário, Cardápio, Receitas e Alimentos em 4 tamanhos, de 98,1% a 99,8% |
+| E2 | 2026-12-26 | `27349f5e3` | Local (JVM, Gradle) | passou | PR da branch `claude/project-thread-628hi2`; suíte `unit-jvm` do 02 com 3092 testes; 88 capturas das telas tocadas, todas com 95% ou mais |
 
 ## 3. RNF verificados junto
 
@@ -109,4 +119,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Falta a jornada E2E do web (C01, C02 e C03), que roda contra dev depois do merge (DEC-673). Android e iPhone vêm em PRs próprios (DEC-730).
+Faltam as jornadas E2E do web e do Android (C01, C02 e C03), depois do merge (DEC-673). O iPhone vem em PR próprio (DEC-2250).
