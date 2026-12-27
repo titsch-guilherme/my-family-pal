@@ -10688,15 +10688,15 @@
       "diff_img": "diff-web-criar-familia-sair-conta-compact.png",
       "ssim": 0.9998,
       "layout": 1,
-      "cor": 0.9995,
-      "conteudo": 0.5548,
-      "aderencia": 0.9998,
+      "cor": 0.9991,
+      "conteudo": 0.5569,
+      "aderencia": 0.9997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:18:08"
+      "sha": "e36dd78cc2",
+      "comparado_em": "2026-12-27T12:56:34"
     },
     {
       "arquivo": "web-criar-familia-vazio-compact.png",
@@ -13768,17 +13768,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
       "prototipo_img": "proto-PerfilAdulto-confirmarSairConta-compact-dark-web.png",
       "diff_img": "diff-web-sair-conta-compact-escuro.png",
-      "ssim": 0.9987,
+      "ssim": 0.9995,
       "layout": 1,
-      "cor": 0.9991,
-      "conteudo": 0.4675,
-      "aderencia": 0.9992,
+      "cor": 0.9999,
+      "conteudo": 0.5194,
+      "aderencia": 0.9997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d0605c214",
-      "comparado_em": "2026-12-17T20:32:07"
+      "sha": "e36dd78cc2",
+      "comparado_em": "2026-12-27T12:58:13"
     },
     {
       "arquivo": "web-sair-conta-compact.png",
@@ -13800,8 +13800,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3737e3869e",
-      "comparado_em": "2026-12-26T18:19:09"
+      "sha": "e36dd78cc2",
+      "comparado_em": "2026-12-27T12:58:15"
     },
     {
       "arquivo": "web-sair-familia-bloqueado-compact.png",

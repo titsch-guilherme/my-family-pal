@@ -1902,8 +1902,8 @@
       ]
     },
     "profile.signOutBody": {
-      "en-US": "You can sign in again with the same Google account whenever you want.",
-      "pt-BR": "Você pode entrar de novo com a mesma conta Google quando quiser.",
+      "en-US": "You can sign in again whenever you want.",
+      "pt-BR": "Você pode entrar de novo quando quiser.",
       "destinos": [
         "android:account",
         "ios:account",
@@ -2387,8 +2387,8 @@
       ]
     },
     "create.signOutBody": {
-      "en-US": "You can sign in again with the same Google account whenever you want.",
-      "pt-BR": "Você pode entrar de novo com a mesma conta Google quando quiser.",
+      "en-US": "You can sign in again whenever you want.",
+      "pt-BR": "Você pode entrar de novo quando quiser.",
       "destinos": [
         "android:family",
         "ios:family",

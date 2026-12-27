@@ -11992,9 +11992,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta, sem família",
       "roteiro": "criar-familia-sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:12:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17869)",
+      "sha": "e36dd78cc2",
+      "capturado_em": "2026-12-27T12:56:31",
       "origem": "playwright"
     },
     {
@@ -14672,9 +14672,9 @@
       "tema": "escuro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458); localhost:3300: servidor desta worktree (pid 95674)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:24:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17869)",
+      "sha": "e36dd78cc2",
+      "capturado_em": "2026-12-27T12:56:50",
       "origem": "playwright"
     },
     {
@@ -14693,9 +14693,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:09:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17869)",
+      "sha": "e36dd78cc2",
+      "capturado_em": "2026-12-27T12:56:26",
       "origem": "playwright"
     },
     {

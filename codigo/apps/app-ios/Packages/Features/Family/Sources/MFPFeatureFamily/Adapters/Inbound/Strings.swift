@@ -60,7 +60,7 @@ enum T {
     static var createError: String { pick("Não foi possível criar a família. Verifique a conexão e tente de novo.", "Couldn't create the family. Check your connection and try again.") }
     static func createLeft(_ family: String) -> String { pick("Você não faz mais parte da família \(family).", "You're no longer part of \(family).") }
     static var createSignOutTitle: String { pick("Sair da conta neste dispositivo?", "Sign out on this device?") }
-    static var createSignOutBody: String { pick("Você pode entrar de novo com a mesma conta Google quando quiser.", "You can sign in again with the same Google account whenever you want.") }
+    static var createSignOutBody: String { pick("Você pode entrar de novo quando quiser.", "You can sign in again whenever you want.") }
     static func createProfileLabel(_ name: String) -> String { pick("Seu perfil: \(name)", "Your profile: \(name)") }
     static var badgeActive: String { pick("Ativo", "Active") }
     static var badgePending: String { pick("Pendente", "Pending") }
