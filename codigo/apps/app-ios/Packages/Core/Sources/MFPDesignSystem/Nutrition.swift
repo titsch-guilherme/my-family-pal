@@ -862,7 +862,16 @@ public struct MfpScannerFrame<Camera: View, Actions: View>: View {
             }
             .frame(minHeight: 340)
             .clipped()
-            HStack(spacing: 12) { actions }
+            // `.mfp-scanner__bar`: the buttons at the two ends, never closer than 12 pt; one alone stays at the start.
+            Group(subviews: actions) { buttons in
+                HStack(spacing: 0) {
+                    ForEach(Array(buttons.enumerated()), id: \.element.id) { i, button in
+                        if i > 0 { Spacer(minLength: 12) }
+                        button
+                    }
+                    if buttons.count < 2 { Spacer(minLength: 0) }
+                }
+            }
                 .frame(maxWidth: .infinity)
                 .padding(16)
                 .background(Color.black.opacity(0.45))
