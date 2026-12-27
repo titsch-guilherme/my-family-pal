@@ -2197,8 +2197,16 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
 PRIMEIRO_ACESSO = ("01-identidade-e-familia", "01-primeiro-acesso")   # a jornada curta que prova o código comum do app (DEC-2380)
 
 
+# A seção do app e o módulo de cliente que a desenha: a jornada que toca nela depende dele, mesmo que o RF seja de outro.
+SECOES = {"Cardápio": "menu", "Lista de compras": "menu", "Receitas": "recipes", "Alimentos": "foods", "Diário": "foods",
+          "Treinos": "workouts", "Objetivos": "goals"}
+ABRE_SECAO = re.compile(r"""(?:tapOn:\s*(?:\n\s*text:\s*)?|SECAO:\s*)["'](%s)["']\s*$""" % "|".join(SECOES), re.M)
+
+
 def codigo_do_app(f: str) -> bool:
     """Se o arquivo entra no app que a jornada abre. Teste, variante `mock`, script e documento não o mudam."""
+    if na_pasta(f, RAIZ_COMP["app-android"]) and re.search(r"\.gradle\.kts$|\.versions\.toml$|/gradle\.properties$", f):
+        return True   # dependência e configuração da compilação
     if na_pasta(f, RAIZ_COMP["app-android"]):
         return bool(re.search(r"/src/(main|dev|debug|live)/", f))
     if na_pasta(f, RAIZ_COMP["app-ios"]):
@@ -2236,12 +2244,38 @@ def _app_mudou(sha: str, pastas: tuple, fora: tuple = ()) -> bool:
     return None in mudados or any(codigo_do_app(f) for f in set.intersection(*mudados))
 
 
+def muda_codigo_comum(alterados, plat: str) -> bool:
+    """Se algum dos arquivos é código do app da plataforma fora dos módulos de cliente (sessão, navegação, rede...)."""
+    raiz, modulos = RAIZ_PLAT[plat][0], os.path.dirname(MODULOS_PLAT[plat])
+    return any(na_pasta(f, raiz) and not na_pasta(f, modulos) and codigo_do_app(f) for f in alterados)
+
+
+@functools.lru_cache(maxsize=None)
+def modulos_que_citam(plat: str) -> dict[str, set[str]]:
+    """RF → pastas dos módulos de cliente cujo código o cita: a tela de um RF pode morar em mais de um módulo."""
+    out: dict[str, set[str]] = {}
+    raiz = os.path.dirname(MODULOS_PLAT[plat])
+    for l in git("grep", "-Eo", "RF-[A-Z]+-[A-Z]+-[0-9]{3}", "--", raiz).splitlines():
+        arq, _, rf = l.rpartition(":")
+        if codigo_do_app(arq):
+            out.setdefault(rf, set()).add("/".join(arq.split("/")[:raiz.count("/") + 2]))
+    return out
+
+
+def modulos_das_secoes(arquivos, plat: str, linhas) -> set[str]:
+    """As pastas dos módulos cujas seções a jornada abre. `linhas(texto, plat)`: as do roteiro que a plataforma executa."""
+    nomes = {SECOES[n] for a in arquivos if a.suffix != ".js"
+             for n in ABRE_SECAO.findall("\n".join(linhas(a.read_text(encoding="utf-8"), plat)))}
+    return {MODULOS_PLAT[plat].format(m=m, M=m.capitalize()) for m in nomes}
+
+
 def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], resultados, pastas) -> list[str]:
     """Bloqueios das jornadas do Maestro que o PR precisa passar numa plataforma (DEC-2020, DEC-2380).
 
     `escolhidas`: {(módulo, jornada): motivos}, do `jornadas_do_pr.py`. `matriz`: as linhas do `cobertura-e2e.json`, com
     `modulo`. O resultado vale enquanto não muda, no PR nem na `main`, a jornada, um subflow ou script por que ela passa ou
-    o módulo de cliente dos RFs que ela cobre, pela matriz ou pelo título. Jornada só de RF sem módulo próprio (ex.: a navegação) vence com o código
+    um módulo das telas dela: o dos RFs que ela cobre (pela matriz ou pelo título), os que citam esses RFs no código e os das
+    seções que ela abre. Entrar, convidar e trocar de conta são preparo e não contam. Jornada só de RF sem módulo próprio (ex.: a navegação) vence com o código
     comum do app, e a que não tem dono conhecido, com o app inteiro. Nas outras, o código comum que mudou depois da rodada pede só a `PRIMEIRO_ACESSO`, que vence com ele.
     `resultados(módulo)`: o `carregar_testes`; `pastas(módulo, rf)`: `pastas_do_rf`, em que o código comum vem com `fora`.
     """
@@ -2268,11 +2302,12 @@ def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], resultad
         rfs = {l["rf"] for l in matriz if l["plataforma"] == plat and l["situacao"] == "coberto"
                and (l["modulo"], l.get("jornada")) == (mod, jornada)} | set(re.findall(r"\[(RF-[A-Z0-9-]+)\]", titulo))
         onde = [pastas(mod, rf) for rf in sorted(rfs)]
-        area = {p for ps, fora in onde if not fora for p in ps}
-        vence_com_comum = not area or (mod, jornada) == PRIMEIRO_ACESSO
+        dos_rfs = {p for ps, fora in onde if not fora for p in ps}
+        area = dos_rfs.union(modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma), *(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
+        vence_com_comum = not area or (mod, jornada) == PRIMEIRO_ACESSO or (not dos_rfs and any(rf.startswith("RF-APP-") for rf in rfs))
         codigo = [(tuple(sorted({*dela, *area})), ()), *([comum] if vence_com_comum else [])]
         if not area and not any(rf.startswith("RF-APP-") for rf in rfs):
-            codigo.append((app, ()))   # ninguém disse em que módulo ela mora (ex.: a lista de compras): conta o app inteiro
+            codigo.append((app, ()))   # ninguém disse em que módulo ela mora (nem RF, nem seção): conta o app inteiro
         if any(_app_mudou(c["sha"], *x) for c in casos for x in codigo):
             out.append(f"{rot}: a jornada ou o código da área dela mudou depois da rodada{porque}")
             return False
@@ -2297,7 +2332,7 @@ def jornadas_do_portao(alterados: set[str], tocados: set[str], mapa: dict[str, s
 
     for plat in ("and", "ios"):
         muda_app = any(na_pasta(f, x) for f in alterados for x in RAIZ_PLAT[plat])
-        js, _ = jp.escolher(Path(R, JORNADAS_MOBILE), plat, das_jornadas, tocados, matriz, muda_app)
+        js, _ = jp.escolher(Path(R, JORNADAS_MOBILE), plat, das_jornadas, tocados, matriz, muda_app, muda_codigo_comum(alterados, plat))
         out += falta_das_jornadas(plat, js, matriz, resultados, functools.partial(pastas, plat=plat))
     return out
 

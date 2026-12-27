@@ -460,7 +460,7 @@ class JourneysOfThePrTest(unittest.TestCase):
     MOD, SCREEN, APP = "03-a", "codigo/apps/app-android/feature/a", "codigo/apps/app-android"
     FIRST = "/".join(ad.PRIMEIRO_ACESSO)
 
-    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back", tela=True, primeira=None, linhas=None, titulo=f"[{RF_A}] 01 x"):
+    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back", tela=True, primeira=None, linhas=None, titulo=f"[{RF_A}] 01 x", citam=None):
         """`mudou`: files changed after the run "abc"; `primeira`: the sha of the 01/01 run, where nothing changed after "new"."""
         with tempfile.TemporaryDirectory() as raiz:
             for f, texto in (("flows/03-a/01-x.yaml", f'appId: x\nname: "{titulo}"\ntags:\n  - and\n---\n- runFlow: ../../subflows/s.yaml\n'),
@@ -483,7 +483,7 @@ class JourneysOfThePrTest(unittest.TestCase):
             ad._app_mudou.cache_clear()
             self.addCleanup(ad._app_mudou.cache_clear)
             with mock.patch.object(ad, "R", raiz), mock.patch.object(ad, "_ferramenta", lambda n, _: ferramentas[n]), \
-                    mock.patch.object(ad, "_arquivos_mudados", changed):
+                    mock.patch.object(ad, "_arquivos_mudados", changed), mock.patch.object(ad, "modulos_que_citam", lambda plat: citam or {}):
                 return ad.falta_das_jornadas("and", {(self.MOD, "01-x"): list(motivos)}, matriz,
                                              lambda mod: {"casos_de_jornada": {"app-android": casos[mod]}}, lambda mod, rf: pastas)
 
@@ -504,6 +504,28 @@ class JourneysOfThePrTest(unittest.TestCase):
         for f in (f"{self.APP}/feature/b/src/main/B.kt", f"{self.SCREEN}/src/test/ATest.kt", f"{self.SCREEN}/README.md",
                   f"{self.APP}/core/common/src/test/CTest.kt", "codigo/e2e-mobile/flows/03-a/02-y.yaml"):
             self.assertEqual(self.owed(mudou=[f]), [], f)
+
+    def test_the_screens_of_other_modules_count_too(self):
+        menu, recipes = f"{self.APP}/feature/menu/src/main/M.kt", f"{self.APP}/feature/recipes/src/main/R.kt"
+        for passo in ('- tapOn: "Cardápio"', '- tapOn:\n    text: "Cardápio"\n    index: -1',
+                      '- runFlow:\n    file: t.yaml\n    env:\n      SECAO: "Cardápio"'):
+            self.assertIn("depois da rodada", self.owed(mudou=[menu], passo=passo)[0], passo)
+            self.assertEqual(self.owed(mudou=[recipes], passo=passo), [], passo)
+        ios = '- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - tapOn: "Cardápio"'
+        for passo in ('- assertVisible: "Cardápio"', ios):
+            self.assertEqual(self.owed(mudou=[menu], passo=passo), [], passo)
+        self.assertIn("depois da rodada", self.owed(mudou=[recipes], citam={RF_A: {f"{self.APP}/feature/recipes"}})[0])
+
+    def test_the_real_journeys_count_the_modules_they_read(self):
+        ad.modulos_que_citam.cache_clear()
+        e2e = Path(ad.raiz(), ad.JORNADAS_MOBILE)
+        for plat, jornada, modulo in (("and", "17-", "menu"), ("ios", "17-", "menu"), ("and", "28-", "menu"), ("and", "30-", "menu"), ("and", "05-", "recipes")):
+            arq = next((e2e / "flows/02-alimentacao").glob(f"{jornada}*.yaml")).resolve()
+            abre = ad.modulos_das_secoes(jornadas_do_pr.percurso(arq, plat)[0], plat, jornadas_do_pr.linhas_da_plataforma)
+            self.assertIn(ad.MODULOS_PLAT[plat].format(m=modulo, M=modulo.capitalize()), abre, jornada)
+        for plat in ("and", "ios"):
+            for m in ad.SECOES.values():
+                self.assertTrue(Path(ad.raiz(), ad.MODULOS_PLAT[plat].format(m=m, M=m.capitalize())).is_dir(), (plat, m))
 
     def test_the_area_counts_even_when_only_a_subflow_picked_the_journey(self):
         self.assertIn("depois da rodada", self.owed(mudou=[f"{self.SCREEN}/src/main/A.kt"], motivos=["passa por `subflows/s.yaml`"])[0])
@@ -538,8 +560,13 @@ class JourneysOfThePrTest(unittest.TestCase):
         self.assertEqual(self.owed(mudou=[script]), [])
         self.assertIn("depois da rodada", self.owed(mudou=[script], passo="- openLink: x")[0])
 
+    def test_common_code_is_the_app_outside_the_client_modules(self):
+        for f, comum in ((f"{self.APP}/core/navigation/src/main/N.kt", True), (f"{self.SCREEN}/src/main/A.kt", False),
+                         (f"{self.APP}/core/navigation/src/test/N.kt", False), ("codigo/apps/app-ios/MyFamilyPal/App.swift", False)):
+            self.assertEqual(ad.muda_codigo_comum([f], "and"), comum, f)
+
     def test_what_enters_the_app(self):
-        for f, entra in ((f"{self.APP}/app/src/dev/D.kt", True), (f"{self.APP}/app/src/mock/M.kt", False), (f"{self.APP}/app/src/testDev/T.kt", False),
+        for f, entra in ((f"{self.APP}/app/src/dev/D.kt", True), (f"{self.APP}/gradle/libs.versions.toml", True), (f"{self.SCREEN}/build.gradle.kts", True), (f"{self.APP}/app/src/mock/M.kt", False), (f"{self.APP}/app/src/testDev/T.kt", False),
                          ("codigo/apps/app-ios/Packages/Core/Sources/MFPCommon/A.swift", True), ("codigo/apps/app-ios/Packages/Core/Tests/A.swift", False),
                          ("codigo/apps/app-ios/MyFamilyPalMock/M.swift", False), ("codigo/apps/app-ios/scripts/verify.sh", False)):
             self.assertEqual(ad.codigo_do_app(f), entra, f)
