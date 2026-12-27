@@ -724,6 +724,15 @@ class JourneyWarningTest(unittest.TestCase):
         lidos = ad.avisos_das_jornadas([("app-ios", "00")], lambda mod: {"casos_de_jornada": {"app-ios": casos}})
         self.assertEqual(len(lidos), 1)
 
+    def test_the_quality_gate_shows_it_in_the_capability_of_the_journey(self):
+        casos = {"casos_de_jornada": {"app-ios": [{"nome": "[RF-A] 01 x", "status": "passou", "avisos": ["sem teclado"]}]}}
+        rf = lambda rid, cap: {"id": rid, "capacidade": cap, "componentes": [], "telas": [], "veredito": "completo"}
+        with mock.patch.object(ad, "carregar_testes", return_value=casos), mock.patch.object(ad, "estado_do_modulo", return_value=([], [])), \
+                mock.patch.object(ad, "cobrar_rf", return_value=([], [])), mock.patch.object(ad, "o_que_falta", return_value=[]):
+            avisos = [ad.qualidade_da_capacidade("00", cap, {"rfs": [rf("RF-A", "a"), rf("RF-B", "b")]}, {"suites": []}, [])["avisos"] for cap in "ab"]
+        self.assertEqual([len(x) for x in avisos], [1, 0])
+        self.assertIn("sem teclado", avisos[0][0])
+
     def test_a_run_with_the_keyboard_has_no_warning(self):
         with tempfile.TemporaryDirectory() as pasta:
             xml, avisos = self.mark(pasta, "ios-tela.png")

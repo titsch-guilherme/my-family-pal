@@ -2661,6 +2661,8 @@ def qualidade_da_capacidade(mod: str, cap: str, d: dict, cfg: dict, sem_classe: 
         bloqueios, avisos = bloqueios + b, avisos + w
         if r["veredito"] == "adiado":
             avisos.append(f"{r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
+    # DEC-2385: a jornada que seguiu por um contorno passou, mas não prova o caso dele
+    avisos += [x for x in avisos_das_jornadas([(COMP_DA_JORNADA[p][0], mod) for p in ("and", "ios")]) if any(r["id"] in x for r in rfs)]
     bloqueios += [f"fechamento — {f[:260]}" for f in o_que_falta({"rfs": rfs})]
     return {"capacidade": f"{mod}/{cap}", "total": len(rfs), "completos": sum(r["veredito"] == "completo" for r in rfs),
             "adiados": sum(r["veredito"] == "adiado" for r in rfs), "bloqueios": list(dict.fromkeys(bloqueios)), "avisos": avisos}
