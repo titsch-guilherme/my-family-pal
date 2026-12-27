@@ -60,17 +60,13 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "rosca direta"
-- runFlow: ../../subflows/fechar-teclado.yaml
-- runFlow:
-    file: ../../subflows/marcar-exercicio.yaml
-    env: { EXERCICIO: "Rosca direta" }
+- hideKeyboard
+- tapOn: "Escolher Rosca direta"
 - tapOn: "rosca direta"
 - eraseText: 20
 - inputText: "barra fixa"
-- runFlow: ../../subflows/fechar-teclado.yaml
-- runFlow:
-    file: ../../subflows/marcar-exercicio.yaml
-    env: { EXERCICIO: "Barra fixa" }
+- hideKeyboard
+- tapOn: "Escolher Barra fixa"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible: ".*2 exercícios.*"
