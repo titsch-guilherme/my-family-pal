@@ -31,10 +31,15 @@ import ViewInspector
         }).tap()
     }
 
+    private func tapSet(_ n: Int, _ m: SessionModel) throws {
+        let view = SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {})
+        try view.inspect().find(where: { (try? $0.accessibilityLabel().string()) == T.sessionEditSetN(n) && (try? $0.callOnTapGesture()) != nil })
+    }
+
     @Test("[RF-SAU-EXECUCAO-002] C07 Tocar numa série já feita abre a correção dela")
     func correctFromTheRow() async throws {
         let (w, m, i) = try await pullover()
-        try tap(T.sessionEditSetN(1), m)
+        try tapSet(1, m)
         #expect(m.sheet == .editSet)
         #expect(m.setEdit?.load == "14" && m.setEdit?.reps == "12")
         let before = SessionSummary(try #require(m.session), endedAt: w.clock.now).volumeKg
@@ -64,7 +69,7 @@ import ViewInspector
         let (_, m, _) = try await pullover()
         m.openSet(1)
         #expect(m.sheet == nil && m.setEdit == nil)
-        #expect(throws: (any Error).self) { try tap(T.sessionEditSetN(2), m) }
+        #expect(throws: (any Error).self) { try tapSet(2, m) }
     }
 
     @Test("[RF-SAU-EXECUCAO-006] C01 \"Nota\" guarda a nota do exercício e a mostra na tela")

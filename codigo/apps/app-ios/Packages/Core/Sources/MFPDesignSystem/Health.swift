@@ -331,8 +331,10 @@ public struct MfpSetRow: View {
             }
             .overlay {
                 if state == .done, let onEdit {
-                    Button(action: onEdit) { Color.clear.frame(minHeight: 44).contentShape(.rect) }
-                        .buttonStyle(.plain).accessibilityLabel(editLabel)
+                    // Not a Button: it would also fire at the end of a swipe that starts on the row (the next exercise).
+                    Color.clear.contentShape(.rect).onTapGesture(perform: onEdit)
+                        .accessibilityElement().accessibilityLabel(editLabel).accessibilityAddTraits(.isButton)
+                        .accessibilityAction(.default, onEdit)
                 }
             }
             if let checkLabel {

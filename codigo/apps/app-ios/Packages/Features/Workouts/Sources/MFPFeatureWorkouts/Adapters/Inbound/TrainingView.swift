@@ -321,13 +321,15 @@ public struct TrainingView: View {
         }
     }
 
-    /// "amanhã 18:00", "hoje 18:00" ou "quarta 18:00" para o próximo do plano semanal.
+    /// "amanhã 18:00", "hoje às 18:00" ou "quarta · 18:00" para o próximo do plano semanal; sem horário, só o dia.
     private func when(_ day: PlanDay) -> String {
         let time = day.time ?? ""
         switch day.inDays {
-        case 1?: return T.workoutsTomorrowAt(time)
-        case 0?: return T.sessionTodayAt(time)
-        default: return day.weekday.map { T.healthJoinDot(Fmt.weekdayLong($0).lowercased(with: Fmt.locale), time) } ?? time
+        case 1?: return T.workoutsTomorrowAt(time).trimmingCharacters(in: .whitespaces)
+        case 0?: return time.isEmpty ? T.workoutsLastDoneToday : T.sessionTodayAt(time)
+        default:
+            guard let name = day.weekday.map({ Fmt.weekdayLong($0).lowercased(with: Fmt.locale) }) else { return time }
+            return time.isEmpty ? name : T.healthJoinDot(name, time)
         }
     }
 

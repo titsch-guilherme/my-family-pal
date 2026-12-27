@@ -70,7 +70,10 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Como registrar"
     direction: DOWN
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo nome; o campo é o último.
+- tapOn:
+    text: "Como registrar"
+    index: -1
 - waitForAnimationToEnd
 - tapOn: "Tempo com contagem regressiva"
 - extendedWaitUntil:

@@ -70,6 +70,22 @@ import ViewInspector
         #expect(try await !planCard(member: World.m, author: World.m).contains("montado por"))
     }
 
+    @Test("[RF-SAU-TREINO-006] C02 O próximo treino da semana sem horário mostra só o dia", arguments: Weekday.allCases)
+    func nextWithoutTime(_ day: Weekday) async throws {
+        let w = await World()
+        var plan = try #require(await w.gateway.planOf(World.g))
+        plan.model = .weekly(PlanRules.weekly([day: "w-pull1"]))
+        try await w.gateway.savePlan(plan)
+        let model = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        model.tab = .overview
+        let all = try texts(TrainingView(model: model, sectionNav: AnyView(EmptyView())))
+        let card = try #require(all.first { $0.hasPrefix(T.workoutsPlanByWeekday) })
+        #expect(card.hasPrefix("Por dia da semana · 1 treino · próximo: "))
+        #expect(card.last?.isLetter == true && !card.contains("às"))
+        #expect(!all.contains { $0.contains("  ") })
+    }
+
     @Test("[RF-SAU-TREINO-015] C01 Descanso padrão na tela")
     func defaultRestOnScreen() async throws {
         let w = await World()

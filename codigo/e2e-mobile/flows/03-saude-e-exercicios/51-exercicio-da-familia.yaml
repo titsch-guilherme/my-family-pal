@@ -71,7 +71,10 @@ onFlowComplete:
 - assertVisible: "Subida com remada renegada"
 - tapOn: "Quadríceps"
 # Nada vem escolhido em "Como registrar" (EXERCICIO-003 C02).
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo nome; o campo é o último.
+- tapOn:
+    text: "Como registrar"
+    index: -1
 - waitForAnimationToEnd
 - tapOn: "Carga e repetições"
 - tapOn: "Salvar e adicionar"
@@ -79,7 +82,10 @@ onFlowComplete:
     visible: "Adicionar 1"
     timeout: 20000
 - assertVisible: "Da família"
-- tapOn: "Buscar por nome"
+# No iPhone o toque no meio do campo deixa o cursor no meio do texto; no fim do campo, apaga tudo.
+- tapOn:
+    text: "Buscar por nome"
+    point: "95%,50%"
 - eraseText: 40
 - inputText: "supino reto com"
 - waitForAnimationToEnd
