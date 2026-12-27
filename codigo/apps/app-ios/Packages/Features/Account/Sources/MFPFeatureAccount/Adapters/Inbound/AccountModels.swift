@@ -66,7 +66,8 @@ public final class IntroModel {
         case .success: next = .accountStart
         case .blocked: next = .accountBlocked
         case .cancelled: break
-        case .failed, .restricted: outcome = result
+        // `refused` only comes from a reauthentication.
+        case .failed, .restricted, .refused: outcome = result
         }
     }
 }
@@ -249,8 +250,10 @@ public final class ProfileModel {
         needsReauth = false
         error = false
         reauthRefused = false
-        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        // FL-IDF-AUTH-05 E1: refused, or with another account. Closing the browser changes nothing (A3); without network it
+        // is the connection that failed.
         let outcome = await session.reauthenticate()
-        reauthRefused = outcome == .failed || outcome == .restricted
+        reauthRefused = outcome == .refused
+        error = outcome == .failed
     }
 }

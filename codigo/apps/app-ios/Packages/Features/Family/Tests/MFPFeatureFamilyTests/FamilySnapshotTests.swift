@@ -199,7 +199,7 @@ import MFPFeatureFamilyFakes
 
     private struct RefusedSession: SessionProvider {
         func accessToken() async -> String? { nil }
-        func reauthenticate() async -> SignInOutcome { .failed }
+        func reauthenticate() async -> SignInOutcome { .refused }
         func signOut() async {}
     }
 
