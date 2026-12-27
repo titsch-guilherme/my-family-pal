@@ -294,7 +294,7 @@ public struct SessionView: View {
             MfpChip(T.healthNote, action: {}) { MfpStrokeIcon(HealthGlyph.note, size: 18) }
                 .disabled(model.isPreview)
             // "Pular exercício" também nos chips, como o protótipo (RF-SAU-EXECUCAO-005 C04).
-            if !model.isPreview {
+            if !model.isPreview, !e.isReplaced {
                 MfpChip(T.sessionSkipExercise, action: { model.skipExercise() }) { MfpStrokeIcon(HealthGlyph.skipChip, size: 18) }
             }
         }
@@ -332,7 +332,8 @@ public struct SessionView: View {
             }
             // "Adicionar série" e, ao lado, "Remover série" quando há uma série por fazer que pode sair (RF-SAU-EXECUCAO-003).
             if !model.isPreview { HStack(spacing: 0) {
-                setAction(HealthGlyph.plus, T.healthAddSet) { model.addSet() }
+                // O trocado hoje que ficou na sessão tem só as séries feitas (RF-SAU-EXECUCAO-005 C12).
+                if !e.isReplaced { setAction(HealthGlyph.plus, T.healthAddSet) { model.addSet() } }
                 if let r = e.removableSet, index == model.session?.currentIndex {
                     setAction(HealthGlyph.minus, T.sessionRemoveSet) {
                         model.removeSet(r)
@@ -432,6 +433,7 @@ public struct SessionView: View {
                     .frame(width: 56, height: 56)
                     .disabled(model.isPreview)
                     .accessibilityLabel(T.exercisesSwapTitle)
+                    .disabled(s.current?.isReplaced == true)
                 Group {
                     if model.isPreview {
                         MfpButton(T.sessionStartWorkout, large: true) { Task { await model.startWorkout() } }
@@ -504,7 +506,9 @@ public struct SessionView: View {
             VStack(spacing: MfpSpace.s2) {
                 // Sem iniciar, nada muda o treino de hoje: fica só o histórico, como no Android.
                 if !model.isPreview {
-                    HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
+                    if !e.isReplaced {
+                        HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
+                    }
                     HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.openAdd() }
                     if model.inSuperset {
                         HealthActionRow(glyph: HealthGlyph.superset, title: T.workoutsUndoSuperset) { model.toggleSuperset() }
@@ -609,12 +613,13 @@ public struct SessionView: View {
     /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
     /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
-        if list.count > 6 {
-            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+        // The box is of the visible area, closed at the bottom while the rows roll inside it. Over 20 rows never fit a sheet.
+        if list.count > 20 {
+            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
         } else if !list.isEmpty {
             ViewThatFits(in: .vertical) {
                 VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList()
-                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
             }
         }
     }
@@ -629,6 +634,8 @@ public struct SessionView: View {
                 } trailing: {
                     if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                 }
+                // The line between the rows takes its own point, as in the prototype.
+                .padding(.bottom, i < list.count - 1 ? 1 : 0)
                 .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
                 .contentShape(.rect)
             }
