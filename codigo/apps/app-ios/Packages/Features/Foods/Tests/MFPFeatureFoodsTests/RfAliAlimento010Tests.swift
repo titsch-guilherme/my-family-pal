@@ -40,4 +40,11 @@ import Testing
         let added = try #require(await family(w, "alimento-granola-caseira")?.measures.last)
         #expect(added.name == "pote pequeno" && added.baseAmount == 45)
     }
+
+    @Test("[RF-ALI-ALIMENTO-010] a medida sem nome é \"porção\" no alimento e em \"Quanto?\" (DIV-2224)") func measureWithoutAName() {
+        let portion = Measure("medida-1", kind: "serving", name: nil, baseAmount: 50)
+        #expect(Fmt.measureName(portion) == "porção")
+        #expect(Fmt.defaultMeasureName("serving") == "porção")
+        #expect(DiaryFmt.measureOption(portion, liquid: false) == "porção (50 g)")
+    }
 }
