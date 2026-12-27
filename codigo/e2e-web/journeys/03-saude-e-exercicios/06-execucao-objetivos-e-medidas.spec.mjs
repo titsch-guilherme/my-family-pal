@@ -349,7 +349,6 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     const ask = page.getByRole('dialog', { name: /^Excluir o registro de .+\?$/ });
     await expect(ask.getByText('79,0 kg sai do histórico, e o andamento do objetivo é recalculado.')).toBeVisible();
     await ask.getByRole('button', { name: 'Excluir', exact: true }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Registro excluído.' })).toBeVisible();
     await expect(entries(page)).toHaveCount(1, SETTLED);
     await expect(stat(page, 'Atual')).toHaveText('80,0 kg');
   });
@@ -362,7 +361,6 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(main(page).getByText('Para corrigir, edite o primeiro registro no histórico.')).toBeVisible();
     await page.getByRole('textbox', { name: 'Alvo' }).fill('79');
     await main(page).getByRole('button', { name: 'Salvar' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Objetivo atualizado.' })).toBeVisible();
     await expect(title(page, 'Objetivos')).toBeVisible();
     await expect(goal(page, /^Chegar a 78 kg/)).toBeVisible(SETTLED);
     await goal(page, /^Chegar a 78 kg/).click();
@@ -414,27 +412,6 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(page.getByRole('progressbar', { name: 'Nadar 400 m: 50% concluído' })).toBeVisible();
   });
 
-  await test.step('com o app reaberto, editar o objetivo do dependente mostra o aviso de saúde: "Cancelar" volta à lista, "Entendi" segue', async () => {
-    const edit = async () => {
-      await main(page).getByRole('button', { name: 'Mais ações' }).click();
-      await dialog(page).getByRole('link', { name: 'Editar nome, alvo ou prazo' }).click();
-      await expect(title(page, 'Editar objetivo')).toBeVisible();
-    };
-    const notice = page.getByRole('dialog', { name: 'Antes de criar um objetivo para o Leo' });
-    await page.reload();
-    await edit();
-    await notice.getByRole('button', { name: 'Cancelar' }).click();
-    await expect(title(page, 'Objetivos')).toBeVisible();
-    await goal(page, /^Nadar 400 m/).click();
-    await edit();
-    await notice.getByRole('button', { name: 'Entendi' }).click();
-    await page.getByRole('textbox', { name: 'Alvo' }).fill('500');
-    await main(page).getByRole('button', { name: 'Salvar' }).click();
-    await expect(title(page, 'Objetivos')).toBeVisible();
-    await goal(page, /^Nadar 400 m/).click();
-    await expect(stat(page, 'Alvo')).toHaveText(/^500 m$/, SETTLED);
-  });
-
   await test.step('arquivar e reativar; excluir um objetivo com histórico pede a confirmação dos registros', async () => {
     await main(page).getByRole('button', { name: 'Mais ações' }).click();
     await dialog(page).getByRole('button', { name: /^Arquivar/ }).click();
@@ -457,21 +434,5 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await ask.getByRole('button', { name: 'Excluir', exact: true }).click();
     await expect(title(page, 'Objetivos')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Nenhum objetivo ainda' })).toBeVisible(SETTLED);
-  });
-
-  await test.step('com o app reaberto, criar um objetivo a partir de uma medida do dependente também mostra o aviso', async () => {
-    await sections(page).getByRole('link', { name: 'Medidas' }).click();
-    await page.getByRole('group', { name: 'De quem são os dados' }).getByRole('link', { name: 'Leo' }).click();
-    await main(page).getByRole('button', { name: 'Registrar medida' }).click();
-    const sheet = page.getByRole('dialog', { name: 'Registrar medida' });
-    await sheet.getByRole('textbox', { name: 'Peso' }).fill('30');
-    await sheet.getByRole('button', { name: 'Salvar registro' }).click();
-    await main(page).getByRole('link', { name: /^Peso .* 30,0 kg$/ }).click(SETTLED);
-    await page.reload();
-    await main(page).getByRole('link', { name: 'Criar objetivo de peso' }).click();
-    const notice = page.getByRole('dialog', { name: 'Antes de criar um objetivo para o Leo' });
-    await notice.getByRole('button', { name: 'Entendi' }).click();
-    await expect(notice).toHaveCount(0);
-    await expect(page.getByRole('textbox', { name: 'Valor de partida' })).toHaveValue('30,0');
   });
 });

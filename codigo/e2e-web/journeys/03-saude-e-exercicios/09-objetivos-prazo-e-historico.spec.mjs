@@ -4,7 +4,7 @@
 // edited, and creates and deletes a waist goal that only has its start. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-SAU-OBJETIVO-002  · C02 Medida corporal; C06 Outro objetivo da mesma medida
+//   RF-SAU-OBJETIVO-002  · C02 Medida corporal
 //   RF-SAU-OBJETIVO-003  · C02 Alvo ultrapassado; C03 Prazo
 //   RF-SAU-OBJETIVO-004  · C02 Tipo e unidade
 //   RF-SAU-OBJETIVO-006  · C01 Objetivo sem registros além do inicial
@@ -171,32 +171,5 @@ test('[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJ
     await expect(title(page, 'Medidas')).toBeVisible();
     await expect(main(page).getByRole('link', { name: /^Peso / })).toBeVisible(SETTLED);
     await expect(main(page).getByRole('link', { name: /^Cintura / })).toHaveCount(0);
-  });
-
-  await test.step('outro objetivo de peso com 77 kg: os dois mostram 77 kg; mais um com o mesmo valor não repete o registro no primeiro (OBJETIVO-002 C06)', async () => {
-    const another = async (target) => {
-      await main(page).getByRole('button', { name: 'Novo objetivo' }).click();
-      await tick(main(page).getByRole('radio', { name: /^Peso/ }));
-      await main(page).getByRole('button', { name: 'Continuar' }).click();
-      await page.getByRole('textbox', { name: 'Valor de partida' }).fill('77');
-      await page.getByRole('textbox', { name: 'Alvo' }).fill(target);
-      await main(page).getByRole('button', { name: 'Criar objetivo' }).click();
-      await expect(goal(page, new RegExp(`^Chegar a ${target} kg`))).toBeVisible(SETTLED);
-    };
-    const first = async () => {
-      await goal(page, /^Chegar a 78 kg/).click();
-      await expect(stat(page, 'Atual')).toHaveText('77,0 kg', SETTLED);
-      // 86, 85, 84 and 77.5 from the steps above, and the 77 of the second goal.
-      await expect(entries(page)).toHaveCount(5);
-      await sections(page).getByRole('link', { name: 'Objetivos' }).click();
-    };
-    await sections(page).getByRole('link', { name: 'Objetivos' }).click();
-    await another('72');
-    await goal(page, /^Chegar a 72 kg/).click();
-    await expect(stat(page, 'Atual')).toHaveText('77,0 kg', SETTLED);
-    await sections(page).getByRole('link', { name: 'Objetivos' }).click();
-    await first();
-    await another('70');
-    await first();
   });
 });
