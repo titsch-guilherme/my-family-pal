@@ -24371,8 +24371,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24395,8 +24395,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24419,8 +24419,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24443,8 +24443,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:31",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24467,8 +24467,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24491,8 +24491,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24515,8 +24515,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -24539,8 +24539,8 @@
       "descricao": "Leitor de código de barras",
       "roteiro": "adicionar-alimento-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:32",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29230,8 +29230,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29251,8 +29251,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29272,8 +29272,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29293,8 +29293,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29314,8 +29314,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29335,8 +29335,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29356,8 +29356,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29377,8 +29377,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "alimentos-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:33:39",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:02:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43046,8 +43046,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43067,8 +43067,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43088,8 +43088,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43109,8 +43109,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43130,8 +43130,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43151,8 +43151,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43172,8 +43172,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -43193,8 +43193,8 @@
       "descricao": "Ler o código de barras do ingrediente",
       "roteiro": "receitas-ingrediente-leitor",
       "dados": "app com adaptadores simulados",
-      "sha": "a2d08d7091",
-      "capturado_em": "2026-12-27T13:34:01",
+      "sha": "cd407d26c7",
+      "capturado_em": "2026-12-27T15:03:14",
       "origem": "swift-snapshot-testing"
     },
     {
