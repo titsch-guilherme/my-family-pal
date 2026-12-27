@@ -75,6 +75,13 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-01-09-senha-errada
 
 # Senha certa: a conta é excluída na hora, sem repetir os passos, e a pessoa volta à entrada.
+# O toque no meio do campo põe o cursor no meio da senha errada, e apagar só tira o que vem antes dele: o toque no fim da
+# linha, antes do botão "Mostrar senha", põe o cursor no fim.
+- tapOn:
+    text: "Senha atual"
+    index: 1
+    point: "80%,50%"
+- eraseText: 80
 - runFlow:
     file: ../../subflows/preencher.yaml
     env:
