@@ -349,6 +349,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     const ask = page.getByRole('dialog', { name: /^Excluir o registro de .+\?$/ });
     await expect(ask.getByText('79,0 kg sai do histórico, e o andamento do objetivo é recalculado.')).toBeVisible();
     await ask.getByRole('button', { name: 'Excluir', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Registro excluído.' })).toBeVisible();
     await expect(entries(page)).toHaveCount(1, SETTLED);
     await expect(stat(page, 'Atual')).toHaveText('80,0 kg');
   });
@@ -361,6 +362,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(main(page).getByText('Para corrigir, edite o primeiro registro no histórico.')).toBeVisible();
     await page.getByRole('textbox', { name: 'Alvo' }).fill('79');
     await main(page).getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Objetivo atualizado.' })).toBeVisible();
     await expect(title(page, 'Objetivos')).toBeVisible();
     await expect(goal(page, /^Chegar a 78 kg/)).toBeVisible(SETTLED);
     await goal(page, /^Chegar a 78 kg/).click();
