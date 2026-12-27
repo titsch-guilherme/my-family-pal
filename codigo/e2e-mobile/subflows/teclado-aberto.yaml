@@ -12,3 +12,8 @@ name: o teclado continua aberto no campo
       - extendedWaitUntil:
           visible: "space|espaço|Espaço"
           timeout: 5000
+          # O simulador às vezes não traz o teclado de volta (2026-12-27, jornada 00/01), e isso não é defeito do app: a
+          # jornada segue, com um aviso no log, e a ação é tocada onde está. A ação acima do teclado aberto também é
+          # provada no teste nativo KeyboardAndSheetUITests (RF-APP-TELA-001 C02).
+          optional: true
+      - waitForAnimationToEnd
