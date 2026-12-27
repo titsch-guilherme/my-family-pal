@@ -78,11 +78,13 @@ onFlowComplete:
 - waitForAnimationToEnd
 - eraseText: 6
 - inputText: "45"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - runFlow: ../../subflows/tocar-descanso-entre-series.yaml
 - eraseText: 6
 - inputText: "3:00"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - takeScreenshot: ${PLAT}-e2e-03-52-prancha-por-tempo
@@ -234,6 +236,7 @@ onFlowComplete:
     timeout: 30000
 - tapOn: "Carga da série 1"
 - inputText: "60"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Registrar série"
 - extendedWaitUntil:
     visible: "Agora não"
@@ -275,6 +278,7 @@ onFlowComplete:
 - tapOn: "Carga da série 1"
 - eraseText: 6
 - inputText: "62,5"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - tapOn: "Aplicar às séries seguintes.*"

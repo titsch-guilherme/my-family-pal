@@ -109,6 +109,7 @@ onFlowComplete:
     below: "Supino reto com barra · Série 1"
 - eraseText: 4
 - inputText: "10"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     notVisible: "Supino reto com barra · Série 1"
@@ -130,6 +131,7 @@ onFlowComplete:
     below: "Nota · Supino reto com barra"
     index: 1
 - inputText: "Banco no furo tres"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "nota: Banco no furo tres"
@@ -209,6 +211,7 @@ onFlowComplete:
     below: "Repetições"
 - eraseText: 4
 - inputText: "11"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "Pronto"
