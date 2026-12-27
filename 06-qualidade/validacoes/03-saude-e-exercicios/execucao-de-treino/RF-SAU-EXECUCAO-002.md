@@ -110,6 +110,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Corrigir série já registrada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
 | C07 Corrigir série já registrada | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E32 | passou |
 | C07 Corrigir série já registrada | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E32 | passou |
+| C07 Corrigir série já registrada | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionScreenSheetsTests.swift` | Local (swift test, macOS) | E37 | passou |
 | C08 Registrar ao fechar o teclado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
 | C08 Registrar ao fechar o teclado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E32 | passou |
 | C09 Fechar o teclado com campo vazio | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
@@ -163,6 +164,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E34 | 2026-12-24 | `7e0b5705b` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: unit-jvm e Roborazzi do módulo 03, 793 testes |
 | E35 | 2026-12-24 | `45c5ad551` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: workouts 392, goals 119, ui-web 133, teclado 16, command-side 295, query-side 173, api-agente 607; 55 capturas web |
 | E36 | 2026-12-24 | `45c5ad551` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: unit-jvm e Roborazzi do módulo 03, 793 testes; Maestro 2 e E2E 10 no emulador |
+| E37 | 2026-12-27 | `04b9e7480` | Local (swift test, macOS) | passou | app-ios: Workouts 481, Core 158, Goals 191; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
 
 ## 3. RNF verificados junto
 
