@@ -3,7 +3,7 @@
 // chosen and measured in two steps, as in a recipe (Receitas, `ingrediente`).
 
 import { ActionDock, Banner, Button, Checkbox, Field, IconButton, ListItem, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
-import { useId, useState } from 'react';
+import { useId, useState, type ComponentProps } from 'react';
 import { useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import {
@@ -34,7 +34,7 @@ export type Basis = FoodForm['basis'] | 'ingredients';
 /** Three options do not fit side by side on a phone: the text wraps instead of leaving the screen (DEC-1675). */
 const wrapping = (text: string) => <span style={{ whiteSpace: 'normal' }}>{text}</span>;
 
-export function BasisControl({ value, onChange }: { readonly value: Basis; readonly onChange: (value: Basis) => void }) {
+export function BasisControl({ value, ingredients = true, onChange }: { readonly value: Basis; readonly ingredients?: boolean; readonly onChange: (value: Basis) => void }) {
   return (
     <SegmentedControl
       mode="radio"
@@ -44,7 +44,7 @@ export function BasisControl({ value, onChange }: { readonly value: Basis; reado
       items={[
         { id: 'per100', label: wrapping(t.foods.per100g) },
         { id: 'perServing', label: wrapping(t.foods.perLabelServing) },
-        { id: 'ingredients', label: wrapping(t.foods.byIngredients) },
+        ...(ingredients ? [{ id: 'ingredients' as const, label: wrapping(t.foods.byIngredients) }] : []),
       ]}
     />
   );
@@ -61,6 +61,8 @@ export function CompositeFoodForm(props: {
   readonly editing: FoodDetail | undefined;
   readonly done: (foodId: string) => string;
   readonly replace: boolean;
+  /** Registers the product of a barcode nobody has, without leaving this form. */
+  readonly registerByCode: ComponentProps<typeof FoodPicker>['registerByCode'];
   readonly onBasis: (basis: FoodForm['basis'], typed: { readonly name: string; readonly category: string }) => void;
 }) {
   const { context, editing } = props;
@@ -86,6 +88,7 @@ export function CompositeFoodForm(props: {
         titles={{ search: t.recipes.chooseIngredient, quantity: t.recipes.ingredient }}
         exclude={editing?.foodId}
         refuse={(foodId) => (ingredients.some((i) => i.foodId === foodId) ? t.foods.duplicateIngredient : undefined)}
+        registerByCode={props.registerByCode}
         onBack={() => setPicking(false)}
         onDone={(ingredient) => {
           setIngredients((list) => [...list, ingredient]);

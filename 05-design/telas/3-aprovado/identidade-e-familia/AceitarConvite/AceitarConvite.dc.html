@@ -90,13 +90,13 @@
       <div class="proto-overlay">
         <div class="mfp-scrim mfp-scrim--contained"></div>
         <section class="mfp-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t">
-          <svg class="mfp-dialog__icon" style="color:var(--mfp-danger-fg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18"></path></svg>
+          <svg class="mfp-dialog__icon" style="color:var(--mfp-danger-fg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"></path><path d="M12 10v5M12 18v.5"></path></svg>
           <h2 class="mfp-dialog__title" id="dlg-t">{{dialogTitle}}</h2>
           <ul class="proto-consequences">
             <sc-for list="{{dialogItems}}" as="d"><li>{{d}}</li></sc-for>
           </ul>
           <div class="mfp-dialog__actions">
-            <button type="button" class="mfp-button mfp-button--text" onClick="{{backToOther}}">Voltar</button>
+            <button type="button" class="mfp-button mfp-button--text" onClick="{{backToOther}}">Cancelar</button>
             <a class="mfp-button mfp-button--danger" href="../../../../_arquivo/0-prototipo-inicial/Main.dc.html">{{dialogConfirm}}</a>
           </div>
         </section>
@@ -171,15 +171,16 @@ class Component extends DCLogic {
     };
     const otherFamily = {
       ...invite, leadEnd: '.', showBanner: true, bannerClass: 'mfp-banner mfp-banner--warning',
-      bannerTitle: 'Você já participa da família Casa Silva',
+      bannerTitle: 'Você já participa da Casa Silva',
       bannerBody: 'Para entrar nesta, é preciso sair da atual. Cada conta participa de uma família por vez.'
     };
     const swapItems = [
-      'Você perde o acesso ao cardápio, às metas e aos registros da família Casa Silva.',
-      'Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a família Casa Silva; as receitas que você criou continuam lá.',
+      'Você perde o acesso ao cardápio, às metas e aos registros da Casa Silva.',
+      'Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a Casa Silva; as receitas que você criou continuam lá.',
       'Você entra na família de Guilherme como Membro, com o nome Pedro.',
       'Para voltar à Casa Silva, você precisará de um novo convite.'
     ];
+    const switchButtons = [A('mfp-button--danger mfp-button--lg', 'Sair da família atual e aceitar', go('trocarConfirmar')), L('mfp-button--outline mfp-button--lg', 'Manter minha família', home)];
     const V = {
       carregando: { isLoading: true, buttons: [] },
       valido: { ...invite, showLegal: true, buttons: [google('Entrar com Google e aceitar', home)] },
@@ -200,23 +201,23 @@ class Component extends DCLogic {
       },
       outraFamilia: {
         ...otherFamily,
-        buttons: [A('mfp-button--danger mfp-button--lg', 'Sair da família atual e aceitar', go('trocarConfirmar')), L('mfp-button--outline mfp-button--lg', 'Manter minha família', home)],
+        buttons: switchButtons,
         tbc: ''
       },
       trocarConfirmar: {
-        ...otherFamily, buttons: [], showDialog: true,
-        dialogTitle: 'Sair da família Casa Silva e entrar na família de Guilherme?', dialogItems: swapItems, dialogConfirm: 'Sair e aceitar'
+        ...otherFamily, buttons: switchButtons, showDialog: true,
+        dialogTitle: 'Sair da Casa Silva e entrar na família de Guilherme?', dialogItems: swapItems, dialogConfirm: 'Sair e aceitar'
       },
       trocarUnicoAdulto: {
-        ...otherFamily, buttons: [], showDialog: true,
-        dialogTitle: 'Você é o único adulto da família Casa Silva',
-        dialogItems: ['Sair exclui a família Casa Silva, os perfis de dependentes, os convites pendentes e todos os dados.', 'Não dá para desfazer.', 'Depois, você entra na família de Guilherme como Membro.'],
+        ...otherFamily, buttons: switchButtons, showDialog: true,
+        dialogTitle: 'Você é o único adulto da Casa Silva',
+        dialogItems: ['Sair exclui a Casa Silva, os perfis de dependentes, os convites pendentes e todos os dados.', 'Não dá para desfazer.', 'Depois, você entra na família de Guilherme como Membro.'],
         dialogConfirm: 'Excluir a Casa Silva e aceitar'
       },
       saidaBloqueada: {
         ...invite, leadEnd: '.', showBanner: true, bannerClass: 'mfp-banner mfp-banner--warning',
         bannerTitle: 'Antes de sair, escolha outro administrador',
-        bannerBody: 'Você é o único administrador da família Casa Silva. Torne outro adulto administrador e abra este link de novo. O convite continua válido até expirar.',
+        bannerBody: 'Você é o único administrador da Casa Silva. Torne outro adulto administrador e abra este link de novo. O convite continua válido até expirar.',
         buttons: [L('mfp-button--secondary mfp-button--lg', 'Abrir a lista de membros', '../Familia/Familia.dc.html'), L('mfp-button--outline mfp-button--lg', 'Manter minha família', home)],
         tbc: ''
       },

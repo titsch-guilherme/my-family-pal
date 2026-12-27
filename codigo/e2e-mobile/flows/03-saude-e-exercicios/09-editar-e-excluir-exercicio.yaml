@@ -38,16 +38,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
 
 # Primeiro treino: o exercício da família nasce da busca sem resultado e volta marcado; entra com a rosca direta.
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "Subida da casa da Ana"
 - hideKeyboard
@@ -59,6 +58,14 @@ onFlowComplete:
     visible: "Novo exercício da família"
     timeout: 20000
 - tapOn: "Quadríceps"
+# Nada vem escolhido em "Como registrar": salvar assim mostra o aviso e fica na tela (EXERCICIO-003 C02, DIV-2149).
+- tapOn: "Salvar e adicionar"
+- extendedWaitUntil:
+    visible: "Escolha como registrar."
+    timeout: 10000
+- tapOn: "Como registrar"
+- tapOn: "Carga e repetições"
+- assertNotVisible: "Escolha como registrar."
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
     visible: "Adicionar 1"
@@ -69,15 +76,12 @@ onFlowComplete:
 - tapOn: "Escolher Rosca direta"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
-    visible: ".* · 2 exercícios"
+    visible: ".*2 exercícios.*"
     timeout: 30000
 - waitForAnimationToEnd
 
 # Segundo treino, com os mesmos dois exercícios.
-- tapOn: "Adicionar treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "subida da casa"
 - hideKeyboard
@@ -93,7 +97,7 @@ onFlowComplete:
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible:
-      text: ".* · 2 exercícios"
+      text: ".*2 exercícios.*"
       index: 1
     timeout: 30000
 - waitForAnimationToEnd
@@ -139,11 +143,11 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Voltar"
 - extendedWaitUntil:
-    visible: "Adicionar treino"
+    visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 - waitForAnimationToEnd
 - tapOn:
-    text: ".* · 2 exercícios"
+    text: ".*2 exercícios.*"
     index: 0
 - extendedWaitUntil:
     visible: "Subida da varanda da Ana"
@@ -151,11 +155,11 @@ onFlowComplete:
 - assertNotVisible: "Subida da casa da Ana"
 - tapOn: "Visão geral"
 - extendedWaitUntil:
-    visible: "Adicionar treino"
+    visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 - waitForAnimationToEnd
 - tapOn:
-    text: ".* · 2 exercícios"
+    text: ".*2 exercícios.*"
     index: 1
 - extendedWaitUntil:
     visible: "Subida da varanda da Ana"
@@ -163,7 +167,7 @@ onFlowComplete:
 - assertNotVisible: "Subida da casa da Ana"
 - tapOn: "Visão geral"
 - extendedWaitUntil:
-    visible: "Adicionar treino"
+    visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 
 # Excluir em uso: a confirmação diz que ele sai de 2 treinos (EXERCICIO-004 C02).
@@ -200,31 +204,33 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Voltar"
 - extendedWaitUntil:
-    visible: "Adicionar treino"
+    visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 # O serviço tira o exercício dos treinos logo depois do comando, e a tela lê os treinos quando abre: sai e volta até ver.
 - repeat:
     times: 5
     while:
       notVisible:
-        text: ".* · 1 exercício"
+        text: ".*1 exercício.*"
         index: 1
     commands:
       - tapOn: "Início"
       - extendedWaitUntil:
           visible: "(Bom|Boa) .*"
           timeout: 10000
-      - tapOn: "Saúde"
+      - tapOn:
+          text: "Saúde"
+          index: -1
       - extendedWaitUntil:
-          visible: "Adicionar treino"
+          visible: "Adicionar treino|Criar plano de treino"
           timeout: 20000
 - assertVisible:
-    text: ".* · 1 exercício"
+    text: ".*1 exercício.*"
     index: 1
-- assertNotVisible: ".* · 2 exercícios"
+- assertNotVisible: ".*2 exercícios.*"
 - waitForAnimationToEnd
 - tapOn:
-    text: ".* · 1 exercício"
+    text: ".*1 exercício.*"
     index: 0
 - extendedWaitUntil:
     visible: "Rosca direta"
@@ -232,7 +238,7 @@ onFlowComplete:
 - assertNotVisible: "Subida da varanda da Ana"
 - tapOn: "Visão geral"
 - extendedWaitUntil:
-    visible: "Adicionar treino"
+    visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 - tapOn: "Biblioteca de exercícios"
 - extendedWaitUntil:

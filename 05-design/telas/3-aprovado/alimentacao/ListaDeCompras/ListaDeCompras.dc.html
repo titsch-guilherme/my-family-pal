@@ -198,6 +198,7 @@ class Component extends DCLogic {
         move: () => this.setState({ state: 'mover', target: x[0] }),
         remove: go('removido') };
     };
+    const FROM = { Diario: ['Diario', 'hoje'], Receitas: ['Receitas', 'lista'], Alimentos: ['Alimentos', 'lista'] };
     const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
     return {
       ...vals, offline,
@@ -212,7 +213,7 @@ class Component extends DCLogic {
       states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
       onState: (e) => go(e.target.value)(),
       title: S.title || CFG.title, overline: S.overline || CFG.overline,
-      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false || size !== 'compact' ? '0px' : '64px',
+      backHref: L(FROM[q.get('from')] || S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false || size !== 'compact' ? '0px' : '64px',
       showSections: !!S.sections, showMembers: !!S.members, showTabs: S.tabs !== false,
       dockLabel: S.dock ? S.dock[0] : '', dockHref: S.dock ? L(S.dock[1]) : '',
       dock2Label: S.dock2 ? S.dock2[0] : '', dock2Href: S.dock2 ? L(S.dock2[1]) : '',

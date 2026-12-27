@@ -132,7 +132,7 @@ Cenário: Resumo das mudanças
 ```gherkin
 Cenário: Conteúdo da página
   Dado que a pessoa abre https://{domínio do ambiente}/delete-account/
-  Então ela lê o passo a passo no app: Perfil, "Excluir conta", entrar de novo com Google e confirmar
+  Então ela lê o passo a passo no app: Perfil, "Excluir conta", ler o que será excluído e confirmar que é ela: entrar de novo com o Google ou, em conta com e-mail e senha, digitar a senha atual
   E lê que o mesmo caminho existe no navegador, com o botão "Excluir pelo navegador"
   E lê o que é excluído: a conta e os dados da pessoa dentro da família
   E lê que, se ela for a única pessoa administradora ou o único adulto ativo, a família inteira deixa de existir
@@ -141,7 +141,7 @@ Cenário: Conteúdo da página
 Cenário: Excluir pelo navegador
   Quando a pessoa toca em "Excluir pelo navegador"
   Então ela vai para o web-app em /app/ no domínio do mesmo ambiente
-  E depois de entrar com Google segue o fluxo de RF-IDF-AUTH-010, com reautenticação e confirmação reforçada
+  E depois de entrar segue o fluxo de RF-IDF-AUTH-010, com reautenticação e confirmação reforçada
 
 Cenário: A página não exclui nada
   Então a página pública não tem formulário, não pede e-mail e não executa exclusão
@@ -151,8 +151,8 @@ Cenário: Perfil de dependente
   Então a página explica que um responsável remove o perfil do dependente na tela Família (RF-IDF-FAMILIA-007)
   E explica que um dependente com conta vinculada não exclui a própria conta; o responsável remove o perfil
 
-Cenário: Sem acesso à conta Google
-  Dado que a pessoa não consegue mais entrar com a conta Google
+Cenário: Sem acesso à conta
+  Dado que a pessoa não consegue mais entrar na conta, com o Google ou com e-mail e senha
   Então a página mostra o contato público support@my-family-pal.com para pedir a exclusão
 ```
 
@@ -164,7 +164,7 @@ Cenário: Sem acesso à conta Google
 | C02 Excluir pelo navegador | — | land, web | — | land, web |
 | C03 A página não exclui nada | land, web | land, web | — | land, web |
 | C04 Perfil de dependente | land, web | land, web | land, web | land, web |
-| C05 Sem acesso à conta Google | land, web | land, web | land, web | land, web |
+| C05 Sem acesso à conta | land, web | land, web | land, web | land, web |
 
 ### RF-LND-LEGAL-005 — Endereços legais estáveis para apps e lojas
 

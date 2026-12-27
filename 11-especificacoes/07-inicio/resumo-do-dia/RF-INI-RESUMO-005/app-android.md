@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-INI-RESUMO-005-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar o Início no Android
 rf: RF-INI-RESUMO-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android]
 base: 0b8c8d1d376864ab
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # RF-INI-RESUMO-005 · app-android — Atalho para o assistente
@@ -251,3 +251,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Tela `inicio/Inicio` (86b205ed→73ea735f) |
 | 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Componente `Widget` (322dbe14→37e87a4e) |
+| 2026-12-26 | status a fazer → em implementação | Implementar o Início no Android |

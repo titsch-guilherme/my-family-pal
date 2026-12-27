@@ -217,3 +217,6 @@ export function LoadState(props: { readonly of: ReadonlyArray<UseQueryResult<unk
     />
   );
 }
+
+/** The code of the refusal of the service, when there is one. */
+export const problemCode = (e: unknown): string | undefined => (e as { problem?: { code?: string } } | null)?.problem?.code;

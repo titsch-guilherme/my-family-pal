@@ -220,6 +220,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       [false, ['s3:PutObject']],
     ]);
     expect(JSON.stringify(reach[0]?.Resource)).toContain('/photos/*');
+    expect(JSON.stringify(ofType(stack, 'AWS::Lambda::Function'))).toContain('"DEPENDENT_PHOTOS":"true"');
     // The other wildcards of the function are the ones of the tracing and of the environment key.
     const wild = statements(stack).filter((s) => s.id.startsWith('ChatServiceRole') && JSON.stringify(s.Resource).includes('*'));
     expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));

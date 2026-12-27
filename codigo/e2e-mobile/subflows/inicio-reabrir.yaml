@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "fechar o app e abrir de novo no Início"
+---
+# Fecha o app de verdade (sem limpar os dados) e abre: o Início mostra o que estava guardado e atualiza os cartões.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "(Bom dia|Boa tarde|Boa noite), .*"
+    timeout: 30000
+- waitForAnimationToEnd

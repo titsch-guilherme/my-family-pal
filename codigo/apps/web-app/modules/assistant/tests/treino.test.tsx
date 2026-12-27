@@ -252,8 +252,15 @@ describe('the rest', () => {
     const { device } = await train();
     await touch('Registrar série');
     await wait(device, 90);
-    expect([device.pulses, device.vibrations]).toEqual([3, 1]);
+    expect([device.pulses, device.restEnds]).toEqual([3, 1]);
     expect(button('Registrar série')).toBeTruthy();
+  });
+
+  it('[RF-IA-TREINO-004] C03 Fim do descanso: um que acabou longe do painel não avisa atrasado', async () => {
+    const endsAt = new FakeDevice().time - 60_000;
+    const { device } = await train({ ...PULL, rest: { endsAt, totalSeconds: 90 } });
+    expect(button('Registrar série')).toBeTruthy();
+    expect([device.pulses, device.restEnds]).toEqual([0, 0]);
   });
 });
 

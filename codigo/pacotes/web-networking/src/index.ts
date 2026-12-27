@@ -11,6 +11,7 @@ export type {
 } from './http-client.ts';
 export { createFetchHttpClient, buildUrl, type FetchHttpClientOptions } from './fetch-http-client.ts';
 export { HttpError, isHttpError, isProblemDetails, type HttpErrorKind, type HttpErrorInit } from './http-error.ts';
+export { createCreationKeys, type CreationKeys } from './creation-keys.ts';
 export { command, query, type CommandCall, type QueryCall } from './cqrs.ts';
 export { readUntilProjected } from './read-until-projected.ts';
 export {

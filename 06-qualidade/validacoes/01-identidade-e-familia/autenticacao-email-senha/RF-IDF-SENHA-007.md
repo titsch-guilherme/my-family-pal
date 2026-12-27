@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app, servico-identidade-familia, infra]
 rf: RF-IDF-SENHA-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-SENHA-007 Trocar a senha no perfil
@@ -49,19 +49,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Item no perfil | web |  |  |  |  |  |
+| C01 Item no perfil | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C01 Item no perfil | and |  |  |  |  |  |
 | C01 Item no perfil | ios |  |  |  |  |  |
-| C02 Conta só com Google | web |  |  |  |  |  |
+| C02 Conta só com Google | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C02 Conta só com Google | and |  |  |  |  |  |
 | C02 Conta só com Google | ios |  |  |  |  |  |
 | C03 Trocar | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C03 Trocar | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
-| C03 Trocar | web |  |  |  |  |  |
+| C03 Trocar | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C03 Trocar | and |  |  |  |  |  |
 | C03 Trocar | ios |  |  |  |  |  |
 | C04 Senha atual errada | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
-| C04 Senha atual errada | web |  |  |  |  |  |
+| C04 Senha atual errada | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C04 Senha atual errada | and |  |  |  |  |  |
 | C04 Senha atual errada | ios |  |  |  |  |  |
 
@@ -72,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
+| E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 
 ## 3. RNF verificados junto
 
@@ -94,4 +95,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- **Apps:** as telas novas do login com e-mail e senha ainda não existem no Android, no iPhone nem no web. As linhas dos apps ficam vazias até a implementação.
+- **Apps:** as telas do login com e-mail e senha existem no web desde 2026-12-26. No Android e no iPhone ainda não: as linhas deles ficam vazias até a implementação.
+- As provas novas do web são de tela, com a rede simulada. Falta a jornada E2E em dev, que só pode rodar depois do merge.

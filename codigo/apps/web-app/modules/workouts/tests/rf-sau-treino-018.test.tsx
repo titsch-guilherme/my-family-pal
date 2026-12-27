@@ -78,6 +78,35 @@ describe('RF-SAU-TREINO-018', () => {
     await waitFor(() => expect(saved.queryByRole('button', { name: /^Força em 5 dias/ })).toBeNull());
   });
 
+  const failing = (method: string) => renderWorkouts('/workouts/plans', { variant: 'planos', protoStates: false, edit: (f) => void Object.assign(f.library, { [method]: () => Promise.reject(new Error('no answer')) }) });
+  const said = async () => expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+
+  it('[RF-SAU-TREINO-018] C02 Arquivar o plano ativo: quando falha, avisa, e o plano continua (DIV-2180)', async () => {
+    const fake = await failing('archiveWorkoutPlan');
+    fireEvent.click(await button('Arquivar'));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Arquivar' }));
+    await said();
+    expect(screen.getByRole('heading', { name: 'Plano de treino ativo' })).toBeTruthy();
+    expect(plansOf(fake).find((p) => p.planId === 'p-ppl')!.active).toBe(true);
+  });
+
+  it('[RF-SAU-TREINO-018] C03 Escolher um plano guardado próprio: quando falha, avisa, e fica na tela dos planos (DIV-2180)', async () => {
+    await failing('chooseWorkoutPlan');
+    fireEvent.click(await button(/^Força em 5 dias/));
+    fireEvent.click(await button('Usar este plano de treino'));
+    await said();
+    expect(screen.getByRole('button', { name: /^Força em 5 dias/ })).toBeTruthy();
+  });
+
+  it('[RF-SAU-TREINO-018] C05 Excluir um plano guardado: quando falha, avisa, e o plano continua (DIV-2180)', async () => {
+    await failing('deleteWorkoutPlan');
+    fireEvent.click(await button(/^Força em 5 dias/));
+    fireEvent.click(await button('Excluir plano de treino'));
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' }));
+    await said();
+    expect(screen.getByRole('button', { name: /^Força em 5 dias/ })).toBeTruthy();
+  });
+
   it('[RF-SAU-TREINO-018] C06 Dependente', async () => {
     await renderWorkouts(`/workouts/plans?member=${THEO}`, {
       variant: 'planos',

@@ -47,12 +47,13 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][R
     expect((await request.post(command('DeleteTestAccount'), { data: { email: 'alguem@example.com' }, headers: withKey })).status()).toBe(400);
   });
 
-  await test.step('introdução: Google, orientação de convite, aviso legal e o formulário de teste', async () => {
+  await test.step('introdução: Google, orientação de convite, aviso legal e o formulário de e-mail e senha', async () => {
     await openSignIn(page, env);
     await expect(page.getByText('Tem um convite? Abra o link recebido.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Termos de Uso' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Política de Privacidade', exact: true })).toBeVisible();
-    await expect(page.getByText('Só para contas de teste neste ambiente.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Esqueci minha senha' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Criar conta com e-mail' })).toBeVisible();
     // Empty fields: the button stays disabled.
     await expect(page.getByRole('button', { name: 'Entrar com e-mail' })).toBeDisabled();
   });
@@ -77,8 +78,9 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][R
 
   await test.step('não aceitar: a conta não é criada e a pessoa volta à entrada', async () => {
     await page.getByRole('button', { name: 'Não aceito' }).click();
-    // The scenario asks for the return to the entry. The sign-out goes through Cognito and reloads the page,
-    // so the "Conta não criada" notice of the terms screen never shows on the deployed web app.
+    // The sign-out goes through Cognito and reloads the page; the refusal still shows after it.
+    await expect(page.getByText('Conta não criada', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Voltar ao início' }).click();
     await expect(intro(page)).toBeVisible();
     await signInWithPassword(page, account);
     // Nothing was registered: the terms come again.

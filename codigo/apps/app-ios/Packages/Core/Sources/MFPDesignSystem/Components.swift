@@ -7,7 +7,7 @@ import SwiftUI
 
 /// Variantes do botão de conteúdo.
 /// `onBrandSecondary` and `onBrandText`: on a brand card (`mfp-card--brand`), as the Início notice draws them.
-public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text, danger, google, onBrandSecondary, onBrandText }
+public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text, danger, dangerText, google, onBrandSecondary, onBrandText }
 
 /// Tamanhos: pequeno 40 pt (alvo de 44 pt), médio 48 pt e grande 54 pt.
 public enum MfpButtonSize: Sendable {
@@ -49,10 +49,14 @@ public struct MfpButtonStyle: ButtonStyle {
         case .google: (MfpColor.bgSurface, MfpColor.textPrimary, MfpColor.textPrimary)
         case .text: (.clear, MfpColor.actionSecondaryFg, nil)
         case .danger: (MfpColor.dangerBg, MfpColor.dangerFg, MfpColor.dangerFg)
+        case .dangerText: (.clear, MfpColor.dangerFg, nil)
         case .onBrandSecondary: (MfpColor.bgSurface, MfpColor.textPrimary, nil)
         case .onBrandText: (.clear, MfpColor.textOnBrand, nil)
         }
     }
+
+    /// Only the label: no fill and no border, even when disabled.
+    private var textOnly: Bool { variant == .text || variant == .dangerText || variant == .onBrandText }
 
     public func makeBody(configuration: Configuration) -> some View {
         let c = colors
@@ -60,12 +64,12 @@ public struct MfpButtonStyle: ButtonStyle {
             .multilineTextAlignment(.center)
             .font(size == .large ? MfpFont.buttonLarge : size == .small ? MfpFont.sans(14, .body, .bold) : MfpFont.button)
             .foregroundStyle(c.fg)
-            .padding(.horizontal, variant == .text || variant == .onBrandText ? MfpSpace.s4 : size.paddingX)
+            .padding(.horizontal, textOnly ? MfpSpace.s4 : size.paddingX)
             // mfp-button--block vale também para o botão de texto (Sair da conta, Não aceito: centralizados na coluna).
             .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: size.height)
             .background(c.bg, in: .capsule)
             .overlay {
-                if !enabled && variant != .text && variant != .onBrandText {
+                if !enabled && !textOnly {
                     // `border-style: dashed` de 1,5 no Chrome: traço de 3 (2 × a largura) e vão de 2, período de 5.
                     RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
                 } else if let border = c.border {
@@ -128,24 +132,27 @@ public struct MfpButton: View {
     /// Stroke glyph of the prototype (`MfpGlyph`), 20 pt; preferred over `systemImage`.
     let glyph: String?
     let fullWidth: Bool
+    /// After the label: how many, in the module's colors, as in "Filtros 2". Decorative: the caller's label says it.
+    let count: (text: String, module: MfpModule)?
     let action: () -> Void
     @Environment(\.mfpInlineButtons) private var inline
 
     public init(_ title: String, variant: MfpButtonVariant = .primary, busy: Bool = false, large: Bool = false,
                 size: MfpButtonSize? = nil, systemImage: String? = nil, glyph: String? = nil, fullWidth: Bool = true,
-                action: @escaping () -> Void) {
+                count: (text: String, module: MfpModule)? = nil, action: @escaping () -> Void) {
         self.title = title; self.variant = variant; self.busy = busy; self.size = size ?? (large ? .large : .medium)
-        self.systemImage = systemImage; self.glyph = glyph; self.fullWidth = fullWidth; self.action = action
+        self.systemImage = systemImage; self.glyph = glyph; self.fullWidth = fullWidth; self.count = count; self.action = action
     }
 
     public var body: some View {
-        Button(role: variant == .danger ? .destructive : nil) { if !busy { action() } } label: {
+        Button(role: variant == .danger || variant == .dangerText ? .destructive : nil) { if !busy { action() } } label: {
             HStack(spacing: variant == .google ? MfpSpace.s3 : MfpSpace.s2) {
                 if busy { ProgressView().controlSize(.small).tint(variant == .primary ? MfpColor.actionPrimaryFg : MfpColor.textPrimary) }
                 else if variant == .google { GoogleMark() }
                 else if let glyph { StrokeGlyph(glyph, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true) }
                 else if let systemImage { Image(systemName: systemImage).font(.system(size: 18, weight: .semibold)) }
                 Text(title)
+                if let count { MfpBadge(count.text, module: count.module).accessibilityHidden(true) }
             }
         }
         .buttonStyle(MfpButtonStyle(variant, size: size, fullWidth: fullWidth && !inline))

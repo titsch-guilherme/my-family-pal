@@ -17,12 +17,14 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -166,10 +168,10 @@ class FoodsScreens(
     }
 
     fun list() = FoodsListViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
-    fun barcode() = FoodBarcodeViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodBarcodeRoute(vm) } }
+    fun barcode(ingredientFor: IngredientFor? = null) = FoodBarcodeViewModel(world.diary, world.useCases, world.changes, world.createdFood).also { vm -> show { FoodBarcodeRoute(vm, ingredientFor) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
-    fun form(id: String? = null, barcode: String? = null, forRecipe: Boolean = false) =
-        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, forRecipe) } }
+    fun form(id: String? = null, barcode: String? = null, ingredientFor: IngredientFor? = null) =
+        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, ingredientFor) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun menuMeals(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMenuMealsRoute(id, vm) } }
@@ -258,6 +260,18 @@ class FoodsScreens(
         repeat(scrollables.fetchSemanticsNodes().size) { i ->
             scrollables[i].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
         }
+        idle(1_000)
+    }
+
+    /** Scrolls until [text] is at the middle of the window's height, where a capture script item with `rolar_ate` is drawn. */
+    fun scrollToMiddle(text: String) {
+        val target = node(text).fetchSemanticsNode()
+        val area = generateSequence(target.parent) { it.parent }.first {
+            it.config.contains(SemanticsActions.ScrollBy) && it.config.contains(SemanticsProperties.VerticalScrollAxisRange)
+        }
+        val windowMiddle = compose.onRoot().fetchSemanticsNode().size.height / 2f
+        val missing = target.positionInWindow.y + target.size.height / 2f - windowMiddle
+        compose.runOnUiThread { area.config[SemanticsActions.ScrollBy].action?.invoke(0f, missing) }
         idle(1_000)
     }
 

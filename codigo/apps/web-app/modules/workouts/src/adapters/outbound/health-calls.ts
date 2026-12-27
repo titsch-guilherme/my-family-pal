@@ -14,7 +14,7 @@ import type { HttpHousehold } from './http-household.ts';
 
 export interface HealthCalls {
   get<T>(name: string, params: Record<string, string>, call?: Call): Promise<T>;
-  send<T>(name: string, body: object): Promise<CommandAccepted<T>>;
+  send<T>(name: string, body: object, idempotencyKey?: string): Promise<CommandAccepted<T>>;
   /** Commands sent through this API client whose answer carried `versions` (the screens skip the waits by time after them). */
   versionedCommands(): number;
 }
@@ -50,8 +50,8 @@ export function createHealthCalls(client: HttpClient, household: HttpHousehold):
         call?.signal,
       );
     },
-    async send<T>(name: string, body: object) {
-      const accepted = await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } });
+    async send<T>(name: string, body: object, idempotencyKey?: string) {
+      const accepted = await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body }, ...(idempotencyKey ? { idempotencyKey } : {}) });
       if (versions.record(accepted.versions)) versioned.count += 1;
       return accepted;
     },
