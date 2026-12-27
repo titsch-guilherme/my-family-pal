@@ -36,6 +36,7 @@ import UIKit
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {
         try await Captura.gravar(id, secao: 0) {
             AddFoodView(model: m, snackbar: snackbar, navigator: nil, onBack: {}, onNavigate: { _ in }, sheet: sheet)
+                .environment(\.barcodeReader, FlashlightOfferedReader())
         }
     }
 
@@ -43,7 +44,7 @@ import UIKit
         let mostrar = aviso(notice)
         try await Captura.gravar(id, secao: secao, rolarAte: rolarAte) {
             let _ = mostrar()
-            tela()
+            tela().environment(\.barcodeReader, FlashlightOfferedReader())
         }
     }
 
@@ -699,6 +700,15 @@ import UIKit
         let m = await FoodsWorld().detail(paoDeQueijo)
         m.confirmDelete = true
         try await detalhe("alimentos-excluir", m)
+    }
+}
+
+/// The camera after a dark moment: the flashlight stays offered (RF-ALI-DIARIO-004 C02), as the prototype shows the reader.
+private struct FlashlightOfferedReader: BarcodeReader {
+    let access = CameraAccess.granted
+    func requestAccess() async -> CameraAccess { access }
+    func viewfinder(torch: Bool, onRead: @escaping (String, BarcodeFormat) -> Void, onLowLight: @escaping (Bool) -> Void) -> AnyView {
+        AnyView(Color.clear.onAppear { onLowLight(true); onLowLight(false) })
     }
 }
 #endif
