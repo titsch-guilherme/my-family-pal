@@ -42,10 +42,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 
 # Um exercício da família que conta para baixo (EXERCICIO-003 C05). "Cadeirinha na parede" já existe na biblioteca.
 - tapOn: "Buscar por nome"

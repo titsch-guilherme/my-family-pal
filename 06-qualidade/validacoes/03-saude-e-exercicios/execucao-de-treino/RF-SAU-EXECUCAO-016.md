@@ -131,6 +131,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Pausar o relógio da série | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E8 | passou |
 | C09 Digitar o tempo | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E8 | passou |
 | C11 Fora do app | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E8 | passou |
+| C01 Iniciar a contagem regressiva | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Contagem chega ao fim | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C03 Parar antes do fim | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C04 Um lado de cada vez | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C05 Registrar com o cronômetro | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C06 Cronômetro passa do alvo | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C07 Pausar o relógio da série | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C08 Cancelar sem registrar | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C09 Digitar o tempo | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C10 Um relógio de série por vez | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C11 Fora do app | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C12 App fechado durante a contagem | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C13 Leitor de tela | ios | mockado (modelos de tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C01 Iniciar a contagem regressiva | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C02 Contagem chega ao fim | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C04 Um lado de cada vez | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C05 Registrar com o cronômetro | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C06 Cronômetro passa do alvo | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C07 Pausar o relógio da série | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C11 Fora do app | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E11 | passou |
 
 ## 2. Execuções
 
@@ -148,6 +168,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-26 | `60fbb07014` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816), com a `main` do PR 842 (campo opcional `replaced`, que este app ainda não envia): app-android unit-jvm 892 |
 | E9 | 2026-12-26 | `53f761217a` | Local (Vitest, nuvem) | passou | código da `main` com o PR 842, rodado na revisão do [PR 842](https://github.com/titsch-guilherme/my-family-pal/pull/842): servico-saude 308 e 183, web-app workouts 446 |
 | E10 | 2026-12-26 | `53f761217a` | Local (Chromium, nuvem) | passou | as 9 telas do relógio no web, refeitas no [PR 842](https://github.com/titsch-guilherme/my-family-pal/pull/842) e aprovadas contra o protótipo na revisão dele |
+| E11 | 2026-12-27 | `b02424cd9d` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | app-ios sobre a junção do [PR 908](https://github.com/titsch-guilherme/my-family-pal/pull/908): Core 151, Workouts 435, Goals 169 e capturas do 03 126 |
 
 ## 3. RNF verificados junto
 
