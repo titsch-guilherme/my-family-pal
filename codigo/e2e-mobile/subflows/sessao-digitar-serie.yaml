@@ -13,6 +13,7 @@ name: "digitar a carga e registrar a série atual"
       - eraseText: 4
       - inputText: ${REPS}
 # No iPhone o teclado numérico sobe depois de digitar e leva o botão junto: espera a tecla de apagar e o fim da animação.
+# Num simulador em que o teclado some depois de digitar (sonda do rodar.sh), segue sem ele.
 - runFlow:
     when:
       platform: iOS
@@ -20,5 +21,6 @@ name: "digitar a carga e registrar a série atual"
       - extendedWaitUntil:
           visible: "Delete"
           timeout: 5000
+          optional: true
       - waitForAnimationToEnd
 - tapOn: "Registrar série"

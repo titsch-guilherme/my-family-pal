@@ -3,6 +3,7 @@ name: "[RF-SAU-OBJETIVO-002][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -16,8 +17,8 @@ onFlowComplete:
 #   RF-SAU-PROGRESSO-002 · C01 Gráfico; C02 Lista
 #   RF-SAU-PROGRESSO-005 · C03 Com objetivo ativo da mesma medida
 #   RF-SAU-PROGRESSO-006 · C01 Responsável registra
-# No iPhone a jornada vai até o valor inválido (OBJETIVO-002 C03 e PROGRESSO-001 C03): o detalhe do objetivo só mostra o
-# registro novo depois de aberto de novo (DIV-245). O teclado numérico não tem o sinal de menos; o inválido é vazio e zero.
+# O teclado numérico não tem o sinal de menos; o inválido é vazio e zero. No iPhone a linha do registro é um botão só, com
+# valor, data e nota, e o texto tem um espaço rígido antes do "·": as expressões aceitam as duas formas.
 
 - runFlow:
     file: ../../subflows/conta-em-treinos.yaml
@@ -133,190 +134,187 @@ onFlowComplete:
 - assertVisible: "Salvar registro"
 - takeScreenshot: ${PLAT}-e2e-03-58-valor-invalido
 
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Fechar"
+- tapOn:
+    text: "Descartar"
+    optional: true
+- extendedWaitUntil:
+    notVisible: "Salvar registro"
+    timeout: 10000
+
+# A partida vai para oito semanas atrás, e os registros vêm um por semana, em ordem de data no gráfico, com o
+# último e o alvo (PROGRESSO-002 C01).
+- scrollUntilVisible:
+    element: ".*valor de partida"
+    direction: DOWN
+- tapOn: ".*valor de partida"
+- extendedWaitUntil:
+    visible: "Partida do objetivo.*"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/objetivo-escolher-data.yaml
+    env: { DIAS: "49" }
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Partida do objetivo.*"
+    timeout: 10000
+- evalScript: ${output.semana = 6}
+- repeat:
+    times: 6
+    commands:
+      - runFlow:
+          file: ../../subflows/objetivo-registrar-valor.yaml
+          env:
+            VALOR: ${String(79 + output.semana)}
+            DIAS: ${String(output.semana * 7)}
+      - evalScript: ${output.semana = output.semana - 1}
+- runFlow: ../../subflows/voltar.yaml
+
+# Outro objetivo de peso: o registro de hoje, com nota, conta para os dois, sem perguntar em qual (PROGRESSO-005
+# C03). De 86 para 78, 79 kg é 87%; de 80 para 78, é 50%.
+- extendedWaitUntil:
+    visible: "Novo objetivo"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Novo objetivo"
+- runFlow:
+    file: ../../subflows/objetivo-escolher-tipo.yaml
+    env:
+      TIPO: "Peso corporal"
+- extendedWaitUntil:
+    visible: "PASSO 3 DE 3.*"
+    timeout: 5000
+- assertVisible: "Seu registro mais recente .*"
+- tapOn: "Alvo, kg"
+- inputText: "78"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
     when:
       platform: Android
     commands:
-      - waitForAnimationToEnd
-      - hideKeyboard
-      - waitForAnimationToEnd
-      - tapOn: "Fechar"
-      - tapOn:
-          text: "Descartar"
-          optional: true
-      - extendedWaitUntil:
-          notVisible: "Salvar registro"
-          timeout: 10000
-
-      # A partida vai para oito semanas atrás, e os registros vêm um por semana, em ordem de data no gráfico, com o
-      # último e o alvo (PROGRESSO-002 C01).
-      - scrollUntilVisible:
-          element: ".* · valor de partida"
-          direction: DOWN
-      - tapOn: ".*valor de partida"
-      - extendedWaitUntil:
-          visible: "Partida do objetivo · .*"
-          timeout: 10000
-      - tapOn: "Data, .*"
-      - tapOn: "Usar o modo de entrada de texto"
-      - eraseText: 12
-      - inputText: ${var d = new Date(); d.setDate(d.getDate() - 49); ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear()}
-      - tapOn: "OK"
-      - tapOn: "Salvar"
-      - extendedWaitUntil:
-          notVisible: "Partida do objetivo · .*"
-          timeout: 10000
-      - evalScript: ${output.semana = 6}
-      - repeat:
-          times: 6
-          commands:
-            - runFlow:
-                file: ../../subflows/objetivo-registrar-valor.yaml
-                env:
-                  VALOR: ${String(79 + output.semana)}
-                  DIAS: ${String(output.semana * 7)}
-            - evalScript: ${output.semana = output.semana - 1}
-      - runFlow: ../../subflows/voltar.yaml
-
-      # Outro objetivo de peso: o registro de hoje, com nota, conta para os dois, sem perguntar em qual (PROGRESSO-005
-      # C03). De 86 para 78, 79 kg é 87%; de 80 para 78, é 50%.
-      - extendedWaitUntil:
-          visible: "Novo objetivo"
-          timeout: 20000
-      - waitForAnimationToEnd
-      - tapOn: "Novo objetivo"
-      - runFlow:
-          file: ../../subflows/objetivo-escolher-tipo.yaml
-          env:
-            TIPO: "Peso corporal"
-      - extendedWaitUntil:
-          visible: "PASSO 3 DE 3.*"
-          timeout: 5000
-      - assertVisible: "Seu registro mais recente .*"
-      - tapOn: "Alvo, kg"
-      - inputText: "78"
-      - waitForAnimationToEnd
-      - hideKeyboard
-      - waitForAnimationToEnd
       - runFlow:
           file: ../../subflows/preencher.yaml
           env:
             CAMPO: "Nome do objetivo"
             TEXTO: "Reta final"
-      - waitForAnimationToEnd
-      - hideKeyboard
-      - waitForAnimationToEnd
-      - scrollUntilVisible:
-          element: "Criar objetivo"
-          direction: DOWN
-      - tapOn: "Criar objetivo"
-      - extendedWaitUntil:
-          visible: "Reta final: 0% concluído"
-          timeout: 20000
-      - tapOn: "Reta final"
-      - extendedWaitUntil:
-          visible: "Registrar peso"
-          timeout: 20000
-      - tapOn: "Registrar peso"
-      - tapOn: "Peso, kg"
-      - inputText: "79"
-      - waitForAnimationToEnd
-      - hideKeyboard
-      - waitForAnimationToEnd
-      - tapOn: "Ex\\.: depois do treino"
-      - inputText: "Depois da corrida"
-      - waitForAnimationToEnd
-      - hideKeyboard
-      - waitForAnimationToEnd
-      - assertNotVisible: "Em qual.*"
-      - tapOn: "Salvar registro"
-      - extendedWaitUntil:
-          visible: "Reta final: 50% concluído"
-          timeout: 20000
-      - runFlow: ../../subflows/voltar.yaml
-      - extendedWaitUntil:
-          visible: "Chegar a 78 kg: 8[78]% concluído"
-          timeout: 20000
-      - assertVisible: "Reta final: 50% concluído"
-      - takeScreenshot: ${PLAT}-e2e-03-58-dois-objetivos
-
-      # O gráfico vai da partida ao último registro, com o alvo; a lista traz valor, data e nota (PROGRESSO-002 C01, C02).
-      - tapOn: "Chegar a 78 kg"
-      - extendedWaitUntil:
-          visible: "Peso: de 86,0 kg em .* a 79,0 kg em .*; alvo 78(,0)? kg"
-          timeout: 20000
-      - takeScreenshot: ${PLAT}-e2e-03-58-grafico
-      # Oito: a partida, seis semanas e o de hoje. A partida do "Reta final" é só dele (DIV-175).
-      - scrollUntilVisible:
-          element: "Ver os 8 registros"
-          direction: DOWN
-      - tapOn: "Ver os 8 registros"
-      - scrollUntilVisible:
-          element: ".*nota: Depois da corrida"
-          direction: UP
-      - assertVisible: "79,0 kg"
-      - scrollUntilVisible:
-          element: "85,0 kg"
-          direction: DOWN
-      - scrollUntilVisible:
-          element: "86,0 kg"
-          direction: DOWN
-      - takeScreenshot: ${PLAT}-e2e-03-58-lista
-      - scrollUntilVisible:
-          element: "Voltar"
-          direction: UP
-      - runFlow: ../../subflows/voltar.yaml
-
-      # A responsável registra 54,2 kg no objetivo da Bia, e o registro diz quem registrou (PROGRESSO-006 C01).
-      - extendedWaitUntil:
-          visible: "Bia"
-          timeout: 20000
-      - tapOn: "Bia"
-      - extendedWaitUntil:
-          visible: "Objetivos d. Bia.*"
-          timeout: 30000
-      - tapOn: "Criar o primeiro objetivo"
-      - extendedWaitUntil:
-          visible: "Antes de criar um objetivo para .*"
-          timeout: 15000
-      - tapOn: "Entendi"
-      - runFlow:
-          file: ../../subflows/objetivo-escolher-tipo.yaml
-          env:
-            TIPO: "Peso corporal"
-      - extendedWaitUntil:
-          visible: "PASSO 3 DE 3.*"
-          timeout: 5000
-      - tapOn: "Valor de partida, kg"
-      - inputText: "55"
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
       - tapOn: "Alvo, kg"
-      - inputText: "52"
-      - waitForAnimationToEnd
-      - hideKeyboard
-      - waitForAnimationToEnd
-      - scrollUntilVisible:
-          element: "Criar objetivo"
-          direction: DOWN
-      - tapOn: "Criar objetivo"
-      # O formulário também mostra o título sugerido: espera ele fechar antes de tocar no cartão.
-      - extendedWaitUntil:
-          notVisible: "Criar objetivo"
-          timeout: 20000
-      - extendedWaitUntil:
-          visible: "Chegar a 52 kg"
-          timeout: 20000
-      - waitForAnimationToEnd
-      - tapOn: "Chegar a 52 kg"
-      - extendedWaitUntil:
-          visible: "Progresso d. Bia.*"
-          timeout: 20000
-      - runFlow:
-          file: ../../subflows/objetivo-registrar-valor.yaml
-          env:
-            VALOR: "54,2"
-            DIAS: "0"
-      - scrollUntilVisible:
-          element: ".*registrado por você"
-          direction: DOWN
-      - assertVisible: "54,2 kg"
-      - takeScreenshot: ${PLAT}-e2e-03-58-registro-do-dependente
+      - runFlow: ../../subflows/nome-do-objetivo.yaml
+      - eraseText: 80
+      - inputText: "Reta final"
+      - runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Criar objetivo"
+    direction: DOWN
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Reta final: 0% concluído"
+    timeout: 20000
+- tapOn: "Reta final"
+- extendedWaitUntil:
+    visible: "Registrar peso"
+    timeout: 20000
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: "79"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn:
+    text: "Ex\\.: depois do treino|Nota.*"
+    index: -1
+- inputText: "Depois da corrida"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- assertNotVisible: "Em qual.*"
+- tapOn: "Salvar registro"
+- extendedWaitUntil:
+    visible: "Reta final: 50% concluído"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Chegar a 78 kg: 8[78]% concluído"
+    timeout: 20000
+- assertVisible: "Reta final: 50% concluído"
+- takeScreenshot: ${PLAT}-e2e-03-58-dois-objetivos
+
+# O gráfico vai da partida ao último registro, com o alvo; a lista traz valor, data e nota (PROGRESSO-002 C01, C02).
+- tapOn: "Chegar a 78 kg"
+- extendedWaitUntil:
+    visible: "Peso: de 86,0 kg em .* a 79,0 kg em .*; alvo 78(,0)? kg"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-58-grafico
+# Nove: a partida, seis semanas, a partida do "Reta final" (conta para os dois objetivos) e o de hoje.
+- scrollUntilVisible:
+    element: "Ver os 9 registros"
+    direction: DOWN
+- tapOn: "Ver os 9 registros"
+- scrollUntilVisible:
+    element: ".*nota: Depois da corrida"
+    direction: UP
+- assertVisible: "79,0 kg.*"
+- scrollUntilVisible:
+    element: "85,0 kg.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "86,0 kg.*"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-03-58-lista
+- scrollUntilVisible:
+    element: "Voltar"
+    direction: UP
+- runFlow: ../../subflows/voltar.yaml
+
+# A responsável registra 54,2 kg no objetivo da Bia, e o registro diz quem registrou (PROGRESSO-006 C01).
+- extendedWaitUntil:
+    visible: "Bia"
+    timeout: 20000
+- tapOn: "Bia"
+- extendedWaitUntil:
+    visible: "(Objetivos d. |Saúde.·.)Bia.*"
+    timeout: 30000
+- tapOn: "Criar o primeiro objetivo"
+- extendedWaitUntil:
+    visible: "Antes de criar um objetivo para .*"
+    timeout: 15000
+- tapOn: "Entendi"
+- runFlow:
+    file: ../../subflows/objetivo-escolher-tipo.yaml
+    env:
+      TIPO: "Peso corporal"
+- extendedWaitUntil:
+    visible: "PASSO 3 DE 3.*"
+    timeout: 5000
+- tapOn: "Valor de partida, kg"
+- inputText: "55"
+- tapOn: "Alvo, kg"
+- inputText: "52"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Criar objetivo"
+    direction: DOWN
+- tapOn: "Criar objetivo"
+# O formulário também mostra o título sugerido: espera ele fechar antes de tocar no cartão.
+- extendedWaitUntil:
+    notVisible: "Criar objetivo"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Chegar a 52 kg"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Chegar a 52 kg"
+- extendedWaitUntil:
+    visible: "Progresso d. Bia.*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/objetivo-registrar-valor.yaml
+    env:
+      VALOR: "54,2"
+      DIAS: "0"
+- scrollUntilVisible:
+    element: ".*registrado por você"
+    direction: DOWN
+- assertVisible: "54,2 kg.*"
+- takeScreenshot: ${PLAT}-e2e-03-58-registro-do-dependente
