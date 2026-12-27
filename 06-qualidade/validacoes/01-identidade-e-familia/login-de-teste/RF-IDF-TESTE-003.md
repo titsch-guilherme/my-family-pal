@@ -39,12 +39,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Prod não tem a API de contas de teste | infra | síntese do CDK (dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Prod não tem a API de contas de teste | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Prod não tem a API de contas de teste | and | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no Android | — | — | — |
 | C02 Toggle desligado em dev recusa a criação | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Toggle desligado em dev recusa a criação | and | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no Android | — | — | — |
 | C03 Toggle desligado em dev recusa o login e a renovação | id-fam | unidade (gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Toggle desligado em dev recusa o login e a renovação | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C03 Toggle desligado em dev recusa o login e a renovação | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C04 Domínio de teste só pela API | id-fam | unidade (gatilhos do Cognito) | N/A — a implementar no PR de infra e gatilhos do ADR-0071 (o `PreSignUp_SignUp` recusa o domínio reservado) | — | — | pendente |
+| C04 Domínio de teste só pela API | and | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no Android | — | — | — |
 | C05 Conta Google não é afetada | id-fam | unidade (gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Conta Google não é afetada | and | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no Android | — | — | — |
 
 ## 2. Execuções
 

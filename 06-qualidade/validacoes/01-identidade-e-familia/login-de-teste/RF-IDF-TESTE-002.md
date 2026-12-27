@@ -41,7 +41,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Mesmo formulário do produto | e2e | E2E caixa preta (Maestro e Playwright) | N/A — a jornada E2E troca o formulário de teste pelo do produto no PR de interface (ADR-0071, seção 7) | — | — | pendente |
 | C02 Entrar com a conta de teste | web | componente (React Testing Library) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Entrar com a conta de teste | web | unidade (adaptador de sessão) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E4 | passou |
-| C02 Entrar com a conta de teste | and | unidade (ViewModel) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/TestSignInTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Entrar com a conta de teste | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Entrar com a conta de teste | ios | unidade (modelo) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Entrar com a conta de teste | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E6 | passou |
@@ -102,3 +101,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - O RF está `proposto` (rodada de revisão do módulo 01 aberta); a implementação veio antes da aprovação por pedido do responsável (2026-12-13).
 - A prova ponta a ponta contra dev (login real no Cognito com senha, AppConfig, Remote Config) fica para as jornadas E2E, depois da publicação em dev.
+- No Android, o formulário de teste (`TestSignInTest`) deu lugar ao do produto (`RF-IDF-SENHA-003`): a linha dele saiu da tabela 1, e o `C02` continua provado pelo provedor de sessão e pela jornada 01/01.

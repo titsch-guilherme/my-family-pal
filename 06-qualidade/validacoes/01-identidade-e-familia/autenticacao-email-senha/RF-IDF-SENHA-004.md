@@ -66,8 +66,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Código errado ou vencido | ios |  |  |  |  |  |
 | C05 Conta bloqueada por tentativas | infra |  |  |  |  |  |
 | C05 Conta bloqueada por tentativas | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
+| C05 Conta bloqueada por tentativas | and | — | N/A — comportamento do Cognito, conferido em dev; o app só mostra a mensagem da recusa | — | — | — |
 | C06 Conta ainda não confirmada | infra |  |  |  |  |  |
 | C06 Conta ainda não confirmada | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
+| C06 Conta ainda não confirmada | and | — | N/A — comportamento do Cognito, conferido em dev; o app só mostra a mensagem da recusa | — | — | — |
 
 ## 2. Execuções
 
