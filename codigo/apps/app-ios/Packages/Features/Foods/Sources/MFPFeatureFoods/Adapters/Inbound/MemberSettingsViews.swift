@@ -107,6 +107,8 @@ struct TargetsView: View {
             }
         }
         .task { await model.load() }
+        // "Remover a meta?" of one member never goes on with another's (DIV-2148).
+        .onChange(of: model.current?.memberId) { old, _ in if old != nil { removeOpen = false } }
         .mfpDialog(isPresented: $removeOpen) {
             MfpDialog(T.targetsRemoveTitle, actions: [  // prototype MetaNutricional `remover`: no icon
                 MfpDialogAction(T.commonCancel) { removeOpen = false },
@@ -127,14 +129,16 @@ struct TargetsView: View {
     /// "Calcular uma meta sugerida": never for a dependent, on the own target too (RN-ALI-MACRO-004, DIV-1955).
     static func offersSuggestion(dependent: Bool) -> Bool { !dependent }
 
+    /// RF-ALI-MACRO-013: only with a target (C03).
+    private func dailyRow(_ s: MemberData<MemberTargets>) -> some View {
+        TapRow(title: T.targetsDailyFoods, meta: dailyFoodsMeta(s.data.dailyFoods)) { onNavigate(.targetsDaily) }
+    }
+
     private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
         Panel {
             Note(T.targetsDaily)
             if let k = targets.effectiveKcal {
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(k)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text("kcal").font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
-                }
+                BigCalories(value: DiaryFmt.kcal(k))
             }
             TargetsSplit(t: targets)
             let last = s.data.history.first
@@ -176,6 +180,7 @@ struct TargetsView: View {
                             TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
                             // RN-ALI-MACRO-004 (DIV-1955): never for a dependent, not even on the own target.
                             if TargetsView.offersSuggestion(dependent: s.dependent) { TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) } }
+                            dailyRow(s)
                             TapRow(title: T.targetsHistory) { onNavigate(.targetsHistory) }
                             DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
                         }
@@ -183,6 +188,7 @@ struct TargetsView: View {
                 }
             } else {
                 dailyPanel(s, targets)
+                dailyRow(s)
                 if s.dependent {
                     // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
                     DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
@@ -387,8 +393,7 @@ struct RestrictionsView: View {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 Panel {
                     PanelHeading(T.restrictionsDiet)
-                    // `sx-note` has a 19.5 pt line in the prototype: 2 pt more under the single line than `Note`.
-                    Note(r.diet.map(Fmt.dietName) ?? T.restrictionsNoDiet).padding(.bottom, 2)
+                    Note(r.diet.map(Fmt.dietName) ?? T.restrictionsNoDiet)
                     change(T.restrictionsDiet) { onNavigate(.restrictionsDiet) }
                 }
                 Panel {

@@ -15,6 +15,8 @@ enum FoodGlyph {
     static let flash = "M13 3L5 14h6l-1 7 8-11h-6z"
     static let keypad = "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10"
     static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+    /// The trash of a row (prototypes Alimentos `criarComposto` and MetaNutricional `diaADia`), a little wider at the base.
+    static let trashInRow = "M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"
     static let heart = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
     static let copy = "M9 9h11v11H9zM5 15H4V4h11v1"
@@ -182,7 +184,7 @@ struct Note: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
             .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -192,10 +194,23 @@ struct Panel<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }
-            .padding(MfpSpace.s4)
+            .padding(MfpSpace.s4 + 1)  // the padding and the border, which takes room in the CSS
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+    }
+}
+
+/// The big number of a panel and its unit (`.sx-big`): Fraunces 34/1.1, the unit in 14 pt.
+struct BigCalories: View {
+    let value: String
+    var unit = "kcal"
+    var body: some View {
+        HStack(alignment: .lastTextBaseline, spacing: 4) {
+            Text(value).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                .mfpLineHeight(1.1, size: 34, serif: true)
+            Text(unit).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
+        }
     }
 }
 
@@ -234,13 +249,16 @@ struct PickerField: View {
     let options: [(id: String, name: String)]
     var chevron = true
     let open: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         let shown = options.first { $0.id == value }?.name ?? ""
         Button(action: open) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 HStack {
+                    // One line, as a `select`: a long name shrinks a little ("porção padrão" in 120 pt). Large text wraps.
                     Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
                     if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
                 }
@@ -290,7 +308,12 @@ func commandErrorText(_ error: ActionError) -> String {
     case "concurrent-update": T.foodsErrorConcurrent
     case "barcode-in-family": T.foodsErrorBarcodeTaken
     case "food-in-recipe": T.foodsErrorInRecipes(Fmt.joinNames(error.details.map { "“\($0)”" }))
+    case "food-in-composite": T.foodsErrorInComposites(Fmt.joinNames(error.details.map { "“\($0)”" }))
+    case "composite-cycle": T.foodsErrorCompositeCycle
+    case "composite-food": T.foodsErrorCompositeFood
+    case "serving-too-large": T.foodsErrorServingTooLarge
     case "already-in-family": T.foodsAlreadyInFamily
+    case "too-many-daily-foods": T.targetsErrorTooManyDailyFoods
     default: T.foodsErrorGeneric
     }
 }
@@ -302,6 +325,7 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .deleted: T.foodsDeleted
     case .measureAdded: T.foodsMeasureAdded
     case .allergensSaved: T.foodsAllergensSaved
+    case .menuMealsSaved: T.foodsMenuMealsSaved
     case .itemRemoved: T.diaryItemRemoved
     case .entryRestored: T.diaryEntryRestored
     case .plannedLogged(let meal, let recipe, let amount): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, amount)
