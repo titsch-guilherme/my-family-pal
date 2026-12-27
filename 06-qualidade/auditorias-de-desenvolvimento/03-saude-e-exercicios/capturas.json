@@ -11562,6 +11562,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-execucao-treino-ultimo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-ultimo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-ultimo-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-ultimo-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-ultimo-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-ultimo-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-ultimo-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-ultimo-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:52:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-objetivos-acoes-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -16954,6 +17122,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-resumo-treino-corrigir-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-corrigir-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-corrigir-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-corrigir-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-corrigir-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-corrigir-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-corrigir-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-corrigir-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-resumo-treino-descartar-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -17439,6 +17775,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "089ecad378",
       "capturado_em": "2026-12-26T18:47:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:06",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:07",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:07",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:07",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:07",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:07",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-resumo-treino-por-fazer-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "app com adaptadores simulados",
+      "sha": "865d20b63a",
+      "capturado_em": "2026-12-26T05:53:07",
       "origem": "swift-snapshot-testing"
     },
     {
