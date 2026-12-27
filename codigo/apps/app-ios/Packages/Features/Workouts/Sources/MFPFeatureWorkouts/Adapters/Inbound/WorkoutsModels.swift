@@ -318,9 +318,14 @@ public final class TrainingModel {
     /// Two days moved in a row leave two of them.
     private var writtenPlan: (before: [WorkoutPlan], plan: WorkoutPlan, at: Date)?
     private var catchingUp = false
+    /// A read that started before a change and answers after it shows the workouts of before: it is made again (DIV-2292).
+    @ObservationIgnored private var changes = 0
+    /// Two reads on their way: the one that started later stays on the screen, whichever answers last.
+    @ObservationIgnored private var reads = 0
+    @ObservationIgnored private var shownRead = 0
 
     /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
-    public func remember(_ w: Workout) { written[w.id] = (w, useCases.now) }
+    public func remember(_ w: Workout) { written[w.id] = (w, useCases.now); changes += 1 }
 
     private static func same(_ a: Workout, _ b: Workout) -> Bool {
         a.name == b.name && a.items == b.items && a.manualMinutes == b.manualMinutes
@@ -364,9 +369,14 @@ public final class TrainingModel {
     public func refresh() async { await refresh(catchingUp: false) }
 
     private func refresh(catchingUp: Bool) async {
+        reads += 1
+        let read = reads, before = changes
         do {
             // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
             let fetched = try await useCases.overview(memberId: flow.destination?.memberId ?? flow.memberId, calendar: Fmt.calendar)
+            guard read > shownRead else { return }
+            guard before == changes else { return await refresh(catchingUp: catchingUp) }
+            shownRead = read
             let (d, behind) = applyWritten(fetched)
             flow.memberId = d.member.id
             state = .ready(d)
@@ -390,6 +400,7 @@ public final class TrainingModel {
         flow.memberId = member
         flow.destination?.memberId = member
         tab = .overview
+        changes += 1
         await refresh()
     }
 
@@ -427,6 +438,7 @@ public final class TrainingModel {
         do {
             try await useCases.logDone(form.workout, sessionId: form.sessionId, at: at, minutes: Int(form.minutes.trimmingCharacters(in: .whitespaces)),
                                        member: d.member, viewer: d.viewer, calendar: Fmt.calendar)
+            changes += 1
             sheet = nil
             logDone = nil
             flow.flash = .logged(name: form.workout.name, at: at, nextDay: next.map { $0 + 1 })
@@ -476,6 +488,7 @@ public final class TrainingModel {
             flow.flash = .failed
             return false
         }
+        changes += 1
         await refresh()
         return true
     }
@@ -512,6 +525,7 @@ public final class TrainingModel {
             if e.code == WorkoutsUseCases.planNeedsAWorkout { sheet = .planNeedsWorkout } else { flow.flash = .notSaved }
             return false
         }
+        changes += 1
         await planChanged(from: d.plan, member: d.member.id)
         return true
     }
@@ -562,10 +576,16 @@ public final class TrainingModel {
         let items = WorkoutRules.moveBlock(w.items, from: from, to: to)
         guard items != w.items else { return }
         w.items = items
+        // On the screen already: a read that answers before the service has the new order does not take it back (DIV-2292).
+        let saved = written[w.id]
+        remember(w)
         state = .ready(d.replacing(w))
         // Only the order: what another change did to the items stays.
         let order = Dictionary(items.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a })
-        if !(await update { w in w.items.sort { (order[$0.id] ?? items.count) < (order[$1.id] ?? items.count) } }) { await refresh() }
+        if !(await update { w in w.items.sort { (order[$0.id] ?? items.count) < (order[$1.id] ?? items.count) } }) {
+            if let kept = written[w.id], Self.same(kept.workout, w) { written[w.id] = saved }
+            await refresh()
+        }
     }
 
     public func move(itemId: String, before targetId: String) async {
