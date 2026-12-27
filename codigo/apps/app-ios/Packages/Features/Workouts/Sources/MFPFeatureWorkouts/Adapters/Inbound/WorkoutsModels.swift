@@ -1218,6 +1218,8 @@ public final class LibraryModel {
             sent = nil
             selected.append(e.id)
             creating = false
+            // The new one is already chosen: the search it came from is over (DIV-2330).
+            query = ""
             await refresh()
             return e
         } catch { actionError = asWorkoutsError(error); return nil }
