@@ -55,6 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Itens no perfil | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C01 Itens no perfil | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Itens no perfil | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C01 Itens no perfil | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E21 | passou |
 | C01 Itens no perfil | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E19 | passou |
 | C02 Excluir conta | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C02 Excluir conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
@@ -64,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C02 Excluir conta | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C02 Excluir conta | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E21 | passou |
 | C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E19 | passou |
 | C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E19 | passou |
 | C02 Excluir conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E19 | passou |
@@ -72,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Único administrador ou único adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C03 Único administrador ou único adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Único administrador ou único adulto ativo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C03 Único administrador ou único adulto ativo | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E21 | passou |
 | C03 Único administrador ou único adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E19 | passou |
 | C04 Dependente com conta vinculada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C04 Dependente com conta vinculada | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
@@ -85,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Conta com senha | and | unitário (JVM, ViewModel) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth010PasswordTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C05 Conta com senha | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C05 Conta com senha | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C05 Conta com senha | and | E2E (Maestro caixa preta contra dev: mais de 5 minutos depois do login) | `codigo/e2e-mobile/flows/01-identidade-e-familia/09-excluir-conta-com-senha.yaml` | dev | E21 | passou |
 | C05 Conta com senha | ios |  |  |  |  |  |
 | C06 Senha atual errada na exclusão | id-fam | unitário (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E14 | passou |
 | C06 Senha atual errada na exclusão | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
@@ -94,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Senha atual errada na exclusão | and | unitário (JVM, ViewModel) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth010PasswordTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C06 Senha atual errada na exclusão | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C06 Senha atual errada na exclusão | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C06 Senha atual errada na exclusão | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/09-excluir-conta-com-senha.yaml` | dev | E21 | passou |
 | C06 Senha atual errada na exclusão | ios |  |  |  |  |  |
 | C07 Conta com senha e com Google | id-fam | — | N/A — o serviço não escolhe o meio: o app decide pelo token | — | — | — |
 | C07 Conta com senha e com Google | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
@@ -139,6 +144,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-26 | `6999f4878` | Local (swift test e simulador, macOS) | passou | PR titsch-guilherme/my-family-pal#806, com a correção da revisão (`DIV-2102`): o perfil de quem tem família também pede a reautenticação. Core 131, conta 30, família 249, capturas 130 e `AppSessionTests`. O teste novo falha sem a correção |
 | E19 | 2026-12-26 | `d7971af98` | Local (swift test e simulador iPhone, macOS) | passou | PR titsch-guilherme/my-family-pal#806: a reautenticação recusa outra conta, mantém a sessão e mostra o aviso (`DIV-2102`); Core 134, conta 31, família 250, capturas 130, Core no simulador e `AppSessionTests`, sem falha. O teste da outra conta falha sem a correção |
 | E20 | 2026-12-27 | `34e708b06d` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#925 (branch `claude/excluir-conta-senha-android`), DIV-2194; suíte JVM do módulo 01 no app, 3.614 testes, nenhum falhou; as 32 capturas das telas tocadas foram refeitas, 10 delas (o pedido da senha) entre 89,1% e 94,8% do protótipo |
+| E21 | 2026-12-27 | `3672382991` | dev (Maestro, emulador Android; app `dev` do commit `3672382991`) | passou | PR titsch-guilherme/my-family-pal#925; jornadas `01/01-primeiro-acesso`, `01/03-convites-entre-duas-contas` e `01/09-excluir-conta-com-senha` (nova), 3 de 3. A 09 falhou na primeira rodada, porque o roteiro não apagava a senha errada inteira; passou com o roteiro de `26964996ec`, no mesmo app |
 
 ## 3. RNF verificados junto
 
