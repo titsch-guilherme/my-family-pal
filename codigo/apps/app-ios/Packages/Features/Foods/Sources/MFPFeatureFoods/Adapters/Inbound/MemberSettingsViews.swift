@@ -69,12 +69,9 @@ struct UnbalancedSplit: View {
         func row(_ kind: MfpMacroBar.Kind, _ label: String, _ v: Int) -> MfpMacroSplitRow {
             MfpMacroSplitRow(kind, label: label, percent: Int((Double(v) * 100 / Double(sum)).rounded()), percentText: Fmt.percent(v), amount: "")
         }
-        return ZStack(alignment: .leading) {
-            MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
-                          label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))")
-            Text(Fmt.percent(sum)).font(MfpFont.sans(15, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
-                .frame(width: 96, height: 96).accessibilityHidden(true)
-        }
+        return MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
+                             label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))",
+                             center: Fmt.percent(sum))
     }
 }
 
@@ -110,6 +107,8 @@ struct TargetsView: View {
             }
         }
         .task { await model.load() }
+        // "Remover a meta?" of one member never goes on with another's (DIV-2148).
+        .onChange(of: model.current?.memberId) { old, _ in if old != nil { removeOpen = false } }
         .mfpDialog(isPresented: $removeOpen) {
             MfpDialog(T.targetsRemoveTitle, actions: [  // prototype MetaNutricional `remover`: no icon
                 MfpDialogAction(T.commonCancel) { removeOpen = false },
@@ -130,14 +129,16 @@ struct TargetsView: View {
     /// "Calcular uma meta sugerida": never for a dependent, on the own target too (RN-ALI-MACRO-004, DIV-1955).
     static func offersSuggestion(dependent: Bool) -> Bool { !dependent }
 
+    /// RF-ALI-MACRO-013: only with a target (C03).
+    private func dailyRow(_ s: MemberData<MemberTargets>) -> some View {
+        TapRow(title: T.targetsDailyFoods, meta: dailyFoodsMeta(s.data.dailyFoods)) { onNavigate(.targetsDaily) }
+    }
+
     private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
         Panel {
             Note(T.targetsDaily)
             if let k = targets.effectiveKcal {
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(k)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text("kcal").font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
-                }
+                BigCalories(value: DiaryFmt.kcal(k))
             }
             TargetsSplit(t: targets)
             let last = s.data.history.first
@@ -179,6 +180,7 @@ struct TargetsView: View {
                             TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
                             // RN-ALI-MACRO-004 (DIV-1955): never for a dependent, not even on the own target.
                             if TargetsView.offersSuggestion(dependent: s.dependent) { TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) } }
+                            dailyRow(s)
                             TapRow(title: T.targetsHistory) { onNavigate(.targetsHistory) }
                             DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
                         }
@@ -186,6 +188,7 @@ struct TargetsView: View {
                 }
             } else {
                 dailyPanel(s, targets)
+                dailyRow(s)
                 if s.dependent {
                     // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
                     DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
@@ -440,7 +443,8 @@ struct DietView: View {
         MemberPage(title: T.restrictionsDiet, model: model, snackbar: nil, onBack: onBack) { s in
             RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
             let options: [(id: String?, name: String)] = [(nil, T.restrictionsNoDiet)] + NutritionNames.diets.map { (Optional($0.id), Fmt.dietName($0.id)) }
-            VStack(spacing: MfpSpace.s2) {
+            // 12 pt between the option cards, as the prototype `.sx-stack`.
+            VStack(spacing: MfpSpace.s3) {
                 ForEach(options, id: \.name) { o in
                     MfpCheckbox(o.name, isOn: Binding(get: { value(s.data) == o.id }, set: { if $0 { choice = .some(o.id) } }),
                                 description: o.id.flatMap { hints[$0] }, radio: true)
@@ -469,17 +473,22 @@ struct AllergiesView: View {
         MemberPage(title: T.restrictionsAllergiesAndIntolerances, model: model, snackbar: nil, onBack: onBack) { s in
             RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
             let v = value(s.data)
-            ForEach([("allergy", T.restrictionsAllergies), ("intolerance", T.restrictionsIntolerances)], id: \.0) { kind, legend in
-                GroupHeading(legend)
-                // Prototype Restricoes `alergias`: plain checkboxes, one per line.
-                VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    ForEach(NutritionNames.restrictions.filter { $0.kind == kind }, id: \.id) { r in
-                        let label = kind == "allergy" ? Fmt.allergenName(r.allergens.first ?? "") : Fmt.restrictionName(r.id)
-                        MfpCheckbox(label, isOn: Binding(get: { v.contains(r.id) }, set: { on in picked = on ? v + [r.id] : v.filter { $0 != r.id } }))
+            // Prototype Restricoes `alergias`: the two fieldsets 12 pt apart, the legend 14 pt above its checkboxes.
+            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                ForEach([("allergy", T.restrictionsAllergies), ("intolerance", T.restrictionsIntolerances)], id: \.0) { kind, legend in
+                    VStack(alignment: .leading, spacing: 14) {
+                        GroupHeading(legend)
+                        // Plain checkboxes, one per line.
+                        VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                            ForEach(NutritionNames.restrictions.filter { $0.kind == kind }, id: \.id) { r in
+                                let label = kind == "allergy" ? Fmt.allergenName(r.allergens.first ?? "") : Fmt.restrictionName(r.id)
+                                MfpCheckbox(label, isOn: Binding(get: { v.contains(r.id) }, set: { on in picked = on ? v + [r.id] : v.filter { $0 != r.id } }))
+                            }
+                        }
                     }
                 }
             }
-            Note(T.restrictionsExplain)
+            // The explanation lives on the restrictions page only, as the prototype and the web.
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: { s in
             FoodsDock(title: T.commonSave, busy: model.busy) { Task { await model.save(diet: s.data.diet, restrictions: value(s.data)) } }

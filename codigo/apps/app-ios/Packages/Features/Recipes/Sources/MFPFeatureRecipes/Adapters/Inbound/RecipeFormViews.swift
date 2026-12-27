@@ -44,6 +44,8 @@ struct RecipeFormView: View {
     let onCreated: (String) -> Void
     /// "Cadastrar alimento" (RF-ALI-RECEITA-003 C05); nil where the Foods section is not in the app.
     let onCreateFood: (() -> Void)?
+    /// "Código de barras" beside the search (RF-ALI-RECEITA-013); nil where the Foods section is not in the app.
+    let onReadBarcode: (() -> Void)?
 
     private var title: String { model.recipeId == nil ? T.recipesNewRecipeTitle : T.recipesEditTitle }
 
@@ -58,7 +60,7 @@ struct RecipeFormView: View {
                 } else {
                     switch model.step {
                     case .form: RecipeFormStep(model: model, title: title, state: s, snackbar: snackbar, onBack: cancel, save: save)
-                    case .search: IngredientSearchStep(model: model, snackbar: snackbar, onCreateFood: onCreateFood)
+                    case .search: IngredientSearchStep(model: model, snackbar: snackbar, onCreateFood: onCreateFood, onReadBarcode: onReadBarcode)
                     case .quantity(_, let editing): IngredientQuantityStep(model: model, editing: editing, snackbar: snackbar)
                     }
                 }
@@ -144,15 +146,19 @@ private struct RecipeFormStep: View {
     }
 }
 
-/// "Escolha o ingrediente": foods of the family and the base by name.
+/// "Escolha o ingrediente": foods of the family and the base by name, or by the barcode of the package (RF-ALI-RECEITA-013).
 private struct IngredientSearchStep: View {
     @Bindable var model: RecipeFormModel
     let snackbar: MfpSnackbarCenter
     let onCreateFood: (() -> Void)?
+    let onReadBarcode: (() -> Void)?
 
     var body: some View {
         RecipesPage(title: T.recipesChooseIngredient, onBack: { model.stepBack() }, snackbar: snackbar) {
             MfpSearchField(T.foodsSearchPlaceholder, text: Binding(get: { model.searchText }, set: { model.setSearchText($0) }), placeholder: T.foodsSearchPlaceholder)
+            if let onReadBarcode {
+                MfpChip(T.addFoodBarcode, check: false, action: { model.readBarcode(); onReadBarcode() }) { MfpStrokeIcon(RecipeGlyph.barcode, size: 18, lineWidth: 2) }
+            }
             switch model.foods {
             case nil: EmptyView()
             case .loading: RecipesLoading(shape: .list, what: T.recipesIngredients)
@@ -182,7 +188,6 @@ private struct IngredientQuantityStep: View {
     @Bindable var model: RecipeFormModel
     let editing: RecipeIngredient?
     let snackbar: MfpSnackbarCenter
-    @State private var picking = false
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
@@ -197,7 +202,7 @@ private struct IngredientQuantityStep: View {
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
                     MfpField(T.addFoodHowMuch, text: Binding(get: { model.quantity?.text ?? "" }, set: { model.quantity?.text = $0 }),
                              error: q.invalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: 120)
-                    PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { picking = true }.frame(maxWidth: .infinity)
+                    PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { model.choosingMeasure = true }.frame(maxWidth: .infinity)
                 }
                 if let text = quantityValuesText(q) { Note(text) }
                 if q.canFlex {
@@ -216,8 +221,8 @@ private struct IngredientQuantityStep: View {
                     }
                 }
             }
-            .mfpSheet(isPresented: picking) {
-                PickerSheet(label: T.nutritionMeasure, value: q.measureId, options: options(q), pick: { model.quantity?.measureId = $0 }, close: { picking = false })
+            .mfpSheet(isPresented: model.choosingMeasure) {
+                PickerSheet(label: T.nutritionMeasure, value: q.measureId, options: options(q), pick: { model.quantity?.measureId = $0 }, close: { model.choosingMeasure = false })
             }
         } else {
             RecipesPage(title: title, onBack: { model.stepBack() }, snackbar: snackbar) {

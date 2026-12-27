@@ -6,16 +6,20 @@ import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.InvitePreview
 import com.myfamilypal.feature.family.domain.InviteType
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -182,5 +186,40 @@ class HttpFamilyGatewayTest {
         assertEquals(0, gateway.versionedCommands())
         gateway.getFamily("f-1").ok()
         assertEquals(listOf<String?>(null), minVersions)
+    }
+
+    // The training defaults come from the health service, whose reads wait by `versions` (DEC-900).
+    @Test
+    fun `(RF-SAU-TREINO-019) C01 the four values go as SetTrainingDefaults v1 wants them, and the next read waits for them`() = runTest {
+        val calls = mutableListOf<Pair<String, String>>()
+        val reads = mutableListOf<Map<String, String>>()
+        val gateway = HttpFamilyGateway(
+            ApiClient(
+                MfpHttpClient.create(
+                    AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true),
+                    FakeSessionProvider(),
+                    MockEngine { request ->
+                        calls += request.url.encodedPath to ((request.body as? OutgoingContent.ByteArrayContent)?.bytes()?.decodeToString() ?: "")
+                        if ("/commands/" in request.url.encodedPath) {
+                            respond("""{"commandId":"c-1","status":"completed","aggregateId":"m-1","versions":[{"aggregateId":"trainingdefaults/m-1","version":3}]}""", HttpStatusCode.OK, json)
+                        } else {
+                            reads += request.url.parameters.entries().associate { it.key to it.value.first() }
+                            respond("""{"sets":4,"reps":10,"durationSeconds":45,"restSeconds":120,"updatedAt":"2026-12-24T12:00:00Z"}""", HttpStatusCode.OK, json)
+                        }
+                    },
+                ),
+            ),
+            ReadYourWrites(),
+        )
+        val mine = TrainingDefaults(sets = 4, reps = 10, durationSeconds = 45, restSeconds = 120)
+        gateway.setTrainingDefaults("f-1", "m-1", mine).ok()
+        assertEquals(mine, gateway.getTrainingDefaults("f-1", "m-1").ok())
+        gateway.getTrainingDefaults("f-1", "m-1").ok()
+
+        assertEquals(listOf("/api/health/v1/commands/SetTrainingDefaults", "/api/health/v1/queries/GetTrainingDefaults"), calls.map { it.first }.distinct())
+        assertEquals(emptyList(), ContractSchemas.commandErrors("health", "SetTrainingDefaults", Json.parseToJsonElement(calls.first().second)))
+        val params = mapOf("familyId" to "f-1", "memberId" to "m-1")
+        assertEquals(listOf(params + ("versions" to "trainingdefaults/m-1:3"), params), reads)
+        reads.forEach { assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", "GetTrainingDefaults", it)) }
     }
 }

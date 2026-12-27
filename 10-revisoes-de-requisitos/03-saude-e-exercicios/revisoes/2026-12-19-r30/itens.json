@@ -1,0 +1,1519 @@
+{
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-19-r30",
+  "gerado_em": "2026-12-19T11:22:16",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios",
+      "hash": "d14aa6c7825eb8c0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "PQ:SAU-P-01": {
+      "tipo": "PQ",
+      "id": "SAU-P-01",
+      "titulo": "Um adulto vê treinos, objetivos e progresso de outro adulto da família (inclusive administradores)? (`IDF-P-12`, `VIS-PQ-06`)",
+      "hash": "1cbb26770c281bdd",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-02": {
+      "tipo": "PQ",
+      "id": "SAU-P-02",
+      "titulo": "Um adulto pode gerenciar treinos e objetivos de outro adulto (cenário plausível a validar: um adulto monta o plano de treino do cônjuge)?",
+      "hash": "534117d960b4638a",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-03": {
+      "tipo": "PQ",
+      "id": "SAU-P-03",
+      "titulo": "O plano semanal tem horário? Há lembretes? O protótipo mostra \"Próximo treino · amanhã 18:00\"",
+      "hash": "5538cf4c3d35c6b3",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-04": {
+      "tipo": "PQ",
+      "id": "SAU-P-04",
+      "titulo": "O que o botão \"Iniciar treino\" faz: guia a execução, ou só registra que foi feito?",
+      "hash": "b7b35c7f2829b0d9",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-05": {
+      "tipo": "PQ",
+      "id": "SAU-P-05",
+      "titulo": "Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre?",
+      "hash": "f0f758ea8f602cfd",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-06": {
+      "tipo": "PQ",
+      "id": "SAU-P-06",
+      "titulo": "Quais tipos de objetivo existem? O protótipo mostra peso corporal, cintura e \"Correr 5 km em 28 min\"",
+      "hash": "5874408a006af912",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-07": {
+      "tipo": "PQ",
+      "id": "SAU-P-07",
+      "titulo": "Dá para registrar peso ou medida sem objetivo?",
+      "hash": "74bf7cfd3a7e88f1",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-08": {
+      "tipo": "PQ",
+      "id": "SAU-P-08",
+      "titulo": "Mais de um registro por dia no mesmo objetivo?",
+      "hash": "229142534d2403b7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-09": {
+      "tipo": "PQ",
+      "id": "SAU-P-09",
+      "titulo": "Unidades: o produto é em português, mas a família pode morar em país com unidades imperiais (lb, in)",
+      "hash": "ecd0800457d18d90",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-10": {
+      "tipo": "PQ",
+      "id": "SAU-P-10",
+      "titulo": "O objetivo é concluído sozinho ao atingir o alvo?",
+      "hash": "dd22344d5b5370dc",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-11": {
+      "tipo": "PQ",
+      "id": "SAU-P-11",
+      "titulo": "Há restrições para objetivos de peso de dependentes (ex.: perder peso)?",
+      "hash": "a880e7fa76f323dd",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-12": {
+      "tipo": "PQ",
+      "id": "SAU-P-12",
+      "titulo": "Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação?",
+      "hash": "f811ecf9cfa13dff",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-13": {
+      "tipo": "PQ",
+      "id": "SAU-P-13",
+      "titulo": "Integração com Apple Saúde / Health Connect e balanças inteligentes?",
+      "hash": "a42b861203626731",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-14": {
+      "tipo": "PQ",
+      "id": "SAU-P-14",
+      "titulo": "O assistente pode sugerir ou montar planos de treino?",
+      "hash": "500fa04ff7b6a0fa",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-15": {
+      "tipo": "PQ",
+      "id": "SAU-P-15",
+      "titulo": "O plano de treino tem dias em **sequência** (Dia 1, Dia 2… sem dia fixo da semana), além do modo por dia da semana?",
+      "hash": "acd4c94645e6f919",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-16": {
+      "tipo": "PQ",
+      "id": "SAU-P-16",
+      "titulo": "\"Iniciar treino\" guia a execução (registro por série, descanso, resumo)?",
+      "hash": "d30028300c25bab6",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-17": {
+      "tipo": "PQ",
+      "id": "SAU-P-17",
+      "titulo": "Há biblioteca de exercícios? Quem mantém? Tem mídia?",
+      "hash": "70ed30d33caffc89",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-18": {
+      "tipo": "PQ",
+      "id": "SAU-P-18",
+      "titulo": "Como estimar o 1RM?",
+      "hash": "5c1d68a9aaf7de6a",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-19": {
+      "tipo": "PQ",
+      "id": "SAU-P-19",
+      "titulo": "Como contar volume e carga de halteres e de peso corporal?",
+      "hash": "916223d48e648b56",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-20": {
+      "tipo": "PQ",
+      "id": "SAU-P-20",
+      "titulo": "O timer de descanso funciona com o app em segundo plano? Avisa como?",
+      "hash": "0820df256b666074",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-21": {
+      "tipo": "PQ",
+      "id": "SAU-P-21",
+      "titulo": "Quais recordes pessoais existem e quem os vê?",
+      "hash": "d277405a90c0d697",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-22": {
+      "tipo": "PQ",
+      "id": "SAU-P-22",
+      "titulo": "Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)?",
+      "hash": "c26b51bf265a4d86",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-23": {
+      "tipo": "PQ",
+      "id": "SAU-P-23",
+      "titulo": "Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho?",
+      "hash": "b569a5e0448113dc",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-24": {
+      "tipo": "PQ",
+      "id": "SAU-P-24",
+      "titulo": "O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir?",
+      "hash": "d0c6dff609749ef9",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-25": {
+      "tipo": "PQ",
+      "id": "SAU-P-25",
+      "titulo": "O app calcula o % de gordura corporal a partir das dobras?",
+      "hash": "192c29104cbd2033",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-26": {
+      "tipo": "PQ",
+      "id": "SAU-P-26",
+      "titulo": "Com que conta o app indica aumentar, manter ou diminuir a carga?",
+      "hash": "550c1fde27f1608a",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-27": {
+      "tipo": "PQ",
+      "id": "SAU-P-27",
+      "titulo": "O tempo em pausa conta na duração do treino, e registrar uma série retoma sozinho?",
+      "hash": "9a73732d05a0545d",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-28": {
+      "tipo": "PQ",
+      "id": "SAU-P-28",
+      "titulo": "Ao registrar a última série do treino, o app vai sozinho para o resumo?",
+      "hash": "a97607f24bb9f14f",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:SAU-P-29": {
+      "tipo": "PQ",
+      "id": "SAU-P-29",
+      "titulo": "No iPhone em modo silencioso e com o app em segundo plano, o que avisa o fim do descanso? O iOS cala o som das notificações nesse modo",
+      "hash": "93346b1778593ddb",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "RF:RF-SAU-EXECUCAO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-001",
+      "titulo": "Iniciar sessão guiada",
+      "hash": "61a8b4ba9670e32f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-002",
+      "titulo": "Registrar série",
+      "hash": "27675ab7703a461b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-003",
+      "titulo": "Ajustar séries durante a sessão",
+      "hash": "04d30dc024efdd90",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso",
+      "hash": "f619151abfc7ebd2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r29"
+    },
+    "RF:RF-SAU-EXECUCAO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão",
+      "hash": "8e6198692c9c4ca8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-006",
+      "titulo": "Anotações da sessão",
+      "hash": "73a487a6d468b5a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-EXECUCAO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-007",
+      "titulo": "Resumo do treino concluído",
+      "hash": "568d5bba3356e03d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-008": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-008",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino",
+      "hash": "8bbd6bd8957ef621",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-009": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-009",
+      "titulo": "Retomar sessão interrompida",
+      "hash": "0633e34cc9a1627b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-EXECUCAO-010": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-010",
+      "titulo": "Sessão guiada de um dependente",
+      "hash": "1f26e19419cb0b80",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-EXECUCAO-011": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-011",
+      "titulo": "Pausar e retomar o treino",
+      "hash": "0902588e3e35057b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-012": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-012",
+      "titulo": "Indicação de aumentar, manter ou diminuir a carga",
+      "hash": "a3278da90367a9e1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "RF:RF-SAU-EXECUCAO-013": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-013",
+      "titulo": "Carga na unidade do usuário",
+      "hash": "923683aba82a0e10",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "RF:RF-SAU-EXECUCAO-014": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-014",
+      "titulo": "Escolher o som do fim do descanso",
+      "hash": "9a8ccf4232492c09",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r29"
+    },
+    "CAP:execucao-de-treino": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino",
+      "hash": "708d1a3b4840198d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r29"
+    },
+    "RF:RF-SAU-EXERCICIO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca",
+      "hash": "1284a58f8788b13a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-15-r22"
+    },
+    "RF:RF-SAU-EXERCICIO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-002",
+      "titulo": "Ver exercício",
+      "hash": "b75bb12a059324f6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-EXERCICIO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-003",
+      "titulo": "Criar exercício personalizado da família",
+      "hash": "943a23ea1e705124",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-EXERCICIO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-004",
+      "titulo": "Editar e excluir exercício personalizado",
+      "hash": "4676a530b5f4d9a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r07"
+    },
+    "RF:RF-SAU-EXERCICIO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-005",
+      "titulo": "Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)",
+      "hash": "caac341e93b06e53",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-EXERCICIO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-006",
+      "titulo": "Recordes pessoais por exercício",
+      "hash": "c636d0ac6a4bbaa6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "CAP:exercicios": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios",
+      "hash": "f7b58b39d83160d7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-15-r22"
+    },
+    "RF:RF-SAU-OBJETIVO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-001",
+      "titulo": "Listar e ver os objetivos do membro",
+      "hash": "060df55050e770a8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-OBJETIVO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-002",
+      "titulo": "Criar objetivo",
+      "hash": "0113a7f7dfb832d0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r10"
+    },
+    "RF:RF-SAU-OBJETIVO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-003",
+      "titulo": "Ver andamento do objetivo",
+      "hash": "edf83a745f0e8abd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-OBJETIVO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-004",
+      "titulo": "Editar objetivo",
+      "hash": "500c5e86e69e2ae5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-OBJETIVO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-005",
+      "titulo": "Concluir e arquivar objetivo",
+      "hash": "9a5aa5e62f94625c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r10"
+    },
+    "RF:RF-SAU-OBJETIVO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-006",
+      "titulo": "Excluir objetivo",
+      "hash": "0a700181987496be",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-OBJETIVO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-007",
+      "titulo": "Gerenciar os objetivos de um dependente",
+      "hash": "9f5f041b707d6dd0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "CAP:objetivos": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-OBJETIVO",
+      "titulo": "objetivos",
+      "hash": "0d9e8e14df3c9069",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r10"
+    },
+    "RF:RF-SAU-PROGRESSO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-001",
+      "titulo": "Registrar progresso em um objetivo",
+      "hash": "bd7a6b98574b86cb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-PROGRESSO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-002",
+      "titulo": "Ver histórico e gráfico de progresso",
+      "hash": "5c0f5510ab916e35",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-PROGRESSO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-003",
+      "titulo": "Editar registro",
+      "hash": "d337c88370ef1ff8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-PROGRESSO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-004",
+      "titulo": "Excluir registro",
+      "hash": "11437d11734b117d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-PROGRESSO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-005",
+      "titulo": "Registrar medida sem objetivo",
+      "hash": "30ffdea98eb6e0c3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-PROGRESSO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-006",
+      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta",
+      "hash": "66e641056a0f013e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r14"
+    },
+    "RF:RF-SAU-PROGRESSO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-007",
+      "titulo": "Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)",
+      "hash": "5c7408a7943fc3fc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r03"
+    },
+    "RF:RF-SAU-PROGRESSO-008": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-008",
+      "titulo": "Gordura corporal estimada pelas dobras",
+      "hash": "bb3bf6b776a87939",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r13"
+    },
+    "RF:RF-SAU-PROGRESSO-009": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-009",
+      "titulo": "Peso e medidas na unidade do usuário",
+      "hash": "201ec02cd24b5ee3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "CAP:progresso": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-PROGRESSO",
+      "titulo": "progresso",
+      "hash": "466e93a34df85e62",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "RF:RF-SAU-TREINO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-001",
+      "titulo": "Listar os treinos do membro",
+      "hash": "c33ca4a39aa7db51",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-002",
+      "titulo": "Ver treino",
+      "hash": "961253c8c4b81275",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-003",
+      "titulo": "Criar treino",
+      "hash": "1564e25d5d68c1e2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-004",
+      "titulo": "Editar treino",
+      "hash": "777cf66042b3b770",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-005",
+      "titulo": "Excluir treino",
+      "hash": "9a398df35c99c560",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-006",
+      "titulo": "Plano semanal de treinos",
+      "hash": "0869b88625af2724",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-007",
+      "titulo": "Registrar sessão de treino realizada",
+      "hash": "bb837bd550ee574a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-008": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-008",
+      "titulo": "Gerenciar os treinos de um dependente",
+      "hash": "7a458b4069f0bb12",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r15"
+    },
+    "RF:RF-SAU-TREINO-009": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-009",
+      "titulo": "Adulto vê e edita os treinos de outro adulto (sem delegação)",
+      "hash": "794c571de91570b5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-010": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-010",
+      "titulo": "Plano de treino por estrutura (ciclo com folgas)",
+      "hash": "da1174dba38a2ed4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-011": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-011",
+      "titulo": "Alvo por série (repetições e carga diferentes em cada série)",
+      "hash": "522823cb86ba29c3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-012": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-012",
+      "titulo": "Reordenar exercícios do treino",
+      "hash": "3d64acbbfd71047c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-013": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-013",
+      "titulo": "Agrupar exercícios em superset",
+      "hash": "ff3403283be5554f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-014": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-014",
+      "titulo": "Trocar um exercício do treino por outro equivalente",
+      "hash": "bac82d687e83d69d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-15-r22"
+    },
+    "RF:RF-SAU-TREINO-015": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-015",
+      "titulo": "Descanso por exercício e duração estimada do treino",
+      "hash": "57aecc15ac416b21",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "RF:RF-SAU-TREINO-016": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-016",
+      "titulo": "Copiar treino ou plano para outro membro da família",
+      "hash": "d383e5730343b722",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "CAP:treinos": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos",
+      "hash": "a4957515c211aa15",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-15-r22"
+    },
+    "ART:catalogo-de-exercicios": {
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "titulo": "Catálogo base de exercícios",
+      "hash": "15ddee1c84bca266",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-15-r20"
+    },
+    "ART:catalogo-de-medidas": {
+      "tipo": "ART",
+      "id": "ART-MEDIDAS",
+      "titulo": "Catálogo de medidas corporais",
+      "hash": "70461be4027b1e99",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r03"
+    },
+    "ART:catalogo-de-objetivos-nutricionais": {
+      "tipo": "ART",
+      "id": "ART-OBJETIVOS-NUTRICIONAIS",
+      "titulo": "Catálogo de objetivos nutricionais",
+      "hash": "bbb227480baa59fd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "32cf1337bd497186",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r31 de 01-identidade-e-familia"
+    },
+    "CT:RF-SAU-EXECUCAO-001": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-001 · casos de teste",
+      "titulo": "Iniciar sessão guiada",
+      "hash": "7d927fc2576189a7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "CT:RF-SAU-EXECUCAO-002": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-002 · casos de teste",
+      "titulo": "Registrar série",
+      "hash": "2972f0803a41a30c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-r26"
+    },
+    "CT:RF-SAU-EXECUCAO-003": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-003 · casos de teste",
+      "titulo": "Ajustar séries durante a sessão",
+      "hash": "308ce32d66184b8a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXECUCAO-004": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-004 · casos de teste",
+      "titulo": "Timer de descanso",
+      "hash": "048845cb0d3baf82",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-r26"
+    },
+    "CT:RF-SAU-EXECUCAO-005": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-005 · casos de teste",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão",
+      "hash": "a0bcc3ed7ba28cf2",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "CT:RF-SAU-EXECUCAO-006": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-006 · casos de teste",
+      "titulo": "Anotações da sessão",
+      "hash": "157caf84d5572a6d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXECUCAO-007": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-007 · casos de teste",
+      "titulo": "Resumo do treino concluído",
+      "hash": "145c3873dfc20231",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "CT:RF-SAU-EXECUCAO-008": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-008 · casos de teste",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino",
+      "hash": "a2cfe329b8d419f1",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "CT:RF-SAU-EXECUCAO-009": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-009 · casos de teste",
+      "titulo": "Retomar sessão interrompida",
+      "hash": "e548344066aecaa8",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXECUCAO-010": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-010 · casos de teste",
+      "titulo": "Sessão guiada de um dependente",
+      "hash": "773b86202f726a19",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXECUCAO-011": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-011 · casos de teste",
+      "titulo": "Pausar e retomar o treino",
+      "hash": "42378c9e54487a46",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "CT:RF-SAU-EXECUCAO-012": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-012 · casos de teste",
+      "titulo": "Indicação de aumentar, manter ou diminuir a carga",
+      "hash": "0f7d7c4b0a26aae6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "CT:RF-SAU-EXECUCAO-013": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-013 · casos de teste",
+      "titulo": "Carga na unidade do usuário",
+      "hash": "b60680e84483bfaa",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "CT:RF-SAU-EXECUCAO-014": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-014 · casos de teste",
+      "titulo": "Escolher o som do fim do descanso",
+      "hash": "8c72aafd8d4e7a2b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-19-r29"
+    },
+    "CT:RF-SAU-EXERCICIO-001": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-001 · casos de teste",
+      "titulo": "Buscar e filtrar exercícios da biblioteca",
+      "hash": "2c3a6d7fa45a8d07",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-15-r22"
+    },
+    "CT:RF-SAU-EXERCICIO-002": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-002 · casos de teste",
+      "titulo": "Ver exercício",
+      "hash": "27c8679189541ed0",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXERCICIO-003": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-003 · casos de teste",
+      "titulo": "Criar exercício personalizado da família",
+      "hash": "d00f4164a9de9249",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXERCICIO-004": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-004 · casos de teste",
+      "titulo": "Editar e excluir exercício personalizado",
+      "hash": "67934d5ba09065f4",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXERCICIO-005": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-005 · casos de teste",
+      "titulo": "Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)",
+      "hash": "63dcfc81b425849d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-EXERCICIO-006": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-006 · casos de teste",
+      "titulo": "Recordes pessoais por exercício",
+      "hash": "5a9e153a3bdd110e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-OBJETIVO-001": {
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-001 · casos de teste",
+      "titulo": "Listar e ver os objetivos do membro",
+      "hash": "c8e88dd4498918cd",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-OBJETIVO-002": {
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-002 · casos de teste",
+      "titulo": "Criar objetivo",
+      "hash": "f132d36e359714c5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-OBJETIVO-003": {
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-003 · casos de teste",
+      "titulo": "Ver andamento do objetivo",
+      "hash": "c19746688bd012cd",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-OBJETIVO-004": {
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-004 · casos de teste",
+      "titulo": "Editar objetivo",
+      "hash": "9be336f5757c23e0",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-OBJETIVO-005": {
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-005 · casos de teste",
+      "titulo": "Concluir e arquivar objetivo",
+      "hash": "baa210e97e2cfdd5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-OBJETIVO-006": {
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-006 · casos de teste",
+      "titulo": "Excluir objetivo",
+      "hash": "7095ddf4cf53671b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-OBJETIVO-007": {
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-007 · casos de teste",
+      "titulo": "Gerenciar os objetivos de um dependente",
+      "hash": "b5a8f7334739adef",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-001": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-001 · casos de teste",
+      "titulo": "Registrar progresso em um objetivo",
+      "hash": "a5e168ed742f428f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-002": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-002 · casos de teste",
+      "titulo": "Ver histórico e gráfico de progresso",
+      "hash": "a4bcced228883b13",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-003": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-003 · casos de teste",
+      "titulo": "Editar registro",
+      "hash": "530c1516bc81d107",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-004": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-004 · casos de teste",
+      "titulo": "Excluir registro",
+      "hash": "e688d7d0197f974a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-005": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-005 · casos de teste",
+      "titulo": "Registrar medida sem objetivo",
+      "hash": "c226effe8802ed64",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-006": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-006 · casos de teste",
+      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta",
+      "hash": "3a080341ab9b53fe",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-007": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-007 · casos de teste",
+      "titulo": "Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)",
+      "hash": "805091c238245a1c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-008": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-008 · casos de teste",
+      "titulo": "Gordura corporal estimada pelas dobras",
+      "hash": "321b7b8d831de540",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-PROGRESSO-009": {
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-009 · casos de teste",
+      "titulo": "Peso e medidas na unidade do usuário",
+      "hash": "9aecb4b18744cab8",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "CT:RF-SAU-TREINO-001": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-001 · casos de teste",
+      "titulo": "Listar os treinos do membro",
+      "hash": "1e60e8a032b7c174",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-002": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-002 · casos de teste",
+      "titulo": "Ver treino",
+      "hash": "79cc077afab4e702",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-003": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-003 · casos de teste",
+      "titulo": "Criar treino",
+      "hash": "278ea860f25badf8",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-004": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-004 · casos de teste",
+      "titulo": "Editar treino",
+      "hash": "1cb3e8854f5b586e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-005": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-005 · casos de teste",
+      "titulo": "Excluir treino",
+      "hash": "1713a71d62e1be82",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-006": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-006 · casos de teste",
+      "titulo": "Plano semanal de treinos",
+      "hash": "e7da5a146fe3e67d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-007": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-007 · casos de teste",
+      "titulo": "Registrar sessão de treino realizada",
+      "hash": "16f94ea4d6ba92cf",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-008": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-008 · casos de teste",
+      "titulo": "Gerenciar os treinos de um dependente",
+      "hash": "16348c8906efdb49",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-009": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-009 · casos de teste",
+      "titulo": "Adulto vê e edita os treinos de outro adulto (sem delegação)",
+      "hash": "4130ed4cd3db4147",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-010": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-010 · casos de teste",
+      "titulo": "Plano de treino por estrutura (ciclo com folgas)",
+      "hash": "009615ca333519de",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-011": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-011 · casos de teste",
+      "titulo": "Alvo por série (repetições e carga diferentes em cada série)",
+      "hash": "6f7e228d2b721a74",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-012": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-012 · casos de teste",
+      "titulo": "Reordenar exercícios do treino",
+      "hash": "f74c1d5ea495ba23",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-013": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-013 · casos de teste",
+      "titulo": "Agrupar exercícios em superset",
+      "hash": "c468b0ab3e9cda43",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-014": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-014 · casos de teste",
+      "titulo": "Trocar um exercício do treino por outro equivalente",
+      "hash": "15e63ea41b8703d0",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-015": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-015 · casos de teste",
+      "titulo": "Descanso por exercício e duração estimada do treino",
+      "hash": "c07b9a0e4120b9d6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "CT:RF-SAU-TREINO-016": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-016 · casos de teste",
+      "titulo": "Copiar treino ou plano para outro membro da família",
+      "hash": "9495a23e5fe0128a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r16"
+    },
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/AvaliacaoCorporal",
+      "titulo": "Avaliação corporal",
+      "hash": "4de3104e8222ea8f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios",
+      "hash": "4c52150e45369014",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino",
+      "hash": "a5a528c3380a48e6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos",
+      "hash": "3e59e6f383644cc0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "TELA:saude-e-exercicios/Progresso": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas",
+      "hash": "9f43ec4e93a66890",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído",
+      "hash": "caf2074fbc05d718",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias",
+      "hash": "02fe75250ee5bac1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "FLUXO:saude-e-exercicios/01-montar-plano": {
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/01-montar-plano",
+      "titulo": "Fluxo 01. Montar o plano de treino",
+      "hash": "4255142c4160cce7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r24"
+    },
+    "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": {
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/02-fazer-treino-guiado",
+      "titulo": "Fluxo 02. Fazer um treino guiado",
+      "hash": "7c5fc2e98682dd63",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "hash": "d67f7589857e9fd0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Card": {
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card",
+      "hash": "45548f5420e11dbb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r27 de 01-identidade-e-familia"
+    },
+    "COMP:Checkbox": {
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox",
+      "hash": "ea5728feccf3b51b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Chip": {
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip",
+      "hash": "e8dd6477845bc4e8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:EmptyState": {
+      "tipo": "COMP",
+      "id": "EmptyState",
+      "titulo": "EmptyState",
+      "hash": "e81b481a75b072a7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:Field": {
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field",
+      "hash": "d52ff7b13a7cc200",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "e28783b7588ad6d2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:MuscleMap": {
+      "tipo": "COMP",
+      "id": "MuscleMap",
+      "titulo": "MuscleMap",
+      "hash": "e811b723aa42df93",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "6018bfc482d1154d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado"
+    },
+    "COMP:ProgressBar": {
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)",
+      "hash": "0eee6fe36a1ffd6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ProgressChart": {
+      "tipo": "COMP",
+      "id": "ProgressChart",
+      "titulo": "ProgressChart",
+      "hash": "ef28c8f9dbbe13b6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r05"
+    },
+    "COMP:RestTimer": {
+      "tipo": "COMP",
+      "id": "RestTimer",
+      "titulo": "RestTimer",
+      "hash": "863e1849bde4e57a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "COMP:SegmentedControl": {
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)",
+      "hash": "7abe6fd2d73d2460",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "COMP:SetRow": {
+      "tipo": "COMP",
+      "id": "SetRow",
+      "titulo": "SetRow (e SetTable)",
+      "hash": "7ca14cadeb36cf5c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "hash": "3bc0c698c67722db",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "40edabe787a2d1cc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:StatGroup": {
+      "tipo": "COMP",
+      "id": "StatGroup",
+      "titulo": "StatGroup",
+      "hash": "cc5cce7564c42049",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "COMP:StepProgress": {
+      "tipo": "COMP",
+      "id": "StepProgress",
+      "titulo": "StepProgress",
+      "hash": "31f512198ce7e7a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "09a5d97222cbf08e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "b587f4f3dccd38b7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "d26bb51bf8abee9c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0017": {
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)",
+      "hash": "8cf4ba2b1949b3f1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01"
+    },
+    "ADR:ADR-0018": {
+      "tipo": "ADR",
+      "id": "ADR-0018",
+      "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+      "hash": "c9a5e832254b1b6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01"
+    },
+    "ADR:ADR-0019": {
+      "tipo": "ADR",
+      "id": "ADR-0019",
+      "titulo": "Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes",
+      "hash": "3445c5f3111ef1b6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0020": {
+      "tipo": "ADR",
+      "id": "ADR-0020",
+      "titulo": "Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família",
+      "hash": "d9ce57425f441f86",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0038": {
+      "tipo": "ADR",
+      "id": "ADR-0038",
+      "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo",
+      "hash": "17364cbd56b44095",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
+    },
+    "ADR:ADR-0039": {
+      "tipo": "ADR",
+      "id": "ADR-0039",
+      "titulo": "Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android",
+      "hash": "87c3624d09cda799",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23"
+    },
+    "ADR:ADR-0040": {
+      "tipo": "ADR",
+      "id": "ADR-0040",
+      "titulo": "Privacidade do treino em segundo plano: permissão mínima no Android e conteúdo mínimo na tela de bloqueio",
+      "hash": "41af8b2b5fe573bf",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r04"
+    },
+    "ADR:ADR-0065": {
+      "tipo": "ADR",
+      "id": "ADR-0065",
+      "titulo": "Modo treino do assistente: o painel é do app e a sessão é a do aparelho",
+      "hash": "875f542094f7c7e5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia"
+    },
+    "ADR:ADR-0070": {
+      "tipo": "ADR",
+      "id": "ADR-0070",
+      "titulo": "Preferências do membro no servidor",
+      "hash": "6c5c56bbad8dba48",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "ADR:ADR-0076": {
+      "tipo": "ADR",
+      "id": "ADR-0076",
+      "titulo": "Busca de exercícios com relevância, no app (catálogo baixado)",
+      "hash": "76d585b168b86726",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0082": {
+      "tipo": "ADR",
+      "id": "ADR-0082",
+      "titulo": "Idioma e unidades nas preferências do membro",
+      "hash": "86f046bf7c7bc69d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r28 de 01-identidade-e-familia"
+    }
+  }
+}

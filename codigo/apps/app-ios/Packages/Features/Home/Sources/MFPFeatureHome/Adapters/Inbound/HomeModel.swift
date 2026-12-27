@@ -15,7 +15,7 @@ public struct HomeLaunched: Equatable, Sendable {
 public enum Load<Value> {
     case loading, failed, ready(Value)
     var value: Value? { if case .ready(let v) = self { v } else { nil } }
-    var isReady: Bool { value != nil }
+    public var isReady: Bool { value != nil }
     func map<R>(_ f: (Value) -> R) -> Load<R> {
         switch self {
         case .loading: .loading
@@ -51,6 +51,8 @@ public final class HomeModel {
     @ObservationIgnored private let wallClock: () -> Date
     @ObservationIgnored private var started = false
     @ObservationIgnored private var loadTask: Task<Void, Never>?
+    /// Goes up when the person or the family changes: a read that began before is of someone else and is thrown away.
+    @ObservationIgnored private var reading = 0
 
     public init(gateway: any HomeGateway, preferences: MemberPreferencesStore, connectivity: (any ConnectivityMonitor)? = nil,
                 clock: @escaping () -> LocalDateTime = { LocalDateTime(Date()) }, wallClock: @escaping () -> Date = Date.init) {
@@ -98,6 +100,17 @@ public final class HomeModel {
         await load()
     }
 
+    /// The session ended or the person changed family (DIV-2100, DIV-2101): nothing read stays, and the next `start` reads again.
+    public func reset() {
+        reading += 1
+        loadTask?.cancel()
+        loadTask = nil
+        started = false
+        context = .loading; menus = .loading; invites = .loading; plan = .loading; facts = .loading
+        refreshing = false
+        savedAt = nil
+    }
+
     /// Pull to refresh or "Atualizar". Offline the screen says it cannot (RF-APP-DADOS-003 C03), so this is not called.
     public func refresh() async {
         now = clock()
@@ -116,9 +129,12 @@ public final class HomeModel {
     private func load(user: Bool = false) async {
         let l = launched
         let at = clock()
+        let mine = reading
         if context.isReady { refreshing = true } else { context = .loading }
-        defer { refreshing = false }
-        guard let ctx = try? await gateway.myContext() else {
+        defer { if mine == reading { refreshing = false } }
+        let read = try? await gateway.myContext()
+        guard mine == reading else { return }
+        guard let ctx = read else {
             if !context.isReady { context = .failed }
             return
         }
@@ -148,6 +164,7 @@ public final class HomeModel {
                              recipesLaunched: l.recipes, workoutsLaunched: l.workouts)
         }
         let (m, i, p, f) = await (menusR, invitesR, planR, factsR)
+        guard mine == reading else { return }
         context = .ready(ctx)
         // A failed refresh keeps what was shown (RF-APP-DADOS-003); a first read that fails shows the card's error.
         menus = m.map(Load.ready) ?? (menus.isReady ? menus : .failed)

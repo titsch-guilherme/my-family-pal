@@ -8,7 +8,7 @@ import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts'
 import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
 import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import { recordingHttp } from './health-contract.ts';
-import { click, heading, open, sessionOf, type } from './session-helpers.ts';
+import { click, heading, open, sessionOf, settle, type } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -49,7 +49,8 @@ describe('RF-SAU-EXECUCAO-016 Marcar a série por tempo com cronômetro ou conta
     const rest = await timer('Descanso: faltam 60 segundos');
     expect(rest.textContent).toContain('Depois: série 2 · 30 s');
     await waitFor(() => expect(logged(fake, PLANK)).toEqual([30, null, null]));
-    expect(fake.device.pulses).toBe(2);
+    // The sound of the rest end, with its long tone at zero (RN-SAU-EXECUCAO-013).
+    expect(fake.device.sounds).toEqual(['classic:pulse', 'classic:final']);
     expect(fake.device.notices).toEqual(['Tempo! Série 1 de Prancha registrada.']);
     expect(screen.queryByRole('timer', { name: /^Prancha/ })).toBeNull();
   });
@@ -64,6 +65,86 @@ describe('RF-SAU-EXECUCAO-016 Marcar a série por tempo com cronômetro ou conta
     expect(await heading('Corrida')).toBeTruthy();
     // The rest counts from the zero, 2 s ago.
     expect(sessionOf(fake).rest!.endsAt - fake.state.household.now).toBe(58 * S);
+  });
+
+  /** The countdown of "Prancha" running in a superset with "Prancha lateral": its end takes the screen to the other one. */
+  const inSuperset = (f: FakeWorkouts) => {
+    const s = sessionOf(f);
+    f.state.session.sessions.set(s.memberId, { ...s, exercises: s.exercises.map((e, i) => (i === RUN ? e : { ...e, supersetGroup: 1 })) });
+  };
+
+  it('[RF-SAU-EXECUCAO-016] C02 o fim com a folha da nota aberta deixa a nota no exercício em que ela foi aberta', async () => {
+    const fake = await open('/workouts/session?state=contagemCorrendo', { edit: inSuperset });
+    await timer('Prancha, Série 1 de 3, 0:18');
+    await click('Nota');
+    await screen.findByRole('dialog', { name: 'Nota · Prancha' });
+    fireEvent.change(screen.getByRole('textbox', { name: /^Nota/ }), { target: { value: 'Cotovelos juntos' } });
+    pass(fake, 20);
+    await waitFor(() => expect(logged(fake, PLANK)).toEqual([30, null, null]));
+    await waitFor(() => expect(sessionOf(fake).current).toBe(SIDE));
+    const sheet = screen.getByRole('dialog', { name: 'Nota · Prancha' });
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(sessionOf(fake).exercises.map((e) => e.note ?? '')).toEqual(['', 'Cotovelos juntos', '']));
+    await heading('Prancha lateral');
+  });
+
+  it('[RF-SAU-EXECUCAO-016] C02 o fim com outras folhas abertas: descanso, trocar e adicionar valem para o exercício delas', async () => {
+    const names = (fake: FakeWorkouts) => sessionOf(fake).exercises.map((e) => e.exerciseName);
+    const during = async (openSheet: () => Promise<unknown>) => {
+      const fake = await open('/workouts/session?state=contagemCorrendo', { edit: inSuperset });
+      await timer('Prancha, Série 1 de 3, 0:18');
+      await openSheet();
+      pass(fake, 20);
+      await waitFor(() => expect(sessionOf(fake).current).toBe(SIDE));
+      return fake;
+    };
+    const pick = async () => {
+      const options = await waitFor(() => {
+        const found = within(within(screen.getByRole('dialog')).getAllByRole('list').at(-1)!).getAllByRole('button');
+        expect(found.length).toBeGreaterThan(0);
+        return found;
+      });
+      fireEvent.click(options[0]!);
+    };
+
+    const rest = await during(() => click(/^Descanso 1:00/));
+    await click('Mais 15 segundos');
+    await waitFor(() => expect(sessionOf(rest).exercises.map((e) => e.restSeconds)).toEqual([60, 75, 60]));
+    cleanup();
+
+    const swapped = await during(() => click('Trocar exercício'));
+    expect(screen.getByRole('dialog').textContent).toContain('Prancha');
+    await pick();
+    // "Prancha" keeps the set the clock logged, and the one that took its place comes right after.
+    await waitFor(() => expect(sessionOf(swapped).exercises[PLANK]).toMatchObject({ exerciseName: 'Prancha', replaced: true }));
+    expect(names(swapped).at(-1)).toBe('Prancha lateral');
+    cleanup();
+
+    const added = await during(() => click('Mais ações do exercício'));
+    await click(/^Adicionar exercício depois/);
+    await pick();
+    await waitFor(() => expect(sessionOf(added).exercises).toHaveLength(4));
+    expect([names(added)[PLANK], names(added).at(-1)]).toEqual(['Prancha', 'Prancha lateral']);
+  });
+
+  it('[RF-SAU-EXECUCAO-016] C02 o fim da última série com uma folha aberta: o resumo espera ela fechar', async () => {
+    const fake = await open('/workouts/session?state=contagemCorrendo', {
+      edit: (f) => {
+        const s = sessionOf(f);
+        const completedAt = new Date(f.state.household.now).toISOString();
+        f.state.session.sessions.set(s.memberId, { ...s, exercises: s.exercises.map((e, i) => ({ ...e, sets: e.sets.map((x, n) => (i === PLANK && n === 0 ? x : { ...x, completedAt })) })) });
+      },
+    });
+    await timer('Prancha, Série 1 de 3, 0:18');
+    await click('Nota');
+    fireEvent.change(screen.getByRole('textbox', { name: /^Nota/ }), { target: { value: 'Última série' } });
+    pass(fake, 20);
+    await waitFor(() => expect(logged(fake, PLANK)).toEqual([30, 30, 30]));
+    await settle();
+    expect((screen.getByRole('textbox', { name: /^Nota/ }) as HTMLInputElement).value).toBe('Última série');
+    await click('Salvar');
+    await heading('Treino concluído');
+    expect(sessionOf(fake).exercises[PLANK]!.note).toBe('Última série');
   });
 
   it('[RF-SAU-EXECUCAO-016] C03 Parar antes do fim', async () => {

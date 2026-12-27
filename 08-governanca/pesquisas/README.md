@@ -24,7 +24,7 @@ Registro de pesquisas e provas de conceito (PoC) que reduzem incerteza antes de 
 | PES-07 | Custos fixos reais de uma conta AWS ociosa (5 contas) | Medição | `RNF-CUSTOS-001`, orçamento por ambiente | VIS-FASE-0 |
 | PES-08 | Maturidade do OpenFeature com AppConfig e Remote Config | PoC curta | ADR-0013 | VIS-FASE-0 |
 | PES-09 | Políticas de público infantil (Google Play Families, App Store) | Pesquisa documental | PQ-054 (dependentes com conta) | VIS-FASE-0 |
-| PES-10 | LGPD: dados de saúde e de dependentes | Consulta jurídica | Consentimento, retenção, DPO (PQ-050, PQ-051, PQ-052) | VIS-FASE-0 |
+| PES-10 | LGPD: dados de saúde e de dependentes | Consulta jurídica | Consentimento, retenção, DPO (PQ-051, PQ-052); não é mais condição para nada (`DEC-2356`) | VIS-FASE-0 |
 
 ## PES-01 — Validação das hipóteses `VIS-HIP-*`
 

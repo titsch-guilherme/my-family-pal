@@ -7,8 +7,15 @@ public struct HTTPHomeGateway: HomeGateway {
     private let client: APIClient
     public init(client: APIClient) { self.client = client }
 
+    /// The account waits for the version this run wrote (ADR-0078): right after "Criar família" the read could still come
+    /// without the family, and the Home took the admin for a member without one (DIV-1616). The first read says whose
+    /// account it is.
     public func myContext() async throws -> HomeContext {
-        let c: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
+        let first: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
+        let c = await client.written.minVersion(first.userId) == nil ? first : try await client.written.read(first.userId) { [client] minVersion in
+            let params = [String: String]().withMinVersion(minVersion)
+            return try await client.send(.query(FamilyContracts.getMyContextPath, queryItems: params.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
         return HomeContext(displayName: c.displayName, familyId: c.family?.familyId, memberId: c.family?.memberId, isAdmin: c.family?.role == "admin")
     }
 

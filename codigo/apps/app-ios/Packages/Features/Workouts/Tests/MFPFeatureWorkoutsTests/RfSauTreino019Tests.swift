@@ -35,7 +35,8 @@ private let mine = TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, rest
     func session() {
         let e = WorkoutRules.newSessionItem(id: "a", exercise: ex("back-squat"))
         #expect(e.sets == Array(repeating: SetTarget(reps: 12), count: 3) && e.restSeconds == 90)
-        #expect(WorkoutRules.newSessionItem(id: "a", exercise: ex("running")).sets.count == 3)
+        // With a stopwatch, one set of 20 min here too (SAU-P-34).
+        #expect(WorkoutRules.newSessionItem(id: "a", exercise: ex("running")).sets == [SetTarget(durationSeconds: 1_200)])
     }
 }
 
@@ -48,7 +49,7 @@ private let mine = TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, rest
         let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await training.refresh()
         let before = Set(training.data?.workouts.map(\.id) ?? [])
-        let model = LibraryModel(purpose: .newWorkout, useCases: w.uc, flow: WorkoutsFlow(memberId: member))
+        let model = LibraryModel(purpose: .newWorkout(NewWorkoutDraft(name: "Treino A")), useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await model.refresh()
         for id in picked { model.toggle(id) }
         guard await model.createWorkout(in: training) else {

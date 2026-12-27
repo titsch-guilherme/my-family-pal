@@ -110,6 +110,23 @@ import Testing
         #expect(storage.data.values.isEmpty)
     }
 
+    @Test("[RF-SAU-EXECUCAO-014] C03 A escolha vale em todos os aparelhos: a deste vai ao serviço, e a de outro vem dele")
+    func restSoundOfTheAccount() async throws {
+        let backend = Backend()
+        let here = store()
+        await here.configure(backend, member: "u-1").value
+        await here.update(restSound: .set(.low)).value
+        #expect(await backend.saved.last?.restSound?.value == .low)
+        // Another device of the same account, with nothing chosen on it.
+        let remote = MemberPreferences(restSound: Timed(.low, at: "2026-12-08T11:00:00Z"))
+        let other = store()
+        await other.configure(Backend(remote: remote), member: "u-1").value
+        #expect(other.preferences.restSound?.value == .low)
+        // A sound this version does not know reads as the default, and the rest of the preferences still reads.
+        let newer = Data(#"{"restSound":{"value":"bells","updatedAt":"2026-12-08T11:00:00Z"},"dismissedNotices":[]}"#.utf8)
+        #expect(try JSONDecoder().decode(MemberPreferences.self, from: newer).restSound?.value == .classic)
+    }
+
     @Test("[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado")
     func perMember() async {
         let storage = MemoryStorage()

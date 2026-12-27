@@ -960,6 +960,118 @@ export const TEXTS = {
       "Últimos 30 dias"
     ]
   },
+  "nav.assistant": {
+    "en-US": [
+      "Assistant"
+    ],
+    "pt-BR": [
+      "Assistente"
+    ]
+  },
+  "nav.diary": {
+    "en-US": [
+      "Diary"
+    ],
+    "pt-BR": [
+      "Diário"
+    ]
+  },
+  "nav.family": {
+    "en-US": [
+      "Family"
+    ],
+    "pt-BR": [
+      "Família"
+    ]
+  },
+  "nav.foods": {
+    "en-US": [
+      "Foods"
+    ],
+    "pt-BR": [
+      "Alimentos"
+    ]
+  },
+  "nav.goals": {
+    "en-US": [
+      "Goals"
+    ],
+    "pt-BR": [
+      "Objetivos"
+    ]
+  },
+  "nav.home": {
+    "en-US": [
+      "Home"
+    ],
+    "pt-BR": [
+      "Início"
+    ]
+  },
+  "nav.measurements": {
+    "en-US": [
+      "Measurements"
+    ],
+    "pt-BR": [
+      "Medidas"
+    ]
+  },
+  "nav.menu": {
+    "en-US": [
+      "Food"
+    ],
+    "pt-BR": [
+      "Alimentação"
+    ]
+  },
+  "nav.menuSection": {
+    "en-US": [
+      "Menu"
+    ],
+    "pt-BR": [
+      "Cardápio"
+    ]
+  },
+  "nav.recipes": {
+    "en-US": [
+      "Recipes"
+    ],
+    "pt-BR": [
+      "Receitas"
+    ]
+  },
+  "nav.workouts": {
+    "en-US": [
+      "Health"
+    ],
+    "pt-BR": [
+      "Saúde"
+    ]
+  },
+  "nav.workoutsSection": {
+    "en-US": [
+      "Workouts"
+    ],
+    "pt-BR": [
+      "Treinos"
+    ]
+  },
+  "navigation.customize": {
+    "en-US": [
+      "Customize navigation"
+    ],
+    "pt-BR": [
+      "Personalizar navegação"
+    ]
+  },
+  "navigation.homeShortcutsTitle": {
+    "en-US": [
+      "Shortcuts on Home"
+    ],
+    "pt-BR": [
+      "Atalhos no Início"
+    ]
+  },
   "pending.cancelBody": {
     "en-US": [
       "The link stops working and {name} leaves the list."

@@ -29,7 +29,7 @@ import UIKit
     }
 
     private func formulario(_ id: String, _ m: RecipeFormModel) async throws {
-        try await Captura.gravar(id, secao: 2) { RecipeFormView(model: m, snackbar: snackbar, onBack: {}, onCreated: { _ in }, onCreateFood: {}) }
+        try await Captura.gravar(id, secao: 2) { RecipeFormView(model: m, snackbar: snackbar, onBack: {}, onCreated: { _ in }, onCreateFood: {}, onReadBarcode: {}) }
     }
 
     @Test("[RF-ALI-RECEITA-001] receitas-lista")
@@ -75,6 +75,13 @@ import UIKit
     @Test("[RF-ALI-RECEITA-003] receitas-criar")
     func receitasCriar() async throws { try await formulario("receitas-criar", await RecipesWorld().form()) }
 
+    @Test("[RF-ALI-RECEITA-013] receitas-escolher-ingrediente")
+    func receitasEscolherIngrediente() async throws {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        try await formulario("receitas-escolher-ingrediente", m)
+    }
+
     @Test("[RF-ALI-RECEITA-008] receitas-ingrediente")
     func receitasIngrediente() async throws {
         let m = await RecipesWorld().form()
@@ -84,6 +91,18 @@ import UIKit
         // As the prototype and the web route: "Quanto?" filled with 200 (DEC-331).
         m.quantity?.text = "200"
         try await formulario("receitas-ingrediente", m)
+    }
+
+    /// The open list of measures, which the prototype does not draw: evidence of the scenario only.
+    @Test("[RF-ALI-RECEITA-008] receitas-ingrediente-medidas")
+    func receitasIngredienteMedidas() async throws {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        await m.search("aveia")
+        let oats = try #require(m.foods?.value?.first { $0.name == "Aveia em flocos" })
+        await m.chooseFood(oats.foodId)
+        m.choosingMeasure = true
+        try await formulario("receitas-ingrediente-medidas", m)
     }
 
     @Test("[RF-ALI-RECEITA-012] receitas-ingrediente-flexivel")

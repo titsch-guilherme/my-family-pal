@@ -43,7 +43,7 @@ extension AppDependencies {
                 home: HomeModule(gateway: FakeHomeGateway(), clock: { FakeHomeGateway.timeOf(nil) }),
                 foods: .fake(gateway: FakeFoodsGateway(answersAfter: .seconds(launchArgument("mfp.slow").flatMap(Int.init) ?? 0))),
                 recipes: .fake(),
-                menu: .fake(),
+                menu: .fake(cache: data.cache),
                 workouts: .fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock),
                 goals: .fake(),
                 assistant: AssistantModule(repository: FakeAssistantRepository())

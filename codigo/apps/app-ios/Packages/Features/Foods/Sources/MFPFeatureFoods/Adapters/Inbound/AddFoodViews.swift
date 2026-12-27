@@ -234,12 +234,21 @@ private struct AddFoodContent: View {
                 }
             } else if s.tab == .chosen {
                 ForEach(s.chosen) { c in
-                    MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
-                                macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
-                                action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    // As chosen from Recentes or Favoritos, untouched: the same row there, with the grams, "Verificado" and the
+                    // fiber (prototype AdicionarAlimento `escolhidos`).
+                    // The copy that knows the fiber wins: a food can be in both lists, one of them without nutrients.
+                    let copies = (s.quick.recent + s.quick.favorites).filter { Chosen.of($0) == c }
+                    if let item = copies.first(where: { !$0.nutrients.isEmpty }) ?? copies.first {
+                        QuickRow(model: model, s: s, item: item, onDetail: onDetail)
+                    } else {
+                        MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
+                                    macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
+                                    action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    }
                 }
-                // The summary under the list (prototype AdicionarAlimento `escolhidos`).
+                // The summary under the list, 4 pt further than the rows' gap (prototype AdicionarAlimento `escolhidos`).
                 Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
+                    .padding(.top, MfpSpace.s1)
             } else {
                 let recent = s.tab == .recent
                 // Prototype: the group title only on Recentes; Favoritos goes straight to the list.
@@ -357,20 +366,24 @@ private struct HowMuchPage: View {
                 let name = Fmt.lower(Fmt.allergenName(a))
                 return T.addFoodRecipeSubtitle(String(n), name, restrictionOf(a, s.restrictions).map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
             }
-            return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
+            return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.branded ? f.brand : nil, f.branded ? f.barcode.map { T.foodsBarcodeLine($0) } : nil,
+                                       f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
         }()
         func next() -> Chosen { h.chosen }
         return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, spacing: MfpSpace.s3, snackbar: snackbar) {
             HStack(spacing: 6) {
-                Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                    if let food, food.branded, food.allergens.isEmpty { Note(T.nutritionAllergensMissing) }
+                }
                 if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
                 Spacer(minLength: MfpSpace.s2)
                 Button { Task { await model.setFavorite(item, !favorite) } } label: {
                     // Marked: the filled heart in a tonal circle (prototype AdicionarAlimento `detalhe`).
                     ZStack {
-                        if favorite { Circle().fill(MfpColor.actionSecondaryBg).frame(width: 52, height: 52) }
-                        if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 24, height: 24) }
-                        MfpStrokeIcon(FoodGlyph.heart, size: 24, lineWidth: 2)
+                        if favorite { Circle().fill(MfpColor.actionSecondaryBg).frame(width: 44, height: 44) }
+                        if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 22, height: 22) }
+                        MfpStrokeIcon(FoodGlyph.heart, size: 22, lineWidth: 22 / 12)
                     }
                     .foregroundStyle(favorite ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
                 }
@@ -405,7 +418,8 @@ private struct HowMuchPage: View {
             if let f = food {
                 Panel {
                     PanelHeading(T.nutritionFactsPer(Fmt.basis(Fmt.unit(f.liquid))))
-                    MfpNutritionFacts(factsRows(f), note: f.source == .base ? (f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase) : nil)
+                    MfpNutritionFacts(factsRows(f))
+                    if let source = sourceLine(f) { Note(source) }
                 }
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
@@ -442,11 +456,8 @@ private struct HowMuchCalories: View {
     let line: String
     var body: some View {
         Panel {
-            HStack(alignment: .lastTextBaseline) {
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
-                }
+            HStack {
+                BigCalories(value: DiaryFmt.kcal(values.kcal))
                 Spacer(minLength: MfpSpace.s2)
                 Text(line).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
             }
@@ -556,15 +567,17 @@ private struct CameraReader<Model: BarcodeScanning>: View {
     @State private var access: CameraAccess?
     @State private var torch = false
     @State private var dark = false
+    /// Once offered it stays, as on Android, so the button does not come and go with the light.
+    @State private var offered = false
 
     var body: some View {
         switch access ?? reader.access {
         case .granted:
             MfpScannerFrame(label: T.addFoodScannerLabel, hint: dark && !torch ? T.addFoodLowLight : T.addFoodScanHint) {
-                reader.viewfinder(torch: torch, onRead: { raw, format in Task { await model.scanned(raw, format: format) } }, onLowLight: { dark = $0 })
+                reader.viewfinder(torch: torch, onRead: { raw, format in Task { await model.scanned(raw, format: format) } }, onLowLight: { dark = $0; if $0 { offered = true } })
             } actions: {
                 // The flashlight is offered when it is dark, never turned on by itself (RF-ALI-DIARIO-004 C02, ADR-0048 item 5).
-                if dark || torch {
+                if offered {
                     MfpButton(torch ? T.addFoodFlashlightOff : T.addFoodFlashlight, variant: .outline, glyph: FoodGlyph.flash, fullWidth: false) { torch.toggle() }
                 }
                 MfpButton(T.addFoodTypeCode, variant: .outline, glyph: FoodGlyph.keypad, fullWidth: false) { model.typeCode() }

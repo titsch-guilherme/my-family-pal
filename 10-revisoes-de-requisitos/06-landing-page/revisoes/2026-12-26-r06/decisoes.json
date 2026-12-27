@@ -1,0 +1,39 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "06-landing-page",
+  "rodada": "2026-12-26-r06",
+  "gerado_em": "2026-12-26T19:34:43",
+  "exportado_em": "2026-12-26T19:42:19Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada pelo Guilherme no chat do projeto em 2026-12-26 19:42 UTC (\"Aprovado ambos\", em resposta ao pedido da rodada r06 e da DEC-2253). Sem exportação da página; arquivo montado pelo agente com o hash da rodada.",
+  "itens": {
+    "RF:RF-LND-LEGAL-004": {
+      "tipo": "RF",
+      "id": "RF-LND-LEGAL-004",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "38ad57c81379dc1e"
+    },
+    "CAP:conteudo-legal": {
+      "tipo": "CAP",
+      "id": "CAP-LND-LEGAL",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e364b8e6683767f"
+    },
+    "CT:RF-LND-LEGAL-004": {
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-004 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a8913e798ab83067"
+    },
+    "TELA:landing-page/LandingExcluirConta": {
+      "tipo": "TELA",
+      "id": "landing-page/LandingExcluirConta",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d742c52dc0333069"
+    }
+  }
+}

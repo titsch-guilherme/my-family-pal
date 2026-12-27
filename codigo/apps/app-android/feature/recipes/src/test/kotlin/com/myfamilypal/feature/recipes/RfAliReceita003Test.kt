@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.recipes
 
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.recipes.domain.Meal
 import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
@@ -102,7 +103,7 @@ class RfAliReceita003Test : RecipesScreenTest() {
         s.type("Buscar alimento", "fubá da vó")
         s.click("Cadastrar alimento")
         val oats = s.world.state.foods.first { it.name == "Aveia em flocos" }
-        s.world.createdFood.give("fuba-da-vo")
+        s.world.createdFood.give("fuba-da-vo", IngredientFor.Recipe)
         s.idle(1_500)
         s.absent("Nada encontrado", substring = true)
         s.world.state.foods += oats.copy(foodId = "fuba-da-vo", name = "Fubá da vó")
@@ -112,7 +113,7 @@ class RfAliReceita003Test : RecipesScreenTest() {
         s.clickLast("Adicionar")
         s.exists("Fubá da vó")
         s.exists("Bolo da vó")
-        assertEquals(null, s.world.createdFood.foodId.value)
+        assertEquals(null, s.world.createdFood.foodId(IngredientFor.Recipe).value)
     }
 
     @Test

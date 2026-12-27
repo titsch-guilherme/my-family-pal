@@ -8,6 +8,7 @@ import SwiftUI
 /// Line icons of the Receitas prototype (24x24, stroke 2).
 enum RecipeGlyph {
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
+    static let barcode = "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
     static let edit = "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"
     static let leaf = "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"
@@ -359,7 +360,8 @@ struct AllergenBadges: View {
     var body: some View {
         let badges = allergenBadgeTexts(allergens, excluded: excluded, member: member)
         if lead != nil || !badges.isEmpty {
-            HStack(spacing: MfpSpace.s2) {
+            // Wraps onto new lines as the food detail's badges (DIV-2040, PR 779): several allergens do not squeeze side by side.
+            MfpCluster(spacing: MfpSpace.s2) {
                 if let lead { MfpBadge(lead, tone: .success) }
                 ForEach(badges, id: \.text) { MfpBadge($0.text, tone: .warning) }
             }

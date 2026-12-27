@@ -10,6 +10,8 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import { entryKey, goalFromCreation, parseDecimal, type GoalType, type NewGoal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, type MeasureDef } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { DependentNotice } from './dependent-notice.tsx';
+import { useFormDraft } from './form-draft.ts';
 import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, shownSymbol, skinfoldTitle, toStored, useUnitsChange } from './format.ts';
 import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
@@ -36,9 +38,19 @@ function MeasureOption(props: { readonly measure: MeasureDef; readonly latest: P
   return <Checkbox card type="radio" name="measure" label={pickerName(measure)} description={description} checked={props.checked} onChange={props.onPick} />;
 }
 
+/** The latest entry of each measure. */
+function latestEntries(entries: ReadonlyArray<ProgressEntry>): ReadonlyMap<string, ProgressEntry> {
+  const map = new Map<string, ProgressEntry>();
+  for (const e of entries) {
+    const prev = map.get(entryKey(e));
+    if (!prev || e.date >= prev.date) map.set(entryKey(e), e);
+  }
+  return map;
+}
+
 export function GoalCreatePage() {
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const [params] = useSearchParams();
   const askedMeasure = params.get('measure');
@@ -73,22 +85,24 @@ export function GoalCreatePage() {
     unit: '',
   });
   const [tried, setTried] = useState(false);
+  const [waiting, setWaiting] = useState(false);
   useUnitsChange((changed) => {
     const typedIn = type === 'performance' ? values.unit.trim() : (measureById(type === 'body_weight' ? BODY_WEIGHT : measureId)?.unit ?? '');
     if (changed(typedIn)) setValues((v) => ({ ...v, start: null, target: null }));
   });
+  const draftKey = household.data && member && !proto ? [household.data.viewerMemberId, member.memberId, askedMeasure].join('|') : null;
+  const forgetDraft = useFormDraft('new-goal', draftKey, { type, measureId, step, values }, (kept, changed) => {
+    const typedIn = kept.type === 'performance' ? kept.values.unit.trim() : (measureById(kept.type === 'body_weight' ? BODY_WEIGHT : kept.measureId)?.unit ?? '');
+    setType(kept.type);
+    setMeasureId(kept.measureId);
+    setStep(kept.step);
+    setValues(changed(typedIn) ? { ...kept.values, start: null, target: null } : kept.values);
+  });
 
   const entries = history.data?.items ?? [];
-  const latestByKey = useMemo(() => {
-    const map = new Map<string, ProgressEntry>();
-    for (const e of entries) {
-      const prev = map.get(entryKey(e));
-      if (!prev || e.date >= prev.date) map.set(entryKey(e), e);
-    }
-    return map;
-  }, [entries]);
+  const latestByKey = useMemo(() => latestEntries(entries), [entries]);
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const back = `${routes.goals.root()}${forMember}`;
@@ -96,45 +110,65 @@ export function GoalCreatePage() {
   const measure = measureById(chosen);
   const unit = measure?.unit ?? values.unit.trim();
   const latest = chosen ? latestByKey.get(`m:${chosen}`) : undefined;
-  const start = values.start ?? (latest ? formatNumber(latest.value, latest.unit) : '');
+  const prefilled = (entry: ProgressEntry | undefined) => (entry ? formatNumber(entry.value, entry.unit) : '');
+  const start = values.start ?? prefilled(latest);
   // Entries before the goal's start: the latest one becomes the start value when the person keeps it.
   const startsAtLatest = !!latest && start === formatNumber(latest.value, latest.unit);
   const previousCount = chosen ? entries.filter((e) => e.measureId === chosen && !(startsAtLatest && e.entryId === latest?.entryId)).length : 0;
   // Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
-  const typedStart = parseDecimal(start);
-  const typedTarget = parseDecimal(values.target ?? '');
-  const startValue = typedStart === null ? null : toStored(typedStart, unit);
-  const targetValue = typedTarget === null ? null : toStored(typedTarget, unit);
+  const storedValue = (typed: string) => {
+    const number = parseDecimal(typed);
+    return number === null ? null : toStored(number, unit);
+  };
+  const startValue = storedValue(start);
+  const targetValue = storedValue(values.target ?? '');
   const subject = measure ? measureName(measure.id) : values.perfName.trim();
   const short = type === 'performance';
-  const defaultTitle =
-    targetValue === null ? '' : type === 'body_measure' ? (startValue !== null && targetValue > startValue ? t.goals.defaultNameMeasureIncrease : t.goals.defaultNameMeasure)(measureSubject(measure?.id), formatValue(targetValue, unit, true)) : t.goals.defaultNameReach(formatValue(targetValue, unit, true));
-  const title = values.title ?? defaultTitle;
+  const defaultTitle = (from: number | null) =>
+    targetValue === null ? '' : type === 'body_measure' ? (from !== null && targetValue > from ? t.goals.defaultNameMeasureIncrease : t.goals.defaultNameMeasure)(measureSubject(measure?.id), formatValue(targetValue, unit, true)) : t.goals.defaultNameReach(formatValue(targetValue, unit, true));
+  const titleFrom = (from: number | null) => values.title ?? defaultTitle(from);
+  const title = titleFrom(startValue);
   const total = type === 'body_measure' ? 3 : 2;
   const shownStep = type === 'body_measure' ? step : step === 3 ? 2 : 1;
   const stepName = step === 1 ? t.goals.stepType : step === 2 ? t.goals.stepMeasure : t.goals.stepValues;
   const same = startValue !== null && targetValue !== null && startValue === targetValue;
-  const valid = startValue !== null && startValue > 0 && targetValue !== null && targetValue > 0 && !same && title.trim().length > 0 && title.trim().length <= 80 && (!values.deadline || (isoOk(values.deadline) && values.deadline > uc.today())) && (type !== 'performance' || (subject.length > 0 && unit.length > 0));
+  const validFrom = (from: number | null): from is number => from !== null && from > 0 && targetValue !== null && targetValue > 0 && from !== targetValue && titleFrom(from).trim().length > 0 && titleFrom(from).trim().length <= 80 && (!values.deadline || (isoOk(values.deadline) && values.deadline > uc.today())) && (type !== 'performance' || (subject.length > 0 && unit.length > 0));
 
   const next = async (event?: FormEvent) => {
     event?.preventDefault();
     if (step === 1) return setStep(type === 'body_measure' ? 2 : 3);
     if (step === 2) return setStep(3);
     setTried(true);
-    if (!valid || startValue === null || targetValue === null) return;
-    await create.mutateAsync([
-      {
-        memberId: member.memberId,
-        type,
-        ...(chosen ? { measureId: chosen } : { performanceName: subject }),
-        unit,
-        title: title.trim(),
-        initialValue: startValue,
-        targetValue,
-        ...(values.deadline ? { deadline: values.deadline } : {}),
-      },
-    ]);
-    snackbar({ text: t.goals.created(title.trim()) });
+    let from = startValue;
+    // The start value comes from the last entry, which may still be on its way (the weight recorded a moment ago): the
+    // tap waits for it, instead of being lost with the field filled right after it (DIV-2085).
+    if (from === null && values.start === null && chosen) {
+      setWaiting(true);
+      const read = await history.refetch({ cancelRefetch: false });
+      setWaiting(false);
+      from = storedValue(prefilled(latestEntries(read.data?.items ?? []).get(`m:${chosen}`)));
+    }
+    if (!validFrom(from) || targetValue === null) return;
+    const name = titleFrom(from).trim();
+    try {
+      await create.mutateAsync([
+        {
+          memberId: member.memberId,
+          type,
+          ...(chosen ? { measureId: chosen } : { performanceName: subject }),
+          unit,
+          title: name,
+          initialValue: from,
+          targetValue,
+          ...(values.deadline ? { deadline: values.deadline } : {}),
+        },
+      ]);
+    } catch {
+      snackbar({ text: t.workouts.saveFailed, tone: 'error' });
+      return;
+    }
+    forgetDraft();
+    snackbar({ text: t.goals.created(name) });
     navigate(back);
   };
 
@@ -160,7 +194,7 @@ export function GoalCreatePage() {
       dock={
         <ActionDock aria-label={t.common.mainAction} role="group">
           <div className="mfp-goals-dock">
-            <button type="submit" form="goal-form" className="mfp-button mfp-button--primary mfp-button--lg" disabled={create.isPending}>
+            <button type="submit" form="goal-form" className="mfp-button mfp-button--primary mfp-button--lg" disabled={create.isPending || waiting}>
               {step === 3 ? t.goals.create : t.common.continue}
             </button>
           </div>
@@ -222,6 +256,7 @@ export function GoalCreatePage() {
               inputMode="decimal"
               {...(unit ? { unit: shownSymbol(unit) } : {})}
               value={start}
+              error={tried && !waiting && !(startValue !== null && startValue > 0) ? t.progress.errorPositive : undefined}
               onChange={(e) => setValues({ ...values, start: e.target.value })}
               help={latest ? t.goals.startValueHelp(formatDate(latest.date)) : undefined}
             />
@@ -231,7 +266,7 @@ export function GoalCreatePage() {
               {...(unit ? { unit: shownSymbol(unit) } : {})}
               value={values.target ?? ''}
               onChange={(e) => setValues({ ...values, target: e.target.value })}
-              error={tried && same ? t.goals.targetMustDiffer : undefined}
+              error={tried && same ? t.goals.targetMustDiffer : tried && !(targetValue !== null && targetValue > 0) ? t.progress.errorPositive : undefined}
               help={startValue !== null && targetValue !== null && !same ? (targetValue < startValue ? t.goals.reduceBy : t.goals.increaseBy)(formatValue(Math.abs(startValue - targetValue), unit, short)) : undefined}
             />
             <GoalsDateField label={t.goals.deadline} optionalLabel={t.common.optional} value={values.deadline ?? ''} today={uc.today()} min={addDays(uc.today(), 1)} shortcuts="deadline" onChange={(next) => setValues({ ...values, deadline: next })} />
@@ -244,6 +279,8 @@ export function GoalCreatePage() {
           </>
         ) : null}
       </div>
+      {/* Not only from the list: "Medidas" and the choice of person above come here too. */}
+      <DependentNotice household={hh} member={member} open={!proto} onCancel={() => navigate(back)} />
     </Screen>
   );
 }
@@ -255,11 +292,14 @@ export function GoalEditPage() {
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
   const update = useUpdateGoal();
+  const snackbar = useSnackbar();
   const [edits, setEdits] = useState<{ target?: string; deadline?: string; title?: string }>({});
   const [tried, setTried] = useState(false);
   useUnitsChange((changed) => {
     if (goal.data && changed(goal.data.unit)) setEdits(({ target: _, ...others }) => others);
   });
+  const draftKey = household.data && goal.data ? [household.data.viewerMemberId, goal.data.goalId].join('|') : null;
+  const forgetDraft = useFormDraft('edit-goal', draftKey, edits, ({ target, ...others }, changed) => setEdits(target === undefined || changed(goal.data!.unit) ? others : { ...others, target }));
   const hh: Household | undefined = household.data;
   const member: Member | undefined = hh?.members.find((m) => m.memberId === goal.data?.memberId);
   if (!hh || !goal.data || !member) return <LoadState of={[household, goal]} />;
@@ -277,7 +317,13 @@ export function GoalEditPage() {
     event.preventDefault();
     setTried(true);
     if (!valid || targetValue === null) return;
-    await update.mutateAsync([g.goalId, { title: title.trim(), targetValue, deadline: deadline || null }]);
+    try {
+      await update.mutateAsync([g.goalId, { title: title.trim(), targetValue, deadline: deadline || null }]);
+    } catch {
+      snackbar({ text: t.workouts.saveFailed, tone: 'error' });
+      return;
+    }
+    forgetDraft();
     navigate(back);
   };
   return (
@@ -305,6 +351,7 @@ export function GoalEditPage() {
         <GoalsDateField label={t.goals.deadline} optionalLabel={t.common.optional} value={deadline ?? ''} today={uc.today()} shortcuts="deadline" onChange={(next) => setEdits({ ...edits, deadline: next })} />
         <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setEdits({ ...edits, title: e.target.value })} />
       </div>
+      <DependentNotice household={hh} member={member} open onCancel={() => navigate(back)} />
     </Screen>
   );
 }

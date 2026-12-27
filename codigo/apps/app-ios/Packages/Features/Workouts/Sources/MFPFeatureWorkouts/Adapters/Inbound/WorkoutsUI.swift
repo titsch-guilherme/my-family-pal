@@ -6,6 +6,8 @@ import SwiftUI
 
 enum HealthGlyph {
     static let back = "M15 6l-6 6 6 6"
+    static let filters = "M4 6h16M7 12h10M10 18h4"
+    static let done = "M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"
     static let info = "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
     static let clock = "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
@@ -13,8 +15,10 @@ enum HealthGlyph {
     static let barbell = "M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
     static let handle = "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"
+    static let sound = "M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 0 1 0 6"
     static let plus = "M12 5v14M5 12h14"
     static let minus = "M5 12h14"
+    static let minusCircle = "M8 12h8M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
     static let body = "M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5"
     static let machine = "M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"
     static let person = "M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6"
@@ -35,10 +39,13 @@ enum HealthGlyph {
     static let check = "M5 12.5l4.5 4.5L19 7"
     static let pulse = "M3 12h4l2-6 4 12 2-6h6"
     static let copy = "M8 8h11v11H8zM5 16V5h11"
+    static let archive = "M3 4h18v4H3zM5 8v12h14V8M10 12h4"
+    static let list = "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
     static let skip = "M6 6l8 6-8 6zM18 6v12"
     static let skipChip = "M5 5l9 7-9 7zM19 5v14"
     static let bell = "M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"
     static let wifiOff = "M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"
+    static let external = "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
     static let cable = "M6 3v18M6 5h10M16 5v6M14 11h4v3h-4z"
 }
 
@@ -66,7 +73,7 @@ struct HealthEmptyState<Actions: View>: View {
     }
     var body: some View {
         VStack(spacing: MfpSpace.s3) {
-            MfpStrokeIcon(glyph, size: 40).foregroundStyle(MfpColor.moduleSaudeFg)
+            MfpStrokeIcon(glyph, size: 40, lineWidth: 40 / 12).foregroundStyle(MfpColor.moduleSaudeFg)
                 .frame(width: 96, height: 96).background(MfpColor.moduleSaudeBg, in: .circle)
             MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
                 .padding(.top, MfpSpace.s2)
@@ -142,10 +149,10 @@ struct LiveLayer<Content: View>: View {
 }
 
 extension View {
-    /// Teclado numérico com vírgula nos campos de carga (só no iOS).
-    @ViewBuilder func decimalKeyboard() -> some View {
+    /// Teclado numérico com vírgula nos campos de carga; no de tempo, o que tem ":" (só no iOS).
+    @ViewBuilder func decimalKeyboard(time: Bool = false) -> some View {
         #if os(iOS)
-        keyboardType(.decimalPad)
+        keyboardType(time ? .numbersAndPunctuation : .decimalPad)
         #else
         self
         #endif
@@ -195,6 +202,8 @@ struct HealthActionRow: View {
 struct RatioColumns: Layout {
     var ratio: CGFloat
     var spacing: CGFloat
+    /// Lines the columns up by their bottoms (fields whose labels take a different number of lines).
+    var bottom = false
     private func widths(_ total: CGFloat) -> (CGFloat, CGFloat) {
         let free = max(0, total - spacing)
         return (free * ratio / (ratio + 1), free / (ratio + 1))
@@ -208,7 +217,9 @@ struct RatioColumns: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard subviews.count == 2 else { return }
         let (a, b) = widths(bounds.width)
-        subviews[0].place(at: bounds.origin, proposal: .init(width: a, height: nil))
-        subviews[1].place(at: CGPoint(x: bounds.minX + a + spacing, y: bounds.minY), proposal: .init(width: b, height: nil))
+        let y = bottom ? bounds.maxY : bounds.minY
+        let anchor: UnitPoint = bottom ? .bottomLeading : .topLeading
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: y), anchor: anchor, proposal: .init(width: a, height: nil))
+        subviews[1].place(at: CGPoint(x: bounds.minX + a + spacing, y: y), anchor: anchor, proposal: .init(width: b, height: nil))
     }
 }

@@ -1,0 +1,143 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-010] 66 tamanhos do ciclo"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 66 — Tamanhos do ciclo (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta vazia monta, com os
+# mesmos treinos, os três ciclos do exemplo do requisito: "A B C folga A B C folga" (8), "A B C D folga A B C D folga"
+# (10) e "A B C D E" (5). Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-010 · C02 Exemplos de estrutura; C03 ciclo de <tamanho> dias
+# "Criar plano de treino" com treinos na conta põe todos no ciclo; a segunda volta usa "Usar um treino que já existe".
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+
+# Os três primeiros treinos, ainda sem plano.
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "barra fix"
+      EXERCICIO: "Barra fixa"
+      NOME: "Treino A"
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "flexão de br"
+      EXERCICIO: "Flexão de braços"
+      NOME: "Treino B"
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+      NOME: "Treino C"
+
+# A B C folga A B C folga: 8 dias.
+- runFlow:
+    file: ../../subflows/ciclo-com-todos.yaml
+    env: { PLANO: "Ciclo de oito", DIAS: "3 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-adicionar-folga.yaml
+    env: { DIAS: "4 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-usar-existente.yaml
+    env: { TREINO: "Treino A", DIAS: "5 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-usar-existente.yaml
+    env: { TREINO: "Treino B", DIAS: "6 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-usar-existente.yaml
+    env: { TREINO: "Treino C", DIAS: "7 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-adicionar-folga.yaml
+    env: { DIAS: "8 dias" }
+- scrollUntilVisible:
+    element: "Objetivos"
+    direction: UP
+- assertVisible: "Por estrutura.·.Ciclo de 8 dias.·.6 treinos, 2 folgas.*"
+- takeScreenshot: ${PLAT}-e2e-03-66-ciclo-de-8
+
+# A B C D folga A B C D folga: 10 dias.
+- scrollUntilVisible:
+    element: "Ações do plano de treino"
+    direction: UP
+- runFlow:
+    file: ../../subflows/arquivar-plano.yaml
+    env:
+      PLANO: "Ciclo de oito"
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "supino reto com"
+      EXERCICIO: "Supino reto com barra"
+      NOME: "Treino D"
+- runFlow:
+    file: ../../subflows/ciclo-com-todos.yaml
+    env: { PLANO: "Ciclo de dez", DIAS: "4 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-adicionar-folga.yaml
+    env: { DIAS: "5 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-usar-existente.yaml
+    env: { TREINO: "Treino A", DIAS: "6 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-usar-existente.yaml
+    env: { TREINO: "Treino B", DIAS: "7 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-usar-existente.yaml
+    env: { TREINO: "Treino C", DIAS: "8 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-usar-existente.yaml
+    env: { TREINO: "Treino D", DIAS: "9 dias" }
+- runFlow:
+    file: ../../subflows/ciclo-adicionar-folga.yaml
+    env: { DIAS: "10 dias" }
+- scrollUntilVisible:
+    element: "Objetivos"
+    direction: UP
+- assertVisible: "Por estrutura.·.Ciclo de 10 dias.·.8 treinos, 2 folgas.*"
+- takeScreenshot: ${PLAT}-e2e-03-66-ciclo-de-10
+
+# A B C D E: 5 dias, sem folga.
+- scrollUntilVisible:
+    element: "Ações do plano de treino"
+    direction: UP
+- runFlow:
+    file: ../../subflows/arquivar-plano.yaml
+    env:
+      PLANO: "Ciclo de dez"
+- scrollUntilVisible:
+    element: "Novo treino"
+    direction: DOWN
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "rosca dir"
+      EXERCICIO: "Rosca direta"
+      NOME: "Treino E"
+- runFlow:
+    file: ../../subflows/ciclo-com-todos.yaml
+    env: { PLANO: "Ciclo de cinco", DIAS: "5 dias" }
+- assertVisible: "Por estrutura.·.Ciclo de 5 dias.·.5 treinos, 0 folgas.*"
+- takeScreenshot: ${PLAT}-e2e-03-66-ciclo-de-5

@@ -5,6 +5,8 @@
 import { Avatar, Banner, BrandLogo, Button, EmptyState, EntryScreen, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
+import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
+import { usePasswordSignInEnabled } from '@mfp/web-runtime/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -12,7 +14,7 @@ import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { isOnlyActiveAdult, isOnlyAdmin, viewerOf, type InvitePreview } from '../../../domain/family.ts';
 import { ConfirmDialog, type ConfirmSpec } from './dialogs.tsx';
 import { CheckIcon, LinkOffIcon, PeopleIcon, WifiOffIcon } from './icons.tsx';
-import { familyKeys, problemCode, useAction, useFamilySummary, useInvitePreview, useMembers, useMyContext } from './state.ts';
+import { familyKeys, leftFamilyName, problemCode, useAction, useFamilySummary, useInvitePreview, useMembers, useMyContext } from './state.ts';
 import { t } from './texts.ts';
 
 type Valid = Extract<InvitePreview, { state: 'valid' }>;
@@ -47,7 +49,8 @@ function Legal() {
   );
 }
 
-function Intro({ preview }: { readonly preview: Valid }) {
+/** `inFamily`: who is already signed in and in a family is not told to sign in (AceitarConvite `outraFamilia`). */
+function Intro({ preview, inFamily = false }: { readonly preview: Valid; readonly inFamily?: boolean }) {
   const link = preview.type === 'link';
   return (
     <div className="mfp-accept-hero">
@@ -62,7 +65,7 @@ function Intro({ preview }: { readonly preview: Valid }) {
         </h1>
         <p className="mfp-text-body mfp-text-secondary" style={{ marginTop: 12 }}>
           {link ? t.accept.linkLead(preview.inviterFirstName) : t.accept.lead} <strong style={{ color: 'var(--mfp-text-primary)' }}>{preview.invitedName}</strong>
-          {link ? t.accept.linkLeadEnd : t.accept.leadEnd}
+          {inFamily ? '.' : link ? t.accept.linkLeadEnd : t.accept.leadEnd}
         </p>
       </div>
     </div>
@@ -93,6 +96,8 @@ export function AcceptInvitePage() {
   const { status } = useSession();
   const session = useSessionProvider();
   const useCases = useFamilyUseCases();
+  // RF-IDF-SENHA-003 C07: the same invite, signing in with e-mail and password.
+  const passwordSignIn = usePasswordSignInEnabled();
   const preview = useInvitePreview(token);
   const signedIn = status === 'authenticated';
   const context = useMyContext(signedIn);
@@ -114,6 +119,8 @@ export function AcceptInvitePage() {
   const [entering, setEntering] = useState(false);
   const handle = async (result: Awaited<ReturnType<typeof accept.run>>) => {
     if (result.ok) {
+      // Another family was left, now or before the invite, without passing by "Criar sua família" (ADR-0038, DIV-2122).
+      if (current || leftFamilyName(client, context.data)) forgetFamilyStorage();
       // The context is read again here, before leaving: the read waits for the version the acceptance wrote (ADR-0078).
       // Started after the screen was left, it was cancelled with the screen, and the cache kept the context of before
       // the acceptance (no family), so Família had no family to read (E2E journey 12 of 03 against dev, 2026-12-20).
@@ -127,7 +134,8 @@ export function AcceptInvitePage() {
     else if (code === 'already-in-family') setMustSwitch(true);
     return undefined;
   };
-  const doAccept = async () => handle(await accept.run(token, { registerFirst: !registered }));
+  const accepting = accept.busy || entering;
+  const doAccept = async () => (accepting ? undefined : handle(await accept.run(token, { registerFirst: !registered })));
 
   const currentName = currentSummary.data?.name ?? context.data?.family?.name;
   const sameName = preview.data?.state === 'valid' && preview.data.familyName === currentName;
@@ -141,7 +149,8 @@ export function AcceptInvitePage() {
   if (preview.isPending || (signedIn && !contextReady && !context.error)) {
     return (
       <Frame>
-        <ProgressBar label={t.accept.loading} />
+        {/* AceitarConvite `carregando`: a thin bar on the top edge of the window. */}
+        <ProgressBar label={t.accept.loading} style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 4, borderRadius: 0 }} />
       </Frame>
     );
   }
@@ -178,6 +187,15 @@ export function AcceptInvitePage() {
             >
               {link ? t.accept.signInAndLink : t.accept.signInAndAccept}
             </Button>
+            {passwordSignIn ? (
+              <Link
+                className="mfp-button mfp-button--outline mfp-button--lg mfp-button--block"
+                to={routes.auth.signIn(`${routes.family.acceptInvite(token)}?accept=1`)}
+                state={{ inviter: valid.inviterFirstName }}
+              >
+                {t.password.inviteAccept}
+              </Link>
+            ) : null}
             <Legal />
           </>
         }
@@ -227,7 +245,7 @@ export function AcceptInvitePage() {
             </>
           }
         >
-          <Intro preview={valid} />
+          <Intro preview={valid} inFamily />
           <Banner tone="warning" title={t.accept.blockedTitle}>
             {t.accept.blockedBody(familyName)}
           </Banner>
@@ -264,7 +282,7 @@ export function AcceptInvitePage() {
           </>
         }
       >
-        <Intro preview={valid} />
+        <Intro preview={valid} inFamily />
         <Banner tone="warning" title={t.accept.otherTitle(familyName)}>
           {t.accept.otherBody}
         </Banner>
@@ -278,7 +296,7 @@ export function AcceptInvitePage() {
     <Frame
       actions={
         <>
-          <Button size="lg" block busy={accept.busy || entering} disabled={accept.busy || entering} onClick={() => void doAccept()}>
+          <Button size="lg" block busy={accepting} onClick={() => void doAccept()}>
             {link ? t.accept.link : t.accept.accept}
           </Button>
           {registered ? null : <Legal />}

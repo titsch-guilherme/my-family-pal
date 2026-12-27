@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-COMPRAS-005-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Levar os RFs novos da alimentação ao iPhone
 rf: RF-ALI-COMPRAS-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -207,7 +207,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- O código fica em `Packages/Features/Menu`, e não num pacote próprio: a lista abre pelo Cardápio e um pacote de feature só depende do Core. A porta é a `ShoppingGateway`, separada da `MenuGateway`, atendida pelo mesmo `HTTPMenuGateway`.
+- Cada mudança aparece na hora e vai ao serviço em fila, uma por vez; a lista é relida quando a última é respondida, como no Android.
 <!-- manual:fim -->
 
 ## Histórico
@@ -216,3 +217,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Tela `alimentacao/ListaDeCompras` (97830bac→4c24bbb9) |
+| 2026-12-24 | status a fazer → em implementação | Levar os RFs novos da alimentação ao iPhone |

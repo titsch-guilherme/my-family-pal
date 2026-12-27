@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-011
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 2d17b238ab257d50
-atualizado: 2026-12-25
+base: 3bac5f600f805b41
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-011 · servico-alimentacao — Restaurar a distribuição padrão
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-MACRO-012` | **Distribuição padrão:** a do objetivo nutricional do membro (perder, manter ou ganhar peso), ou a de "Manter peso" para quem não tem objetivo, conforme `_artefatos/catalogo-de-objetivos-nutricionais`. "Restaurar padrão" volta os % ao padrão e, em meta calculada, as calorias à última sugestão. |
+| `RN-ALI-MACRO-012` | **Distribuição padrão:** a do objetivo nutricional do membro (perder, manter ou ganhar peso), ou a de "Manter peso" para quem não tem objetivo, conforme `_artefatos/catalogo-de-objetivos-nutricionais`. "Restaurar a distribuição do objetivo" volta os % ao padrão. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/regras-de-negocio/README.md).
 
@@ -62,7 +62,6 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Restaurar | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-011.test.ts` |
-| C02 Meta calculada | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-011.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-MACRO-011] <título do cenário>`, para `grep -r RF-ALI-MACRO-011 codigo/` achar todos.
 
@@ -79,9 +78,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-MACRO-011` | `3417ad88e457ab5a` |
-| Cenário | `Meta calculada` | `0950a57cfd902873` |
-| Cenário | `Restaurar` | `6d74ec56ee995fe8` |
-| RN | `RN-ALI-MACRO-012` | `4484ca1719654991` |
+| Cenário | `Restaurar` | `8801fc0dd0721a62` |
+| RN | `RN-ALI-MACRO-012` | `b1df6c06d5dea7b2` |
 | Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 <!-- gerado:fim -->
 
@@ -100,3 +98,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` (b4d8d4a6→b1c6ed0f) |
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-25 | status em implementação → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Cenário `Meta calculada` (removido); Cenário `Restaurar` (6d74ec56→8801fc0d); RN `RN-ALI-MACRO-012` (4484ca17→b1df6c06) |
+| 2026-12-26 | status a atualizar → implementada |  |

@@ -62,19 +62,22 @@ public struct APIClient: Sendable {
     /// What the commands sent through this client wrote (ADR-0078). It belongs to the client, so every module the app
     /// builds with it waits for what the person wrote in another one (DIV-373).
     public let written: ReadYourWrites
+    private let wait: @Sendable (Duration) async throws -> Void
 
     public init(baseURL: URL, transport: any HTTPTransport = URLSession.shared,
-                middlewares: [any RequestMiddleware] = [], written: ReadYourWrites = ReadYourWrites()) {
+                middlewares: [any RequestMiddleware] = [], written: ReadYourWrites = ReadYourWrites(),
+                wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.baseURL = baseURL
         self.transport = transport
         self.middlewares = middlewares
         self.decoder = JSONDecoder()
         self.written = written
+        self.wait = wait
     }
 
     /// The same client with `extra` middlewares run after the current ones (a gateway that needs a header of its own).
     public func adding(_ extra: [any RequestMiddleware]) -> APIClient {
-        APIClient(baseURL: baseURL, transport: transport, middlewares: middlewares + extra, written: written)
+        APIClient(baseURL: baseURL, transport: transport, middlewares: middlewares + extra, written: written, wait: wait)
     }
 
     public func send<Response: Decodable & Sendable>(_ request: APIRequest, as type: Response.Type = Response.self) async throws -> Response {
@@ -98,10 +101,15 @@ public struct APIClient: Sendable {
             urlRequest = await middleware.adapt(urlRequest, for: request)
         }
 
-        let data: Data
-        let response: HTTPURLResponse
-        do { (data, response) = try await transport.send(urlRequest) }
-        catch { throw APIError.transport(String(describing: error)) }
+        var (data, response) = try await answer(to: urlRequest)
+        if request.kind == .command {
+            // The same request, `Idempotency-Key` included: the service never saw the one the gateway refused.
+            for longest in Self.turnWaits where Self.gatewayRefused(data, response) {
+                do { try await wait(longest * Double.random(in: 0.5...1)) }
+                catch { throw APIError.transport(String(describing: error)) }
+                (data, response) = try await answer(to: urlRequest)
+            }
+        }
 
         guard (200..<300).contains(response.statusCode) else {
             let contentType = response.value(forHTTPHeaderField: "Content-Type") ?? ""
@@ -112,5 +120,21 @@ public struct APIClient: Sendable {
             throw APIError.unexpectedStatus(response.statusCode)
         }
         return data
+    }
+
+    private func answer(to request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        do { return try await transport.send(request) }
+        catch { throw APIError.transport(String(describing: error)) }
+    }
+
+    /// Longest wait before each new try of a command the gateway refused for too many requests (DIV-2125). The limit is of
+    /// everybody together and frees up within a second or two; each wait is from half to the whole time, so that who was
+    /// refused together does not come back together.
+    static let turnWaits: [Duration] = [.milliseconds(500), .seconds(1), .seconds(2)]
+
+    /// The gateway's own 429 has no `code`; the ones of a service do (`too-many-attempts`), and are an answer, not a wait.
+    private static func gatewayRefused(_ data: Data, _ response: HTTPURLResponse) -> Bool {
+        struct Refusal: Decodable { let code: String? }
+        return response.statusCode == 429 && (try? JSONDecoder().decode(Refusal.self, from: data))?.code == nil
     }
 }

@@ -6,6 +6,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.BarcodeFormat
+import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.Barcodes
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
@@ -192,12 +193,48 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         }
     }
 
+    /** Counts the steps of the reader opened and closed: an answer asked in an earlier one is late. */
+    private var step = 0
+
+    private var seen = false
+    private var rereadJob: Job? = null
+
+    /**
+     * The screen came back, from "Cadastrar" for example: the typed search is read again, now and after ~1 s (eventual
+     * consistency), so the new item is on the list (RF-ALI-DIARIO-003 C04).
+     */
+    fun shown() {
+        if (!seen) {
+            seen = true
+            return
+        }
+        rereadJob?.cancel()
+        rereadJob = viewModelScope.launch {
+            reread()
+            delay(1_000)
+            reread()
+        }
+    }
+
+    /** Same search again with the results kept on screen; a failure leaves them as they are. */
+    private suspend fun reread() {
+        val s = current()?.takeIf { it.searching } ?: return
+        val foods = useCases.search(s.context, s.text, null) as? MfpResult.Success ?: return
+        val recipes = diary.gateway.searchRecipes(s.context.familyId, FoodsUseCases.searchText(s.text)) as? MfpResult.Success
+        update { if (it.text == s.text) it.copy(search = Load.Ready(Search(foods.value.items, recipes?.value.orEmpty()))) else it }
+    }
+
+    /** "Alimento salvo." of a food created from here; the other notices belong to the diary. */
+    fun takeNotice(): FoodsNotice? = if (changes.notice.value == FoodsNotice.Saved) changes.take() else null
+
     fun openScanner() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Camera) }
     }
 
     override fun typeCode() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Typing()) }
     }
@@ -205,6 +242,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     override fun setCode(text: String) = update { it.copy(scan = Scan.Typing(text, (it.scan as? Scan.Typing)?.tried == true)) }
 
     override fun closeScanner() {
+        step++
         clearError()
         update { it.copy(scan = null) }
     }
@@ -224,28 +262,40 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     private fun lookup(code: String, retries: Int = 0) {
         val s = current() ?: return
-        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }) { r ->
-            val foodId = r.foodId
+        val asked = step
+        // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again.
+        // The product is read in the same run, so the camera does not search the code again meanwhile.
+        run({ lookupWithFood(s.context, code) }, handled = { step != asked }) { (r, food) ->
+            if (step != asked) return@run
             when {
-                foodId != null -> viewModelScope.launch {
-                    when (val f = useCases.food(s.context, foodId)) {
-                        is MfpResult.Failure -> fail(f.error.toAction())
-                        is MfpResult.Success -> {
-                            _detailFood.value = f.value
-                            update { it.copy(scan = null, found = foodId to code) }
-                            _opening.value = Chosen.per100(f.value)
-                        }
-                    }
+                food != null -> {
+                    _detailFood.value = food
+                    update { it.copy(scan = null, found = food.foodId to code) }
+                    _opening.value = Chosen.per100(food)
                 }
                 // The new food may take a moment to reach the query side (eventual consistency).
                 retries > 0 -> viewModelScope.launch {
                     delay(700)
-                    lookup(code, retries - 1)
+                    if (step == asked) lookup(code, retries - 1)
                 }
                 else -> update { it.copy(scan = Scan.NotFound(code, r.canCreate)) }
             }
         }
     }
+
+    /** The answer for a code and, when there is a product, its detail for "Quanto?". */
+    private suspend fun lookupWithFood(context: FoodsContext, code: String): MfpResult<Pair<BarcodeLookup, FoodDetail?>> {
+        val r = when (val answer = diary.gateway.lookupFoodByBarcode(context.familyId, code)) {
+            is MfpResult.Failure -> return answer
+            is MfpResult.Success -> answer.value
+        }
+        val foodId = r.foodId ?: return MfpResult.Success(r to null)
+        return when (val food = useCases.food(context, foodId)) {
+            is MfpResult.Failure -> food
+            is MfpResult.Success -> MfpResult.Success(r to food.value)
+        }
+    }
+
     private var searchJob: Job? = null
 
     fun load(memberId: String, date: String, meal: String) {

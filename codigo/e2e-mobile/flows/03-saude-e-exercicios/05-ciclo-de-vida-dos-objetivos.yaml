@@ -27,9 +27,9 @@ onFlowComplete:
 # Datas: o seletor abre no modo de calendário; "Usar o modo de entrada de texto" aceita DDMMAAAA, e as datas são
 # calculadas a partir de hoje.
 #
-# No iPhone a jornada vai até a data futura recusada (cobre OBJETIVO-002 C02, OBJETIVO-003 C03, PROGRESSO-001 C02 e
-# PROGRESSO-002 C03): ali o detalhe e a lista de objetivos não mostram o que acabou de mudar (DIV-245), e o resto fica
-# só no Android. As datas do iPhone saem do calendário do sistema (subflow escolher-data-ios).
+# As duas plataformas passam pelos mesmos casos. Depois da data futura recusada cada uma tem o seu trecho: no iPhone o
+# número é lido junto com o rótulo ("Atual, 84,0 kg"), a linha do registro é um botão com valor e data, e as datas saem
+# do calendário do sistema (subflow escolher-data-ios). O detalhe e a lista mostram ali mesmo o que mudou (DIV-245).
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -53,7 +53,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Objetivos"
     timeout: 30000
@@ -126,14 +128,9 @@ onFlowComplete:
 - assertVisible: "O objetivo só tem o registro de partida, que também será apagado."
 - assertNotVisible: "Entendo que .*"
 - tapOn: "Excluir"
-# No iPhone a lista continua mostrando o objetivo excluído até trocar de aba (DIV-245).
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - extendedWaitUntil:
-          visible: "Nenhum objetivo ainda"
-          timeout: 20000
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 20000
 - tapOn: "Medidas"
 - extendedWaitUntil:
     visible: "Registrar medida"
@@ -261,9 +258,7 @@ onFlowComplete:
           text: "Salvar registro"
           enabled: false
 
-# Daqui em diante só no Android: no iPhone o detalhe e a lista de objetivos não mostram o que acabou de mudar (um
-# registro salvo, um objetivo excluído) até a tela ser aberta de novo (DIV-245), e quase todos os casos seguintes leem
-# o detalhe logo depois de um registro.
+# O resto da jornada no Android; o do iPhone, com os mesmos casos, vem depois.
 - runFlow:
     when:
       platform: Android
@@ -608,4 +603,261 @@ onFlowComplete:
           timeout: 20000
       - assertVisible: "Chegar a 78 kg: 100% concluído"
       # Sem outro arquivado, Objetivos volta à lista dos ativos, sem a vista de Arquivados vazia.
+      - assertNotVisible: "Objetivos arquivados guardam o histórico. Abra um para reativar."
+
+# O resto da jornada no iPhone. O texto da tela tem um espaço rígido antes do "·": as expressões não contam com ele.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com a partida três semanas atrás e 84 kg hoje, um registro de duas semanas atrás entra entre os dois, e o atual
+      # continua 84,0 kg (PROGRESSO-001 C04).
+      - tapOn: "Fechar"
+      - tapOn:
+          text: "Descartar"
+          optional: true
+      - extendedWaitUntil:
+          notVisible: "Salvar registro"
+          timeout: 10000
+      - scrollUntilVisible:
+          element: ".*valor de partida"
+          direction: DOWN
+      - waitForAnimationToEnd
+      - tapOn: ".*valor de partida"
+      - extendedWaitUntil:
+          visible: "Partida do objetivo.*"
+          timeout: 10000
+      - tapOn: "Hoje · .*"
+      - runFlow:
+          file: ../../subflows/escolher-data-ios.yaml
+          env:
+            DIAS: "-21"
+      - tapOn: "Salvar"
+      - extendedWaitUntil:
+          notVisible: "Partida do objetivo.*"
+          timeout: 20000
+      - runFlow:
+          file: ../../subflows/registrar-no-objetivo-ios.yaml
+          env:
+            VALOR: "84"
+            DIAS: "0"
+      - extendedWaitUntil:
+          visible: "Chegar a 78 kg: 25% concluído"
+          timeout: 20000
+      - runFlow:
+          file: ../../subflows/registrar-no-objetivo-ios.yaml
+          env:
+            VALOR: "85"
+            DIAS: "-14"
+      - extendedWaitUntil:
+          visible: "Peso: de 86,0 kg em .* a 84,0 kg em .*; alvo 78(,0)? kg"
+          timeout: 20000
+      - assertVisible: "Atual, 84,0 kg"
+      - assertVisible: "Chegar a 78 kg: 25% concluído"
+      - scrollUntilVisible:
+          element: ".*partida do objetivo"
+          direction: DOWN
+      - assertVisible:
+          text: "85,0 kg.*"
+          below:
+            text: "84,0 kg.*"
+            below: "Registros"
+          above: ".*partida do objetivo"
+      - takeScreenshot: ios-e2e-03-05-registro-antigo
+
+      # 77,5 kg passa do alvo: 100% concluído e "Você chegou a 78 kg!" com "Concluir objetivo"; com "Agora não" ele
+      # continua ativo (OBJETIVO-003 C02, OBJETIVO-005 C01, PROGRESSO-001 C05).
+      - runFlow:
+          file: ../../subflows/registrar-no-objetivo-ios.yaml
+          env:
+            VALOR: "77,5"
+            DIAS: "0"
+      - extendedWaitUntil:
+          visible: "Você chegou a 78 kg!"
+          timeout: 20000
+      - assertVisible: "“Chegar a 78 kg” atingiu o alvo. Quer concluir o objetivo? Ele continua com o histórico em Concluídos."
+      - assertVisible: "Concluir objetivo"
+      - tapOn: "Agora não"
+      - extendedWaitUntil:
+          notVisible: "Você chegou a 78 kg!"
+          timeout: 10000
+      - scrollUntilVisible:
+          element: "Atual, 77,5 kg"
+          direction: UP
+      - assertVisible: "Chegar a 78 kg: 100% concluído"
+
+      # Editar: alvo, prazo e nome mudam; a partida fica travada, e não há tipo nem unidade para trocar (OBJETIVO-004
+      # C02). O alvo de 69 kg recalcula o % concluído (77,5 de 86 → 69 é 50%) e não muda os registros (C01); volta a
+      # 78 kg para o resto da jornada.
+      - tapOn: "Mais ações"
+      - tapOn: "Editar nome, alvo ou prazo"
+      - extendedWaitUntil:
+          visible: "Editar objetivo"
+          timeout: 10000
+      - assertVisible:
+          text: ".*86,0 kg.*"
+          enabled: false
+      - assertVisible: "Para corrigir, edite o primeiro registro no histórico."
+      - assertNotVisible: "Peso corporal"
+      - assertNotVisible: "Medida corporal"
+      - assertNotVisible: "Unidade"
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Alvo, kg"
+            VALOR: "69"
+      - takeScreenshot: ios-e2e-03-05-editar-alvo
+      - tapOn: "Salvar"
+      - extendedWaitUntil:
+          visible: "Chegar a .* kg: 50% concluído"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: ".*partida do objetivo"
+          direction: DOWN
+      - assertVisible:
+          text: "85,0 kg.*"
+          below: "Registros"
+      - assertVisible:
+          text: "84,0 kg.*"
+          below: "Registros"
+      - scrollUntilVisible:
+          element: "Mais ações"
+          direction: UP
+      - tapOn: "Mais ações"
+      - tapOn: "Editar nome, alvo ou prazo"
+      - extendedWaitUntil:
+          visible: "Editar objetivo"
+          timeout: 10000
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Alvo, kg"
+            VALOR: "78"
+      - tapOn: "Salvar"
+      - extendedWaitUntil:
+          visible: "Chegar a 78 kg: 100% concluído"
+          timeout: 20000
+
+      # Corrigir o último registro de 77,5 para 80 kg recalcula o atual e o andamento (PROGRESSO-003 C01); excluir esse
+      # registro, confirmado, tira-o do histórico, e o atual volta a 84 kg (PROGRESSO-004 C01).
+      - scrollUntilVisible:
+          element: ".*partida do objetivo"
+          direction: DOWN
+      - tapOn:
+          text: "77,5 kg.*"
+          below: "Registros"
+      - extendedWaitUntil:
+          visible: "Registro de .*"
+          timeout: 10000
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Peso, kg"
+            VALOR: "80"
+      - tapOn: "Salvar"
+      - extendedWaitUntil:
+          notVisible: "Registro de .*"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Atual, 80,0 kg"
+          direction: UP
+      - assertVisible: "Chegar a 78 kg: 75% concluído"
+      - scrollUntilVisible:
+          element: ".*partida do objetivo"
+          direction: DOWN
+      - assertNotVisible: "77,5 kg.*"
+      - tapOn:
+          text: "80,0 kg.*"
+          below: "Registros"
+      - extendedWaitUntil:
+          visible: "Excluir registro"
+          timeout: 10000
+      - tapOn: "Excluir registro"
+      - extendedWaitUntil:
+          visible: "Excluir o registro de .*"
+          timeout: 10000
+      - assertVisible: "80,0 kg sai do histórico, e o andamento do objetivo é recalculado."
+      - tapOn: "Excluir"
+      - extendedWaitUntil:
+          notVisible: "Registro de .*"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Atual, 84,0 kg"
+          direction: UP
+      - assertVisible: "Chegar a 78 kg: 25% concluído"
+      - scrollUntilVisible:
+          element: ".*partida do objetivo"
+          direction: DOWN
+      - assertNotVisible: "80,0 kg.*"
+
+      # A partida não se exclui: a folha explica e não tem "Excluir registro" (PROGRESSO-004 C02).
+      # A linha pode parar atrás do botão "Registrar peso": rola até o fim da página antes de tocar.
+      - swipe:
+          start: "50%,70%"
+          end: "50%,30%"
+      - waitForAnimationToEnd
+      - tapOn: ".*partida do objetivo"
+      - extendedWaitUntil:
+          visible: "Este é o registro de partida de “Chegar a 78 kg”. Dá para corrigir o valor ou a data; para apagá-lo, exclua o objetivo."
+          timeout: 10000
+      - assertNotVisible: "Excluir registro"
+      - tapOn: "Fechar"
+      - extendedWaitUntil:
+          notVisible: "Partida do objetivo.*"
+          timeout: 10000
+
+      # Excluir com histórico avisa quantos registros vão junto, oferece arquivar e pede a confirmação marcada;
+      # arquivado, ele sai dos ativos e fica em Arquivados com o histórico (OBJETIVO-006 C02, OBJETIVO-005 C02).
+      - scrollUntilVisible:
+          element: "Mais ações"
+          direction: UP
+      - tapOn: "Mais ações"
+      - tapOn: "Excluir"
+      - extendedWaitUntil:
+          visible: "Excluir “Chegar a 78 kg”?"
+          timeout: 10000
+      - assertVisible: "Os 3 registros de peso deste objetivo também serão apagados, e isso não pode ser desfeito. Se quiser só tirar da lista, arquive."
+      - assertVisible: "Entendo que os 3 registros serão apagados"
+      - assertVisible:
+          text: "Excluir"
+          enabled: false
+      - takeScreenshot: ios-e2e-03-05-excluir-com-historico
+      - tapOn: "Arquivar"
+      - extendedWaitUntil:
+          notVisible: "Excluir “Chegar a 78 kg”?"
+          timeout: 10000
+      # Arquivado, o app volta sozinho à lista quando a leitura mostra o novo estado.
+      - extendedWaitUntil:
+          visible: "Arquivados"
+          timeout: 30000
+      - assertNotVisible: "Peso.·.prazo .*"
+      - tapOn: "Arquivados"
+      - extendedWaitUntil:
+          visible: "Peso.·.arquivado em .*"
+          timeout: 20000
+      - assertVisible: "Chegar a 78 kg: 25% concluído"
+      - assertVisible: "Objetivos arquivados guardam o histórico. Abra um para reativar."
+      - tapOn: "Peso.·.arquivado em .*"
+      - extendedWaitUntil:
+          visible: "Mais ações"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: ".*partida do objetivo"
+          direction: DOWN
+      - assertVisible:
+          text: "85,0 kg.*"
+          below: "Registros"
+
+      # Reativar o arquivado, pelas ações do objetivo, o devolve aos ativos (OBJETIVO-005 C03).
+      - scrollUntilVisible:
+          element: "Mais ações"
+          direction: UP
+      - tapOn: "Mais ações"
+      - tapOn: "Reativar"
+      - waitForAnimationToEnd
+      - tapOn: "Voltar"
+      - extendedWaitUntil:
+          visible: "Peso.·.prazo .*"
+          timeout: 20000
+      - assertVisible: "Chegar a 78 kg: 25% concluído"
       - assertNotVisible: "Objetivos arquivados guardam o histórico. Abra um para reativar."

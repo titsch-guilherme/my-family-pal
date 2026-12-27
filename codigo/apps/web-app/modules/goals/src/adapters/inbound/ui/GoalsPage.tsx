@@ -8,6 +8,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
 import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { DependentNotice, needsDependentNotice } from './dependent-notice.tsx';
+import { useFormsOver } from './form-draft.ts';
 import { formatNumber, lowerFirst, shownSymbol, subjectName, useUnitsChoice } from './format.ts';
 import { useDeleteGoal, useGoals, useHousehold, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
@@ -66,16 +68,20 @@ export function GoalCard(props: { readonly goal: Goal; readonly to?: string; rea
 
 export function GoalsPage() {
   useUnitsChoice();
+  useFormsOver();
   const household = useHousehold();
   const proto = useProtoState();
   const [params] = useSearchParams();
-  const [paramMember, to] = useMemberParam(household.data);
+  const [paramMember, familyRead] = useMemberParam(household, 'viewer');
+  const to = (memberId: string) => `?member=${encodeURIComponent(memberId)}`;
   const member = (params.get('member') ? undefined : protoMember(household.data, proto)) ?? paramMember;
   const all = useGoals(member?.memberId, undefined);
   const status: GoalStatus = (params.get('status') as GoalStatus | null) ?? TAB_OF[proto ?? ''] ?? 'active';
   const navigate = useNavigate();
   const uc = useGoalsUseCases();
   const snackbar = useSnackbar();
+  /** The confirmation closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [understood, setUnderstood] = useState(false);
   const update = useUpdateGoal();
@@ -83,6 +89,8 @@ export function GoalsPage() {
   const seeded = useRef(false);
 
   const goals = all.data ?? [];
+  // Who left the family with a sheet open gave place to the viewer: what the sheet saves would go to the wrong person (DIV-2144).
+  useEffect(() => setOverlay(null), [member?.memberId]);
   // Opens the overlay a prototype state shows (fake adapters only), once the data is there.
   useEffect(() => {
     if (seeded.current || !proto || !all.data) return;
@@ -108,7 +116,7 @@ export function GoalsPage() {
     }
   }, [proto, all.data, snackbar]);
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const shown = goals.filter((g) => g.status === status);
@@ -120,13 +128,17 @@ export function GoalsPage() {
     setOverlay(null);
     setUnderstood(false);
   };
-  const newGoal = () => (dependent && !ownDependent ? setOverlay({ kind: 'dependent' }) : navigate(`${routes.goals.root()}/new${forMember}`));
+  const newGoal = () => (needsDependentNotice(hh, member) ? setOverlay({ kind: 'dependent' }) : navigate(`${routes.goals.root()}/new${forMember}`));
   const empty = all.data && goals.length === 0;
   const dockLabel = empty ? t.goals.createFirst : dependent && !ownDependent ? t.goals.newFor(member.displayName) : t.goals.new;
 
   const setStatus = async (goal: Goal, next: GoalStatus) => {
     close();
-    await update.mutateAsync([goal.goalId, { status: next }]);
+    try {
+      await update.mutateAsync([goal.goalId, { status: next }]);
+    } catch {
+      return notSaved();
+    }
     navigate(statusHref(next));
   };
 
@@ -204,26 +216,10 @@ export function GoalsPage() {
         onArchive={(goal) => void setStatus(goal, 'archived')}
         onDelete={async (goal) => {
           close();
-          await remove.mutateAsync([goal.goalId]);
+          await remove.mutateAsync([goal.goalId]).catch(notSaved);
         }}
       />
-      <Dialog
-        open={overlay?.kind === 'dependent'}
-        alert={false}
-        title={t.goals.dependentWarningTitle(member.displayName)}
-        body={t.goals.dependentWarningBody}
-        onClose={close}
-        actions={
-          <>
-            <button type="button" className="mfp-button mfp-button--text" onClick={close}>
-              {t.common.cancel}
-            </button>
-            <button type="button" className="mfp-button mfp-button--primary" onClick={() => navigate(`${routes.goals.root()}/new${forMember}`)}>
-              {t.common.gotIt}
-            </button>
-          </>
-        }
-      />
+      <DependentNotice household={hh} member={member} open={overlay?.kind === 'dependent'} onCancel={close} onAccept={() => navigate(`${routes.goals.root()}/new${forMember}`)} />
     </Screen>
   );
 }

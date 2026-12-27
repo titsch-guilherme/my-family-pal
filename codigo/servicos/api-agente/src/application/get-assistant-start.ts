@@ -20,6 +20,8 @@ export interface GetAssistantStartDeps {
   readonly availability: AvailabilityReader;
   /** Whether this environment has where to put a photo. */
   readonly hasPhotos: boolean;
+  /** Whether it is released for dependents too (RN-IA-CONVERSA-024). */
+  readonly dependentPhotos: boolean;
 }
 
 const dates = (availability: Availability): Pick<AssistantStart, 'limitResetsOn' | 'pausedUntil'> => {
@@ -30,7 +32,7 @@ const dates = (availability: Availability): Pick<AssistantStart, 'limitResetsOn'
 
 /** QRY-GetAssistantStart (RF-IA-CONVERSA-001, RF-IA-CONVERSA-006): needs a valid session and a family. */
 export const getAssistantStartHandler =
-  ({ members, availability, hasPhotos }: GetAssistantStartDeps) =>
+  ({ members, availability, hasPhotos, dependentPhotos }: GetAssistantStartDeps) =>
   async (caller: Caller): Promise<AssistantStart> => {
     const member = await members.read(caller);
     if (!member) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
@@ -40,6 +42,6 @@ export const getAssistantStartHandler =
       ...dates(current),
       actingAs: { memberId: member.memberId, displayName: member.displayName },
       suggestions: acceptsSuggestions(current) ? suggestionsFor(member.role) : [],
-      photoInput: hasPhotos && maySendPhotos(member.role),
+      photoInput: hasPhotos && maySendPhotos(member.role, dependentPhotos),
     };
   };

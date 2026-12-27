@@ -9,10 +9,24 @@ enum Fmt {
     static var pt: Bool { T.portuguese }
     static var locale: Locale { Locale(identifier: pt ? "pt_BR" : "en_US") }
 
+    /// "Almoço e jantar": a group of "Usar ao gerar o cardápio".
+    static func menuGroupName(_ group: MenuMealGroup) -> String {
+        switch group {
+        case .breakfast: T.nutritionBreakfast
+        case .lunchAndDinner: T.recipesLunchAndDinner
+        case .snacks: T.recipesSnacks
+        }
+    }
+
     /// Up to `digits` decimals, no trailing zeros ("2,5", "28", "0,3").
     static func num(_ value: Double, _ digits: Int = 1) -> String {
         // Half goes up, as the web-app and the service; the default goes to the even neighbor (DIV-1166).
         value.formatted(.number.precision(.fractionLength(0...digits)).rounded(rule: .toNearestOrAwayFromZero).locale(locale))
+    }
+
+    /// A number the app writes in a field, without the thousands separator: the field reads "1.500" as one and a half.
+    static func typed(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...2)).rounded(rule: .toNearestOrAwayFromZero).grouping(.never).locale(locale))
     }
 
     /// Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g").
@@ -37,7 +51,7 @@ enum Fmt {
     static func restrictionName(_ id: String) -> String {
         NutritionNames.restrictions.first { $0.id == id }.map { pt ? $0.ptBR : $0.enUS } ?? id
     }
-    static func measureKindName(_ id: String) -> String { NutritionNames.measureKinds.nameOf(id, pt) }
+    static func measureKindName(_ id: String) -> String { MeasureText.kindName(id, pt: pt) ?? id }
     static func nutrientName(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.name(pt) ?? id }
     static func nutrientUnit(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.unit ?? "g" }
     static func nutrientParent(_ id: String) -> String? { NutritionNames.nutrients.first { $0.id == id }?.parent }
@@ -110,8 +124,15 @@ enum FoodUnits {
     /// The quantity of a measure as typed on the screen: in oz or fl oz for the plain measures in US, else as kept.
     static func typedQuantity(_ stored: Double, _ measureId: String?) -> Double { plainBase(measureId).map { shown(stored, $0) } ?? stored }
 
-    /// The quantity typed for a measure, as kept: back to g or mL for the plain measures.
-    static func storedQuantity(_ typed: Double, _ measureId: String?) -> Double { plainBase(measureId).map { stored(typed, $0) } ?? typed }
+    /// The most the service takes, as kept (`maximum` of `quantity` in the commands of `codigo/contratos/nutrition`).
+    static let maxQuantity = 10_000.0
+
+    /// The quantity typed for a measure, as kept: back to g or mL for the plain measures. Nil above the limit, which in oz
+    /// comes sooner.
+    static func storedQuantity(_ typed: Double, _ measureId: String?) -> Double? {
+        let kept = plainBase(measureId).map { stored(typed, $0) } ?? typed
+        return kept <= maxQuantity ? kept : nil
+    }
 
     /// The weight of a measure in a line, whole in g or mL, one decimal in oz or fl oz ("100 g", "3,5 oz").
     static func baseAmountText(_ value: Double, _ base: String) -> String { "\(Fmt.num(shown(value, base), us ? 1 : 0)) \(label(base))" }

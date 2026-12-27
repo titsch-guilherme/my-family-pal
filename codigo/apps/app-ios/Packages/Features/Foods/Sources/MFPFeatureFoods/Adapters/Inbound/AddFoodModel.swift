@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import Observation
 
 // Screen state of "Adicionar alimento" (prototype AdicionarAlimento): the meal, search, recents, favorites, the items
@@ -79,7 +80,7 @@ public struct HowMuch: Sendable {
         let measure = measures.first { $0.measureId == chosenId }
         // Typed in oz or fl oz for the plain measures in US, kept in g or mL (RN-ALI-ALIMENTO-011); untouched, as chosen.
         let q = picked.isEmpty && text == Self.typedText(item) ? item.quantity
-            : DiaryFmt.parseQuantity(text).map { FoodUnits.storedQuantity($0, chosenId) }
+            : DiaryFmt.parseQuantity(text).flatMap { FoodUnits.storedQuantity($0, chosenId) }
         quantity = q
         let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? item.unitValues
         values = unitValues * (q ?? 0)
@@ -95,7 +96,7 @@ public struct HowMuch: Sendable {
 
 extension HowMuch {
     /// The quantity of the item as the field shows it at first ("100" g, or "3,5" oz in US).
-    static func typedText(_ item: Chosen) -> String { Fmt.num(FoodUnits.typedQuantity(item.quantity, item.measureId ?? item.measureName), 2) }
+    static func typedText(_ item: Chosen) -> String { Fmt.typed(FoodUnits.typedQuantity(item.quantity, item.measureId ?? item.measureName)) }
 }
 
 /// The fields of "Calorias rápidas" (RF-ALI-DIARIO-007): 1 to 5.000 kcal, macros 0 to 500 g, description up to 60.
@@ -104,8 +105,8 @@ public struct QuickCalories: Equatable, Sendable {
     public init() {}
 
     static func number(_ text: String) -> Double? {
-        let t = text.trimmingCharacters(in: .whitespaces)
-        return t.isEmpty ? nil : Double(t.replacingOccurrences(of: ",", with: ".")) ?? .nan
+        let t = TypedNumber.normalized(text, portuguese: Fmt.pt)
+        return t.isEmpty ? nil : Double(t) ?? .nan
     }
     static func macroOk(_ text: String) -> Bool { number(text).map { !$0.isNaN && $0 >= 0 && $0 <= 500 } ?? true }
 
@@ -197,6 +198,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     private let date: DiaryDay?
     private let meal: Meal?
     private let recipeId: String?
+    private var closed = false
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges, memberId: String? = nil, date: DiaryDay? = nil, meal: Meal? = nil, recipeId: String? = nil) {
         self.memberId = memberId; self.date = date; self.meal = meal; self.recipeId = recipeId
@@ -212,13 +214,26 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             if case .notFound(let code, _) = s.scan, case .createdWithCode(let created) = changes.notice, created == code {
                 _ = changes.take()
                 await lookup(code, retries: 3)
+            } else if s.searching {
+                // Back from "Cadastrar": the new item is on the list, also when it takes a moment (RF-ALI-DIARIO-003 C04).
+                await reread()
+                rereadTask?.cancel()
+                rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.reread() }
             }
             return
         }
+        guard !closed else { return }
         state = .loading
         do {
             let context = try await useCases.context()
-            let member = useCases.member(context, asked: memberId ?? changes.memberId)
+            let asked = memberId ?? changes.memberId
+            let member = try useCases.member(context, asked: asked)
+            // The diary under it still showed someone who left the family: it closes, and logs nothing to the user (DIV-2148).
+            if useCases.isGone(context, asked: asked) {
+                closed = true
+                changes.memberLeft(own: member)
+                return
+            }
             let day = date ?? changes.date ?? useCases.today()
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
@@ -257,6 +272,14 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             guard let self, !Task.isCancelled else { return }
             await self.runSearch(s.context, text)
         }
+    }
+
+    /// Same search again with the results kept on screen; a failure leaves them as they are.
+    private func reread() async {
+        guard let s = current, s.searching, let foods = try? await useCases.search(s.context, text: s.text, category: nil) else { return }
+        let recipes = (try? await useCases.searchRecipes(s.context, text: s.text)) ?? []
+        guard current?.text == s.text else { return }
+        update { $0.search = .ready(Search(foods: foods.items, recipes: recipes)) }
     }
 
     /// Runs the pending search now (tests, and the keyboard's search key).
@@ -331,9 +354,12 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     // MARK: Barcode reader
 
-    public func openScanner() { clearError(); update { $0.scan = .camera } }
-    public func typeCode() { clearError(); update { $0.scan = .typing(text: "", tried: false) } }
-    public func closeScanner() { clearError(); update { $0.scan = nil } }
+    /// Counts the steps of the reader opened and closed: an answer asked in an earlier one is late (DIV-2222).
+    private var step = 0
+
+    public func openScanner() { step += 1; clearError(); update { $0.scan = .camera } }
+    public func typeCode() { step += 1; clearError(); update { $0.scan = .typing(text: "", tried: false) } }
+    public func closeScanner() { step += 1; clearError(); update { $0.scan = nil } }
 
     public func setCode(_ text: String) {
         update { s in
@@ -356,17 +382,24 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     private func lookup(_ code: String, retries: Int = 0) async {
         guard let s = current else { return }
+        let asked = step
         var result: BarcodeLookup?
-        guard await run({ result = try await useCases.lookup(s.context, barcode: code) }), let r = result else { return }
-        if let foodId = r.foodId {
-            var food: FoodDetail?
-            guard await run({ food = try await useCases.food(s.context, foodId) }), let food else { return }
+        var food: FoodDetail?
+        // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again. The product is
+        // read in the same run, so the camera does not search the code again meanwhile.
+        guard await run({
+            let answer = try await useCases.lookup(s.context, barcode: code)
+            if let foodId = answer.foodId { food = try await useCases.food(s.context, foodId) }
+            result = answer
+        }, handled: { _ in step != asked }), step == asked, let r = result else { return }
+        if let food {
             detailFood = food
-            update { $0.scan = nil; $0.found = (foodId, code) }
+            update { $0.scan = nil; $0.found = (food.foodId, code) }
             opening = .per100(food)
         } else if retries > 0 {
             // The new food may take a moment to reach the query side (eventual consistency).
             if lookupRetryDelay > .zero { try? await Task.sleep(for: lookupRetryDelay) }
+            guard step == asked else { return }
             await lookup(code, retries: retries - 1)
         } else {
             update { $0.scan = .notFound(code: code, canCreate: r.canCreate) }

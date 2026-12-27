@@ -39,10 +39,16 @@ sealed interface HealthMessage {
     data class GoalCreated(val title: String) : HealthMessage
     data class Recorded(val metric: Metric, val remaining: Double?) : HealthMessage
     data object Saved : HealthMessage
+
+    /** The command failed: nothing was kept, and the person tries again (DIV-2178). */
+    data object NotSaved : HealthMessage
 }
 
 sealed interface HealthEffect {
     data class Navigate(val route: MfpRoute) : HealthEffect
+
+    /** Goes to [route] and takes the current screen out of the stack: it is finished and must not come back. */
+    data class Replace(val route: MfpRoute) : HealthEffect
     data object Back : HealthEffect
     data class Snackbar(val message: HealthMessage) : HealthEffect
 }
@@ -110,24 +116,56 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
 
     protected val locale: Locale get() = Locale.getDefault()
 
+    /** A sheet over the screen shows [actionError] itself: the Snackbar of the screen would sit behind it. */
+    protected open val showsOwnError: Boolean get() = false
+
     protected fun emit(effect: HealthEffect) {
         effects.trySend(effect)
     }
 
     fun ready(): HealthSnapshot? = (_snapshot.value as? Load.Ready)?.value
 
+    /** The member this screen was opened for; null for whoever uses the app. */
+    protected open val asked: String? get() = null
+
+    /** The screen has the member selector: when who was chosen is no longer in the family, it goes back to "Você" there. */
+    protected open val hasSelector: Boolean get() = false
+
+    /** The family read has the member asked for. */
+    protected fun has(s: HealthSnapshot): Boolean = asked.let { it == null || s.member(it) != null }
+
+    /** Never the data of whoever uses the app in place of the member asked for, nor a record in their name (DIV-2095). */
+    private fun shown(s: HealthSnapshot): Load<HealthSnapshot> = if (hasSelector || has(s)) Load.Ready(s) else Load.Failed(MfpError.NotFound())
+
     /**
      * The member chosen in another section may have joined the family after this screen read it (the screen stays alive
-     * behind the others): when the screen shows again it reads again, so the member shows instead of the viewer.
+     * behind the others): when the screen shows again it reads again, so the member shows instead of the viewer. When
+     * that reading fails, the earlier one stays only if it has the member.
      */
     open fun refresh() {
         viewModelScope.launch {
-            _snapshot.value = when (val r = useCases.snapshot()) {
-                is MfpResult.Success -> Load.Ready(r.value)
-                is MfpResult.Failure -> if (_snapshot.value is Load.Ready) _snapshot.value else Load.Failed(r.error)
+            _snapshot.value = when (val r = read()) {
+                is MfpResult.Success -> shown(r.value)
+                is MfpResult.Failure -> _snapshot.value.takeIf { it is Load.Ready && has(it.value) } ?: Load.Failed(r.error)
             }
             onRefreshed()
         }
+    }
+
+    /** "Tentar de novo" on a screen that could not be read: it shows the loading meanwhile, not the error (DIV-2098). */
+    fun retry() {
+        if (_snapshot.value !is Load.Failed) return
+        _snapshot.value = Load.Loading
+        refresh()
+    }
+
+    protected open suspend fun read(): MfpResult<HealthSnapshot> = useCases.snapshot()
+
+    /** The member chosen just now, here or in another section: a family read before they joined is read again first. */
+    protected fun readAgainIfUnknown() {
+        if (ready()?.let(::has) != false) return
+        _snapshot.value = Load.Loading
+        refresh()
     }
 
     protected open fun onRefreshed() = Unit
@@ -156,16 +194,20 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
                 is MfpResult.Success -> {
                     for (wait in listOf(0L) + if (settled != null) SETTLE_WAITS else emptyList()) {
                         if (wait > 0) delay(wait)
-                        val r = useCases.snapshot()
+                        val r = read()
                         if (r is MfpResult.Success) {
-                            _snapshot.value = Load.Ready(r.value)
+                            _snapshot.value = shown(r.value)
                             if (settled == null || settled(r.value, result.value)) break
                         }
                     }
                     onSuccess(result.value)
                     onRefreshed()
                 }
-                is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
+                // Never silent: the person has to know that nothing was kept (DIV-2178).
+                is MfpResult.Failure -> if (!onFailure(result.error)) {
+                    _actionError.value = result.error
+                    if (!showsOwnError) emit(HealthEffect.Snackbar(HealthMessage.NotSaved))
+                }
             }
             _busy.value = false
         }
@@ -288,12 +330,11 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         _dialog.update { (it as? GoalDialog.Delete)?.copy(understood = value) ?: it }
     }
 
-    fun deleteCount(goal: Goal): Int = ready()?.history(goal.memberId, goal.metric)?.size ?: 1
 
     fun confirmDelete() {
         val d = _dialog.value as? GoalDialog.Delete ?: return
         val goal = ready()?.goal(d.goalId) ?: return
-        if (GoalRules.deleteConfirmation(deleteCount(goal)) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
+        if (GoalRules.deleteConfirmation(goal.entryCount) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
         _dialog.value = null
         act({ useCases.deleteGoal(d.goalId) }, settled = { after, _ -> after.goal(d.goalId) == null }, onSuccess = { onGoalDeleted(goal) })
     }

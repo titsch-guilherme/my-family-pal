@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import MFPContracts
 import MFPNetworking
 
@@ -9,7 +10,13 @@ public actor HTTPMenuGateway: MenuGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
 
-    public init(client: APIClient) { self.client = client }
+    /// Language of the base items' names in the menu (DEC-1565): the device language, as the foods.
+    private let locale: String
+
+    public init(client: APIClient, locale: String = nutritionPortuguese() ? "pt-BR" : "en-US") {
+        self.client = client
+        self.locale = locale
+    }
 
     // MARK: Transport
 
@@ -37,7 +44,7 @@ public actor HTTPMenuGateway: MenuGateway {
 
     /// A query waits for what this run wrote (ADR-0078): of `aggregateId`, when it has one; else, of the kinds of nutrition
     /// document it reads.
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
+    func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
             guard let aggregateId else { return try await client.queryNutrition(path, params) }
             return try await client.written.read(aggregateId) { [client] minVersion in
@@ -47,7 +54,7 @@ public actor HTTPMenuGateway: MenuGateway {
     }
 
     @discardableResult
-    private func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
+    func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
         let data = try encoder.encode(body)
         return try await mapped { try await client.commandNutrition(path, body: data) }
     }
@@ -75,12 +82,12 @@ public actor HTTPMenuGateway: MenuGateway {
     public func generateMenu(familyId: String, weekStart: MenuDay, replaceExisting: Bool, includeLateSnack: Bool) async throws -> [String] {
         let data = try await command(NutritionContracts.generateWeeklyMenu,
                                      GenerateWeeklyMenuBody(familyId: familyId, weekStart: weekStart.iso, replaceExisting: replaceExisting,
-                                                            options: GenerateMenuOptionsDTO(includeLateSnack: includeLateSnack)))
+                                                            options: GenerateMenuOptionsDTO(includeLateSnack: includeLateSnack), locale: locale))
         return (try? JSONDecoder().decode(CommandReply<GenerateWeeklyMenuResult>.self, from: data))?.result.warnings ?? []
     }
 
     /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
-    private struct CommandReply<T: Decodable>: Decodable { let result: T }
+    struct CommandReply<T: Decodable>: Decodable { let result: T }
 
     public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange]) async throws {
         try await command(NutritionContracts.updateMenuMeal, UpdateMenuMealBody(
@@ -124,6 +131,11 @@ public actor HTTPMenuGateway: MenuGateway {
                           allergenSources: sources)
     }
 
+    public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
+        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId])
+        return RecipeInfo(recipeId: f.foodId, name: f.name, meals: Self.meals(f.menuMeals), allergens: f.allergens ?? [], notForDiets: f.notForDiets ?? [], allergenSources: [:])
+    }
+
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions? {
         let r: DietaryRestrictionsDTO = try await query(NutritionContracts.getDietaryRestrictions, ["familyId": familyId, "memberId": memberId])
         return MemberRestrictions(memberId, diet: r.diet, restrictions: r.restrictions ?? [], excludedAllergens: r.excludedAllergens ?? [])
@@ -157,7 +169,8 @@ public actor HTTPMenuGateway: MenuGateway {
                 guard let date = MenuDay(iso: x.date), let meal = Meal(rawValue: x.meal) else { return nil }
                 return MenuMeal(date: date, meal: meal, recipeId: x.recipeId, recipeName: x.recipeName,
                                 servings: (x.servings ?? []).map { MenuServing($0.memberId, $0.servings, manual: $0.manual == true) },
-                                perServing: Macros(x.perServing.kcal, x.perServing.proteinG, x.perServing.carbsG, x.perServing.fatG))
+                                perServing: Macros(x.perServing.kcal, x.perServing.proteinG, x.perServing.carbsG, x.perServing.fatG),
+                                serving: x.itemKind == "food" ? x.serving.map { FoodServing($0.quantity, $0.measureName) } : nil)
             },
             coverage: (m.coverage ?? []).compactMap { c in
                 MenuDay(iso: c.date).map { Coverage(c.memberId, $0, kcal: c.percent.kcal ?? 0, protein: c.percent.protein, carbs: c.percent.carbs, fat: c.percent.fat) }

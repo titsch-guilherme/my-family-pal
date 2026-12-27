@@ -189,7 +189,8 @@ struct FamilySnapshot: Codable, Sendable {
 @MainActor
 public final class FamilyDataEnvironment {
     let connectivity: any ConnectivityMonitor
-    let cache: any CacheStore
+    /// Public: the app hands the same store, erased on sign-out, to the other modules (the menu keeps the shopping list there).
+    public let cache: any CacheStore
     let now: () -> Date
     private static let key = "family.snapshot.v1"
 
@@ -594,7 +595,10 @@ public final class MemberModel: FamilyActionModel {
 
     public func reauthenticate() async {
         needsReauth = false
-        _ = await session.signIn()
+        actionError = nil
+        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        let outcome = await session.reauthenticate()
+        if outcome == .failed || outcome == .restricted { actionError = FamilyError(.unauthorized) }
     }
 
     private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter, family: familyName) }

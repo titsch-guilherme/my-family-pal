@@ -78,13 +78,35 @@
   },
   {
     "data": "2026-12-25",
-    "sha": "60c55e4e6",
+    "sha": "a4d2813a5",
     "completos": 0,
     "adiados": 0,
-    "total": 87,
-    "cenarios_ok": 276,
-    "cenarios": 294,
-    "capturas": 2340,
+    "total": 88,
+    "cenarios_ok": 274,
+    "cenarios": 300,
+    "capturas": 2444,
     "relatorio": "2026-12-25-auditoria-dev.html"
+  },
+  {
+    "data": "2026-12-26",
+    "sha": "e33e6d462",
+    "completos": 0,
+    "adiados": 0,
+    "total": 91,
+    "cenarios_ok": 276,
+    "cenarios": 313,
+    "capturas": 2542,
+    "relatorio": "2026-12-26-auditoria-dev.html"
+  },
+  {
+    "data": "2026-12-27",
+    "sha": "71ce03a31a",
+    "completos": 0,
+    "adiados": 0,
+    "total": 91,
+    "cenarios_ok": 300,
+    "cenarios": 313,
+    "capturas": 2614,
+    "relatorio": "2026-12-27-auditoria-dev.html"
   }
 ]

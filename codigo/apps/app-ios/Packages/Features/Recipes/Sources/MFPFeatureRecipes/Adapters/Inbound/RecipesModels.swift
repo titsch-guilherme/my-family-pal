@@ -57,8 +57,12 @@ public final class RecipesChanges {
     public var notice: RecipesNotice?
     @ObservationIgnored private var drafts: [String: RecipeForm] = [:]
     @ObservationIgnored private var unread: Set<String> = []
-    /// The food registered from the recipe being written, until its form takes it (RF-ALI-RECEITA-003 C05, DIV-1167).
+    /// The food registered from the recipe being written, or found by its barcode, until its form takes it
+    /// (RF-ALI-RECEITA-003 C05 and RF-ALI-RECEITA-013, DIV-1167).
     @ObservationIgnored var createdFood: String?
+    /// What was typed in "Escolha o ingrediente" when the reader opened: without a food, the form of that recipe comes back there
+    /// (RF-ALI-RECEITA-013 C05).
+    @ObservationIgnored var choosing: (draft: String, text: String)?
     /// The waits between reads of something this app just created, about 8 s in all.
     nonisolated static let createdDelays: [Duration] = [.seconds(1), .seconds(1), .seconds(2), .seconds(4)]
     nonisolated public init() {}
@@ -524,13 +528,15 @@ public final class RecipeFormModel: RecipesCommandModel {
 
     public let recipeId: String?
     public private(set) var state: Load<State> = .loading
-    public private(set) var step: Step = .form
+    public private(set) var step: Step = .form { didSet { choosingMeasure = false } }
     public private(set) var showErrors = false
     public private(set) var searchText = ""
     public private(set) var foods: Load<[FoodSummary]>?
     public private(set) var food: Load<FoodDetail>?
     /// The quantity being typed for the chosen food (state `ingrediente`).
     public var quantity: IngredientQuantity?
+    /// The list of measures of that food is open.
+    public var choosingMeasure = false
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
     var createdDelays = RecipesChanges.createdDelays
@@ -546,8 +552,16 @@ public final class RecipeFormModel: RecipesCommandModel {
     public func load() async {
         guard current == nil else { return }
         await loadForm()
-        // Back from registering the missing food: how much of it goes in the recipe.
-        guard current?.context.canEdit == true, let foodId = changes.createdFood else { return }
+        guard current?.context.canEdit == true else { return }
+        let choosing = changes.choosing
+        changes.choosing = nil
+        // Back from the reader: "Escolha o ingrediente" as it was, also under the quantity of the food.
+        if let choosing, choosing.draft == draftId {
+            openSearch()
+            if !choosing.text.isEmpty { setSearchText(choosing.text) }
+        }
+        // Back from registering the missing food, or with the one found: how much of it goes in the recipe.
+        guard let foodId = changes.createdFood else { return }
         changes.createdFood = nil
         await chooseFood(foodId, justCreated: true)
     }
@@ -686,6 +700,12 @@ public final class RecipeFormModel: RecipesCommandModel {
     public func createFood() {
         if let s = current { changes.saveDraft(draftId, s.form) }
     }
+
+    /// "Código de barras": the form and the search are kept for the way back (RF-ALI-RECEITA-013).
+    public func readBarcode() {
+        createFood()
+        changes.choosing = (draftId, searchText)
+    }
 }
 
 /// The quantity of one ingredient in a measure of the food (RF-ALI-RECEITA-008): what the sheet shows and validates.
@@ -707,12 +727,12 @@ public struct IngredientQuantity: Equatable, Sendable {
         self.measures = measures
         let preferred = editing?.measureId ?? food.defaultMeasureId ?? (food.liquid ? "milliliter" : "gram")
         measureId = measures.contains { $0.measureId == preferred } ? preferred : measures[0].measureId
-        text = editing.map { RFmt.num($0.quantity, 2) } ?? ""
+        text = editing.map { RFmt.typed($0.quantity) } ?? ""
         flexible = editing?.flexible ?? false
     }
 
     public var measure: Measure { measures.first { $0.measureId == measureId } ?? measures[0] }
-    public var quantity: Double? { RecipeRules.parseQuantity(text) }
+    public var quantity: Double? { RecipeRules.parseQuantity(text, portuguese: RFmt.pt) }
     /// Grams (or mL) and values of the typed quantity.
     public var computed: (base: Double, values: Macros)? { quantity.map { RecipeRules.ingredientValues(food, measure, quantity: $0) } }
     public var invalid: Bool { tried && quantity == nil }

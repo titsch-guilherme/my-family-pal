@@ -1,0 +1,246 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-005][RF-SAU-EXERCICIO-006][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-012][RF-SAU-TREINO-007] 48 recordes e histórico em duas sessões"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 48 — Recordes e histórico em duas sessões (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia cria um treino de agachamento e faz duas sessões. Na primeira, com 60 kg, nada é recorde. Na segunda, 62,5 kg e
+# 65 kg são. Depois abre o histórico do exercício pela biblioteca. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXERCICIO-002 · C02 Atalho para o histórico
+#   RF-SAU-EXERCICIO-005 · C01 Histórico; C02 Durante a execução
+#   RF-SAU-EXERCICIO-006 · C01 Recorde na sessão; C02 Lista de recordes; C03 Primeira vez não é recorde
+#   RF-SAU-EXECUCAO-002  · C03 Ajustar antes de registrar; C05 Registrar pelo check da linha
+#   RF-SAU-EXECUCAO-003  · C03 O treino não muda sozinho
+#   RF-SAU-EXECUCAO-007  · C02 Recordes em destaque
+#   RF-SAU-EXECUCAO-012  · C04 Histórico insuficiente
+#   RF-SAU-TREINO-007    · C01 Registrar sessão; C02 Sessão com ajustes
+# Os valores do Gherkin (seis sessões, 65 kg no supino) são do exemplo; aqui valem as duas sessões e as cargas digitadas.
+# Fora desta lista: o histórico de outro membro (EXERCICIO-005 C03, da jornada de quem tem outro adulto) e a ordem dos
+# pontos do gráfico, porque as duas sessões são do mesmo dia.
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow:
+    file: ../../subflows/sessao-criar-treino.yaml
+    env:
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+- assertVisible: "3 × 12"
+
+# Primeira sessão: sem sessões anteriores, nenhuma sugestão. A série 1 muda para 60 kg × 10 antes de registrar
+# (EXECUCAO-002 C03).
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+- assertNotVisible: "Sugestão: .*"
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "60", REPS: "10" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- assertVisible:
+    text: "10"
+    rightOf: "60"
+    above: "Registrar série 2"
+- assertVisible:
+    text: "Feita"
+    above: "Registrar série 2"
+
+# O check da linha registra a série 2 com os valores mostrados, 60 kg × 12 (EXECUCAO-002 C05).
+- tapOn: "Registrar série 2"
+- extendedWaitUntil:
+    visible: "Registrar série 3"
+    timeout: 10000
+- assertVisible:
+    text: "12"
+    rightOf: "60"
+    above: "Registrar série 3"
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+
+# Uma série a mais, só nesta sessão (EXECUCAO-003 C03; o treino é conferido depois de salvar).
+- tapOn: "Adicionar série"
+- extendedWaitUntil:
+    visible: "Série 4"
+    timeout: 5000
+- tapOn: "Registrar série 3"
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+# Primeira vez do exercício: nenhuma série com o selo (EXERCICIO-006 C03).
+- assertNotVisible: "Recorde"
+- tapOn: "Registrar série 4"
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 15000
+- assertVisible: "Duração"
+- assertVisible: "2\\.760 kg"
+- assertVisible:
+    text: "0"
+    below: "Recordes"
+- assertNotVisible: "Recorde"
+
+# Salvar sem marcar nada: a sessão fica registrada, a lista mostra "hoje" e o treino continua com 3 séries e sem carga
+# (TREINO-007 C01 e C02, EXECUCAO-003 C03).
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Visão geral"
+    optional: true
+- waitForAnimationToEnd
+# No iPhone o cartão é um elemento só, com "hoje" no fim.
+- repeat:
+    times: 5
+    while:
+      notVisible: ".*hoje"
+    commands:
+      - runFlow: ../../subflows/sessao-reler-treinos.yaml
+- assertVisible: ".*hoje"
+- takeScreenshot: ${PLAT}-e2e-03-48-feito-hoje
+- runFlow:
+    file: ../../subflows/sessao-abrir-treino.yaml
+    env:
+      CARTAO: ".*1 exercício.*"
+- assertVisible: "3 × 12"
+- assertNotVisible: "4 × 12.*"
+- assertNotVisible: ".*60 kg.*"
+
+# Segunda sessão: com menos de três sessões ainda não há sugestão (EXECUCAO-012 C04). "Histórico" mostra a última vez
+# sem sair da execução (EXERCICIO-005 C02).
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: ".*1RM estimado da última vez: 84.kg"
+    timeout: 20000
+- assertNotVisible: "Sugestão: .*"
+- tapOn: "Histórico"
+- extendedWaitUntil:
+    visible: "Última vez, .*60.kg × 10, 12, 12 e 12.*84.kg.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-e2e-03-48-historico-na-execucao
+- tapOn: "Fechar"
+- waitForAnimationToEnd
+- assertVisible: "Exercício 1 de 1( · .*)?"
+- assertVisible: "Registrar série 1"
+
+# 62,5 kg passa dos 60 kg: a série ganha o selo. A série 2, com 60 kg, não; o resumo conta 1 (EXERCICIO-006 C01).
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "62,5", REPS: "12" }
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- assertVisible: "Recorde"
+- tapOn: "Registrar série 2"
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- assertNotVisible:
+    text: "Recorde"
+    index: 1
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- assertVisible: "2 de 3 séries feitas"
+- assertVisible:
+    text: "1"
+    below: "Recordes"
+    above: "Músculos trabalhados"
+- tapOn: "Voltar ao treino"
+- extendedWaitUntil:
+    visible: "Registrar série 3"
+    timeout: 10000
+
+# 65 kg é o segundo recorde: o resumo diz "2 recordes" e as duas séries têm o selo (EXECUCAO-007 C02).
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "3", CARGA: "65", REPS: "12" }
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: ".*2 recordes.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "65 kg × 12"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "62,5 kg × 12"
+- assertVisible:
+    text: "Recorde"
+    index: 1
+- assertNotVisible:
+    text: "Recorde"
+    index: 2
+- takeScreenshot: ${PLAT}-e2e-03-48-dois-recordes
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+
+# O detalhe do exercício mostra o último registro, o 1RM estimado e o caminho para o histórico (EXERCICIO-002 C02).
+- runFlow:
+    file: ../../subflows/sessao-abrir-historico.yaml
+    env:
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+      ESPERADO: "1RM estimado: 91.kg"
+- assertVisible: "[0-9]{1,2} de .*62,5.*65.*12.*"
+- tapOn: "Ver histórico"
+
+# O histórico traz o gráfico do 1RM, com a maior carga e o volume como opções (EXERCICIO-005 C01).
+- extendedWaitUntil:
+    visible: "1RM estimado por sessão: de (84|91).kg em .* a (84|91).kg em .*"
+    timeout: 20000
+- tapOn: "Maior carga"
+- extendedWaitUntil:
+    visible: "Maior carga por sessão: de (60|65).kg em .* a (60|65).kg em .*"
+    timeout: 5000
+- tapOn: "Volume"
+- extendedWaitUntil:
+    visible: "Volume por sessão: de 2\\.(760|250).kg em .* a 2\\.(760|250).kg em .*"
+    timeout: 5000
+- tapOn: "1RM estimado"
+- takeScreenshot: ${PLAT}-e2e-03-48-historico
+
+# Os quatro recordes, cada um com a data: 65 kg, 91 kg, 12 repetições e 2.760 kg numa sessão (EXERCICIO-006 C02).
+- scrollUntilVisible:
+    element: "Maior volume"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    text: "65 kg"
+    below: "Recordes"
+- assertVisible:
+    text: "91 kg"
+    below: "Recordes"
+- assertVisible:
+    text: "12"
+    below: "Mais repetições"
+- assertVisible:
+    text: "2\\.760 kg"
+    below: "Maior volume"
+- assertVisible:
+    text: "[0-9]{1,2}/[0-9]{1,2}"
+    below: "Recordes"
+- assertVisible: "65.kg × 12.· [0-9]{1,2}/[0-9]{1,2}"
+- assertVisible: "com 65.kg.· [0-9]{1,2}/[0-9]{1,2}"
+- assertVisible: "numa sessão.· [0-9]{1,2}/[0-9]{1,2}"
+
+# As duas sessões, com a data, o treino e as séries (EXERCICIO-005 C01, TREINO-007 C01 e C02).
+- scrollUntilVisible:
+    element: ".*60 × 10.*60 × 12.*60 × 12.*60 × 12.*"
+    direction: DOWN
+    centerElement: true
+- assertVisible: ".*62,5 × 12.*60 × 12.*65 × 12.*"
+- assertVisible: "[0-9]{1,2} de .*"
+- takeScreenshot: ${PLAT}-e2e-03-48-recordes-e-sessoes

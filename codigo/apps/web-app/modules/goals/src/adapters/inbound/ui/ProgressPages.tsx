@@ -8,6 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import {
   addDays,
+  authorName,
   canFixEntries,
   daysBetween,
   memberOf,
@@ -25,6 +26,7 @@ import {
 } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfoldSites } from '../../../domain/measures.ts';
 import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { useFormsOver } from './form-draft.ts';
 import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, subjectName, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
 import { useAssessments, useCommand, useDeleteGoal, useGoal, useHistory, useHousehold, useMeasuresOverview, useUpdateGoal } from './state.ts';
@@ -49,11 +51,15 @@ function daysLeft(today: string, deadline: string): string {
   return days > 1 ? t.goals.daysLeft(days) : days === 1 ? t.goals.daysLeftOne : days === 0 ? t.goals.dueToday : t.goals.overdue;
 }
 
-/** "8 dez · registrado por Marina · nota: …" (RF-SAU-PROGRESSO-002: date, note and author when someone else recorded it). */
+/**
+ * "8 dez · registrado por Marina · nota: …" (RF-SAU-PROGRESSO-002: date, note and author when someone else recorded it).
+ * The author is left out when he is no longer in the family: only his id is known.
+ */
 function entryMeta(household: Household, member: Member, entry: ProgressEntry, today: string, startLabel: string | null): string {
   const parts = [entry.date === today ? t.progress.today(formatDate(entry.date)) : formatDate(entry.date)];
   if (startLabel) parts.push(startLabel);
-  if (entry.createdBy !== member.memberId) parts.push(entry.createdBy === household.viewerMemberId ? t.progress.recordedByYou : t.progress.recordedBy(memberOf(household, entry.createdBy)?.displayName ?? ''));
+  const author = entry.createdBy === member.memberId ? undefined : authorName(household, entry.createdBy);
+  if (author) parts.push(entry.createdBy === household.viewerMemberId ? t.progress.recordedByYou : t.progress.recordedBy(author));
   if (entry.note) parts.push(t.health.noteRef(entry.note));
   return parts.reduce((a, b) => t.health.joinDot(a, b));
 }
@@ -206,6 +212,7 @@ function RecordSheet(props: {
   const [date, setDate] = useState(props.initial?.date ?? props.today);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const snackbar = useSnackbar();
   const [touched, setTouched] = useState(!!props.initial);
   useUnitsChange((changed) => {
     if (!changed(props.unit)) return;
@@ -231,6 +238,9 @@ function RecordSheet(props: {
           setBusy(true);
           try {
             await props.onSave(parsed, date, note.trim());
+          } catch {
+            // The sheet stays open with what was typed (DIV-2085).
+            snackbar({ text: t.workouts.saveFailed, tone: 'error' });
           } finally {
             setBusy(false);
           }
@@ -275,6 +285,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
     if (changed(entry.unit)) setValue(inputNumber(entry.value, entry.unit));
   });
   const [busy, setBusy] = useState(false);
+  const snackbar = useSnackbar();
   const start = !!entry.isGoalInitial && !!series.goal;
   const typed = parseDecimal(value);
   const parsed = typed === null ? null : toStored(typed, entry.unit);
@@ -292,6 +303,9 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
           setBusy(true);
           try {
             await props.onSave(entry, parsed, date, start ? null : note.trim() || null);
+          } catch {
+            // The sheet stays open with what was typed (DIV-2085).
+            snackbar({ text: t.workouts.saveFailed, tone: 'error' });
           } finally {
             setBusy(false);
           }
@@ -341,6 +355,8 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
   const updateEntry = useCommand(uc.updateProgressEntry);
   const removeEntry = useCommand(uc.deleteProgressEntry);
   const updateGoal = useUpdateGoal();
+  /** The confirmation closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const removeGoal = useDeleteGoal();
   const seeded = useRef(false);
   const fix = canFixEntries(household);
@@ -380,7 +396,11 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
   const setStatus = async (next: GoalStatus) => {
     setOverlay(null);
     if (!goal) return;
-    await updateGoal.mutateAsync([goal.goalId, { status: next }]);
+    try {
+      await updateGoal.mutateAsync([goal.goalId, { status: next }]);
+    } catch {
+      return notSaved();
+    }
     navigate(`${routes.goals.root()}?${new URLSearchParams({ ...(member.memberId !== household.viewerMemberId ? { member: member.memberId } : {}), ...(next === 'active' ? {} : { status: next }) }).toString()}`);
   };
 
@@ -457,7 +477,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
               onClick={async () => {
                 if (overlay?.kind !== 'delete') return;
                 setOverlay(null);
-                await removeEntry.mutateAsync([overlay.entry.entryId]);
+                await removeEntry.mutateAsync([overlay.entry.entryId]).catch(notSaved);
               }}
             >
               {t.common.delete}
@@ -491,7 +511,11 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
         onArchive={() => void setStatus('archived')}
         onDelete={async (g) => {
           setOverlay(null);
-          await removeGoal.mutateAsync([g.goalId]);
+          try {
+            await removeGoal.mutateAsync([g.goalId]);
+          } catch {
+            return notSaved();
+          }
           navigate(props.back);
         }}
       />
@@ -502,6 +526,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
 /** /goals/:goalId — the goal's progress (Progresso, estado objetivo and the states over it). */
 export function GoalProgressPage() {
   useUnitsChoice();
+  useFormsOver();
   const { goalId } = useParams();
   const household = useHousehold();
   const goal = useGoal(goalId);
@@ -519,14 +544,15 @@ export function GoalProgressPage() {
 /** /measurements/:measureId — the history of a measure; without an active goal it suggests one (RF-SAU-PROGRESSO-005). */
 export function MeasurePage() {
   useUnitsChoice();
+  useFormsOver();
   const { measureId } = useParams();
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household);
   const history = useHistory(member && measureId ? { memberId: member.memberId, measureId } : null);
   const overview = useMeasuresOverview(member?.memberId);
   const [dismissed, setDismissed] = useState(false);
   const hh = household.data;
-  if (!hh || !member || !history.data || !measureId) return <LoadState of={[household, history]} />;
+  if (!hh || !member || !history.data || !measureId) return <LoadState of={[familyRead, history]} />;
   const forMember = memberQuery(hh, member);
   const goal = overview.data?.find((s) => s.latest.measureId === measureId)?.goal ?? null;
   const title = measureName(measureId);
@@ -556,8 +582,9 @@ export function MeasurePage() {
 /** /measurements — Medidas: latest value of each measure, grouped, and the body assessment card. */
 export function MeasurementsPage() {
   useUnitsChoice();
+  useFormsOver();
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household, 'viewer');
   const overview = useMeasuresOverview(member?.memberId);
   const history = useHistory(member ? { memberId: member.memberId } : null);
   const uc = useGoalsUseCases();
@@ -565,9 +592,11 @@ export function MeasurementsPage() {
   const record = useCommand(uc.recordProgress);
   const [recording, setRecording] = useState(false);
   const [measureId, setMeasureId] = useState(BODY_WEIGHT);
+  // Who left the family with a sheet open gave place to the viewer: what the sheet saves would go to the wrong person (DIV-2144).
+  useEffect(() => setRecording(false), [member?.memberId]);
   const assessments = useAssessments(member?.memberId);
   const lastAssessment = assessments.data?.[0];
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const items = overview.data ?? [];

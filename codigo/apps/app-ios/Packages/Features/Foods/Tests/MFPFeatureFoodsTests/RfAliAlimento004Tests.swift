@@ -22,17 +22,31 @@ import Testing
             s.family.append(copy)
         })
         let m = await w.detail("alimento-iogurte-natural-integral")
+        #expect(m.content?.alreadyInFamily == true)
+        #expect(m.content?.offersAddToFamily == false)
+    }
+
+    @Test("[RF-ALI-ALIMENTO-004] C02 Já adicionado por outra pessoa com a tela aberta") func rfAliAlimento004C02WhileOpen() async throws {
+        let w = FoodsWorld()
+        let m = await w.detail("alimento-iogurte-natural-integral")
+        #expect(m.content?.offersAddToFamily == true)
+        let c = try #require(m.content)
+        _ = try await w.useCases.addToFamily(c.context, c.food, measure: nil)
         #expect(!(await m.addToFamily()))
         #expect(m.content?.alreadyInFamily == true)
     }
 
-    @Test("[RF-ALI-ALIMENTO-004] C03 Porção de 100 g como padrão") func rfAliAlimento004C03() async throws {
+    @Test("[RF-ALI-ALIMENTO-004] C03 Porção inválida", arguments: ["0", "-5", "0,00"]) func rfAliAlimento004C03(wrong: String) async throws {
         let w = FoodsWorld()
-        let m = await w.detail("alimento-arroz-branco-cozido")
-        m.choose(grams100)
-        #expect(await m.addToFamily())
-        let copy = try #require(await w.state().family.first { $0.fromBaseFoodId == "alimento-arroz-branco-cozido" })
-        #expect(copy.measures.first?.baseAmount == 100)
+        let detail = await w.detail("alimento-iogurte-natural-integral")
+        #expect(await detail.addToFamily())
+        let copy = try #require(await w.state().family.first { $0.fromBaseFoodId == "alimento-iogurte-natural-integral" })
+        let m = await w.family(copy.foodId)
+        m.kind = "custom"; m.name = "pote"; m.equals = wrong
+        #expect(await m.addMeasure() == .amount)
+        #expect(m.amountInvalid)
+        #expect(T.foodsErrorPositive == "Use um valor maior que 0.")
+        #expect(await family(w, copy.foodId)?.measures == copy.measures)
     }
 
     @Test("[RF-ALI-ALIMENTO-004] C01 Adicionar: a lista relê sozinha quando a projeção atrasa (DIV-1171)") func rfAliAlimento004C01ProjectionBehind() async throws {

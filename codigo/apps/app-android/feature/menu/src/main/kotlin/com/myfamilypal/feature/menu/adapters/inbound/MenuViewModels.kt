@@ -78,6 +78,9 @@ class MenuChanges @Inject constructor() {
     }
 
     fun take(): MenuNotice? = notice.also { notice = null }
+
+    /** A message not shown yet is the account's (DIV-2212). */
+    fun signedOut() { notice = null }
 }
 
 private fun errorCode(error: MfpError) = if (error is MfpError.Network) "network" else error.code ?: "unknown"
@@ -208,6 +211,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     fun shown() {
         val s = current()?.takeIf { it.menu is Load.Ready } ?: return
         viewModelScope.launch { fetch(s.weekStart) }
+        rereadSoon() // the coverage of a new target is recalculated a moment later (DIV-1312)
     }
 
     private suspend fun fetch(weekStart: LocalDate) {

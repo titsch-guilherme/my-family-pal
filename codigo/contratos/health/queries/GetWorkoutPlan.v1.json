@@ -147,6 +147,12 @@
                   "minItems": 1,
                   "maxItems": 28,
                   "description": "Modelo por estrutura: 1 a 28 posições, ao menos um treino."
+                },
+                "createdBy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Quem montou o plano: o id do membro, ou \"Equipe My Family Pal\" quando foi a equipe."
                 }
               },
               "required": [

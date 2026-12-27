@@ -52,7 +52,7 @@ public final class PlannedLog {
         return l.plan.portion > 0 ? l.plan.kcal / l.plan.portion : 0
     }
     /// The quantity of a line as kept: a swapped food typed in oz or fl oz goes back to g or mL (RN-ALI-ALIMENTO-011).
-    func qty(_ l: Line) -> Double? { DiaryFmt.parseQuantity(l.quantity).map { l.swap != nil ? FoodUnits.storedQuantity($0, l.measureId) : $0 } }
+    func qty(_ l: Line) -> Double? { DiaryFmt.parseQuantity(l.quantity).flatMap { l.swap != nil ? FoodUnits.storedQuantity($0, l.measureId) : $0 } }
     func lineKcal(_ l: Line) -> Double { kcalPerUnit(l) * (qty(l) ?? 0) }
     /// RN-ALI-DIARIO-020: the planned recipe takes 0.25 to 3 servings in steps of 0.25; a swapped item any valid quantity.
     func invalid(_ l: Line) -> Bool {
@@ -70,7 +70,7 @@ public final class PlannedLog {
         let previous = lineKcal(lines[i])
         let fallback: Double = measureId == "gram" || measureId == "milliliter" ? 100 : 1
         let q = PlannedSwap.quantity(previousKcal: previous, kcalPerUnit: swap.kcalPer[measureId] ?? 0, step: PlannedSwap.step(measureId), fallback: fallback)
-        lines[i].swap = swap; lines[i].measureId = measureId; lines[i].quantity = Fmt.num(FoodUnits.typedQuantity(q, measureId), 2); lines[i].checked = true
+        lines[i].swap = swap; lines[i].measureId = measureId; lines[i].quantity = Fmt.typed(FoodUnits.typedQuantity(q, measureId)); lines[i].checked = true
         swapping = nil
     }
 
@@ -127,7 +127,8 @@ public final class PlannedLog {
     }
 
     private func amount(_ l: Line, _ q: Double) -> String {
-        guard let s = l.swap, s.kind == .food else { return DiaryFmt.plannedPortion(q) }
+        guard let s = l.swap else { return DiaryFmt.plannedPortion(q, l.plan.serving) }
+        guard s.kind == .food else { return DiaryFmt.plannedPortion(q) }
         if let plain = FoodUnits.plainBase(l.measureId) { return Fmt.amount(q, plain) }
         let m = s.measures.first { $0.measureId == l.measureId }
         return "\(Fmt.num(q, 2)) \(m.map { DiaryFmt.measureLabel($0.name ?? $0.kind, q) } ?? "")".trimmingCharacters(in: .whitespaces)
@@ -135,7 +136,7 @@ public final class PlannedLog {
 
     /// The measure as the prototype's select shows it ("escumadeira", "gramas"), without the amount of the edit screen.
     func measureOptions(_ l: Line) -> [(id: String, name: String)] {
-        guard let s = l.swap, s.kind == .food else { return [(id: Self.serving, name: T.nutritionServing)] }
+        guard let s = l.swap, s.kind == .food else { return [(id: Self.serving, name: DiaryFmt.plannedUnit(l.swap == nil ? l.plan.serving : nil))] }
         return s.measures.map { m in
             (id: m.measureId, name: m.measureId == "gram" || m.measureId == "milliliter" ? DiaryFmt.measureOption(m, liquid: s.liquid)
                 : DiaryFmt.measureLabel(m.name ?? m.kind, 1))

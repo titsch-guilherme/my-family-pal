@@ -166,6 +166,18 @@
             },
             "skipped": {
               "type": "boolean"
+            },
+            "replacesExerciseId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 64,
+              "description": "Exercício do treino que este substituiu só na sessão (RN-SAU-EXECUCAO-006); null quando foi acrescentado hoje. Sem o campo, o serviço deduz pela ordem dos exercícios."
+            },
+            "replaced": {
+              "type": "boolean",
+              "description": "Trocado depois de ter séries feitas (RN-SAU-EXECUCAO-006): fica na sessão só com elas, e quem entrou no lugar dele vem depois, com o mesmo `replacesExerciseId` (ou com o id deste). Não volta ao treino. Sem o campo, vale falso."
             }
           },
           "required": [
