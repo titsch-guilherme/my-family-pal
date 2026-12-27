@@ -2022,7 +2022,8 @@
       "cenario": "C01",
       "titulo": "Fonte do produto no detalhe",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2045,7 +2046,8 @@
       "cenario": "C02",
       "titulo": "A cópia da família mantém a fonte",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2068,7 +2070,8 @@
       "cenario": "C03",
       "titulo": "Alérgenos que a fonte não informa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2091,7 +2094,8 @@
       "cenario": "C04",
       "titulo": "Alimento genérico antes do produto de marca",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
