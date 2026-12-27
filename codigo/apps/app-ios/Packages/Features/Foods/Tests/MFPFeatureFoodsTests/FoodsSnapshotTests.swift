@@ -667,6 +667,17 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-022] alimentos-escolher-ingrediente")
     func alimentosEscolherIngrediente() async throws { try await ingredienteDoComposto("alimentos-escolher-ingrediente") }
 
+    @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente")
+    func alimentosIngrediente() async throws {
+        try await ingredienteDoComposto("alimentos-ingrediente") { p in
+            p.debounce = .zero
+            p.setText("Leite integral")
+            await p.task?.value
+            await p.choose(try #require(p.results?.value?.first { $0.name == "Leite integral" }).foodId)
+            p.quantity = "50"
+        }
+    }
+
     @Test("[RF-ALI-ALIMENTO-022] alimentos-ingrediente-leitor")
     func alimentosIngredienteLeitor() async throws { try await leitorDoComposto("alimentos-ingrediente-leitor") }
 
