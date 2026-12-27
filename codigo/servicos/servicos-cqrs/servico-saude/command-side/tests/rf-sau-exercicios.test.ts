@@ -148,11 +148,12 @@ describe('RF-SAU-EXERCICIO-004 Editar e excluir exercício personalizado', () =>
     await h.ok(PEOPLE.lia, 'UpdateCustomExercise', { exerciseId: own, name: 'Caixote da Lia' });
   });
 
-  it('exercício único de um treino não é excluído sem ajustar o treino', async () => {
+  it('[RF-SAU-EXERCICIO-004] C04 Excluir o único exercício de um treino: recusa, e nada é excluído', async () => {
     const h = await makeHarness();
     const exerciseId = await createBoxStep(h);
     await h.simpleWorkout('guilherme', 'Só caixote', exerciseId);
     expect(await h.refused(PEOPLE.guilherme, 'DeleteCustomExercise', { exerciseId }, 409)).toBe('exercise-is-only-exercise-of-workout');
+    expect(h.doc('EXERCISE', exerciseId)).toMatchObject({ id: exerciseId });
   });
 });
 

@@ -1,0 +1,101 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "decisoes",
+ "rodada": "2026-12-26-decisoes-pendentes",
+ "gerado_em": "2026-12-26",
+ "exportado_em": "2026-12-26T14:34:24.502Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "",
+ "itens": {
+  "DEC:DEC-1521": {
+   "decisao": "rejeitado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "5e7ac66cd3872b6e",
+   "tipo": "decisao",
+   "id": "DEC-1521",
+   "titulo": "Só adultos mandam foto ao assistente"
+  },
+  "DEC:DEC-1551": {
+   "decisao": "rejeitado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "47f070209f523f81",
+   "tipo": "decisao",
+   "id": "DEC-1551",
+   "titulo": "O assistente só muda idioma e unidades nas preferências"
+  },
+  "DEC:DEC-1530": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "1f5a38dda9f41cec",
+   "tipo": "decisao",
+   "id": "DEC-1530",
+   "titulo": "Desfazer uma série registrada pelo assistente"
+  },
+  "DEC:DEC-1531": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "6333cace3f8dee0b",
+   "tipo": "decisao",
+   "id": "DEC-1531",
+   "titulo": "Cada pedido ao assistente registra no máximo uma série"
+  },
+  "DEC:DEC-1540": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "04e3cd8874e7d2bb",
+   "tipo": "decisao",
+   "id": "DEC-1540",
+   "titulo": "Quando a resposta do assistente traz cartão"
+  },
+  "DEC:DEC-1552": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "57e0f111054055c6",
+   "tipo": "decisao",
+   "id": "DEC-1552",
+   "titulo": "O assistente não troca um convite que ainda vale"
+  },
+  "DEC:DEC-1520": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "2433f8a68eefb37f",
+   "tipo": "decisao",
+   "id": "DEC-1520",
+   "titulo": "Foto HEIC vira JPEG no aparelho"
+  },
+  "DEC:DEC-1522": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "c0f84c198f766c89",
+   "tipo": "decisao",
+   "id": "DEC-1522",
+   "titulo": "No computador, o botão de foto abre direto a escolha de arquivo"
+  },
+  "DEC:DEC-1532": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "581daac358ed908f",
+   "tipo": "decisao",
+   "id": "DEC-1532",
+   "titulo": "O web lê o treino em andamento direto do serviço de saúde"
+  },
+  "DEC:DEC-1550": {
+   "decisao": "aprovado",
+   "opcao": "",
+   "feedback": "",
+   "hash": "1ef81dc3edaaf739",
+   "tipo": "decisao",
+   "id": "DEC-1550",
+   "titulo": "O app informa de que plataforma vem o pedido ao assistente"
+  }
+ }
+}

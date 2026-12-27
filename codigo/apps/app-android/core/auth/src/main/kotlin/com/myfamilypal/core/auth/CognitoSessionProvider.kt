@@ -68,7 +68,7 @@ class CognitoSessionProvider(
         query["error"]?.let { error ->
             val description = query["error_description"].orEmpty()
             return when {
-                AccountBlockedException.isRefusal(description) -> refuseBlocked()
+                AccountBlockedException.isRefusal(description) -> refuseBlocked(reauthenticate)
                 description.contains("not invited", ignoreCase = true) -> SignInOutcome.Restricted
                 error == "access_denied" -> SignInOutcome.Cancelled
                 else -> SignInOutcome.Failed
@@ -77,7 +77,7 @@ class CognitoSessionProvider(
         val code = query["code"] ?: return SignInOutcome.Failed
         val response = runCatching {
             endpoint.token(mapOf("grant_type" to "authorization_code", "code" to code, "redirect_uri" to config.redirectUri, "code_verifier" to verifier))
-        }.getOrElse { return if (it is AccountBlockedException) refuseBlocked() else SignInOutcome.Failed } ?: return SignInOutcome.Failed
+        }.getOrElse { return if (it is AccountBlockedException) refuseBlocked(reauthenticate) else SignInOutcome.Failed } ?: return SignInOutcome.Failed
         val accepted = mutex.withLock {
             (!reauthenticate || isCurrentAccount(response.accessToken)).also { if (it) apply(response, previousRefresh = null) }
         }
@@ -130,9 +130,16 @@ class CognitoSessionProvider(
         refresh?.let { endpoint.revoke(it) }
     }
 
-    /** Blocked account at the sign-in; a live session (reauthentication) ends with it. */
-    private suspend fun refuseBlocked(): SignInOutcome {
-        val refresh = mutex.withLock { tokens?.refreshToken.also { clear(blocked = true) } }
+    /**
+     * Blocked account at the sign-in. In a [reauthentication] the refusal does not say whose account is blocked, and it may
+     * be another one: it is a failure and the live session goes on (DIV-2143). If the block is of the current account, the
+     * next service request tells it ([block]).
+     */
+    private suspend fun refuseBlocked(reauthentication: Boolean = false): SignInOutcome {
+        val refresh = mutex.withLock {
+            if (reauthentication && tokens != null) return SignInOutcome.Failed
+            tokens?.refreshToken.also { clear(blocked = true) }
+        }
         refresh?.let { endpoint.revoke(it) }
         return SignInOutcome.Blocked
     }

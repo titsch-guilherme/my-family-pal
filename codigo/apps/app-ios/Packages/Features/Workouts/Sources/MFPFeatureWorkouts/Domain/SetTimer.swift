@@ -196,6 +196,13 @@ public enum SetTimerRules {
         if let t = s.timer, t.exercise == exercise, set == nil || t.set == set { s.timer = nil }
     }
 
+    /// The person cut a count that was running (paused, cancelled, logged before the end, changed sides): the sound that
+    /// began for its last seconds has nothing left to announce, as in the rest (RN-SAU-EXECUCAO-013).
+    static func interrupts(from old: SetTimer?, to new: SetTimer?) -> Bool {
+        guard let old, old.phase == .run, !old.isPaused else { return false }
+        return new.map { $0.isPaused || $0.phase != .run } ?? true
+    }
+
     public static func cue(_ state: SetTimer, at now: Date) -> SetTimerCue? {
         guard !state.isPaused else { return nil }
         let r = read(state, at: now), t = r.timer

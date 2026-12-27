@@ -220,17 +220,20 @@ public struct MfpField: View {
     let systemImage: String?
     let maxLength: Int?
     let readOnly: Bool
+    let startsSelected: Bool
     let onSubmit: (() -> Void)?
+    @State private var selection: TextSelection?
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var enabled
     @Environment(\.mfpSheetControl) private var sheet
 
+    /// `startsSelected`: the field opens focused with its text selected, so typing replaces a suggestion.
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
-                maxLength: Int? = nil, readOnly: Bool = false, onSubmit: (() -> Void)? = nil) {
+                maxLength: Int? = nil, readOnly: Bool = false, startsSelected: Bool = false, onSubmit: (() -> Void)? = nil) {
         self.label = label; self._text = text; self.help = help; self.error = error; self.placeholder = placeholder
         self.optionalLabel = optionalLabel; self.kind = kind; self.unit = unit; self.systemImage = systemImage
-        self.maxLength = maxLength; self.readOnly = readOnly; self.onSubmit = onSubmit
+        self.maxLength = maxLength; self.readOnly = readOnly; self.startsSelected = startsSelected; self.onSubmit = onSubmit
     }
 
     private var border: Color {
@@ -253,6 +256,12 @@ public struct MfpField: View {
                 Group {
                     if kind == .password {
                         SecureField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) })
+                    } else if startsSelected {
+                        TextField("", text: $text, selection: $selection, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) })
+                            .task {
+                                focused = true
+                                if !text.isEmpty { selection = TextSelection(range: text.startIndex..<text.endIndex) }
+                            }
                     } else {
                         TextField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) }, axis: kind == .longText ? .vertical : .horizontal)
                     }

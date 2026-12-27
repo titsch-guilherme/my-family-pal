@@ -140,7 +140,7 @@ public struct SummaryView: View {
     }
 
     private func updateHelp(_ s: WorkoutSession) -> String? {
-        guard let swapped = s.exercises.first(where: { $0.swappedFrom != nil }), let from = swapped.swappedFrom else { return nil }
+        guard let swapped = SessionRules.swapToKeep(s), let from = swapped.swappedFrom else { return nil }
         return T.summaryUpdateWorkoutHelp(from.name(Fmt.language), swapped.exercise.name(Fmt.language), s.workoutName)
     }
 
@@ -308,6 +308,7 @@ public struct SummaryView: View {
                     .buttonStyle(.mfpIcon(.outline, large: true))
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.summaryDiscardWorkout)
+                    .disabled(!model.canDiscard)
                 MfpButton(T.summarySave, busy: model.busy, large: true) {
                     Task { if await model.requestSave() { onSaved() } }
                 }
@@ -336,7 +337,7 @@ public struct SummaryView: View {
         case .discard?:
             MfpDialog(T.summaryDiscardTitle, actions: [
                 MfpDialogAction(T.commonCancel) { model.dialog = nil },
-                MfpDialogAction(T.commonDiscard, variant: .danger) { Task { await model.discard(); onDiscarded() } },
+                MfpDialogAction(T.commonDiscard, variant: .danger) { Task { if await model.discard() { onDiscarded() } } },
             ], onDismiss: { model.dialog = nil }) {
                 MfpDialogBody(T.summaryDiscardBody(T.workoutsDayN(model.discardDay ?? 1)))
             }

@@ -14,6 +14,7 @@
 //   RF-ALI-COMPRAS-005 · C01 Marcar um item; C02 Ver os comprados; C03 Desmarcar; C04 Duas pessoas marcando ao mesmo tempo
 //   RF-ALI-COMPRAS-006 · C01 Arrastar um item; C02 Mover sem arrastar
 //   RF-ALI-COMPRAS-007 · C01 Limpar e desfazer
+//   RF-ALI-COMPRAS-008 · C01 Ícone nas quatro seções; C02 Abrir a lista pelo Diário; C03 Voltar para a seção de origem
 // The amounts are worked out from the menu on screen, never fixed: the service chooses the recipe of each meal. Without a
 // target each of the two members has one portion. The portions are whole tens of grams, so nothing is rounded.
 import { expect, openSignIn, signInWithPassword, test, tick, watchCommands } from '../../support/journey.mjs';
@@ -135,7 +136,7 @@ const chickenOfTheWeek = async (page) => {
   return total;
 };
 
-test('[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 14 lista de compras', async ({ page, env, accounts, browser }) => {
+test('[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007][RF-ALI-COMPRAS-008] 14 lista de compras', async ({ page, env, accounts, browser }) => {
   test.setTimeout(900_000);
   const context = await browser.newContext({ locale: 'pt-BR' });
   const lia = await context.newPage();
@@ -188,6 +189,23 @@ test('[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRA
     await expect(newItem(page)).toHaveCount(0);
     expect(await names(toBuy(page))).toEqual(['Parmesão', 'Papel-toalha', 'Sabão']);
     await commands.settled();
+  });
+
+  await test.step('o ícone está nas quatro seções; pelo Diário e pelas Receitas, a lista abre com Parmesão, e "Voltar" leva à seção de origem (COMPRAS-008 C01 a C03)', async () => {
+    const icon = page.getByRole('link', { name: 'Lista de compras' });
+    const title = (name) => page.getByRole('heading', { level: 1, name, exact: true });
+    for (const section of ['Diário', 'Cardápio', 'Receitas', 'Alimentos']) {
+      await nav(page).getByRole('link', { name: section, exact: true }).click();
+      await expect(title(section)).toBeVisible();
+      await expect(icon).toBeVisible();
+      if (section !== 'Diário' && section !== 'Receitas') continue;
+      await icon.click();
+      await expect(title('Lista de compras')).toBeVisible();
+      await expect(line(toBuy(page), 'Parmesão')).toBeVisible();
+      await page.getByRole('link', { name: 'Voltar' }).click();
+      await expect(title(section)).toBeVisible();
+    }
+    await openList(page);
   });
 
   await test.step('Lia, dependente com conta, vê a mesma lista e adiciona Maçã, que Marina vê (COMPRAS-001 C02 e C04)', async () => {

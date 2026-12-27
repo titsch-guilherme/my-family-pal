@@ -23,6 +23,11 @@ public enum HealthWorkoutsContracts {
     public static let setTrainingDefaultsPath = c("SetTrainingDefaults")
     public static let setWorkoutPlanPath = c("SetWorkoutPlan")
     public static let copyWorkoutPath = c("CopyWorkout")
+    public static let listWorkoutPlansPath = q("ListWorkoutPlans")
+    public static let removeWorkoutFromPlanPath = c("RemoveWorkoutFromPlan")
+    public static let archiveWorkoutPlanPath = c("ArchiveWorkoutPlan")
+    public static let chooseWorkoutPlanPath = c("ChooseWorkoutPlan")
+    public static let deleteWorkoutPlanPath = c("DeleteWorkoutPlan")
     public static let finishWorkoutSessionPath = c("FinishWorkoutSession")
     public static let discardWorkoutSessionPath = c("DiscardWorkoutSession")
 }
@@ -181,9 +186,59 @@ public struct CreateWorkoutRequest: Codable, Equatable, Sendable {
     public let name: String
     public let estimatedMinutes: Int?
     public let exercises: [WorkoutExerciseInputDTO]
-    public init(familyId: String, memberId: String, name: String, estimatedMinutes: Int?, exercises: [WorkoutExerciseInputDTO]) {
+    /// Place in the active plan; absent, the workout is free.
+    public let placement: PlanPlacementDTO?
+    public init(familyId: String, memberId: String, name: String, estimatedMinutes: Int?, exercises: [WorkoutExerciseInputDTO],
+                placement: PlanPlacementDTO? = nil) {
         self.familyId = familyId; self.memberId = memberId; self.name = name; self.estimatedMinutes = estimatedMinutes; self.exercises = exercises
+        self.placement = placement
     }
+}
+/// `{"cycle":"end"}` or `{"weekday":"tue"}`.
+public struct PlanPlacementDTO: Codable, Equatable, Sendable {
+    public let cycle: String?
+    public let weekday: String?
+    public init(cycle: String? = nil, weekday: String? = nil) { self.cycle = cycle; self.weekday = weekday }
+}
+/// Exactly one of `position` (cycle, 0-based) and `weekday`.
+public struct RemoveWorkoutFromPlanRequest: Codable, Equatable, Sendable {
+    public let familyId: String
+    public let planId: String
+    public let position: Int?
+    public let weekday: String?
+    public init(familyId: String, planId: String, position: Int? = nil, weekday: String? = nil) {
+        self.familyId = familyId; self.planId = planId; self.position = position; self.weekday = weekday
+    }
+}
+public struct WorkoutPlanSummaryDTO: Codable, Equatable, Sendable {
+    public struct Position: Codable, Equatable, Sendable {
+        public let weekday: String?
+        public let workoutId: String?
+        public let workoutName: String?
+        public let exerciseCount: Int?
+    }
+    public let planId: String
+    public let memberId: String
+    public let name: String
+    /// `weekly` | `cycle`
+    public let model: String
+    public let days: Int
+    public let workouts: Int
+    public let rests: Int
+    public let updatedAt: String
+    public let positions: [Position]
+}
+public struct FreeWorkoutDTO: Codable, Equatable, Sendable {
+    public let workoutId: String
+    public let name: String
+    public let exerciseCount: Int
+    public let estimatedMinutes: Int
+    public let lastSessionAt: String?
+}
+public struct ListWorkoutPlansResponse: Codable, Equatable, Sendable {
+    public let active: WorkoutPlanSummaryDTO?
+    public let saved: [WorkoutPlanSummaryDTO]
+    public let freeWorkouts: [FreeWorkoutDTO]
 }
 
 public struct UpdateWorkoutRequest: Codable, Equatable, Sendable {
@@ -241,6 +296,8 @@ public struct ActivePlanDTO: Codable, Equatable, Sendable {
     public let model: String
     public let days: [PlanDayDTO]?
     public let cycle: [PlanCycleSlotDTO]?
+    /// Who built the plan: a member id, or "Equipe My Family Pal". Missing from a service older than PR 801.
+    public let createdBy: String?
 }
 
 public struct PlanNextDTO: Codable, Equatable, Sendable {
@@ -359,9 +416,16 @@ public struct FinishSessionExerciseDTO: Codable, Equatable, Sendable {
     public let supersetGroup: Int?
     public let note: String?
     public let skipped: Bool?
-    public init(exerciseId: String, exerciseName: String?, sets: [HistorySetDTO], restSeconds: Int?, supersetGroup: Int?, note: String?, skipped: Bool?) {
+    /// Exercício do treino que este substituiu só hoje; `.some(nil)` vai como `null`, o acrescentado hoje. `nil` não vai, e o
+    /// serviço deduz pela ordem (DIV-166).
+    public let replacesExerciseId: String??
+    /// Trocado depois de ter séries feitas: vai só com elas, e quem tomou o lugar dele vem depois. Sem o campo, não.
+    public let replaced: Bool?
+    public init(exerciseId: String, exerciseName: String?, sets: [HistorySetDTO], restSeconds: Int?, supersetGroup: Int?, note: String?, skipped: Bool?,
+                replacesExerciseId: String?? = nil, replaced: Bool? = nil) {
         self.exerciseId = exerciseId; self.exerciseName = exerciseName; self.sets = sets; self.restSeconds = restSeconds
         self.supersetGroup = supersetGroup; self.note = note; self.skipped = skipped
+        self.replacesExerciseId = replacesExerciseId; self.replaced = replaced
     }
 }
 

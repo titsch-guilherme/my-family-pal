@@ -71,6 +71,17 @@ class HomeShortcutsCustomizeTest {
     }
 
     @Test
+    fun `RF-INI-ATALHO-002 C03 os atalhos escolhidos num aparelho aparecem no outro`() {
+        val (_, backend) = show()
+        tap("Receitas")
+        tap("Salvar")
+        compose.waitForIdle()
+        val other = MemberPreferencesStore()
+        runBlocking { other.configure(backend) }
+        assertEquals(listOf("nutrition/recipes"), other.state.value.preferences.homeShortcuts?.value)
+    }
+
+    @Test
     fun `RF-INI-ATALHO-003 C03 restaurar padrao tambem volta os atalhos`() {
         val (store, _) = show()
         runBlocking { store.update(homeShortcuts = MemberPreferencesStore.Change.Set(listOf("assistant"))) }

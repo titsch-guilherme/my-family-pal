@@ -1,0 +1,75 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-26-r32",
+  "gerado_em": "2026-12-26T17:24:48",
+  "exportado_em": "2026-12-26T18:06:02Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Mostrar a lista de compras em toda a Alimentação\" em 2026-12-26 18:06 UTC (\"aprovado\"). Arquivo montado pela thread a partir dessa aprovação, com os oito itens para decidir da rodada.",
+  "itens": {
+    "RF:RF-ALI-COMPRAS-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cd6f9cf96b09d227",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-008",
+      "titulo": "Abrir a lista de qualquer seção da Alimentação"
+    },
+    "CAP:lista-de-compras": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8baf39106f907211",
+      "tipo": "CAP",
+      "id": "CAP-ALI-COMPRAS",
+      "titulo": "lista-de-compras"
+    },
+    "CT:RF-ALI-COMPRAS-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "597aec38f501c92a",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-008 · casos de teste",
+      "titulo": "Abrir a lista de qualquer seção da Alimentação"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c19856513fe42a7e",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9e32d06fb86a3b6a",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bb82bdd42311bb7b",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "TELA:alimentacao/ListaDeCompras": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b6838ef344da547",
+      "tipo": "TELA",
+      "id": "alimentacao/ListaDeCompras",
+      "titulo": "Lista de compras"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6a711ca85ccc4005",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    }
+  }
+}

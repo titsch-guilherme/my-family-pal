@@ -1,12 +1,16 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import com.myfamilypal.feature.workouts.adapters.setTime
 import android.icu.text.DateFormat
 import android.icu.text.ListFormatter
 import android.icu.text.NumberFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +25,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -29,8 +34,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -54,6 +67,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.TargetSummary
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.Workouts
@@ -123,6 +137,10 @@ internal fun clock(seconds: Int): String = "${seconds / 60}:${"%02d".format(seco
 @Composable
 internal fun longDate(date: LocalDate): String = formatDate(date, "dMMMM")
 
+/** "2 de nov." (a day in a line of text). */
+@Composable
+internal fun mediumDate(date: LocalDate): String = formatDate(date, "dMMM")
+
 /** "2/12" (chart labels and records). */
 @Composable
 internal fun shortDate(date: LocalDate): String {
@@ -188,13 +206,18 @@ private const val MUSCLE_SCORE = 4
 /** Most groups a workout summary names. */
 private const val MUSCLE_NAMES = 3
 
-/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15". */
+/** The time of a set (RN-SAU-EXECUCAO-017): "45 s", "1:30" or "1:05:00". */
+@Composable
+internal fun setTime(seconds: Int): String = setTime(LocalResources.current, seconds)
+
+/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "3 × 60 s"; with a stopwatch, "1 × 20:00" (RF-SAU-TREINO-019 C03, C08). */
 @Composable
 internal fun targetText(exercise: WorkoutExercise): String {
     val s = Workouts.summary(exercise)
+    val time: @Composable (Int) -> String = { if (exercise.timer == TimerMode.Stopwatch) setTime(it) else stringResource(R.string.session_seconds, it.toString()) }
     val reps = when (s) {
-        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { "${it}s" }) ?: ""
-        is TargetSummary.PerSet -> s.values.joinToString(", ") { it?.toString() ?: "–" }
+        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { time(it) }) ?: ""
+        is TargetSummary.PerSet -> s.values.map { v -> if (v == null) "–" else if (s.byDuration) time(v) else v.toString() }.joinToString(", ")
     }
     val min = s.minLoadKg
     val max = s.maxLoadKg
@@ -255,6 +278,7 @@ internal object WorkoutGlyphs {
     val Down: ImageVector by lazy { mfpStrokeIcon("Down", "M12 5v14M6 13l6 6 6-6") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("Trash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Copy: ImageVector by lazy { mfpStrokeIcon("Copy", "M8 8h11v11H8zM5 16V5h11") }
+    val Archive: ImageVector by lazy { mfpStrokeIcon("Archive", "M4 5h16v4H4zM6 9v10h12V9M10 13h4") }
     val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
     val Done: ImageVector by lazy { mfpStrokeIcon("Done", "M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
     val Info: ImageVector by lazy { mfpStrokeIcon("InfoCircle", "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
@@ -310,6 +334,45 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
     }
 }
 
+@Composable
+private fun frameMargin(): Dp = if (mfpCompactWindow()) 16.dp else 24.dp
+
+/** The room around the body of a [HealthFrame]. */
+@Composable
+internal fun framePadding(): PaddingValues = frameMargin().let { PaddingValues(start = it, end = it, top = 8.dp, bottom = 24.dp) }
+
+/**
+ * One row of a divided list drawn row by row, for a list too long to compose whole: the rows together look like
+ * `MfpDividedList` (one card, 1 dp border, corners of 16 dp, a divider between the rows).
+ */
+@Composable
+internal fun DividedRow(first: Boolean, last: Boolean, content: @Composable () -> Unit) {
+    val c = MfpTheme.colors
+    val top = if (first) 16.dp else 0.dp
+    val bottom = if (last) 16.dp else 0.dp
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
+            .background(c.bgSurface)
+            .drawWithContent {
+                drawContent()
+                // The border of the whole card, of which this row shows its slice: the ends that are not its own fall outside.
+                val line = 1.dp.toPx()
+                val out = 32.dp.toPx()
+                val y0 = if (first) line / 2 else -out
+                val y1 = if (last) size.height - line / 2 else size.height + out
+                clipRect {
+                    drawRoundRect(c.borderDefault, Offset(line / 2, y0), Size(size.width - line, y1 - y0), CornerRadius(16.dp.toPx() - line / 2), Stroke(line))
+                }
+            }
+            .padding(horizontal = 1.dp),
+    ) {
+        if (!first) HorizontalDivider(color = c.borderDefault)
+        content()
+    }
+}
+
 /**
  * Frame of the workouts screens: top bar, the scrolling body centred up to 720 dp (proto-center) with the prototypes'
  * margins (16 compact, 24 from medium), an optional dock and the snackbar.
@@ -327,6 +390,8 @@ internal fun HealthFrame(
     gap: Dp = 16.dp,
     maxWidth: Dp = 720.dp,
     scroll: Boolean = true,
+    /** false: the content brings its own list, which scrolls from edge to edge with [framePadding] inside. */
+    padded: Boolean = true,
     scrim: Boolean = false,
     /** TreinosPlano: the snackbar sits above the dock instead of over it (copiado, removido). */
     snackbarAboveDock: Boolean = false,
@@ -354,7 +419,11 @@ internal fun HealthFrame(
         bottomBar = {
             // tp-snack--dock: centred, 164 above the bottom of the screen (16 above the dock).
             if (dock != null && snackbarAboveDock) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 16.dp))
+                if (snackbar != null) {
+                    MfpSnackbarHost(snackbar)
+                    // Only with a notice: an empty host must not take 16 dp of the list above the dock.
+                    if (snackbar.currentSnackbarData != null) Spacer(Modifier.height(16.dp))
+                }
                 dock()
             } else if (dock != null) Box {
                 dock()
@@ -364,13 +433,13 @@ internal fun HealthFrame(
         snackbarHost = { if (snackbar != null && dock == null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 6.dp)) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+            val margin = frameMargin()
             Column(
                 Modifier
                     .widthIn(max = maxWidth + margin * 2)
                     .fillMaxWidth()
                     .then(if (scroll) Modifier.verticalScroll(rememberDestinationScrollState()) else Modifier)
-                    .padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                    .then(if (padded) Modifier.padding(framePadding()) else Modifier),
                 verticalArrangement = Arrangement.spacedBy(gap),
                 content = content,
             )

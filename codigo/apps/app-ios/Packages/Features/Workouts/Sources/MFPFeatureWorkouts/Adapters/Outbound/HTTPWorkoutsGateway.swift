@@ -62,7 +62,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
     }
 
-    private func familyId() async throws -> String { try await viewer().familyId }
+    /// The commands and queries of a screen use the family its load read, without asking again.
+    private func known() async throws -> Viewer {
+        if let context { return context }
+        return try await viewer()
+    }
+
+    private func familyId() async throws -> String { try await known().familyId }
 
     /// `aggregateId` do `CommandAccepted`: vem sempre nos commands que criam (DEC-050); sem ele, a resposta é inválida.
     static func aggregateId(_ data: Data) throws -> String {
@@ -135,13 +141,27 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     // MARK: Quem é o membro
 
+    /// Asked again on each load of a screen: an invite moves the person to another family without leaving the account
+    /// (DIV-2101). Without network, who the person was still answers.
     public func viewer() async throws -> Viewer {
-        if let context { return context }
         let asked = account
-        let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        do { return try await readViewer(asked) } catch let error as WorkoutsError where error.kind == .network {
+            if asked == account, let context { return context }
+            throw error
+        }
+    }
+
+    private func readViewer(_ asked: Int) async throws -> Viewer {
+        let first: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        // Whose account it is comes in the first read. If this run wrote that account (an invite just accepted), the read
+        // that counts waits for it (ADR-0078): the first one may still bring the previous family (DIV-2108).
+        let d = await client.written.minVersion(first.userId) == nil ? first : try await query(FamilyContracts.getMyContextPath, [:], of: first.userId)
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
-        if asked == account { context = v }
+        if asked == account {
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:] }
+            context = v
+        }
         return v
     }
 
@@ -153,7 +173,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func members() async throws -> [HealthMember] {
-        let v = try await viewer()
+        let v = try await known()
         var out: [HealthMember] = []
         var next: String?
         repeat {
@@ -305,10 +325,20 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                 familyId: fid, workoutId: w.id, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)))
             return w.id
         }
+        return try await createWorkout(w, placement: nil)
+    }
+
+    @discardableResult
+    public func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String {
+        let place: PlanPlacementDTO? = switch placement {
+        case nil: nil
+        case .cycleEnd?: PlanPlacementDTO(cycle: "end")
+        case .weekday(let d)?: PlanPlacementDTO(weekday: d.rawValue)
+        }
         // O id provisório só serve de chave de idempotência; o treino fica com o do serviço.
         return try Self.aggregateId(try await command(HealthWorkoutsContracts.createWorkoutPath, CreateWorkoutRequest(
-            familyId: fid, memberId: w.memberId, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)),
-            idempotencyKey: w.id))
+            familyId: try await familyId(), memberId: w.memberId, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items),
+            placement: place), idempotencyKey: w.id))
     }
 
     public func deleteWorkout(id: String) async throws {
@@ -329,7 +359,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         if a.model == "weekly" {
             var days: [Weekday: WeeklySlot] = [:]
             for day in a.days ?? [] { if let wd = Weekday(rawValue: day.weekday) { days[wd] = WeeklySlot(workoutId: day.workoutId, time: day.time) } }
-            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }))
+            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }),
+                               createdBy: a.createdBy)
         }
         let cycle = (a.cycle ?? []).map { $0.workoutId.map(CycleSlot.workout) ?? .rest }
         var lastDone: Int?
@@ -337,11 +368,17 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let back = (d.next?.restSuggestedBefore ?? 0) + 1
             lastDone = d.next?.restSuggestedBefore == nil && p == 0 ? nil : ((p - back) % cycle.count + cycle.count) % cycle.count
         }
-        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone)
+        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone, createdBy: a.createdBy)
     }
 
     @discardableResult
-    public func savePlan(_ p: WorkoutPlan) async throws -> String {
+    public func savePlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: p.id, key: nil) }
+
+    /// The service gives the id: a `planId` it does not know is refused with `plan-not-found`.
+    @discardableResult
+    public func createPlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: nil, key: p.id) }
+
+    private func setPlan(_ p: WorkoutPlan, planId: String?, key: String?) async throws -> String {
         let fid = try await familyId()
         let body: WorkoutPlanBodyDTO = switch p.model {
         case .cycle(let c): WorkoutPlanBodyDTO(name: p.name, model: "cycle", days: nil, cycle: c.map { PlanCycleSlotDTO(workoutId: $0.workoutId) })
@@ -350,7 +387,43 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                 cycle: nil)
         }
         return try Self.aggregateId(try await command(HealthWorkoutsContracts.setWorkoutPlanPath,
-                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: p.id, plan: body)))
+                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: planId, plan: body),
+                                                      idempotencyKey: key))
+    }
+
+    public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
+        let fid = try await familyId()
+        try await command(HealthWorkoutsContracts.removeWorkoutFromPlanPath, p.isCycle
+            ? RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, position: position)
+            : RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, weekday: Weekday.allCases[position].rawValue))
+    }
+
+    public func plans(memberId: String) async throws -> PlanShelf {
+        let r: ListWorkoutPlansResponse = try await query(HealthWorkoutsContracts.listWorkoutPlansPath,
+                                                          ["familyId": try await familyId(), "memberId": memberId])
+        return PlanShelf(active: r.active.map(Self.summary), saved: r.saved.map(Self.summary), free: r.freeWorkouts.map {
+            FreeWorkout(id: $0.workoutId, name: $0.name, exerciseCount: $0.exerciseCount, minutes: $0.estimatedMinutes, lastSessionAt: Self.date($0.lastSessionAt))
+        })
+    }
+
+    static func summary(_ d: WorkoutPlanSummaryDTO) -> PlanSummary {
+        PlanSummary(id: d.planId, memberId: d.memberId, name: d.name, weekly: d.model == "weekly", days: d.days, workouts: d.workouts, rests: d.rests,
+                    updatedAt: date(d.updatedAt) ?? .distantPast, slots: d.positions.map {
+            PlanSlot(weekday: $0.weekday.flatMap(Weekday.init(rawValue:)), workoutName: $0.workoutId == nil ? nil : $0.workoutName ?? "",
+                     exerciseCount: $0.exerciseCount ?? 0)
+        })
+    }
+
+    public func archivePlan(id: String) async throws {
+        try await command(HealthWorkoutsContracts.archiveWorkoutPlanPath, ["familyId": try await familyId(), "planId": id])
+    }
+
+    public func choosePlan(id: String, memberId: String) async throws {
+        try await command(HealthWorkoutsContracts.chooseWorkoutPlanPath, ["familyId": try await familyId(), "memberId": memberId, "planId": id])
+    }
+
+    public func deletePlan(id: String) async throws {
+        try await command(HealthWorkoutsContracts.deleteWorkoutPlanPath, ["familyId": try await familyId(), "planId": id])
     }
 
     @discardableResult
@@ -384,7 +457,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                        completedAt: set.done ? at(set) : nil)
                                      },
                                      restSeconds: ex.restSeconds, supersetGroup: g[i], note: ex.note.isEmpty ? nil : ex.note,
-                                     skipped: ex.skipped ? true : nil)
+                                     skipped: ex.skipped ? true : nil,
+                                     // O trocado hoje diz de quem é o lugar, e o acrescentado hoje, que não tem (DIV-166).
+                                     replacesExerciseId: ex.swappedFrom.map { .some($0.id) } ?? (ex.addedToday ? .some(nil) : nil),
+                                     replaced: ex.isReplaced ? true : nil)
         }
         return FinishWorkoutSessionRequest(familyId: familyId, memberId: s.memberId, sessionId: s.id, workoutId: s.workoutId,
                                            startedAt: iso(s.startedAt), finishedAt: iso(finished), exercises: exercises,

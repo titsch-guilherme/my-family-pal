@@ -161,7 +161,7 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
 @MainActor @Suite(.serialized) struct RfSauExecucao016ScreenTests {
     init() { T.portuguese = true }
 
-    @MainActor final class Heard { var cues: [SetTimerCue] = []; var said: [String] = [] }
+    @MainActor final class Heard { var cues: [SetTimerCue] = []; var sound: [Bool] = []; var said: [String] = [] }
 
     private func screen(_ current: Int, elapsed: TimeInterval = 0) async throws -> (World, SessionModel, Heard) {
         let w = await World()
@@ -174,7 +174,7 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
         f.stack = [.session]
         f.session = s
         let m = SessionModel(useCases: w.uc, flow: f)
-        m.signal = { heard.cues.append($0) }
+        m.signal = { cue, on in heard.cues.append(cue); heard.sound.append(on) }
         m.announce = { heard.said.append($0) }
         m.syncFields()
         return (m, heard)
@@ -362,6 +362,45 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
         w.clock.advance(5)
         m.nextOfClockOutside()
         #expect(logged(m, side) == [10, nil])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] O som segue a opção do som do descanso, e para quando a contagem é cortada (RN-SAU-EXECUCAO-017)")
+    func sound() async throws {
+        let cuts: [(String, @MainActor (SessionModel) -> Void)] = [
+            ("pausar a série", { $0.toggleClock() }), ("cancelar", { $0.cancelClock() }), ("parar e registrar", { $0.nextOfClock() }),
+            ("pausar o treino", { $0.togglePause() }), ("pular o exercício", { $0.skipExercise() }),
+        ]
+        for (name, cut) in cuts {
+            let (w, m, heard) = try await screen(plank)
+            var cancelled = 0
+            m.flow.cancelRestSound = { cancelled += 1 }
+            m.startClock()
+            pass(w, m, 33)
+            #expect(heard.cues == [.lastSeconds(side: 1)] && heard.sound == [true] && cancelled == 0)
+            cut(m)
+            #expect(cancelled == 1, "\(name)")
+        }
+        let (w, m, heard) = try await screen(plank)
+        await m.toggleRestSound()
+        var cancelled = 0
+        m.flow.cancelRestSound = { cancelled += 1 }
+        m.startClock()
+        pass(w, m, 35)
+        #expect(heard.sound == [false, false] && cancelled == 0)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C09 Trocar outro exercício só hoje: o relógio segue no que está correndo")
+    func swapElsewhere() async throws {
+        var s = try await RfSauExecucao016Tests.begin(side)
+        #expect(plank < side)
+        let running = s.exercises[side].id
+        s.currentIndex = plank
+        s.exercises[plank].sets[0].done = true
+        let before = s.exercises[plank].exercise, other = s.exercises[run].exercise
+        SessionRules.swap(&s, to: other, history: nil)
+        #expect(s.timer.map { s.exercises[$0.exercise].id } == running)
+        SessionRules.swap(&s, to: before, history: nil)
+        #expect(s.timer?.exercise == side && s.exercises[side].id == running)
     }
 }
 

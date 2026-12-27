@@ -6,6 +6,7 @@ import SwiftUI
 public struct WorkoutsRootView: View {
     let useCases: WorkoutsUseCases
     let sectionNav: AnyView
+    let sessionBar: SessionBarModel?
     let onDepthChange: (Bool) -> Void
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
@@ -15,9 +16,11 @@ public struct WorkoutsRootView: View {
     @State private var library: LibraryModel?
     @State private var exercise: ExerciseModel?
     @State private var summary: SummaryModel?
+    @State private var plans: PlansModel?
 
-    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
-        self.useCases = useCases; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, sessionBar: SessionBarModel? = nil,
+                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+        self.useCases = useCases; self.sectionNav = sectionNav; self.sessionBar = sessionBar; self.onDepthChange = onDepthChange
         flow.freeWorkoutName = T.workoutsFreeWorkout
         flow.language = Fmt.language
         _flow = State(initialValue: flow)
@@ -32,6 +35,12 @@ public struct WorkoutsRootView: View {
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
             .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
+            // "Continuar" on the card of the main screens (RF-SAU-EXECUCAO-015 C01).
+            .onChange(of: sessionBar?.requested, initial: true) { _, requested in
+                guard let requested else { return }
+                sessionBar?.requested = nil
+                flow.goOn(with: requested)
+            }
     }
 
     /// Modelos das telas empilhadas, criados ao entrar.
@@ -40,7 +49,12 @@ public struct WorkoutsRootView: View {
         case .library(let p): if library?.purpose != p { library = LibraryModel(purpose: p, useCases: useCases, flow: flow) }
         case .exercise(let id), .history(let id): if exercise?.exerciseId != id { exercise = ExerciseModel(exerciseId: id, useCases: useCases, flow: flow) }
         case .summary: if summary == nil { summary = SummaryModel(useCases: useCases, flow: flow) }
-        case .plan: summary = nil; Task { await training.refresh() }
+        case .plan:
+            summary = nil; plans = nil
+            // Each "Novo treino" starts without anything chosen.
+            if case .newWorkout? = library?.purpose { library = nil }
+            Task { await training.refresh() }
+        case .plans: if plans == nil { plans = PlansModel(training: training) }
         case .session: summary = nil
         case .editWorkout: break
         }
@@ -79,6 +93,8 @@ public struct WorkoutsRootView: View {
                         onDetail: { flow.push(.exercise($0)) })
         case .summary:
             if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
+        case .plans:
+            if let plans { PlansView(model: plans, onBack: { flow.pop() }) }
         case .editWorkout(let id):
             TrainingView(model: training, sectionNav: sectionNav, editing: id, onBack: { flow.pop() }, onOpenLibrary: { flow.push(.library($0)) })
         }

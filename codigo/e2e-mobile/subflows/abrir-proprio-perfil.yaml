@@ -5,7 +5,9 @@ name: abrir o próprio perfil pela aba Família
 - extendedWaitUntil:
     visible: "Família"
     timeout: 30000
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 # A própria linha existe para qualquer papel; "Adicionar membro" só para quem administra.
 - extendedWaitUntil:
     visible: "${NOME} \\(você\\)"
