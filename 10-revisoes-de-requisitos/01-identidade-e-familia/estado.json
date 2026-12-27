@@ -5657,6 +5657,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1bf68daaf73023e5"
+        },
+        {
+          "rodada": "2026-12-27-r38",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção da main depois da r38; nenhum texto da rodada mudou",
+          "divergencias": [
+            "DIV-2198"
+          ],
+          "hash": "99da5850418e5b89",
+          "hash_anterior": "1bf68daaf73023e5",
+          "feedback": "correção mecânica (DEC-054: junção da main depois da r38; nenhum texto da rodada mudou); DIV-2198"
         }
       ],
       "decisao": "aprovado",
@@ -5664,7 +5678,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1bf68daaf73023e5"
+      "hash": "99da5850418e5b89"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

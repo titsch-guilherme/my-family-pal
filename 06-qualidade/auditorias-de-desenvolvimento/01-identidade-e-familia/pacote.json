@@ -10,7 +10,7 @@
     "TELA:Convite": "e34cebc125e4a1d6",
     "TELA:ConviteWeb": "e3da4d6974a6d917",
     "TELA:CriarConta": "dc2c502baf1365b7",
-    "TELA:CriarFamilia": "c848188070e2cd54",
+    "TELA:CriarFamilia": "e27471179bd903a5",
     "TELA:Dependente": "05d7c98f096dd6c2",
     "TELA:EsqueciSenha": "c99ab760850a4fdb",
     "TELA:Familia": "03ed32c4b107281b",
@@ -19,7 +19,7 @@
     "TELA:Login": "320b0647ca63f6dc",
     "TELA:LoginComSenha": "168e8f60d6ed9471",
     "TELA:MembroPendente": "3cb4674d6ec93e78",
-    "TELA:PerfilAdulto": "8945211c0176c409",
+    "TELA:PerfilAdulto": "56df4d30da50f224",
     "TELA:Preferencias": "aba89e33aac1370d",
     "TELA:SobreApp": "8d5b49b76afbd47c",
     "TELA:Termos": "d2379822873cecfa",
@@ -229,7 +229,7 @@
     "TEXTO:create.nameLabel": "9c4dffd40bb727a7",
     "TEXTO:create.profile": "72cb090922601f1f",
     "TEXTO:create.profileLabel": "51dd95447689eac6",
-    "TEXTO:create.signOutBody": "d364f616bae5f3d5",
+    "TEXTO:create.signOutBody": "ed5d93deba7709cd",
     "TEXTO:create.signOutTitle": "4e16fa516f451c0b",
     "TEXTO:create.submit": "bf9b4111a842b182",
     "TEXTO:create.submitting": "9ff36593971b7799",
@@ -470,7 +470,7 @@
     "TEXTO:profile.reauthConfirm": "92ac2905562e2122",
     "TEXTO:profile.reauthTitle": "cb932dcb7598a711",
     "TEXTO:profile.signOut": "8d5c2b69b22812a9",
-    "TEXTO:profile.signOutBody": "baf076032c8be66e",
+    "TEXTO:profile.signOutBody": "ee5cfa02c9dd6bf0",
     "TEXTO:profile.signOutTitle": "a8cf9a7a127c880e",
     "TEXTO:profile.title": "b1f86900703e85d4",
     "TEXTO:profile.you": "9b9be7eabf20936a",
@@ -1439,6 +1439,42 @@
       "sha": "c0e9171a0c",
       "de": "5ab68657e3c8c832",
       "para": "f8736b6b99eaf29c"
+    },
+    {
+      "item": "TELA:CriarFamilia",
+      "classe": "mecanica",
+      "ref": "DIV-2198",
+      "em": "2026-12-27T12:53:01",
+      "sha": "c80b7bb725",
+      "de": "c848188070e2cd54",
+      "para": "e27471179bd903a5"
+    },
+    {
+      "item": "TELA:PerfilAdulto",
+      "classe": "mecanica",
+      "ref": "DIV-2198",
+      "em": "2026-12-27T12:53:03",
+      "sha": "c80b7bb725",
+      "de": "8945211c0176c409",
+      "para": "56df4d30da50f224"
+    },
+    {
+      "item": "TEXTO:create.signOutBody",
+      "classe": "mecanica",
+      "ref": "DIV-2198",
+      "em": "2026-12-27T12:53:05",
+      "sha": "c80b7bb725",
+      "de": "d364f616bae5f3d5",
+      "para": "ed5d93deba7709cd"
+    },
+    {
+      "item": "TEXTO:profile.signOutBody",
+      "classe": "mecanica",
+      "ref": "DIV-2198",
+      "em": "2026-12-27T12:53:08",
+      "sha": "c80b7bb725",
+      "de": "baf076032c8be66e",
+      "para": "ee5cfa02c9dd6bf0"
     }
   ]
 }
