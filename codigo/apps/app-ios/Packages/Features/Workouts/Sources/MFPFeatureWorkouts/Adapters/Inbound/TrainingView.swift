@@ -928,6 +928,8 @@ struct SetsSheet: View {
     @State private var reps: [String]
     @State private var rest: String
     @State private var applyForward = false
+    /// "Pronto" was tapped with a time that cannot be read: the sheet stays open and says so (RN-SAU-EXECUCAO-017).
+    @State private var timeRefused = false
     @FocusState private var restFocused: Bool
 
     init(item: WorkoutItem, model: TrainingModel) {
@@ -945,17 +947,25 @@ struct SetsSheet: View {
     }
 
     private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.loadField) ?? "" } }
-    private static func reps(of item: WorkoutItem) -> [String] {
-        item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" }
+    static func reps(of item: WorkoutItem) -> [String] {
+        item.sets.map { s in s.durationSeconds.map(Fmt.setTime) ?? s.reps.map(String.init) ?? "" }
     }
 
-    private var sets: [SetTarget] {
+    private var timed: Bool { item.exercise.logType.hasDuration }
+
+    private var sets: [SetTarget] { Self.targets(loads: loads, reps: reps, logType: item.exercise.logType) }
+
+    static func targets(loads: [String], reps: [String], logType: LogType) -> [SetTarget] {
         loads.indices.map { i in
-            let r = reps[i]
-            let load = Double(loads[i].replacingOccurrences(of: ",", with: ".")).map(Fmt.storedLoad)
-            if item.exercise.logType.hasDuration { return SetTarget(durationSeconds: Fmt.seconds(r), loadKg: hasLoad ? load : nil) }
-            return SetTarget(reps: Int(r), loadKg: hasLoad ? load : nil)
+            let load = logType.hasLoad ? Double(loads[i].replacingOccurrences(of: ",", with: ".")).map(Fmt.storedLoad) : nil
+            if logType.hasDuration { return SetTarget(durationSeconds: Fmt.parseSetTime(reps[i]), loadKg: load) }
+            return SetTarget(reps: Int(reps[i]), loadKg: load)
         }
+    }
+
+    /// A typed time that is not one. An empty field is a set without a target, as it can come from the service.
+    static func unreadableTime(_ reps: [String], logType: LogType) -> Bool {
+        logType.hasDuration && reps.contains { !$0.trimmingCharacters(in: .whitespaces).isEmpty && Fmt.parseSetTime($0) == nil }
     }
 
     private var estimate: String? {
@@ -974,7 +984,7 @@ struct SetsSheet: View {
                 HStack(spacing: MfpSpace.s3) {
                     Text(T.healthColSet).frame(width: 40, alignment: .leading)
                     if hasLoad { Text(T.healthColWeightUnit(Fmt.loadUnit)).frame(maxWidth: .infinity, alignment: .leading) }
-                    Text(item.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(timed ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
                     Color.clear.frame(width: 44, height: 1)
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
@@ -984,7 +994,7 @@ struct SetsSheet: View {
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
                         if hasLoad { SetTargetField(text: $loads[i], label: T.healthWeightOfSet(i + 1)) }
-                        SetTargetField(text: $reps[i], label: T.healthRepsOfSet(i + 1))
+                        SetTargetField(text: $reps[i], label: timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1), time: timed)
                         Button { loads.remove(at: i); reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
                             .buttonStyle(.mfpIcon())
                             .frame(width: 44)
@@ -1006,6 +1016,9 @@ struct SetsSheet: View {
                 }
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                    if timeRefused {
+                        Text(T.sessionTimeInvalid).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.dangerFg)
+                    }
                     if hasLoad && loads.count > 1 {
                         MfpCheckbox(T.workoutsApplyToNext, isOn: $applyForward,
                                     description: T.workoutsApplyToNextHelp(1, Fmt.list((2...loads.count).map(String.init))))
@@ -1031,6 +1044,8 @@ struct SetsSheet: View {
             }
         } actions: {
             MfpButton(T.commonDone) {
+                timeRefused = Self.unreadableTime(reps, logType: item.exercise.logType)
+                guard !timeRefused else { return AccessibilityNotification.Announcement(T.sessionTimeInvalid).post() }
                 let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
                 Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
             }
@@ -1039,14 +1054,16 @@ struct SetsSheet: View {
     }
 }
 
-/// Load or repetitions of a set, as the editable cell of MfpSetRow (`mfp-set-row__input`): 20 semibold, up to 96 pt.
+/// Load, repetitions or time of a set, as the editable cell of MfpSetRow (`mfp-set-row__input`): 20 semibold, up to 96 pt.
 private struct SetTargetField: View {
     @Binding var text: String
     let label: String
+    /// A time needs the colon, which the decimal pad does not have.
+    var time = false
     @FocusState private var focused: Bool
 
     var body: some View {
-        TextField("", text: $text).decimalKeyboard()
+        TextField("", text: $text).decimalKeyboard(time: time)
             .focused($focused)
             .font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
             .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
@@ -1055,7 +1072,7 @@ private struct SetTargetField: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(label)
             .mfpKeptInView(focused)
-            .mfpAdvances($focused, numeric: true)
+            .mfpAdvances($focused, numeric: !time)
     }
 }
 

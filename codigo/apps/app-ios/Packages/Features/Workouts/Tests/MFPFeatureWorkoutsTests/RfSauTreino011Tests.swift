@@ -28,4 +28,23 @@ import Testing
         #expect(out.map(\.loadKg) == [140, 140, 140])
         #expect(out.map(\.reps) == [12, 12, 10])
     }
+
+    @Test("[RF-SAU-TREINO-011] C01 Séries diferentes: o alvo por tempo se digita e aparece como na execução (RN-SAU-EXECUCAO-017, DIV-2300)")
+    @MainActor func typedTimes() {
+        let plank = Exercise(id: "plank", names: .init("Prancha"), primary: [], equipment: .bodyweight, logType: .duration, origin: .base)
+        let shown = [45, 60, 90, 3_900]
+        let item = WorkoutItem(id: "a", exercise: plank, sets: shown.map { SetTarget(durationSeconds: $0) })
+        #expect(SetsSheet.reps(of: item) == ["45 s", "1:00", "1:30", "1:05:00"])
+        func seconds(_ reps: [String]) -> [Int?] {
+            SetsSheet.targets(loads: reps.map { _ in "" }, reps: reps, logType: .duration).map(\.durationSeconds)
+        }
+        // Opened and saved without a change, each set keeps its time.
+        #expect(seconds(SetsSheet.reps(of: item)) == shown)
+        #expect(seconds(["45", "45 s", "1:30", "1:05:00"]) == [45, 45, 90, 3_900])
+        #expect(!SetsSheet.unreadableTime(["45", "45 s", "1:30", "1:05:00", ""], logType: .duration))
+        for wrong in ["abc", "1:75", "0", "7:00:00"] { #expect(SetsSheet.unreadableTime(["1:00", wrong], logType: .duration), "\(wrong)") }
+        // Repetitions are not a time.
+        #expect(!SetsSheet.unreadableTime(["10", "abc"], logType: .weightReps))
+        #expect(SetsSheet.targets(loads: ["60"], reps: ["10"], logType: .weightReps) == [SetTarget(reps: 10, loadKg: 60)])
+    }
 }
