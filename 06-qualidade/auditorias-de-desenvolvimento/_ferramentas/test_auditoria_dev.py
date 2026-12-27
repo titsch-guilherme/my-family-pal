@@ -455,24 +455,37 @@ class SuiteStateTest(unittest.TestCase):
 
 
 class JourneysOfThePrTest(unittest.TestCase):
-    """DEC-2020: each journey the change picks needs a passing run that the pull request did not outdate."""
+    """DEC-2020, DEC-2380: each journey the change picks needs a passing run, valid until its script or its area changes."""
 
-    MOD, SCREEN = "03-a", "codigo/apps/app-android/feature/a"
+    MOD, SCREEN, APP = "03-a", "codigo/apps/app-android/feature/a", "codigo/apps/app-android"
+    FIRST = "/".join(ad.PRIMEIRO_ACESSO)
 
-    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back"):
+    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back", tela=True, primeira=None, linhas=None, titulo=f"[{RF_A}] 01 x"):
+        """`mudou`: files changed after the run "abc"; `primeira`: the sha of the 01/01 run, where nothing changed after "new"."""
         with tempfile.TemporaryDirectory() as raiz:
-            fluxo = Path(raiz, "codigo/e2e-mobile/flows/03-a/01-x.yaml")
-            sub = Path(raiz, "codigo/e2e-mobile/subflows/s.yaml")
-            for p, texto in ((fluxo, f'appId: x\nname: "[{RF_A}] 01 x"\ntags:\n  - and\n---\n- runFlow: ../../subflows/s.yaml\n'),
-                             (sub, f"appId: x\n---\n{passo}\n")):
+            for f, texto in (("flows/03-a/01-x.yaml", f'appId: x\nname: "{titulo}"\ntags:\n  - and\n---\n- runFlow: ../../subflows/s.yaml\n'),
+                             (f"flows/{self.FIRST}.yaml", 'appId: x\nname: "01 first"\ntags:\n  - and\n---\n- back\n'),
+                             ("subflows/s.yaml", f"appId: x\n---\n{passo}\n")):
+                p = Path(raiz, "codigo/e2e-mobile", f)
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(texto, encoding="utf-8")
-            casos = [{"nome": nome, "status": status, "sha": "abc"}] if status else []
+            casos = {self.MOD: [{"nome": nome, "status": status, "sha": "abc"}] if status else [],
+                     ad.PRIMEIRO_ACESSO[0]: [{"nome": "01 first", "status": "passou", "sha": primeira}] if primeira else []}
             ferramentas = {"jornadas_do_pr": jornadas_do_pr, "cobertura_e2e": cobertura_e2e}
+
+            def changed(sha, pastas):
+                dentro = [p for p in pastas if not p.startswith(":(exclude)")]
+                fora = [p.removeprefix(":(exclude)") for p in pastas if p.startswith(":(exclude)")]
+                return {f for f in mudou if sha != "new" and any(ad.na_pasta(f, p) for p in dentro) and not any(ad.na_pasta(f, p) for p in fora)}
+
+            matriz = [{"rf": RF_A, "modulo": self.MOD, "jornada": "01-x", "plataforma": "and", "situacao": "coberto"}] if linhas is None else linhas
+            pastas = ([self.SCREEN], []) if tela else ([self.APP], [f"{self.APP}/feature"])
+            ad._app_mudou.cache_clear()
+            self.addCleanup(ad._app_mudou.cache_clear)
             with mock.patch.object(ad, "R", raiz), mock.patch.object(ad, "_ferramenta", lambda n, _: ferramentas[n]), \
-                    mock.patch.object(ad, "_mudou_no_pr", lambda sha, base, pastas, fora=(): bool(set(pastas) & set(mudou))):
-                return ad.falta_das_jornadas("and", {(self.MOD, "01-x"): list(motivos)}, [{"rf": RF_A}], "base",
-                                             lambda mod: {"casos_de_jornada": {"app-android": casos}}, lambda mod, rf: ([self.SCREEN], []))
+                    mock.patch.object(ad, "_arquivos_mudados", changed):
+                return ad.falta_das_jornadas("and", {(self.MOD, "01-x"): list(motivos)}, matriz,
+                                             lambda mod: {"casos_de_jornada": {"app-android": casos[mod]}}, lambda mod, rf: pastas)
 
     def test_a_passing_run_is_enough(self):
         self.assertEqual(self.owed(), [])
@@ -482,18 +495,96 @@ class JourneysOfThePrTest(unittest.TestCase):
         self.assertIn("não passou", self.owed(status="falhou")[0])
         self.assertIn("sem resultado", self.owed(nome="another journey")[0])
 
-    def test_what_the_pull_request_changes_after_the_run_outdates_it(self):
-        for f in ("codigo/e2e-mobile/flows/03-a/01-x.yaml", "codigo/e2e-mobile/subflows/s.yaml", self.SCREEN,
+    def test_a_change_in_the_script_or_in_the_area_after_the_run_outdates_it(self):
+        for f in ("codigo/e2e-mobile/flows/03-a/01-x.yaml", "codigo/e2e-mobile/subflows/s.yaml", f"{self.SCREEN}/src/main/A.kt",
                   "codigo/e2e-mobile/scripts/rodar.sh", "codigo/e2e-mobile/config.yaml"):
             self.assertIn("depois da rodada", self.owed(mudou=[f])[0], f)
+
+    def test_another_area_a_test_or_a_document_does_not_outdate_it(self):
+        for f in (f"{self.APP}/feature/b/src/main/B.kt", f"{self.SCREEN}/src/test/ATest.kt", f"{self.SCREEN}/README.md",
+                  f"{self.APP}/core/common/src/test/CTest.kt", "codigo/e2e-mobile/flows/03-a/02-y.yaml"):
+            self.assertEqual(self.owed(mudou=[f]), [], f)
+
+    def test_the_area_counts_even_when_only_a_subflow_picked_the_journey(self):
+        self.assertIn("depois da rodada", self.owed(mudou=[f"{self.SCREEN}/src/main/A.kt"], motivos=["passa por `subflows/s.yaml`"])[0])
+
+    def test_common_code_asks_only_for_the_first_access_journey(self):
+        core = f"{self.APP}/core/common/src/main/C.kt"
+        falta = self.owed(mudou=[core])
+        self.assertEqual(len(falta), 1)
+        self.assertIn("jornada 01/01-primeiro-acesso em Android: sem resultado", falta[0])
+        self.assertIn("03/01-x", falta[0])
+        self.assertEqual(self.owed(mudou=[core], primeira="new"), [])
+        self.assertIn("depois da rodada", self.owed(mudou=[core], primeira="abc")[0])
+
+    def test_a_journey_without_a_module_of_its_own_is_outdated_by_common_code(self):
+        nav = "[RF-APP-NAV-001] 01 x"
+        x = {"tela": False, "linhas": [], "titulo": nav, "nome": nav}
+        falta = self.owed(mudou=[f"{self.APP}/core/navigation/src/main/N.kt"], **x)
+        self.assertEqual(len(falta), 1)
+        self.assertIn("jornada 03/01-x", falta[0])
+        self.assertEqual(self.owed(mudou=[f"{self.SCREEN}/src/main/A.kt"], **x), [])
+
+    def test_a_journey_whose_module_nobody_declared_is_outdated_by_the_whole_app(self):
+        for x in ({"tela": False}, {"linhas": [], "titulo": "01 x", "nome": "01 x"}):
+            for f in (f"{self.SCREEN}/src/main/A.kt", f"{self.APP}/core/navigation/src/main/N.kt"):
+                self.assertIn("jornada 03/01-x", self.owed(mudou=[f], **x)[0])
+
+    def test_the_title_gives_the_area_when_the_matrix_does_not_know_the_journey(self):
+        self.assertIn("depois da rodada", self.owed(mudou=[f"{self.SCREEN}/src/main/A.kt"], linhas=[])[0])
 
     def test_the_invite_link_script_only_counts_for_a_journey_that_opens_a_link(self):
         script = "codigo/e2e-mobile/scripts/link-do-convite.sh"
         self.assertEqual(self.owed(mudou=[script]), [])
         self.assertIn("depois da rodada", self.owed(mudou=[script], passo="- openLink: x")[0])
 
-    def test_the_screen_only_counts_when_an_rf_picked_the_journey(self):
-        self.assertEqual(self.owed(mudou=[self.SCREEN], motivos=["passa por `subflows/s.yaml`"]), [])
+    def test_what_enters_the_app(self):
+        for f, entra in ((f"{self.APP}/app/src/dev/D.kt", True), (f"{self.APP}/app/src/mock/M.kt", False), (f"{self.APP}/app/src/testDev/T.kt", False),
+                         ("codigo/apps/app-ios/Packages/Core/Sources/MFPCommon/A.swift", True), ("codigo/apps/app-ios/Packages/Core/Tests/A.swift", False),
+                         ("codigo/apps/app-ios/MyFamilyPalMock/M.swift", False), ("codigo/apps/app-ios/scripts/verify.sh", False)):
+            self.assertEqual(ad.codigo_do_app(f), entra, f)
+
+
+class BatchOfPullRequestsTest(unittest.TestCase):
+    """DEC-2382: up to four pull requests run together, and each one enters alone with that evidence."""
+
+    def test_only_what_no_tip_of_the_batch_had_outdates_the_run(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            def g(*args):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+
+            def commit(nome, texto):
+                Path(raiz, nome).write_text(texto, encoding="utf-8")
+                g("add", "-A")
+                g("commit", "-qm", f"change {nome}")
+
+            g("init", "-qb", "main")
+            Path(raiz, "a").mkdir()
+            commit("a/base.txt", "0")
+            for pr in ("one", "two"):
+                g("checkout", "-qb", pr, "main")
+                commit(f"a/{pr}.txt", pr)
+            g("checkout", "-qb", "batch", "main")
+            for pr in ("one", "two"):
+                g("merge", "-q", "--no-ff", "-m", f"{ad.LOTE} {pr}", pr)
+            batch = g("rev-parse", "HEAD")
+
+            def outdated():
+                for f in (ad._app_mudou, ad.pontas_do_lote):
+                    f.cache_clear()
+                    self.addCleanup(f.cache_clear)
+                with mock.patch.object(ad, "R", raiz):
+                    return ad._app_mudou(batch, ("a",))
+
+            g("checkout", "-q", "one")
+            self.assertFalse(outdated())
+            g("checkout", "-q", "main")
+            g("merge", "-q", "--no-ff", "-m", "one enters", "one")
+            g("checkout", "-q", "two")
+            g("merge", "-q", "-m", "bring main", "main")
+            self.assertFalse(outdated())
+            commit("a/two.txt", "fixed after the run")
+            self.assertTrue(outdated())
 
 
 class PartialRunTest(unittest.TestCase):

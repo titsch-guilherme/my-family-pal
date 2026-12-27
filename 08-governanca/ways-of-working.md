@@ -1,9 +1,9 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696, DEC-2020, DEC-2021, DEC-2250, DEC-2251, DEC-2252]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696, DEC-2020, DEC-2021, DEC-2250, DEC-2251, DEC-2252, DEC-2380, DEC-2381, DEC-2382, DEC-2384]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
 ---
 
@@ -57,22 +57,27 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 
 Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-adr/0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) e [ADR-0081](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md). O módulo fecha quando todas as capacidades passam no portão de qualidade. PR só de documentos não passa pelo portão de código.
 
-### Do código ao merge (`DEC-731`, `DEC-732`, `DEC-2250` e `DEC-2252`)
+### Do código ao merge (`DEC-731`, `DEC-732`, `DEC-2250`, `DEC-2252`, `DEC-2380` e `DEC-2382`)
 
 1. **PR pequeno (`DEC-732`).** Um PR por RF, ou por capacidade e plataforma, com cerca de 1.500 linhas de código de produto escrito à mão no máximo. Testes, arquivos gerados, capturas, registros e documentos não contam. Se passar disso, divida o PR ou explique na descrição por que não dá. O portão avisa.
 2. **Nada empilhado (`DEC-2250`).** Cada PR parte da `main` e leva só o seu trabalho. O Android não parte da branch do web, nem o web da do serviço. O PR que depende de outro começa depois que esse outro entrou. Até lá, a thread adianta o que não depende dele.
 3. **Capturas só no fim (`DEC-731`).** Durante o código, a thread compara só as telas que está mudando. Com o código pronto e os testes passando, ela faz uma rodada de capturas, só das telas que o PR tocou, e roda o portão. O portão lista as capturas que faltam ou que o próprio PR envelheceu, com o comando do web (`capturar-web.cjs --so`). Trazer a `main` não envelhece captura no portão de código.
 4. **Uma fila de entrada por área (`DEC-2250`).** São três: web e serviço, Android e iPhone. PRs de áreas diferentes podem entrar em paralelo. Eles esperam um pelo outro só quando mexem nos mesmos arquivos, no catálogo de textos ou em registros de requisitos e `estado.json` em comum. PR que toca mais de uma área espera a vez em cada uma; o só de documentos ou de ferramenta entra na fila que o coordenador indicar. Com o PR aprovado ou na passada final, o coordenador põe ele na fila e avisa a vez. Só então a thread traz a `main`, **uma vez**, roda os testes das áreas tocadas e o portão de novo, sem recapturar, e a revisão mergeia com a CI do head verde. Se a CI já estava toda verde e o único conflito novo foi em arquivo gerado (inclusive histórico de aprovações, carimbo do catálogo de textos e specs), a revisão pode mergear sem CI nova, nas condições da `DEC-1655` e da `DEC-1696` (skill `/revisar-pr`, seção 7). Trazer a `main` antes disso, só com conflito que impeça a revisão ou com algo dela de que o PR precise, dito no PR.
 5. **Correção pedida pela revisão** recaptura só as telas que a correção tocou.
-6. **Jornada em aparelho não se repete só porque a `main` mudou (`DEC-2252`).** A evidência vale enquanto o código do app no PR for igual ao do SHA em que a jornada rodou. Confira com o SHA da rodada (sem diferença, o comando não imprime nada) e anote no PR esse SHA e o head:
+6. **Jornada em aparelho vence só pela área que ela cobre (`DEC-2380`).** O portão de código confere, contando o que mudou depois da rodada no PR **e na `main`**:
+   - mudou o fluxo, um subflow ou script por que ela passa ou o módulo das telas dos RFs dela: ela roda de novo;
+   - mudou só outra área: ela vale;
+   - mudou o código comum do app (sessão, navegação, rede): ela vale, e o portão pede só a `01/01-primeiro-acesso` naquela plataforma. A jornada da navegação, que não tem módulo próprio, roda de novo.
+
+   Anote no PR o SHA da rodada e o head. O portão precisa achar o SHA da rodada no git (`git fetch origin <branch>`); sem ele, a jornada conta como vencida.
+7. **Rodada por lote (`DEC-2382`).** Até quatro PRs aprovados da mesma área que estejam na fila ao mesmo tempo podem dividir uma rodada; ninguém espera para encher o lote. O coordenador escolhe os PRs, e uma thread do Mac monta a branch só de teste, que nunca vira PR:
    ```sh
-   # Android
-   git diff --stat <sha-da-rodada> HEAD -- ':(glob)codigo/apps/app-android/**/src/main/**' codigo/e2e-mobile
-   # iPhone
-   git diff --stat <sha-da-rodada> HEAD -- codigo/apps/app-ios codigo/e2e-mobile ':(exclude,glob)codigo/apps/app-ios/**/*Tests/**'
+   git checkout -b lote/<area>-<data> origin/main
+   git merge --no-ff -m "Lote de jornadas: PR <N>" origin/<branch-do-PR>   # um por PR
+   git push -u origin lote/<area>-<data>                                   # o portão de cada PR precisa achar o SHA
    ```
-   Com diferença, a jornada roda de novo, salvo se o PR só acrescenta ramos fora das jornadas. O portão de código só olha `codigo/e2e-mobile`, então portão verde não dispensa esta conferência.
-7. **Jornadas do Maestro (`DEC-2020`, `DEC-2021`).** No PR, só as que o `jornadas_do_pr.py` lista pelo diff; a conferência do item 6 vale para cada uma delas. A suíte inteira roda na `main` só quando o responsável a dispara, ao fechar cada módulo (`codigo/e2e-mobile/scripts/rodada-completa.sh`); nenhuma thread a agenda nem a começa sozinha. Depois dela, o coordenador lê o resumo e dá cada falha a uma thread: a do PR que mexeu no fluxo desde a última rodada que passou ou, sem um PR claro, a de E2E. A dona conserta ou reverte antes de seguir com trabalho novo.
+   As jornadas rodam uma vez, na união das listas do `jornadas_do_pr.py`. Cada PR entra separado, em sequência, com essa evidência: pelo assunto `Lote de jornadas:` o portão sabe que o código dos outros PRs do lote pode ainda não ter entrado. Se uma jornada falha, o PR culpado sai, e os outros repetem só as jornadas que têm área em comum com ele. Um arquivo do PR que volte a ser igual ao da `main` depois da rodada não é acusado pelo portão: a revisão olha esse caso.
+8. **Jornadas do Maestro (`DEC-2020`, `DEC-2021`).** No PR, só as que o `jornadas_do_pr.py` lista pelo diff; a validade do item 6 é de cada uma delas. As falhas de uma rodada são corrigidas juntas, antes de repetir (`DEC-2384`). A suíte inteira roda na `main` só quando o responsável a dispara, ao fechar cada módulo (`codigo/e2e-mobile/scripts/rodada-completa.sh`); nenhuma thread a agenda nem a começa sozinha. Depois dela, o coordenador lê o resumo e dá cada falha a uma thread: a do PR que mexeu no fluxo desde a última rodada que passou ou, sem um PR claro, a de E2E. A dona conserta ou reverte antes de seguir com trabalho novo.
 
 **Exceção de portão** é só do responsável, vale para um PR e vira `DEC` (`DEC-523`, `DEC-612`). A thread primeiro resolve a dívida dos RFs que toca (`DEC-662`). Se não conseguir, o PR espera e ela manda a lista do que falta.
 
@@ -95,14 +100,19 @@ Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-
 
 As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas máquinas, cada uma com 16 GB de memória, e as threads de cada uma dividem essa máquina (`DEC-792`). Em 2026-12-17 o MacBook Air travou com um segundo emulador aberto, e o trabalho de todas as threads dele parou. As regras abaixo são da `DEC-672` e valem **por máquina**, salvo a 4 e a 7.
 
-| Máquina | Clone principal | Android | iOS (iPhone 18 Pro Max, iOS 27.2) |
+| Máquina | Clone principal | Android | Simuladores iOS (iOS 27.2) |
 |---|---|---|---|
-| MacBook Pro M1 Pro | `/Users/gcastro/projects/my-family-pal` | `emulator-5554`, AVD `Medium_Phone_API_35` | UDID `CE84BAB9-8440-4F4E-B327-DC21514112D5` |
-| MacBook Air M5 | `/Users/jessicatitschkoski/projects/my-family-pal` | `emulator-5554` | UDID `06B3C5C0-A415-4D71-A870-5671E622A809` |
+| MacBook Pro M1 Pro | `/Users/gcastro/projects/my-family-pal` | `emulator-5554`, AVD `Medium_Phone_API_35` | iPhone 18 Pro Max `CE84BAB9-8440-4F4E-B327-DC21514112D5` e `mfp-capturas` `0A9BC475-0F06-4898-99C2-B3B4A5DCD175` |
+| MacBook Air M5 | `/Users/jessicatitschkoski/projects/my-family-pal` | `emulator-5554` e o telefone Xiaomi 12T Pro (Android 14; o serial sai em `adb devices`) | iPhone 18 Pro Max `06B3C5C0-A415-4D71-A870-5671E622A809` e iPhone MFP 2 `D0A6640C-23B7-4751-B3B5-7406009759EB` |
 
-1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez em cada máquina.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto.
-2. **Aparelhos por revezamento, em cada máquina.** Cada uma tem dois, os da tabela acima: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max (iOS). O coordenador dá a vez em cada máquina, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13). Com mais de um simulador ligado, passe o UDID da máquina em `MFP_IOS_DEVICE`. As jornadas do Android também podem rodar no MacBook Air, nos intervalos da fila dele (`DEC-2251`), com as mesmas regras: um só emulador e um build pesado por máquina.
-3. **Nunca abra um emulador extra.** Nem por pouco tempo. O Gradle Managed Devices também abre um emulador: ele só roda na vez dada pelo coordenador e com o `emulator-5554` desligado.
+1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez em cada máquina.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto. **No MacBook Air, nenhum build pesado roda junto com jornada:** ele vai para a MMB ou para o intervalo entre rodadas (`DEC-2381`).
+2. **Até sete aparelhos ao mesmo tempo (`DEC-2381`).** São os da tabela acima: 2 simuladores e 1 emulador em cada Mac, mais o telefone do Air. Cada aparelho roda uma jornada por vez, e o coordenador dá a vez de cada um, com prioridade para o E2E (dito pelo responsável à thread de E2E em 2026-12-13).
+   - Compile o app uma vez por SHA e instale esse mesmo build em todos os aparelhos.
+   - As jornadas saem de uma fila, a mais longa primeiro.
+   - Diga sempre qual é o aparelho: `MFP_ANDROID_DEVICE` ou `MFP_IOS_DEVICE`. Dois Maestros no mesmo aparelho derrubam o driver.
+   - Se uma jornada falhar por carga sem build rodando, o Air desliga um simulador.
+   - O telefone entra na fila quando o `rodar.sh` souber rodar nele. Cada instalação pede um toque em "Instalar" na tela dele.
+3. **Nunca abra um segundo emulador Android no mesmo Mac.** Nem por pouco tempo. O Gradle Managed Devices também abre um emulador: ele só roda na vez dada pelo coordenador e com o `emulator-5554` desligado.
 4. **Limpe ao terminar qualquer atividade Android (`DEC-671`).** Em `codigo/apps/app-android`, veja primeiro se há daemon em uso:
    ```sh
    ./gradlew --status
