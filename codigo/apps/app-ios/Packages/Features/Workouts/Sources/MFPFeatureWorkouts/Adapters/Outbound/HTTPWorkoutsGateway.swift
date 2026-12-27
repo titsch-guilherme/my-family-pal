@@ -152,7 +152,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     private func readViewer(_ asked: Int) async throws -> Viewer {
-        let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        let first: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        // Whose account it is comes in the first read. If this run wrote that account (an invite just accepted), the read
+        // that counts waits for it (ADR-0078): the first one may still bring the previous family (DIV-2108).
+        let d = await client.written.minVersion(first.userId) == nil ? first : try await query(FamilyContracts.getMyContextPath, [:], of: first.userId)
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
         if asked == account {
