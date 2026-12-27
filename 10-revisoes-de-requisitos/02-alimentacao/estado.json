@@ -3736,14 +3736,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "576660c6f405db86"
+        },
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "79c4e265749b3e59"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "data": "2026-12-12",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "576660c6f405db86"
+      "hash": "79c4e265749b3e59"
     },
     "COMP:NutritionFacts": {
       "tipo": "COMP",
@@ -8080,14 +8088,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "926fde5df210686e"
+        },
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "50c9d9bc0c540532"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r20",
-      "data": "2026-12-23",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "926fde5df210686e"
+      "hash": "50c9d9bc0c540532"
     },
     "RF:RF-ALI-RECEITA-012": {
       "tipo": "RF",
@@ -9389,6 +9405,153 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "096a1e8d7f8c41f4"
+    },
+    "RF:RF-ALI-CARDAPIO-015": {
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-015",
+      "titulo": "Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "839ca1c0faa5baa2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "839ca1c0faa5baa2"
+    },
+    "RF:RF-ALI-CARDAPIO-017": {
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-017",
+      "titulo": "Mudar os ingredientes flexíveis no lugar da porção",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ed260c9c63dd3325"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ed260c9c63dd3325"
+    },
+    "RF:RF-ALI-DIARIO-018": {
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-018",
+      "titulo": "Ver no diário os ingredientes de cada prato",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4fac8f9ea30dd113"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4fac8f9ea30dd113"
+    },
+    "CT:RF-ALI-CARDAPIO-015": {
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-015 · casos de teste",
+      "titulo": "Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0fbc0da330ca7ea0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0fbc0da330ca7ea0"
+    },
+    "CT:RF-ALI-CARDAPIO-017": {
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-017 · casos de teste",
+      "titulo": "Mudar os ingredientes flexíveis no lugar da porção",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "afe1ecb119094dfc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "afe1ecb119094dfc"
+    },
+    "CT:RF-ALI-DIARIO-018": {
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-018 · casos de teste",
+      "titulo": "Ver no diário os ingredientes de cada prato",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bf44d310e4a802dd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bf44d310e4a802dd"
+    },
+    "COMP:Slider": {
+      "tipo": "COMP",
+      "id": "Slider",
+      "titulo": "Slider",
+      "historico": [
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6680928fe2752492"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-27-r34",
+      "data": "2026-12-27",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6680928fe2752492"
     }
   },
   "rodadas": [
@@ -9798,7 +9961,11 @@
       "rodada": "2026-12-27-r34",
       "gerada_em": "2026-12-27T13:26:43",
       "itens": 336,
-      "registrada_em": null
+      "registrada_em": "2026-12-27T13:43:48",
+      "revisor": "Guilherme",
+      "aprovados": 9,
+      "rejeitados": 0,
+      "pendentes": 15
     }
   ],
   "auditorias": [

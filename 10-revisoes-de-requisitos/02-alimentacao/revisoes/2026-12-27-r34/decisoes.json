@@ -1,0 +1,83 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-27-r34",
+  "gerado_em": "2026-12-27T13:26:43",
+  "exportado_em": "2026-12-27T13:43:22Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "R33 aprovado (mensagem na thread, 2026-12-27 13:43 UTC)",
+  "itens": {
+    "RF:RF-ALI-CARDAPIO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "50c9d9bc0c540532",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-014",
+      "titulo": "Ajustar os ingredientes flexíveis à meta de cada membro"
+    },
+    "RF:RF-ALI-CARDAPIO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "839ca1c0faa5baa2",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-015",
+      "titulo": "Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa"
+    },
+    "RF:RF-ALI-CARDAPIO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ed260c9c63dd3325",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-017",
+      "titulo": "Mudar os ingredientes flexíveis no lugar da porção"
+    },
+    "RF:RF-ALI-DIARIO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4fac8f9ea30dd113",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-018",
+      "titulo": "Ver no diário os ingredientes de cada prato"
+    },
+    "CT:RF-ALI-CARDAPIO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0fbc0da330ca7ea0",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-015 · casos de teste",
+      "titulo": "Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa"
+    },
+    "CT:RF-ALI-CARDAPIO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "afe1ecb119094dfc",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-017 · casos de teste",
+      "titulo": "Mudar os ingredientes flexíveis no lugar da porção"
+    },
+    "CT:RF-ALI-DIARIO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bf44d310e4a802dd",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-018 · casos de teste",
+      "titulo": "Ver no diário os ingredientes de cada prato"
+    },
+    "COMP:MealLog": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "79c4e265749b3e59",
+      "tipo": "COMP",
+      "id": "MealLog",
+      "titulo": "MealLog"
+    },
+    "COMP:Slider": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6680928fe2752492",
+      "tipo": "COMP",
+      "id": "Slider",
+      "titulo": "Slider"
+    }
+  }
+}
