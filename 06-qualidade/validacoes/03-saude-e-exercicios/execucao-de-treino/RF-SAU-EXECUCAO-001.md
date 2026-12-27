@@ -138,7 +138,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E24 | 2026-12-27 | `636925fbe` | CI ci-servicos (Vitest) | passou | [run 52034957538](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52034957538), no PR 894; inclui os dois lados do servico-saude |
 | E25 | 2026-12-27 | `636925fbe` | CI ci-app-android (JVM) | passou | [run 52034957657](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52034957657), no PR 894 |
 | E26 | 2026-12-27 | `d2f1852924` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#873, DIV-1615; `:feature:workouts`, `:feature:goals` e `:core:designsystem`, 1.171 testes, nenhum falhou; capturas das telas tocadas refeitas |
-| E27 | 2026-12-27 | `c3d8772ca3` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#873; jornadas `03/50`, `03/54` (sem o contorno da DIV-1615) e `03/57`, 3 de 3; na variante mock, os 2 roteiros de `flows/saude-e-exercicios` |
+| E27 | 2026-12-27 | `c3d8772ca3` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#873; jornadas `03/50`, `03/54` (sem o contorno da DIV-1615) e `03/57`, 3 de 3; na variante mock, os 2 roteiros de `flows/saude-e-exercicios`, repetidos com os roteiros de `b9420d5d7b`, 2 de 2 |
 
 ## 3. RNF verificados junto
 
