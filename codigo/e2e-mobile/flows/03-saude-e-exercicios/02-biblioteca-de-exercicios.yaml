@@ -102,7 +102,7 @@ onFlowComplete:
 # excluir, com "Duplicar como exercício da família" (EXERCICIO-002 C01, EXERCICIO-004 C03).
 - tapOn: "Buscar por nome"
 - inputText: "supino reto"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Supino reto com barra"
 - extendedWaitUntil:
     visible: "Ilustração do exercício"
@@ -125,7 +125,7 @@ onFlowComplete:
 - tapOn: "supino reto"
 - eraseText: 20
 - inputText: "Subida no caixote"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000

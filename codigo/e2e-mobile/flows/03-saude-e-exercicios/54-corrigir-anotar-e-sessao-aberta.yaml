@@ -7,7 +7,7 @@ tags:
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 54 — Corrigir séries, anotar e sessão aberta (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma
+# Jornada 54 — Corrigir séries, anotar e sessão aberta (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma
 # conta de teste vazia cria dois treinos, abre um exercício sem começar, corrige uma série feita, anota, sai da sessão e
 # tenta começar o outro treino, corrige a série de novo no resumo e revê a nota na sessão seguinte. Nada é simulado.
 #
@@ -17,8 +17,6 @@ onFlowComplete:
 #   RF-SAU-EXECUCAO-002 · C07 Corrigir uma série feita
 #   RF-SAU-EXECUCAO-006 · C01 Nota do exercício
 #   RF-SAU-EXECUCAO-007 · C06 Corrigir uma série no resumo
-# Só Android: no iPhone a linha do exercício no treino não abre nada, "Iniciar" some com uma sessão aberta, a nota da
-# execução não abre e as séries feitas não podem ser corrigidas.
 # Sem sessões anteriores não há recorde: o recálculo é conferido pelo volume. "Descartar e começar outra" aparece no
 # diálogo, mas a jornada segue por "Continuar a sessão".
 
@@ -59,10 +57,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Biblioteca de exercícios"
     timeout: 30000
-- scrollUntilVisible:
-    element: "(.*, )?1 exercício · .*"
-    direction: DOWN
-    timeout: 30000
+# O treino recém-criado pode demorar a aparecer: a lista é lida de novo até ele estar nela.
+- runFlow: ../../subflows/sessao-reler-treinos.yaml
+- repeat:
+    times: 5
+    while:
+      notVisible: "(.*, )?1 exercício · .*"
+    commands:
+      - runFlow: ../../subflows/sessao-reler-treinos.yaml
+      - scroll
 - runFlow: ../../subflows/sessao-reler-treinos.yaml
 - runFlow:
     file: ../../subflows/sessao-abrir-treino.yaml
@@ -172,7 +175,6 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "(.*, )?1 exercício · .*"
     direction: DOWN
-    centerElement: true
 - waitForAnimationToEnd
 - repeat:
     times: 3

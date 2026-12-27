@@ -3,6 +3,7 @@ name: "[RF-SAU-EXERCICIO-001] 64 busca de exercício em inglês"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -24,7 +25,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Remada curvada com barra"
     timeout: 20000
@@ -80,7 +81,7 @@ onFlowComplete:
 - tapOn: "Search by name"
 - inputText: "row"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     notVisible: ".*[Bb]ench press.*"
     timeout: 20000
@@ -93,7 +94,7 @@ onFlowComplete:
 - eraseText: 10
 - inputText: "bent-over row"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Barbell bent-over row"
     timeout: 20000

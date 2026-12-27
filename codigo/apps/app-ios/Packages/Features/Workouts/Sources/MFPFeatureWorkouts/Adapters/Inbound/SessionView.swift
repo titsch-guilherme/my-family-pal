@@ -264,6 +264,8 @@ public struct SessionView: View {
                 // `.ex-name a`: o nome sublinhado abre o detalhe (RF-SAU-EXECUCAO-005 C08).
                 Button { onDetail(e.exercise.id) } label: {
                     MfpParagraph(e.exercise.name(Fmt.language), .serif, size: 24, style: .title, lineHeight: 1.15, underline: true)
+                        // The paragraph is a UIKit label: it would keep the tap from the button.
+                        .allowsHitTesting(false).contentShape(.rect)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(.isHeader)
