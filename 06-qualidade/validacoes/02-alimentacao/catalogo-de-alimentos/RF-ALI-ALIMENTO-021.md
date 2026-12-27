@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `6bfc0beff2ed4542` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `683d21d668c19c25` | E1 |
-| Tela | `alimentacao/Alimentos` | `1b4e5ba6466b9112` | E4 |
+| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E4 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -81,6 +81,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar as porções de um alimento que já existe | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento021Test.kt` | Local (JVM) | E3 | passou |
 | C05 Número de porções inválido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento021Test.kt` | Local (JVM) | E3 | passou |
 | C06 Só a parte da porção na lista de compras | and | N/A | N/A — a lista de compras é montada pelo serviço; o app só mostra o que ele devolve | — | — | — |
+| C01 Panela dividida em porções | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 Registrar uma porção no diário | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Uma porção quando nada é informado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 Mudar as porções de um alimento que já existe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C05 Número de porções inválido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C06 Só a parte da porção na lista de compras | ios | N/A | N/A — a lista de compras é montada pelo serviço; o app só mostra o que ele devolve | — | — | — |
 
 ## 2. Execuções
 
@@ -92,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-25 | `c3857a1f7` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no web): suíte do web-app do 02 e capturas do roteiro refeitas |
 | E3 | 2026-12-25 | `8e4fdb529` | Local (JVM) | passou | PR das porções do composto no Android: suíte unit-jvm do app (2908) e capturas do roteiro refeitas |
 | E4 | 2026-12-25 | `911109f01` | Local (Vitest) e dev | passou | PR do plural das medidas no web (DIV-2032): módulos `foods` (256) e `menu` (127) do web-app, capturas dos alimentos e do diário refeitas e jornada E2E web 02/25 contra dev, com o web do PR titsch-guilherme/my-family-pal#784 |
+| E5 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 
 ## 3. RNF verificados junto
 
@@ -106,6 +113,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-25 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 | V2 | 2026-12-26 | Tela `alimentacao/Alimentos` fa94ae5e→1b4e5ba6; Componente `ScannerFrame` novo | — | C01: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C02: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C03: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C04: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C05: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C06: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF | E4 |
+| V3 | 2026-12-26 | Tela `alimentacao/Alimentos` 1b4e5ba6→c1985651 | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C05: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C06: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E4 |
 
 ## 5. Critérios retirados
 

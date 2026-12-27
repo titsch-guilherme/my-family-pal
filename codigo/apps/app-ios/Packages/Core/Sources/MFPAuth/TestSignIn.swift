@@ -72,8 +72,8 @@ public struct HTTPPasswordAuthAPI: PasswordAuthAPI {
         request.setValue("AWSCognitoIdentityProviderService.InitiateAuth", forHTTPHeaderField: "X-Amz-Target")
         request.httpBody = try JSONSerialization.data(withJSONObject: ["AuthFlow": flow, "ClientId": clientId, "AuthParameters": parameters])
         let (data, response) = try await session.data(for: request)
-        guard let status = (response as? HTTPURLResponse)?.statusCode, (200..<300).contains(status) else { return nil }
-        return Self.parse(data)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        return try Self.answer(status, data)
     }
 
     /// Region of a Cognito prefix domain (`https://<prefix>.auth.<region>.amazoncognito.com`); `nil` for any other.
@@ -82,6 +82,15 @@ public struct HTTPPasswordAuthAPI: PasswordAuthAPI {
         let labels = host.split(separator: ".")
         guard labels.count == 5, labels[1] == "auth" else { return nil }
         return String(labels[2])
+    }
+
+    static func answer(_ status: Int, _ data: Data) throws -> TokenResponse? {
+        // A challenge comes with 200 and no tokens: a refusal, not a failure of the service.
+        if (200..<300).contains(status) { return parse(data) }
+        // This API says "too many requests" with 400, the status of a refusal.
+        let type = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["__type"] as? String
+        if type?.hasSuffix("TooManyRequestsException") == true { throw TokenEndpointUnavailable() }
+        return try TokenAnswer.read(status, nil)
     }
 
     /// `AuthenticationResult` of the answer; a challenge (no result) is a refusal.

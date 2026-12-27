@@ -16,9 +16,12 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
         /// "Em pausa" fora do app, sem aviso de fim do descanso (RF-SAU-EXECUCAO-011 C03).
         public var paused: Bool?
         public var restPausedLeft: Int?
+        /// The clock of a set done by time, in the place of the rest (RF-SAU-EXECUCAO-016 C11).
+        public var clock: SessionGlance.Clock?
 
         public init(exerciseName: String, setNumber: Int, setCount: Int, setTarget: String, restEndsAt: Date?, restTotalSeconds: Int?,
-                    paused: Bool? = nil, restPausedLeft: Int? = nil) {
+                    paused: Bool? = nil, restPausedLeft: Int? = nil, clock: SessionGlance.Clock? = nil) {
+            self.clock = clock
             self.exerciseName = exerciseName; self.setNumber = setNumber; self.setCount = setCount; self.setTarget = setTarget
             self.restEndsAt = restEndsAt; self.restTotalSeconds = restTotalSeconds
             self.paused = paused; self.restPausedLeft = restPausedLeft
@@ -28,10 +31,10 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
             let target: String
             if let reps = g.reps, let load = g.loadKg { target = T.healthSetWeightReps(Fmt.kg(load), "\(reps)") }
             else if let reps = g.reps { target = "\(reps)" }
-            else { target = "" }
+            else { target = g.durationSeconds.map(Fmt.setTime) ?? "" }
             self.init(exerciseName: g.exerciseName, setNumber: g.setNumber, setCount: g.setCount, setTarget: target,
                       restEndsAt: g.restEndsAt, restTotalSeconds: g.restTotalSeconds,
-                      paused: g.paused ? true : nil, restPausedLeft: g.restPausedLeft)
+                      paused: g.paused ? true : nil, restPausedLeft: g.restPausedLeft, clock: g.clock)
         }
     }
 
@@ -75,6 +78,28 @@ public struct SkipRestIntent: LiveActivityIntent {
     public init() {}
     public func perform() async throws -> some IntentResult {
         await MainActor.run { WorkoutLiveActivityBridge.session?.skipRest() }
+        return .result()
+    }
+}
+
+/// "Parar e registrar", "Concluir série" or "Trocar de lado" in the Live Activity.
+public struct NextOfSetClockIntent: LiveActivityIntent {
+    public static let title: LocalizedStringResource = "session.stopAndLog"
+    public static let isDiscoverable = false
+    public init() {}
+    public func perform() async throws -> some IntentResult {
+        await MainActor.run { WorkoutLiveActivityBridge.session?.nextOfClockOutside() }
+        return .result()
+    }
+}
+
+/// "Pausar" and "Retomar" of the clock of the set in the Live Activity.
+public struct ToggleSetClockIntent: LiveActivityIntent {
+    public static let title: LocalizedStringResource = "session.pause"
+    public static let isDiscoverable = false
+    public init() {}
+    public func perform() async throws -> some IntentResult {
+        await MainActor.run { WorkoutLiveActivityBridge.session?.toggleClock() }
         return .result()
     }
 }

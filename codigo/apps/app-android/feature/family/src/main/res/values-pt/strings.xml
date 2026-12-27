@@ -215,6 +215,12 @@
     <string name="preferences_units_training_load">Carga dos treinos</string>
     <string name="preferences_units_food">Alimentos</string>
     <string name="preferences_units_fixed_note">Energia fica sempre em kcal, e dobras cutâneas, em mm.</string>
+    <string name="preferences_rest_sound">Som do fim do descanso</string>
+    <string name="preferences_rest_sound_body">Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.</string>
+    <string name="preferences_rest_sound_classic">Clássico</string>
+    <string name="preferences_rest_sound_classic_detail">Três toques e um sinal longo no fim. É o padrão.</string>
+    <string name="preferences_rest_sound_low">Grave</string>
+    <string name="preferences_rest_sound_low_detail">Os mesmos toques, em tons mais baixos.</string>
     <string name="preferences_training">Padrões de treino</string>
     <string name="preferences_training_meta">%1$s × %2$s · %1$s × %3$s s por tempo · descanso %4$s</string>
     <string name="preferences_training_body">Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.</string>
@@ -381,7 +387,7 @@
     <string name="about_faq_account_questions_item1">Quem vê os meus dados?</string>
     <string name="about_faq_account_questions_item2">Como excluo a minha conta?</string>
     <string name="about_faq_account_answers_item1">Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.</string>
-    <string name="about_faq_account_answers_item2">No seu perfil, na tela Família, toque em Excluir conta e confirme com a sua senha ou entrando de novo com Google. A conta e os seus dados na família são excluídos.</string>
+    <string name="about_faq_account_answers_item2">No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos.</string>
     <string name="about_faq_more">Não encontrou o que procurava?</string>
     <string name="about_faq_ask_assistant">Pergunte ao assistente</string>
     <string name="about_faq_contact">Escreva para support@my-family-pal.com</string>

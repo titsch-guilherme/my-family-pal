@@ -11,16 +11,22 @@ tags:
 - tapOn: "Dia 2 · Puxar 1"
 - waitForAnimationToEnd
 - assertVisible: "Iniciar este treino"
+# No meio da tela: na borda, o botão para atrás da barra "Iniciar este treino", e o toque acerta a barra.
 - scrollUntilVisible:
     element: "Adicionar exercício"
     direction: DOWN
+    centerElement: true
 - tapOn: "Adicionar exercício"
 - extendedWaitUntil:
     visible: "Exercícios"
     timeout: 10000
 - tapOn: "Buscar exercício"
 - inputText: "remada"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
+# A lista se refaz depois da busca: sem esperar, o toque cai na linha que tomou o lugar do exercício.
+- extendedWaitUntil:
+    notVisible: "Escolher Pullover com halter"
+    timeout: 10000
 - tapOn: "Escolher Remada baixa no cabo"
 - tapOn: "Adicionar 1 ao Dia 2"
 - extendedWaitUntil:

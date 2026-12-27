@@ -276,7 +276,7 @@ struct FamilyMealCard: View {
     var body: some View {
         let s = MFmt.macroShares(meal.perServing)
         MfpMealCard(
-            time: MFmt.mealName(meal.meal), name: meal.recipeName, kcal: T.nutritionKcalPerServing(MFmt.kcal(meal.perServing.kcal)),
+            time: MFmt.mealName(meal.meal), name: meal.recipeName, kcal: MFmt.perServing(meal),
             macros: [MfpMacroBar.Macro(.protein, label: "\(T.nutritionProtein) \(s.protein)%", grams: Double(s.protein)),
                      MfpMacroBar.Macro(.carbs, label: "\(T.nutritionCarbs) \(s.carbs)%", grams: Double(s.carbs)),
                      MfpMacroBar.Macro(.fat, label: "\(T.nutritionFat) \(s.fat)%", grams: Double(s.fat))],

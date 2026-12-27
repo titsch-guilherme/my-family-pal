@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
@@ -308,6 +309,8 @@ class NavigationScreenshotTest(private val case: Case) {
             Case(listOf("RF-APP-DADOS-002"), "dados-atualizado") {
                 family()
                 onRoot().performTouchInput { swipeDown(startY = height * 0.35f, endY = height * 0.75f, durationMillis = 600) }
+                // The state is the list already updated: the capture waits for the refresh to end.
+                waitUntilDoesNotExist(hasContentDescription("Atualizando"), WAIT)
                 see("Marina")
             },
         )

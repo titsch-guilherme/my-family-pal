@@ -32,7 +32,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `d973f4eabe4f64a3` | E19 |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 |
-| Tela | `alimentacao/Alimentos` | `1b4e5ba6466b9112` | E20 |
+| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E20 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -81,6 +81,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E18 | passou |
+| C01 Marcar as refeições de um alimento da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C02 Marcar um alimento do catálogo base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliAlimento019MenuTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C04 Alimento sem refeição marcada | ios | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o iPhone só mostra o cardápio pronto | — | — | — |
+| C05 Alimento com restrição de um membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliAlimento019MenuTests.swift` | Local (swift test, macOS) | E21 | passou |
 
 ## 2. Execuções
 
@@ -108,6 +114,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-25 | `ac00bd08` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755, com a main do PR 754: o `QRY-GetWeeklyMenu` ganhou o aviso `targets-changed` na descrição; suíte do Android com 2.852 testes |
 | E19 | 2026-12-25 | `5981b695` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#755, sobre o contrato do PR 754 (aviso `targets-changed`): `servico-alimentacao` com 423 testes no command-side e 345 no query-side; web, foods 242 e menu 123 |
 | E20 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço, RF-ALI-ALIMENTO-021): os contratos do composto ganharam o campo opcional `servings`; command-side (430) e query-side (346) do `servico-alimentacao` |
+| E21 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 e `Menu` 101 de 101 do app-ios |
 
 ## 3. RNF verificados junto
 
@@ -146,6 +153,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V24 | 2026-12-25 | só ali: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` c549be9b→26b293bf; Tela `alimentacao/Alimentos` 93d74113→fa94ae5e | C01, C02, C03, C04, C05 | — | E20 |
 | V25 | 2026-12-25 | só and, web: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and, web; Tela `alimentacao/Alimentos` falta em and, web | — | C01: os contratos do composto ganharam só o campo opcional servings, que o web e o Android ainda não leem nem mandam, e o campo novo da tela é do RF-ALI-ALIMENTO-021; C02: os contratos do composto ganharam só o campo opcional servings, que o web e o Android ainda não leem nem mandam, e o campo novo da tela é do RF-ALI-ALIMENTO-021; C03: os contratos do composto ganharam só o campo opcional servings, que o web e o Android ainda não leem nem mandam, e o campo novo da tela é do RF-ALI-ALIMENTO-021; C04: os contratos do composto ganharam só o campo opcional servings, que o web e o Android ainda não leem nem mandam, e o campo novo da tela é do RF-ALI-ALIMENTO-021; C05: os contratos do composto ganharam só o campo opcional servings, que o web e o Android ainda não leem nem mandam, e o campo novo da tela é do RF-ALI-ALIMENTO-021 | E20 |
 | V26 | 2026-12-26 | Tela `alimentacao/Alimentos` fa94ae5e→1b4e5ba6; Componente `ScannerFrame` novo | — | C01: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C02: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C03: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C04: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C05: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF | E20 |
+| V27 | 2026-12-26 | Tela `alimentacao/Alimentos` 1b4e5ba6→c1985651 | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C05: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E20 |
 
 ## 5. Critérios retirados
 

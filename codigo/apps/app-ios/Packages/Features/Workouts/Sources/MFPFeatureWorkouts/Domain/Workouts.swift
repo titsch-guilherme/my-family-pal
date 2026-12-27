@@ -70,6 +70,13 @@ public enum WorkoutRules {
         return e
     }
 
+    /// The most common rest of a workout, for the day header ("descanso padrão 1:30"); in a tie, the one that comes first.
+    public static func usualRest(_ items: [WorkoutItem]) -> Int {
+        let counts = Dictionary(items.map { ($0.restSeconds, 1) }, uniquingKeysWith: +)
+        guard let most = counts.values.max() else { return defaultRestSeconds }
+        return items.first { counts[$0.restSeconds] == most }?.restSeconds ?? defaultRestSeconds
+    }
+
     /// Duração estimada (RN-SAU-TREINO-015): por série, 3 s por repetição (ou a duração) + descanso; + 60 s por
     /// exercício; num superset, o descanso somado entra uma vez por rodada. Arredondada para minutos.
     public static func estimatedMinutes(_ items: [WorkoutItem]) -> Int {
@@ -115,10 +122,10 @@ public enum WorkoutRules {
         WorkoutItem(id: id, exercise: exercise, sets: defaults.sets(of: exercise), restSeconds: defaults.restSeconds)
     }
 
-    /// Exercício adicionado durante a execução: sempre 3 séries e o descanso do app (RF-SAU-EXECUCAO-005 C03).
+    /// Exercício adicionado durante a execução: sempre 3 séries e o descanso do app (RF-SAU-EXECUCAO-005 C03);
+    /// com cronômetro, uma só, de 20 min (SAU-P-34).
     public static func newSessionItem(id: String, exercise: Exercise) -> WorkoutItem {
-        let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 60) : SetTarget(reps: 12)
-        return WorkoutItem(id: id, exercise: exercise, sets: Array(repeating: target, count: defaultNewSets))
+        WorkoutItem(id: id, exercise: exercise, sets: TrainingDefaults.app.sets(of: exercise))
     }
 
     /// "Adicionar N" da biblioteca: entram no fim do treino.
@@ -191,11 +198,16 @@ public enum WorkoutRules {
     }
 
     /// Trocar por equivalente (RN-SAU-TREINO-014): herda séries e alvos de repetição/duração; a carga fica só se o
-    /// equipamento é o mesmo.
+    /// equipamento é o mesmo. Entre repetição e tempo o alvo de antes não serve: fica o número de séries, com o alvo padrão
+    /// do novo (12 repetições ou 60 s, DIV-1584).
     public static func swap(_ item: WorkoutItem, to exercise: Exercise) -> WorkoutItem {
         var out = item
         let keepLoad = exercise.equipment == item.exercise.equipment && exercise.logType.hasLoad
         out.exercise = exercise
+        if exercise.logType.hasDuration != item.exercise.logType.hasDuration, let target = newSessionItem(id: item.id, exercise: exercise).sets.first {
+            out.sets = Array(repeating: target, count: item.sets.count)
+            return out
+        }
         out.sets = item.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: keepLoad ? $0.loadKg : nil) }
         return out
     }

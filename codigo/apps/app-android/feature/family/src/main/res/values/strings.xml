@@ -215,6 +215,12 @@
     <string name="preferences_units_training_load">Training load</string>
     <string name="preferences_units_food">Food</string>
     <string name="preferences_units_fixed_note">Energy is always in kcal, and skinfolds in mm.</string>
+    <string name="preferences_rest_sound">Rest end sound</string>
+    <string name="preferences_rest_sound_body">Plays in the last 3 seconds of a rest. To turn it off, use the workout session menu.</string>
+    <string name="preferences_rest_sound_classic">Classic</string>
+    <string name="preferences_rest_sound_classic_detail">Three beeps and a long tone at the end. This is the default.</string>
+    <string name="preferences_rest_sound_low">Low</string>
+    <string name="preferences_rest_sound_low_detail">The same beeps, in lower tones.</string>
     <string name="preferences_training">Workout defaults</string>
     <string name="preferences_training_meta">%1$s × %2$s · %1$s × %3$s s timed · %4$s rest</string>
     <string name="preferences_training_body">They apply to exercises added to your workouts from now on. Exercises already in your workouts don\'t change.</string>
@@ -381,7 +387,7 @@
     <string name="about_faq_account_questions_item1">Who can see my data?</string>
     <string name="about_faq_account_questions_item2">How do I delete my account?</string>
     <string name="about_faq_account_answers_item1">The adults in your family can see and edit each other\'s information. Dependents\' data stays with their guardians. No one outside your family sees your data.</string>
-    <string name="about_faq_account_answers_item2">On your profile, in the Family screen, tap Delete account and confirm with your password or by signing in with Google again. Your account and your data in the family are deleted.</string>
+    <string name="about_faq_account_answers_item2">On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted.</string>
     <string name="about_faq_more">Didn\'t find what you were looking for?</string>
     <string name="about_faq_ask_assistant">Ask the assistant</string>
     <string name="about_faq_contact">Email support@my-family-pal.com</string>

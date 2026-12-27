@@ -50,4 +50,26 @@ describe('RF-SAU-TREINO-005', () => {
       expect(screen.queryByRole('heading', { level: 1, name: 'Treinos' })).toBeNull();
     });
   }
+
+  for (const [where, path, menu] of [['no plano', '/workouts?workout=w-pull-1', true], ['no editor', '/workouts/w-pull-1/edit', false]] as const) {
+    it(`[RF-SAU-TREINO-005] C01 Exclusão ${where}: quando falha, avisa, e o treino continua (DIV-2180)`, async () => {
+      const fake = await renderWorkouts(path, { edit: (f) => void Object.assign(f.library, { deleteWorkout: () => Promise.reject(new Error('no answer')) }) });
+      if (menu) fireEvent.click(await button('Ações do treino'));
+      fireEvent.click(await button('Excluir treino'));
+      fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' }));
+      expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+      expect(fake.state.library.workouts.has('w-pull-1')).toBe(true);
+    });
+  }
+
+  it('[RF-SAU-TREINO-005] C01 Exclusão: o segundo toque não pede de novo (DIV-2180)', async () => {
+    let calls = 0;
+    await renderWorkouts('/workouts?workout=w-pull-1', { edit: (f) => void Object.assign(f.library, { deleteWorkout: () => new Promise(() => (calls += 1)) }) });
+    fireEvent.click(await button('Ações do treino'));
+    fireEvent.click(await button('Excluir treino'));
+    const confirm = within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' });
+    fireEvent.click(confirm);
+    fireEvent.click(confirm);
+    await waitFor(() => expect(calls).toBe(1));
+  });
 });

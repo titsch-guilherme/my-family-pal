@@ -9,6 +9,15 @@ enum Fmt {
     static var pt: Bool { T.portuguese }
     static var locale: Locale { Locale(identifier: pt ? "pt_BR" : "en_US") }
 
+    /// "Almoço e jantar": a group of "Usar ao gerar o cardápio".
+    static func menuGroupName(_ group: MenuMealGroup) -> String {
+        switch group {
+        case .breakfast: T.nutritionBreakfast
+        case .lunchAndDinner: T.recipesLunchAndDinner
+        case .snacks: T.recipesSnacks
+        }
+    }
+
     /// Up to `digits` decimals, no trailing zeros ("2,5", "28", "0,3").
     static func num(_ value: Double, _ digits: Int = 1) -> String {
         // Half goes up, as the web-app and the service; the default goes to the even neighbor (DIV-1166).
@@ -42,7 +51,7 @@ enum Fmt {
     static func restrictionName(_ id: String) -> String {
         NutritionNames.restrictions.first { $0.id == id }.map { pt ? $0.ptBR : $0.enUS } ?? id
     }
-    static func measureKindName(_ id: String) -> String { NutritionNames.measureKinds.nameOf(id, pt) }
+    static func measureKindName(_ id: String) -> String { MeasureText.kindName(id, pt: pt) ?? id }
     static func nutrientName(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.name(pt) ?? id }
     static func nutrientUnit(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.unit ?? "g" }
     static func nutrientParent(_ id: String) -> String? { NutritionNames.nutrients.first { $0.id == id }?.parent }

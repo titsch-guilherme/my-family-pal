@@ -30,7 +30,18 @@ import Testing
         #expect(m.content!.form.validate().input != nil)
     }
 
-    @Test("[RF-ALI-ALIMENTO-016] C03 Porção sem quantidade") func rfAliAlimento016C03() async throws {
+    @Test("[RF-ALI-ALIMENTO-016] C03 Porção personalizada sem nome") func rfAliAlimento016C03() async throws {
+        let w = FoodsWorld()
+        let m = await w.form()
+        perServing(m)
+        m.edit { $0.servingAmount = "30"; $0.kcal = "130"; $0.carbsG = "24"; $0.proteinG = "0,3"; $0.fatG = "3,6" }
+        #expect(await m.save() == nil)
+        let food = try #require(await w.state().family.first { $0.name == "Biscoito de polvilho" })
+        let measure = try #require(food.measures.first)
+        #expect(measure.name == nil && measure.kind == "serving" && measure.baseAmount == 30)
+    }
+
+    @Test("[RF-ALI-ALIMENTO-016] C02 Porção do rótulo sem quantidade é recusada") func servingWithoutAmount() async throws {
         let w = FoodsWorld()
         let m = await w.form()
         perServing(m)

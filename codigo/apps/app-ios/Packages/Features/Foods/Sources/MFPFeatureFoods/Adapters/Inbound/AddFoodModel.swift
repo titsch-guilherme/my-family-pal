@@ -198,6 +198,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     private let date: DiaryDay?
     private let meal: Meal?
     private let recipeId: String?
+    private var closed = false
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges, memberId: String? = nil, date: DiaryDay? = nil, meal: Meal? = nil, recipeId: String? = nil) {
         self.memberId = memberId; self.date = date; self.meal = meal; self.recipeId = recipeId
@@ -221,10 +222,18 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             }
             return
         }
+        guard !closed else { return }
         state = .loading
         do {
             let context = try await useCases.context()
-            let member = useCases.member(context, asked: memberId ?? changes.memberId)
+            let asked = memberId ?? changes.memberId
+            let member = try useCases.member(context, asked: asked)
+            // The diary under it still showed someone who left the family: it closes, and logs nothing to the user (DIV-2148).
+            if useCases.isGone(context, asked: asked) {
+                closed = true
+                changes.memberLeft(own: member)
+                return
+            }
             let day = date ?? changes.date ?? useCases.today()
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
@@ -345,9 +354,12 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     // MARK: Barcode reader
 
-    public func openScanner() { clearError(); update { $0.scan = .camera } }
-    public func typeCode() { clearError(); update { $0.scan = .typing(text: "", tried: false) } }
-    public func closeScanner() { clearError(); update { $0.scan = nil } }
+    /// Counts the steps of the reader opened and closed: an answer asked in an earlier one is late (DIV-2222).
+    private var step = 0
+
+    public func openScanner() { step += 1; clearError(); update { $0.scan = .camera } }
+    public func typeCode() { step += 1; clearError(); update { $0.scan = .typing(text: "", tried: false) } }
+    public func closeScanner() { step += 1; clearError(); update { $0.scan = nil } }
 
     public func setCode(_ text: String) {
         update { s in
@@ -370,17 +382,24 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     private func lookup(_ code: String, retries: Int = 0) async {
         guard let s = current else { return }
+        let asked = step
         var result: BarcodeLookup?
-        guard await run({ result = try await useCases.lookup(s.context, barcode: code) }), let r = result else { return }
-        if let foodId = r.foodId {
-            var food: FoodDetail?
-            guard await run({ food = try await useCases.food(s.context, foodId) }), let food else { return }
+        var food: FoodDetail?
+        // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again. The product is
+        // read in the same run, so the camera does not search the code again meanwhile.
+        guard await run({
+            let answer = try await useCases.lookup(s.context, barcode: code)
+            if let foodId = answer.foodId { food = try await useCases.food(s.context, foodId) }
+            result = answer
+        }, handled: { _ in step != asked }), step == asked, let r = result else { return }
+        if let food {
             detailFood = food
-            update { $0.scan = nil; $0.found = (foodId, code) }
+            update { $0.scan = nil; $0.found = (food.foodId, code) }
             opening = .per100(food)
         } else if retries > 0 {
             // The new food may take a moment to reach the query side (eventual consistency).
             if lookupRetryDelay > .zero { try? await Task.sleep(for: lookupRetryDelay) }
+            guard step == asked else { return }
             await lookup(code, retries: retries - 1)
         } else {
             update { $0.scan = .notFound(code: code, canCreate: r.canCreate) }

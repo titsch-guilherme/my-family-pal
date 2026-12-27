@@ -138,7 +138,7 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect(result.headers['cache-control']).toBe('no-store');
   });
 
-  it('[RF-IDF-SENHA-003] [RF-IDF-AUTH-010] C06 wrong password and unknown e-mail answer the same; the other refusals have stable codes, and none gives a session', async () => {
+  it('[RF-IDF-SENHA-003] wrong password and unknown e-mail answer the same; the other refusals have stable codes', async () => {
     const answer = async (email: string, password = 'cavalo bateria grampo') => {
       const result = await make()(event('password', { body: { email, password } }));
       return [result.statusCode, JSON.parse(result.body).error, result.cookies];
@@ -151,5 +151,14 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect((await make()(event('password', { body: { email: 'ana@example.com' } }))).statusCode).toBe(400);
     // Same CSRF rules as the other routes.
     expect((await make()(event('password', { body: { email: 'ana@example.com', password: 'x' }, headers: { 'x-mfp-auth': '' } }))).statusCode).toBe(403);
+  });
+
+  it('[RF-IDF-AUTH-010] C06 Senha atual errada na exclusão: the refusal gives no new session, so the old sign-in still cannot delete the account', async () => {
+    const answer = async (email: string, password: string) => {
+      const result = await make()(event('password', { body: { email, password } }));
+      return [result.statusCode, JSON.parse(result.body).error, result.cookies];
+    };
+    expect(await answer('ana@example.com', 'errada errada')).toEqual([401, 'incorrect-credentials', undefined]);
+    expect(await answer('bloqueada@example.com', 'cavalo bateria grampo')).toEqual([429, 'too-many-attempts', undefined]);
   });
 });

@@ -83,12 +83,24 @@ object AppModule {
     fun provideSessionDataCleanup(
         cache: com.myfamilypal.core.storage.LocalCache,
         health: com.myfamilypal.feature.goals.application.HealthUseCases,
+        workouts: com.myfamilypal.feature.workouts.application.session.SessionUseCases,
         versions: com.myfamilypal.core.networking.ReadYourWrites,
+        foods: com.myfamilypal.feature.foods.adapters.inbound.FoodsChanges,
+        recipes: com.myfamilypal.feature.recipes.adapters.inbound.RecipesChanges,
+        menu: com.myfamilypal.feature.menu.adapters.inbound.MenuChanges,
+        createdFood: com.myfamilypal.core.navigation.CreatedFood,
     ): com.myfamilypal.app.session.SessionDataCleanup =
         com.myfamilypal.app.session.SessionDataCleanup(cache) {
             // Items just created and not yet read belong to the account that leaves (RN-APP-DADOS-008, DEC-531).
             health.forgetSaved()
+            // Who was looking, their family and what was read of their workouts (DIV-2090).
+            workouts.signedOut()
             versions.clear()
+            // The recipe being written, and what the food screens were about to show (DIV-2212).
+            foods.signedOut()
+            recipes.signedOut()
+            menu.signedOut()
+            createdFood.signedOut()
             com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
             // The notification of a workout in progress names the workout and the exercise (RN-IDF-AUTH-015): without a
             // session to follow, its worker takes it away and ends.

@@ -433,7 +433,7 @@ class FamilyScreenContentTest {
 
     private fun signedOutInvite(on: Boolean) {
         val passwords = object : PasswordLogin { override val available = MutableStateFlow(on) }
-        show { InviteRoute(PEDRO_TOKEN, viewModel = InviteViewModel(World("u-pedro").useCases, FakeSessionProvider(session = null), testConfig, passwords)) }
+        show { InviteRoute(PEDRO_TOKEN, viewModel = InviteViewModel(World("u-pedro").useCases, FakeSessionProvider(session = null), testConfig, passwords = passwords)) }
         exists("Entrar com Google e aceitar")
     }
 

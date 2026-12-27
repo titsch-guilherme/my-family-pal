@@ -69,8 +69,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:07:58"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:12"
     },
     {
       "arquivo": "and-painel-andamento-compact-nativo.png",
@@ -92,8 +92,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:07:59"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:14"
     },
     {
       "arquivo": "and-painel-andamento-expanded-escuro-nativo.png",
@@ -115,8 +115,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:08:00"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:15"
     },
     {
       "arquivo": "and-painel-andamento-expanded-nativo.png",
@@ -138,8 +138,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:08:02"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:16"
     },
     {
       "arquivo": "and-painel-andamento-medium-escuro-nativo.png",
@@ -161,8 +161,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:08:03"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:18"
     },
     {
       "arquivo": "and-painel-andamento-medium-nativo.png",
@@ -184,8 +184,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:08:04"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:19"
     },
     {
       "arquivo": "and-painel-carregando-compact-escuro-nativo.png",
@@ -713,8 +713,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:08:06"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:20"
     },
     {
       "arquivo": "and-painel-treino-em-andamento-compact-nativo.png",
@@ -736,8 +736,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "98efbd35f7",
-      "comparado_em": "2026-12-26T15:08:07"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:22"
     },
     {
       "arquivo": "and-painel-vazio-compact-escuro-nativo.png",
@@ -759,8 +759,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7ef7356644",
-      "comparado_em": "2026-12-26T09:32:09"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:23"
     },
     {
       "arquivo": "and-painel-vazio-compact-nativo.png",
@@ -782,8 +782,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7ef7356644",
-      "comparado_em": "2026-12-26T09:32:10"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:24"
     },
     {
       "arquivo": "and-painel-vazio-expanded-escuro-nativo.png",
@@ -805,8 +805,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7ef7356644",
-      "comparado_em": "2026-12-26T09:32:12"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:26"
     },
     {
       "arquivo": "and-painel-vazio-expanded-nativo.png",
@@ -828,8 +828,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7ef7356644",
-      "comparado_em": "2026-12-26T09:32:13"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:27"
     },
     {
       "arquivo": "and-painel-vazio-medium-escuro-nativo.png",
@@ -851,8 +851,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7ef7356644",
-      "comparado_em": "2026-12-26T09:32:14"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:28"
     },
     {
       "arquivo": "and-painel-vazio-medium-nativo.png",
@@ -874,8 +874,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7ef7356644",
-      "comparado_em": "2026-12-26T09:32:16"
+      "sha": "6cca7423d3",
+      "comparado_em": "2026-12-26T17:25:30"
     },
     {
       "arquivo": "and-personalizar-atalhos-compact-nativo.png",

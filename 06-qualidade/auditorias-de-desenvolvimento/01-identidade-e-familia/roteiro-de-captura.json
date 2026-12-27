@@ -1077,7 +1077,7 @@
       "descricao": "Senha atual pedida depois da confirmação reforçada",
       "plataformas": [
         "web",
-     "and"
+        "and"
       ],
       "web": {
         "rota": "family/members/m-marina1?session=with-password",
@@ -1152,7 +1152,7 @@
       "descricao": "Senha atual errada: a conta não é excluída",
       "plataformas": [
         "web",
-     "and"
+        "and"
       ],
       "web": {
         "rota": "family/members/m-marina1?session=with-password",
@@ -1239,7 +1239,7 @@
       "descricao": "Muitas tentativas com a senha errada",
       "plataformas": [
         "web",
-     "and"
+        "and"
       ],
       "web": {
         "rota": "family/members/m-marina1?session=with-password",
@@ -1326,7 +1326,7 @@
       "descricao": "Senha certa: excluindo, com o botão ocupado",
       "plataformas": [
         "web",
-     "and"
+        "and"
       ],
       "web": {
         "rota": "family/members/m-marina1?session=with-password",
@@ -1418,7 +1418,7 @@
       "descricao": "Conta com senha e Google: escolhe um dos dois",
       "plataformas": [
         "web",
-     "and"
+        "and"
       ],
       "web": {
         "rota": "family/members/m-marina1?session=with-both",
@@ -1493,7 +1493,7 @@
       "descricao": "Conta só com Google: entrar de novo",
       "plataformas": [
         "web",
-     "and"
+        "and"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -1565,7 +1565,7 @@
       "descricao": "De volta do Google com outra conta: nada foi excluído",
       "plataformas": [
         "web",
-     "and"
+        "and"
       ],
       "web": {
         "rota": "family/members/m-marina1",
@@ -5073,7 +5073,9 @@
       "criterios": [],
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "account/terms?terms=old",
@@ -5094,7 +5096,9 @@
       "criterios": [],
       "descricao": "Não aceitou: a conta não é criada",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "account/terms",

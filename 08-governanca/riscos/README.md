@@ -3,7 +3,7 @@ id: GOV-RISCOS
 status: rascunho
 deriva_de: [00-visao, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 08-governanca/backlog/perguntas-em-aberto.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, 06-qualidade]
-atualizado: 2026-12-07
+atualizado: 2026-12-27
 ---
 
 # Registro de riscos
@@ -42,7 +42,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | RISCO-024 | Toolchain Swift local (6.2) diferente do declarado (6.4.3) | Média | Baixa | Baixa |
 | RISCO-025 | Versões publicadas no mesmo dia e exceção da idade mínima de pacotes do pnpm | Média | Média | Média |
 | RISCO-026 | Três cópias do check de arquitetura dos frontends web | Alta | Baixa | Baixa |
-| RISCO-027 | Região `us-east-1`: transferência internacional (LGPD) e COPPA; validação jurídica adiada | Média | Alta | Alta |
+| RISCO-027 | Região `us-east-1`: transferência internacional (LGPD) e COPPA; aceito sem validação jurídica (`DEC-2356`) | Média | Alta | Alta |
 | RISCO-028 | Testes de dispositivo fora da CI: regressão em apps mobile | Média | Média | Média |
 | RISCO-029 | Login por senha: resposta diferente com o toggle desligado revela conta de senha (risco aceito em 2026-12-14, DEC-354) | Baixa | Baixa | Baixa |
 
@@ -65,10 +65,10 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 |---|---|
 | Descrição | Peso, medidas, objetivos e (no futuro) medicação são dados sensíveis (LGPD art. 5 e 11); dependentes exigem consentimento específico do responsável (art. 14). Falhas de consentimento, retenção, exclusão ou acesso (inclusive do backoffice) geram risco regulatório e de confiança. As interpretações atuais não foram validadas juridicamente. |
 | Probabilidade / Impacto | Média / Alta |
-| Mitigação | Validação jurídica antes da Fase 0 (**adiada pelo responsável em 2026-12-07, PQ-050**: retomar antes do lançamento; ver RISCO-027); termos de uso, política de privacidade e aviso ao adicionar dependente (PQ-051); consentimento versionado e revogável (`RNF-PRIV-002/003`); minimização; retenção por categoria com TTL; exclusão ponta a ponta testada; dados de saúde fora de telemetria e treino de terceiros (`RNF-PRIV-008`); designar DPO; plano de incidentes (`RNF-PRIV-010`). |
+| Mitigação | Risco aceito sem validação jurídica, por decisão do responsável em 2026-12-27 (`DEC-2356`); termos de uso, política de privacidade e aviso ao adicionar dependente (PQ-051); consentimento versionado e revogável (`RNF-PRIV-002/003`); minimização; retenção por categoria com TTL; exclusão ponta a ponta testada; dados de saúde fora de telemetria e treino de terceiros (`RNF-PRIV-008`); designar DPO; plano de incidentes (`RNF-PRIV-010`). |
 | Dono | a definir |
 | Origem | `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md`; `03-arquitetura/01-sistema/04-dados/README.md` |
-| Perguntas | Validação jurídica, consentimento, retenção, dados de saúde entre adultos |
+| Perguntas | Consentimento, retenção, dados de saúde entre adultos |
 
 ### RISCO-003 — Inferência de LLM e dados fora do Brasil
 
@@ -338,12 +338,12 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 
 | | |
 |---|---|
-| Descrição | Com a região primária `us-east-1` e o mercado primário nos EUA (PQ-001, PQ-067), (a) dados de usuários brasileiros são tratados fora do Brasil (transferência internacional, LGPD art. 33) e (b) dependentes nos EUA entram no escopo da **COPPA** e de leis estaduais (consentimento verificável do responsável, minimização, retenção). A validação jurídica foi **adiada** (PQ-050). |
+| Descrição | Com a região primária `us-east-1` e o mercado primário nos EUA (PQ-001, PQ-067), (a) dados de usuários brasileiros são tratados fora do Brasil (transferência internacional, LGPD art. 33) e (b) dependentes nos EUA entram no escopo da **COPPA** e de leis estaduais (consentimento verificável do responsável, minimização, retenção). Risco aceito sem validação jurídica, por decisão do responsável em 2026-12-27 (`DEC-2356`). |
 | Probabilidade / Impacto | Média / Alta |
-| Mitigação | Retomar PQ-050 antes do lançamento (LGPD e COPPA); termos de uso, política de privacidade e aviso ao adicionar dependente (PQ-051); consentimento do responsável versionado (`RNF-PRIV-002`); coleta mínima de dados de dependentes; exclusão de conta ponta a ponta (PQ-030); lançar primeiro só nos EUA se a validação não estiver pronta. |
+| Mitigação | Termos de uso, política de privacidade e aviso ao adicionar dependente (PQ-051); consentimento do responsável versionado (`RNF-PRIV-002`); coleta mínima de dados de dependentes; exclusão de conta ponta a ponta (PQ-030). |
 | Dono | a definir |
 | Origem | Revisão do responsável de 2026-12-07 (PQ-001, PQ-050, PQ-053, PQ-067); ADR-0002 |
-| Perguntas | PQ-050 (adiada), PQ-053 |
+| Perguntas | PQ-053 |
 
 ### RISCO-028 — Testes de dispositivo fora da CI
 

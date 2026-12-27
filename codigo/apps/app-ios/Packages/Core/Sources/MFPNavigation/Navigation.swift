@@ -35,6 +35,9 @@ public enum Route: Hashable, Sendable {
     case diaryLogRecipe(recipeId: String)
     /// Alimentos → Cadastrar alimento ("Cadastrar alimento" while choosing an ingredient, RF-ALI-RECEITA-003 C05).
     case foodCreate
+    /// Alimentos → Ler código de barras ("Código de barras" while choosing an ingredient, RF-ALI-RECEITA-013): the food found
+    /// or registered goes back to the recipe.
+    case ingredientBarcode
     /// Receitas → Nova receita ("Nova receita" of the menu without recipes, RF-ALI-CARDAPIO-002 C03).
     case recipeCreate
     /// Receitas on a meal group (`breakfast`, `lunchAndDinner`, `snacks`), the web's `?meal=` ("Adicionar" of the menu
@@ -43,6 +46,8 @@ public enum Route: Hashable, Sendable {
     /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
     case memberTargets(memberId: String)
     case workouts
+    /// Summary of a workout already saved, "Abrir resumo" of the assistant (RF-SAU-EXECUCAO-017).
+    case savedWorkoutSummary(sessionId: String)
     case goals
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).
     case measurements
@@ -87,8 +92,12 @@ public protocol Navigator: Sendable {
     @MainActor func go(to route: Route)
     /// A rota existe nesta variante do app? Telas escondem atalhos para destinos que a variante não mostra (ADR-0051).
     @MainActor func allows(_ route: Route) -> Bool
+    /// The person now belongs to another family, on the same account: nothing on screen may stay from the previous one.
+    /// Returns when what the device kept of that family is erased.
+    @MainActor func familyChanged() async
 }
 
 extension Navigator {
     @MainActor public func allows(_ route: Route) -> Bool { true }
+    @MainActor public func familyChanged() async {}
 }
