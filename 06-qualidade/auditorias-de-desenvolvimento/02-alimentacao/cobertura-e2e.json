@@ -1794,7 +1794,8 @@
       "cenario": "C03",
       "titulo": "Porção personalizada sem nome",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
@@ -2207,7 +2208,8 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2230,7 +2232,8 @@
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2253,7 +2256,8 @@
       "cenario": "C04",
       "titulo": "Desistir do código",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2913,7 +2917,8 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
@@ -2936,7 +2941,8 @@
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
@@ -2959,7 +2965,8 @@
       "cenario": "C05",
       "titulo": "Desistir do código",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
