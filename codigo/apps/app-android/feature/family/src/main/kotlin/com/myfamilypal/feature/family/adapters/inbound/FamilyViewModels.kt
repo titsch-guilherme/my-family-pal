@@ -664,7 +664,9 @@ class MemberViewModel @Inject constructor(
     /** The right password deletes the account at once, without repeating the steps (RF-IDF-AUTH-010 C05). */
     fun deleteWithPassword(password: String) {
         val prompt = _passwordPrompt.value ?: return
-        if (prompt.busy || !requireOnline()) return
+        if (prompt.busy) return
+        // The notice comes up on the profile, which the dialog covers.
+        if (!requireOnline()) return dismissPassword()
         _passwordPrompt.value = prompt.copy(problem = null, busy = true)
         viewModelScope.launch {
             when (val answer = reauthentication.confirm(password)) {

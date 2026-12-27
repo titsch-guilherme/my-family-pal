@@ -723,6 +723,25 @@ class FamilyAndMembersTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-010) C05 sem conexão a janela da senha fecha, e o aviso aparece no perfil`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        w.state.recentSignIn = false
+        val session = FakeSessionProvider(Session("u-marina", null, null, email = "marina@example.test", hasPassword = true))
+        val vm = MemberViewModel(w.useCases, session, w.data, Reauthentication(session, passwords(w, PasswordConfirmation.Confirmed)))
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        vm.deleteAccount()
+        advanceUntilIdle()
+        assertNotNull(vm.passwordPrompt.value)
+        w.connectivity.set(false)
+        advanceUntilIdle()
+        vm.deleteWithPassword("a-senha")
+        advanceUntilIdle()
+        assertNull(vm.passwordPrompt.value)
+        assertEquals(0, session.signOuts)
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-010) C08 a recusa não se confunde com falta de conexão (DIV-2194)`() = runTest(main.dispatcher) {
         assertEquals(ReauthenticationRefused, deletingWithPassword(PasswordConfirmation.Refused).second.actionError.value)
         assertIs<MfpError.Network>(deletingWithPassword(PasswordConfirmation.Failed).second.actionError.value)
