@@ -49,7 +49,7 @@ import kotlin.math.abs
 
 @Composable
 fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId) { viewModel.load(memberId) }
+    LaunchedEffect(memberId) { viewModel.load(memberId, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val form by viewModel.form.collectAsStateWithLifecycle()
     val result by viewModel.result.collectAsStateWithLifecycle()
