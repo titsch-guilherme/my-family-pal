@@ -528,6 +528,8 @@ public final class TrainingModel {
             change(&w)
             try await useCases.updateWorkout(w, member: asked.member, viewer: asked.viewer)
             remember(w)
+            // Shown even when the read after it fails: the next change starts from here and would undo this one.
+            if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(w)) }
         }
     }
 
@@ -575,8 +577,10 @@ public final class TrainingModel {
         sheet = nil
         guard let items = selectedDay?.workout?.items, let i = items.firstIndex(where: { $0.id == itemId }) else { return }
         let other = i + 1 < items.count ? items[i + 1].id : (i > 0 ? items[i - 1].id : nil)
-        guard let other, let grouped = WorkoutRules.makeSuperset(items, itemId, with: other, groupId: useCases.ids.uuid()) else { return }
-        _ = await update { $0.items = grouped }
+        let group = useCases.ids.uuid()
+        guard let other, WorkoutRules.makeSuperset(items, itemId, with: other, groupId: group) != nil else { return }
+        // Over what the change before it left: the items on the screen may still have an exercise that is on its way out.
+        _ = await update { $0.items = WorkoutRules.makeSuperset($0.items, itemId, with: other, groupId: group) ?? $0.items }
     }
 
     public func ungroup(_ supersetId: String) async {
@@ -635,7 +639,8 @@ public final class TrainingModel {
     public func rename(workoutId: String, to name: String) async -> Bool {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard workout(workoutId) != nil, !trimmed.isEmpty else { return false }
-        return await update(workoutId) { $0.name = trimmed }
+        // A second tap would close the screen that comes after this one, too.
+        return await once("rename \(workoutId)") { await update(workoutId) { $0.name = trimmed } }
     }
 
     /// "Excluir treino" confirmado: sai do plano; as sessões registradas ficam (RF-SAU-TREINO-005).
