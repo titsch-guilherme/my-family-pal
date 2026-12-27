@@ -15,3 +15,4 @@ resumo: "Cardápio passo a passo, ajuste por barra com o impacto no dia e ingred
 - `revisao_requisitos.py`: tela rejeitada e refeita que continua em `3-aprovado/` sumia da rodada como já aprovada; agora pede decisão de novo (nos outros módulos nada muda).
 - O ADR-0092 já previa a quantidade por ingrediente no registro e não mudou.
 - **r34, 2026-12-27 13:45 UTC:** Guilherme aprovou os 24 itens ("Aprovar a r34 inteira"). Registrado e propagado (DEC-2360): RFs em `aprovado`, `Slider` em `3-aprovado`, ADR-0092 aprovado, perguntas decididas (DIV-2360, só o registro na linha), pacote do 02 com as três telas, matriz de E2E e specs dos RFs novos e do `RF-ALI-CARDAPIO-014`.
+- **Exceção (DEC-2361), 2026-12-27 14:02 UTC:** Guilherme aceitou o PR 934 com o registro do `RF-ALI-CARDAPIO-014` a revalidar até o código mudar.
