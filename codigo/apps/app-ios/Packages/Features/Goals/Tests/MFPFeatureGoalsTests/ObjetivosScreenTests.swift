@@ -100,6 +100,7 @@ private let g = FakeGoalsGateway.self
         try screenType(view, T.goalsTarget, "80")
         try screenButton(view, T.commonSave).tap()
         await until { m.session.flash == .goalUpdated }
+        #expect(flashText(.goalUpdated) == "Objetivo atualizado.")
         let after = try await w.goal(g.weightGoal)
         #expect(after.targetValue == 80 && after.percentComplete == 77 && after.entryCount == goal.entryCount)
     }

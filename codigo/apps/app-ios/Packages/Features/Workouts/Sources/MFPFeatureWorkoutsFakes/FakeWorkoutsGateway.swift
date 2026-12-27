@@ -101,6 +101,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         histories[memberId, default: [:]][exerciseId] = entries
     }
     public func workout(_ id: String) -> Workout? { workoutsById[id] }
+    /// Someone else edits the workout at this time.
+    public func edit(_ id: String, name: String, at time: Date) {
+        workoutsById[id]?.name = name
+        workoutsById[id]?.updatedAt = time
+    }
     public func planOf(_ memberId: String) -> WorkoutPlan? { plans[memberId] }
     /// Tira o plano e os treinos do membro (o estado "sem treinos" com o resto da família semeado).
     public func clear(memberId: String) {
@@ -497,19 +502,22 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             histories[s.memberId, default: [:]][ex.exercise.id, default: []].append(entry)
         }
         var created: String?
+        var updated: Bool?
         if let id = s.workoutId, var w = workoutsById[id] {
             w.lastSessionAt = end
-            w = SessionRules.updatedWorkout(w, from: s, applyChanges: options.updateWorkout, useLoads: options.useTodayLoads)
+            let asked = options.updateWorkout || options.useTodayLoads, edited = w.updatedAt.map { $0 > s.startedAt } == true
+            if asked { updated = !edited }
+            if !edited { w = SessionRules.updatedWorkout(w, from: s, applyChanges: options.updateWorkout, useLoads: options.useTodayLoads) }
             workoutsById[id] = w
         } else if let name = options.newWorkoutName {
             let w = SessionRules.newWorkout(from: s, id: newId("w"), name: name)
             workoutsById[w.id] = w; workoutOrder.append(w.id); created = w.id
         }
-        guard let p = plans[s.memberId] else { return SessionFinish(createdWorkoutId: created) }
+        guard let p = plans[s.memberId] else { return SessionFinish(createdWorkoutId: created, workoutUpdated: updated) }
         let advanced = PlanRules.advance(p, doneWorkoutId: s.workoutId)
         plans[s.memberId] = advanced
         let next = PlanRules.next(advanced.cycle, lastDone: advanced.lastDonePosition).flatMap { advanced.cycle[$0.position].workoutId }
-        return SessionFinish(nextWorkoutId: next, createdWorkoutId: created)
+        return SessionFinish(nextWorkoutId: next, createdWorkoutId: created, workoutUpdated: updated)
     }
 
     public func discardSession(id: String) async throws { try check(); discarded.append(id) }

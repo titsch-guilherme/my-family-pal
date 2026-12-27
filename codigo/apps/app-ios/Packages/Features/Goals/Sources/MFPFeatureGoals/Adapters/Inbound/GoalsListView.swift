@@ -6,12 +6,12 @@ import SwiftUI
 func flashText(_ e: GoalsFlashEvent) -> String {
     switch e {
     case .goalCreated(let t): T.goalsCreated(t)
-    case .goalUpdated: T.commonSave
+    case .goalUpdated: T.goalsUpdated
     case .goalCompleted(let t), .goalArchived(let t), .goalReactivated(let t), .goalDeleted(let t): t
     case .entryRecorded(let measure, let unit, let remaining):
         remaining.map { T.progressRecorded(GFmt.plain($0, unit, measure)) } ?? T.progressRecordedNoGoal
     case .entryUpdated: T.progressRecordedNoGoal
-    case .entryDeleted: T.progressRecordedNoGoal
+    case .entryDeleted: T.progressEntryDeleted
     case .failed: T.commonNetwork
     }
 }

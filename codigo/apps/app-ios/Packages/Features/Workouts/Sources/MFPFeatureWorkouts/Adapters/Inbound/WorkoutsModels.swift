@@ -23,6 +23,8 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case copied(member: String)
     /// "Treino salvo. Próximo: Dia 3, Pernas 1."
     case saved(nextDay: Int?, nextName: String?)
+    /// "Treino salvo. O treino mudou depois que esta sessão começou. Nada foi atualizado."
+    case savedWorkoutChanged
     /// Série removida na execução, com "Desfazer".
     case setRemoved
     /// "Pernas 1 registrado hoje. O próximo é o Dia 5."; no `nextDay` outside a plan by structure.
@@ -2174,7 +2176,9 @@ public final class SummaryModel {
     public func load() async {
         members = (try? await useCases.gateway.members()) ?? []
         viewerId = try? await useCases.gateway.viewer().memberId
-        if let m = flow.session?.memberId, let next = try? await useCases.overview(memberId: m).next { discardDay = next.position + 1 }
+        guard let s = flow.session, let overview = try? await useCases.overview(memberId: s.memberId) else { return }
+        if let next = overview.next { discardDay = next.position + 1 }
+        if let edited = overview.workouts.first(where: { $0.id == s.workoutId })?.updatedAt { workoutChanged = edited > s.startedAt }
     }
 
     public var summary: SessionSummary? {
@@ -2206,9 +2210,13 @@ public final class SummaryModel {
         announce(T.sessionSetTimeUpNotification(t.set + 1, s.exercises[t.exercise].exercise.name(flow.language)))
     }
 
+    /// Someone edited the workout after the session started: taking today's changes to it would undo that edit, so nothing is
+    /// offered (RN-SAU-EXECUCAO-006). Unknown until it is read; the service refuses what comes late.
+    public private(set) var workoutChanged = false
+
     /// Mostra "Atualizar o treino com essas mudanças" só quando a estrutura mudou.
     public var structureChanged: Bool {
-        guard let s = flow.session else { return false }
+        guard let s = flow.session, !workoutChanged else { return false }
         return SessionRules.structureChanged(s, original: flow.sessionWorkout)
     }
 
@@ -2311,7 +2319,9 @@ public final class SummaryModel {
         edit = nil
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
-        let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
+        // Marked before the edit was known: the session is saved without it, and the person is told.
+        let late = workoutChanged && !s.isFree && (updateWorkout || useTodayLoads)
+        let options = late ? SaveOptions() : SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
                                   newWorkoutName: s.isFree && updateWorkout ? Self.workoutName(newWorkoutName, fallback: s.workoutName) : nil)
         do {
             let closing = s
@@ -2324,12 +2334,14 @@ public final class SummaryModel {
                 flow.session = s
                 return false
             }
-            if options.updateWorkout || options.useTodayLoads { flow.taken = (closing, options, flow.sessionWorkout) }
+            let changed = late || result == .savedWorkoutChanged
+            if !changed, options.updateWorkout || options.useTodayLoads { flow.taken = (closing, options, flow.sessionWorkout) }
             if options.newWorkoutName != nil { flow.changedByService = useCases.now }
             // Salvo: a tela fecha já; o próximo treino do aviso vem depois, se a rede deixar.
             flow.session = nil
             flow.sessionWorkout = nil
             flow.reset()
+            if changed { flow.flash = .savedWorkoutChanged; return true }
             let overview = try? await useCases.overview(memberId: s.memberId)
             flow.flash = .saved(nextDay: overview?.next.map { $0.position + 1 }, nextName: overview?.next?.workout?.name)
             return true

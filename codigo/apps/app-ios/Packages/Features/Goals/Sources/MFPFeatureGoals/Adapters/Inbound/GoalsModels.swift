@@ -473,10 +473,12 @@ public final class ProgressModel: GoalsActionModel {
         return measure.map { d.history(of: $0) } ?? []
     }
 
-    public var listed: [ProgressEntry] { goal == nil ? Array(history.prefix(ProgressRules.recentInList + 1)) : ProgressRules.listed(history) }
+    public var listed: [ProgressEntry] { goal == nil ? Array(history.prefix(ProgressRules.recentInList + 1)) : ProgressRules.listed(history, start: initialEntry) }
     public var chartPoints: [ProgressEntry] { data.map { ProgressRules.chartPoints(history, period: period, today: $0.today) } ?? [] }
     public var current: ProgressEntry? { ProgressRules.current(history) }
-    public var initialEntry: ProgressEntry? { history.first { $0.isGoalInitial } }
+    public var initialEntry: ProgressEntry? { goal.map { ProgressRules.start(of: $0, in: history) } ?? history.first { $0.isGoalInitial } }
+    /// The start of the goal on screen; without a goal, the start of any. The start of another goal is an entry like the others.
+    public func isStart(_ e: ProgressEntry) -> Bool { goal == nil ? e.isGoalInitial : e.entryId == initialEntry?.entryId }
     /// Medida com registro e sem objetivo ativo: sugere criar (RF-SAU-PROGRESSO-005 C01).
     public var suggestsGoal: Bool { goal == nil && !history.isEmpty && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
 
