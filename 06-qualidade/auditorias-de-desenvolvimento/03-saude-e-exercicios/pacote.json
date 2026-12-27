@@ -5,9 +5,9 @@
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
     "TELA:BibliotecaExercicios": "58de67c3d1be6f39",
-    "TELA:ExecucaoTreino": "7b01c7a73dd195f0",
-    "TELA:Objetivos": "e4afdde17756968e",
-    "TELA:Progresso": "35fa431d143251b0",
+    "TELA:ExecucaoTreino": "4f45a62daa6212c3",
+    "TELA:Objetivos": "82fec64309777655",
+    "TELA:Progresso": "82a67e8f87a35795",
     "TELA:ResumoTreino": "d51c2d68b8474ca1",
     "TELA:TreinosPlano": "17e3ff6063a73260",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
@@ -9819,6 +9819,33 @@
       "sha": "39d853a9f3",
       "de": "c85208ee031e4e5e",
       "para": "b063c20dded242fd"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "mecanica",
+      "ref": "DIV-2107",
+      "em": "2026-12-27T21:20:29",
+      "sha": "ea6420fe3b",
+      "de": "7b01c7a73dd195f0",
+      "para": "4f45a62daa6212c3"
+    },
+    {
+      "item": "TELA:Objetivos",
+      "classe": "decisao",
+      "ref": "DEC-2295",
+      "em": "2026-12-27T21:20:32",
+      "sha": "ea6420fe3b",
+      "de": "e4afdde17756968e",
+      "para": "82fec64309777655"
+    },
+    {
+      "item": "TELA:Progresso",
+      "classe": "decisao",
+      "ref": "DEC-2295",
+      "em": "2026-12-27T21:20:34",
+      "sha": "ea6420fe3b",
+      "de": "35fa431d143251b0",
+      "para": "82a67e8f87a35795"
     }
   ]
 }
