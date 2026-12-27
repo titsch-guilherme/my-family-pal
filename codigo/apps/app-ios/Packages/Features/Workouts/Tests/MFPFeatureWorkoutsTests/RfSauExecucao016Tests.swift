@@ -301,6 +301,20 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
         #expect(n.sheet == nil && n.session?.exercises.allSatisfy { $0.supersetId == nil } == true)
     }
 
+    @Test("[RF-SAU-EXERCICIO-005] o histórico aberto pelo menu é o do exercício em que ele abriu (DIV-2308)")
+    func historyStaysOnItsExercise() async throws {
+        let (w, m) = try await supersetRunning()
+        m.sheet = .menu
+        pass(w, m, 36)
+        m.sheet = .history
+        #expect(m.session?.current?.exercise.id == "side-bridge")
+        #expect(m.sheetExercise?.exercise.id == "plank")
+        // The next sheet opens on the exercise of the screen again.
+        m.sheet = nil
+        m.sheet = .menu
+        #expect(m.sheetExercise?.exercise.id == "side-bridge")
+    }
+
     @Test("[RF-SAU-EXECUCAO-002] C07 a contagem da última série do treino não perde a correção que está aberta")
     func correctionIsKeptWhenTheClockEndsTheWorkout() async throws {
         let (w, m, _) = try await screen(plank)

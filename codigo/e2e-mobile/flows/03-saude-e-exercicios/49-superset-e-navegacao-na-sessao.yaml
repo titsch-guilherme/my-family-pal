@@ -193,6 +193,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Encolhimento com halteres.*"
     timeout: 20000
+# O teclado cobre a lista desta folha, e o toque no resultado cairia na sugestão de palavra.
+- runFlow: ../../subflows/fechar-teclado.yaml
 - waitForAnimationToEnd
 - tapOn: "Encolhimento com halteres.*"
 - extendedWaitUntil:

@@ -18,10 +18,8 @@ name: "criar um treino livre de um exercício, com nome"
 # No iPhone a caixa junta o rótulo com a explicação.
 - tapOn: "Treino livre(, .*)?"
 - waitForAnimationToEnd
-- runFlow:
-    file: tocar-acao-da-folha.yaml
-    env:
-      ALVO: "Escolher exercícios"
+- runFlow: esperar-teclado.yaml
+- tapOn: "Escolher exercícios"
 - runFlow:
     file: escolher-exercicio.yaml
     env:

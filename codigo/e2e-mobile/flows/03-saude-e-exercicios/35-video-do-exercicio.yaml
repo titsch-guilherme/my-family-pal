@@ -76,10 +76,8 @@ onFlowComplete:
     env:
       CAMPO: "Link do YouTube"
       TEXTO: "https://youtu.be/abc123XYZ_0"
-- runFlow:
-    file: ../../subflows/tocar-acao-da-folha.yaml
-    env:
-      ALVO: "Salvar"
+- runFlow: ../../subflows/esperar-teclado.yaml
+- tapOn: "Salvar"
 - extendedWaitUntil:
     notVisible: "Vídeo de execução"
     timeout: 20000
@@ -105,10 +103,8 @@ onFlowComplete:
     env:
       CAMPO: "Link do YouTube"
       TEXTO: "https://youtu.be/xyz987ABC_1"
-- runFlow:
-    file: ../../subflows/tocar-acao-da-folha.yaml
-    env:
-      ALVO: "Salvar"
+- runFlow: ../../subflows/esperar-teclado.yaml
+- tapOn: "Salvar"
 - extendedWaitUntil:
     notVisible: "Vídeo de execução"
     timeout: 20000

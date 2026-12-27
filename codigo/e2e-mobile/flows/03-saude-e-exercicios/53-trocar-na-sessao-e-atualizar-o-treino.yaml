@@ -50,6 +50,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pullover com halter(, .*)?"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - waitForAnimationToEnd
 - tapOn: "Pullover com halter(, .*)?"
 - extendedWaitUntil:

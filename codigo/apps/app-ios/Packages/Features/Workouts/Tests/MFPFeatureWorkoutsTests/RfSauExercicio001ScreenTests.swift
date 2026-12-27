@@ -361,6 +361,24 @@ import ViewInspector
         #expect(names.contains("Pular no trampolim"), "\(names)")
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C04 Atalho na busca: criado o exercício, a busca volta vazia e ele fica marcado (DIV-2330)")
+    func searchIsClearedAfterCreating() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.query = "Pular no trampolim"
+        await model.refresh()
+        #expect(model.results.isEmpty)
+        try tap(LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {}), "Criar exercício da família")
+        model.draft.log = .weightReps
+        await w.gateway.setOffline(true)
+        #expect(await model.saveDraft() == .failed)
+        #expect(model.query == "Pular no trampolim", "a failure keeps what was typed")
+        await w.gateway.setOffline(false)
+        #expect(await model.saveDraft() == .saved)
+        #expect(model.query.isEmpty && model.results.count > 1)
+        #expect(model.selected.count == 1 && model.results.contains { $0.id == model.selected[0] })
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino na tela")
     func pickSeveral() async throws {
         let w = await World()

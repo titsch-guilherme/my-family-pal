@@ -203,6 +203,10 @@ onFlowComplete:
     env:
       CAMPO: "Horário de ${output.amanha}"
 - inputText: "18:00"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - runFlow:

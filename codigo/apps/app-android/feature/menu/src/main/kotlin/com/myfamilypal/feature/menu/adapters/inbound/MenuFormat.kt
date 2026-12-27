@@ -114,6 +114,8 @@ internal object MenuFormat {
             return "${num(FoodUnits.shown(s.quantity, liquid))} $unit"
         }
         val q = num(s.quantity)
+        // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+        if (s.measureName == "serving") return "$q ${servingUnit(res, s.quantity)}"
         // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
         val known = NutritionNames.measureKinds.firstOrNull { it.id == s.measureName }?.name(locale())
             ?: NutritionNames.universalMeasures.firstOrNull { it.id == s.measureName }?.name(locale())
@@ -140,6 +142,7 @@ internal object MenuFormat {
     fun shoppingAmount(res: Resources, amount: ShoppingAmount, us: Boolean): String {
         amount.measure?.let { m ->
             val quantity = upTo(m.quantity, 1.0)
+            if (m.measureName == "serving") return "${num(quantity)} ${servingUnit(res, quantity)}"
             val name = NutritionNames.measureKinds.firstOrNull { it.id == m.measureName }?.let { lower(it.name(locale())) } ?: m.measureName
             return "${num(quantity)} ${if (quantity == 1.0) name else plural(name)}"
         }

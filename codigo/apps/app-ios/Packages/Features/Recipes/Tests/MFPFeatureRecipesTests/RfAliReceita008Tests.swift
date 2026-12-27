@@ -50,9 +50,20 @@ import Testing
     func measuresInThePlural() {
         T.portuguese = true
         let label = { (m: String) in RFmt.measureLabel(m, quantity: 2) }
-        #expect(["cup", "tablespoon", "fluid-ounce", "serving", "un", "escumadeira"].map(label) == ["xícaras", "colheres de sopa", "onças fluidas", "porções padrão", "un", "escumadeiras"])
+        #expect(["cup", "tablespoon", "fluid-ounce", "serving", "un", "escumadeira"].map(label) == ["xícaras", "colheres de sopa", "onças fluidas", "porções", "un", "escumadeiras"])
         T.portuguese = false
         defer { T.portuguese = true }
         #expect(["tablespoon", "fluid-ounce", "large"].map(label) == ["tablespoons", "fluid ounces", "large"])
+    }
+
+    @Test("[RF-ALI-RECEITA-008] a medida sem nome é \"porção\", como em Alimentos (DIV-2224)")
+    func measureWithoutAName() {
+        T.portuguese = true
+        #expect(RFmt.measureOption(Measure("medida-1", kind: "serving", name: nil, baseAmount: 50), liquid: false) == "porção (50 g)")
+        #expect(RFmt.measureOption(Measure("medida-2", kind: "serving", name: "pote", baseAmount: 50), liquid: false) == "pote (50 g)")
+        #expect(RFmt.measureLabel("serving", quantity: 1.5) == "porção")
+        T.portuguese = false
+        defer { T.portuguese = true }
+        #expect(RFmt.measureOption(Measure("medida-1", kind: "serving", name: nil, baseAmount: 50), liquid: false) == "serving (50 g)")
     }
 }
