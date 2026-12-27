@@ -134,6 +134,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
                     if (r == SnackbarResult.ActionPerformed) viewModel.undoRemove()
                 }
                 PlanNotice.NotSaved -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.common_network)))
+                PlanNotice.NeedsExercise -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_need_one_exercise)))
                 is PlanNotice.Copied -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_workout_plan_copied, n.targetName)))
                 is PlanNotice.RemovedFromPlan -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_removed_from_plan, n.name)))
                 is PlanNotice.Archived -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_archived, n.planName)))

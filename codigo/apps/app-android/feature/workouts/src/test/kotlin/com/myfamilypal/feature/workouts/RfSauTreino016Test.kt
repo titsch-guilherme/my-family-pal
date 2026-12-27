@@ -71,8 +71,7 @@ class RfSauTreino016Test {
         advanceUntilIdle()
         val o = assertIs<Load.Ready<PlanUi>>(vm.state.value).value.overview
         assertEquals(THEO, o.member.id)
-        // Theo's own plan: the only target would be himself, who is the source, so the list is empty; from another plan it is [Theo].
-        assertTrue(o.copyTargets.isEmpty())
-        assertEquals(listOf(THEO), com.myfamilypal.feature.workouts.domain.HealthAccess.copyTargets(o.viewer, GUILHERME).map { it.id }, "only their own profile")
+        assertEquals(listOf(THEO), o.copyTargets.map { it.id }, "only their own profile, also when the workout is theirs (DIV-2290)")
+        assertEquals(listOf(THEO), com.myfamilypal.feature.workouts.domain.HealthAccess.copyTargets(o.viewer, GUILHERME).map { it.id })
     }
 }

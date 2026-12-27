@@ -8,17 +8,19 @@ onFlowComplete:
 ---
 # Jornada 60 — Dependente com conta nos objetivos (módulo 03, Android). Caixa preta contra dev (ADR-0066): duas contas
 # num aparelho, uma por vez. A Lia, dependente, vincula a conta, cria um objetivo de peso para ela, muda o alvo e
-# registra o próprio peso, que não consegue corrigir; a Ana, responsável, corrige. Nada é simulado.
+# registra o próprio peso, que não consegue corrigir; a Ana, responsável, corrige; e a Carla, de outra
+# família, não encontra nada das duas. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-OBJETIVO-002 · C05 Dependente com conta vinculada
 #   RF-SAU-OBJETIVO-007 · C03 Dependente com conta vinculada
 #   RF-SAU-PROGRESSO-003 · C02 Dependente com conta vinculada
-#   RF-SAU-PROGRESSO-006 · C02 Dependente com conta registra o próprio
+#   RF-SAU-PROGRESSO-006 · C02 Dependente com conta registra o próprio; C03 Dependente não registra de outro;
+#                          C04 Quem não é da família
 #
 # No iPhone o link do convite abre no Safari (PQ-182): a pessoa aceita pelo web-app e segue no app.
-# PROGRESSO-006 C03 e C04 ficam de fora: o app não
-# oferece à Lia nenhum outro membro, e a recusa do serviço não aparece na tela.
+# PROGRESSO-006 C03 e C04: o app não oferece outra pessoa a quem não pode registrar por ela, então a jornada confere
+# isso; a recusa do serviço a um pedido forjado fica nos testes dele.
 
 - runFlow:
     when:
@@ -30,6 +32,11 @@ onFlowComplete:
     env:
       NOME: "Lia Teste"
       CONTA: lia
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Carla Teste"
+      CONTA: carla
 - runFlow:
     file: ../../subflows/conta-em-treinos.yaml
     env:
@@ -120,6 +127,19 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-60-registro-da-lia
 - runFlow: ../../subflows/voltar.yaml
 
+# Em Medidas também só há ela: nem a Ana nem um seletor de membro (PROGRESSO-006 C03).
+- extendedWaitUntil:
+    visible: "Medidas"
+    timeout: 20000
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Registrar medida"
+    timeout: 20000
+- assertNotVisible: "Ana.*"
+- assertNotVisible: "De quem são os dados"
+- takeScreenshot: ${PLAT}-e2e-03-60-medidas-so-da-lia
+- tapOn: "Objetivos"
+
 # A Ana, responsável, vê que o registro é da Lia e o corrige para 48 kg.
 - runFlow:
     file: ../../subflows/trocar-de-conta.yaml
@@ -164,3 +184,44 @@ onFlowComplete:
     visible: "48,0 kg"
     timeout: 20000
 - takeScreenshot: ${PLAT}-e2e-03-60-corrigido-pela-responsavel
+
+# A Carla cria a família dela: em Medidas e em Objetivos não há a Lia, a Ana nem o que elas registraram
+# (PROGRESSO-006 C04).
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.carla.email}
+      SENHA: ${output.carla.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Objetivos"
+    timeout: 30000
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 30000
+- assertNotVisible: "Lia.*"
+- assertNotVisible: "Ana.*"
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Registrar medida"
+    timeout: 30000
+- assertNotVisible: "Lia.*"
+- assertNotVisible: "Ana.*"
+- assertNotVisible: "4[89],0 kg"
+- takeScreenshot: ${PLAT}-e2e-03-60-outra-familia

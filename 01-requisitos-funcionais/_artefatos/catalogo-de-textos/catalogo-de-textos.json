@@ -19624,7 +19624,8 @@
       "en-US": "Pick at least one exercise.",
       "pt-BR": "Escolha ao menos um exercício.",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ],
       "nota": "RN-SAU-TREINO-004."
     },

@@ -15,8 +15,7 @@ onFlowComplete:
 #   RF-SAU-TREINO-008 · C02 Membro adulto também é responsável
 #
 # No iPhone o link do convite abre no Safari (PQ-182): a pessoa aceita pelo web-app e segue no app.
-# TREINO-016 C01 fica de fora: o app copia o plano,
-# mas não mostra em lugar nenhum de quem ele veio.
+# A cópia de um plano entre os dois adultos (TREINO-016 C01) está na jornada 65.
 
 - runFlow:
     when:

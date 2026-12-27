@@ -133,6 +133,8 @@ sealed interface PlanNotice {
     data class RemovedFromPlan(val name: String) : PlanNotice
     data class Archived(val planName: String) : PlanNotice
     data object NotSaved : PlanNotice
+    /** The workout keeps at least one exercise (RN-SAU-TREINO-004). */
+    data object NeedsExercise : PlanNotice
     /** [nextDay]: the day of the structure that comes next, 1-based; null outside a structure plan. */
     data class Logged(val name: String, val date: LocalDate, val today: LocalDate, val nextDay: Int?) : PlanNotice
 }
@@ -594,6 +596,11 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val day = s.day ?: return
         val index = day.exercises.indexOfFirst { it.id == exerciseId }
         val removed = day.exercises.getOrNull(index) ?: return
+        if (day.exercises.size == 1) {
+            edit { it.copy(overlay = null) }
+            notices.trySend(PlanNotice.NeedsExercise)
+            return
+        }
         change(onDone = {
             undo = Triple(day.id, removed, index)
             notices.trySend(PlanNotice.Removed(removed.name, s.dayNumber, day.name))
