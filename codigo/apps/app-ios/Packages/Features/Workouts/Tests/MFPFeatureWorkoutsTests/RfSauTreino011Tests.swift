@@ -28,4 +28,21 @@ import Testing
         #expect(out.map(\.loadKg) == [140, 140, 140])
         #expect(out.map(\.reps) == [12, 12, 10])
     }
+
+    @Test("[RF-SAU-TREINO-011] C01 Séries diferentes: o alvo por tempo se digita e aparece como na execução (RN-SAU-EXECUCAO-017, DIV-2300)")
+    @MainActor func typedTimes() {
+        let shown = [45, 60, 90, 3_900]
+        let d = SetsDraft(WorkoutItem(id: "a", exercise: ex("plank"), sets: shown.map { SetTarget(durationSeconds: $0) }))
+        #expect(d.reps == ["45 s", "1:00", "1:30", "1:05:00"])
+        // Opened and saved without a change, each set keeps its time.
+        #expect(!d.changed && d.finish()?.compactMap(\.durationSeconds) == shown)
+        d.reps = ["45", "45 s", "1:30", ""]
+        #expect(d.changed && d.finish()?.map(\.durationSeconds) == [45, 45, 90, nil] as [Int?])
+        for wrong in ["abc", "1:75", "0", "7:00:00"] {
+            d.reps[1] = wrong
+            #expect(d.finish() == nil && d.timeRefused, "\(wrong)")
+        }
+        d.reps[1] = "1:05:00"
+        #expect(d.finish()?[1].durationSeconds == 3_900 && !d.timeRefused)
+    }
 }

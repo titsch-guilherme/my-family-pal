@@ -184,7 +184,7 @@ public struct MfpEmptyState<Actions: View>: View {
 
 /// Tipos de entrada do Field: números usam teclado numérico e a unidade aparece dentro do campo.
 /// `password`: hidden characters, no autofill (sign-in of E2E test accounts in the Dev build, ADR-0066).
-public enum MfpFieldKind: Sendable { case text, name, integer, decimal, email, longText, password }
+public enum MfpFieldKind: Sendable { case text, name, integer, decimal, time, email, longText, password }
 
 /// Mensagem abaixo do campo: ajuda em `text-secondary`, ou erro em `danger-fg` com ícone.
 public struct MfpFieldMessage: View {
@@ -318,6 +318,7 @@ public struct MfpField: View {
         switch kind {
         case .integer: .numberPad
         case .decimal: .decimalPad
+        case .time: .numbersAndPunctuation
         case .email: .emailAddress
         default: .default
         }

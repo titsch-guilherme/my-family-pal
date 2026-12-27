@@ -1,0 +1,196 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-TREINO-013] 49 superset e navegação na sessão"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 49 — Superset e navegação na sessão (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
+# cria um treino de rosca (descanso 1:00) e tríceps (1:30), une os dois em superset durante a sessão, abre o detalhe do
+# exercício, vai e volta entre os exercícios e acrescenta uma série e um exercício. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-003 · C01 Adicionar série
+#   RF-SAU-EXECUCAO-004 · C06 Superset
+#   RF-SAU-EXECUCAO-005 · C03 Adicionar exercício; C05 Deslizar entre exercícios; C06 Exercício incompleto;
+#                         C07 Superset na sessão; C08 Detalhe do exercício
+#   RF-SAU-TREINO-013   · C03 Execução do superset
+# Em EXECUCAO-003 C01 a série nova entra com outra série ainda por fazer, então o foco na carga não se aplica.
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      BUSCA: "rosca dir"
+      EXERCICIO: "Rosca direta"
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      ANTERIOR: "rosca dir"
+      BUSCA: "triceps cor"
+      EXERCICIO: "Tríceps corda"
+- tapOn: "Adicionar 2"
+- runFlow:
+    file: ../../subflows/sessao-abrir-treino.yaml
+    env:
+      CARTAO: ".*2 exercícios.*"
+
+# O descanso da rosca passa a 1:00; o do tríceps fica no padrão, 1:30.
+- runFlow:
+    file: ../../subflows/sessao-mudar-descanso.yaml
+    env:
+      EXERCICIO: "Rosca direta"
+      DESCANSO: "1:00"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2( · .*)?"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Descanso 1:00"
+    timeout: 5000
+
+# "Fazer em superset com o próximo" vale na hora, com o descanso dos dois somado (EXECUCAO-005 C07).
+- tapOn: "Mais ações do exercício"
+- waitForAnimationToEnd
+- tapOn: "Fazer em superset com o próximo.*"
+- extendedWaitUntil:
+    visible: "Superset · 1 de 2: Rosca direta → Tríceps corda.*2:30\\."
+    timeout: 5000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-e2e-03-49-superset-na-sessao
+
+# Depois da rosca não há descanso: o app vai ao tríceps. Depois do tríceps, 2:30 (EXECUCAO-004 C06, TREINO-013 C03).
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "10" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 10000
+- assertVisible: "Superset · 2 de 2: .*"
+- assertNotVisible: "Pular descanso"
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "20" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- extendedWaitUntil:
+    visible: "02:[0-3][0-9]"
+    timeout: 10000
+- assertVisible: "Pular descanso"
+- assertVisible: "Exercício 1 de 2( · .*)?"
+
+# O nome do exercício abre o detalhe, com os músculos e o passo a passo; o descanso segue, e voltar cai na mesma série
+# (EXECUCAO-005 C08).
+- copyTextFrom:
+    text: "02:[0-3][0-9]"
+- evalScript: ${output.descanso = maestro.copiedText}
+- copyTextFrom:
+    text: "[0-9]+:[0-9]{2} de treino"
+- evalScript: ${output.relogio = maestro.copiedText}
+# O nome ocupa a linha toda na leitura de tela, mas o toque vale só sobre o texto, à esquerda.
+- tapOn:
+    text: "Rosca direta"
+    point: "15%,50%"
+- extendedWaitUntil:
+    visible: "Ilustração do exercício"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Principal: .*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Como fazer"
+    direction: DOWN
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Registrar série 2"
+    timeout: 10000
+- waitForAnimationToEnd
+- assertVisible: "Exercício 1 de 2( · .*)?"
+# "below": antes das 10h, o relógio do celular tem o mesmo formato do descanso.
+- copyTextFrom:
+    text: "0[0-9]:[0-5][0-9]"
+    below: "DESCANSO"
+- assertTrue: ${maestro.copiedText < output.descanso}
+- copyTextFrom:
+    text: "[0-9]+:[0-9]{2} de treino"
+- assertTrue: ${maestro.copiedText != output.relogio}
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+
+# Com 1 de 3 séries feitas, "Próximo exercício" leva ao tríceps e a rosca fica parcial na barra (EXECUCAO-005 C06).
+- tapOn: "Próximo exercício"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 10000
+- assertVisible: ".*Rosca direta \\(1 de 3 séries feitas\\)"
+- takeScreenshot: ${PLAT}-e2e-03-49-exercicio-parcial
+- tapOn: "Exercício anterior"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2( · .*)?"
+    timeout: 10000
+
+# O mesmo com o dedo: para a esquerda, o próximo; para a direita, o anterior (EXECUCAO-005 C05).
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 10000
+- waitForAnimationToEnd
+- swipe:
+    start: "15%,60%"
+    end: "85%,60%"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2( · .*)?"
+    timeout: 10000
+- waitForAnimationToEnd
+
+# "Adicionar série" copia a última, com 10 kg × 12: eram três linhas com 10 kg e passam a ser quatro (EXECUCAO-003 C01).
+- assertVisible:
+    text: "10"
+    index: 2
+- assertNotVisible:
+    text: "10"
+    index: 3
+- tapOn: "Adicionar série"
+- extendedWaitUntil:
+    visible: "Série 4"
+    timeout: 5000
+- assertVisible:
+    text: "10"
+    index: 3
+- assertVisible:
+    text: "12"
+    index: 3
+
+# "Adicionar exercício depois deste", no tríceps: o encolhimento entra depois dele, com 3 séries (EXECUCAO-005 C03).
+- tapOn: "Próximo exercício"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 10000
+- tapOn: "Mais ações do exercício"
+- waitForAnimationToEnd
+- tapOn: "Adicionar exercício depois deste"
+- extendedWaitUntil:
+    visible: "Entra depois de Tríceps corda.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Buscar por nome"
+- inputText: "encolhimento com hal"
+- extendedWaitUntil:
+    visible: "Encolhimento com halteres.*"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Encolhimento com halteres.*"
+- extendedWaitUntil:
+    visible: "Exercício 3 de 3( · .*)?"
+    timeout: 10000
+- assertVisible: "Encolhimento com halteres"
+- assertVisible: "Registrar série 1"
+- assertVisible: "Série 3"
+- assertNotVisible: "Série 4"
+- takeScreenshot: ${PLAT}-e2e-03-49-exercicio-adicionado

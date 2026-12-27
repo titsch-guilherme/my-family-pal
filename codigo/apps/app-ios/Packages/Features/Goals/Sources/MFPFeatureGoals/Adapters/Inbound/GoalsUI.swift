@@ -224,6 +224,50 @@ struct HealthPage<Content: View, Dock: View>: View {
     }
 }
 
+extension View {
+    /// Shows the quick notice of the last action, on arriving or while the screen is open, once (DIV-2186).
+    func goalsNotice(_ session: GoalsSession, on snackbar: MfpSnackbarCenter) -> some View {
+        func show(_ e: GoalsFlashEvent?) {
+            guard let e else { return }
+            snackbar.show(MfpSnackbarMessage(flashText(e), error: e == .failed))
+            session.flash = nil
+        }
+        return onChange(of: session.flash) { _, e in show(e) }.onAppear {
+            // The notice that came with the screen is already in place (`goalsArrivalNotice`).
+            if let e = session.flash, snackbar.current?.text == flashText(e) { session.flash = nil } else { show(session.flash) }
+        }
+    }
+}
+
+/// The notices of a screen that opens, with the pending one already in its place: shown on appearing, it would come from the
+/// side while the screen is still being laid out. The notice stays pending until the screen appears, because the parent may
+/// build the screen more than once and only the first of its states is kept (DIV-2186).
+@MainActor func goalsArrivalNotice(_ session: GoalsSession) -> MfpSnackbarCenter {
+    let center = MfpSnackbarCenter()
+    if let e = session.flash { center.show(MfpSnackbarMessage(flashText(e), error: e == .failed)) }
+    return center
+}
+
+/// The place of the content while nothing was read: the loading, or the error with "Tentar de novo" (RN-APP-DADOS-007, DIV-2163).
+struct GoalsNotRead: View {
+    let model: GoalsActionModel
+
+    var body: some View {
+        switch model.state {
+        case .loading:
+            // First load: the skeleton of the list after 300 ms.
+            MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
+        case .failed:
+            MfpEmptyState(T.goalsError, tone: .danger) {
+                if model.canRetry { MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } } }
+            }
+            .frame(maxWidth: .infinity)
+        default:
+            EmptyView()
+        }
+    }
+}
+
 /// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
 struct GoalsDock<Leading: View>: View {
     let title: String
