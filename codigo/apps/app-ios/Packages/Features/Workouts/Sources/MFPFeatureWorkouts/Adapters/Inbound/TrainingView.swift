@@ -955,6 +955,18 @@ public struct TrainingView: View {
         loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds) || applyForward
     }
 
+    /// The cell of a set. The field of a set just removed may still read or write it once: it finds nothing, instead of
+    /// an index that no longer exists.
+    func cell(_ column: ReferenceWritableKeyPath<SetsDraft, [String]>, _ i: Int) -> Binding<String> {
+        Binding(get: { self[keyPath: column].indices.contains(i) ? self[keyPath: column][i] : "" },
+                set: { if self[keyPath: column].indices.contains(i) { self[keyPath: column][i] = $0 } })
+    }
+
+    func removeSet(_ i: Int) {
+        guard loads.indices.contains(i) else { return }
+        loads.remove(at: i); reps.remove(at: i)
+    }
+
     private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.loadField) ?? "" } }
     private static func reps(of item: WorkoutItem) -> [String] {
         item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" }
@@ -1009,9 +1021,9 @@ struct SetsSheet: View {
                 ForEach(draft.loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
-                        if hasLoad { SetTargetField(text: $draft.loads[i], label: T.healthWeightOfSet(i + 1)) }
-                        SetTargetField(text: $draft.reps[i], label: T.healthRepsOfSet(i + 1))
-                        Button { draft.loads.remove(at: i); draft.reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
+                        if hasLoad { SetTargetField(text: draft.cell(\.loads, i), label: T.healthWeightOfSet(i + 1)) }
+                        SetTargetField(text: draft.cell(\.reps, i), label: T.healthRepsOfSet(i + 1))
+                        Button { draft.removeSet(i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
                             .buttonStyle(.mfpIcon())
                             .frame(width: 44)
                             .accessibilityLabel(T.workoutsRemoveSet(i + 1))

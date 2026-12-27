@@ -124,4 +124,22 @@ import ViewInspector
         #expect(m.selectedDay?.workout?.items.first { $0.id == squat.id }?.sets.map(\.loadKg) == [65, 65, 65, 65])
         #expect(try target(of: squat.exercise.name(.ptBR), on: m) == "4 × 10, 8, 8, 6 · 65 kg")
     }
+
+    @Test("[RF-SAU-TREINO-011] C01 A última série sai mesmo com o campo dela em uso")
+    func removesTheSetBeingEdited() async throws {
+        let w = await World()
+        let item = try #require(await w.workout("w-legs1").items.first { $0.sets.count > 1 })
+        let draft = SetsDraft(item)
+        let last = item.sets.count - 1
+        let load = draft.cell(\.loads, last), reps = draft.cell(\.reps, last)
+        reps.wrappedValue = "7"
+        #expect(draft.reps[last] == "7")
+        draft.removeSet(last)
+        // The field still on its way out reads and writes once more.
+        reps.wrappedValue = "9"
+        #expect(load.wrappedValue.isEmpty && reps.wrappedValue.isEmpty)
+        #expect(draft.sets == Array(item.sets.dropLast()))
+        draft.removeSet(last)
+        #expect(draft.loads.count == last && draft.reps.count == last)
+    }
 }
