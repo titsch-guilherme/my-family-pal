@@ -76,6 +76,9 @@ class HttpHealthStoreTest {
     private val calls = mutableListOf<Call>()
     private var offline = false
 
+    /** The service does the command, but its answer never arrives. */
+    private var answersLost = false
+
     /** The status FinishWorkoutSession answers with (null: accepted). */
     private var finishRefusal: HttpStatusCode? = null
 
@@ -104,6 +107,7 @@ class HttpHealthStoreTest {
         if (path.startsWith("/api/health/")) {
             if (offline) throw IOException("no network")
             calls += Call(request, name, body)
+            if (answersLost && request.method == HttpMethod.Post) throw IOException("the answer was lost")
             if (name == "FinishWorkoutSession") queuedAtFinish = cache.get(HttpSessionArchive.KEY)
         }
         val q = request.url.parameters
@@ -223,6 +227,58 @@ class HttpHealthStoreTest {
         assertNotEquals("s-quick", command("LogWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
         r.logDone(QuickLog("s-quick-2", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), null)).ok()
         assertValid("LogWorkoutSession")
+    }
+
+    @Test
+    fun `DIV-2099 a creation sent again after a lost answer goes with the same key, so nothing is made twice`() = runTest {
+        val r = store.workoutRepository
+        fun workout() = Workout("device-${System.nanoTime()}", "m-mar", "Push A", listOf(item("push-up")))
+        val draft = ExerciseDraft("Remada", listOf("back"), emptyList(), "machine", LogType.WeightReps)
+        val creations = mapOf<String, suspend () -> MfpResult<*>>(
+            "CreateWorkout" to { r.create(workout(), null) },
+            "CreateCustomExercise" to { store.exercises.createCustom(draft) },
+            "CopyWorkout" to { r.copy(CopyScope.Workout, "w-1", "m-theo") },
+            "SetWorkoutPlan" to { r.savePlan(WorkoutPlan("new-${System.nanoTime()}", "m-mar", "Ciclo novo", PlanModel.Cycle, cycle = listOf("w-1"))) },
+        )
+        for ((name, create) in creations) {
+            fun keys() = calls.filter { it.name == name }.map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] }
+            answersLost = true
+            assertIs<MfpResult.Failure>(create())
+            answersLost = false
+            create().ok()
+            assertEquals(1, keys().toSet().size, "$name again is the same creation")
+            create().ok()
+            if (name != "SetWorkoutPlan") assertEquals(2, keys().toSet().size, "$name after an answer is a new creation")
+        }
+    }
+
+    @Test
+    fun `DIV-2174 DIV-2175 removing a day and choosing a plan again after a lost answer go with the same key`() = runTest {
+        val r = store.workoutRepository
+        fun keys(name: String) = calls.filter { it.name == name }.map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] }
+        val plan = WorkoutPlan("p-1", "m-mar", "Ciclo", PlanModel.Cycle, cycle = listOf("w-1", "w-2", "w-1"))
+        answersLost = true
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan, 0))
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan, 0))
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan.copy(cycle = listOf("w-2", "w-1")), 0))
+        assertValid("RemoveWorkoutFromPlan")
+        val (first, again, nextDay) = keys("RemoveWorkoutFromPlan")
+        assertEquals(first, again, "the same day of the same plan")
+        assertNotEquals(first, nextDay, "the plan without it: another day")
+
+        val week = WorkoutPlan("p-3", "m-mar", "Semana", PlanModel.Weekly, weekly = mapOf(DayOfWeek.MONDAY to "w-1", DayOfWeek.TUESDAY to "w-2"))
+        repeat(2) { assertIs<MfpResult.Failure>(r.removeFromPlan(week, 0)) }
+        assertIs<MfpResult.Failure>(r.removeFromPlan(week.copy(weekly = week.weekly + (DayOfWeek.MONDAY to "w-3")), 0))
+        val (monday, mondayAgain, newMonday) = keys("RemoveWorkoutFromPlan").drop(3)
+        assertEquals(monday, mondayAgain, "the same day of the same week")
+        assertNotEquals(monday, newMonday, "another workout was put on that day meanwhile")
+
+        assertIs<MfpResult.Failure>(r.choosePlan("m-mar", "p-2"))
+        answersLost = false
+        r.choosePlan("m-mar", "p-2").ok()
+        r.choosePlan("m-mar", "p-2").ok()
+        assertEquals(2, keys("ChooseWorkoutPlan").toSet().size, "one copy for the lost answer, another when asked again")
+        assertEquals(keys("ChooseWorkoutPlan")[0], keys("ChooseWorkoutPlan")[1])
     }
 
     @Test

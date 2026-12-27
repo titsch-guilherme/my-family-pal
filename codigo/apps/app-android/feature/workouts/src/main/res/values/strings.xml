@@ -514,5 +514,11 @@
     <string name="workouts_model_cycle_help">Workouts and rest days in a sequence you follow at your own pace, with no fixed weekday.</string>
     <string name="workouts_model_weekly_help">Each workout on a fixed weekday, with a time if you want.</string>
     <string name="workouts_save_failed">Couldn\'t save. Try again.</string>
+    <string name="workouts_session_bar_label">Workout in progress: %1$s, %2$s, %3$s. Continue</string>
+    <string name="workouts_session_bar_paused_label">Workout paused: %1$s, %2$s, %3$s. Continue</string>
+    <string name="workouts_session_bar_paused">Paused</string>
+    <string name="workouts_session_bar_rest_spoken">%1$s seconds of rest</string>
+    <string name="workouts_session_bar_minute">1 minute</string>
+    <string name="workouts_session_bar_minutes">%1$s minutes</string>
     <string name="workouts_place_refused">The plan changed and the place you chose is gone. Save again to keep this as a free workout.</string>
 </resources>

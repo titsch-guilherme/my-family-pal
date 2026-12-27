@@ -94,7 +94,6 @@ onFlowComplete:
     when:
       platform: Android
     commands:
-      - hideKeyboard
       - tapOn: "Escolher exercícios"
 - extendedWaitUntil:
     visible: "Escolher .*"
