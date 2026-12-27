@@ -28,6 +28,7 @@ class VariantWiringTest {
             "com.myfamilypal.feature.account.fake.FakeAccountGateway",
             "com.myfamilypal.feature.family.fake.FakeFamilyGateway",
             "com.myfamilypal.feature.home.fake.FakeHomeGateway",
+            "com.myfamilypal.feature.home.fake.InMemoryHomeStore",
         )
         fakes.forEach { name -> assertTrue("$name está no classpath de dev", runCatching { Class.forName(name) }.isFailure) }
     }

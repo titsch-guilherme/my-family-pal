@@ -28,4 +28,14 @@ describe('RF-SAU-OBJETIVO-004 Editar objetivo', () => {
     expect(screen.queryByRole('radio')).toBeNull();
     expect(screen.queryByLabelText('Unidade')).toBeNull();
   });
+
+  it('[RF-SAU-OBJETIVO-004] C01 quando a mudança falha, avisa, e o que foi digitado fica (DIV-2085)', async () => {
+    const { state } = await renderGoals('/goals/g-weight/edit', { gateway: () => ({ updateGoal: async () => Promise.reject(new Error('network')) }) });
+    await screen.findByLabelText('Alvo');
+    type('Alvo', '80');
+    await click('Salvar');
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect((screen.getByLabelText('Alvo') as HTMLInputElement).value).toBe('80');
+    expect(state.goals.find((g) => g.goalId === 'g-weight')?.targetValue).toBe(78);
+  });
 });

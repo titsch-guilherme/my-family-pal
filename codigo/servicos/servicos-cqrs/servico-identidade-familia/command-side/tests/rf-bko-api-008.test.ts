@@ -1,7 +1,7 @@
 // Errors, limits and safe repetition of the management commands of the identity service (RF-BKO-API-008).
 import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { Headers } from '@mfp/contracts';
-import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
+import { InMemoryExports, InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { createRevealSensitiveData } from '../src/application/reveal-sensitive-data.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
@@ -21,6 +21,7 @@ const setup = async () => {
     sessions: { endSessions: async () => {} },
     accesses: { listAccesses: async () => [] },
     reveals: deps.reveals,
+    exports: new InMemoryExports(),
     idempotencyStore: new InMemoryIdempotencyStore(),
     admin: { ...deps, claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail },
   });

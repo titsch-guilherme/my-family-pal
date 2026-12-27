@@ -78,6 +78,10 @@ public struct Coverage: Equatable, Sendable {
     public init(_ memberId: String, _ date: MenuDay, kcal: Double, protein: Double? = nil, carbs: Double? = nil, fat: Double? = nil) {
         self.memberId = memberId; self.date = date; self.kcal = kcal; self.protein = protein; self.carbs = carbs; self.fat = fat
     }
+
+    /// Whether the target has calories: with only some of the macros there are none to cover (RN-ALI-MACRO-002) and the
+    /// service sends 0, which is not "0% da meta" (DIV-1309).
+    public var hasKcalTarget: Bool { kcal > 0 || [0, 3].contains([protein, carbs, fat].compactMap { $0 }.count) }
 }
 
 public enum MenuStatus: String, Sendable { case draft, approved }
@@ -146,6 +150,7 @@ public enum WeekPosition: Sendable { case earlier, past, current, next, later }
 /// Warning codes of the service (DEC-104), parsed.
 public enum MenuWarning: Equatable, Sendable {
     case noTargets
+    case targetsChanged(memberId: String)
     case noRecipes(Meal)
     case repeatedRecipes
     case restrictions([String])
@@ -191,6 +196,10 @@ public enum MenuRules {
     public static func parseWarning(_ code: String) -> MenuWarning? {
         if code == "no-targets" { return .noTargets }
         if code == "repeated-recipes" { return .repeatedRecipes }
+        if code.hasPrefix("targets-changed:") {
+            let memberId = String(code.dropFirst("targets-changed:".count))
+            return memberId.isEmpty ? nil : .targetsChanged(memberId: memberId)
+        }
         if code.hasPrefix("no-recipes:") { return Meal(rawValue: String(code.dropFirst("no-recipes:".count))).map { .noRecipes($0) } }
         if code.hasPrefix("restrictions:") {
             return .restrictions(code.dropFirst("restrictions:".count).split(separator: ",").map(String.init).filter { !$0.isEmpty })

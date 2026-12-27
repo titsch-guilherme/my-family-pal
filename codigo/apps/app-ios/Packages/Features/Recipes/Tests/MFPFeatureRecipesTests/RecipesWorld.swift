@@ -9,6 +9,8 @@ import Foundation
 final class RecipesWorld {
     static let curry = "receita-frango-ao-curry-com-arroz"
     static let omelete = "receita-omelete-de-legumes"
+    /// "Feijão caseiro", a recipe of the app.
+    static let beans = "receita-feijao-caseiro"
 
     let gateway: FakeRecipesGateway
     let useCases: RecipesUseCases
@@ -38,6 +40,12 @@ final class RecipesWorld {
         return m
     }
 
+    func app(_ id: String) async -> AppRecipeModel {
+        let m = AppRecipeModel(baseRecipeId: id, useCases: useCases, changes: changes)
+        await m.load()
+        return m
+    }
+
     func form(_ id: String? = nil) async -> RecipeFormModel {
         let m = RecipeFormModel(recipeId: id, useCases: useCases, changes: changes)
         m.debounce = .zero
@@ -52,6 +60,12 @@ extension RecipesListModel {
         await searchTask?.value
     }
     var names: [String] { state.value?.items.map(\.name) ?? [] }
+    var appNames: [String] { state.value?.appItems.map(\.recipe.name) ?? [] }
+    /// "Do app", and its list read.
+    func openApp() async {
+        toggleApp()
+        await searchTask?.value
+    }
 }
 
 extension RecipeFormModel {

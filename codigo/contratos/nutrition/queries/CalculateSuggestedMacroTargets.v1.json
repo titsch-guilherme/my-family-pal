@@ -57,8 +57,8 @@
         },
         "restingKcal": {
           "type": "integer",
-          "minimum": 800,
-          "maximum": 4000,
+          "minimum": 500,
+          "maximum": 10000,
           "description": "Gasto em repouso informado pela pessoa (kcal por dia). Sem ele, o serviço calcula pela fórmula com o perfil de saúde."
         },
         "activityLevel": {
@@ -236,7 +236,7 @@
             "bmrKcal": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 6000
+              "maximum": 10000
             },
             "factor": {
               "type": "number",
@@ -255,7 +255,7 @@
             "maintenanceKcal": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 12000,
+              "maximum": 20000,
               "description": "Gasto estimado por dia: gasto em repouso × fator, arredondado a 10 kcal (o que a tela mostra antes do ajuste)."
             }
           },

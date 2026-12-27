@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetBaseRecipe.v1.json",
+  "title": "GetBaseRecipe",
+  "description": "Receita do app (catálogo base de receitas), só leitura: ingredientes com as quantidades, valores por ingrediente e por porção, e a cópia que a família já tem. Sem modo de preparo nem endereço da receita original.",
+  "x-contract": {
+    "id": "QRY-GetBaseRecipe",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetBaseRecipe",
+    "authorization": "qualquer membro da família",
+    "requirements": [
+      "RF-ALI-RECEITA-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Receita do app (catálogo base de receitas), só leitura: ingredientes com as quantidades, valores por ingrediente e por porção, e a cópia que a família já tem. Sem modo de preparo nem endereço da receita original."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "baseRecipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Receita do app: id do catálogo base de receitas."
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US"
+          ],
+          "description": "Idioma do app (DEC-347): nome da receita e dos ingredientes nesse idioma; pt-BR quando há tradução, senão en-US. Ausente: en-US."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078, DEC-900). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`. Documento excluído conta como em dia."
+        }
+      },
+      "required": [
+        "familyId",
+        "baseRecipeId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseRecipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Receita do app: id do catálogo base de receitas."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 120 caracteres, sem espaços nas pontas."
+        },
+        "servings": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "meals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "afternoon_snack",
+              "dinner",
+              "late_snack"
+            ],
+            "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+          },
+          "minItems": 0,
+          "maxItems": 5
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "foodId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Alimento do catálogo base de alimentos."
+              },
+              "measureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida do alimento em que a receita foi escrita (`gram` ou `milliliter`)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 120 caracteres, sem espaços nas pontas."
+              },
+              "measureName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "quantity": {
+                "type": "number",
+                "maximum": 10000,
+                "multipleOf": 0.01,
+                "exclusiveMinimum": 0,
+                "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "proteinG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "carbsG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "fatG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "description": "Calorias e macros."
+              },
+              "baseAmount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50000,
+                "multipleOf": 0.01,
+                "description": "Quantidade total em gramas (sólido) ou mililitros (líquido), para a linha \"2 fatias · 100 g\"."
+              },
+              "baseUnit": {
+                "type": "string",
+                "enum": [
+                  "g",
+                  "mL"
+                ],
+                "description": "Unidade de `baseAmount`."
+              },
+              "allergens": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "description": "Alérgeno do ART-RESTRICOES."
+                },
+                "minItems": 0,
+                "maxItems": 11,
+                "description": "Alérgenos do alimento do ingrediente (catálogo de restrições), para o aviso que cita o ingrediente (RF-ALI-RESTRICAO-005 C02; DEC-103)."
+              }
+            },
+            "required": [
+              "foodId",
+              "name",
+              "quantity",
+              "values"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 60
+        },
+        "perServing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kcal": {
+              "type": "number",
+              "maximum": 10000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Calorias (kcal)."
+            },
+            "proteinG": {
+              "type": "number",
+              "maximum": 1000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Gramas."
+            },
+            "carbsG": {
+              "type": "number",
+              "maximum": 1000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Gramas."
+            },
+            "fatG": {
+              "type": "number",
+              "maximum": 1000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Gramas."
+            }
+          },
+          "required": [
+            "kcal",
+            "proteinG",
+            "carbsG",
+            "fatG"
+          ],
+          "description": "Calorias e macros."
+        },
+        "allergens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Alérgeno do ART-RESTRICOES."
+          },
+          "minItems": 0,
+          "maxItems": 11,
+          "description": "Alérgenos herdados dos ingredientes (RN-ALI-RESTRICAO-003)."
+        },
+        "familyRecipeId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Receita da família que veio desta receita do app (RN-ALI-RECEITA-012); `null` quando a família ainda não a adicionou, ou excluiu a cópia."
+        }
+      },
+      "required": [
+        "baseRecipeId",
+        "name",
+        "servings",
+        "meals",
+        "ingredients",
+        "perServing",
+        "familyRecipeId"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

@@ -373,6 +373,10 @@
           "format": "date-time",
           "description": "Quando foi cadastrado."
         },
+        "inFamily": {
+          "type": "boolean",
+          "description": "Só no item do catálogo base: a família já tem uma cópia dele, então a ação de adicionar não é oferecida (RF-ALI-ALIMENTO-004 C02)."
+        },
         "menuMeals": {
           "type": "array",
           "items": {
@@ -405,7 +409,13 @@
               "type": "number",
               "exclusiveMinimum": 0,
               "multipleOf": 0.01,
-              "description": "Soma dos ingredientes em g (mL contam como g)."
+              "description": "Peso de uma porção em g: a soma dos ingredientes dividida pelas porções (mL contam como g)."
+            },
+            "servings": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "description": "Quantas porções os ingredientes rendem (RN-ALI-ALIMENTO-023), de 1 a 50."
             },
             "ingredients": {
               "type": "array",

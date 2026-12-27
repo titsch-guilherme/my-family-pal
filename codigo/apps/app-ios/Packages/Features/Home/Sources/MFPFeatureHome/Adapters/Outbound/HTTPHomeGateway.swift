@@ -7,15 +7,20 @@ public struct HTTPHomeGateway: HomeGateway {
     private let client: APIClient
     public init(client: APIClient) { self.client = client }
 
+    /// The account waits for the version this run wrote (ADR-0078): right after "Criar família" the read could still come
+    /// without the family, and the Home took the admin for a member without one (DIV-1616). The first read says whose
+    /// account it is.
     public func myContext() async throws -> HomeContext {
-        let c: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
+        let first: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
+        let c = await client.written.minVersion(first.userId) == nil ? first : try await client.written.read(first.userId) { [client] minVersion in
+            let params = [String: String]().withMinVersion(minVersion)
+            return try await client.send(.query(FamilyContracts.getMyContextPath, queryItems: params.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
         return HomeContext(displayName: c.displayName, familyId: c.family?.familyId, memberId: c.family?.memberId, isAdmin: c.family?.role == "admin")
     }
 
     public func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? {
-        let r: WeeklyMenuResponse = try await client.send(.query(NutritionContracts.getWeeklyMenu, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "weekStart", value: weekStart.iso),
-        ]))
+        let r: WeeklyMenuResponse = try await client.queryNutrition(NutritionContracts.getWeeklyMenu, ["familyId": familyId, "weekStart": weekStart.iso])
         guard let m = r.menu, let start = LocalDate(iso: m.weekStart) else { return nil }
         let meals = (m.meals ?? []).compactMap { meal -> MenuMeal? in
             guard let slot = MealSlot(rawValue: meal.meal), let date = LocalDate(iso: meal.date) else { return nil }
@@ -53,7 +58,7 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func recipes(familyId: String) async throws -> Int {
-        let r: Page = try await client.send(.query(NutritionContracts.searchRecipes, queryItems: [URLQueryItem(name: "familyId", value: familyId)]))
+        let r: Page = try await client.queryNutrition(NutritionContracts.searchRecipes, ["familyId": familyId])
         return r.items.count
     }
 

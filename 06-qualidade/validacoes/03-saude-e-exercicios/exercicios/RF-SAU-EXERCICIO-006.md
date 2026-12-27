@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-EXERCICIO-006 Recordes pessoais por exercício
@@ -56,15 +56,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Recorde na sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
+| C01 Recorde na sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E18 | passou |
 | C01 Recorde na sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio006Test.kt` | Local (JVM, Gradle) | E15 | passou |
-| C01 Recorde na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E17 | passou |
-| C02 Lista de recordes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
+| C01 Recorde na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E19 | passou |
+| C02 Lista de recordes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E18 | passou |
 | C02 Lista de recordes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio006Test.kt` | Local (JVM, Gradle) | E15 | passou |
-| C02 Lista de recordes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E17 | passou |
-| C03 Primeira vez não é recorde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
+| C02 Lista de recordes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E19 | passou |
+| C03 Primeira vez não é recorde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E18 | passou |
 | C03 Primeira vez não é recorde | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio006Test.kt` | Local (JVM, Gradle) | E15 | passou |
-| C03 Primeira vez não é recorde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E17 | passou |
+| C03 Primeira vez não é recorde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E19 | passou |
 | C01 Recorde na sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio006Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Lista de recordes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio006Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C03 Primeira vez não é recorde | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio006Tests.swift` | Local (swift test, macOS) | E16 | passou |
@@ -98,6 +98,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-24 | `1ad55406f` | Local (JVM, Gradle) | passou | [PR 623](https://github.com/titsch-guilherme/my-family-pal/pull/623); módulos Android do 03, 791 testes; o app-android do 03 não mudou depois |
 | E16 | 2026-12-24 | `fff300362` | Local (swift test, macOS) | passou | [PR 623](https://github.com/titsch-guilherme/my-family-pal/pull/623); Workouts 251 testes; o app-ios do 03 não mudou depois |
 | E17 | 2026-12-25 | `00dcfc118` | Local Linux (nuvem): Vitest (serviço: command-side 291, query-side 173; web-app: workouts 386, goals 119, ui-web 133; api-agente 606), teclado e capturas no Chromium | passou | PR my-family-pal#516, revisão, depois da junção com a `main` |
+| E18 | 2026-12-26 | `fa9f48b1ea` | Local (Vitest) | passou | [PR 808](https://github.com/titsch-guilherme/my-family-pal/pull/808); web-app: workouts 418, goals 132, ui-web 135, shell 157; servico-saude: command-side 304, query-side 181; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E19 | 2026-12-26 | `fa9f48b1ea` | Local (Vitest) | passou | [PR 808](https://github.com/titsch-guilherme/my-family-pal/pull/808); web-app: workouts 418, goals 132, ui-web 135, shell 157; servico-saude: command-side 304, query-side 181; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -3,7 +3,7 @@ import { isTestOperator, type AuditRecord, type Clock, type Operator, type Opera
 import { MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
-import type { AuditTrail, ControlStores, ExportStore, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
+import type { AuditTrail, ControlStores, ExportStore, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, OwnPasskeys, Passkey, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
 
 /** Operators in memory (local runs and tests). */
 export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorDirectory {
@@ -101,13 +101,36 @@ export class MemoryExportStore implements ExportStore {
   }
 }
 
+/** The same passkeys for whoever asks: the token says nothing here. */
+export class MemoryOwnPasskeys implements OwnPasskeys {
+  passkeys: Passkey[];
+
+  constructor(passkeys: ReadonlyArray<Passkey> = [{ id: 'pk-1', name: 'Chaves do iCloud', createdAt: new Date('2026-12-01T12:00:00.000Z') }]) {
+    this.passkeys = [...passkeys];
+  }
+
+  list(): Promise<ReadonlyArray<Passkey>> {
+    return Promise.resolve([...this.passkeys]);
+  }
+
+  remove(_accessToken: string, id: string): Promise<boolean> {
+    const known = this.passkeys.some((p) => p.id === id);
+    this.passkeys = this.passkeys.filter((p) => p.id !== id);
+    return Promise.resolve(known);
+  }
+}
+
 export const createMemoryControlStores = (): ControlStores => {
   const activity = new Map<string, OperatorActivity>();
   let queue: Promise<unknown> = Promise.resolve();
   return {
     activity: {
       get: (operatorId) => Promise.resolve(activity.get(operatorId)),
-      note: async (operatorId, value) => void activity.set(operatorId, { passkeys: 0, ...activity.get(operatorId), ...value }),
+      async note(operatorId, value) {
+        const before = activity.get(operatorId);
+        activity.set(operatorId, { passkeys: 0, ...before, ...value });
+        return before?.passkeys ?? 0;
+      },
       async forgetPasskeys(operatorId) {
         const noted = activity.get(operatorId);
         if (noted) activity.set(operatorId, { ...noted, passkeys: 0 });

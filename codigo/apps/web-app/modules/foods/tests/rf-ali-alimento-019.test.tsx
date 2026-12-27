@@ -87,7 +87,7 @@ describe('RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio',
     expect(within(sheet).getByRole('option', { name: 'unidade' })).toBeTruthy();
     fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '2' } });
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
-    expect(await screen.findByText('Jantar registrado: Pão de queijo da vó, 2 unidade.')).toBeTruthy();
+    expect(await screen.findByText('Jantar registrado: Pão de queijo da vó, 2 unidades.')).toBeTruthy();
     expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), { memberId: 'guilherme', date: '2026-12-12', meal: 'dinner', servings: 2 });
     await waitFor(() => expect(h.state.diary.entries.at(-1)).toMatchObject({ kind: 'food', sourceId: VO, quantity: 2, fromMenu: true, values: { kcal: 240 } }));
   });

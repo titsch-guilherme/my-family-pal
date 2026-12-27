@@ -1,6 +1,6 @@
 import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { Headers } from '@mfp/contracts';
-import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
+import { InMemoryExports, InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { commandUrl, testConfig, type Harness } from './helpers.ts';
 
@@ -18,6 +18,7 @@ export const makeAdmin = (h: Harness) => {
   const logs: string[] = [];
   const signedOut: string[] = [];
   const accesses = new Map<string, string[]>();
+  const exports = new InMemoryExports();
   const pool = { failing: false };
   let seq = 0;
   const app = buildAdminApp(
@@ -32,6 +33,7 @@ export const makeAdmin = (h: Harness) => {
       },
       reveals: { save: async () => {} },
       accesses: { listAccesses: async (userId) => (accesses.get(userId) ?? []).map((lastUsedAt) => ({ lastUsedAt })) },
+      exports,
       idempotencyStore: new InMemoryIdempotencyStore(),
       admin: {
         claims: headerClaims,
@@ -64,5 +66,5 @@ export const makeAdmin = (h: Harness) => {
     const confirmation = { ...body, confirmationId: preview.body.result?.confirmationId ?? 'none' };
     return { preview, confirmation, done: preview.status === 200 ? await send(name, confirmation, { ...who, ...(key ? { key } : {}) }) : preview };
   };
-  return { trail, logs, signedOut, accesses, pool, send, act };
+  return { trail, logs, signedOut, accesses, exports, pool, send, act };
 };

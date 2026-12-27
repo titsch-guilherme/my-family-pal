@@ -54,6 +54,7 @@ codigo/apps/web-admin-app/
 - **Quem entra e o que vê** (`operator-access`): `OperatorGate` pergunta à API de gestão quem é o operador (`AdminGetMyOperator`) antes de abrir o painel; sem conta ativa, mostra "Sem acesso ao backoffice". Os papéis vêm dessa resposta, não do token. O menu mostra só as áreas dos papéis do operador, e `RequireRole` recusa a rota digitada à mão; a API reautoriza em qualquer caso (`RN-BKO-ACESSO-007`).
 - **Prazos** (`RN-BKO-ACESSO-004`): o painel sai com 30 minutos sem uso, contados entre todas as abas, e no limite de 8 horas que a API informa. Sair numa aba encerra as outras, e todas mostram quando foi por inatividade.
 - Sessão curta (access 15 min, refresh 8 h).
+- **Passkeys do operador** (`DEC-1414`): Minha conta lista e remove as passkeys pela API de gestão, que chama o Cognito com o token de acesso do operador. Cadastrar abre `/passkeys/add` no login gerenciado e volta com `?passkeys=<quantas havia>`, para dizer se entrou mais uma. A última não sai.
 - **Ações em dois passos** (DEC-181): a prévia (`dryRun`) devolve o `confirmationId` e diz se falta passkey recente. Quando falta, a ação confirmada fica no `sessionStorage` da aba durante o login gerenciado e só é executada na volta com `?confirmed=<confirmationId>`; ela é apagada ao ser lida e vence com a confirmação. O segundo passo usa o `confirmationId` como `Idempotency-Key`.
 
 ## Comunicação com o back-end

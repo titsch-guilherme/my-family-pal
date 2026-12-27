@@ -12,10 +12,10 @@ import kotlin.test.assertTrue
 class RfAliMacro005Test : FoodsScreenTest() {
     @Test
     fun `(RF-ALI-MACRO-005) C01 Remoção`() {
-        s.targets(member = "marina")
+        s.targets(member = "guilherme")
         s.click("Remover a meta")
-        s.clickLast("Remover a meta")
-        assertNull(s.storedTargets("marina"))
+        s.click("Remover")
+        assertNull(s.storedTargets())
         s.exists("Meta removida.")
     }
 }

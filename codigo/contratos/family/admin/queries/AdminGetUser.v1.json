@@ -293,11 +293,18 @@
               "dueAt": {
                 "type": "string",
                 "format": "date"
+              },
+              "exportId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
               }
             },
             "required": [
               "number",
-              "receivedAt"
+              "receivedAt",
+              "exportId"
             ]
           },
           "minItems": 0,

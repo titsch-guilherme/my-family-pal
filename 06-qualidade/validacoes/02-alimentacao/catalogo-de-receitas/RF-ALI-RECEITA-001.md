@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-rece
 afeta: []
 rf: RF-ALI-RECEITA-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-RECEITA-001 Listar e buscar receitas da família
@@ -58,15 +58,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Lista com filtro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-001.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Lista com filtro | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita001Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Lista com filtro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita001Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Lista com filtro | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Lista com filtro | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Busca por nome | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-001.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Busca por nome | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita001Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Busca por nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita001Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Busca por nome | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Busca por nome | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Catálogo vazio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-001.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Catálogo vazio | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita001Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Catálogo vazio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita001Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Catálogo vazio | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Catálogo vazio | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -76,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-25 | `e48c8e269` | Local (Vitest) | passou | PR da lista completa de receitas (branch `claude/project-thread-5rczgk`): a lista lê todas as páginas, não só as 50 primeiras; módulo `recipes` do web-app (58) |
 
 ## 3. RNF verificados junto
 

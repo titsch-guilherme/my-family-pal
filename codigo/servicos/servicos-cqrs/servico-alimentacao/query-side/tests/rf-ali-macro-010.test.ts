@@ -1,4 +1,6 @@
 import type { CloudEvent } from '@mfp/contracts';
+import CalculateSuggestedMacroTargets from '@mfp/contracts/nutrition/queries/CalculateSuggestedMacroTargets.v1.json' with { type: 'json' };
+import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { seedTargets } from './diary-helpers.ts';
 import { FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
@@ -59,6 +61,23 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     const h = await makeHarness();
     const r = await h.get(PEOPLE.guilherme, 'CalculateSuggestedMacroTargets', { memberId: MEMBERS.guilherme, goal: 'maintain', activityLevel: 'moderate', restingKcal: '1750' });
     expect(r.body).toMatchObject({ suggested: { kcal: 2710 }, explanation: { bmrKcal: 1750 }, missingProfile: [] });
+  });
+
+  it.each([['500', 200], ['600', 200], ['5000', 200], ['10000', 200], ['499', 400], ['10001', 400]])(
+    '[RF-ALI-MACRO-010] C04 Gasto em repouso informado: the same range as the health profile, %s kcal answers %i (DEC-1951)',
+    async (restingKcal, status) => {
+      const h = await makeHarness();
+      const r = await h.get(PEOPLE.guilherme, 'CalculateSuggestedMacroTargets', { memberId: MEMBERS.guilherme, goal: 'maintain', activityLevel: 'moderate', restingKcal });
+      expect(r.status).toBe(status);
+    },
+  );
+
+  it('[RF-ALI-MACRO-010] C04 Gasto em repouso informado: the answer to the highest resting energy fits the contract (DEC-1951)', async () => {
+    const h = await makeHarness();
+    const fits = new Ajv2020({ strict: false, validateFormats: false, multipleOfPrecision: 6 }).compile(CalculateSuggestedMacroTargets.properties.result);
+    const r = await h.get(PEOPLE.guilherme, 'CalculateSuggestedMacroTargets', { memberId: MEMBERS.guilherme, goal: 'maintain', activityLevel: 'very_active', restingKcal: '10000' });
+    expect(r.body).toMatchObject({ suggested: { kcal: 6000 }, explanation: { bmrKcal: 10_000, maintenanceKcal: 19_000 } });
+    expect(fits(r.body), JSON.stringify(fits.errors)).toBe(true);
   });
 
   it('[RF-ALI-MACRO-010] C06 Manter o peso', async () => {

@@ -82,6 +82,8 @@ export function RestrictionBadges({ food }: { readonly food: FoodDetail }) {
   // A diet that nothing excludes is not one the package confirms: Open Food Facts often does not say.
   const fits = isBranded(food) ? [] : fitsDiets(food);
   const diet = fits.includes('vegan') ? t.foods.dietBadgeVegan : fits.includes('vegetarian') ? t.foods.dietBadgeVegetarian : null;
+  // Known to suit no diet and nothing else to say: an empty row would only leave a gap.
+  if (allergens.length === 0 && !diet) return null;
   return (
     <div className="mfp-nutri-chips">
       {allergens.map((id) => (

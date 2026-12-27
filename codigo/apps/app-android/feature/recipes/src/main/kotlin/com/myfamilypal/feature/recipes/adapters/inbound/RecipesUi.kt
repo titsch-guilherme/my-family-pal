@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -43,15 +43,20 @@ import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
 import com.myfamilypal.core.designsystem.components.MfpNutritionLevel
 import com.myfamilypal.core.designsystem.components.MfpNutritionRow
+import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.designsystem.components.MfpSkeleton
+import com.myfamilypal.core.designsystem.components.MfpSkeletonCard
+import com.myfamilypal.core.designsystem.components.MfpSkeletonDetail
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
-import com.myfamilypal.core.designsystem.components.MfpSpinner
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
@@ -60,6 +65,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.recipes.R
 import com.myfamilypal.feature.recipes.domain.Macros
@@ -71,8 +77,11 @@ import kotlinx.coroutines.flow.Flow
 
 /** Line icons of the Receitas prototype (24x24, stroke 2). */
 internal object RecipeIcons {
+    /** Shopping cart, as the menu draws it (prototype Cardapio). */
+    val Cart: ImageVector by lazy { mfpStrokeIcon("RecipeCart", "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01") }
     val More: ImageVector by lazy { mfpStrokeIcon("RecipeMore", "M5 12h.01M12 12h.01M19 12h.01", 2.5f) }
     val Search: ImageVector by lazy { mfpStrokeIcon("RecipeSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
+    val Barcode: ImageVector by lazy { mfpStrokeIcon("RecipeBarcode", "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8") }
     val Edit: ImageVector by lazy { mfpStrokeIcon("RecipeEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
     val Leaf: ImageVector by lazy { mfpStrokeIcon("RecipeLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("RecipeTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
@@ -83,7 +92,8 @@ internal object RecipeIcons {
     val Warning: ImageVector by lazy { mfpStrokeIcon("RecipeWarning", "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z") }
 }
 
-internal const val RECIPES_SPINNER_TAG = "recipes-spinner"
+/** What a recipe screen draws while it loads for the first time: the shape of its own content. */
+internal enum class RecipesShape { Cards, Item, List }
 
 /**
  * Frame of a recipe screen: large TopBar with the overline "Alimentação", scrollable body (16 dp margins on the phone,
@@ -145,11 +155,20 @@ internal fun RecipesFrame(
     }
 }
 
+/**
+ * First load of a recipe screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+ * RN-APP-DADOS-007). `Cards`: the recipes in the columns of the list; `Item`: the panel, the title and the ingredients;
+ * `List`: rows of foods. [what] names it for screen readers.
+ */
 @Composable
-internal fun RecipesLoading() {
-    Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
-        val label = stringResource(R.string.common_loading)
-        MfpSpinner(Modifier.size(32.dp).semantics { contentDescription = label }.testTag(RECIPES_SPINNER_TAG))
+internal fun RecipesLoading(shape: RecipesShape, what: String = stringResource(R.string.recipes_title)) {
+    val label = stringResource(R.string.shell_loading_module, what)
+    MfpFirstLoad(loading = true) {
+        when (shape) {
+            RecipesShape.Cards -> MfpSkeleton(label) { still -> RecipeGrid(List(6) { it }) { MfpSkeletonCard(still, Modifier.fillMaxHeight()) } }
+            RecipesShape.Item -> MfpSkeletonDetail(label)
+            RecipesShape.List -> MfpSkeletonList(label, leading = false, chip = false)
+        }
     }
 }
 
@@ -231,11 +250,12 @@ internal fun SplitOf(values: Macros) {
     )
 }
 
-/** RF-ALI-RESTRICAO-005 C02: "Contém leite · Guilherme" when the user excludes it, "Contém ovo" otherwise. */
+/** RF-ALI-RESTRICAO-005 C02: "Contém leite · Guilherme" when the user excludes it, "Contém ovo" otherwise; "Na família" first ([inFamily]). */
 @Composable
-internal fun AllergenBadges(allergens: List<String>, excluded: List<String>, member: String) {
-    if (allergens.isEmpty()) return
+internal fun AllergenBadges(allergens: List<String>, excluded: List<String>, member: String, inFamily: Boolean = false) {
+    if (allergens.isEmpty() && !inFamily) return
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (inFamily) MfpBadge(stringResource(R.string.recipes_in_family), tone = MfpTone.Success)
         allergens.forEach { a ->
             val name = RecipesFormat.lower(RecipesFormat.allergenName(a))
             MfpBadge(if (a in excluded) stringResource(R.string.recipes_contains_for, name, member) else stringResource(R.string.nutrition_contains, name), tone = MfpTone.Warning)
@@ -274,6 +294,13 @@ internal fun SheetAction(icon: ImageVector, title: String, danger: Boolean = fal
     }
 }
 
+/** The shopping list opens from every section of Alimentação; "Voltar" comes back to the section it was opened from (RF-ALI-COMPRAS-008). */
+@Composable
+internal fun ShoppingListButton() {
+    val navigator = LocalMfpNavigator.current
+    MfpIconButton(RecipeIcons.Cart, stringResource(R.string.shopping_title), { navigator.navigate(MfpRoute.ShoppingList) })
+}
+
 /** Destination section selector (RN-APP-NAV-008), provided by the shell. */
 @Composable
 internal fun SectionNav() {
@@ -308,6 +335,7 @@ internal fun ShowNotice(take: () -> RecipesNotice?, snackbar: SnackbarHostState)
 
 internal fun noticeText(context: android.content.Context, notice: RecipesNotice): String = when (notice) {
     RecipesNotice.Saved -> context.getString(R.string.recipes_saved)
+    RecipesNotice.AddedToFamily -> context.getString(R.string.recipes_added_to_family)
     RecipesNotice.Deleted -> context.getString(R.string.recipes_deleted)
     RecipesNotice.Favorited -> context.getString(R.string.recipes_mark_favorite)
     RecipesNotice.Unfavorited -> context.getString(R.string.recipes_unmark_favorite)
@@ -321,7 +349,7 @@ internal fun commandErrorText(code: String): String = when (code) {
     "ingredient-required" -> stringResource(R.string.recipes_add_one_ingredient)
     "meal-required" -> stringResource(R.string.recipes_pick_one_meal)
     "duplicate-ingredient" -> stringResource(R.string.recipes_duplicate_ingredient)
-    "recipe-not-found" -> stringResource(R.string.recipes_not_found)
+    "recipe-not-found", "base-recipe-not-found" -> stringResource(R.string.recipes_not_found)
     else -> stringResource(R.string.foods_error_generic)
 }
 

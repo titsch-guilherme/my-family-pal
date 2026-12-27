@@ -1,6 +1,7 @@
 // Second step of the branded food load (RF-ALI-ALIMENTO-017 and -020, RN-ALI-ALIMENTO-022, ADR-0074): turns the extract of
 // `extrair.ts` into the files the deploy applies. Deterministic: the same extract gives the same bytes.
-//   <folder>/produtos-de-marca.jsonl.gz  one item per line, grouped by the shard of the table and sorted by id
+//   <folder>/produtos-de-marca.jsonl.gz  the license on the first line, then one item per line, grouped by the shard of the
+//                                        table and sorted by id. It is the open copy too (RN-IDF-SOBRE-009), byte by byte
 //   <folder>/produtos-de-marca.index.bin.gz  the name index the query Lambda opens (`branded-index.ts`)
 //   artefato/manifesto.json              version, source, license, SHA-256 and S3 key of each file: the only part in git
 //   artefato/relatorio.md                what stayed out and why, and what is in
@@ -21,6 +22,23 @@ import { type BrandedFood, type Mapped, type OffProduct, mapProduct } from './ma
 
 export const ITEMS_FILE = 'produtos-de-marca.jsonl.gz';
 export const INDEX_FILE = 'produtos-de-marca.index.bin.gz';
+
+/**
+ * First line of the items file: where the data comes from and its license (ODbL 1.0, 4.2 and 4.3). The file the deploy
+ * applies is the one offered to anyone (RN-IDF-SOBRE-009), so the copy never falls behind the catalog.
+ */
+export const licenseLine = (version: string) => ({
+  database: 'Open Food Facts',
+  source: 'https://world.openfoodfacts.org/',
+  license: 'Open Database License (ODbL) 1.0',
+  licenseUrl: 'https://opendatacommons.org/licenses/odbl/1-0/',
+  contentsLicense: 'Database Contents License (DbCL) 1.0',
+  contentsLicenseUrl: 'https://opendatacommons.org/licenses/dbcl/1-0/',
+  notice: 'Contains information from Open Food Facts, which is made available here under the Open Database License (ODbL).',
+  adaptedBy: 'My Family Pal (https://my-family-pal.com)',
+  adaptations: 'Products sold in the US with a valid barcode and declared calories, protein, carbohydrate and fat; values per 100 g or 100 mL, allergens, diets and category mapped to the ones of the app.',
+  version,
+});
 
 /** The part of the table an item goes to: the last two digits of its id. The load applies one shard at a time. */
 export const shardOf = (foodId: string): string => foodId.slice(-2);
@@ -77,7 +95,7 @@ if (import.meta.main) {
   const index = gzipSync(buildBrandedIndex(mapped.map((m) => m.item), genericWords(foods)), { level: 9 });
   const items: BrandedFood[] = mapped.map((m) => m.item);
   items.sort((a, b) => { const [x, y] = [shardOf(a.foodId) + a.foodId, shardOf(b.foodId) + b.foodId]; return x < y ? -1 : 1; });
-  const jsonl = gzipSync(Buffer.concat(items.map((i) => Buffer.from(`${stable(i)}\n`, 'utf8'))), { level: 9 });
+  const jsonl = gzipSync(Buffer.concat([licenseLine(values.versao), ...items].map((i) => Buffer.from(`${stable(i)}\n`, 'utf8'))), { level: 9 });
   writeFileSync(join(values.saida, ITEMS_FILE), jsonl);
   writeFileSync(join(values.saida, INDEX_FILE), index);
 
@@ -96,6 +114,7 @@ if (import.meta.main) {
       { nome: ITEMS_FILE, chave: key(ITEMS_FILE), sha256: sha256(jsonl), bytes: jsonl.length, itens: items.length },
       { nome: INDEX_FILE, chave: key(INDEX_FILE), sha256: sha256(index), bytes: index.length, itens: items.length },
     ],
+    copiaAberta: { nome: ITEMS_FILE, chave: key(ITEMS_FILE), licenca: 'ODbL 1.0' },
     contagem: { itens: items.length, descartados: [...reasons.values()].reduce((a, b) => a + b, 0), porCategoria: Object.fromEntries(Object.entries(byCategory).sort()) },
   };
   writeFileSync(join(here, 'manifesto.json'), `${JSON.stringify(manifest, null, 2)}\n`);
@@ -133,6 +152,7 @@ if (import.meta.main) {
     '- **0 kcal com macros** (mais de 50 kcal pela conta 4/4/9) é rótulo em branco e conta como sem calorias.',
     '- **Código:** dígito verificador conferido. Códigos que a loja imprime para si (prefixos 02 e 20 a 29, com o peso ou o preço dentro) ficam fora, porque o mesmo código é outro produto na loja seguinte.',
     '- **Alérgenos:** os declarados e os de "pode conter". A fonte junta o trigo em "glúten", então o produto marca os dois.',
+    '- **Cópia aberta:** o arquivo dos produtos traz a fonte e a licença na primeira linha e é o mesmo que qualquer pessoa pode baixar (`RN-IDF-SOBRE-009`).',
     '- **Estado:** líquido quando o rótulo mede a porção em mL.',
     '',
   ].join('\n'));

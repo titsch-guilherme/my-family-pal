@@ -18,6 +18,7 @@ export function commandErrorText(code: string | undefined): string | undefined {
     case 'duplicate-ingredient':
       return t.recipes.duplicateIngredient;
     case 'recipe-not-found':
+    case 'base-recipe-not-found':
       return t.recipes.notFound;
     default:
       return t.foods.errorGeneric;

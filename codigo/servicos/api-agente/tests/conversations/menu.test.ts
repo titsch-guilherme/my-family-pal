@@ -79,6 +79,23 @@ describe('a meal of the menu, with the real services', () => {
     expect(summariesOf(world)).toEqual(['Ajustar refeição: Jantar · 8 de dezembro: Peixe → Sopa']);
   });
 
+  it('[RN-ALI-CARDAPIO-018] the amount of a flexible ingredient changes for one person, and the card says of whom and from what', async () => {
+    const { world, menuId } = await setup();
+    const where = { menuId, date: TODAY, meal: 'dinner' };
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: 'Arroz', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 350, proteinG: 7, carbsG: 78, fatG: 1 } });
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Curry', servings: 1, meals: ['dinner'], ingredients: [{ foodId, measureId: 'gram', quantity: 60, flexible: true }] });
+    const { marinaId } = world.family;
+    const amountOf = (amount: number, id = foodId) => ({ ingredientAmounts: [{ memberId: marinaId, foodId: id, amount }] });
+    // Not of the recipe that is there, nor while it is swapped: the amounts of the new one are only known after.
+    expect(await refused(world, 'update_menu_meal', { ...where, ...amountOf(50) })).toContain('Only the flexible ingredients');
+    expect(await refused(world, 'update_menu_meal', { ...where, recipeId, ...amountOf(50) })).toContain('not while the recipe is swapped');
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'UpdateMenuMeal', { ...where, recipeId, servings: [{ memberId: marinaId, servings: 1 }] });
+    expect((await ask(world, 'update_menu_meal', { ...where, ...amountOf(50) }, true)).meta).toBe('Jantar · Hoje: Curry · Arroz (Marina) 60 g → 50 g');
+    const dinner = (await menuOf(world))?.meals.find(({ date, meal }) => date === TODAY && meal === 'dinner');
+    expect(dinner).toMatchObject({ servings: expect.arrayContaining([expect.objectContaining({ memberId: marinaId, ingredientAmounts: { [foodId]: 50 } })]) });
+    expect(await refused(world, 'update_menu_meal', { ...where, ingredientAmounts: [{ memberId: 'stranger', foodId, amount: 50 }] })).toContain('not in the family');
+  });
+
   it('is repeated in others, saying what each one had', async () => {
     const { world, menuId, soup, approve } = await setup();
     await world.onScreen(PEOPLE.marina, 'nutrition', 'UpdateMenuMeal', { menuId, date: TODAY, meal: 'dinner', recipeId: soup });

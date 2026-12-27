@@ -215,7 +215,7 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(item).toBeVisible();
     await item.click();
     await page.getByRole('dialog', { name: 'Frango grelhado · 1 porção' }).getByRole('button', { name: /^Alterar quantidade/ }).click();
-    await expect(main(page).getByRole('region', { name: 'Frango grelhado' })).toContainText(/Almoço · registrado por você às \d{2}:\d{2}/);
+    await expect(main(page).getByRole('region', { name: 'Frango grelhado' })).toContainText(/Almoço · registrado por você às \d{1,2}:\d{2}/);
     await main(page).getByRole('link', { name: 'Voltar' }).click();
     await whose(page, 'Você').click();
     await expect(meal(page, 'Almoço').getByRole('button', { name: /^Frango grelhado, 1 porção · do cardápio/ })).toHaveCount(0);

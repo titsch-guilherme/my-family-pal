@@ -48,6 +48,19 @@ class ReadYourWritesTest {
     }
 
     @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the next account does not wait for the writes of the one that left`() = runTest {
+        val versions = ReadYourWrites()
+        versions.record(listOf(AggregateVersion("food/f-1", 3)))
+        versions.clear()
+        assertEquals(null, versions.minVersion("food/f-1"))
+        assertEquals(null, versions.latestVersion("food/f-1"))
+        var asked: List<AggregateVersion>? = null
+        versions.readMany({ true }) { pending -> asked = pending; MfpResult.Success(Unit) }
+        assertEquals(emptyList(), asked)
+        assertEquals(0L, currentTime)
+    }
+
+    @Test
     fun `(RNF-CQRS-CONS-001) ADR-0078 at most 50 pairs, the newest writes, and a newer version moves to the end`() = runTest {
         val versions = ReadYourWrites()
         (1..60).forEach { versions.record(listOf(AggregateVersion("session/s-$it", 1))) }

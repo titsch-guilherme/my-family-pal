@@ -11,7 +11,7 @@ body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
 @media (min-width: 600px) { body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; } }
 /* The internal screens have no navigation bar. */
 body:has(.tk-form):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
-.mfp-snackbar__text:last-child { padding-right: 10px; }
+body:has(.tk-page, .tk-form) .mfp-snackbar__text:last-child { padding-right: 10px; }
 .tk-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
 .tk-scroll > * { flex: none; }
 .tk-scroll .mfp-chip__icon, .tk-chips .mfp-chip__icon { display: contents; }

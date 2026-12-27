@@ -19,6 +19,19 @@ import Testing
         #expect(w.changes.take().map(noticeText) == "Refeição salva.")
     }
 
+    @Test("[RF-ALI-CARDAPIO-004] C01 Trocar a receita - a semana lida com atraso depois de salvar entra sozinha na tela (DIV-1310)")
+    func rfAliCardapio004C01Late() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = await w.week(nextWeek)
+        m.rereadDelays = [.seconds(3)]
+        w.changes.changed(.mealSaved)
+        await m.load() // the view still has the week as it was
+        #expect(m.menu != nil)
+        await w.edit { $0.menus[nextWeek] = nil }
+        await m.rereadTask?.value
+        #expect(m.menu == nil)
+    }
+
     @Test("[RF-ALI-CARDAPIO-004] C02 Ajustar porção manualmente - a porção fica marcada como manual")
     func rfAliCardapio004C02() async throws {
         let w = await MenuWorld().withDraft()

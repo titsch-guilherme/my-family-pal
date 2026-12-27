@@ -10,4 +10,7 @@ import MFPNavigation
     static func play(_ sound: MFPNavigation.RestSound = RestSoundInUse.shared.sound) {
         MfpRestSoundPlayer.play(fileName: sound.fileName)
     }
+
+    /// Descanso pulado, ajustado ou em pausa: o som que já começou para (RN-SAU-EXECUCAO-013 e -014).
+    static func cancel() { MfpRestSoundPlayer.cancel() }
 }

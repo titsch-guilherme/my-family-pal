@@ -1,5 +1,6 @@
 import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
 import { registerQueryRoutes } from '../adapters/inbound/http/routes.ts';
+import { registerOpenDataRoute } from '../adapters/inbound/http/open-data-route.ts';
 import { SERVICE_NAME } from '../service-info.ts';
 import type { Container } from './container.ts';
 
@@ -21,5 +22,6 @@ export const buildApp = (container: Container, extras: AppExtras = {}): ServiceA
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
   registerQueryRoutes(app, container.handlers);
+  registerOpenDataRoute(app, container.openCopy);
   return app;
 };

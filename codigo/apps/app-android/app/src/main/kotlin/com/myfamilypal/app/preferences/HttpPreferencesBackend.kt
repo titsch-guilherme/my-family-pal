@@ -24,6 +24,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import javax.inject.Inject
 
@@ -43,6 +44,7 @@ class HttpPreferencesBackend @Inject constructor(private val api: ApiClient) : P
             language = update.language?.let { TimedValueDto(it.value?.let { l -> JsonPrimitive(l.tag) } ?: JsonNull, it.updatedAt) },
             units = update.units?.let { TimedValueDto(it.value?.let { u -> json.encodeToJsonElement(UnitChoice.serializer(), u) } ?: JsonNull, it.updatedAt) },
             restSound = update.restSound?.let { TimedValueDto(it.value?.let { s -> JsonPrimitive(s.wire) } ?: JsonNull, it.updatedAt) },
+            homeBestStreak = update.homeBestStreak?.let { TimedValueDto(JsonPrimitive(it.value), it.updatedAt) },
             notices = update.notices.takeIf { it.isNotEmpty() }?.map { NoticeChangeDto(it.key, it.dismissed, it.updatedAt) },
         )
         val r = api.command<UpdateMyPreferencesBody, CommandAck>(PreferencesContracts.updateMyPreferences, body)
@@ -65,6 +67,7 @@ internal fun MyPreferencesDto.toDomain() = MemberPreferences(
     units = units?.let { t -> Timed((t.value as? JsonObject)?.let { runCatching { json.decodeFromJsonElement(UnitChoice.serializer(), it) }.getOrNull() }, t.updatedAt) },
     // An unknown sound (a newer app wrote it) reads as Classic, the default.
     restSound = restSound?.let { Timed(RestSound.of((it.value as? JsonPrimitive)?.contentOrNull), it.updatedAt) },
+    homeBestStreak = homeBestStreak?.let { t -> (t.value as? JsonPrimitive)?.intOrNull?.let { Timed(it, t.updatedAt) } },
     dismissedNotices = dismissedNotices.map { DismissedNotice(it.key, it.dismissedAt) },
 )
 

@@ -43,4 +43,22 @@ import Testing
         f.switchMode(toPercent: false)
         #expect([f.carbs, f.protein, f.fat] == ["248", "138", "73"])
     }
+
+    @Test("[RF-ALI-MACRO-009] C04 Trocar de modo com o app em inglês: as calorias com vírgula de milhar continuam valendo")
+    func rfAliMacro009C04English() async throws {
+        let s = try #require(await FoodsWorld().targets().current)
+        T.portuguese = false  // after the world, which starts in Portuguese
+        defer { T.portuguese = true }
+        var f = TargetsForm(s.data.targets)
+        // The field shows 2.200 kcal as "2,200" in English: read as 2200, not as 2,2 or as invalid.
+        #expect(f.kcal == "2,200")
+        let g = try #require(f.fromPercent)
+        #expect(g.carbs == 248 && g.protein == 138 && g.fat == 73)
+        f.switchMode(toPercent: false)
+        #expect([f.carbs, f.protein, f.fat] == ["248", "138", "73"])
+        f.switchMode(toPercent: true)
+        f.kcal = "2,000"
+        #expect(f.input() != nil)
+        #expect(TargetsForm.whole("2,000") == 2000 && TargetsForm.whole("2.000") == 2000)
+    }
 }

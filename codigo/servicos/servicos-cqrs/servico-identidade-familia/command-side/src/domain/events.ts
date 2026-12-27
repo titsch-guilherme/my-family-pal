@@ -20,6 +20,7 @@ export interface EventDataMap {
   readonly UserAccountRegistered: { readonly userId: string };
   readonly UserTermsAccepted: { readonly userId: string; readonly termsVersion: string };
   readonly UserAccountDeleted: { readonly userId: string };
+  readonly UserDataExportRequested: { readonly exportId: string; readonly userId: string };
   readonly UserPreferencesUpdated: { readonly userId: string; readonly changedFields: ReadonlyArray<PreferenceField> };
   readonly UserBlocked: AccountInFamily;
   readonly UserUnblocked: AccountInFamily;

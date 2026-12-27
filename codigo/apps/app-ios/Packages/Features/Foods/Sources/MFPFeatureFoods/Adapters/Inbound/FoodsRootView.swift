@@ -9,6 +9,8 @@ public struct FoodsRootView: View {
     let changes: FoodsChanges
     let sectionNav: AnyView?
     let onDepthChange: (Bool) -> Void
+    /// The form another section opened (Cadastrar alimento from a recipe) closed: the food registered, or nil when cancelled.
+    let onCreateDone: ((String?) -> Void)?
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
     @State private var flow: FoodsFlow
@@ -17,14 +19,18 @@ public struct FoodsRootView: View {
     @State private var snackbar = MfpSnackbarCenter()
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
-                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                onDepthChange: @escaping (Bool) -> Void = { _ in }, onCreateDone: ((String?) -> Void)? = nil) {
         self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+        self.onCreateDone = onCreateDone
+        flow.asked = onCreateDone != nil
         _flow = State(initialValue: flow)
         _list = State(initialValue: FoodsListModel(useCases: useCases, changes: changes))
     }
 
     public var body: some View {
-        screen
+        // The container is always there: on an empty view (the model of the screen comes in `prepare`) `onAppear` is lost when
+        // the section opens straight on an inner screen, and the screen stays blank (DIV-1300).
+        ZStack { screen }
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
@@ -38,9 +44,15 @@ public struct FoodsRootView: View {
     @ViewBuilder private var screen: some View {
         switch flow.screen {
         case nil:
-            FoodsListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) }, onCreate: { flow.push(.create(barcode: nil)) })
+            FoodsListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) }, onCreate: { flow.push(.create(barcode: nil)) },
+                          onBarcode: { flow.push(.barcode) })
         default:
-            FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
+            FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow, onCreateDone: onCreateDone.map { done in
+                { id in
+                    _ = changes.take() // the section that asked shows the food itself
+                    done(id)
+                }
+            })
         }
     }
 }
@@ -51,6 +63,7 @@ final class FoodsScreenModels {
     var detail: FoodDetailModel?
     var form: FoodFormModel?
     var family: FamilyFoodModel?
+    var barcode: FoodBarcodeModel?
 
     func prepare(_ screen: FoodsScreen?, useCases: FoodsUseCases, changes: FoodsChanges) {
         switch screen {
@@ -58,9 +71,11 @@ final class FoodsScreenModels {
         case .create(let code): if form == nil || form?.foodId != nil || form?.barcode != code { form = FoodFormModel(foodId: nil, barcode: code, useCases: useCases, changes: changes) }
         case .edit(let id): if form?.foodId != id || form?.saved == true { form = FoodFormModel(foodId: id, useCases: useCases, changes: changes) }
         case .measures(let id), .allergens(let id): family = FamilyFoodModel(foodId: id, useCases: useCases, changes: changes)
+        case .barcode: if barcode == nil { barcode = FoodBarcodeModel(useCases: useCases, changes: changes) }
         default: break
         }
         if case .create = screen {} else if case .edit = screen {} else { form = nil }
+        if screen != .barcode { barcode = nil }
     }
 }
 
@@ -70,17 +85,22 @@ struct FoodsCatalogScreen: View {
     let models: FoodsScreenModels
     let snackbar: MfpSnackbarCenter
     let flow: FoodsFlow
+    var onCreateDone: ((String?) -> Void)?
 
+    // The screen belongs to its model: `prepare` may change the model after the screen is already there, and only a new
+    // screen loads again (DIV-1304).
     var body: some View {
         switch screen {
         case .detail:
-            if let m = models.detail { FoodDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
+            if let m = models.detail { FoodDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }).id(ObjectIdentifier(m)) }
         case .create, .edit:
-            if let m = models.form { FoodFormView(model: m, onBack: { flow.pop() }) }
+            if let m = models.form { FoodFormView(model: m, onBack: { if let onCreateDone, flow.answersRequest { onCreateDone(m.savedId) } else { flow.pop() } }).id(ObjectIdentifier(m)) }
         case .measures:
-            if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }) }
+            if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         case .allergens:
-            if let m = models.family { FoodAllergensView(model: m, onBack: { flow.pop() }) }
+            if let m = models.family { FoodAllergensView(model: m, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
+        case .barcode:
+            if let m = models.barcode { FoodBarcodeView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onReplace: { flow.replace($0) }) }
         default:
             EmptyView()
         }

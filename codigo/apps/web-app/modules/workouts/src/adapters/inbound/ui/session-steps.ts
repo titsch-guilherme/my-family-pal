@@ -24,10 +24,17 @@ const MIN_PX = 60;
 /** The edges belong to the browser's own back and forward gestures. */
 const EDGE_PX = 24;
 
+/**
+ * The browser keeps the vertical scroll and the zoom. Without this, Chrome takes a swipe to the right as its own "back" and
+ * the person leaves the session (DIV-2015).
+ */
+const SWIPE_STYLE = { touchAction: 'pan-y pinch-zoom' } as const;
+
 /** Swiping left goes to the next page and right to the previous one; a vertical scroll or a touch on a field does not. */
 export function useSwipe(onPrevious: () => void, onNext: () => void) {
   const from = useRef<{ x: number; y: number } | null>(null);
   return {
+    style: SWIPE_STYLE,
     onTouchStart: (e: TouchEvent) => {
       const p = e.touches.length === 1 ? e.touches[0]! : null;
       const field = e.target instanceof Element && e.target.closest('input, textarea');

@@ -4,6 +4,7 @@ import { FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
 import { NEXT_WEEK, WEEK, generate, menuOf, setTargets } from './menu-helpers.ts';
 import type { FlexibleIngredient } from '../src/domain/diary.ts';
 import { dishFor, fitToTargets, type Adjustable } from '../src/domain/flexible.ts';
+import { snapshotOf, type Dish } from '../src/domain/menu.ts';
 import { needsOf } from '../src/domain/shopping.ts';
 
 const SATURDAY = '2026-12-12';
@@ -219,6 +220,16 @@ describe('Lista de compras com as quantidades ajustadas (RN-ALI-COMPRAS-004)', (
     ];
     const needs = needsOf({ meals: [{ date: SATURDAY, meal: 'lunch', recipe, servings }] }, SATURDAY);
     expect(Object.fromEntries(needs.map((n) => [n.foodId, n.amount]))).toEqual({ TOMATO: 200, OIL: 50, CHICKEN: 250 });
+  });
+});
+
+describe('O cardápio guardado (RN-ALI-CARDAPIO-017)', () => {
+  it('[RN-ALI-CARDAPIO-017] guarda os nutrientes do ingrediente flexível com quatro algarismos, para a semana caber num item', () => {
+    const measure = { measureId: 'gram', measureName: 'g', quantity: 100, baseAmount: 100, baseUnit: 'g' as const };
+    const values = { kcal: 100, proteinG: 5, carbsG: 10, fatG: 5 };
+    const rice = { foodId: 'RICE', name: 'Arroz', ...measure, values, nutrients: { fiberG: 1, sodiumMg: 1234.5 }, flexible: true };
+    const dish = { recipeId: 'R', name: 'R', servings: 7, meals: ['lunch'], prepMinutes: null, ingredients: [rice], perServing: values, nutrientsPerServing: {}, allergens: [], notForDiets: [] };
+    expect(snapshotOf(dish as unknown as Dish).flexibleIngredients![0]!.nutrients).toEqual({ fiberG: 0.1429, sodiumMg: 176.4 });
   });
 });
 

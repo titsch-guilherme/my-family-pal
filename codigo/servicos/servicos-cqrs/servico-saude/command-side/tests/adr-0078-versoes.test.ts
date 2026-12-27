@@ -58,6 +58,24 @@ describe('ADR-0078 versions nos commands da saúde (DEC-900)', () => {
     expect(versionsOf(renamed.body)).toContainEqual({ aggregateId: `workout/${id}`, version: 2 });
   });
 
+  it('[RF-APP-DADOS-006] a set logged and a draft saved answer no version: without an event, the projection never gets it (DIV-1631)', async () => {
+    const h = await makeHarness();
+    const a = await h.simpleWorkout('guilherme', 'Treino A', EX.bench);
+    const start = await h.send(PEOPLE.guilherme, 'StartWorkoutSession', { memberId: 'guilherme', sessionId: 'S-1', workoutId: a });
+    expect(versionsOf(start.body)).toContainEqual({ aggregateId: 'session/S-1', version: 1 });
+    const logged = await h.send(PEOPLE.guilherme, 'LogWorkoutSet', { sessionId: 'S-1', exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 40 });
+    expect(logged.status).toBe(200);
+    expect(logged.body).not.toHaveProperty('versions');
+    const { revision, exercises } = h.doc<Session>('SESSION', 'S-1') as Session;
+    const draft = await h.send(PEOPLE.guilherme, 'UpdateWorkoutSessionDraft', {
+      sessionId: 'S-1',
+      revision: revision + 1,
+      exercises: exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds, supersetGroup: e.supersetGroup })),
+    });
+    expect(draft.status, JSON.stringify(draft.body)).toBe(200);
+    expect(draft.body).not.toHaveProperty('versions');
+  });
+
   it('[RF-APP-DADOS-006] discarding answers the removed session with the version after the last one', async () => {
     const h = await makeHarness();
     const a = await h.simpleWorkout('guilherme', 'Treino A', EX.bench);

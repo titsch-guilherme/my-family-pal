@@ -130,6 +130,8 @@ describe('ADR-0078 minVersion e versions nas consultas da alimentação (DEC-900
       GetDietaryRestrictions: me,
       SearchRecipes: {},
       GetRecipe: { recipeId: 'R1' },
+      SearchBaseRecipes: {},
+      GetBaseRecipe: { baseRecipeId: 'receita-feijao-caseiro' },
       GetWeeklyMenu: { weekStart: WEEK },
       GetMenuSetupGuide: {},
       GetHomeNutritionSummary: { date: TODAY, from: TODAY },

@@ -15,7 +15,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 - **Ler a própria escrita** (ADR-0078, DEC-900): `read-scopes.json` diz os tipos de documento que cada query lê; toda query aceita `versions` e a de um item aceita `minVersion`.
 - **Eventos** (`events/<Nome>.v1.json`): campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.nutrition.<Nome>.v1`), **sem** valores nutricionais, nomes de alimentos, metas nem restrições (dado de saúde, `RNF-PRIV-004`).
 - Unidades: valores por 100 g (sólido) ou 100 mL (líquido); quantidades na medida escolhida, convertidas pelo serviço (ADR-0047).
-- Validação: os 71 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
+- Validação: os 74 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -27,6 +27,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`CMD-DismissMenuSetupGuide`](commands/DismissMenuSetupGuide.v1.json) | Dispensa o guia de primeiro uso do cardápio só para o membro que dispensou, em todos os aparelhos dele. | não exposto | RF-ALI-CARDAPIO-013 |
 | [`CMD-DismissMenuWarnings`](commands/DismissMenuWarnings.v1.json) | Dispensa avisos do cardápio só para o membro que dispensou, em todos os aparelhos dele, até o cardápio mudar. | não exposto | RF-ALI-CARDAPIO-009 |
 | [`CMD-CreateRecipe`](commands/CreateRecipe.v1.json) | Cria uma receita da família com ingredientes do catálogo em medidas do alimento, porções e refeições em que se aplica. | create_recipe | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008, RF-ALI-RECEITA-012 |
+| [`CMD-AddRecipeToFamily`](commands/AddRecipeToFamily.v1.json) | Copia uma receita do app para a família: nome, rendimento, refeições e ingredientes. | não exposto | RF-ALI-RECEITA-010 |
 | [`CMD-UpdateRecipe`](commands/UpdateRecipe.v1.json) | Altera uma receita da família; cardápios já gerados guardam a cópia dos valores. | update_recipe | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008, RF-ALI-RECEITA-012 |
 | [`CMD-DeleteRecipe`](commands/DeleteRecipe.v1.json) | Exclui uma receita da família; cardápios existentes não mudam. | delete_recipe | RF-ALI-RECEITA-005 |
 | [`CMD-AddFoodToFamilyCatalog`](commands/AddFoodToFamilyCatalog.v1.json) | Cria um alimento da família vinculado a um item do catálogo base, com os valores copiados e a porção padrão editável. | add_food_to_family_catalog | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-009 |
@@ -60,6 +61,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`QRY-GetHomeNutritionSummary`](queries/GetHomeNutritionSummary.v1.json) | Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia. Aprovada na rodada r11 do módulo 07 (INI-P-20). | não exposto | RF-INI-PAINEL-002, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-010, RF-INI-PAINEL-011, RF-INI-PAINEL-012, RF-INI-PASSOS-004 |
 | [`QRY-SearchRecipes`](queries/SearchRecipes.v1.json) | Receitas da família por nome e refeição. | search_recipes | RF-ALI-RECEITA-001 |
 | [`QRY-GetRecipe`](queries/GetRecipe.v1.json) | Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção. | get_recipe | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009, RF-ALI-RECEITA-012 |
+| [`QRY-SearchBaseRecipes`](queries/SearchBaseRecipes.v1.json) | Receitas do app (catálogo base de receitas) por nome e refeição, com a cópia que a família já tem. | não exposto | RF-ALI-RECEITA-010 |
+| [`QRY-GetBaseRecipe`](queries/GetBaseRecipe.v1.json) | Receita do app, só leitura: ingredientes com as quantidades, valores por ingrediente e por porção, e a cópia que a família já tem. | não exposto | RF-ALI-RECEITA-010 |
 | [`QRY-SearchFoods`](queries/SearchFoods.v1.json) | Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado. | search_foods | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 |
 | [`QRY-GetFood`](queries/GetFood.v1.json) | Alimento com valores por 100 g/mL, medidas, nutrientes, distribuição das calorias por macro, categoria, alérgenos e selo. | get_food | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019 |
 | [`QRY-LookupFoodByBarcode`](queries/LookupFoodByBarcode.v1.json) | Procura um produto pelo código (EAN/UPC) no catálogo da família e no base. | lookup_food_by_barcode | RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-008, RF-ALI-DIARIO-004 |
@@ -74,7 +77,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`EVT-WeeklyMenuApproved`](events/WeeklyMenuApproved.v1.json) | Cardápio aprovado. | não exposto | RF-ALI-CARDAPIO-005 |
 | [`EVT-MenuSetupGuideDismissed`](events/MenuSetupGuideDismissed.v1.json) | Guia de primeiro uso do cardápio dispensado por um membro. | não exposto | RF-ALI-CARDAPIO-013 |
 | [`EVT-MenuWarningsDismissed`](events/MenuWarningsDismissed.v1.json) | Avisos do cardápio de uma semana dispensados por um membro. | não exposto | RF-ALI-CARDAPIO-009 |
-| [`EVT-RecipeCreated`](events/RecipeCreated.v1.json) | Receita criada. | não exposto | RF-ALI-RECEITA-003 |
+| [`EVT-RecipeCreated`](events/RecipeCreated.v1.json) | Receita criada. | não exposto | RF-ALI-RECEITA-003, RF-ALI-RECEITA-010 |
 | [`EVT-RecipeUpdated`](events/RecipeUpdated.v1.json) | Receita alterada. | não exposto | RF-ALI-RECEITA-004 |
 | [`EVT-RecipeDeleted`](events/RecipeDeleted.v1.json) | Receita excluída. | não exposto | RF-ALI-RECEITA-005 |
 | [`EVT-FoodCreated`](events/FoodCreated.v1.json) | Alimento da família criado (cadastro ou vínculo com o base). | não exposto | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-005 |

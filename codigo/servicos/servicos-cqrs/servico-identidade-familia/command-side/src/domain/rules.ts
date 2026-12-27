@@ -169,7 +169,7 @@ export const deleteUserAccount = (d: Draft, userId: string, authTime: number | u
   const user = d.requireUser(userId);
   const nowSeconds = Math.floor(d.ctx.now.getTime() / 1000);
   if (authTime === undefined || nowSeconds - authTime > REAUTHENTICATION_WINDOW_SECONDS) {
-    throw new ForbiddenError('Sign in with Google again to delete the account.', 'reauthentication-required');
+    throw new ForbiddenError('Sign in again to delete the account.', 'reauthentication-required');
   }
   return eraseAccount(d, user);
 };
@@ -697,7 +697,7 @@ const clamped = (update: PreferencesUpdate, now: Date): PreferencesUpdate => {
 
 /**
  * CMD-UpdateMyPreferences (RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-APP-NAV-010, RF-IDF-MEMBRO-011,
- * RF-IDF-MEMBRO-012, RF-SAU-EXECUCAO-014, RF-INI-PAINEL-008): only the account owner, on their own account. The latest change wins per field (of
+ * RF-IDF-MEMBRO-012, RF-INI-PAINEL-008): only the account owner, on their own account. The latest change wins per field (of
  * two best streaks, the largest); one that loses changes nothing and emits nothing, and the answer carries what is stored
  * so the device can apply it.
  */

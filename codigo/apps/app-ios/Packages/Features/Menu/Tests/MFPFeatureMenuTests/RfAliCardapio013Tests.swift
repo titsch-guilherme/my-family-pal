@@ -34,6 +34,21 @@ import Testing
         #expect(links == [.targets(memberId: "marina"), .recipesOfGroup("snacks"), .recipesOfGroup("breakfast")])
     }
 
+    @Test("[RF-ALI-CARDAPIO-013] C03 Passo concluído em outra tela - ao voltar o guia mostra a meta definida, também com a leitura atrasada (DIV-1312)")
+    func rfAliCardapio013C03Back() async throws {
+        let world = MenuWorld(.firstMenu)
+        let m = await world.week()
+        m.rereadDelays = [.seconds(1)]
+        #expect(m.s?.guide?.steps.first?.done == false)
+        await m.load() // back from the target; the view still has the guide as it was
+        await world.edit { $0.withTargets = ["guilherme", "marina"] }
+        await m.rereadTask?.value
+        #expect(m.s?.guide?.steps.first?.done == true)
+        await world.edit { $0.withTargets = ["guilherme"] }
+        await m.load()
+        #expect(m.s?.guide?.steps.first?.done == false)
+    }
+
     @Test("[RF-ALI-CARDAPIO-013] C04 Gerar sem terminar o guia - Gerar cardápio abre a folha")
     func rfAliCardapio013C04() async throws {
         let m = await MenuWorld(.firstMenu).week()
@@ -41,6 +56,17 @@ import Testing
         m.sheet = .generate  // the guide's footer button (MenuViews.setupGuide)
         #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(fakeMenuToday.adding(days: -5)))
         #expect(m.menu != nil)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-013] C05 O guia some com o primeiro cardápio - outra semana sem cardápio fica sem o guia")
+    func rfAliCardapio013C05() async throws {
+        let m = await MenuWorld(.firstMenu).week()
+        #expect(m.s?.guide?.visible == true)
+        let monday = fakeMenuToday.adding(days: -5)
+        #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(monday))
+        await m.goWeek(monday.adding(days: 7))
+        #expect(m.s?.menu == .ready(nil))
+        #expect(try #require(m.s?.guide).visible == false) // MenuViews shows the empty week, as after "Dispensar"
     }
 
     @Test("[RF-ALI-CARDAPIO-013] C06 Dispensar o guia - volta a semana vazia e não aparece mais para o membro")

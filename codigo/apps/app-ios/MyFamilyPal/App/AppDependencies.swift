@@ -35,9 +35,10 @@ struct FeatureModules {
     let assistant: AssistantModule
 }
 
-/// What sign-out erases besides the cache. The session provider is made before the modules, so they arrive here later.
+/// What the end of the session erases besides the cache. The session provider is made before the modules, so they arrive here later.
 @MainActor private final class SignOutCleanup {
     var workouts: WorkoutsModule?
+    var home: (@MainActor () -> Void)?
 }
 
 /// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual). Cada variante
@@ -60,6 +61,8 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
+    /// The workout in progress, above the navigation of the main screens (RF-SAU-EXECUCAO-015).
+    let sessionBar: SessionBarModel
     /// The Home's state, kept while the app runs (the Home keeps its data between destinations).
     @ObservationIgnored private(set) lazy var homeModel: HomeModel = home.makeModel(preferences: router.preferences, connectivity: connectivity)
     /// Modules the Home reads and shows here: those of the destinations this variant has (ADR-0051, DEC-330).
@@ -90,6 +93,7 @@ final class AppDependencies {
         let session = AppSession(inner: inner) {
             await cache.removeAll()
             await cleanup.workouts?.signedOut()
+            await cleanup.home?()
             await router.sessionEnded()
         }
         self.config = config
@@ -119,9 +123,21 @@ final class AppDependencies {
         recipes = built.recipes
         menu = built.menu
         workouts = built.workouts
+        sessionBar = built.workouts.makeSessionBarModel()
         cleanup.workouts = built.workouts
         goals = built.goals
         assistant = built.assistant
+        cleanup.home = { [weak self] in
+            self?.homeModel.reset()
+            self?.homeModel.sessionName = nil
+        }
+        // Another family on the same account (DIV-2101): neither the Home nor the device keeps the previous one (ADR-0038).
+        router.onFamilyChange = { [weak self] in
+            await cache.removeAll()
+            guard let self else { return }
+            homeModel.reset()
+            Task { await self.family.refreshBadge() }
+        }
     }
 
     /// Primeira tela: introdução sem sessão; com sessão, o destino da conta (RF-IDF-AUTH-005/-006).

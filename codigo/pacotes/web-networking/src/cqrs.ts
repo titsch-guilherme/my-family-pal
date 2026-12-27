@@ -28,6 +28,8 @@ export interface QueryCall {
    * URL ends up in access logs and in the telemetry. Only the management API reads it (ADR-0061).
    */
   readonly sensitiveParams?: Readonly<Record<string, unknown>>;
+  /** IANA zone of who asks (`X-Time-Zone`), for a query that depends on what "today" is. */
+  readonly timeZone?: string;
   readonly signal?: AbortSignal;
 }
 
@@ -61,7 +63,10 @@ export async function query<TResult>(client: HttpClient, call: QueryCall): Promi
     method: 'GET',
     path: queryPath(call.service, call.major ?? 1, call.name),
     ...(call.params ? { query: call.params } : {}),
-    ...(call.sensitiveParams ? { headers: { [ADMIN_PARAMS_HEADER]: encodeAdminParams(call.sensitiveParams) } } : {}),
+    headers: {
+      ...(call.sensitiveParams ? { [ADMIN_PARAMS_HEADER]: encodeAdminParams(call.sensitiveParams) } : {}),
+      ...(call.timeZone ? { 'x-time-zone': call.timeZone } : {}),
+    },
     ...(call.signal ? { signal: call.signal } : {}),
   });
   return response.data;

@@ -243,19 +243,34 @@ def cmd_testes(a) -> None:
     cfg = config(mod)
     destino = os.path.join(R, pasta_mod(mod), LOCAL, "testes")
     os.makedirs(destino, exist_ok=True)
+    pedidas = [j.strip() for j in (a.jornadas or "").split(",") if j.strip()]
+    if pedidas and not a.executar:
+        sys.exit("`--jornadas` pede `--executar`.")
     if a.executar:
         so = set(a.componentes.split(",")) if a.componentes else None
+        rodou = False
         for s in cfg["suites"]:
             if so and s["componente"] not in so and f"{s['componente']}/{s['nome']}" not in so:   # componente ou componente/suíte
                 continue
+            titulos = jornadas_da_suite(mod, s)
+            if pedidas:   # só as suítes do Maestro que têm todas as jornadas pedidas
+                if not set(pedidas) <= set(titulos):
+                    continue
+                rodou = True
             req = s.get("requer") or []
             req = [req] if isinstance(req, str) else req
             if req and not any(disponivel(x, os.path.join(R, s["pasta"])) for x in req):
                 print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
                 continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
-            if os.path.exists(arq):   # suíte que para antes de escrever o XML (pré-voo do rodar.sh) não herda o resultado anterior
-                os.remove(arq)
+            antes = None
+            if pedidas and casos_junit(arq):
+                with open(arq, encoding="utf-8") as f:
+                    antes = (f.read(), ler_json(os.path.relpath(arq + ".meta.json", R), {}))
+            # A rodada parcial escreve à parte e só troca o resultado no fim: interrompida, o anterior fica como estava.
+            saida = arq + ".parcial" if pedidas else arq
+            if os.path.exists(saida):   # suíte que para antes de escrever o XML (pré-voo do rodar.sh) não herda o resultado anterior
+                os.remove(saida)
             if s.get("resultados"):   # resultados antigos não entram na execução nova
                 for velho in glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True):
                     os.remove(velho)
@@ -263,14 +278,18 @@ def cmd_testes(a) -> None:
             if os.path.isdir(pasta_saida):
                 shutil.rmtree(pasta_saida)
             os.makedirs(pasta_saida, exist_ok=True)
-            cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", arq)
+            cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", saida)
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
-            r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True)
+            r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
+                               env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
+            if pedidas:
+                meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
+                os.replace(saida, arq)
             with open(arq + ".meta.json", "w", encoding="utf-8") as f:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
             tot = resumo_junit([arq])
@@ -285,6 +304,9 @@ def cmd_testes(a) -> None:
                 n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
                                            cap.get("dados", "app com adaptadores simulados"))
                 print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+        if pedidas and not rodou:
+            sys.exit(f"Nenhuma suíte de jornadas de {mod}, nos componentes pedidos, tem todas estas: {', '.join(pedidas)}. "
+                     "Jornada que só roda numa plataforma pede `--componentes`.")
     xs = sorted(glob.glob(os.path.join(destino, "*.xml")))
     print(f"\nResultados em {os.path.relpath(destino, R)}: {len(xs)} arquivo(s)")
     for x in xs:
@@ -356,7 +378,7 @@ def nomes_swift() -> dict[str, str]:
 def carregar_testes(mod: str) -> dict:
     """{'suites': [...], 'por_rf': {rid: {componente: [casos]}}}"""
     pasta = os.path.join(R, pasta_mod(mod), LOCAL, "testes")
-    suites, por_rf = [], {}
+    suites, por_rf, de_jornada = [], {}, {}
     for x in sorted(glob.glob(os.path.join(pasta, "*.xml"))):
         base = os.path.basename(x)[:-4]
         comp, _, nome = base.partition("__")
@@ -373,17 +395,21 @@ def carregar_testes(mod: str) -> dict:
                     c["nome"] = f"{mapa[func]} ({func})"
         tot = resumo_junit([x])
         suites.append({"componente": comp, "nome": nome or comp, "arquivo": os.path.relpath(x, R), **tot, **meta})
+        if comp in ("app-android", "app-ios") and nome in ("e2e", "maestro"):
+            de_jornada.setdefault(comp, []).extend(
+                {**c, "sha": (meta.get("jornadas") or {}).get(c["nome"], meta).get("sha", "")} for c in casos)
         for c in casos:
             texto = f"{c['classe']} {c['nome']}"
             ids = set(RF_ID.findall(texto))
             if not ids:
                 continue
             crit = re.findall(r"\bC(\d{2})\b", c["nome"])
+            sha = (meta.get("jornadas") or {}).get(c["nome"], meta).get("sha", "")   # jornada rodada à parte tem o SHA dela
             for rid in ids:
                 por_rf.setdefault(rid, {}).setdefault(comp, []).append(
-                    {**c, "criterios": [f"C{n}" for n in crit], "suite": nome or comp, "sha": meta.get("sha", ""),
+                    {**c, "criterios": [f"C{n}" for n in crit], "suite": nome or comp, "sha": sha,
                      "sha_publicado": meta.get("sha_publicado", "")})
-    return {"suites": suites, "por_rf": por_rf}
+    return {"suites": suites, "por_rf": por_rf, "casos_de_jornada": de_jornada}
 
 
 # ------------------------------------------------------------------ capturas
@@ -683,6 +709,7 @@ def regras_de_cobranca(mod: str) -> dict:
 
 
 COBERTURA_E2E = "cobertura-e2e.json"
+JORNADAS_DO_PR_PY = f"{PASTA}/_ferramentas/jornadas_do_pr.py"
 PLAT_DE_ABREV = {"and": "and", "ios": "ios", "web": "web", "land": "web", "admin": "web"}
 
 
@@ -995,7 +1022,7 @@ def coletar(mod: str) -> dict:
                        "status": FALHA if not reg_p or erros else (AVISO if avisos else OK),
                        "detalhe": "sem registro" if not reg_p else ("; ".join(erros[:4]) or "; ".join(avisos[:3]) or "sem erros")})
         crit = reg["criterios"] if reg else []
-        cobertos = sum(1 for c in crit if c["teste"].strip("` ") and (c["resultado"].lower().startswith("passou") or c["teste"].upper().startswith("N/A")))
+        cobertos = sum(1 for c in crit if val.criterio_coberto(c))
         # Cada cenário precisa de uma linha em cada componente do RF (teste ou `N/A — motivo`): linha que não existe
         # não conta como coberta.
         sem_linha = []
@@ -1012,7 +1039,7 @@ def coletar(mod: str) -> dict:
         crit_adiados: dict[tuple[str, str], dict] = {}
         linhas_adiadas = 0
         for l in crit:
-            passou = l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].upper().startswith("N/A"))
+            passou = val.criterio_coberto(l)
             chave_l = (val.COMPONENTES.get(l["componente"], l["componente"]), cid_de.get(val.normalizar_titulo(l["criterio"]), ""))
             x = None if passou else criterio_adiado(adi_rf, *chave_l)
             if x:
@@ -1081,7 +1108,7 @@ def coletar(mod: str) -> dict:
                         continue
                     # A captura vale para a tela com que foi comparada (`design_por_tamanho`, ex.: Família em
                     # expanded/large é o FamiliaAdaptativa, DEC-002).
-                    if not any(c["plataforma"] == plat and t in (c["tela"], comp_por_arq.get(c["arquivo"], {}).get("tela")) for c in caps):
+                    if not any(c["plataforma"] == plat and t in (nome_da_tela(c["tela"]), nome_da_tela(comp_por_arq.get(c["arquivo"], {}).get("tela"))) for c in caps):
                         faltando.append(f"{t} ({ROTULO_PLAT[plat]})")
             elif not any(adiamento_cobre(x, "visual", plataforma=plat) for x in adi_vis) and not any(c["plataforma"] == plat for c in caps):
                 faltando.append(f"qualquer tela ({ROTULO_PLAT[plat]})")
@@ -1148,7 +1175,7 @@ def coletar(mod: str) -> dict:
         for i, (titulo, texto) in enumerate(val.cenarios_texto(rf.get("historia", "")), 1):
             cid = f"C{i:02d}"
             linhas = [c for c in crit if val.normalizar_titulo(c["criterio"]) == val.normalizar_titulo(titulo)]
-            ok_l = [l for l in linhas if l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].upper().startswith("N/A"))]
+            ok_l = [l for l in linhas if val.criterio_coberto(l)]
             caps_c = [c["arquivo"] for c in caps if cita(c, rf["id"], cid)]
             falta_c = [x["componente"] for x in sem_linha if x["cenario"] == cid]
             cens.append({"id": cid, "titulo": titulo, "gherkin": texto.strip(), "linhas": linhas, "sem_linha": falta_c,
@@ -1831,6 +1858,27 @@ def rfs_do_codigo(diff: str, gerados: set[str]) -> set[str]:
     return citados
 
 
+def mudancas_do_pr(base: str) -> tuple[set[str], set[str], set[str]]:
+    """(arquivos que o PR muda, os gerados entre eles, RFs citados nas linhas que ele muda), com o que ainda não tem commit."""
+    novos = set(git("ls-files", "--others", "--exclude-standard").splitlines())
+    alterados = set(git("diff", "--name-only", "--no-renames", base).splitlines()) | novos
+    gerados = {f for f in alterados if f.startswith(CODIGO) and arquivo_gerado(f, base)}
+    citados = rfs_do_codigo(git("diff", "-U0", "--no-renames", base), gerados)
+    for f in novos:   # arquivo ainda sem commit não aparece no `git diff`
+        if conta_no_portao(f, gerados):
+            with open(os.path.join(R, f), encoding="utf-8", errors="ignore") as arq:
+                citados |= set(RF_ID.findall(arq.read()))
+    return alterados, gerados, citados
+
+
+def rfs_pedidos(arg: str | None, mapa: dict[str, str]) -> set[str]:
+    """Os RFs de `--rfs`; para se algum não tem história."""
+    pedidos = {x.strip() for x in (arg or "").split(",") if x.strip()}
+    if pedidos - set(mapa):
+        sys.exit(f"RF sem história em {rr.PASTA_RF}: {', '.join(sorted(pedidos - set(mapa)))}")
+    return pedidos
+
+
 def mapa_de_capacidades() -> dict[str, str]:
     """RF → `<modulo>/<capacidade>`: a pasta de `01-requisitos-funcionais` em que a história do RF está escrita."""
     out = {}
@@ -1914,6 +1962,71 @@ def arquivo_da_suite(mod: str, s: dict) -> str:
     return os.path.join(R, pasta_mod(mod), LOCAL, "testes", f"{s['componente']}__{s['nome']}.xml")
 
 
+def roda_jornadas(mod: str, s: dict) -> str:
+    """`and` ou `ios` se a suíte roda as jornadas do módulo contra dev, pelo `rodar.sh`; "" nas outras."""
+    m = re.search(rf"\brodar\.sh (and|ios) {re.escape(mod)}(?![\w-])", s.get("comando", ""))
+    return m[1] if m else ""
+
+
+def jornadas_da_suite(mod: str, s: dict) -> dict[str, str]:
+    """Jornada (nome do arquivo) → título no JUnit, das que uma suíte do `rodar.sh` roda; vazio nas outras suítes."""
+    plat = roda_jornadas(mod, s)
+    if not plat:
+        return {}
+    cob, out = _ferramenta("cobertura_e2e", COBERTURA_E2E_PY), {}
+    for p in sorted(Path(R, JORNADAS_MOBILE, "flows", mod).glob("*.yaml")):
+        if cob.plataformas_da_jornada(p, plat):
+            out[p.stem] = (cob.nomes_da_jornada(p) or [p.stem])[0]
+    return out
+
+
+def jornadas_sem_resultado(mod: str, s: dict, arq: str) -> list[str]:
+    """Jornadas da suíte que não estão no JUnit: a rodada de algumas não vale pela suíte."""
+    nomes = {c["nome"] for c in casos_junit(arq)}
+    return [j for j, titulo in jornadas_da_suite(mod, s).items() if titulo not in nomes]
+
+
+def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, pedidas: set[str]) -> dict:
+    """Junta em `arq` a rodada de algumas jornadas ao resultado anterior da suíte e devolve o `meta.json` do conjunto.
+
+    `antes`: (texto do XML, meta) da rodada anterior; `pedidas`: títulos das jornadas desta. O resultado antigo delas sai
+    mesmo que a rodada nova não tenha chegado a escrever o dela. Cada jornada guarda o SHA da própria rodada
+    (`jornadas`); o `sha` do conjunto continua o da rodada completa, para a suíte envelhecer por ela, até que nenhum
+    resultado dela sobre. `saida_de`: as jornadas da rodada parcial que terminou com erro sem teste que falhasse (ex.: o
+    pré-voo); a saída dela sai quando todas rodam de novo.
+    """
+    desta = {"sha": meta["sha"], "data": meta["data"]}
+    novos = ET.parse(arq).getroot() if casos_junit(arq) else None
+    raiz_xml = ET.Element("testsuites")
+    suite = ET.SubElement(raiz_xml, "testsuite", name="e2e")
+    shas, falhou_antes, sobrou_falha = {}, False, False
+    velho = antes[1] if antes else {}
+    if antes:
+        for tc in ET.fromstring(antes[0]).iter("testcase"):
+            falha = tc.find("failure") is not None or tc.find("error") is not None
+            falhou_antes |= falha
+            if tc.get("name", "") in pedidas:
+                continue
+            sobrou_falha |= falha
+            suite.append(tc)
+            shas[tc.get("name", "")] = (velho.get("jornadas") or {}).get(tc.get("name", ""), {k: velho.get(k, "") for k in ("sha", "data")})
+    for tc in novos.iter("testcase") if novos is not None else ():
+        suite.append(tc)
+        shas[tc.get("name", "")] = desta
+    ET.ElementTree(raiz_xml).write(arq, encoding="utf-8", xml_declaration=True)
+    if all(v is desta for v in shas.values()):   # nada da rodada anterior sobrou: ela não conta mais
+        velho = {}
+    # A saída de antes continua valendo quando a jornada que falhou ficou ou quando nenhuma das repetidas a explica (ex.: o aparelho caiu).
+    de = set(velho.get("saida_de") or [])
+    fica = bool(velho.get("codigo_saida")) and (sobrou_falha or (not de <= pedidas if de else not falhou_antes))
+    if meta["codigo_saida"] and not resumo_junit([arq])["falhou"] and (de or not fica):
+        de = (de if fica else set()) | pedidas
+    elif not fica:
+        de = set()
+    return {**meta, "sha": velho.get("sha") or meta["sha"], "codigo_saida": meta["codigo_saida"] or (velho["codigo_saida"] if fica else 0),
+            "jornadas": shas, **({"saida_de": sorted(de)} if de else {})}
+
+
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
     """(o que impede a suíte de valer como prova, se ela falhou).
 
@@ -1931,6 +2044,8 @@ def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
         out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {saida})")
     elif saida and not tot["falhou"]:
         out.append(f"suíte {rot} ({mod[:2]}): o comando falhou (saída {saida}), embora nenhum dos {tot['total']} teste(s) do resultado tenha falhado")
+    if tot["total"] and (faltam := jornadas_sem_resultado(mod, s, arq)):
+        out.append(f"suíte {rot} ({mod[:2]}): resultado parcial, sem {len(faltam)} jornada(s): {', '.join(faltam)}")
     if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
         out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
     return out, bool(tot["falhou"] or saida)
@@ -1970,7 +2085,8 @@ def areas_da_suite(s: dict) -> set[str] | None:
     """Pastas do repositório que a suíte testa, lidas do comando dela; None quando ela roda a pasta inteira.
 
     Gradle: `:feature:foods:testDebugUnitTest` testa `feature/foods`; tarefa sem módulo (`testDebugUnitTest`) roda todos.
-    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script.
+    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script. `Core` é
+    `Packages/Core`, cujos testes com UIKit só rodam no simulador.
     """
     cmd, raiz = s.get("comando", ""), s["pasta"].rstrip("/")
     if "gradlew" in cmd:
@@ -1984,8 +2100,22 @@ def areas_da_suite(s: dict) -> set[str] | None:
             or re.search(padrao, rr.ler(f"{raiz}/scripts/snapshots.sh"))
         if m:
             return {f"{raiz}/{x}" for pac in m.group(1).split()
-                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App" else (f"Packages/Features/{pac}",))}
+                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App"
+                              else ("Packages/Core",) if pac == "Core" else (f"Packages/Features/{pac}",))}
     return None
+
+
+def jornada_de_outra_plataforma(f: str, componente: str) -> bool:
+    """Se o fluxo do Maestro só tem as etiquetas (`and`, `ios`) de outra plataforma: mudá-lo não envelhece esta suíte.
+
+    Fluxo sem etiqueta de plataforma, apagado ou que perdeu a etiqueta neste PR continua cobrado, pela versão da base.
+    """
+    if not na_pasta(f, f"{JORNADAS_MOBILE}/flows") or not f.endswith(".yaml") or not os.path.isfile(os.path.join(R, f)):
+        return False
+    etiquetas = lambda t: set(re.findall(r"^\s*-\s*(and|ios)\s*$", t.split("\n---", 1)[0], re.M))
+    agora = etiquetas(rr.ler(f))
+    antes = etiquetas(git("show", f"{BASE_DO_PR}:{f}")) if BASE_DO_PR else set()
+    return bool(agora) and PLATAFORMAS_UI.get(componente) not in agora | antes
 
 
 def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: set[str], alterados: set[str],
@@ -1997,7 +2127,8 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
     módulo: os módulos dividem pastas, mas nem sempre rodam a pasta inteira (`areas_da_suite`). A suíte das jornadas só
     é cobrada de outro módulo quando o PR muda uma jornada dele, e nunca do módulo que ainda não tem nenhuma: esse E2E é
     do portão de qualidade (DEC-662). A do web abre o app publicado em dev, que ainda não tem o PR: mesmo no módulo do RF
-    tocado, só é cobrada de quem muda a jornada (DEC-663).
+    tocado, só é cobrada de quem muda a jornada (DEC-663). As do Maestro contra dev ficam fora daqui: o PR deve só as
+    escolhidas pelo que ele muda (`jornadas_do_portao`, DEC-2020).
     """
     estado = estado or estado_da_suite
     out, por_pasta = [], {}
@@ -2005,14 +2136,15 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
         for s in cfg["suites"]:
             jornada = (s["pasta"].rstrip("/") + "/").startswith(JORNADAS)
             muda = any(na_pasta(f, s["pasta"]) for f in alterados)
-            if (s["componente"] not in afetados and not muda) or (jornada and not com_jornada(mod)):
+            if (s["componente"] not in afetados and not muda) or (jornada and not com_jornada(mod)) or roda_jornadas(mod, s):
                 continue
             probs, falhou = estado(mod, s)
             cobrada = mod in modulos_tocados and s["componente"] in afetados and not na_pasta(s["pasta"], JORNADAS_WEB) \
                 and not na_pasta(s["pasta"], JORNADAS_CANAIS)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
-                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
+                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) and not jornada_de_outra_plataforma(f, s["componente"])
+                              for f in alterados)
             elif falhou:
                 cobrada = True
             if cobrada:
@@ -2028,6 +2160,50 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
                 faltam.setdefault(tuple(min((probs for _, probs in da_area), key=len)), f)
     out += [f"{p} — é a que roda os testes de `{f}`" for probs, f in faltam.items() for p in probs]
     return list(dict.fromkeys(out))
+
+
+def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], base: str, resultados, pastas) -> list[str]:
+    """Bloqueios das jornadas do Maestro que o PR precisa passar numa plataforma (DEC-2020).
+
+    `escolhidas`: {(módulo, jornada): motivos}, do `jornadas_do_pr.py`. O resultado vale enquanto o próprio PR não muda, depois
+    dele, a jornada, um subflow ou script por que ela passa ou o módulo de cliente do RF que a trouxe. O que veio da `main`
+    não o envelhece (como nas capturas, DEC-731). `resultados(módulo)`: o `carregar_testes`; `pastas(módulo, rf)`: `pastas_do_rf`.
+    """
+    jp, cob = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), _ferramenta("cobertura_e2e", COBERTURA_E2E_PY)
+    comp, out = COMP_DA_JORNADA[plat][0], []
+    for (mod, jornada), motivos in escolhidas.items():
+        arq = Path(R, JORNADAS_MOBILE, "flows", mod, f"{jornada}.yaml").resolve()
+        titulo = (cob.nomes_da_jornada(arq) or [jornada])[0]
+        casos = [c for c in resultados(mod)["casos_de_jornada"].get(comp, []) if c["nome"] == titulo]
+        rot = f"jornada {mod[:2]}/{jornada} em {ROTULO_COMP[comp]}"
+        porque = f" — {'; '.join(motivos)}"
+        if not casos:
+            out.append(f"{rot}: sem resultado{porque}")
+            continue
+        if any(c["status"] != "passou" for c in casos):
+            out.append(f"{rot}: não passou{porque}")
+        arqs = jp.percurso(arq, plat)[0]
+        dela = [*(os.path.relpath(a, Path(R).resolve()) for a in arqs),
+                *(f"{JORNADAS_MOBILE}/{p}" for p in jp.pecas_implicitas(arqs, plat))]   # rodar.sh, config.yaml: ninguém os cita
+        rfs = [m for m in motivos if any(l["rf"] == m for l in matriz)]
+        codigo = [(dela, [])] + [pastas(mod, rf) for rf in rfs]
+        if any(_mudou_no_pr(c["sha"], base, tuple(sorted(ps)), tuple(sorted(fora))) for c in casos for ps, fora in codigo):
+            out.append(f"{rot}: o PR mudou a jornada ou a tela depois da rodada{porque}")
+    return out
+
+
+def jornadas_do_portao(base: str, alterados: set[str], tocados: set[str], mapa: dict[str, str]) -> list[str]:
+    """Os bloqueios de `falta_das_jornadas` no Android e no iOS, para o PR da worktree."""
+    jp, out = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), []
+    matriz = jp.matriz_completa()
+    das_jornadas = {os.path.relpath(f, JORNADAS_MOBILE) for f in alterados if na_pasta(f, JORNADAS_MOBILE)}
+    resultados = functools.lru_cache(maxsize=None)(carregar_testes)
+    for plat in ("and", "ios"):
+        muda_app = any(na_pasta(f, x) for f in alterados for x in RAIZ_PLAT[plat])
+        js, _ = jp.escolher(Path(R, JORNADAS_MOBILE), plat, das_jornadas, tocados, matriz, muda_app)
+        out += falta_das_jornadas(plat, js, matriz, base, resultados,
+                                  lambda mod, rf, plat=plat: pastas_do_rf(mod, rf, mapa.get(rf, "").partition("/")[2], plat))
+    return out
 
 
 def modulos_de_outras_telas(item: dict, plat: str, d: dict) -> list[str]:
@@ -2100,7 +2276,7 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
             t = l["teste"].strip("` ")
             if f"{comp_l}|{cen['id']}" in crit_adi:
                 continue
-            if comp_l in afetados and not crit_adiado and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
+            if comp_l in afetados and not crit_adiado and not val.criterio_coberto(l):
                 if not com_e2e and val.camada_do_nivel(l["nivel"]) == "e2e":
                     continue   # contado abaixo, com os casos da tabela
                 bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
@@ -2278,20 +2454,10 @@ def portao_de_codigo(a) -> None:
     global BASE_DO_PR
     BASE_DO_PR = base
     A_REFAZER.clear()
-    novos = set(git("ls-files", "--others", "--exclude-standard").splitlines())
-    alterados = set(git("diff", "--name-only", "--no-renames", base).splitlines()) | novos
+    alterados, gerados, citados = mudancas_do_pr(base)
     do_codigo = sorted(f for f in alterados if f.startswith(CODIGO))
-    gerados = {f for f in do_codigo if arquivo_gerado(f, base)}
     produto = [f for f in do_codigo if f.startswith(PRODUTO) and conta_no_portao(f, gerados) and not TESTE.search(f)]
-
-    citados = rfs_do_codigo(git("diff", "-U0", "--no-renames", base), gerados)
-    for f in novos:   # arquivo ainda sem commit não aparece no `git diff`
-        if conta_no_portao(f, gerados):
-            with open(os.path.join(R, f), encoding="utf-8", errors="ignore") as arq:
-                citados |= set(RF_ID.findall(arq.read()))
-    pedidos = {x.strip() for x in (a.rfs or "").split(",") if x.strip()}
-    if pedidos - set(mapa):
-        sys.exit(f"RF sem história em {rr.PASTA_RF}: {', '.join(sorted(pedidos - set(mapa)))}")
+    pedidos = rfs_pedidos(a.rfs, mapa)
     tocados = (citados & set(mapa)) | pedidos
     declarado = [x.strip() for x in (a.capacidades or "").split(",") if x.strip()]
     declaradas = [resolver_capacidade(x, set(mapa.values())) for x in declarado if x != COMPARTILHADO]
@@ -2314,6 +2480,7 @@ def portao_de_codigo(a) -> None:
     plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in alterados for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
+    bloqueios += jornadas_do_portao(base, alterados, tocados, mapa)
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
     # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
     for rid in sorted(val.rfs_mudados(base)):
@@ -2437,6 +2604,18 @@ def _prototipo_da_tela(mod: str, tela: str) -> str:
     return " ".join(txt.split())
 
 
+def nome_da_tela(tela) -> str:
+    """Nome da tela sem o módulo de design: o roteiro escreve `compartilhado/NavegacaoPrincipal` quando a tela é de
+    outro módulo (como o comparar-design.cjs lê), e o README da tela diz só `NavegacaoPrincipal`."""
+    return (tela or "").rsplit("/", 1)[-1]
+
+
+def itens_da_tela(itens: list[dict], rid: str, tela: str, plat: str) -> list[dict]:
+    """Itens do roteiro que provam o RF nesta tela e plataforma, também pela tela de outro tamanho."""
+    return [i for i in itens if rid in i.get("rfs", []) and plat in i.get("plataformas", [])
+            and tela in {nome_da_tela(x) for x in [i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()]}]
+
+
 def roteiro_cobrado(rid: str, tela: str, plat: str, regras: dict, adiadas) -> bool:
     """O RF precisa de um item do roteiro nesta tela e plataforma? Não, se a tela é só de outra plataforma, se está
     adiada, ou se o RF foi decidido como sem evidência visual (`sem_visual`: gesto, foco, ordem de leitura)."""
@@ -2473,16 +2652,13 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
             for p in plats:
                 if not roteiro_cobrado(rid, t, p, regras, adiadas):
                     continue
-                itens = [i for i in rot if rid in i.get("rfs", []) and p in i.get("plataformas", [])
-                         and t in ([i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()])]
-                if not itens:
+                if not itens_da_tela(rot, rid, t, p):
                     grupos["roteiro"].append(f"{rid}: sem item no roteiro para a tela {t} em {ROTULO_PLAT[p]} "
                                              f"(acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)")
 
-        # 2. O RF cita uma tela que não cita o RF de volta? (Tela de outro módulo que lista o RF conta: `telas_externas`.)
-        externas = {x["nome"] for x in ctx["inv"].get("telas_externas", {}).get(rid, [])}
+        # 2. O RF cita uma tela que não cita o RF de volta?
         for t in sorted(todas_telas):
-            if t not in telas and t not in externas and re.search(r"`" + re.escape(t) + r"`", hist):
+            if t not in telas and re.search(r"`" + re.escape(t) + r"`", hist):
                 grupos["tela_nao_cita"].append(f"{rid}: a história cita a tela `{t}`, mas o README da tela não lista o RF em \"Requisitos\"")
 
         # 3. Textos citados nos cenários: estão no catálogo? aparecem no protótipo das telas do RF?
@@ -3281,7 +3457,7 @@ def cmd_specs(a) -> None:
                 continue
             comp, ab = s["componente"], abrev.get(s["componente"])
             linhas = [l for c in r["cenarios"] for l in c["linhas"] if l["componente"] in (ab, "apps" if ab in ("and", "ios", "web") else ab)]
-            provadas = [l for l in linhas if l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].strip("` ").upper().startswith("N/A"))]
+            provadas = [l for l in linhas if val.criterio_coberto(l)]
             falta_linha = [x for x in r["sem_linha"] if x["componente"] == comp]
             casos = r["testes"].get(comp, [])
             motivo = ""
@@ -3320,6 +3496,8 @@ def main() -> None:
     t.add_argument("modulo")
     t.add_argument("--executar", action="store_true")
     t.add_argument("--componentes", help="só estes componentes ou suítes (ex.: web-app,servico-identidade-familia ou app-ios/family)")
+    t.add_argument("--jornadas", help="com --executar, só estas jornadas do Maestro (ex.: 02-receitas-da-familia,03-diario-alimentar), "
+                                      "juntadas ao resultado que já existe; a lista do PR sai do jornadas_do_pr.py")
     t.set_defaults(f=cmd_testes)
     c = sub.add_parser("capturas", help="confere o manifesto contra o roteiro e os arquivos")
     c.add_argument("modulo")

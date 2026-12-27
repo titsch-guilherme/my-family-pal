@@ -25,6 +25,15 @@ class RfAliDiario010Test : FoodsScreenTest() {
         s.exists("Maçã")
         s.exists("Iogurte natural integral")
     }
+
+    @Test
+    fun `(RF-ALI-DIARIO-010) C01 Copiar a partir do detalhe da refeição`() {
+        s.meal("afternoon_snack")
+        val before = snack().size
+        s.copyFrom("Ontem · Lanche da tarde", meal = 0)
+        assertEquals(before + 2, snack().size)
+        s.exists("Iogurte natural integral")
+    }
 }
 
 /** Opens "Copiar de outro dia" of the [meal]-th meal of the day and picks [source]. */

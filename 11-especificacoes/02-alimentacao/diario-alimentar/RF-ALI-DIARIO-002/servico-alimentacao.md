@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-DIARIO-002-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: thread Implementar módulo de alimentação
+responsavel: thread Cobrir a alimentação com jornadas no web
 rf: RF-ALI-DIARIO-002
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: 2f7cd61e888afed0
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-DIARIO-002 · servico-alimentacao — Navegar entre dias (passado e planejado no futuro)
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Cenário `Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)` (novo); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (e0624327→29cc985d); RF `RF-ALI-DIARIO-002` (e89cdd1c→b2a248f8) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (29cc985d→dc98131e) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (29cc985d→f958d6b7) |
+| 2026-12-25 | status a atualizar → implementada | thread Cobrir a alimentação com jornadas no web |

@@ -32,6 +32,9 @@ public protocol MenuGateway: Sendable {
     /// The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide).
     func setupGuide(familyId: String) async throws -> MenuGuide
     func dismissSetupGuide(familyId: String) async throws
+    /// Closes a warning of the menu for this member only, on all of their devices, until the menu changes
+    /// (CMD-DismissMenuWarnings, RN-ALI-CARDAPIO-015).
+    func dismissWarnings(familyId: String, menuId: String, codes: [String]) async throws
 }
 
 /// "Today" of the menu screens: fixed on 12/12/2026 in the Mock variant (the web's `FAKE_TODAY`), the device's date otherwise.

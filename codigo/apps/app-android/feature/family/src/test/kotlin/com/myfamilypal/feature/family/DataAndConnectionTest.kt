@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.designsystem.components.SKELETON_SHINE_TAG
@@ -124,10 +125,48 @@ class DataAndConnectionTest {
         assertEquals("Carregando membros", shown.single().config[SemanticsProperties.ContentDescription].single())
         assertEquals(LiveRegionMode.Polite, shown.single().config[SemanticsProperties.LiveRegion])
         assertTrue(compose.onAllNodesWithText("Marina", substring = true).fetchSemanticsNodes().isEmpty())
+        // The family is known before its members: its name and the action are already there (DadosEConexao · primeiraVez).
+        assertTrue(compose.onAllNodesWithText("Família de Guilherme").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("Adicionar membro").fetchSemanticsNodes().isNotEmpty())
         g.hold!!.complete(Unit)
         compose.waitForIdle()
         assertTrue(count("Marina") > 0)
         assertTrue(skeleton(SKELETON_SHINE_TAG).isEmpty(), "the skeleton leaves when the data arrives")
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - the family can be renamed while its members load`() {
+        val w = World()
+        val g = Controlled(w.gateway).apply { hold = CompletableDeferred() }
+        val vm = family(w, g)
+        pastDelay()
+        compose.onNodeWithContentDescription("Renomear a família").performClick()
+        compose.waitForIdle()
+        assertTrue(count("Nome da família") > 0, "the dialog opens at once")
+        compose.runOnIdle { vm.rename("Os Silva") {} }
+        compose.waitForIdle()
+        assertEquals("Os Silva", runBlocking { w.family() }.name)
+        g.hold!!.complete(Unit)
+        compose.mainClock.advanceTimeBy(2_000)
+        compose.waitForIdle()
+        assertTrue(count("Os Silva") > 0)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - the rename dialog stays open, with what was typed, when the members fail`() {
+        val w = World()
+        val g = Controlled(w.gateway).apply { hold = CompletableDeferred() }
+        family(w, g)
+        pastDelay()
+        compose.onNodeWithContentDescription("Renomear a família").performClick()
+        compose.waitForIdle()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextReplacement("Os Silva")
+        g.networkDown = true
+        g.hold!!.complete(Unit)
+        compose.waitForIdle()
+        assertTrue(count("Tentar de novo") > 0, "the members failed")
+        assertTrue(count("Nome da família") > 0, "the dialog is still there")
+        assertTrue(count("Os Silva") > 0, "with what was typed")
     }
 
     @Test

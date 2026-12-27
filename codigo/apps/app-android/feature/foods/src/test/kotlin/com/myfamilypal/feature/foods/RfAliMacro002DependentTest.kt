@@ -23,4 +23,14 @@ class RfAliMacro002DependentTest : FoodsScreenTest() {
         s.exists("Última alteração:", substring = true)
         assertTrue(s.count(" · você", substring = true) > 0)
     }
+
+    @Test
+    fun `(RF-ALI-MACRO-010) C09 a própria meta do dependente não oferece o cálculo`() {
+        s.targetsEdit()
+        s.type("Proteína", "35")
+        s.click("Salvar")
+        s.targets()
+        s.exists("Alterar a meta")
+        s.absent("Calcular uma meta sugerida")
+    }
 }

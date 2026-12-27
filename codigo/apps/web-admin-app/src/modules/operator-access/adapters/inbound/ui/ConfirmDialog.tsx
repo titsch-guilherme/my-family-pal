@@ -1,4 +1,5 @@
 import { Banner, Button, Dialog } from '@mfp/ui';
+import { PasskeyNote } from './PasskeyNote.tsx';
 import { t } from './texts.ts';
 
 interface ConfirmProps {
@@ -6,6 +7,8 @@ interface ConfirmProps {
   readonly body: string;
   readonly confirm: string;
   readonly busy: boolean;
+  /** Confirming asks for the passkey. */
+  readonly passkey?: boolean;
   /** What to tell when it did not work. */
   readonly error: string | null;
   readonly onConfirm: () => void;
@@ -13,7 +16,7 @@ interface ConfirmProps {
 }
 
 /** One question before something ends. */
-export const ConfirmDialog = ({ title, body, confirm, busy, error, onConfirm, onClose }: ConfirmProps) => (
+export const ConfirmDialog = ({ title, body, confirm, busy, passkey = false, error, onConfirm, onClose }: ConfirmProps) => (
   <Dialog
     open
     alert
@@ -32,6 +35,7 @@ export const ConfirmDialog = ({ title, body, confirm, busy, error, onConfirm, on
       </>
     }
   >
+    {passkey ? <PasskeyNote /> : null}
     {error ? (
       <Banner tone="danger" role="alert">
         {error}

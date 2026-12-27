@@ -1,6 +1,7 @@
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import { describe, expect, it } from 'vitest';
+import { DynamoControlsStore } from '../../src/adapters/outbound/dynamodb/admin/dynamo-controls-store.ts';
 import { DynamoSettingsStore, DynamoUsageSettingsReader } from '../../src/adapters/outbound/dynamodb/admin/dynamo-settings-store.ts';
 import { DynamoUsageLedger } from '../../src/adapters/outbound/dynamodb/admin/dynamo-usage-ledger.ts';
 import { DynamoUsageRepository } from '../../src/adapters/outbound/dynamodb/dynamo-usage-repository.ts';
@@ -17,7 +18,7 @@ const capChange = (version: number, current: number, key = `key-${version}`): Se
   lastChanges: { monthlyCap: last },
   version,
   changeId: `0${version}`,
-  changes: [{ ...last, setting: 'monthlyCap', field: null, previous: 3, current, channel: 'web', reason: 'caso 1' }],
+  changes: [{ ...last, setting: 'monthlyCap', field: null, familyId: null, previous: 3, current, channel: 'web', reason: 'caso 1' }],
   idempotency: record(key),
 });
 
@@ -74,5 +75,43 @@ describe('use of the families in the table of the agent', () => {
     expect(await ledger.families('2026-12', 'a')).toEqual([a]);
     expect(await ledger.cutsSince('2026-12-02')).toEqual({ toolCalls: 1, monthlyCap: 1 });
     expect(await ledger.cutsSince('2026-12-01')).toEqual({ toolCalls: 1, monthlyCap: 1, duration: 1 });
+  });
+});
+
+describe('exceptions and pauses in the table of the agent', () => {
+  const decision = { familyId: 'fam-1', familyName: 'Família de Guilherme', until: null, reasonCategory: 'abuse', reasonText: 'caso 1', setBy: 'Rafa', setAt: last.at };
+  const exception = { ...decision, monthlyCapUsd: 6 };
+  const inHistory = (id: string, previous: number | null, current: number | null) => ({
+    changeId: id,
+    entry: { at: decision.setAt, by: 'Rafa', setting: 'familyException' as const, field: null, familyId: 'fam-1', previous, current, channel: 'web' as const, reason: 'caso 4821' },
+  });
+  const family = { ...decision, scope: 'family', userId: null, userName: null } as const;
+  const person = { ...decision, scope: 'user', userId: 'guilherme', userName: 'Guilherme' } as const;
+
+  it('keeps one for each family or person, and gives the chat the ones of who asks', async () => {
+    const store = new DynamoControlsStore(new FakeTable([], 1), 'agente');
+    expect(await store.setException(exception, { previous: undefined, idempotency: record('1'), ...inHistory('01', null, 6) })).toBe(true);
+    expect(await store.setPause(family, { previous: undefined, idempotency: record('2') })).toBe(true);
+    expect(await store.setPause(person, { previous: undefined, idempotency: record('3') })).toBe(true);
+    expect(await store.controlsOf('fam-1', 'guilherme')).toEqual({ exception, pauses: [family, person] });
+    expect(await store.controlsOf('fam-1', 'ana')).toEqual({ exception, pauses: [family] });
+    expect(await store.controlsOf('fam-2', 'bruno')).toEqual({ exception: undefined, pauses: [] });
+    expect([await store.exceptions(), await store.pauses()]).toEqual([[exception], [family, person]]);
+  });
+
+  it('a change made from an old copy does not go in, and the same command goes in once', async () => {
+    const table = new FakeTable([]);
+    const store = new DynamoControlsStore(table, 'agente');
+    const next = { ...exception, monthlyCapUsd: 8, setAt: '2026-12-09T10:00:00.000Z' };
+    await store.setException(exception, { previous: undefined, idempotency: record('1'), ...inHistory('01', null, 6) });
+    expect(await store.setException(next, { previous: undefined, idempotency: record('2'), ...inHistory('02', null, 8) })).toBe(false);
+    expect(await store.setException(next, { previous: exception, idempotency: record('3'), ...inHistory('03', 6, 8) })).toBe(true);
+    expect(await store.removeException({ previous: exception, idempotency: record('4'), ...inHistory('04', 8, null) })).toBe(false);
+    await expect(store.removeException({ previous: next, idempotency: record('3'), ...inHistory('03', 8, null) })).rejects.toBeInstanceOf(DuplicateRequestError);
+    expect(await store.removeException({ previous: next, idempotency: record('5'), ...inHistory('05', 8, null) })).toBe(true);
+    expect(await store.exceptions()).toEqual([]);
+    // Only what was written is in the history (RN-BKO-USOIA-005).
+    const { items } = await new DynamoSettingsStore(table, 'agente').changes(10);
+    expect(items.map(({ previous, current }) => [previous, current])).toEqual([[8, null], [6, 8], [null, 6]]);
   });
 });

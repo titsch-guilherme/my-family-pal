@@ -49,21 +49,26 @@ extension EnvironmentValues {
     @Entry public var mfpSkeletonPinned = false
 }
 
-/// One shape of the skeleton; `height` and `radius` replace the component's own when the real content has another size.
+/// One shape of the skeleton; `height`, `radius`, `width` (points) and `fraction` (of the space) replace the component's own
+/// when the real content has another size.
 public struct MfpSkeletonShapeView: View {
     let shape: MfpSkeletonShape
     let height: CGFloat?
     let radius: CGFloat?
-    public init(_ shape: MfpSkeletonShape, height: CGFloat? = nil, radius: CGFloat? = nil) { self.shape = shape; self.height = height; self.radius = radius }
+    let width: CGFloat?
+    let fraction: CGFloat?
+    public init(_ shape: MfpSkeletonShape, height: CGFloat? = nil, radius: CGFloat? = nil, width: CGFloat? = nil, fraction: CGFloat? = nil) {
+        self.shape = shape; self.height = height; self.radius = radius; self.width = width; self.fraction = fraction
+    }
 
     public var body: some View {
         let s = shape.size
         let height = height ?? s.height
         let bar = RoundedRectangle(cornerRadius: radius ?? s.radius).fill(MfpColor.bgSubtle).frame(height: height)
-        if let fixed = s.fixed {
+        if let fixed = width ?? (fraction == nil ? s.fixed : nil) {
             bar.frame(width: fixed)
         } else {
-            GeometryReader { geo in bar.frame(width: geo.size.width * (s.width ?? 1)) }.frame(height: height)
+            GeometryReader { geo in bar.frame(width: geo.size.width * (fraction ?? s.width ?? 1)) }.frame(height: height)
         }
     }
 }

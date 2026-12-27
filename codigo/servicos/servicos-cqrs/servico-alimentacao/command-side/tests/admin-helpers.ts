@@ -1,3 +1,4 @@
+import type { AuditWriter } from '@mfp/admin-kit';
 import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-write-store.ts';
@@ -8,7 +9,7 @@ import { NOW, commandUrl, makeHarness, testConfig } from './helpers.ts';
 export const REASON = { category: 'data-correction', text: 'Caso 4821' } as const;
 
 /** The families' app and the operators' app over the same store, as in the service. */
-export const makeAdminHarness = async (baseFoods = seedBaseFoods()) => {
+export const makeAdminHarness = async (baseFoods = seedBaseFoods(), writer?: AuditWriter) => {
   const family = await makeHarness(baseFoods);
   const trail = new MemoryAuditWriter();
   const logs: string[] = [];
@@ -29,7 +30,7 @@ export const makeAdminHarness = async (baseFoods = seedBaseFoods()) => {
         calls: new MemoryCallCounter(),
         confirmations: new MemoryConfirmationStore(),
         connections: new MemoryConnectionStore(),
-        trail,
+        trail: writer ?? trail,
         clock: { now: () => new Date(NOW) },
         ids: { next: () => `ADM${String(++seq).padStart(23, '0')}` },
       },
@@ -48,5 +49,5 @@ export const makeAdminHarness = async (baseFoods = seedBaseFoods()) => {
     const done = await admin(as, name, { reason: REASON, ...body, confirmationId: first.body.result.confirmationId });
     return { ...done, effect: first.body.result.effect as string };
   };
-  return { ...family, admin, preview, confirm, trail, logs, reveals };
+  return { ...family, routes: app.printRoutes(), admin, preview, confirm, trail, logs, reveals };
 };

@@ -1,9 +1,9 @@
 // Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020): a family food made of others. The serving is the sum of
-// the ingredients and has a name; no value is typed. Prototype Alimentos, state `criarComposto`; the ingredient is
+// the ingredients, divided by the servings they make (RF-ALI-ALIMENTO-021), and has a name; no value is typed. Prototype Alimentos, state `criarComposto`; the ingredient is
 // chosen and measured in two steps, as in a recipe (Receitas, `ingrediente`).
 
 import { ActionDock, Banner, Button, Checkbox, Field, IconButton, ListItem, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
-import { useId, useState } from 'react';
+import { useId, useState, type ComponentProps } from 'react';
 import { useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import {
@@ -11,6 +11,7 @@ import {
   cleanName,
   mealsOfGroups,
   servingOf,
+  servingsFrom,
   type FoodDetail,
   type FoodForm,
   type FoodIngredient,
@@ -33,7 +34,7 @@ export type Basis = FoodForm['basis'] | 'ingredients';
 /** Three options do not fit side by side on a phone: the text wraps instead of leaving the screen (DEC-1675). */
 const wrapping = (text: string) => <span style={{ whiteSpace: 'normal' }}>{text}</span>;
 
-export function BasisControl({ value, onChange }: { readonly value: Basis; readonly onChange: (value: Basis) => void }) {
+export function BasisControl({ value, ingredients = true, onChange }: { readonly value: Basis; readonly ingredients?: boolean; readonly onChange: (value: Basis) => void }) {
   return (
     <SegmentedControl
       mode="radio"
@@ -43,7 +44,7 @@ export function BasisControl({ value, onChange }: { readonly value: Basis; reado
       items={[
         { id: 'per100', label: wrapping(t.foods.per100g) },
         { id: 'perServing', label: wrapping(t.foods.perLabelServing) },
-        { id: 'ingredients', label: wrapping(t.foods.byIngredients) },
+        ...(ingredients ? [{ id: 'ingredients' as const, label: wrapping(t.foods.byIngredients) }] : []),
       ]}
     />
   );
@@ -60,6 +61,8 @@ export function CompositeFoodForm(props: {
   readonly editing: FoodDetail | undefined;
   readonly done: (foodId: string) => string;
   readonly replace: boolean;
+  /** Registers the product of a barcode nobody has, without leaving this form. */
+  readonly registerByCode: ComponentProps<typeof FoodPicker>['registerByCode'];
   readonly onBasis: (basis: FoodForm['basis'], typed: { readonly name: string; readonly category: string }) => void;
 }) {
   const { context, editing } = props;
@@ -73,6 +76,7 @@ export function CompositeFoodForm(props: {
   const [name, setName] = useState(editing?.name ?? props.name);
   const [category, setCategory] = useState(editing?.category ?? props.category);
   const [servingName, setServingName] = useState(editing?.composition?.servingName ?? '');
+  const [makes, setMakes] = useState(String(editing?.composition?.servings ?? 1));
   const [ingredients, setIngredients] = useState<readonly FoodIngredient[]>(editing?.composition?.ingredients ?? []);
   const [groups, setGroups] = useState<readonly MenuMealGroup[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -84,6 +88,7 @@ export function CompositeFoodForm(props: {
         titles={{ search: t.recipes.chooseIngredient, quantity: t.recipes.ingredient }}
         exclude={editing?.foodId}
         refuse={(foodId) => (ingredients.some((i) => i.foodId === foodId) ? t.foods.duplicateIngredient : undefined)}
+        registerByCode={props.registerByCode}
         onBack={() => setPicking(false)}
         onDone={(ingredient) => {
           setIngredients((list) => [...list, ingredient]);
@@ -94,17 +99,24 @@ export function CompositeFoodForm(props: {
   }
 
   const input = { name: cleanName(name), servingName: cleanName(servingName) };
-  const serving = servingOf(ingredients);
+  const servings = servingsFrom(makes);
+  const serving = servingOf(ingredients, servings);
   const servingAmount = amount(serving.amount, 'g');
+  /** There is a serving to show: an invalid number of servings makes none. */
+  const composed = ingredients.length > 0 && servings !== undefined;
+  const servingHelp =
+    servings !== undefined && servings > 1
+      ? t.foods.compositeServingsHelp(amount(servingOf(ingredients).amount, 'g'), String(servings), servingAmount)
+      : t.foods.compositeServingHelp(servingAmount);
 
   const save = async () => {
     setSubmitted(true);
-    const missing = !input.name ? 'name' : !input.servingName ? 'servingName' : undefined;
-    if (missing) {
-      document.getElementById(`${formId}-${missing}`)?.focus();
+    const wrong = !input.name ? 'name' : servings === undefined ? 'servings' : !input.servingName ? 'servingName' : undefined;
+    if (wrong || servings === undefined) {
+      document.getElementById(`${formId}-${wrong}`)?.focus();
       return;
     }
-    const body = { ...input, ...(category ? { category } : {}), ingredients: ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity })) };
+    const body = { ...input, servings, ...(category ? { category } : {}), ingredients: ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity })) };
     const saved = await action.run(async () => {
       if (!editing) return (await gateway.createCompositeFood(context.familyId, { ...body, ...(groups.length > 0 ? { menuMeals: mealsOfGroups(groups) } : {}) })).foodId;
       await gateway.updateCompositeFood(context.familyId, editing.foodId, body);
@@ -162,16 +174,26 @@ export function CompositeFoodForm(props: {
         <Button variant="secondary" type="button" icon={<PlusIcon />} onClick={() => setPicking(true)}>
           {t.recipes.addIngredient}
         </Button>
-        <Field
-          id={`${formId}-servingName`}
-          label={t.foods.servingName}
-          value={servingName}
-          maxLength={40}
-          help={ingredients.length > 0 ? t.foods.compositeServingHelp(servingAmount) : undefined}
-          error={submitted && !input.servingName ? t.foods.errorServingNameRequired : undefined}
-          onChange={(e) => setServingName(e.target.value)}
-        />
-        {ingredients.length > 0 ? (
+        <div className="mfp-nutri-fields">
+          <Field
+            id={`${formId}-servings`}
+            label={t.recipes.yieldField}
+            inputMode="numeric"
+            value={makes}
+            error={submitted && servings === undefined ? t.recipes.servingsInvalid : undefined}
+            onChange={(e) => setMakes(e.target.value)}
+          />
+          <Field
+            id={`${formId}-servingName`}
+            label={t.foods.servingName}
+            value={servingName}
+            maxLength={40}
+            help={composed ? servingHelp : undefined}
+            error={submitted && !input.servingName ? t.foods.errorServingNameRequired : undefined}
+            onChange={(e) => setServingName(e.target.value)}
+          />
+        </div>
+        {composed ? (
           <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
             <p className="mfp-nutri-note">{t.foods.compositeServing(input.servingName || t.nutrition.serving, servingAmount)}</p>
             <p className="mfp-nutri-big">

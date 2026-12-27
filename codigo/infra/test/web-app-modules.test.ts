@@ -92,6 +92,14 @@ describe('web-app modules per environment', () => {
     expect(() => validate(base)).not.toThrow();
   });
 
+  it('[RF-IA-CONVERSA-014] C12: refuses the photos of dependents in prod (PQ-050)', () => {
+    const base: EnvConfig = { ...prod, account: '555555555555', apexZone: { name: 'x', writerRoleArn: 'arn:aws:iam::333333333333:role/x' } };
+    const throttle = { rate: 1, burst: 1 };
+    expect(() => validate({ ...base, assistant: { throttle } })).not.toThrow();
+    expect(() => validate({ ...base, assistant: { throttle, dependentPhotos: true } })).toThrow(/PQ-050/);
+    expect(prod.assistant?.dependentPhotos).toBeUndefined();
+  });
+
   it('publishes in prod neither the files nor the config.json entry of a hidden module', () => {
     const outdir = synthPreview('prod');
     expect(publishedRemotes(previewTemplate(outdir, 'prod'))).toEqual(['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'onboarding']);

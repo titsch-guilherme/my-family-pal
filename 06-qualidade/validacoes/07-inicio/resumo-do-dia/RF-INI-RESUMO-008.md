@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/histori
 afeta: [web-app]
 rf: RF-INI-RESUMO-008
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-14
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-INI-RESUMO-008 Layout por tamanho de tela
@@ -44,9 +44,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Celular | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
-| C01 Celular | and | mockado | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Celular | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
 | C01 Celular | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Tablet e computador | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
+| C02 Tablet e computador | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
 
 ## 2. Execuções
 

@@ -25,6 +25,13 @@ class RecipesUseCases(val gateway: RecipesGateway) {
 
     suspend fun recipe(context: RecipesContext, recipeId: String) = gateway.getRecipe(context.familyId, recipeId)
 
+    /** RF-ALI-RECEITA-010 */
+    suspend fun searchApp(context: RecipesContext, text: String = "") = gateway.searchAppRecipes(context.familyId, searchText(text).ifEmpty { null })
+
+    suspend fun appRecipe(context: RecipesContext, baseRecipeId: String) = gateway.getAppRecipe(context.familyId, baseRecipeId)
+
+    suspend fun addToFamily(context: RecipesContext, baseRecipeId: String) = gateway.addAppRecipeToFamily(context.familyId, baseRecipeId)
+
     suspend fun favorites(context: RecipesContext) = gateway.listFavoriteRecipes(context.familyId, context.memberId)
 
     suspend fun setFavorite(context: RecipesContext, recipeId: String, favorite: Boolean) = gateway.setFavoriteRecipe(context.familyId, context.memberId, recipeId, favorite)

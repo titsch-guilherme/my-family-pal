@@ -679,14 +679,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ccf4a25ce65a0d46"
+        },
+        {
+          "rodada": "2026-12-25-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db3b8d34f4d70137"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r19",
+      "rodada": "2026-12-25-r20",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ccf4a25ce65a0d46"
+      "hash": "db3b8d34f4d70137"
     },
     "RF:RF-APP-DADOS-001": {
       "tipo": "RF",
@@ -1269,6 +1277,21 @@
           "hash": "3ecc97b18d3ccc42",
           "hash_anterior": "8f563b472ca7464f",
           "feedback": "correção mecânica (DEC-1021: a lista de Preferências tem cinco itens, como no protótipo Preferencias); DIV-526"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1021: Preferências tem cinco itens, nesta ordem",
+          "divergencias": [
+            "DIV-524",
+            "DIV-526"
+          ],
+          "hash": "277dd7c82ff9c878",
+          "hash_anterior": "3ecc97b18d3ccc42",
+          "feedback": "correção mecânica (DEC-1021: Preferências tem cinco itens, nesta ordem); DIV-524, DIV-526"
         }
       ],
       "decisao": "aprovado",
@@ -1276,7 +1299,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3ecc97b18d3ccc42",
+      "hash": "277dd7c82ff9c878",
       "rfs_hash": {
         "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",
@@ -2535,6 +2558,16 @@
       "gerada_em": "2026-12-24T18:14:22",
       "itens": 93,
       "registrada_em": "2026-12-24T18:14:24",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-25-r20",
+      "gerada_em": "2026-12-25T09:16:34",
+      "itens": 93,
+      "registrada_em": "2026-12-25T09:16:37",
       "revisor": "Guilherme",
       "aprovados": 1,
       "rejeitados": 0,

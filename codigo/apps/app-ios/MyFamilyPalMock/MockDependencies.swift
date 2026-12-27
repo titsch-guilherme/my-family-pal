@@ -43,7 +43,7 @@ extension AppDependencies {
                 home: HomeModule(gateway: FakeHomeGateway(), clock: { FakeHomeGateway.timeOf(nil) }),
                 foods: .fake(gateway: FakeFoodsGateway(answersAfter: .seconds(launchArgument("mfp.slow").flatMap(Int.init) ?? 0))),
                 recipes: .fake(),
-                menu: .fake(),
+                menu: .fake(cache: data.cache),
                 workouts: .fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock),
                 goals: .fake(),
                 assistant: AssistantModule(repository: FakeAssistantRepository())
@@ -52,7 +52,7 @@ extension AppDependencies {
     }
 
     /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044): `mfp.persona` (`admin`, `nova` ou `dependente`),
-    /// `mfp.link` (link de convite), `mfp.offline` (`1`: sem conexão) e `mfp.slow` (segundos até registrar um alimento responder). Aceita `-chave valor`, `chave=valor` e `chave valor`.
+    /// `mfp.link` (link de convite), `mfp.offline` (`1`: sem conexão) e `mfp.slow` (segundos até registrar um alimento ou a refeição planejada responder). Aceita `-chave valor`, `chave=valor` e `chave valor`.
     static func launchArgument(_ key: String, arguments: [String] = ProcessInfo.processInfo.arguments) -> String? {
         for (i, arg) in arguments.enumerated() {
             let bare = arg.hasPrefix("-") ? String(arg.drop { $0 == "-" }) : arg

@@ -2,7 +2,7 @@
 // preference of whoever uses the app, also on another member's workout. The service keeps kg with two decimals; the
 // screen converts on the way in and out (DEC-647: up to one decimal in lb).
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { effectiveUnits, getMemberPreferences, shownFromSi, subscribeMemberPreferences, toSi, uiLocale } from '@mfp/web-navigation';
 import { t } from './texts.ts';
 
@@ -26,4 +26,14 @@ const choice = () => getMemberPreferences().preferences.units?.value ?? null;
 export function useLoadUnit(): LoadUnit {
   useSyncExternalStore(subscribeMemberPreferences, choice, choice);
   return loadUnit();
+}
+
+/** Calls `restart` when the load unit changes with a load being typed (the preference read after the screen opened, or
+ * another tab): the number was typed in the other unit, and saving it would convert it by the new one. */
+export function useLoadUnitChange(restart: () => void): void {
+  const unit = useLoadUnit();
+  const [seen, setSeen] = useState(unit);
+  if (unit === seen) return;
+  setSeen(unit);
+  restart();
 }

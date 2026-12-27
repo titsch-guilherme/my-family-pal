@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RECEITA-009-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: a8726a053fdc8624
-atualizado: 2026-12-24
+base: b0bc9266b6243f0d
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-RECEITA-009 · servico-alimentacao — Valores por ingrediente e nutrientes por porção
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -79,8 +79,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-RECEITA-009` | `97ed084e2a22be3a` |
-| Cenário | `Conteúdo por porção` | `1c05d3de251880b3` |
+| RF | `RF-ALI-RECEITA-009` | `77a03275829475cf` |
+| Cenário | `Conteúdo por porção` | `2379e9ceb971d8d9` |
 | Cenário | `Nutrientes por porção` | `d7459c4fc65ba8ce` |
 | RN | `RN-ALI-RECEITA-010` | `174421a1594ad27f` |
 | Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `e66916f4f79d851e` |
@@ -105,3 +105,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (978db001→3128604c) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (978db001→3128604c) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (3128604c→e66916f4) |
+| 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Cenário `Conteúdo por porção` (1c05d3de→2379e9ce); RF `RF-ALI-RECEITA-009` (97ed084e→77a03275) |
+| 2026-12-26 | status a atualizar → implementada |  |

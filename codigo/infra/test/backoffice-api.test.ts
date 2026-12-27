@@ -7,6 +7,7 @@ import type { EnvConfig } from '../envs/_schema.ts';
 import { dev } from '../envs/dev.ts';
 import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
+import { ObservabilityStack } from '../lib/observability-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
@@ -21,7 +22,7 @@ const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
   const app = new App();
   const { key } = new DataStack(app, 'data', config, { env });
   const { userPool, webClient, mcpClients } = new BackofficeIdentityStack(app, 'identity', config, config.backoffice, { env });
-  const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
+  const tables = new BackofficeDataStack(app, 'tables', config, key, { env, alarms: new ObservabilityStack(app, 'observability', config, { env }).alarms });
   const api = new BackofficeStack(app, 'api', config, config.backoffice, {
     env, key, userPool, webClient, mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });

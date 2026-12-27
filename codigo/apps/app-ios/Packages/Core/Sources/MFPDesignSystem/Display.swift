@@ -203,15 +203,16 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let selected: Bool
     let chevron: Bool
     let showsTrailing: Bool
+    let danger: Bool
     let leading: Leading
     let trailing: Trailing
 
     /// `showsTrailing: false`: linha sem nada à direita, sem o vão de 12 pt (no CSS o elemento não existe).
     public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = false,
-                selected: Bool = false, chevron: Bool = false, showsTrailing: Bool = true,
+                selected: Bool = false, chevron: Bool = false, showsTrailing: Bool = true, danger: Bool = false,
                 @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
         self.title = title; self.meta = meta; self.overline = overline; self.compact = compact; self.divided = divided
-        self.selected = selected; self.chevron = chevron; self.showsTrailing = showsTrailing
+        self.selected = selected; self.chevron = chevron; self.showsTrailing = showsTrailing; self.danger = danger
         self.leading = leading(); self.trailing = trailing()
     }
 
@@ -220,7 +221,8 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
             leading
             VStack(alignment: .leading, spacing: 2) {
                 if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
-                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
+                // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
+                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(1)
                 // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
                 if let meta {
                     Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
@@ -449,6 +451,16 @@ public final class MfpDocks {
     public init() {}
     public var height: CGFloat { heights.values.max() ?? 0 }
     func set(_ id: UUID, _ height: CGFloat?) { if heights[id] != height { heights[id] = height } }
+
+    /// The docks on screen that show what stays above the navigation (`MfpAboveDock`): while one screen gives place to
+    /// another there are two, and only the one that came last draws it.
+    private var carriers: [UUID] = []
+    /// A dock on screen shows it, so the app does not.
+    public var carriesAboveNavigation: Bool { !carriers.isEmpty }
+    func carries(_ id: UUID) -> Bool { carriers.last == id }
+    func setCarrier(_ id: UUID, _ on: Bool) {
+        if on, !carriers.contains(id) { carriers.append(id) } else if !on, carriers.contains(id) { carriers.removeAll { $0 == id } }
+    }
 }
 
 extension EnvironmentValues {
@@ -467,7 +479,14 @@ public struct MfpActionDock<Content: View>: View {
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
 
     public var body: some View {
-        let regular = sizeClass == .regular
+        MfpAboveDock { dock(regular: sizeClass == .regular) }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0; docks?.set(id, $0) }
+            // A destination that leaves the screen stays mounted: only the dock on screen counts.
+            .onAppear { if height > 0 { docks?.set(id, height) } }
+            .onDisappear { docks?.set(id, nil) }
+    }
+
+    private func dock(regular: Bool) -> some View {
         HStack(spacing: MfpSpace.s3) {
             if regular { Spacer(minLength: 0) }
             // Regular: o botão (que é de bloco por padrão) fica do tamanho do rótulo, com no mínimo 220 pt (flex: none).
@@ -485,10 +504,6 @@ public struct MfpActionDock<Content: View>: View {
             LinearGradient(stops: [.init(color: MfpColor.bgApp.opacity(0), location: 0), .init(color: MfpColor.bgApp, location: 0.28)],
                            startPoint: .top, endPoint: .bottom)
         )
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0; docks?.set(id, $0) }
-        // A destination that leaves the screen stays mounted: only the dock on screen counts.
-        .onAppear { if height > 0 { docks?.set(id, height) } }
-        .onDisappear { docks?.set(id, nil) }
     }
 }
 
@@ -528,7 +543,8 @@ private struct DockMinWidth: Layout {
 // MARK: - Cluster
 
 /// `mfp-cluster`: itens lado a lado que quebram linha quando falta espaço (`spacing` na horizontal e na vertical),
-/// como as ações do perfil no painel de detalhe da lista-detalhe. Cada item fica no tamanho ideal.
+/// como as ações do perfil no painel de detalhe da lista-detalhe. Cada item fica no tamanho ideal, até a largura do
+/// contêiner: o item mais largo que ele quebra o texto por dentro (DIV-2040), como um selo de alérgeno de nome comprido.
 public struct MfpCluster: Layout {
     let spacing: CGFloat
     public init(spacing: CGFloat = MfpSpace.s2) { self.spacing = spacing }
@@ -537,7 +553,8 @@ public struct MfpCluster: Layout {
         var rows: [[(Int, CGSize)]] = [[]]
         var x: CGFloat = 0
         for (i, view) in subviews.enumerated() {
-            let size = view.sizeThatFits(.unspecified)
+            let ideal = view.sizeThatFits(.unspecified)
+            let size = ideal.width > width ? view.sizeThatFits(ProposedViewSize(width: width, height: nil)) : ideal
             if x > 0 && x + size.width > width { rows.append([]); x = 0 }
             rows[rows.count - 1].append((i, size))
             x += size.width + spacing

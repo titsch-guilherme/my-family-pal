@@ -1,7 +1,6 @@
-import { command, HttpError, query, type HttpClient } from '@mfp/web-networking';
+import { command, query, type HttpClient } from '@mfp/web-networking';
 import {
   LIMITS,
-  SettingsRefusal,
   type AssistantSettings,
   type CapEffect,
   type Channel,
@@ -11,8 +10,8 @@ import {
   type SettingChange,
   type SettingName,
   type SettingsEdit,
-  type SettingsRefusalReason,
 } from '../../domain/settings.ts';
+import { refusalOf } from './refusal.ts';
 
 interface LastChangeDto {
   readonly at: string;
@@ -30,6 +29,7 @@ interface AdminGetAssistantUsageSettingsDto {
     readonly setBy: string;
   }[];
   readonly lastChanges: Readonly<Record<SettingName, LastChangeDto | null>>;
+  readonly nextCursor?: string | null;
 }
 interface ChangeDto {
   readonly at: string;
@@ -54,9 +54,6 @@ interface PreviewDto {
 }
 
 const COMMAND = { cap: 'AdminSetAssistantMonthlyCap', limits: 'AdminSetAssistantRequestLimits' } as const satisfies Record<EditPart, string>;
-
-/** `code` of the problems the screen explains. */
-const REFUSAL: Readonly<Record<string, SettingsRefusalReason>> = { role_not_allowed: 'role-not-allowed', reauth_required: 'sign-in-needed' };
 
 const numberOf = (value: number | string | null): number | null => (value === null || value === '' || Number.isNaN(Number(value)) ? null : Number(value));
 
@@ -85,22 +82,30 @@ const effectOf = (part: EditPart, counts: Readonly<Record<string, number>>): { r
       }
     : { cuts: Object.fromEntries(LIMITS.filter((name) => counts[name] !== undefined).map((name) => [name, counts[name]])) };
 
-const refusalOf = (error: unknown, otherwise: SettingsRefusalReason): SettingsRefusal => {
-  if (!(error instanceof HttpError)) return new SettingsRefusal(otherwise, { cause: error });
-  const known = error.problem?.code ? REFUSAL[error.problem.code] : undefined;
-  return new SettingsRefusal(known ?? (error.isClientError ? 'not-done' : otherwise), { cause: error });
-};
-
 export function createHttpAssistantSettings(http: HttpClient): AssistantSettings {
   return {
     async current({ signal } = {}) {
-      const dto = await query<AdminGetAssistantUsageSettingsDto>(http, { service: 'agent', name: 'AdminGetAssistantUsageSettings', ...(signal ? { signal } : {}) });
+      const page = (cursor?: string) =>
+        query<AdminGetAssistantUsageSettingsDto>(http, {
+          service: 'agent',
+          name: 'AdminGetAssistantUsageSettings',
+          ...(cursor ? { params: { cursor } } : {}),
+          ...(signal ? { signal } : {}),
+        });
+      const dto = await page();
+      const exceptions = [...dto.exceptions];
+      // Every page: the tab counts the exceptions and searches among all of them.
+      for (let cursor = dto.nextCursor; cursor; ) {
+        const next = await page(cursor);
+        exceptions.push(...next.exceptions);
+        cursor = next.nextCursor;
+      }
       return {
         values: { monthlyCap: dto.monthlyCapUsd, ...dto.requestLimits },
         lastChanges: Object.fromEntries(
           Object.entries(dto.lastChanges).map(([name, change]) => [name, change && { at: new Date(change.at), by: change.by }]),
         ) as Record<SettingName, { at: Date; by: string } | null>,
-        exceptions: dto.exceptions.map((e) => ({ familyId: e.familyId, familyName: e.familyName, capUsd: e.monthlyCapUsd, until: e.until, reason: e.reasonText, by: e.setBy })),
+        exceptions: exceptions.map((e) => ({ familyId: e.familyId, familyName: e.familyName, capUsd: e.monthlyCapUsd, until: e.until, reason: e.reasonText, by: e.setBy })),
       };
     },
     async changes({ cursor, signal } = {}) {

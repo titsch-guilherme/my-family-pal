@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: Ingrediente flexível (ALI-09) no serviço de receitas e do cardápio; faltam o web e os apps
+resumo: Ingrediente flexível (ALI-09) no serviço, e no web das receitas; faltam o web do cardápio e os apps
 ---
 # 2026-12-24: Ingrediente flexível no serviço (módulo 02, ALI-09)
 
@@ -10,6 +10,9 @@ resumo: Ingrediente flexível (ALI-09) no serviço de receitas e do cardápio; f
 - `C06 Receita trazida do app` depende de `CMD-AddRecipeToFamily`, que entra com o `RF-ALI-RECEITA-010`: adiado pela DEC-1701, e esta thread é a dona.
 - Segundo PR: `RF-ALI-CARDAPIO-014` no serviço, depois do `RF-ALI-MACRO-013`. O cardápio ajusta os ingredientes flexíveis de cada membro com meta, um dia de cada vez (`flexible.ts`), e a cobertura, o "Comi o planejado" e a lista de compras contam pelas quantidades dele. `UpdateMenuMeal` ganha `ingredientAmounts`, e `GetWeeklyMenu` diz a quantidade de cada membro e o total a preparar.
 - DEC-1703: um ingrediente serve a um macro quando pelo menos 20% das calorias dele vêm desse macro.
-- O assistente ainda não oferece `ingredientAmounts` nem a marca `flexible`: os cartões de confirmação dele não têm texto aprovado para isso.
-- Falta: o web das duas capacidades, depois do `RF-ALI-RECEITA-010`; Android e iPhone no Mac; jornadas E2E.
+- O assistente ainda não oferece `ingredientAmounts`: o cartão de confirmação dele não tem texto aprovado para isso.
+- Terceiro PR (2026-12-25): web das receitas. A caixa "Quantidade flexível" no formulário do ingrediente (só com calorias), o selo "Flexível" no detalhe e a marca no cartão de confirmação do assistente, que passa a oferecer `flexible`. DIV-1700 (botão "Tirar da receita", fora do protótipo) e DIV-1701 (quatro textos do protótipo que faltavam no catálogo).
+- `C06 Receita trazida do app`: provado no serviço depois do `RF-ALI-RECEITA-010`; a DEC-1701 está encerrada.
+- Pendência da revisão do PR 675: a parcela de cada ingrediente é guardada com quatro algarismos, e um cardápio com dez flexíveis por refeição cai de 383 KB para 329 KB (o limite do DynamoDB é 400 KB).
+- Falta: o web do cardápio; Android e iPhone no Mac; jornadas E2E.
 - Faixa de DEC, DIV e PQ: 1700 a 1709.

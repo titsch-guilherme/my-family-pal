@@ -44,6 +44,11 @@ public struct MfpBanner<Actions: View>: View {
     let glyph: String?
     let link: (text: String, url: URL)?
     let actions: Actions
+    private var tight = false
+
+    /// The body right under the title, without the 2 pt between them (`mfp-banner__body` with
+    /// `margin: 0`, as the warnings of the menu).
+    public func tightBody() -> Self { var c = self; c.tight = true; return c }
 
     /// - Parameter glyph: icon of the prototype for this message (`MfpGlyph`: link, clock, lock…); defaults to the
     ///   tone's icon (alert circle for warning and danger, info circle otherwise); `MfpGlyph.none` for the banners the
@@ -74,10 +79,10 @@ public struct MfpBanner<Actions: View>: View {
                     .frame(width: 20, height: 20)
                     .foregroundStyle(tone.foreground).padding(.top, 1).accessibilityHidden(true)
             }
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: tight ? 0 : 2) {
                 if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground).mfpLineHeight(1.4, size: 15) }
                 Text(styledMessage).font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 14)
-                if Actions.self != EmptyView.self { MfpFlexRow(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
+                if Actions.self != EmptyView.self { MfpFlexRow(spacing: MfpSpace.s2) { actions }.padding(.top, tight ? 12 : 10) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
@@ -88,7 +93,7 @@ public struct MfpBanner<Actions: View>: View {
                     .accessibilityLabel(dismissLabel)
             }
         }
-        .padding(.vertical, 14)
+        .padding(.top, 14).padding(.bottom, tight ? 15 : 14)
         .padding(.horizontal, MfpSpace.s4)
         .background(tone.background, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(tone.foreground.opacity(0.28)) }
@@ -215,17 +220,20 @@ public struct MfpField: View {
     let systemImage: String?
     let maxLength: Int?
     let readOnly: Bool
+    let startsSelected: Bool
     let onSubmit: (() -> Void)?
+    @State private var selection: TextSelection?
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var enabled
     @Environment(\.mfpSheetControl) private var sheet
 
+    /// `startsSelected`: the field opens focused with its text selected, so typing replaces a suggestion.
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
-                maxLength: Int? = nil, readOnly: Bool = false, onSubmit: (() -> Void)? = nil) {
+                maxLength: Int? = nil, readOnly: Bool = false, startsSelected: Bool = false, onSubmit: (() -> Void)? = nil) {
         self.label = label; self._text = text; self.help = help; self.error = error; self.placeholder = placeholder
         self.optionalLabel = optionalLabel; self.kind = kind; self.unit = unit; self.systemImage = systemImage
-        self.maxLength = maxLength; self.readOnly = readOnly; self.onSubmit = onSubmit
+        self.maxLength = maxLength; self.readOnly = readOnly; self.startsSelected = startsSelected; self.onSubmit = onSubmit
     }
 
     private var border: Color {
@@ -248,6 +256,12 @@ public struct MfpField: View {
                 Group {
                     if kind == .password {
                         SecureField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) })
+                    } else if startsSelected {
+                        TextField("", text: $text, selection: $selection, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) })
+                            .task {
+                                focused = true
+                                if !text.isEmpty { selection = TextSelection(range: text.startIndex..<text.endIndex) }
+                            }
                     } else {
                         TextField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) }, axis: kind == .longText ? .vertical : .horizontal)
                     }
@@ -535,7 +549,8 @@ public final class MfpSnackbarCenter {
 
     public func dismiss() { timer?.cancel(); current = nil; action = nil }
 
-    func performAction() { let run = action; dismiss(); run?() }
+    /// What the button of the message does.
+    public func performAction() { let run = action; dismiss(); run?() }
 
     private static var voiceOverRunning: Bool {
         #if canImport(UIKit)
@@ -552,10 +567,22 @@ struct MfpSnackbarView: View {
 
     var body: some View {
         // `.mfp-snackbar`: abraça o texto (até 560 pt); a que some sozinha não tem Fechar, só a de erro com ação, que fica
-        // até a pessoa agir.
+        // até a pessoa agir. Como o `fit-content` do CSS: o texto que cabe numa linha abraça; o que quebra ocupa a largura
+        // toda (`.mfp-snackbar__text { flex: 1 }`), e a ação fica na borda, não colada no fim da linha mais longa.
+        ViewThatFits(in: .horizontal) {
+            card(fill: false).fixedSize(horizontal: true, vertical: false)
+            card(fill: true)
+        }
+        .frame(maxWidth: 560)
+        .padding(.horizontal, MfpSpace.s4)
+        .padding(.bottom, MfpSpace.s3)
+    }
+
+    private func card(fill: Bool) -> some View {
         HStack(spacing: MfpSpace.s3) {
             if message.error { Image(systemName: "exclamationmark.triangle.fill").frame(width: 20, height: 20).accessibilityHidden(true) }
             Text(message.text).font(MfpFont.bodySm).padding(.vertical, 6).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: fill ? .infinity : nil, alignment: .leading)
             if let label = message.actionLabel {
                 Button(label) { center.performAction() }.font(MfpFont.button).foregroundStyle(MfpColor.actionInverse)
                     .padding(.horizontal, MfpSpace.s3).frame(minHeight: 44)
@@ -568,13 +595,100 @@ struct MfpSnackbarView: View {
         .foregroundStyle(MfpColor.textInverse)
         .padding(.leading, MfpSpace.s4).padding(.trailing, 6).padding(.vertical, 6)
         .frame(minHeight: 48)
+        .fixedSize(horizontal: false, vertical: true)  // 56 with an action, also over a screen that offers it no height
         .background(MfpColor.bgInverse, in: .rect(cornerRadius: MfpRadius.md))
         .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
-        .frame(maxWidth: 560)
-        .padding(.horizontal, MfpSpace.s4)
-        .padding(.bottom, MfpSpace.s3)
     }
 }
+
+/// How far above the window's bottom edge the snackbar sits (`proto-snackbar { bottom: 84px }` in the food screens).
+/// nil keeps it where the screen anchors it. The snackbar never goes below that anchor, so a dock stays uncovered.
+private struct MfpSnackbarBottomKey: EnvironmentKey { static let defaultValue: CGFloat? = nil }
+
+extension EnvironmentValues {
+    public var mfpSnackbarBottom: CGFloat? {
+        get { self[MfpSnackbarBottomKey.self] }
+        set { self[MfpSnackbarBottomKey.self] = newValue }
+    }
+}
+
+/// Centers the snackbar in the window, as the prototypes' `proto-snackbar` (`left: 16px; right: 16px`), and lifts it to
+/// `mfpSnackbarBottom` above the window's bottom edge (DEC-751). It measures the window and the screen the snackbar is
+/// drawn over only while a message shows, and never the snackbar itself, so the offset it applies cannot feed back into
+/// what it measures. Nothing is measured at the app's root: that moved the fields away from the keyboard with large text
+/// and the phone turned (RF-APP-TELA-001 C05).
+
+/// The placement math of the snackbar (DEC-751), apart from the views so it can be tested.
+enum MfpSnackbarPlacement {
+    /// How far to move the snackbar so it sits in the window's center and, with `bottom`, that far above the window's
+    /// bottom edge (DEC-751). `window` and `host` are global frames; `host` is the screen the snackbar is drawn over,
+    /// whose bottom, less `safeBottom`, the `docks` and the 12 pt below the card, is where the card starts.
+    /// The result never moves the card down, so the docks stay uncovered.
+    static func offset(window: CGRect, host: CGRect, safeBottom: CGFloat, docks: CGFloat, bottom: CGFloat?) -> CGSize {
+        // Both frames are global, so their difference holds wherever the window sits on the screen.
+        let dx = window.midX - host.midX
+        guard let bottom else { return CGSize(width: dx, height: 0) }
+        let cardBottom = host.maxY - safeBottom - docks - MfpSpace.s3
+        return CGSize(width: dx, height: min(0, (window.maxY - bottom) - cardBottom))
+    }
+}
+
+/// The snackbar over the whole screen it is drawn on: it measures that screen and reads the window, both only while it shows.
+private struct MfpSnackbarSlot: View {
+    @Environment(\.mfpSnackbarBottom) private var bottom
+    let message: MfpSnackbarMessage
+    let center: MfpSnackbarCenter
+    let docks: CGFloat
+    @State private var safeBottom: CGFloat = 0
+    @State private var place: MfpSnackbarPlace?
+    var body: some View {
+        Color.clear
+            .background { MfpWindowProbe { if place != $0 { place = $0 } } }
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { safeBottom = $0 }
+            .overlay(alignment: .bottom) {
+                // As wide as the window, so it wraps as `proto-snackbar` (`left: 16px; right: 16px` of the window) and
+                // not at the pane beside the rail.
+                MfpSnackbarView(message: message, center: center)
+                    .frame(width: place?.window.width)
+                    .padding(.bottom, docks)
+                    .offset(offset)
+            }
+    }
+    private var offset: CGSize {
+        guard let place else { return .zero }
+        return MfpSnackbarPlacement.offset(window: place.window, host: place.host, safeBottom: safeBottom, docks: docks, bottom: bottom)
+    }
+}
+
+/// The window the snackbar is in and the screen under it, in the window's space (DEC-751).
+struct MfpSnackbarPlace: Equatable { var window: CGRect; var host: CGRect }
+
+/// Reads `MfpSnackbarPlace` from UIKit, only while a snackbar shows.
+#if canImport(UIKit)
+private struct MfpWindowProbe: UIViewRepresentable {
+    let report: (MfpSnackbarPlace) -> Void
+    func makeUIView(context: Context) -> Probe { let v = Probe(); v.isUserInteractionEnabled = false; v.report = report; return v }
+    func updateUIView(_ view: Probe, context: Context) { view.report = report }
+    final class Probe: UIView {
+        var report: ((MfpSnackbarPlace) -> Void)?
+        override func didMoveToWindow() { super.didMoveToWindow(); send() }
+        override func layoutSubviews() { super.layoutSubviews(); send() }
+        private func send() {
+            // The window and this view, both in the window's own space, so they agree in any window, wherever it sits.
+            guard let window else { return }
+            let place = MfpSnackbarPlace(window: window.bounds, host: convert(bounds, to: window))
+            // Straight away, outside SwiftUI's update: the snackbar takes its place in the same pass (`place` only changes
+            // when the window or the screen does, so this cannot loop).
+            report?(place)
+        }
+    }
+}
+#else
+private struct MfpWindowProbe: View {
+    let report: (MfpSnackbarPlace) -> Void
+    var body: some View { Color.clear }
+}
+#endif
 
 extension View {
     /// Mostra a Snackbar de `center` acima da área segura inferior, com transição de baixo para cima.
@@ -582,8 +696,7 @@ extension View {
     public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil) -> some View {
         overlay(alignment: .bottom) {
             if let message = center.current {
-                MfpSnackbarView(message: message, center: center)
-                    .padding(.bottom, docks?.height ?? 0)
+                MfpSnackbarSlot(message: message, center: center, docks: docks?.height ?? 0)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .id(message.id)
             }
@@ -612,3 +725,5 @@ extension View {
     }
     .background(MfpColor.bgApp)
 }
+
+

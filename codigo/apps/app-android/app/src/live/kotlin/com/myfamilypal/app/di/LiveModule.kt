@@ -30,16 +30,20 @@ import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyGateway
+import com.myfamilypal.feature.home.adapters.outbound.DeviceHomeStore
 import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
 import com.myfamilypal.feature.home.domain.HomeClock
 import com.myfamilypal.feature.home.domain.HomeGateway
+import com.myfamilypal.feature.home.domain.HomeStore
 import com.myfamilypal.feature.goals.adapters.outbound.HttpHealthGateway
 import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
+import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSavedSessions
 import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import com.myfamilypal.feature.workouts.domain.session.SavedSessions
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import dagger.Module
 import dagger.Provides
@@ -104,14 +108,21 @@ object LiveModule {
     fun provideSessionArchive(http: HttpHealthStore, cache: LocalCache, sessions: SessionProvider): SessionArchive =
         HttpSessionArchive(http, cache) { sessions.session.value?.userId }
 
+    @Provides
+    fun provideSavedSessions(http: HttpHealthStore): SavedSessions = HttpSavedSessions(http)
+
     /** Início (07): lê cada cartão do serviço dono por HTTP (RN-INI-RESUMO-009). */
     @Provides
     fun provideHomeGateway(gateway: HttpHomeGateway): HomeGateway = gateway
 
     @Provides
+    @Singleton
+    fun provideHomeStore(store: DeviceHomeStore): HomeStore = store
+
+    @Provides
     fun provideHomeClock(): HomeClock = HomeClock { java.time.LocalDateTime.now() }
 
-    /** Alimentação (02): servico-alimentacao por HTTP; visível em dev e escondida em prod até o G0 (VariantDestinations). */
+    /** Alimentação (02): servico-alimentacao por HTTP; visível em dev e em prod (VariantDestinations, DEC-2010). */
     @Provides
     @Singleton
     fun provideFoodsGateway(http: HttpFoodsGateway): FoodsGateway = http

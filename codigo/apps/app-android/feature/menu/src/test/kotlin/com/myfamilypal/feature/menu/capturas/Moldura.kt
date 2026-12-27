@@ -44,6 +44,8 @@ class Caso<S>(
     val id: String,
     val secao: Int,
     val abas: Boolean = false,
+    /** Keeps the focus in the capture: a field of the shopping list saves and closes when it is left. */
+    val comFoco: Boolean = false,
     val roteiro: S.() -> Unit,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
@@ -78,17 +80,18 @@ object Moldura {
     )
 
     /** Sections of Alimentação (RF-APP-NAV-007), in the app's order. */
-    private val secoes = listOf<Pair<String, MfpRoute>>(
-        "Cardápio" to MfpRoute.Menu,
-        "Diário" to MfpRoute.Diary(),
-        "Receitas" to MfpRoute.Recipes(),
-        "Alimentos" to MfpRoute.Foods,
+    private val secoes = listOf<Triple<Int, String, MfpRoute>>(
+        // Diário first (DEC-526, MfpDestinations). The number is the `secao` of the cases, which did not change.
+        Triple(1, "Diário", MfpRoute.Diary()),
+        Triple(0, "Cardápio", MfpRoute.Menu),
+        Triple(2, "Receitas", MfpRoute.Recipes()),
+        Triple(3, "Alimentos", MfpRoute.Foods),
     )
 
     fun de(v: Variante<*>): @Composable (@Composable () -> Unit) -> Unit = { tela ->
         val sections = DestinationSections(
             label = "Seções de alimentação",
-            items = secoes.mapIndexed { i, (label, route) -> DestinationSections.Item(label, route, i == v.caso.secao) },
+            items = secoes.map { (secao, label, route) -> DestinationSections.Item(label, route, secao == v.caso.secao) },
         )
         foco = LocalFocusManager.current
         CompositionLocalProvider(LocalDestinationSections provides sections) {
@@ -111,7 +114,7 @@ object Moldura {
     fun gravar(compose: ComposeContentTestRule, v: Variante<*>) {
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
-        compose.runOnIdle { foco?.clearFocus() }
+        if (!v.caso.comFoco) compose.runOnIdle { foco?.clearFocus() }
         repeat(4) {
             compose.mainClock.advanceTimeBy(500)
             ShadowLooper.idleMainLooper()

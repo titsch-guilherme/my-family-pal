@@ -8,23 +8,34 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.SuggestedTarget
 import com.myfamilypal.core.networking.FixedConnectivity
+import com.myfamilypal.feature.foods.domain.HealthNoticeSeen
 import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodMenuMealsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
@@ -35,7 +46,10 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodsListViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.adapters.inbound.DailyFoodsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.DailyFoodsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.EditEntryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
@@ -43,6 +57,8 @@ import com.myfamilypal.feature.foods.adapters.inbound.TargetsHistoryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.DietRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AllergiesRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsSuggestRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsSuggestViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
@@ -121,6 +137,10 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGatewa
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
 
+    /** First opening of "Dieta e alergias" on this device; the notice shows once. */
+    var firstOpening = true
+    val healthNotice = HealthNoticeSeen { firstOpening.also { firstOpening = false } }
+
     /** The connection of the diary (RN-ALI-DIARIO-019); `set(false)` drops it. */
     val connectivity = FixedConnectivity()
 
@@ -147,23 +167,33 @@ class FoodsScreens(
         idle()
     }
 
-    fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun list() = FoodsListViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun barcode(ingredientFor: IngredientFor? = null) = FoodBarcodeViewModel(world.diary, world.useCases, world.changes, world.createdFood).also { vm -> show { FoodBarcodeRoute(vm, ingredientFor) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
-    fun form(id: String? = null, barcode: String? = null, forRecipe: Boolean = false) =
-        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, forRecipe) } }
+    fun form(id: String? = null, barcode: String? = null, ingredientFor: IngredientFor? = null) =
+        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, ingredientFor) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun menuMeals(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMenuMealsRoute(id, vm) } }
     fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { DiaryRoute(member, date, vm) } }
     fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+    /** Follows the last "Alterar registro" the diary opened (MfpRoute.DiaryEntryEdit). */
+    fun edit() = (world.navigator.routes.last() as com.myfamilypal.core.navigation.MfpRoute.DiaryEntryEdit).let { r ->
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(r.memberId, r.date, r.entryId, vm) } }
+    }
+    /** "Alterar registro" of one entry of today. */
+    fun editEntry(entryId: String, member: String = "guilherme", date: String = "2026-12-12") =
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(member, date, entryId, vm) } }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
-    private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes)
+    private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes, world.healthNotice)
     fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }
-    fun targetsEdit(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsEditRoute(member, vm) } }
+    fun targetsEdit(member: String = "guilherme", suggested: SuggestedTarget? = null) = targetsVm().also { vm -> show { TargetsEditRoute(member, suggested, vm) } }
+    fun targetsSuggest(member: String = "guilherme") = TargetsSuggestViewModel(world.diary, world.useCases, world.changes).also { vm -> show { TargetsSuggestRoute(member, vm) }; idle(1) }
     fun targetsHistory(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsHistoryRoute(member, vm) } }
+    fun dailyFoods(member: String = "guilherme") = DailyFoodsViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DailyFoodsRoute(member, vm) } }
     fun restrictions(member: String = "guilherme") = restrictionsVm().also { vm -> show { RestrictionsRoute(member, vm) } }
     fun diet(member: String = "guilherme") = restrictionsVm().also { vm -> show { DietRoute(member, vm) } }
     fun allergies(member: String = "guilherme") = restrictionsVm().also { vm -> show { AllergiesRoute(member, vm) } }
@@ -182,6 +212,20 @@ class FoodsScreens(
     fun type(label: String, text: String) {
         compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].performTextReplacement(text)
         idle(400)
+    }
+
+    /** Back to the top of the screen's scroll, as the prototype states draw it after a tap further down. */
+    fun top() {
+        // Every scroll on screen: in the wide layouts the day's column is not the first one (the section tabs scroll too).
+        val scrolls = compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction() or androidx.compose.ui.test.hasScrollAction())
+        // Only lists and columns scrolled down: a sheet's drag also answers ScrollBy, and scrolling it would close it.
+        scrolls.fetchSemanticsNodes().forEachIndexed { i, node ->
+            val range = node.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) { null }
+            if (range != null && range.value() > 0f) {
+                scrolls[i].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+            }
+        }
+        idle()
     }
 
     /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */
@@ -219,6 +263,18 @@ class FoodsScreens(
         idle(1_000)
     }
 
+    /** Scrolls until [text] is at the middle of the window's height, where a capture script item with `rolar_ate` is drawn. */
+    fun scrollToMiddle(text: String) {
+        val target = node(text).fetchSemanticsNode()
+        val area = generateSequence(target.parent) { it.parent }.first {
+            it.config.contains(SemanticsActions.ScrollBy) && it.config.contains(SemanticsProperties.VerticalScrollAxisRange)
+        }
+        val windowMiddle = compose.onRoot().fetchSemanticsNode().size.height / 2f
+        val missing = target.positionInWindow.y + target.size.height / 2f - windowMiddle
+        compose.runOnUiThread { area.config[SemanticsActions.ScrollBy].action?.invoke(0f, missing) }
+        idle(1_000)
+    }
+
     fun hasLabel(label: String, substring: Boolean = false) =
         compose.onAllNodesWithContentDescription(label, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
@@ -240,6 +296,14 @@ class FoodsScreens(
         // A disabled control does nothing, as on the device.
         if (config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)) return idle()
         if (config.contains(SemanticsActions.OnClick)) performSemanticsAction(SemanticsActions.OnClick) else performClick()
+        idle()
+    }
+
+    /** The finger going sideways over the content, as the hand does: to the left, the next period; to the right, the previous. */
+    fun swipeLeft() = swipe { swipeLeft(startX = right * 0.8f, endX = right * 0.2f) }
+    fun swipeRight() = swipe { swipeRight(startX = right * 0.2f, endX = right * 0.8f) }
+    private fun swipe(gesture: TouchInjectionScope.() -> Unit) {
+        compose.onRoot().performTouchInput(gesture)
         idle()
     }
 

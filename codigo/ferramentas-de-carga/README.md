@@ -6,7 +6,7 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 |---|---|---|---|
 | Exercícios (ART-EXERCICIOS) | [`exercicios/`](exercicios/) | `servico-saude` e os três apps | Arquivo no git, embutido nos apps e lido pelo serviço (`DEC-550`) |
 | Alimentos (`CATALOG#base`) | [`alimentos/`](alimentos/) | `servico-alimentacao` | Lambda `base-catalog-load`, chamada por um CDK Trigger no deploy (`DEC-540`) |
-| Produtos de marca (Open Food Facts) | [`alimentos-de-marca/`](alimentos-de-marca/) | `servico-alimentacao` | Lambda `branded-catalog-load`, que lê os arquivos do bucket de cargas da `mfp-shared` (`DEC-1711`); só em `dev` por enquanto |
+| Produtos de marca (Open Food Facts) | [`alimentos-de-marca/`](alimentos-de-marca/) | `servico-alimentacao` | Lambda `branded-catalog-load`, que lê os arquivos do bucket de cargas da `mfp-shared` (`DEC-1711`), em `dev` e em `prod` |
 | Receitas (`CATALOG#recipes-base`) | [`receitas/`](receitas/) | `servico-alimentacao` | A mesma Lambda `base-catalog-load`, depois dos alimentos (`DEC-1672`) |
 
 ## Alimentos
@@ -35,7 +35,7 @@ A fonte é o export JSONL do Open Food Facts (ODbL, 14 GB), trocado todo dia no 
 Para publicar uma versão:
 
 1. Rode o workflow `publicar-carga` com uma versão nova (`AAAA-MM-DD.N`). O responsável aprova no Environment `platform`. O workflow grava o extrato e os dois arquivos da carga, e nunca escreve por cima de uma versão que já existe.
-2. Baixe o artefato `manifesto-alimentos-de-marca-<versão>` da execução, confira o relatório e ponha os dois arquivos em `alimentos-de-marca/artefato/` por PR.
+2. Baixe o artefato `manifesto-alimentos-de-marca-<versão>` da execução (ou copie os dois arquivos do log do passo "Generate the load"), confira o relatório e ponha os dois arquivos em `alimentos-de-marca/artefato/` por PR.
 3. O merge aplica a carga em `dev`. O deploy não espera a carga terminar: o resultado está no log da função `BrandedCatalogLoad`.
 
 Para medir ou testar uma mudança do gerador na sua máquina, sem publicar:
@@ -47,7 +47,7 @@ node --max-old-space-size=8192 codigo/ferramentas-de-carga/alimentos-de-marca/ge
 
 O `gerar.ts` escreve o manifesto em `artefato/`: não faça commit dele se os arquivos não estiverem no bucket, porque a função de carga recusa o que não bate com o hash.
 
-A ODbL pede que a cópia adaptada seja oferecida a quem usa o app. O arquivo público e o link em "Licenças e atribuições" vêm antes de `prod` (`DEC-1710`).
+A ODbL pede que a cópia adaptada seja oferecida a quem usa o app (`RN-IDF-SOBRE-009`, `DEC-1714`). O próprio arquivo de itens é essa cópia: a primeira linha traz a fonte, a licença e o link dela, e o `copiaAberta` do manifesto aponta para ele. O servico-alimentacao o entrega em `/api/nutrition/v1/open-data/open-food-facts`, sem login, e é para esse endereço, em `prod`, que os três apps apontam. Sem `copiaAberta` na versão, a carga não é aplicada e o deploy de `prod` falha.
 
 ## Receitas
 

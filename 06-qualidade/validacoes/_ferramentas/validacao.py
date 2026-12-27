@@ -298,6 +298,15 @@ def ler_registro(p: str) -> dict:
             "revalidacoes": revs}
 
 
+def nao_se_aplica(linha: dict) -> bool:
+    """`N/A — motivo` dispensa o teste, menos quando o resultado é `pendente`: aí o teste ainda falta."""
+    return linha["teste"].strip("` ").upper().startswith("N/A") and not linha["resultado"].strip().lower().startswith("pendente")
+
+
+def criterio_coberto(linha: dict) -> bool:
+    return bool(linha["teste"].strip("` ")) and (linha["resultado"].lower().startswith(RESULTADOS_OK) or nao_se_aplica(linha))
+
+
 def separar_componentes(txt: str) -> set[str]:
     """`and, ios` → {"and", "ios"}; `apps` é web, Android e iOS."""
     out = {x for x in re.split(r"[,\s]+", (txt or "").lower()) if x and x != SEM_VALIDACAO}
@@ -738,7 +747,7 @@ def checar_registro(p: str, estrito: bool = False) -> tuple[list[str], list[str]
         if t.upper().startswith("N/A"):
             if re.match(r"^N/A\s*(?:[—-]\s*)?$", t, re.I):
                 erros.append(f"{rot}: N/A sem motivo (use 'N/A — motivo')")
-            else:
+            elif nao_se_aplica(c):
                 cobertos += 1
             continue
         if not camada_do_nivel(c["nivel"]):

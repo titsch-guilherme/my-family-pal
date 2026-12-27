@@ -17,7 +17,10 @@ export interface SessionDevice {
   notify(text: string): void;
   /** One warning pulse of the rest end sound (3, 2 and 1 s left), on a channel that does not stop the person's music. */
   pulse(sound: RestSoundKind): void;
-  /** The long "rest complete" tone when the rest ends (RN-SAU-EXECUCAO-013, 4 s in all with the pulses). */
+  /**
+   * The end of the rest: the long "rest complete" tone (RN-SAU-EXECUCAO-013, 4 s in all with the pulses) and a
+   * vibration, which happens with the sound off too.
+   */
   restComplete(sound: RestSoundKind): void;
   /** "Som do fim do descanso", kept on this device; on until the person turns it off (RN-SAU-EXECUCAO-013). */
   soundOn(): boolean;

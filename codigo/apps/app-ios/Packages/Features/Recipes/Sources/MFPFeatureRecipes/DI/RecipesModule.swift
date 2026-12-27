@@ -15,6 +15,9 @@ public final class RecipesModule: Sendable {
     /// Real service: HTTP over the `nutrition` contracts.
     public convenience init(client: APIClient) { self.init(gateway: HTTPRecipesGateway(client: client)) }
 
+    /// The food registered from the recipe being written: its form opens on how much of it (RF-ALI-RECEITA-003 C05).
+    @MainActor public func useCreatedFood(_ foodId: String) { changes.createdFood = foodId }
+
     /// Food → Receitas; `initial` opens screens over the list (Nova receita from the menu).
     @MainActor public func makeRootView(sectionNav: AnyView? = nil, onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil,
                                         initial: [RecipesScreen] = [], meal: String? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {

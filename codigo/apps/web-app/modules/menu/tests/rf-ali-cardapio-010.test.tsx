@@ -12,15 +12,37 @@ describe('RF-ALI-CARDAPIO-010 Replicar (duplicar) uma refeição', () => {
     const h = await renderMenu(`/menu/meal?week=${NEXT_WEEK}&date=${MON}&meal=dinner`, { state: await stateWithDraft() });
     await click('Repetir em outros dias');
     const sheet = await screen.findByRole('dialog', { name: 'Repetir o jantar de segunda em' });
+    const into = within(sheet).getByRole<HTMLSelectElement>('combobox', { name: 'Refeição' });
+    expect(into.selectedOptions[0]!.textContent).toBe('Jantar');
+    fireEvent.change(into, { target: { value: 'lunch' } });
     fireEvent.click(within(sheet).getByRole('checkbox', { name: 'Terça, 15' }));
     fireEvent.click(within(sheet).getByRole('button', { name: 'Repetir em 1 dia' }));
     expect(await screen.findByText('Refeição repetida em 1 dia.')).toBeTruthy();
-    expect(h.calls.duplicateMeal).toHaveBeenCalledWith('familia-exemplo', h.state.menus[NEXT_WEEK]!.menuId, { date: MON, meal: 'dinner' }, [{ date: TUE, meal: 'dinner' }]);
+    expect(h.calls.duplicateMeal).toHaveBeenCalledWith('familia-exemplo', h.state.menus[NEXT_WEEK]!.menuId, { date: MON, meal: 'dinner' }, [{ date: TUE, meal: 'lunch' }]);
     const meals = h.state.menus[NEXT_WEEK]!.meals;
     const source = meals.find((m) => m.date === MON && m.meal === 'dinner')!;
-    const copy = meals.find((m) => m.date === TUE && m.meal === 'dinner')!;
+    const copy = meals.find((m) => m.date === TUE && m.meal === 'lunch')!;
     expect(copy.recipeId).toBe(source.recipeId);
     expect(copy.servings).toEqual(source.servings);
+  });
+
+  it('[RN-ALI-CARDAPIO-012] o próprio dia só entra como destino em outra refeição', async () => {
+    const h = await renderMenu(`/menu/meal?week=${NEXT_WEEK}&date=${MON}&meal=dinner`, { state: await stateWithDraft() });
+    await click('Repetir em outros dias');
+    const sheet = await screen.findByRole('dialog', { name: 'Repetir o jantar de segunda em' });
+    const monday = () => within(sheet).queryByRole<HTMLInputElement>('checkbox', { name: 'Segunda, 14' });
+    const into = within(sheet).getByRole('combobox', { name: 'Refeição' });
+    expect(monday()).toBeNull();
+    fireEvent.change(into, { target: { value: 'lunch' } });
+    fireEvent.click(monday()!);
+    // Back to the same meal, the day that was marked no longer counts.
+    fireEvent.change(into, { target: { value: 'dinner' } });
+    expect(monday()).toBeNull();
+    expect(within(sheet).getByRole<HTMLButtonElement>('button', { name: 'Repetir em 1 dia' }).disabled).toBe(true);
+    fireEvent.change(into, { target: { value: 'lunch' } });
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Repetir em 1 dia' }));
+    await waitFor(() => expect(h.calls.duplicateMeal).toHaveBeenCalled());
+    expect(h.calls.duplicateMeal.mock.calls[0]![3]).toEqual([{ date: MON, meal: 'lunch' }]);
   });
 
   it('[RF-ALI-CARDAPIO-010] C02 Cópia independente: mudar a origem não muda a cópia', async () => {

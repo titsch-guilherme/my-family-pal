@@ -262,15 +262,22 @@ Cenário: Perdeu os dois métodos
 
 Cenário: Sem autoatendimento
   Então não existe "Esqueci minha senha" nem recuperação por e-mail sem um administrador
+
+Cenário: A última passkey não sai
+  Dado que "Bia" tem uma única passkey
+  Quando abre as próprias passkeys em Minha conta
+  Então pode cadastrar outra, e não há como remover a única
+  E a API recusa a remoção pedida por fora do painel
 ```
 
 **Casos de teste**
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Entrar com o método de reserva e trocar a passkey | — | admin, mcp | — | admin |
+| C01 Entrar com o método de reserva e trocar a passkey | — | admin, bko, mcp | — | admin |
 | C02 Perdeu os dois métodos | — | admin | — | admin |
 | C03 Sem autoatendimento | — | admin | — | admin |
+| C04 A última passkey não sai | — | admin, bko | — | — |
 
 ### RF-BKO-ACESSO-009 — Operador de teste, só em dev
 

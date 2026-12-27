@@ -86,7 +86,7 @@ Cenário: Ver a própria meta
 
 Cenário: Sem meta
   Dado que o membro não tem meta
-  Então vê "Você ainda não tem meta" e a explicação de que o cardápio o considera com 1 porção padrão e sem cálculo
+  Então vê "Você ainda não tem meta" e a explicação do que a meta passa a mostrar no diário e no cardápio
 ```
 
 **Casos de teste**
@@ -109,6 +109,13 @@ Cenário: Alteração
   Então a nova meta vale a partir de agora
   E o cardápio em rascunho mostra a cobertura recalculada com a meta nova
   E o cardápio já aprovado mantém a cobertura calculada na aprovação (RN-ALI-MACRO-009)
+
+Cenário: Rascunho avisa que a meta mudou
+  Dado um cardápio da semana em rascunho, gerado com a meta de proteína de 160 g de "Guilherme"
+  Quando ele altera a meta para 170 g e abre o cardápio
+  Então vê "A meta de Guilherme mudou" e "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova."
+  E o botão "Gerar cardápio" abre a geração, com a substituição do rascunho
+  E o aviso sai quando ele o fecha, gera de novo ou aprova o cardápio (RN-ALI-MACRO-009)
 ```
 
 **Casos de teste**
@@ -116,6 +123,7 @@ Cenário: Alteração
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Alteração | ali | — | and, ios, web | and, ios, web |
+| C02 Rascunho avisa que a meta mudou | ali | and, ios, web | — | — |
 
 ### RF-ALI-MACRO-005 — Remover meta de macros
 
@@ -212,7 +220,7 @@ Cenário: Meta por calorias
   Dado que "Marina" escolhe o modo "Calorias e %" na tela de metas
   Quando informa 2.000 kcal com carboidrato 50%, proteína 20% e gordura 30% e salva
   Então a meta fica com 2.000 kcal, carboidrato 250 g, proteína 100 g e gordura 67 g
-  E a tela mostra, em cada macro, os gramas, o % e as kcal
+  E a tela mostra, em cada macro, os gramas e o %
 
 Cenário: Soma diferente de 100%
   Quando "Marina" deixa carboidrato 50%, proteína 25% e gordura 30%
@@ -317,13 +325,8 @@ Cenário: Dependente
 ```gherkin
 Cenário: Restaurar
   Dado que "Marina" mudou a distribuição para 40/30/30
-  Quando toca em "Restaurar padrão" e salva
+  Quando toca em "Restaurar a distribuição do objetivo" e salva
   Então a distribuição volta ao padrão do objetivo dela, mantendo as calorias
-
-Cenário: Meta calculada
-  Dado que a meta de "Marina" veio do cálculo e ela mudou as calorias à mão
-  Quando toca em "Restaurar padrão" nas calorias
-  Então as calorias voltam ao valor da última sugestão calculada
 ```
 
 **Casos de teste**
@@ -331,7 +334,6 @@ Cenário: Meta calculada
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Restaurar | ali | — | — | and, ios, web |
-| C02 Meta calculada | ali | — | — | and, ios, web |
 
 ### RF-ALI-MACRO-012 — Avisar quando a meta sugerida ficou antiga
 

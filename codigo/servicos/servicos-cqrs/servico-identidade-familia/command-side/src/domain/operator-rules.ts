@@ -1,7 +1,7 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import type { Draft } from './draft.ts';
 import type { AccountInFamily } from './events.ts';
-import { activeAdults, admins, isAdmin, type Block, type Family, type Member, type MemberRole, type UserAccount } from './model.ts';
+import { activeAdults, admins, isAdmin, type Block, type DataExport, type Family, type Member, type MemberRole, type UserAccount } from './model.ts';
 import { cancelInvite, eraseAccount, inviteOf, memberOf, setRole, takeOut } from './rules.ts';
 
 // What an operator of the backoffice does to an account or a family (CAP-BKO-ACAO). Their role was already checked; here
@@ -105,4 +105,17 @@ export const deleteAccount = (d: Draft, userId: string): void => {
   const member = d.family?.members.find(({ memberId }) => memberId === user.memberId);
   if (d.family && member && activeAdults(d.family).length > 1) assertAnotherActiveAdmin(d, d.family, member);
   eraseAccount(d, user);
+};
+
+const MAX_DATA_EXPORTS = 20;
+
+/** RF-BKO-ACAO-007: every service hears about it and writes its part; the family goes along, since they find the person by it. */
+export const requestDataExport = (d: Draft, userId: string, request: Omit<DataExport, 'exportedAt'>, availableDays: number): void => {
+  const user = accountOf(d, userId);
+  const gone = new Date(d.ctx.now.getTime() - availableDays * 24 * 60 * 60 * 1000).toISOString();
+  const kept = (user.dataExports ?? []).filter(({ exportedAt }) => exportedAt > gone);
+  d.putUser({ ...user, dataExports: [...kept, { ...request, exportedAt: d.now }].slice(-MAX_DATA_EXPORTS) });
+  const data = { exportId: request.exportId, userId };
+  if (d.family) d.emitFamily('UserDataExportRequested', data);
+  else d.emitUser('UserDataExportRequested', data, userId);
 };

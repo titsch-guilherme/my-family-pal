@@ -3,7 +3,7 @@ id: DS-SONS
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/README.md, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-26
 ---
 
 # Sons

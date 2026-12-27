@@ -486,6 +486,9 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       fail();
       const i = state.family.findIndex((e) => e.exerciseId === exerciseId);
       if (i < 0) throw Object.assign(new Error('not_custom'), { status: 403 });
+      // As the service (RF-SAU-EXERCICIO-004 C04): no workout is left without exercises.
+      if ([...state.workouts.values()].some((w) => w.exercises.length > 0 && w.exercises.every((e) => e.exerciseId === exerciseId)))
+        throw Object.assign(new Error('exercise-is-only-exercise-of-workout'), { status: 409, problem: { code: 'exercise-is-only-exercise-of-workout' } });
       state.family.splice(i, 1);
       state.videos.delete(exerciseId);
       for (const [wid, w] of state.workouts) state.workouts.set(wid, { ...w, exercises: w.exercises.filter((e) => e.exerciseId !== exerciseId) });

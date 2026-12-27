@@ -9,7 +9,7 @@
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
-    "TEXTO:common.retry": "d025101e9a5c78a6",
+    "TEXTO:common.retry": "5ab68657e3c8c832",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:intro.continue": "78305fe020893059",
     "TEXTO:intro.expired": "577620d0ca590d7e",
@@ -19,11 +19,6 @@
     "TEXTO:intro.restrictedBody": "e004b0d6108e9e5f",
     "TEXTO:intro.restrictedTitle": "afbadbc987f80bb0",
     "TEXTO:intro.signingIn": "15cecb5aee576b62",
-    "TEXTO:intro.testEmail": "0f77a59f891f4175",
-    "TEXTO:intro.testOnly": "996698bd4e5c7f26",
-    "TEXTO:intro.testPassword": "666fb76af3cc4a3c",
-    "TEXTO:intro.testSignIn": "87069f06a3946342",
-    "TEXTO:intro.testSignInFailed": "c55f769f8eeed057",
     "TEXTO:nav.account": "ad532e6b30693137",
     "TEXTO:nav.assistant": "47853929214006cd",
     "TEXTO:nav.diary": "08c95d64b5c590a0",
@@ -78,16 +73,16 @@
     "TEXTO:password.email": "fd6a6276c0038f4f",
     "TEXTO:password.emailInvalid": "47b05576e445f005",
     "TEXTO:password.emailRequired": "9f6e7e8187e0bab1",
-    "TEXTO:password.forgot": "57b2ab95f67609ed",
+    "TEXTO:password.forgot": "66b15cca5c41702f",
     "TEXTO:password.forgotIntro": "3dd87fd281baa347",
     "TEXTO:password.forgotSent": "2ed6b8480dc069d2",
     "TEXTO:password.forgotTitle": "57b2ab95f67609ed",
     "TEXTO:password.haveAccount": "cf08338d7a0a09eb",
-    "TEXTO:password.hidePassword": "773dd71b28ac28d4",
+    "TEXTO:password.hidePassword": "bc6b18f6427a6e24",
     "TEXTO:password.inviteAccept": "5f5bbe6ce51a303c",
     "TEXTO:password.inviteSignIn": "dedfb4f2a74183d2",
-    "TEXTO:password.lengthMissing": "6933041424ab4d2f",
-    "TEXTO:password.lengthOk": "0e1e94e725427f7f",
+    "TEXTO:password.lengthMissing": "5d5405b841d0f8c4",
+    "TEXTO:password.lengthOk": "a239398ceaff6a2c",
     "TEXTO:password.locked": "8a43b553aeb17cce",
     "TEXTO:password.name": "6c8a11d0432d3cd8",
     "TEXTO:password.nameRequired": "471b39be6297f594",
@@ -109,18 +104,18 @@
     "TEXTO:password.sendCode": "afa845ed77ee577b",
     "TEXTO:password.sendFailed": "061665e75b6762cd",
     "TEXTO:password.sending": "548ed4102daead8b",
-    "TEXTO:password.showPassword": "934aa91874a62802",
+    "TEXTO:password.showPassword": "13082dc087f617bd",
     "TEXTO:password.signIn": "39ff9fe527a9fe3f",
     "TEXTO:password.signInWithEmail": "c36a012ac432ee8b",
     "TEXTO:password.signingIn": "15cecb5aee576b62",
-    "TEXTO:password.tooMany": "118ee6893760bd18",
+    "TEXTO:password.tooMany": "2fc201a335b8f341",
     "TEXTO:password.wrongCredentials": "865ff15fe85303b3",
     "TEXTO:sheet.discard": "d851b56cb7b3ce19",
     "TEXTO:sheet.discardTitle": "a81bca25eeb8202b",
     "TEXTO:sheet.keepEditing": "309340dcb7c1174f",
     "TEXTO:shell.checkingSession": "d4c15815cb6a01a3",
     "TEXTO:shell.finishingSignIn": "87c58a094c980939",
-    "TEXTO:shell.loadingModule": "071e0c60b326f382",
+    "TEXTO:shell.loadingModule": "5cfd9c4817bc2e73",
     "TEXTO:shell.mainNavigation": "aaa631a5225707d4",
     "TEXTO:shell.moduleUnavailable": "d363525598ca421c",
     "TEXTO:shell.moduleUnavailableBody": "46af73c0d0faedb4",
@@ -139,7 +134,8 @@
     "TEXTO:blocked.copy": "b7b6ab8faee68b6c",
     "TEXTO:blocked.email": "a3f1c937af441241",
     "TEXTO:blocked.help": "8ae07ce1f568f51b",
-    "TEXTO:blocked.write": "f42911ad87fc5f05"
+    "TEXTO:blocked.write": "f42911ad87fc5f05",
+    "TEXTO:password.saving": "814f96ff68acc643"
   },
   "mudancas": [
     {
@@ -325,20 +321,20 @@
     {
       "item": "TEXTO:shell.loadingModule",
       "classe": "mecanica",
+      "ref": "DIV-1601",
+      "em": "2026-12-24T12:54:21",
+      "sha": "e48e9b845",
+      "de": "54b9922dcbb00295",
+      "para": "1ff1ee0d5b8539b3"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
       "ref": "DIV-1602",
       "em": "2026-12-24T13:02:20",
       "sha": "82f77d2ea",
       "de": "54b9922dcbb00295",
       "para": "594410d15a44acd5"
-    },
-    {
-      "item": "TELA:NavegacaoPrincipal",
-      "classe": "decisao",
-      "ref": "DEC-1021",
-      "em": "2026-12-24T16:14:18",
-      "sha": "e0f470816",
-      "de": "ac513d4c61af2479",
-      "para": "0c1053d92ff36da2"
     },
     {
       "item": "TEXTO:shell.loadingModule",
@@ -564,6 +560,141 @@
       "sha": "838a519543",
       "de": "8a9606ddd30d406b",
       "para": "4351bdcbe2a974a9"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1601",
+      "em": "2026-12-25T09:16:33",
+      "sha": "8c463ea81",
+      "de": "071e0c60b326f382",
+      "para": "5cfd9c4817bc2e73"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T03:18:10",
+      "sha": "a7fc5fe9c7",
+      "de": "ac513d4c61af2479",
+      "para": "0c1053d92ff36da2"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2098",
+      "em": "2026-12-26T10:10:32",
+      "sha": "cabee45d91",
+      "de": "d025101e9a5c78a6",
+      "para": "5ab68657e3c8c832"
+    },
+    {
+      "item": "TEXTO:intro.testEmail",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:18",
+      "sha": "ee67a33826",
+      "de": "0f77a59f891f4175",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:intro.testOnly",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:18",
+      "sha": "ee67a33826",
+      "de": "996698bd4e5c7f26",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:intro.testPassword",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:18",
+      "sha": "ee67a33826",
+      "de": "666fb76af3cc4a3c",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:intro.testSignIn",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:18",
+      "sha": "ee67a33826",
+      "de": "87069f06a3946342",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:intro.testSignInFailed",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:18",
+      "sha": "ee67a33826",
+      "de": "c55f769f8eeed057",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:password.lengthMissing",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:22",
+      "sha": "ee67a33826",
+      "de": "6933041424ab4d2f",
+      "para": "5d5405b841d0f8c4"
+    },
+    {
+      "item": "TEXTO:password.lengthOk",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:22",
+      "sha": "ee67a33826",
+      "de": "0e1e94e725427f7f",
+      "para": "a239398ceaff6a2c"
+    },
+    {
+      "item": "TEXTO:password.saving",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:28:22",
+      "sha": "ee67a33826",
+      "de": "",
+      "para": "814f96ff68acc643"
+    },
+    {
+      "item": "TEXTO:password.forgot",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:36",
+      "sha": "afc2d10e20",
+      "de": "57b2ab95f67609ed",
+      "para": "66b15cca5c41702f"
+    },
+    {
+      "item": "TEXTO:password.hidePassword",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:40",
+      "sha": "afc2d10e20",
+      "de": "773dd71b28ac28d4",
+      "para": "bc6b18f6427a6e24"
+    },
+    {
+      "item": "TEXTO:password.showPassword",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:44",
+      "sha": "afc2d10e20",
+      "de": "934aa91874a62802",
+      "para": "13082dc087f617bd"
+    },
+    {
+      "item": "TEXTO:password.tooMany",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:48",
+      "sha": "afc2d10e20",
+      "de": "118ee6893760bd18",
+      "para": "2fc201a335b8f341"
     }
   ]
 }

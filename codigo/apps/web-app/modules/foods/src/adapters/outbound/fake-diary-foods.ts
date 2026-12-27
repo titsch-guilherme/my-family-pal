@@ -57,4 +57,10 @@ export const DIARY_FOODS: FakeFood[] = [
   food('alimento-cafe-coado', 'Café coado', 'beverages', { kcal: 2, proteinG: 0.1, carbsG: 0.3, fatG: 0 }, [], { state: 'liquid' }),
   food('alimento-leite-integral', 'Leite integral', 'dairy', { kcal: 62, proteinG: 3.2, carbsG: 4.8, fatG: 3.3 }, [], { state: 'liquid', allergens: ['milk'] }),
   food('alimento-acucar', 'Açúcar', 'sweets-and-desserts', { kcal: 387, proteinG: 0, carbsG: 100, fatG: 0 }, []),
+  // Ingredients of "Carne moída refogada" (Alimentos, state `criarCompostoPorcoes`): 613.19 g and 865 kcal in the pot.
+  food('alimento-carne-moida', 'Carne moída', 'beef', { kcal: 176, proteinG: 20.5, carbsG: 0, fatG: 10 }, [{ measureId: 'medida-libra', kind: 'custom', name: 'libra (454 g)', baseAmount: 453.59 }]),
+  food('alimento-cebola', 'Cebola', 'vegetables', { kcal: 38, proteinG: 1.1, carbsG: 9, fatG: 0.1 }, [{ measureId: 'medida-unidade', kind: 'unit', baseAmount: 143 }]),
+  food('alimento-sal', 'Sal', 'sauces-and-condiments', { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 }, [{ measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 6 }]),
+  food('alimento-pimenta-do-reino', 'Pimenta-do-reino', 'sauces-and-condiments', { kcal: 251, proteinG: 10.4, carbsG: 64, fatG: 3.3 }, [{ measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 2.3 }]),
+  food('alimento-paprica', 'Páprica', 'sauces-and-condiments', { kcal: 282, proteinG: 14.1, carbsG: 54, fatG: 13 }, [{ measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 2.3 }]),
 ];

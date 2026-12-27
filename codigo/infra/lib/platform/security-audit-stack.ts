@@ -1,6 +1,8 @@
 // `mfp-security-audit` (mfp-security): centralized audit of ADR-0001 §7 and contas-e-isolamento §8.
 // - Log archive: KMS key and versioned bucket that receive the organization trail of the management account
 //   (1 year, cold class after 90 days).
+// - Backoffice trail: per environment, the bucket that no one can change (Object Lock), written by one role of the
+//   environment (RN-BKO-AUDIT-004). Encrypted by S3: a key of ours could be deleted, and the records with it.
 // - GuardDuty: this account is the delegated administrator (set by `mfp-org-services`); every member is enabled with
 //   the foundational protection only, unless `guardDutyExtraProtections` is turned on (cost, RNF-CUSTOS-002).
 // - IAM Access Analyzer with the organization as zone of trust (free external-access findings).
@@ -20,7 +22,7 @@ import { AwsCustomResource, AwsCustomResourcePolicy, PhysicalResourceId } from '
 import type { Construct } from 'constructs';
 import type { OrgConfig } from '../../envs/_org-schema.ts';
 import { ALERT_BUS_NAME } from '../baseline/security-events.ts';
-import { auditBucketName, auditKeyAlias } from './names.ts';
+import { auditBucketName, auditKeyAlias, backofficeAuditBucketName, backofficeAuditRoleName } from './names.ts';
 
 export const GUARDDUTY_FEATURES = [
   'S3_DATA_EVENTS',
@@ -107,9 +109,52 @@ export class SecurityAuditStack extends Stack {
       }),
     );
 
+    // Immutable copy of the operators' trail.
+    const backofficeAudit = (['dev', 'prod'] as const).map((name) => {
+      const { mode, retentionDays } = config.security.backofficeAudit[name];
+      const retention = Duration.days(retentionDays);
+      const archive = new s3.Bucket(this, `BackofficeAudit-${name}`, {
+        bucketName: backofficeAuditBucketName(name, this.account),
+        encryption: s3.BucketEncryption.S3_MANAGED,
+        blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+        enforceSSL: true,
+        versioned: true,
+        objectLockDefaultRetention: mode === 'COMPLIANCE' ? s3.ObjectLockRetention.compliance(retention) : s3.ObjectLockRetention.governance(retention),
+        objectOwnership: s3.ObjectOwnership.BUCKET_OWNER_ENFORCED,
+        removalPolicy: RemovalPolicy.RETAIN,
+        lifecycleRules: [{ expiration: retention, noncurrentVersionExpiration: Duration.days(1) }, { expiredObjectDeleteMarker: true }],
+      });
+      archive.addToResourcePolicy(
+        new iam.PolicyStatement({
+          sid: 'ArchiverWrites',
+          // By condition: S3 refuses a principal that does not exist yet, and the environment comes after this stack.
+          principals: [new iam.AccountPrincipal(config.accounts[name])],
+          actions: ['s3:PutObject'],
+          resources: [archive.arnForObjects('*')],
+          conditions: {
+            ArnEquals: { 'aws:PrincipalArn': `arn:${this.partition}:iam::${config.accounts[name]}:role/${backofficeAuditRoleName(name)}` },
+            // Never over a record that is already there.
+            Null: { 's3:if-none-match': 'false' },
+          },
+        }),
+      );
+      return archive;
+    });
+
     // Alarms.
     const topic = new sns.Topic(this, 'AlertTopic', { topicName: 'mfp-security-alerts', masterKey: key, enforceSSL: true });
     topic.addSubscription(new subscriptions.EmailSubscription(config.security.alertEmail));
+    topic.addToResourcePolicy(
+      new iam.PolicyStatement({
+        sid: 'AlertsPublish',
+        principals: [new iam.ServicePrincipal('events.amazonaws.com')],
+        actions: ['sns:Publish'],
+        resources: [topic.topicArn],
+      }),
+    );
+    // The rules get the topic by ARN: with the topic itself, the CDK also lets EventBridge use the key with no
+    // condition, which cancels the condition of `AlertsEncrypt`.
+    const alertTarget = new targets.SnsTopic(sns.Topic.fromTopicArn(this, 'AlertTarget', topic.topicArn));
     const bus = new events.EventBus(this, 'AlertBus', { eventBusName: ALERT_BUS_NAME });
     new events.CfnEventBusPolicy(this, 'AlertBusFromOrganization', {
       eventBusName: bus.eventBusName,
@@ -126,12 +171,12 @@ export class SecurityAuditStack extends Stack {
       ruleName: 'mfp-security-forwarded-alerts',
       eventBus: bus,
       eventPattern: { account: [{ prefix: '' }] as unknown as string[] },
-      targets: [new targets.SnsTopic(topic)],
+      targets: [alertTarget],
     });
     new events.Rule(this, 'GuardDutyHighFindings', {
       ruleName: 'mfp-security-guardduty-high',
       eventPattern: { source: ['aws.guardduty'], detailType: ['GuardDuty Finding'], detail: { severity: [{ numeric: ['>=', 7] }] } },
-      targets: [new targets.SnsTopic(topic)],
+      targets: [alertTarget],
     });
 
     // GuardDuty for the whole organization.
@@ -186,10 +231,12 @@ export class SecurityAuditStack extends Stack {
     // IAM Access Analyzer: external access to the organization's resources.
     new accessanalyzer.CfnAnalyzer(this, 'OrganizationAnalyzer', { analyzerName: 'mfp-organization', type: 'ORGANIZATION' });
 
-    Validations.of(bucket).acknowledge({
-      id: 'AwsSolutions-S1',
-      reason: 'The trail bucket is the audit record itself; server access logs would only add cost.',
-    });
+    for (const audit of [bucket, ...backofficeAudit]) {
+      Validations.of(audit).acknowledge({
+        id: 'AwsSolutions-S1',
+        reason: 'The trail bucket is the audit record itself; server access logs would only add cost.',
+      });
+    }
     Validations.of(this).acknowledge(
       { id: 'AwsSolutions-IAM4', reason: 'AwsCustomResource functions use AWSLambdaBasicExecutionRole.' },
       { id: 'AwsSolutions-IAM5', reason: 'GuardDuty organization calls have no resource-level permissions.' },

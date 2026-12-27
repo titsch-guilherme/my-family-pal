@@ -47,8 +47,13 @@ describe('RF-ALI-MACRO-013 Alimentos do dia a dia, descontados da meta no cardá
     expect((await set('nao-existe', grams)).status).toBe(404);
     expect((await set(whey, { measureId: 'milliliter', quantity: 30 })).body).toMatchObject({ code: 'invalid-measure' });
     expect(listOf()).toBeUndefined();
-    for (let i = 0; i < 20; i += 1) await set(await food(`Alimento ${i}`, 10), grams);
+    const foods: string[] = [];
+    for (let i = 0; i < 20; i += 1) { foods.push(await food(`Alimento ${i}`, 10)); await set(foods[i]!, grams); }
     expect((await set(whey, grams)).body).toMatchObject({ code: 'too-many-daily-foods' });
+    // A food the family deleted is off his screen, so it gives its place to the next one.
+    await h.ok(PEOPLE.marina, 'DeleteFood', { familyId: FAMILY, foodId: foods[0]! });
+    expect((await set(whey, grams)).status).toBe(200);
+    expect(listOf().map((i: any) => i.foodId)).toEqual([...foods.slice(1), whey]);
     // Without the target the list stays, and it counts again with the next one.
     await h.ok(PEOPLE.guilherme, 'DeleteMemberMacroTargets', { familyId: FAMILY, memberId: GUILHERME });
     expect(listOf()).toHaveLength(20);

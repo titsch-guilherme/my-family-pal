@@ -52,6 +52,8 @@ jobs:
           node --max-old-space-size=8192 codigo/ferramentas-de-carga/alimentos-de-marca/gerar.ts \
             --extrato "$RUNNER_TEMP/carga" --saida "$RUNNER_TEMP/carga" --versao "$VERSAO"
           cat codigo/ferramentas-de-carga/alimentos-de-marca/artefato/relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          # In the log too: the cloud sessions that open the pull request cannot download artifacts.
+          cat codigo/ferramentas-de-carga/alimentos-de-marca/artefato/{manifesto.json,relatorio.md}
       - id: account
         env:
           DOTENV: ${{ secrets.MFP_DOTENV }}

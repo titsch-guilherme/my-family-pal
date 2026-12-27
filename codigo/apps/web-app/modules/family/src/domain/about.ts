@@ -33,9 +33,12 @@ export function acceptedLegalVersions(acceptanceVersion: string | null | undefin
   return match ? { terms: match[1]!, privacy: match[2]! } : null;
 }
 
-/** External data sources of the base food catalog in prod (RN-IDF-SOBRE-006); the names do not translate. */
+/**
+ * External data sources of the base food catalog in prod (RN-IDF-SOBRE-006); the names do not translate. `openCopy`: the
+ * adapted data anyone can download, one address for every environment (RN-IDF-SOBRE-009).
+ */
 export const DATA_SOURCES = [
-  { id: 'off', source: 'https://world.openfoodfacts.org/', license: 'https://opendatacommons.org/licenses/odbl/1-0/' },
+  { id: 'off', source: 'https://world.openfoodfacts.org/', license: 'https://opendatacommons.org/licenses/odbl/1-0/', openCopy: 'https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts' },
   { id: 'usda', source: 'https://fdc.nal.usda.gov/', license: 'https://creativecommons.org/publicdomain/zero/1.0/' },
 ] as const;
 

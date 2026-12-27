@@ -43,7 +43,7 @@ class RfAliDiario004Test : FoodsScreenTest() {
         val entry = s.loggedBy("marina").last()
         assertEquals("Iogurte natural integral", entry.name)
         assertEquals(Meal.Dinner, entry.meal)
-        assertEquals(1, s.world.navigator.backs)
+        assertEquals(0, s.world.navigator.backs)
     }
 
     @Test
@@ -60,6 +60,11 @@ class RfAliDiario004Test : FoodsScreenTest() {
         s.exists("Desligar lanterna")
         s.click("Desligar lanterna")
         assertFalse(s.world.reader.torch)
+        // Once offered it stays: the button does not come and go while the light changes.
+        s.world.reader.lowLight(false)
+        s.idle()
+        s.exists("Aponte para o código de barras")
+        s.exists("Lanterna")
     }
 
     @Test

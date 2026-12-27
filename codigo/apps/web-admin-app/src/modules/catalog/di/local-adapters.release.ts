@@ -1,5 +1,12 @@
-// Release twin of `local-adapters.local.ts` (ADR-0067): what the production build of the catalog module gets instead of
-// the fake. Same exports, no simulated code.
-import type { CatalogGateway } from '../domain/catalog-overview.ts';
+// Release twin of `local-adapters.local.ts` (ADR-0067). Same exports, no simulated code.
+import type { BaseCatalog } from '../domain/base-catalog.ts';
+import type { CatalogBatches } from '../domain/catalog-batch.ts';
+import type { SuggestionQueue } from '../domain/food-suggestions.ts';
 
-export const localGateway: (() => CatalogGateway) | undefined = undefined;
+export interface LocalAdapters {
+  catalog(): BaseCatalog;
+  suggestions(): SuggestionQueue;
+  batches(): CatalogBatches;
+}
+
+export const useLocalAdapters = (): LocalAdapters | undefined => undefined;

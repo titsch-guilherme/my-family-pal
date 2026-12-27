@@ -12,7 +12,7 @@ class RfAliDiario016Test : FoodsScreenTest() {
         s.click("Lanche da tarde")
         assertEquals(MfpRoute.DiaryMeal("guilherme", "2026-12-12", "afternoon_snack"), s.world.navigator.routes.last())
         s.meal("afternoon_snack")
-        s.exists("Total da refeição")
+        s.exists("Lanche da tarde · hoje")
         s.exists("Abaixo da faixa")
         s.exists("Recomendado 110 a 330 kcal")
         s.exists("Distribuição das calorias")
@@ -30,7 +30,7 @@ class RfAliDiario016Test : FoodsScreenTest() {
     @Test
     fun `(RF-ALI-DIARIO-016) C03 Sem meta de calorias`() {
         s.meal("breakfast", member = "lia")
-        s.exists("Total da refeição")
+        s.exists("Café da manhã · hoje")
         s.absent("Recomendado", substring = true)
         s.absent("da faixa", substring = true)
         s.exists("Nutrientes da refeição")

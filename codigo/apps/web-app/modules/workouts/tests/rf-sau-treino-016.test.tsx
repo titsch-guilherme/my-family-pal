@@ -37,6 +37,55 @@ describe('RF-SAU-TREINO-016', () => {
     expect(copy.exercises.flatMap((e) => e.sets).every((s) => s.loadKg === undefined)).toBe(true);
   });
 
+  it('[RF-SAU-TREINO-016] C02 Copiar para um dependente sem treinos o plano dos adultos, também o de quem copia', async () => {
+    const fake = await renderWorkouts(`/workouts?member=${THEO}`, {
+      protoStates: false,
+      edit: (f) => {
+        f.state.library.plans = f.state.library.plans.filter((p) => p.memberId !== THEO).map((p) => ({ ...p, createdBy: GUILHERME }));
+        for (const w of ofMember(f, THEO)) f.state.library.workouts.delete(w.workoutId);
+      },
+    });
+    fireEvent.click(await button('Copiar de alguém da família'));
+    const sheet = within(await screen.findByRole('dialog', { name: 'Copiar de alguém da família' }));
+    const own = await sheet.findByRole('button', { name: /Empurrar, puxar e pernas/ });
+    // Both built by Guilherme, the one who copies: his own and the one he made for Marina.
+    expect(sheet.getAllByRole('listitem')).toHaveLength(2);
+    expect(sheet.getByText(/Marina/)).toBeTruthy();
+    fireEvent.click(own);
+    await waitFor(() => expect(fake.state.library.plans.find((p) => p.memberId === THEO && p.active)?.name).toBe('Empurrar, puxar e pernas'));
+  });
+
+  const refuseCopy = (f: Parameters<NonNullable<NonNullable<Parameters<typeof renderWorkouts>[1]>['edit']>>[0]) => void Object.assign(f.library, { copyWorkout: () => Promise.reject(new Error('no answer')) });
+
+  it.each([
+    ['o plano', '/workouts', 'Ações do plano de treino'],
+    ['um treino', '/workouts?workout=w-legs-1', 'Ações do treino'],
+  ])('[RF-SAU-TREINO-016] C01 Copiar %s para outro adulto: quando falha, avisa (DIV-2180)', async (_what, route, menu) => {
+    await renderWorkouts(route, { protoStates: false, edit: refuseCopy });
+    fireEvent.click(await button(menu));
+    fireEvent.click(await button('Copiar para…'));
+    const d = within(await screen.findByRole('dialog', { name: /^Copiar/ }));
+    fireEvent.click(d.getByRole('radio', { name: /^Marina/ }));
+    fireEvent.click(d.getByRole('button', { name: 'Copiar' }));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect(screen.queryByText(/copiado para Marina/)).toBeNull();
+  });
+
+  it('[RF-SAU-TREINO-016] C02 Copiar de alguém da família: quando falha, avisa (DIV-2180)', async () => {
+    await renderWorkouts(`/workouts?member=${THEO}`, {
+      protoStates: false,
+      edit: (f) => {
+        f.state.library.plans = f.state.library.plans.filter((p) => p.memberId !== THEO);
+        for (const w of ofMember(f, THEO)) f.state.library.workouts.delete(w.workoutId);
+        refuseCopy(f);
+      },
+    });
+    fireEvent.click(await button('Copiar de alguém da família'));
+    fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Copiar de alguém da família' })).findByRole('button', { name: /Empurrar, puxar e pernas/ }));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect(screen.queryByText(/copiado para Theo/)).toBeNull();
+  });
+
   it('[RF-SAU-TREINO-016] C03 Cópia independente', async () => {
     const fake = await renderWorkouts('/workouts');
     const [workoutId] = (await fake.library.copyWorkout('workout', 'w-legs-1', MARINA)).workoutIds;

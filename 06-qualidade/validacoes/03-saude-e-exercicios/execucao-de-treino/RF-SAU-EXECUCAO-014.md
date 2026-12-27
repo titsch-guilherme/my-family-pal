@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: []
 rf: RF-SAU-EXECUCAO-014
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-EXECUCAO-014 Escolher o som do fim do descanso
@@ -32,24 +32,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Som padrão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) |  |  |
-| C01 Som padrão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) |  |  |
-| C01 Som padrão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/LiveActivityRestAlertsTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C01 Som padrão | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Som padrão | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Som padrão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Som padrão | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Som padrão | ios | unitário (aviso do fim do descanso) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/LiveActivityRestAlertsTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Som padrão | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Som padrão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014-unidades.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Som padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Som padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Som padrão | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Escolher o som grave | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) |  |  |
-| C02 Escolher o som grave | and | screenshot | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/capturas/FamilyScreenshotTest.kt` | Local (JVM, Gradle) |  |  |
-| C02 Escolher o som grave | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Escolher o som grave | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E3 | passou |
+| C02 Escolher o som grave | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Escolher o som grave | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Escolher o som grave | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (JVM, Roborazzi) | E5 | passou |
+| C02 Escolher o som grave | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Escolher o som grave | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
 | C02 Escolher o som grave | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Escolher o som grave | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Escolher o som grave | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Escolher o som grave | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 A escolha vale em todos os aparelhos | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Som desligado na execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) |  |  |
-| C04 Som desligado na execução | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/LiveActivityRestAlertsTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 A escolha vale em todos os aparelhos | and | mockado (conta em memória) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/preferences/MemberPreferencesSyncTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 A escolha vale em todos os aparelhos | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MemberPreferencesStoreTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 A escolha vale em todos os aparelhos | ios | mockado (preferências da conta, serviço em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 A escolha vale em todos os aparelhos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Som desligado na execução | id-fam | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C04 Som desligado na execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C04 Som desligado na execução | ios | unitário (aviso do fim do descanso) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/LiveActivityRestAlertsTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C04 Som desligado na execução | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014-unidades.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Som desligado na execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
 
@@ -59,9 +65,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `8e0cee6d3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#618 |
-| E2 | 2026-12-24 | `be2f148c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#618 |
-| E3 | 2026-12-24 | `7004fdcb6` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#618; iPhone: Core 116, Workouts 255, Family 234 e capturas dos módulos 00, 01 e 03 no simulador |
+| E1 | 2026-12-26 | `5a0d2bc419` | Local (Vitest) | passou | [PR 825](https://github.com/titsch-guilherme/my-family-pal/pull/825); servico-identidade-familia: command-side 246, query-side 160 |
+| E2 | 2026-12-26 | `1b9fa150bf` | Local (Vitest e Chromium) | passou | https://github.com/titsch-guilherme/my-family-pal/pull/831 |
+| E3 | 2026-12-26 | `3ec85950b` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836); app-android unit-jvm 916 no 03 e 3027 no 01; 28 capturas de Preferências comparadas com o protótipo |
+| E4 | 2026-12-26 | `23d6be6926` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836): app-android unit-jvm 923 no 03, 1455 no 00 e 3034 no 01; o som para quando o descanso é pulado, ajustado ou pausado, e vai até o sinal final quando ele acaba (DIV-2097) |
+| E5 | 2026-12-26 | `dacca72917` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836): app-android unit-jvm 923 no 03, 1457 no 00 e 3036 no 01; a escolha de outro aparelho vale aqui, e a feita aqui fica até a leitura mostrá-la; 28 capturas de Preferências |
+| E6 | 2026-12-26 | `a839b5f83` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 837](https://github.com/titsch-guilherme/my-family-pal/pull/837); app-ios: Core 132, Família 250, Workouts 273, capturas do 01 133 e do 03 94 |
 
 ## 3. RNF verificados junto
 
@@ -84,4 +93,8 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O campo da conta, no serviço, entrou antes dos aplicativos: o serviço sem ele recusa o pedido inteiro.
+
+Os seis textos `preferences.restSound*` do catálogo entraram com o som no web, com o carimbo da DIV-524. O Android e o iPhone acrescentaram o destino deles; o iPhone também trocou o `rest-countdown.wav`.
+
+No iPhone, a jornada entre dois aparelhos do C03 (E2E) ainda não existe. O teste da tabela prova os dois lados com o serviço em memória: a escolha vai para a conta, e a de outro aparelho vem dela.

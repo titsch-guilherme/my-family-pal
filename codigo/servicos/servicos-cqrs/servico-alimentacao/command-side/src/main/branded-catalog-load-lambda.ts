@@ -20,6 +20,11 @@ export const handler = async (_event: unknown, context: { getRemainingTimeInMill
     console.log(JSON.stringify({ msg: 'branded catalog load', status: 'no-artifact' }));
     return;
   }
+  // The adapted data is only used where it is offered back under the ODbL (RN-IDF-SOBRE-009 d).
+  if (!artifact.openCopy) {
+    console.log(JSON.stringify({ msg: 'branded catalog load', status: 'no-open-copy', version: artifact.version }));
+    return;
+  }
   const gz = await loadBucket(bucket)(artifact.key);
   const report = await applyBrandedCatalog(new DynamoBrandedCatalogLoadStore(createDocumentClient(), table), artifact.version, brandedItems(gz, artifact), () => context.getRemainingTimeInMillis() > LAST_START_MS);
   console.log(JSON.stringify({ msg: 'branded catalog load', ...report }));

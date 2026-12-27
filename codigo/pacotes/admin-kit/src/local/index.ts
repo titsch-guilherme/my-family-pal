@@ -144,3 +144,5 @@ export class MemoryReveals implements Reveals {
     return Promise.resolve(this.#open.get(`${familyId}|${memberId}|${operatorId}`));
   }
 }
+
+export { recordedTrail, yearsKept, type TrailWrite } from './trail-table.ts';

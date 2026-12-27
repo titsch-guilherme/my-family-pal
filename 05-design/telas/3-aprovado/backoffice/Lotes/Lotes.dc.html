@@ -73,7 +73,8 @@
         <section class="mfp-card" style="max-width:760px"><h2 class="mfp-card__title">{{proc.titulo}}</h2>
           <div class="mfp-progress mfp-progress--lg" style="--mfp-progress-value:{{proc.pct}};margin-top:16px" role="progressbar" aria-valuenow="{{proc.n}}" aria-valuemin="0" aria-valuemax="100" aria-label="{{proc.titulo}}"><div class="mfp-progress__fill"></div></div>
           <p class="mfp-progress-label"><span>{{proc.feito}}</span><span>{{proc.n}}%</span></p>
-          <p class="mfp-text-body-sm mfp-text-secondary">Pode fechar esta tela: o processamento continua e o resultado aparece na lista de lotes.</p>
+          <sc-if value="{{s.parado}}"><div class="mfp-banner mfp-banner--warning" style="margin-top:16px"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">A aplicação parou de avançar</p><p class="mfp-banner__body">O que já foi aplicado continua valendo. Ao continuar, o lote segue de onde parou, sem repetir nada.</p></div><button type="button" class="mfp-button mfp-button--text" onClick="{{toAplicando}}">Continuar a aplicação</button></div></sc-if>
+          <sc-if value="{{andando}}"><p class="mfp-text-body-sm mfp-text-secondary">Pode fechar esta tela: o processamento continua e o resultado aparece na lista de lotes.</p></sc-if>
         </section>
       </sc-if>
 
@@ -144,7 +145,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["lista", "Lista de lotes"], ["enviar", "Enviar lote"], ["validando", "Validando (prévia em andamento)"], ["recusado", "Arquivo recusado"], ["previa", "Prévia pronta"], ["vencida", "Prévia vencida"], ["aplicando", "Aplicando"], ["aplicado", "Aplicado"], ["desfazer", "Desfazer lote: confirmação"]];
+    const STATES = [["lista", "Lista de lotes"], ["enviar", "Enviar lote"], ["validando", "Validando (prévia em andamento)"], ["recusado", "Arquivo recusado"], ["previa", "Prévia pronta"], ["vencida", "Prévia vencida"], ["aplicando", "Aplicando"], ["parado", "Aplicação parada"], ["aplicado", "Aplicado"], ["desfazer", "Desfazer lote: confirmação"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';
@@ -152,8 +153,8 @@ class Component extends DCLogic {
     const go = (id) => () => this.setState({ state: id });
     const papelEf = q.get('papel') || 'curador';
     const v = { nav: B.nav('lotes', papelEf), op: B.op(papelEf),
-      processando: s.validando || s.aplicando,
-      proc: s.aplicando ? { titulo: 'Aplicando o lote L-0043', pct: '64%', n: 64, feito: '767 de 1.198 itens' } : { titulo: 'Gerando a prévia do lote L-0043', pct: '35%', n: 35, feito: '420 de 1.200 linhas conferidas' },
+      processando: s.validando || s.aplicando || s.parado, andando: !s.parado,
+      proc: (s.aplicando || s.parado) ? { titulo: 'Aplicando o lote L-0043', pct: '64%', n: 64, feito: '767 de 1.198 itens' } : { titulo: 'Gerando a prévia do lote L-0043', pct: '35%', n: 35, feito: '420 de 1.200 linhas conferidas' },
       temPrevia: s.previa || s.vencida || s.aplicado || s.desfazer, aplicadoAny: s.aplicado || s.desfazer, undoOpen: String(!!s.desfazer),
       prevLinha: (s.aplicado || s.desfazer) ? 'aplicado hoje, 10:31' : (s.vencida ? 'prévia de ontem, 09:10 (vencida)' : 'prévia válida até amanhã, 10:05'),
       stN: (s.aplicado || s.desfazer) ? 'Criadas' : 'Novas', stA: (s.aplicado || s.desfazer) ? 'Atualizadas' : 'Atualizações', okTxt: (s.aplicado || s.desfazer) ? 'Aplicada' : 'Válida',

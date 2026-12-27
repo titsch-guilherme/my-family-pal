@@ -7,8 +7,8 @@ rf: RF-BKO-API-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 1cf7eb61f7dd33f6
-atualizado: 2026-12-23
+base: 5a9ecd209b06fb23
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-API-009 · servico-alimentacao — Gerir treinos e objetivos de um membro pela API
@@ -101,15 +101,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminCreateGoal.v1.json` | `8c258a9e52d82645` |
-| Contrato | `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` | `7bc8d92b1677ce84` |
+| Contrato | `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` | `764049b2f0267eaa` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminDeleteGoal.v1.json` | `19ebb0033b3908b4` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminDeleteWorkout.v1.json` | `2f0ab8135ebd40ff` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminSetWorkoutPlan.v1.json` | `67e67377888a6ee4` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminUpdateGoal.v1.json` | `ccf54778c39d4cfa` |
-| Contrato | `codigo/contratos/health/admin/commands/AdminUpdateWorkout.v1.json` | `cf7e063a298056cc` |
+| Contrato | `codigo/contratos/health/admin/commands/AdminUpdateWorkout.v1.json` | `bd3c544c1f71bc7f` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetGoal.v1.json` | `436f196c9b57c07c` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` | `09005a99ea10667e` |
-| Contrato | `codigo/contratos/health/admin/queries/AdminGetWorkout.v1.json` | `854f6a7910f01fd3` |
+| Contrato | `codigo/contratos/health/admin/queries/AdminGetWorkout.v1.json` | `d0b56bdcdb8e8d79` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` | `aaede4bb58edf37d` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminListBodyAssessments.v1.json` | `2b8af2e90ff5230c` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminListGoals.v1.json` | `f46fffdcb768b7d4` |
@@ -128,3 +128,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` (b8f3cfd2→7bc8d92b) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` (7bc8d92b→764049b2); Contrato `codigo/contratos/health/admin/commands/AdminUpdateWorkout.v1.json` (cf7e063a→bd3c544c); Contrato `codigo/contratos/health/admin/queries/AdminGetWorkout.v1.json` (854f6a79→d0b56bdc) |

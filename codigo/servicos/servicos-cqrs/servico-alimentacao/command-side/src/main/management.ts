@@ -10,6 +10,8 @@ import type { Config } from './config.ts';
 
 export interface ManagementAdapters extends Pick<AdminApiOptions, 'claims' | 'operators' | 'channels' | 'calls' | 'confirmations' | 'connections' | 'trail'>, Partial<Pick<AdminApiOptions, 'clock' | 'ids'>> {
   readonly catalog: BaseCatalogStore;
+  /** Which item each code belongs to, where the environment has the branded products; without it, only the base catalog counts. */
+  readonly owners?: Pick<BaseCatalogStore, 'ownersOf'>;
   readonly batches: CatalogBatchStore;
   readonly files: BatchFiles;
   readonly queue: BatchQueue;
@@ -21,7 +23,7 @@ export interface ManagementAdapters extends Pick<AdminApiOptions, 'claims' | 'op
  * The operators' commands of this service (`Admin<Name>`, ADR-0061). An app of its own, in its own Lambda: operators sign in
  * to another pool, and this one never sees the families' routes nor their permissions.
  */
-export const buildManagementApp = (config: Config, { catalog, batches, files, queue, suggestions, idempotencyStore, ...adapters }: ManagementAdapters, extras: AppExtras = {}): ServiceApp => {
+export const buildManagementApp = (config: Config, { catalog, owners = catalog, batches, files, queue, suggestions, idempotencyStore, ...adapters }: ManagementAdapters, extras: AppExtras = {}): ServiceApp => {
   const app = createServiceApp({
     service: `${SERVICE_NAME}-management-command`,
     side: 'command',
@@ -35,6 +37,6 @@ export const buildManagementApp = (config: Config, { catalog, batches, files, qu
   });
   const { clock = { now: () => new Date() }, ids = { next: () => ulid() } } = adapters;
   const admin = createAdminApi(app, { ...adapters, slug: SERVICE_SLUG, major: API_MAJOR, clock, ids });
-  registerManagementRoutes(admin, { catalog, batches, files, queue, suggestions, clock, ids });
+  registerManagementRoutes(admin, { catalog, owners, batches, files, queue, suggestions, clock, ids });
   return app;
 };

@@ -2,6 +2,7 @@ import MFPDesignSystem
 import MFPFeatureFoods
 import MFPFeatureMenu
 import MFPFeatureRecipes
+import MFPFeatureWorkouts
 import MFPNavigation
 import SwiftUI
 
@@ -29,7 +30,7 @@ struct RootView: View {
             } else if let entry = router.entry {
                 entryView(entry).background(MfpColor.bgApp)
             } else {
-                shell
+                shell.id(router.familyChanges)
             }
         }
         .task { await dependencies.launch() }
@@ -101,6 +102,7 @@ struct RootView: View {
     private var shell: some View {
         GeometryReader { geo in
             let form = NavigationForm.forWidth(geo.size.width)
+            let above = sessionBar
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
                     if form != .bar {
@@ -126,12 +128,15 @@ struct RootView: View {
                                 .environment(\.mfpReselections, router.reselections(of: d))
                                 .tag(d)
                                 .toolbar(.hidden, for: .tabBar)
+                                .environment(\.mfpAboveNavigation, d == router.selectedTab ? above : nil)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .environment(\.mfpDocks, docks)
                     .mfpSnackbar(notices, above: docks)
                     .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
+                    // Beside the rail or the drawer, at the end of the content column; the screens with a dock draw it above it.
+                    .modifier(BelowContent(bar: docks.carriesAboveNavigation ? nil : above))
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
                 // por cima, como um safeAreaInset, que o TabView não repassa às telas: o botão do rodapé ficava sob a barra).
@@ -141,6 +146,13 @@ struct RootView: View {
             }
         }
         .background(MfpColor.bgApp)
+        .task { await dependencies.sessionBar.follow() }
+    }
+
+    /// Treino em andamento (RF-SAU-EXECUCAO-015); tocar abre a execução em Treinos.
+    private var sessionBar: AnyView? {
+        guard dependencies.sessionBar.session != nil, router.showsSessionBar(keyboardOpen: keyboardOpen) else { return nil }
+        return AnyView(SessionBarView(model: dependencies.sessionBar) { router.go(to: .workouts) })
     }
 
     private var railSections: [MfpNavRail.Section] {
@@ -164,7 +176,8 @@ struct RootView: View {
         case .health where router.section(of: .health) == .workouts:
             // Treinos desenha a própria TopBar (sobretítulo "Saúde", biblioteca) com o seletor de seção abaixo dela.
             NavigationStack {
-                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), onDepthChange: { router.workoutsDeep = $0 })
+                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), sessionBar: dependencies.sessionBar,
+                                                   onDepthChange: { router.workoutsDeep = $0 })
                     .toolbar(.hidden, for: .navigationBar)
             }
         case .health where [.goals, .measurements].contains(router.section(of: .health)):
@@ -199,11 +212,16 @@ struct RootView: View {
                             meal: { if case .recipesOfGroup(let meal) = router.nutritionEntry { meal } else { nil } }(),
                             onDepthChange: { router.foodsDeep = $0 })
                     case .menu:
-                        dependencies.menu.makeRootView(sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
+                        dependencies.menu.makeRootView(connectivity: dependencies.connectivity, sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
                     default:
                         dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
                                                         initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
-                                                        onDepthChange: { router.foodsDeep = $0 })
+                                                        onDepthChange: { router.foodsDeep = $0 },
+                                                        onCreateDone: router.nutritionEntry == .foodCreate ? { foodId in
+                                                            // Back to the recipe being written, with the food registered (RF-ALI-RECEITA-003 C05).
+                                                            if let foodId { dependencies.recipes.useCreatedFood(foodId) }
+                                                            router.go(to: .recipes)
+                                                        } : nil)
                     }
                 }
                 // Recriada ao trocar de seção ou num pedido novo de outra seção, não ao trocar de destino (RN-APP-NAV-004).
@@ -269,7 +287,7 @@ struct RootView: View {
 
     @ViewBuilder private func sectionView(_ route: MFPNavigation.Route) -> some View {
         switch route {
-        case .menu: dependencies.menu.makeRootView()
+        case .menu: dependencies.menu.makeRootView(connectivity: dependencies.connectivity)
         case .recipes: dependencies.recipes.makeRootView()
         case .diary: dependencies.foods.makeDiaryView(connectivity: dependencies.connectivity)
         case .foods: dependencies.foods.makeRootView()
@@ -304,3 +322,15 @@ struct RootView: View {
 }
 
 private struct InviteItem: Identifiable { let token: String; var id: String { token } }
+
+/// What goes at the end of the content column, under every destination.
+private struct BelowContent: ViewModifier {
+    let bar: AnyView?
+
+    func body(content: Content) -> some View {
+        VStack(spacing: 0) {
+            content
+            if let bar { bar }
+        }
+    }
+}

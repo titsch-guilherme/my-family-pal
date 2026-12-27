@@ -27,6 +27,7 @@ class RfAliMacro001Test : FoodsScreenTest() {
         s.targets()
         s.exists("2.470")
         s.exists("Meta salva.")
+        s.targetsEdit()
         s.exists("A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.")
     }
 

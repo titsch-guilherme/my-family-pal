@@ -282,6 +282,8 @@ struct RestSoundSheet: View {
                             .accessibilityAddTraits(sound == item.0 ? .isSelected : [])
                     }
                 }
+                // A description of two lines keeps both when the sheet measures itself.
+                .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, MfpSpace.s5)
             .padding(.top, MfpSpace.s2)  // the sheet adds its own 24 pt below the content

@@ -17,6 +17,11 @@ const SearchIcon = () => (
 
 function Results(props: { readonly search: AccountSearch; readonly results: ReturnType<typeof useAccountSearch> }) {
   const { search, results } = props;
+  const { reasons } = useUsersFamiliesHost();
+  useEffect(() => {
+    // The reason given for a family also opens the record of whoever is in it (RN-BKO-VISAO-002).
+    for (const hit of results.data?.pages.flatMap((page) => page.hits) ?? []) if (hit.kind === 'user' && hit.familyId) reasons.share(hit.familyId, [hit.id]);
+  }, [results.data, reasons]);
   if (!results.data) {
     if (!results.isError) return <p role="status" aria-busy="true" />;
     return (

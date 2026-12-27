@@ -1404,6 +1404,54 @@
    ]
   }
  },
+ "health": {
+  "guilherme": {
+   "profile": {
+    "sex": "male",
+    "birthDate": "1983-05-10",
+    "heightCm": 178,
+    "activityLevel": "moderate",
+    "restingKcal": null
+   },
+   "weights": [
+    {
+     "date": "2026-11-20",
+     "createdAt": "2026-11-20T08:00:00-03:00",
+     "kg": 80
+    }
+   ],
+   "goalTargetKg": 78
+  },
+  "marina": {
+   "profile": {
+    "sex": "female",
+    "birthDate": null,
+    "heightCm": null,
+    "activityLevel": "light",
+    "restingKcal": null
+   },
+   "weights": [
+    {
+     "date": "2026-12-05",
+     "createdAt": "2026-12-05T08:00:00-03:00",
+     "kg": 72
+    }
+   ],
+   "goalTargetKg": null
+  }
+ },
+ "staleWeights": [
+  {
+   "date": "2026-11-20",
+   "createdAt": "2026-11-20T08:00:00-03:00",
+   "kg": 84
+  },
+  {
+   "date": "2026-12-12",
+   "createdAt": "2026-12-12T07:30:00-03:00",
+   "kg": 81.4
+  }
+ ],
  "diaryRecipes": [
   {
    "recipeId": "receita-frango-ao-curry-com-arroz",

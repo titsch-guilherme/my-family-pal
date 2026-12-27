@@ -214,6 +214,19 @@
                   }
                 ]
               },
+              "subjectName": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Nome do membro de `subjectMemberId`, enquanto ele está na família."
+              },
               "reason": {
                 "oneOf": [
                   {

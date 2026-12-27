@@ -98,6 +98,7 @@ export const PT_BR = {
     nameRequired: 'Informe o nome.',
     invalidValue: 'Informe um número a partir de zero.',
     invalidValues: 'Os valores não combinam: confira energia, proteína, carboidrato e gordura.',
+    duplicateBarcode: 'Já existe um item com este código de barras. Nada mudou.',
     versionConflict: 'Outra pessoa mudou este item. Confira a versão atual e corrija de novo.',
     reactivate: 'Reativar',
     deactivateTitle: (item: string) => `Desativar ${item}?`,
@@ -174,6 +175,9 @@ export const PT_BR = {
     regenerate: 'Gerar de novo',
     applying: (batch: string) => `Aplicando o lote ${batch}`,
     applyingProgress: (done: string, total: string) => `${done} de ${total} itens`,
+    stalledTitle: 'A aplicação parou de avançar',
+    stalledBody: 'O que já foi aplicado continua valendo. Ao continuar, o lote segue de onde parou, sem repetir nada.',
+    resume: 'Continuar a aplicação',
     appliedLine: (file: string, operator: string, when: string) => `${file} · enviado por ${operator} · aplicado ${when}`,
     undoBatch: 'Desfazer lote',
     appliedRow: 'Aplicada',
@@ -223,6 +227,9 @@ export const PT_BR = {
     warnSameName: 'Já existe um item com este nome e marca.',
     noBatches: 'Nenhum lote nos últimos 30 dias',
     noRows: 'Nenhuma linha neste filtro',
+  },
+  opsTeam: {
+    outcomeUnknown: 'Não deu para confirmar se a mudança foi feita. Confira a lista antes de tentar de novo.',
   },
 };
 
@@ -325,6 +332,7 @@ export const EN_US: Texts = {
     nameRequired: 'Enter the name.',
     invalidValue: 'Enter a number from zero up.',
     invalidValues: 'The values do not add up: check energy, protein, carbohydrate and fat.',
+    duplicateBarcode: 'There is already an item with this barcode. Nothing changed.',
     versionConflict: 'Someone else changed this item. Check the current version and correct it again.',
     reactivate: 'Reactivate',
     deactivateTitle: (item: string) => `Deactivate ${item}?`,
@@ -401,6 +409,9 @@ export const EN_US: Texts = {
     regenerate: 'Create again',
     applying: (batch: string) => `Applying batch ${batch}`,
     applyingProgress: (done: string, total: string) => `${done} of ${total} items`,
+    stalledTitle: 'The batch stopped making progress',
+    stalledBody: 'What was already applied stays. When you continue, the batch goes on from where it stopped, without repeating anything.',
+    resume: 'Continue applying',
     appliedLine: (file: string, operator: string, when: string) => `${file} · uploaded by ${operator} · applied ${when}`,
     undoBatch: 'Undo batch',
     appliedRow: 'Applied',
@@ -450,5 +461,8 @@ export const EN_US: Texts = {
     warnSameName: 'An item with this name and brand already exists.',
     noBatches: 'No batches in the last 30 days',
     noRows: 'No rows in this filter',
+  },
+  opsTeam: {
+    outcomeUnknown: 'We could not confirm whether the change was made. Check the list before trying again.',
   },
 };

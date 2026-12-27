@@ -5,7 +5,6 @@ import type { ServiceSlug } from '@mfp/contracts';
 import type { ListMyActions } from '../../../application/list-my-actions.ts';
 import { localDate } from '../../../domain/local-date.ts';
 import { notApplied } from '../../../domain/notices.ts';
-import { maySendPhotos } from '../../../domain/photo.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
@@ -222,5 +221,5 @@ export const createToolCatalog = (services: ServiceClient, listMyActions: ListMy
     dependent: toolsFor(({ adultsOnly }) => !adultsOnly),
   };
   const photo = checked(pickPhoto);
-  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole, hasPhotos = false) => (hasPhotos && maySendPhotos(role) ? [...byRole[role], photo] : byRole[role]) };
+  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole, sendsPhotos = false) => (sendsPhotos ? [...byRole[role], photo] : byRole[role]) };
 };

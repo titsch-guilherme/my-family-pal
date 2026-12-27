@@ -18,6 +18,9 @@ enum FoodGlyph {
     static let heart = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
     static let copy = "M9 9h11v11H9zM5 15H4V4h11v1"
+    static let calendar = "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"
+    /// "Trocar" of "Registrar <refeição>" (two opposite arrows, as the web).
+    static let swap = "M4 7h13l-3-3M20 17H7l3 3"
     static let target = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
 }
 
@@ -68,7 +71,9 @@ struct FoodsPage<Content: View, Dock: View>: View {
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .overlay(alignment: .bottomTrailing) {
-                if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
+                // The prototypes leave the FAB out while a snackbar shows (Diario `removido`, `comiPlanejado`): it would sit
+                // half behind the message; it comes back when the message goes.
+                if let fab, snackbar?.current == nil { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock: with the bare EmptyView the ScrollView lost its height and
@@ -81,14 +86,16 @@ struct FoodsPage<Content: View, Dock: View>: View {
             }
         }
         .background(MfpColor.bgApp)
+        // The food prototypes keep the snackbar 84 above the window's bottom edge, also beside the rail (DEC-751).
+        .environment(\.mfpSnackbarBottom, 84)
     }
 }
 
 extension FoodsPage where Dock == EmptyView {
-    init(title: String, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+    init(title: String, overline: String? = nil, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
          maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, fab: (label: String, action: () -> Void)? = nil,
          snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
+        self.init(title: title, overline: overline, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
                   fab: fab, snackbar: snackbar, content: content, dock: { EmptyView() })
     }
 }
@@ -98,8 +105,13 @@ struct FoodsDock: View {
     let title: String
     var busy = false
     let action: () -> Void
+    @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
-        MfpActionDock { MfpButton(title, busy: busy, large: true, action: action) }
+        // The food screens' dock button is at least 280 pt wide on regular widths (prototype `.sx-dock`).
+        MfpActionDock {
+            MfpButton(title, busy: busy, large: true, action: action)
+                .frame(minWidth: sizeClass == .regular ? 280 : nil)
+        }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.commonMainAction)
     }
@@ -201,10 +213,12 @@ struct TapRow: View {
     var meta: String?
     var selected = false
     var chevron = false
+    /// The destructive option of a sheet, in `danger-fg` (prototype Diario, `itemAcoes`: "Remover").
+    var danger = false
     var action: (() -> Void)?
     var body: some View {
         if let action {
-            Button(action: action) { MfpListItem(title, meta: meta, selected: selected, chevron: chevron) }
+            Button(action: action) { MfpListItem(title, meta: meta, selected: selected, chevron: chevron, danger: danger) }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selected ? .isSelected : [])
         } else {
@@ -218,6 +232,7 @@ struct PickerField: View {
     let label: String
     let value: String
     let options: [(id: String, name: String)]
+    var chevron = true
     let open: () -> Void
     var body: some View {
         let shown = options.first { $0.id == value }?.name ?? ""
@@ -227,10 +242,10 @@ struct PickerField: View {
                 HStack {
                     Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
                     Spacer(minLength: 0)
-                    MfpChevron().foregroundStyle(MfpColor.textSecondary)
+                    if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
                 }
                 .padding(.horizontal, 14)
-                .frame(minHeight: 52)
+                .frame(minHeight: 48)
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
                 .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl) }
             }
@@ -289,7 +304,7 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .allergensSaved: T.foodsAllergensSaved
     case .itemRemoved: T.diaryItemRemoved
     case .entryRestored: T.diaryEntryRestored
-    case .plannedLogged(let meal, let recipe, let portion): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, DiaryFmt.plannedPortion(portion))
+    case .plannedLogged(let meal, let recipe, let amount): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, amount)
     case .targetsSaved: T.targetsSaved
     case .targetsRemoved: T.targetsRemoved
     case .restrictionsSaved: T.restrictionsSaved

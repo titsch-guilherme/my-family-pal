@@ -8,7 +8,16 @@ import {
   assistantMonitoringNavEntry,
 } from '../modules/assistant-monitoring/index.ts';
 import { AUDIT_ID, AUDIT_MOUNT, auditModule, auditNavEntry } from '../modules/audit/index.ts';
-import { CATALOG_ID, CATALOG_MOUNT, catalogModule, catalogNavEntry } from '../modules/catalog/index.ts';
+import {
+  BATCHES_ID,
+  BATCHES_MOUNT,
+  batchesModule,
+  batchesNavEntry,
+  CATALOG_ID,
+  CATALOG_MOUNT,
+  catalogModule,
+  catalogNavEntry,
+} from '../modules/catalog/index.ts';
 import {
   hasAnyRole,
   OPERATOR_ACCESS_ID,
@@ -25,14 +34,14 @@ import {
   usersFamiliesNavEntry,
 } from '../modules/users-families/index.ts';
 
-export type AdminModuleId = typeof USERS_FAMILIES_ID | typeof CATALOG_ID | typeof ASSISTANT_MONITORING_ID | typeof OPERATOR_ACCESS_ID | typeof AUDIT_ID;
+export type AdminModuleId = typeof USERS_FAMILIES_ID | typeof CATALOG_ID | typeof BATCHES_ID | typeof ASSISTANT_MONITORING_ID | typeof OPERATOR_ACCESS_ID | typeof AUDIT_ID;
 
 export interface AdminNavEntry {
   readonly id: string;
   readonly to: string;
   readonly order: number;
   /** Menu label: key of the group `ops` of the catalog. */
-  readonly label: 'search' | 'catalog' | 'assistantUsage' | 'operators' | 'auditTrail';
+  readonly label: 'search' | 'catalog' | 'batches' | 'assistantUsage' | 'operators' | 'auditTrail';
   /** Path of the 24×24 menu icon. */
   readonly icon: string;
   /** Roles that see the area (BKO-P-18; matrix in the README of the module 05). */
@@ -62,6 +71,12 @@ export const ADMIN_MODULES: readonly AdminModuleRegistration[] = [
     label: 'catalog',
     icon: 'M4 5h16M4 12h16M4 19h10',
     roles: ['platform-admin', 'support', 'catalog-curator', 'read-only'],
+  }),
+  register(BATCHES_ID, BATCHES_MOUNT, batchesModule, {
+    ...batchesNavEntry,
+    label: 'batches',
+    icon: 'M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4',
+    roles: ['platform-admin', 'catalog-curator'],
   }),
   register(ASSISTANT_MONITORING_ID, ASSISTANT_MONITORING_MOUNT, assistantMonitoringModule, {
     ...assistantMonitoringNavEntry,

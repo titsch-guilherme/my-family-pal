@@ -18,6 +18,7 @@ import { DailyFoodsPage } from './adapters/inbound/ui/diary/DailyFoodsPage.tsx';
 import { MealDetailPage, NutrientsPage } from './adapters/inbound/ui/diary/DiaryDetailPages.tsx';
 import { EditEntryPage } from './adapters/inbound/ui/diary/EditEntryPage.tsx';
 import { DiaryPage } from './adapters/inbound/ui/diary/DiaryPage.tsx';
+import { MemberScreen } from './adapters/inbound/ui/diary/MemberScreen.tsx';
 import { QuickCaloriesPage } from './adapters/inbound/ui/diary/QuickCaloriesPage.tsx';
 import { AllergiesPage, DietPage, RestrictionsPage } from './adapters/inbound/ui/diary/RestrictionsPages.tsx';
 import { TargetsEditPage, TargetsHistoryPage, TargetsPage } from './adapters/inbound/ui/diary/TargetsPages.tsx';
@@ -62,20 +63,20 @@ const foodsModule: FeatureModule<'foods'> = {
       ),
       children: [
         { index: true, element: <DiaryPage /> },
-        { path: 'add', element: <AddFoodPage /> },
+        { path: 'add', element: <MemberScreen back={routes.diary.root()}><AddFoodPage /></MemberScreen> },
         { path: 'barcode', element: <BarcodePage /> },
-        { path: 'quick', element: <QuickCaloriesPage /> },
-        { path: 'nutrients', element: <NutrientsPage /> },
-        { path: 'meal/:meal', element: <MealDetailPage /> },
-        { path: 'entry/:entryId', element: <EditEntryPage /> },
+        { path: 'quick', element: <MemberScreen back={routes.diary.root()}><QuickCaloriesPage /></MemberScreen> },
+        { path: 'nutrients', element: <MemberScreen back={routes.diary.root()}><NutrientsPage /></MemberScreen> },
+        { path: 'meal/:meal', element: <MemberScreen back={routes.diary.root()}><MealDetailPage /></MemberScreen> },
+        { path: 'entry/:entryId', element: <MemberScreen back={routes.diary.root()}><EditEntryPage /></MemberScreen> },
         { path: 'targets', element: <TargetsPage /> },
-        { path: 'targets/edit', element: <TargetsEditPage /> },
-        { path: 'targets/daily', element: <DailyFoodsPage /> },
-        { path: 'targets/history', element: <TargetsHistoryPage /> },
-        { path: 'targets/suggest', element: <TargetsSuggestPage /> },
+        { path: 'targets/edit', element: <MemberScreen back={routes.diary.targets()}><TargetsEditPage /></MemberScreen> },
+        { path: 'targets/daily', element: <MemberScreen back={routes.diary.targets()}><DailyFoodsPage /></MemberScreen> },
+        { path: 'targets/history', element: <MemberScreen back={routes.diary.targets()}><TargetsHistoryPage /></MemberScreen> },
+        { path: 'targets/suggest', element: <MemberScreen back={routes.diary.targets()}><TargetsSuggestPage /></MemberScreen> },
         { path: 'restrictions', element: <RestrictionsPage /> },
-        { path: 'restrictions/diet', element: <DietPage /> },
-        { path: 'restrictions/allergies', element: <AllergiesPage /> },
+        { path: 'restrictions/diet', element: <MemberScreen back={routes.diary.restrictions()}><DietPage /></MemberScreen> },
+        { path: 'restrictions/allergies', element: <MemberScreen back={routes.diary.restrictions()}><AllergiesPage /></MemberScreen> },
       ],
     },
   ],

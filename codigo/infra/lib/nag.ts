@@ -74,6 +74,7 @@ const AMPLIFY_SITE: Ack[] = [
 const byStack: Record<string, Ack[]> = {
   data: [SECRET],
   'svc-agente-data': [{ id: 'AwsSolutions-S1', reason: 'A photo lives for seconds, and an access log would keep who sent one; the service records each request.' }],
+  'svc-identidade-familia-data': [{ id: 'AwsSolutions-S1', reason: 'An access log of the exports would keep who asked for their data; the trail of the backoffice records each export and each download.' }],
   'svc-lista-de-espera-data': [SECRET],
   'svc-identidade-familia': [...SERVICE_STACK, SECRET],
   'svc-agente': [
@@ -135,6 +136,14 @@ const byStack: Record<string, Ack[]> = {
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
 };
 
+/** Objects of the bucket of the exports (RF-BKO-ACAO-007). The finding names the environment, so it cannot be told by id. */
+const EXPORT_OBJECTS: Ack[] = [
+  {
+    id: 'AwsSolutions-IAM5',
+    reason: 'Objects of the exports: the key starts with the id of each one. The exact statements are asserted in test/environment-stacks.test.ts and test/family-management.test.ts.',
+  },
+];
+
 /** Constructs whose finding is narrower than their stack. */
 const byConstruct: Record<string, Record<string, Ack[]>> = {
   identity: {
@@ -147,6 +156,10 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
       },
     ],
   },
+  'svc-identidade-familia': { AdminCommand: EXPORT_OBJECTS, AdminQuery: EXPORT_OBJECTS },
+  'svc-saude': { DataExport: EXPORT_OBJECTS },
+  'svc-alimentacao': { DataExport: EXPORT_OBJECTS },
+  'svc-tarefas-e-calendario': { DataExport: EXPORT_OBJECTS },
   'backoffice-api': {
     Command: [
       {
@@ -156,6 +169,7 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
     ],
   },
   'svc-agente': {
+    DataExport: EXPORT_OBJECTS,
     Chat: [
       {
         id: 'AwsSolutions-IAM5',
@@ -167,6 +181,9 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
   },
 };
 
+/** Constructs an environment without the backoffice does not have. */
+const ONLY_WITH_BACKOFFICE: ReadonlySet<string> = new Set(['AdminCommand', 'AdminQuery', 'DataExport']);
+
 const layerOf = (stack: Stack, envName: string): string => stack.stackName.replace(`mfp-${envName}-`, '');
 
 /** Acknowledges the accepted cdk-nag findings of the environment app (bin/env.ts). */
@@ -177,6 +194,7 @@ export const acknowledgeNagFindings = (app: App, envName: string): void => {
     Validations.of(child).acknowledge(...EVERY_STACK, ...(byStack[layer] ?? []));
     for (const [id, acks] of Object.entries(byConstruct[layer] ?? {})) {
       const target: IConstruct | undefined = child.node.tryFindChild(id);
+      if (!target && ONLY_WITH_BACKOFFICE.has(id)) continue;
       if (!target) throw new Error(`cdk-nag: ${child.stackName} has no construct "${id}" to acknowledge.`);
       Validations.of(target).acknowledge(...acks);
     }

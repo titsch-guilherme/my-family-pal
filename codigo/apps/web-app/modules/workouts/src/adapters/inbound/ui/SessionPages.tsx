@@ -44,8 +44,11 @@ import {
   setNote,
   skipExercise,
   suggestedLoad,
-  supersetOf,
+  groupRest,
+  supersetNow,
   swapExercise,
+  swapStartsOver,
+  withLastValues,
   totalSetCount,
   unlinkSuperset,
   weighted,
@@ -63,7 +66,7 @@ import { timerModeOf } from '../../../domain/workouts.ts';
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
-import { loadUnitLabel, storedLoad, useLoadUnit } from './load-unit.ts';
+import { loadUnitLabel, storedLoad, useLoadUnit, useLoadUnitChange } from './load-unit.ts';
 import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, loadAccepted, musclesText, parseNumber, repsAccepted } from './session-format.ts';
 import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
@@ -333,6 +336,8 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const { latest, show, run, keep, settled } = useSessionChanges(member.memberId, session, setSession);
   const [overlay, setOverlay] = useState<Overlay>(() => initialOverlay(proto));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  // Empty, not back to the suggested load: closing the keyboard logs a filled set, and it would log a load nobody typed.
+  useLoadUnitChange(() => setDrafts((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, k.endsWith(':load') ? '' : v]))));
   const [editing, setEditing] = useState<number | null>(null);
   const [focusSet, setFocusSet] = useState<number | null>(null);
   const pendingLog = useRef<{ ex: number; set: number; values: SessionSet } | null>(null);
@@ -587,9 +592,9 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     return { n: s + 1, target: setTarget(e, shownSet(e, s)) };
   })();
 
-  const group = ex ? supersetOf(session, index) : [];
+  const group = ex ? supersetNow(session, index) : [];
   const kept = restToKeep(session);
-  const groupRestSeconds = group.reduce((n, i) => n + (session.exercises[i]?.restSeconds ?? 0), 0);
+  const groupRestSeconds = groupRest(session, index);
   // What comes before the rest; on the last of the group, the one before it. With every set done there is nothing to alternate.
   const groupName = (i: number) => session.exercises[group[i]!]!.exerciseName;
   const groupAt = group.indexOf(index);
@@ -678,7 +683,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                   <Chip mode="action" icon={<Icon d={ICON.note} />} disabled={!started} onClick={() => setOverlay({ kind: 'note' })}>
                     {t.health.note}
                   </Chip>
-                  {started ? (
+                  {started && !ex.replaced ? (
                     <Chip mode="action" icon={<Icon d={ICON.skip} />} onClick={skip}>
                       {t.session.skipExercise}
                     </Chip>
@@ -694,7 +699,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                 <SetTable
                   label={t.session.setsOf(ex.exerciseName)}
                   headers={{ index: t.health.colSet, values: mode ? [isPerSide(ex.exerciseId) ? t.session.timePerSideColumn : t.session.timeColumn] : weighted(ex) ? [loadUnitLabel(), t.health.colReps] : [t.health.colReps], done: t.session.colDone }}
-                  {...(started ? { addLabel: t.health.addSet, onAdd: add } : {})}
+                  {...(started && !ex.replaced ? { addLabel: t.health.addSet, onAdd: add } : {})}
                   {...(started && ex.sets.length > 1 && lastPendingSet(ex) >= 0 ? { removeLabel: t.session.removeSet, onRemove: () => remove(lastPendingSet(ex)) } : {})}
                 >
                   {ex.sets.map((set, s) => {
@@ -789,7 +794,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           ) : null}
         </div>
         <div className="mfp-sx-dock">
-          <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex || !started} onClick={() => setOverlay({ kind: 'swap' })}>
+          <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex || !started || !!ex.replaced} onClick={() => setOverlay({ kind: 'swap' })}>
             <Icon d={ICON.swap} />
           </button>
           <Button size="lg" variant={main.secondary ? 'secondary' : 'primary'} onClick={main.onClick}>
@@ -803,13 +808,15 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           <ul className="mfp-list">
             {started ? (
               <>
-                <li>
-                  <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.swap} /></ListItemIcon>} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => setOverlay({ kind: 'swap' })} />
-                </li>
+                {ex.replaced ? null : (
+                  <li>
+                    <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.swap} /></ListItemIcon>} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => setOverlay({ kind: 'swap' })} />
+                  </li>
+                )}
                 <li>
                   <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.plus} /></ListItemIcon>} title={t.session.addAfter} onClick={() => setOverlay({ kind: 'add' })} />
                 </li>
-                {group.length > 1 || canLinkSuperset(session, index) ? (
+                {!ex.replaced && (group.length > 1 || canLinkSuperset(session, index)) ? (
                   <li>
                     <ListItem
                       as="button"
@@ -864,8 +871,13 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
             setEditing(null);
             setFocusSet(null);
             if (overlay.kind === 'swap') clearDrafts(index);
-            if (overlay.kind === 'swap') void change((x) => swapExercise(x, index, choice.exercise, choice.last ?? {}));
-            else
+            if (overlay.kind === 'swap') {
+              const to = choice.exercise;
+              const startsOver = !choice.last && swapStartsOver(session, index, to);
+              void change((x) => swapExercise(x, index, to, choice.last ?? {}));
+              // The swap does not wait for the history: the values of the last session come when they are read.
+              if (startsOver) void uc.lastSet(member.memberId, to).then((last) => void (Object.keys(last).length > 0 && change((x) => withLastValues(x, to.exerciseId, last))));
+            } else
               void change((x) => {
                 const added = addExerciseAfter(x, index, { ...choice.exercise, restSeconds: 90 }, choice.last ?? {});
                 return { ...added, current: x.exercises.length === 0 ? 0 : index + 1 };

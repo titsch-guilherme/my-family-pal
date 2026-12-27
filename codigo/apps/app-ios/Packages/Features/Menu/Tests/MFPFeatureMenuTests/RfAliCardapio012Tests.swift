@@ -34,4 +34,15 @@ import Testing
         #expect(m.replace == nil)
         #expect(m.line == "7 a 13 de dezembro · rascunho")
     }
+
+    @Test("[RF-ALI-CARDAPIO-012] C01 Semana seguinte - a semana anterior com cardápio está entre as oferecidas (DIV-206)")
+    func rfAliCardapio012C01NextWeek() async throws {
+        let next = week.adding(weeks: 1)
+        let m = await MenuWorld().week(next)
+        await m.openRepeatWeek()
+        let weeks = try #require(m.pastWeeks.value)
+        // The four weeks before the one on screen: the one just before (with its approved menu) comes first.
+        #expect(weeks.first?.weekStart == week)
+        #expect(weeks.allSatisfy { $0.weekStart < next && $0.weekStart >= next.adding(weeks: -4) })
+    }
 }

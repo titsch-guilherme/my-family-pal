@@ -24,7 +24,7 @@ class RfAliAlimento013Test : FoodsScreenTest() {
     @Test
     fun `(RF-ALI-ALIMENTO-013) C03 Cadastrar nutrientes opcionais`() {
         s.form()
-        s.exists("OUTROS NUTRIENTES (OPCIONAL)")
+        s.exists("Outros nutrientes (opcional)")
         s.fill(compose, "Nome", "Pão integral da feira")
         s.fill(compose, "Carboidrato, g", "43")
         s.fill(compose, "Proteína, g", "12")

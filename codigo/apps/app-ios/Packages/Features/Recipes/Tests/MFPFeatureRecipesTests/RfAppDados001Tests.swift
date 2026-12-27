@@ -12,7 +12,7 @@ import ViewInspector
     init() { T.portuguese = true }
 
     private func list(_ model: RecipesListModel) -> RecipesListView {
-        RecipesListView(model: model, sectionNav: nil, snackbar: MfpSnackbarCenter(), onOpen: { _ in }, onCreate: {})
+        RecipesListView(model: model, sectionNav: nil, snackbar: MfpSnackbarCenter(), onOpen: { _ in }, onOpenApp: { _ in }, onCreate: {})
     }
 
     private func firstLoad(_ view: some View) throws -> MfpFirstLoad<RecipesSkeleton> {

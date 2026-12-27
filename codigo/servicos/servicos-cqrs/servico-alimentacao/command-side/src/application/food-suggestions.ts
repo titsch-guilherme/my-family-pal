@@ -2,6 +2,7 @@
 import type { AdminCommandOutput, CommandCall, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import type { BaseItem, BaseItemChanges } from '../domain/base-catalog.ts';
+import { barcodeOfBranded, isBrandedId } from '../domain/branded-food.ts';
 import { suggestionLine, suggestionsBatch } from '../domain/catalog-batch.ts';
 import { NO_FAMILY, event } from '../domain/events.ts';
 import { approvedItem, barcodeForms, pendingSuggestion, suggestionOf, type FoodSuggestion, type Settlement } from '../domain/food-suggestion.ts';
@@ -52,6 +53,8 @@ export interface ReviewedSuggestions {
 
 export interface ReviewDeps {
   readonly catalog: BaseCatalogStore;
+  /** Which item each code belongs to, branded products included. */
+  readonly owners: Pick<BaseCatalogStore, 'ownersOf'>;
   readonly batches: CatalogBatchStore;
   readonly queue: BatchQueue;
   readonly suggestions: FoodSuggestionStore;
@@ -81,14 +84,20 @@ const effectOf = (verdicts: ReadonlyArray<Verdict>): string => {
 };
 
 /** RF-BKO-CATBASE-006: approves, declines or merges suggestions. Two approvals or more are a batch, which can be undone as one. */
-export const reviewSuggestions = ({ catalog, batches, queue, suggestions, clock, ids }: ReviewDeps): TwoStepCommand<ReviewSuggestions, ReviewedSuggestions> => {
+export const reviewSuggestions = ({ catalog, owners, batches, queue, suggestions, clock, ids }: ReviewDeps): TwoStepCommand<ReviewSuggestions, ReviewedSuggestions> => {
   const nextId = () => ids.next();
+
+  /** Which of these items there are. A branded product lives apart from the rest, and its id is its code. */
+  const existing = async (foodIds: ReadonlyArray<string>): Promise<ReadonlySet<string>> => {
+    const [items, products] = await Promise.all([catalog.findMany(foodIds.filter((id) => !isBrandedId(id))), owners.ownersOf(foodIds.filter(isBrandedId).map(barcodeOfBranded))]);
+    return new Set([...items.keys(), ...products.values()]);
+  };
 
   /** Every decision checked before any of them takes effect. */
   const judge = async (decisions: ReadonlyArray<SuggestionDecision>): Promise<Verdict[]> => {
     const wanted = decisions.map(({ suggestionId }) => suggestionId);
     if (new Set(wanted).size < wanted.length) throw new DomainError('repeated_suggestion', 'A mesma sugestão aparece mais de uma vez.', 400);
-    const [found, targets] = await Promise.all([suggestions.findMany(wanted), catalog.findMany([...new Set(decisions.flatMap(({ duplicateOf }) => duplicateOf ?? []))])]);
+    const [found, targets] = await Promise.all([suggestions.findMany(wanted), existing([...new Set(decisions.flatMap(({ duplicateOf }) => duplicateOf ?? []))])]);
     const items = new Map<string, BaseItem>();
     const verdictOf = ({ suggestionId, decision, duplicateOf, edits }: SuggestionDecision): Verdict => {
       const suggestion = pendingSuggestion(found.get(suggestionId));
@@ -112,11 +121,11 @@ export const reviewSuggestions = ({ catalog, batches, queue, suggestions, clock,
       }
     });
     const codeOf = ({ suggestionId }: SuggestionDecision) => items.get(suggestionId)?.barcode ?? undefined;
-    const owners = await catalog.ownersOf([...new Set(decisions.flatMap((decision) => (codeOf(decision) === undefined ? [] : barcodeForms(codeOf(decision) ?? ''))))]);
+    const owned = await owners.ownersOf([...new Set(decisions.flatMap((decision) => (codeOf(decision) === undefined ? [] : barcodeForms(codeOf(decision) ?? ''))))]);
     const taken = new Set<string>();
     decisions.forEach((decision, index) => {
       const forms = codeOf(decision) === undefined ? [] : barcodeForms(codeOf(decision) ?? '');
-      if (forms.some((form) => owners.has(form) || taken.has(form))) problems.push({ index, error: new ConflictError('Já existe um item com este código. Marque como duplicata.', 'duplicate_barcode') });
+      if (forms.some((form) => owned.has(form) || taken.has(form))) problems.push({ index, error: new ConflictError('Já existe um item com este código. Marque como duplicata.', 'duplicate_barcode') });
       for (const form of forms) taken.add(form);
     });
     const [first] = problems;

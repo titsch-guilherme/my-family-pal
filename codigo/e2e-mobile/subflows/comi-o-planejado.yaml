@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "registrar uma refeição como planejada"
+---
+# Do Diário com a refeição na tela: toca em "Comi o planejado" e, onde a folha "Registrar <refeição>" abre, registra tudo.
+# env: REFEICAO (o nome, como na tela).
+- tapOn:
+    text: "Comi o planejado"
+    below: ${REFEICAO}
+- waitForAnimationToEnd
+# Com a refeição no pé da tela, o botão flutuante cobre o "Comi o planejado", e o toque abre a folha dele: fecha, sobe a
+# tela e toca de novo.
+- runFlow:
+    when:
+      visible: "Adicionar em"
+    commands:
+      - tapOn: "Fechar"
+      - extendedWaitUntil:
+          notVisible: "Adicionar em"
+          timeout: 10000
+      - swipe:
+          start: 50%,60%
+          end: 50%,40%
+      - waitForAnimationToEnd
+      - tapOn:
+          text: "Comi o planejado"
+          below: ${REFEICAO}
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Registrar tudo"
+    commands:
+      - tapOn: "Registrar tudo"

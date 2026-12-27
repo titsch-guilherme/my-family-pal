@@ -31,7 +31,9 @@ public struct RecipesRootView: View {
     }
 
     public var body: some View {
-        screen
+        // The container is always there: on an empty view (the model of the screen comes in `prepare`) `onAppear` is lost when
+        // the section opens straight on an inner screen, and the screen stays blank (DIV-1300).
+        ZStack { screen }
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear {
@@ -50,15 +52,21 @@ public struct RecipesRootView: View {
     @ViewBuilder private var screen: some View {
         switch flow.screen {
         case nil:
-            RecipesListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) }, onCreate: { flow.push(.create) })
+            RecipesListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) },
+                            onOpenApp: { flow.push(.app($0)) }, onCreate: { flow.push(.create) })
         case .detail(let id):
             if let m = models.details[id] {
                 RecipeDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onEdit: { flow.push(.edit(id)) },
                                  onLog: onLog.map { log in { log(id) } })
             }
+        case .app(let id):
+            if let m = models.apps[id] {
+                AppRecipeView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onOpenFamily: { flow.push(.detail($0)) })
+            }
         case .create, .edit:
             if let m = models.form {
                 RecipeFormView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onCreated: { flow.replace(.detail($0)) }, onCreateFood: onCreateFood)
+                    .id(ObjectIdentifier(m)) // a new model is a new screen, which loads it (DIV-1304)
             }
         }
     }
@@ -68,6 +76,7 @@ public struct RecipesRootView: View {
 @MainActor @Observable
 final class RecipesScreenModels {
     var details: [String: RecipeDetailModel] = [:]
+    var apps: [String: AppRecipeModel] = [:]
     var form: RecipeFormModel?
 
     func prepare(_ stack: [RecipesScreen], useCases: RecipesUseCases, changes: RecipesChanges) {
@@ -79,6 +88,9 @@ final class RecipesScreenModels {
             }
         }
         details = details.filter { keep.contains($0.key) }
+        let appIds = stack.compactMap { if case .app(let id) = $0 { id } else { nil } }
+        for id in appIds where apps[id] == nil { apps[id] = AppRecipeModel(baseRecipeId: id, useCases: useCases, changes: changes) }
+        apps = apps.filter { appIds.contains($0.key) }
         switch stack.last {
         case .create: if form == nil || form?.recipeId != nil { form = RecipeFormModel(recipeId: nil, useCases: useCases, changes: changes) }
         case .edit(let id): if form?.recipeId != id { form = RecipeFormModel(recipeId: id, useCases: useCases, changes: changes) }

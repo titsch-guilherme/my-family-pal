@@ -127,7 +127,7 @@ export class IdentityStack extends Stack {
     props.readTable.grant(preToken, 'dynamodb:PutItem');
     if (props.timelineTable) {
       preToken.addEnvironment('TIMELINE_TABLE', props.timelineTable.tableName);
-      props.timelineTable.grant(preToken, 'dynamodb:PutItem');
+      props.timelineTable.grant(preToken, 'dynamodb:PutItem', 'dynamodb:ConditionCheckItem');
     }
     props.key.grantEncrypt(preToken);
     // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).

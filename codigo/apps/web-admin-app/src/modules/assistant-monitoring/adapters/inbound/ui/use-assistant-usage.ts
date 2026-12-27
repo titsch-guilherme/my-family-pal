@@ -3,7 +3,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useAssistantMonitoring } from '../../../di/assistant-monitoring-dependencies.tsx';
 import type { PreparedChange, SettingsEdit } from '../../../domain/settings.ts';
 
-const KEY = 'assistant-monitoring';
+export const KEY = 'assistant-monitoring';
 
 /** Query parameter that brings back, after the sign-in, the confirmation that asked for it. */
 export const CONFIRMED_PARAM = 'confirmed';
@@ -23,6 +23,11 @@ export function useMonthUsage({ enabled = true }: { readonly enabled?: boolean }
 export function useSettings() {
   const { settings } = useAssistantMonitoring();
   return useQuery({ queryKey: [KEY, 'settings'], queryFn: ({ signal }) => settings.current({ signal }) });
+}
+
+export function useControls() {
+  const { controls } = useAssistantMonitoring();
+  return useQuery({ queryKey: [KEY, 'controls'], queryFn: ({ signal }) => controls.current({ signal }) });
 }
 
 export function useSettingChanges() {

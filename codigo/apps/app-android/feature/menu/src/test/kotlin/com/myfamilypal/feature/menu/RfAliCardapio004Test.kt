@@ -24,6 +24,18 @@ class RfAliCardapio004Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-004) C01 Trocar a receita - a semana lida com atraso depois de salvar entra sozinha na tela (DIV-1310)`() {
+        val s = screens(MenuWorld().withDraft())
+        s.week(NEXT_WEEK)
+        s.world.changes.changed()
+        s.idle(ms = 1_100) // the view still has the week as it was
+        s.exists("14 a 20 de dezembro · rascunho")
+        s.world.state.menus = s.world.state.menus - NEXT_WEEK
+        s.idle(ms = 4_000)
+        s.exists("Ainda não há cardápio para esta semana")
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-004) C02 Ajustar porção manualmente - a porção fica marcada como manual`() {
         val s = screens(MenuWorld().withDraft())
         s.meal(wed, Meal.Dinner)

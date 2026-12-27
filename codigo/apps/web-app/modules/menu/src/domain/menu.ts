@@ -18,6 +18,24 @@ export interface MenuServing {
   readonly manual?: boolean | undefined;
 }
 
+/** A flexible ingredient of the recipe in this meal: what each member eats of it (RN-ALI-CARDAPIO-017, -018). */
+export interface FlexibleIngredient {
+  readonly foodId: string;
+  readonly name: string;
+  readonly unit: 'g' | 'mL';
+  /** What the recipe gives per serving. */
+  readonly amountPerServing: number;
+  readonly members: ReadonlyArray<{
+    readonly memberId: string;
+    readonly amount: number;
+    /** Different from what the recipe gives for the member's servings. */
+    readonly adjusted: boolean;
+    /** Set by hand. */
+    readonly manual: boolean;
+  }>;
+  readonly totalAmount: number;
+}
+
 export interface MenuMeal {
   readonly date: string;
   readonly meal: Meal;
@@ -29,6 +47,8 @@ export interface MenuMeal {
   readonly perServing: Macros;
   /** Only of a food: its default measure, which is one serving. */
   readonly serving?: FoodServing | undefined;
+  /** Absent when the recipe has none. */
+  readonly flexibleIngredients?: ReadonlyArray<FlexibleIngredient> | undefined;
 }
 
 /** What one serving of a food of the menu is: "1 xícara", "100 g". */
@@ -129,6 +149,7 @@ export const servingOf = (meal: MenuMeal, memberId: string): number => meal.serv
 /** Warning codes of the service (DEC-104), parsed. */
 export type MenuWarning =
   | { readonly kind: 'no-targets' }
+  | { readonly kind: 'targets-changed'; readonly memberId: string }
   | { readonly kind: 'no-recipes'; readonly meal: Meal }
   | { readonly kind: 'repeated-recipes' }
   | { readonly kind: 'restrictions'; readonly codes: ReadonlyArray<string> }
@@ -136,6 +157,10 @@ export type MenuWarning =
 
 export function parseWarning(code: string): MenuWarning | null {
   if (code === 'no-targets') return { kind: 'no-targets' };
+  if (code.startsWith('targets-changed:')) {
+    const memberId = code.slice('targets-changed:'.length);
+    return memberId ? { kind: 'targets-changed', memberId } : null;
+  }
   if (code === 'repeated-recipes') return { kind: 'repeated-recipes' };
   if (code.startsWith('no-recipes:')) {
     const meal = code.slice('no-recipes:'.length) as Meal;
@@ -150,8 +175,17 @@ export function parseWarning(code: string): MenuWarning | null {
   return null;
 }
 
+/**
+ * Whether the target has calories: with only some of the macros there are none to cover (RN-ALI-MACRO-002) and the
+ * service sends 0, which is not "0% da meta" (DIV-1309).
+ */
+export const hasKcalTarget = ({ kcal, protein, carbs, fat }: Coverage['percent']) =>
+  kcal > 0 || [0, 3].includes([protein, carbs, fat].filter((p) => p !== undefined).length);
+
 /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
 export const isMet = (percent: number) => percent >= 90 && percent <= 110;
+/** The day's target is met when the calories and every macro of the member's target are (DEC-1954); a target without calories has none to meet. */
+export const isTargetMet = ({ percent }: Coverage) => [hasKcalTarget(percent) ? percent.kcal : undefined, percent.protein, percent.carbs, percent.fat].every((p) => p === undefined || isMet(p));
 
 /** Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004). */
 export const SERVING_MIN = 0.5;
@@ -160,6 +194,13 @@ export function parseServing(text: string): number | null {
   const n = Number(text.trim().replace(',', '.'));
   if (!Number.isFinite(n) || n < SERVING_MIN || n > SERVING_MAX || Math.round(n * 4) / 4 !== n) return null;
   return n;
+}
+
+/** An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018). */
+export const AMOUNT_MAX = 10000;
+export function parseAmount(text: string): number | null {
+  const n = Number(text.trim().replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= AMOUNT_MAX ? Math.round(n * 100) / 100 : null;
 }
 
 /** A step of the menu's first-use guide (QRY-GetMenuSetupGuide, RN-ALI-CARDAPIO-014), in the guide's order. */

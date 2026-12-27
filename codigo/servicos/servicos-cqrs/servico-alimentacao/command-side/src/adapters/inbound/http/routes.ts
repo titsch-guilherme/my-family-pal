@@ -24,6 +24,7 @@ import GenerateWeeklyMenu from '@mfp/contracts/nutrition/commands/GenerateWeekly
 import UpdateMenuMeal from '@mfp/contracts/nutrition/commands/UpdateMenuMeal.v1.json' with { type: 'json' };
 import LogPlannedMeal from '@mfp/contracts/nutrition/commands/LogPlannedMeal.v1.json' with { type: 'json' };
 import CreateRecipe from '@mfp/contracts/nutrition/commands/CreateRecipe.v1.json' with { type: 'json' };
+import AddRecipeToFamily from '@mfp/contracts/nutrition/commands/AddRecipeToFamily.v1.json' with { type: 'json' };
 import DeleteRecipe from '@mfp/contracts/nutrition/commands/DeleteRecipe.v1.json' with { type: 'json' };
 import UpdateRecipe from '@mfp/contracts/nutrition/commands/UpdateRecipe.v1.json' with { type: 'json' };
 import UpdateFood from '@mfp/contracts/nutrition/commands/UpdateFood.v1.json' with { type: 'json' };
@@ -49,7 +50,7 @@ import type {
 } from '../../../application/food-commands.ts';
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
 import type { MemberCommands, MemberRef, SetDailyFoodBody, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
-import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
+import type { AddRecipeToFamilyBody, CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
 import type { DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
 import type {
   AddShoppingItemsBody,
@@ -106,6 +107,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<MemberRef>('DeleteMemberMacroTargets', DeleteMemberMacroTargets, handlers.deleteMemberMacroTargets);
   command<SetDailyFoodBody>('SetDailyFood', SetDailyFood, handlers.setDailyFood);
   command<CreateRecipeBody>('CreateRecipe', CreateRecipe, handlers.createRecipe);
+  command<AddRecipeToFamilyBody>('AddRecipeToFamily', AddRecipeToFamily, handlers.addRecipeToFamily);
   command<UpdateRecipeBody>('UpdateRecipe', UpdateRecipe, handlers.updateRecipe);
   command<RecipeRef>('DeleteRecipe', DeleteRecipe, handlers.deleteRecipe);
   command<GenerateWeeklyMenuBody>('GenerateWeeklyMenu', GenerateWeeklyMenu, handlers.generateWeeklyMenu);

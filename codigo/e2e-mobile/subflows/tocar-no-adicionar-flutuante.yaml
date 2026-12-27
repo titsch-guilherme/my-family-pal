@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "tocar no botão flutuante Adicionar do diário"
+---
+# Cada refeição também tem um Adicionar, sempre à esquerda de "Copiar de outro dia"; o flutuante fica à direita.
+# No iPhone o botão some enquanto o aviso do registro está na tela.
+- extendedWaitUntil:
+    visible:
+      text: "Adicionar"
+      rightOf: "Copiar de outro dia"
+    timeout: 20000
+- tapOn:
+    text: "Adicionar"
+    rightOf: "Copiar de outro dia"

@@ -3,7 +3,7 @@ id: GOV-README
 status: aprovado
 deriva_de: [AGENTS.md, 00-visao/roadmap/README.md]
 afeta: [todas as pastas]
-atualizado: 2026-12-17
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -21,6 +21,7 @@ Como o projeto é **conduzido**: o que está pendente, o que pode dar errado, o 
 | [`riscos/`](riscos/README.md) | Registro de riscos (`RISCO-NNN`) com probabilidade, impacto, mitigação e origem | A cada iteração; ao surgir um achado de implementação (fluxo de retorno, `AGENTS.md` seção 4) |
 | [`atas-e-decisoes/`](atas-e-decisoes/README.md) | Ata por iteração: decisões do responsável, decisões propostas aguardando aprovação, próximos passos | Ao fim de cada iteração |
 | [`pesquisas/`](pesquisas/README.md) | Pesquisas e provas de conceito sugeridas, com pergunta e critério de saída | Ao propor ou concluir uma pesquisa |
+| [`relatorios/`](relatorios/README.md) | Relatórios datados da situação do projeto (ex.: cobertura por requisito) | Quando o responsável pedir; um arquivo novo por data |
 
 ## Fluxo
 

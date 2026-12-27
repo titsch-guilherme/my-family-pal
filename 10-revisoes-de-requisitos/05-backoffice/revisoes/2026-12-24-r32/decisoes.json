@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r32",
+  "gerado_em": "2026-12-24T23:25:56",
+  "exportado_em": "2026-12-25T01:29:56Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r32, na thread \"Implementar o catálogo base no backoffice\", em 2026-12-25 01:29 UTC (\"Aprovar tudo\"), e no chat do projeto na mesma hora (\"Todas as revisões aprovadas\").",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "95e103d8b8121479",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d99335de035b6bfe",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:backoffice/Catalogo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3bf4356688dbe177",
+      "tipo": "TELA",
+      "id": "backoffice/Catalogo",
+      "titulo": "5. Catálogo base de alimentos"
+    },
+    "TELA:backoffice/Lotes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b5a65dce612acdbd",
+      "tipo": "TELA",
+      "id": "backoffice/Lotes",
+      "titulo": "6. Lotes do catálogo base"
+    },
+    "FLUXO:backoffice/02-lote-do-catalogo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6dbac9d963be604a",
+      "tipo": "FLUXO",
+      "id": "backoffice/02-lote-do-catalogo",
+      "titulo": "Fluxo 02. Corrigir o catálogo em lote"
+    }
+  }
+}

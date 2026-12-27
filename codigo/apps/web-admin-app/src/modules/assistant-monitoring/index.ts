@@ -2,6 +2,7 @@
 export {
   ASSISTANT_MONITORING_ID,
   ASSISTANT_MONITORING_MOUNT,
+  AssistantFamilyCard,
   assistantMonitoringModule,
   assistantMonitoringNavEntry,
 } from './module.tsx';

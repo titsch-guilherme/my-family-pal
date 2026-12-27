@@ -55,6 +55,23 @@ describe('observability stack', () => {
     });
   });
 
+  it('lets CloudWatch publish to the alarm topic, whose TLS policy replaces the default one', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      observability(name).template.hasResourceProperties('AWS::SNS::TopicPolicy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({
+              Effect: 'Allow',
+              Action: 'sns:Publish',
+              Principal: { Service: 'cloudwatch.amazonaws.com' },
+              Condition: { StringEquals: { 'aws:SourceAccount': ACCOUNT } },
+            }),
+          ]),
+        },
+      });
+    }
+  });
+
   it('has the data protection policy only where the config asks for it (prod)', () => {
     observability('prod').template.hasResourceProperties('AWS::Logs::AccountPolicy', {
       PolicyType: 'DATA_PROTECTION_POLICY',

@@ -16,6 +16,7 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as pipes from 'aws-cdk-lib/aws-pipes';
+import type * as s3 from 'aws-cdk-lib/aws-s3';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { EnvConfig } from '../../envs/_schema.ts';
@@ -111,37 +112,59 @@ export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.F
   return { queue, dlq };
 };
 
-/**
- * Reaction of a service to a deleted account: EVT-UserAccountDeleted -> SQS (+ DLQ, 5 receives, 14 days) -> `erasure`, so
- * a failure is retried and never lost (RN-IDF-AUTH-010).
- */
-export const accountErasure = (
+interface AccountReaction {
+  readonly bus: events.IEventBus;
+  readonly alarms: AlarmTarget;
+  readonly service: string;
+}
+
+/** An event of an account -> SQS (+ DLQ, 5 receives, 14 days) -> `fn`, so a failure is retried and never lost. */
+const accountReaction = (
   scope: Stack,
   prefix: string,
-  erasure: lambda.Function,
-  props: { bus: events.IEventBus; alarms: AlarmTarget; service: string; /** Prefixes of other events the function also takes. */ alsoOf?: readonly string[] },
+  fn: lambda.Function,
+  { bus, alarms, service, id, name, rule, events: names }: AccountReaction & { readonly id: string; readonly name: string; readonly rule: string; /** Prefixes of the types of the events. */ readonly events: readonly string[] },
 ): void => {
-  const dlq = new sqs.Queue(scope, 'AccountErasureDlq', {
-    queueName: `${prefix}-account-erasure-dlq`,
+  const dlq = new sqs.Queue(scope, `${id}Dlq`, {
+    queueName: `${prefix}-${name}-dlq`,
     retentionPeriod: Duration.days(14),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
     enforceSSL: true,
   });
-  const queue = new sqs.Queue(scope, 'AccountErasureQueue', {
-    queueName: `${prefix}-account-erasure`,
+  const queue = new sqs.Queue(scope, `${id}Queue`, {
+    queueName: `${prefix}-${name}`,
     visibilityTimeout: Duration.seconds(180),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
     enforceSSL: true,
     deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
   });
-  erasure.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
-  new events.Rule(scope, 'AccountDeleted', {
-    ruleName: `${prefix}-account-erasure`,
-    eventBus: props.bus,
-    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: ['mfp.family.UserAccountDeleted.', ...(props.alsoOf ?? [])].map((prefix) => ({ prefix })) as unknown as string[] },
+  fn.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
+  new events.Rule(scope, rule, {
+    ruleName: `${prefix}-${name}`,
+    eventBus: bus,
+    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: names.map((prefix) => ({ prefix })) as unknown as string[] },
     targets: [new targets.SqsQueue(queue)],
   });
-  dlqAlarm(scope, props.alarms, 'AccountErasureDlqAlarm', dlq, `${props.service}-account-erasure`);
+  dlqAlarm(scope, alarms, `${id}DlqAlarm`, dlq, `${service}-${name}`);
+};
+
+/** Reaction of a service to a deleted account (RN-IDF-AUTH-010). */
+export const accountErasure = (scope: Stack, prefix: string, erasure: lambda.Function, { alsoOf = [], ...props }: AccountReaction & { /** Prefixes of other events the function also takes. */ readonly alsoOf?: readonly string[] }): void =>
+  accountReaction(scope, prefix, erasure, { ...props, id: 'AccountErasure', name: 'account-erasure', rule: 'AccountDeleted', events: ['mfp.family.UserAccountDeleted.', ...alsoOf] });
+
+/** `tables`: ARNs. Part of a service in the copy of the data a person asked for: reads what it keeps and writes it in the bucket of the exports (RF-BKO-ACAO-007). */
+export const dataExport = (
+  scope: Stack,
+  prefix: string,
+  fn: lambda.Function,
+  { exports, key, tables, pseudonym, ...props }: AccountReaction & { readonly exports: s3.IBucket; readonly key: kms.IKey; readonly tables: readonly string[]; readonly pseudonym: PseudonymSecretAccess },
+): void => {
+  fn.addEnvironment('EXPORT_BUCKET', exports.bucketName);
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject'], resources: [exports.arnForObjects('*/parts/*')] }));
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [...tables] }));
+  key.grantEncryptDecrypt(fn);
+  pseudonym.grantRead(fn);
+  accountReaction(scope, prefix, fn, { ...props, id: 'DataExport', name: 'data-export', rule: 'DataExportRequested', events: ['mfp.family.UserDataExportRequested.'] });
 };
 
 /** Rule on the environment bus: events of `source` whose type starts with `mfp.<slug>.` go to the queue (ADR-0019). */

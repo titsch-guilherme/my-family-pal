@@ -53,9 +53,19 @@ export interface RegisteredClient {
   readonly redirect: string;
 }
 
+export interface Passkey {
+  readonly id: string;
+  /** Given by Cognito when it was registered. */
+  readonly name: string;
+  readonly createdAt: Date;
+}
+
 /** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
-export interface PasskeyCounter {
-  count(accessToken: string): Promise<number>;
+export interface OwnPasskeys {
+  /** Newest first. */
+  list(accessToken: string): Promise<ReadonlyArray<Passkey>>;
+  /** `false` when it is no longer there. */
+  remove(accessToken: string, id: string): Promise<boolean>;
 }
 
 /** What the pool does not keep about an operator, noted each time the operator opens a session. */
@@ -66,13 +76,13 @@ export interface OperatorActivity {
 
 export interface ActivityStore {
   get(operatorId: string): Promise<OperatorActivity | undefined>;
-  /** Without `passkeys`, what was counted before stays. */
-  note(operatorId: string, activity: { readonly lastAccessAt: Date; readonly passkeys?: number }): Promise<void>;
+  /** Without `passkeys`, what was counted before stays. Answers how many were counted before. */
+  note(operatorId: string, activity: { readonly lastAccessAt: Date; readonly passkeys?: number }): Promise<number>;
   /** The account was created again, without the passkeys counted before. The last access stays. */
   forgetPasskeys(operatorId: string): Promise<void>;
 }
 
-/** Serializes the commands that could, together, remove the last platform administrator. */
+/** Serializes the commands that could, together, remove the last of something: a platform administrator, or a passkey of an operator. */
 export interface AdminLock {
   run<T>(work: () => Promise<T>): Promise<T>;
 }

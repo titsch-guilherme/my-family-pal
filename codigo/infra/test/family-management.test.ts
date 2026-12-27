@@ -27,12 +27,12 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
   const { bus } = new MessagingStack(app, 'messaging', config, { env });
   const { alarms } = new ObservabilityStack(app, 'observability', config, { env });
   const flags = new FlagsStack(app, 'flags', config, { env });
-  const { readTable, writeTable, timelineTable } = new IdentidadeFamiliaDataStack(app, 'svc-data', config, key, { env });
+  const { readTable, writeTable, timelineTable, exports } = new IdentidadeFamiliaDataStack(app, 'svc-data', config, key, { env });
   const identity = new IdentityStack(app, 'identity', config, { env, key, readTable, writeTable, timelineTable, flags });
   const { userPool, clients, domainUrl } = identity;
   const { api, authorizer } = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
-  const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
+  const tables = new BackofficeDataStack(app, 'tables', config, key, { env, alarms });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
     env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
@@ -41,7 +41,7 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
     webAppClient: clients['web-app'],
     managedLoginDomain: domainUrl,
     devices: { android: clients.android, ios: clients.ios, web: clients['web-app'] },
-    management: withBackoffice ? backoffice.management : undefined,
+    management: withBackoffice && exports ? { ...backoffice.management, exports } : undefined,
   });
   return { service: Template.fromStack(service), management: Template.fromStack(backoffice), identity: Template.fromStack(identity) };
 };
@@ -75,7 +75,7 @@ describe('management operations of the identity service', () => {
   it('reads the projections and never writes them', () => {
     const [fn] = adminFunctions(template, 'AdminQuery');
     expect(Object.keys(fn.Environment.Variables)).toEqual(expect.arrayContaining(['TABLE_NAME', 'APP_CLIENTS', 'OPERATOR_POOL_ID', 'BACKOFFICE_AUDIT_TABLE']));
-    const onProjections = actionsOn(template, 'AdminQuery', 'svc-data');
+    const onProjections = actionsOn(template, 'AdminQuery', 'ReadTable');
     expect(onProjections).toEqual(expect.arrayContaining(['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:Scan']));
     expect(onProjections.filter((action) => /Put|Update|Delete|Write/.test(action))).toEqual([]);
   });
@@ -98,9 +98,18 @@ describe('management operations of the identity service', () => {
     expect(onTrail.filter((s) => s.Action !== 'dynamodb:PutItem').map((s) => [s.Action, JSON.stringify(s.Resource).includes('/index/about')])).toEqual([['dynamodb:Query', true]]);
     const triggers = Object.values(identity.findResources('AWS::Lambda::Function')).map((f) => f['Properties']);
     expect(triggers.filter((f) => f.Environment?.Variables.TIMELINE_TABLE).map((f) => f.Handler)).toEqual(['index.preTokenGeneration']);
+    // Both writers look for the mark of a deletion in the transaction that writes the entry (DEC-1413).
+    expect(actionsOn(identity, 'PreToken', 'TimelineTable').sort()).toEqual(['dynamodb:ConditionCheckItem', 'dynamodb:PutItem']);
+    expect(actionsOn(template, 'Timeline', 'TimelineTable').sort()).toEqual(['dynamodb:BatchWriteItem', 'dynamodb:ConditionCheckItem', 'dynamodb:PutItem', 'dynamodb:Query']);
   });
 
   it('has no function where the environment has no backoffice', () => {
     expect(adminFunctions(synth(false).service)).toEqual([]);
+  });
+
+  it('[RF-BKO-ACAO-007] writes only its part of an export, and only the query puts the file together', () => {
+    const s3On = (name: string) => statementsOf(template, name).filter((s) => JSON.stringify(s.Action).includes('s3:')).map((s) => [s.Action, JSON.stringify(s.Resource).match(/\/[^"]*\/?[^"]*\.json|\/\*/)?.[0] ?? 'bucket']);
+    expect(s3On('AdminCommand')).toEqual([['s3:PutObject', '/*/parts/family.json']]);
+    expect(s3On('AdminQuery')).toEqual([['s3:GetObject', '/*'], ['s3:PutObject', '/*/file.json'], ['s3:ListBucket', 'bucket']]);
   });
 });

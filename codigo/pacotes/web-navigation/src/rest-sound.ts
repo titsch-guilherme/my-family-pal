@@ -21,8 +21,10 @@ export const REST_SOUNDS: Readonly<Record<RestSound, RestSoundShape>> = {
 export const restSoundChoice = (): RestSound => getMemberPreferences().preferences.restSound?.value ?? 'classic';
 
 let audio: AudioContext | null = null;
+/** The tones of the preview still to end: picking the other sound stops them, so that the two are never heard together. */
+let previewing: OscillatorNode[] = [];
 
-function tone(hz: number, ms: number, at = 0): void {
+function tone(hz: number, ms: number, at = 0): OscillatorNode {
   audio ??= new AudioContext();
   const start = audio.currentTime + at;
   const end = start + ms / 1000;
@@ -35,6 +37,7 @@ function tone(hz: number, ms: number, at = 0): void {
   osc.connect(gain).connect(audio.destination);
   osc.start(start);
   osc.stop(end + 0.02);
+  return osc;
 }
 
 /** Plays one part of the sound: a warning pulse, the final tone, or the whole 4 seconds (the preview in Preferências). */
@@ -44,8 +47,8 @@ export function playRestSound(sound: RestSound, part: 'pulse' | 'final' | 'previ
     if (part === 'pulse') tone(s.pulseHz, s.pulseMs);
     else if (part === 'final') tone(s.finalHz, s.finalMs);
     else {
-      for (const at of [0, 1, 2]) tone(s.pulseHz, s.pulseMs, at);
-      tone(s.finalHz, s.finalMs, 3);
+      for (const osc of previewing) osc.stop();
+      previewing = [...[0, 1, 2].map((at) => tone(s.pulseHz, s.pulseMs, at)), tone(s.finalHz, s.finalMs, 3)];
     }
   } catch {
     // No audio output: the visual countdown and the vibration remain.

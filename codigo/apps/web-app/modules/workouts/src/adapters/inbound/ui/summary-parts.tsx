@@ -8,7 +8,7 @@ import { muscleName } from '../../../domain/exercises.ts';
 import { doneSets, isDone, perDumbbell, recordSets, roundHalf, setOneRm, setValues, weighted, type SessionChanges, type SessionExercise, type SessionSet, type SessionSummary } from '../../../domain/session.ts';
 import { timerModeOf, type Muscle } from '../../../domain/workouts.ts';
 import { Icon } from './session-icons.tsx';
-import { storedLoad } from './load-unit.ts';
+import { storedLoad, useLoadUnitChange } from './load-unit.ts';
 import { formatKg, formatLoad, formatNumber, formatRest, listAnd, loadAccepted, parseNumber, repsAccepted } from './session-format.ts';
 import { parseSetTime, setTime } from './set-time.ts';
 import { t } from './texts.ts';
@@ -157,11 +157,13 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
   const set = exercise.sets[index]!;
   const timed = timedSet(exercise, set);
   const count = timed ? set.durationSeconds : set.reps;
-  const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
+  const keptLoad = set.loadKg === undefined ? '' : formatLoad(set.loadKg);
+  const [load, setLoad] = useState(typedLoad ?? keptLoad);
+  useLoadUnitChange(() => setLoad(keptLoad));
   const [reps, setReps] = useState(count === undefined ? '' : timed ? setTime(count) : formatNumber(count));
   const typedKg = weighted(exercise) ? parseNumber(load) : null;
   // With the text as it came, the load stays the one kept: reading it back from lb would change it.
-  const kg = typedKg === null ? null : set.loadKg !== undefined && load === formatLoad(set.loadKg) ? set.loadKg : storedLoad(typedKg);
+  const kg = typedKg === null ? null : set.loadKg !== undefined && load === keptLoad ? set.loadKg : storedLoad(typedKg);
   // A time comes already checked (RN-SAU-EXECUCAO-017).
   const n = timed ? parseSetTime(reps) : parseNumber(reps);
   const filled = n !== null && (timed || repsAccepted(Math.round(n))) && (kg !== null ? loadAccepted(kg) : !weighted(exercise) || set.loadKg === undefined);

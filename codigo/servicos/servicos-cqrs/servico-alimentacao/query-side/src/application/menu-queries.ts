@@ -175,6 +175,9 @@ export const menuView = (menu: MenuRecord, { coverage, warnings }: Pick<MenuReco
   warnings,
 });
 
+/** Warnings about one member's target, which another dependent does not see. */
+const ofOneMember = (warning: string) => warning.startsWith('coverage:') || warning.startsWith('targets-changed:');
+
 export function createMenuQueries(views: ReadModel) {
   return {
     /** QRY-GetWeeklyMenu (RF-ALI-CARDAPIO-001, -003, -008, -011): by `weekStart`, or the week of `date`. */
@@ -191,7 +194,7 @@ export function createMenuQueries(views: ReadModel) {
       return {
         menu: menuView(menu, {
           coverage: menu.coverage.filter((c) => seesAll || c.memberId === me.memberId),
-          warnings: menu.warnings.filter((w) => !dismissed.includes(w)).filter((w) => seesAll || !w.startsWith('coverage:') || w.startsWith(`coverage:${me.memberId}:`)),
+          warnings: menu.warnings.filter((w) => !dismissed.includes(w)).filter((w) => seesAll || !ofOneMember(w) || w.startsWith(`coverage:${me.memberId}:`) || w === `targets-changed:${me.memberId}`),
         }),
       };
     },

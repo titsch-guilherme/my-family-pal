@@ -25,7 +25,7 @@ describe('RF-ALI-ALIMENTO-016 Cadastrar pela porção do rótulo', () => {
     expect(food.measures[0]).toMatchObject({ kind: 'serving', name: '3 biscoitos', baseAmount: 30 });
   });
 
-  it('[RF-ALI-ALIMENTO-016] C02 Etapas', async () => {
+  it('[RF-ALI-ALIMENTO-016] C02 Cadastro numa página', async () => {
     // Per label serving the form asks the serving first and shows what will be stored once the values are valid.
     await renderFoods('/foods/new');
     await formReady();
@@ -40,7 +40,7 @@ describe('RF-ALI-ALIMENTO-016 Cadastrar pela porção do rótulo', () => {
     expect(screen.getByText(/O app guarda por 100 g/)).toBeTruthy();
   });
 
-  it('[RF-ALI-ALIMENTO-016] C03 Porção sem quantidade', async () => {
+  it('[RF-ALI-ALIMENTO-016] C01 Valores por porção: porção sem quantidade não salva', async () => {
     const h = await renderFoods('/foods/new');
     await formReady();
     type('Nome', 'Biscoito de polvilho');
@@ -51,5 +51,21 @@ describe('RF-ALI-ALIMENTO-016 Cadastrar pela porção do rótulo', () => {
     await click('Salvar');
     await waitFor(() => expect(screen.getByText('Use um valor maior que 0.')).toBeTruthy());
     expect(family(h.state, 'Biscoito de polvilho')).toBeUndefined();
+  });
+
+  it('[RF-ALI-ALIMENTO-016] C03 Porção personalizada sem nome', async () => {
+    const h = await renderFoods('/foods/new');
+    await formReady();
+    type('Nome', 'Biscoito de polvilho');
+    fireEvent.click(screen.getByRole('radio', { name: 'Por porção do rótulo' }));
+    type('Porção do rótulo', '40');
+    type('Carboidrato', '32');
+    type('Proteína', '1');
+    type('Gordura', '5');
+    await click('Salvar');
+    await waitFor(() => expect(family(h.state, 'Biscoito de polvilho')).toBeTruthy());
+    const measure = family(h.state, 'Biscoito de polvilho')!.measures[0]!;
+    expect(measure).toMatchObject({ kind: 'serving', baseAmount: 40 });
+    expect(measure.name).toBeUndefined();
   });
 });

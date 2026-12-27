@@ -35,6 +35,9 @@ class MainActivity : ComponentActivity() {
     /** Work of the feature modules that follows the session (destination badges, CMP-007 of cr01). */
     @Inject lateinit var sessionObservers: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.SessionObserver>
 
+    /** What the feature modules keep above the main navigation (the workout in progress, RF-SAU-EXECUCAO-015). */
+    @Inject lateinit var aboveNavigation: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.AboveNavigation>
+
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
 
     @Inject lateinit var memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore
@@ -66,7 +69,8 @@ class MainActivity : ComponentActivity() {
         launchOptions.read(intent)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        pendingDeepLink = parseDeepLink(intent)
+        // The activity recreated by a new language or a rotation gets the same intent: the link it already opened stays closed.
+        if (linkIsNew(intent?.dataString, savedInstanceState?.getString(OPENED_LINK))) pendingDeepLink = parseDeepLink(intent)
         // Below Android 13 the app applies its language itself, recreating the activity.
         lifecycleScope.launch { languageSync.recreate.collect { recreate() } }
 
@@ -91,6 +95,7 @@ class MainActivity : ComponentActivity() {
                     navigationOrderStore = navigationOrderStore,
                     memberPreferences = memberPreferences,
                     available = availableDestinations,
+                    aboveNavigation = aboveNavigation,
                     // Voltar no Início fecha o app (RN-APP-NAV-011).
                     onExit = { finish() },
                 )
@@ -111,6 +116,19 @@ class MainActivity : ComponentActivity() {
         parseDeepLink(intent)?.let { pendingDeepLink = it }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // Still pending: not opened yet, so the next activity opens it.
+        if (pendingDeepLink == null) outState.putString(OPENED_LINK, intent?.dataString)
+    }
+
     private fun parseDeepLink(intent: Intent?): MfpRoute? =
         if (intent?.action == Intent.ACTION_VIEW) MfpDeepLinks.parse(intent.dataString) else null
+
+    private companion object {
+        const val OPENED_LINK = "mfp.openedLink"
+    }
 }
+
+/** Whether the link of the activity's intent is still to be opened: `opened` is the one the previous activity opened. */
+internal fun linkIsNew(link: String?, opened: String?): Boolean = link != null && link != opened

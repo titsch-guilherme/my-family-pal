@@ -7,8 +7,8 @@ rf: RF-BKO-MCP-003
 componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
-base: cb469d8248fae173
-atualizado: 2026-12-24
+base: 6a15b53d9f56566b
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-MCP-003 · mcp-backoffice — Ferramentas conforme o papel
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r52 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
@@ -48,7 +48,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-MCP-003` | **Papel:** a lista de ferramentas é filtrada pelos papéis do token; a API reverifica em toda chamada (`RN-BKO-ACESSO-007`). |
+| `RN-BKO-MCP-003` | **Papel:** a lista de ferramentas é filtrada pelos papéis que a API de gestão tem do operador naquele momento, e não pelos do token (DEC-1469); a API reverifica em toda chamada (`RN-BKO-ACESSO-007`). Se a API recusa ou não responde, o cliente recebe o motivo, nunca uma lista vazia. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/regras-de-negocio/README.md).
 
@@ -82,8 +82,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-BKO-MCP-003` | `e8337c1efe5f580b` |
 | Cenário | `Chamada fora do papel` | `f4302d1b50de0252` |
 | Cenário | `Lista por papel` | `cf40b653ee37580b` |
-| Cenário | `Papel muda` | `6d8d3fbd57f31906` |
-| RN | `RN-BKO-MCP-003` | `e1f0721735816482` |
+| Cenário | `Papel muda` | `c4ff0afffd56a137` |
+| RN | `RN-BKO-MCP-003` | `5f22d69dc99199e2` |
 | Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` | `f4570cad435f61e3` |
 <!-- gerado:fim -->
 
@@ -99,3 +99,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-25 | base alterada; status em implementação → a atualizar | Cenário `Papel muda` (6d8d3fbd→c4ff0aff); RN `RN-BKO-MCP-003` (e1f07217→5f22d69d) |
+| 2026-12-25 | status a atualizar → em implementação |  |

@@ -2,8 +2,9 @@ import { EmptyState, ThemeProvider } from '@mfp/ui';
 import { featureModuleRouteObjects } from '@mfp/web-navigation/react';
 import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, useRoutes, type RouteObject } from 'react-router';
+import { AssistantFamilyCard } from '../modules/assistant-monitoring/index.ts';
 import { hasAnyRole, OperatorAccessProvider } from '../modules/operator-access/index.ts';
-import { UsersFamiliesHostProvider } from '../modules/users-families/index.ts';
+import { UsersFamiliesHostProvider, type OpenFamily } from '../modules/users-families/index.ts';
 import { ADMIN_MODULES, adminNavEntries, type AdminModuleRegistration } from './admin-modules.ts';
 import { APPROVE_PATH, ApproveActionPage } from './ApproveActionPage.tsx';
 import { ACCOUNT_PATH, AccountPage } from './AccountPage.tsx';
@@ -23,8 +24,24 @@ const NotFound = () => <EmptyState title={t.ops.notFoundTitle} body={t.ops.notFo
 
 /** What the modules need from the app and from one another. */
 function ModuleHosts(props: { readonly children?: ReactNode }) {
-  const readOnly = !hasAnyRole(useOperator(), ['platform-admin', 'support']);
-  return <UsersFamiliesHostProvider readOnly={readOnly}>{props.children}</UsersFamiliesHostProvider>;
+  const operator = useOperator();
+  const canChange = hasAnyRole(operator, ['platform-admin']);
+  const assistantCard = ({ familyId, name, reason, members }: OpenFamily) => (
+    <AssistantFamilyCard
+      canChange={canChange}
+      family={{
+        familyId,
+        familyName: name,
+        reason: { category: reason.kind, text: reason.text },
+        members: members.map((m) => ({ memberId: m.memberId, displayName: m.name, userId: m.userId, kind: m.dependent ? 'dependent' : 'adult' })),
+      }}
+    />
+  );
+  return (
+    <UsersFamiliesHostProvider readOnly={!hasAnyRole(operator, ['platform-admin', 'support'])} assistantCard={assistantCard}>
+      {props.children}
+    </UsersFamiliesHostProvider>
+  );
 }
 
 /** App routes: login/callback + protected layout with the routes composed from each module. */

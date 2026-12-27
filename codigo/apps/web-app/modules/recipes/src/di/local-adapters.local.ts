@@ -13,13 +13,14 @@ export interface LocalAdapters {
 
 const PERSONA_KEY = 'mfp.dev-fake.foods-persona';
 
-/** Same persona as the foods module (`?persona=dependente` or `?persona=vazio`, kept in sessionStorage). */
+/** Same persona as the foods module (`?persona=dependente` or `?persona=vazio`, kept in sessionStorage); `?persona=flexivel`
+ * is the family with flexible ingredients (RF-ALI-RECEITA-012). */
 function devPersona(): FakePersona {
   try {
     const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
     if (asked) sessionStorage.setItem(PERSONA_KEY, asked);
     const saved = sessionStorage.getItem(PERSONA_KEY);
-    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : 'adult';
+    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : saved === 'flexivel' ? 'flexible' : 'adult';
   } catch {
     return 'adult';
   }

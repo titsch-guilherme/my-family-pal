@@ -76,11 +76,14 @@ export const installOperatorSession = (app: ServiceApp, { operations, claims, op
       assertRole(session, operation.roles);
       assertNoneInUrl(request, operation);
     } catch (error) {
-      if (error instanceof DomainError && !(error instanceof RateLimitedError && !error.first)) {
+      // An operator without a session is limited too: each refusal writes in the trail.
+      const overLimit = await limited;
+      const refusal = overLimit instanceof RateLimitedError ? overLimit : error;
+      if (refusal instanceof DomainError && !(refusal instanceof RateLimitedError && !refusal.first)) {
         const known = error instanceof InactiveOperatorError ? { operator: error.operator, channel: error.channel } : {};
-        await auditor.record(request, operation, 'refused', { token, ...known }, error.code);
+        await auditor.record(request, operation, 'refused', { token, ...known }, refusal.code);
       }
-      throw error;
+      throw refusal;
     }
   });
 };
@@ -89,3 +92,6 @@ export const sessionOf = (request: FastifyRequest): Session => {
   if (!request.operatorSession) throw new UnauthorizedError();
   return request.operatorSession;
 };
+
+/** The token of the caller, already checked by the authorizer. */
+export const accessTokenOf = (request: FastifyRequest): string => (request.headers.authorization ?? '').replace(/^Bearer\s+/i, '');

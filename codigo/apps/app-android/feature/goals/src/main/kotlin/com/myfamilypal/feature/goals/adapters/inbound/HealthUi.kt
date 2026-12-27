@@ -50,6 +50,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.components.MfpAboveDock
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
@@ -409,6 +410,21 @@ internal fun HealthDock(
     onLeading: (() -> Unit)? = null,
     leadingEnabled: Boolean = true,
     inSheet: Boolean = false,
+) {
+    val dock: @Composable () -> Unit = { HealthDockRow(label, onClick, enabled, leadingIcon, leadingLabel, onLeading, leadingEnabled, inSheet) }
+    if (inSheet) dock() else MfpAboveDock(Modifier.fillMaxWidth(), dock)
+}
+
+@Composable
+private fun HealthDockRow(
+    label: String,
+    onClick: () -> Unit,
+    enabled: Boolean,
+    leadingIcon: ImageVector?,
+    leadingLabel: String?,
+    onLeading: (() -> Unit)?,
+    leadingEnabled: Boolean,
+    inSheet: Boolean,
 ) {
     val bg = MfpTheme.colors.bgApp
     val compact = mfpCompactWindow()

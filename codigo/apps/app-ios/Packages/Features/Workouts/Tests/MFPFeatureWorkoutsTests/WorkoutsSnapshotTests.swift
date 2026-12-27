@@ -32,6 +32,26 @@ import UIKit
         let audio = AVAudioSession.sharedInstance()
         #expect(audio.category == .playback)
         #expect(audio.categoryOptions.contains([.mixWithOthers, .duckOthers]))
+        MfpRestSoundPlayer.cancel()
+    }
+
+    /// Também no simulador, por causa da sessão de áudio (RN-SAU-EXECUCAO-013: a música só abaixa durante o som).
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos: a música volta ao volume dela quando o som acaba ou para")
+    func musicaVolta() async throws {
+        let raiz = (1...9).reduce(URL(filePath: #filePath)) { u, _ in u.deletingLastPathComponent() }
+        let sons = try #require(Bundle(url: raiz.appending(path: "05-design/design-system/sons")))
+        // Parado nos pulsos.
+        #expect(MfpRestSoundPlayer.play(fileName: "rest-countdown.wav", bundle: sons))
+        #expect(MfpRestSoundPlayer.holdsAudio)
+        MfpRestSoundPlayer.cancel()
+        #expect(!MfpRestSoundPlayer.holdsAudio)
+        // Até o fim: no sinal longo o descanso já acabou, e cancelar não o corta.
+        #expect(MfpRestSoundPlayer.play(fileName: "rest-countdown.wav", bundle: sons))
+        try await Task.sleep(for: .seconds(3.4))
+        MfpRestSoundPlayer.cancel()
+        #expect(MfpRestSoundPlayer.holdsAudio)
+        for _ in 0..<40 where MfpRestSoundPlayer.holdsAudio { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(!MfpRestSoundPlayer.holdsAudio)
     }
 
     // MARK: Montagem
@@ -196,6 +216,72 @@ import UIKit
         try await gravarPlano("treinos-plano-acoes-treino", await plano(w, tab: .day(2)) { $0.sheet = .workoutActions })
     }
 
+    @Test("[RF-SAU-TREINO-003] C05 treinos-plano-novo-treino")
+    func planoNovoTreino() async throws {
+        // The prototype suggests "Treino D", as if A, B and C were there.
+        try await gravarPlano("treinos-plano-novo-treino", await plano(await World()) { $0.openNewWorkout(); $0.newWorkout?.name = "Treino D" })
+    }
+
+    @Test("[RF-SAU-TREINO-003] C07 treinos-plano-novo-treino-semanal")
+    func planoNovoTreinoSemanal() async throws {
+        try await gravarPlano("treinos-plano-novo-treino-semanal", await plano(await World(), member: World.m) { $0.openNewWorkout() })
+    }
+
+    @Test("[RF-SAU-TREINO-003] C09 treinos-plano-novo-treino-sem-plano")
+    func planoNovoTreinoSemPlano() async throws {
+        try await gravarPlano("treinos-plano-novo-treino-sem-plano", await plano(await World(seed: .empty)) { $0.openNewWorkout() })
+    }
+
+    @Test("[RF-SAU-TREINO-017] C01 treinos-plano-tirar-do-plano")
+    func planoTirarDoPlano() async throws {
+        try await gravarPlano("treinos-plano-tirar-do-plano", await plano(await World(), tab: .day(2)) { $0.askRemoveFromPlan() })
+    }
+
+    @Test("[RF-SAU-TREINO-018][RF-SAU-TREINO-016] treinos-plano-acoes-plano")
+    func planoAcoesPlano() async throws {
+        try await gravarPlano("treinos-plano-acoes-plano", await plano(await World()) { $0.sheet = .planActions })
+    }
+
+    @Test("[RF-SAU-TREINO-018] C02 treinos-plano-sem-plano")
+    func planoSemPlano() async throws {
+        try await gravarPlano("treinos-plano-sem-plano", await plano(await World()) { await $0.archivePlan() })
+    }
+
+    /// "Planos de treino" of Guilherme, with what is open over it.
+    private func gravarPlanos(_ id: String, _ open: (PlansModel) -> Void = { _ in }) async throws {
+        let w = await World()
+        await w.gateway.seedSavedPlans()
+        let m = PlansModel(training: await plano(w))
+        await m.refresh()
+        open(m)
+        try await Captura.gravar(id) { PlansView(model: m, onBack: {}) }
+    }
+
+    private func guardado(_ m: PlansModel, _ id: String) -> PlanSummary { m.state.value!.saved.first { $0.id == id }! }
+
+    @Test("[RF-SAU-TREINO-018] C01 treinos-plano-planos")
+    func planos() async throws { try await gravarPlanos("treinos-plano-planos") }
+
+    @Test("[RF-SAU-TREINO-018] C02 treinos-plano-arquivar-plano")
+    func planosArquivar() async throws {
+        try await gravarPlanos("treinos-plano-arquivar-plano") { $0.sheet = .archive($0.state.value!.active!) }
+    }
+
+    @Test("[RF-SAU-TREINO-018] C03 treinos-plano-escolher-plano")
+    func planosEscolher() async throws {
+        try await gravarPlanos("treinos-plano-escolher-plano") { $0.sheet = .choose(guardado($0, FakeWorkoutsGateway.strengthPlan)) }
+    }
+
+    @Test("[RF-SAU-TREINO-018] C04 treinos-plano-escolher-plano-outro")
+    func planosEscolherOutro() async throws {
+        try await gravarPlanos("treinos-plano-escolher-plano-outro") { $0.sheet = .choose(guardado($0, FakeWorkoutsGateway.wholeBodyPlan)) }
+    }
+
+    @Test("[RF-SAU-TREINO-018] C05 treinos-plano-excluir-plano")
+    func planosExcluir() async throws {
+        try await gravarPlanos("treinos-plano-excluir-plano") { $0.sheet = .delete(guardado($0, FakeWorkoutsGateway.strengthPlan)) }
+    }
+
     private func gravarEdicao(_ id: String, _ m: TrainingModel) async throws {
         try await Captura.gravar(id) { TrainingView(model: m, sectionNav: secoes(), editing: "w-legs1") }
     }
@@ -248,8 +334,9 @@ import UIKit
         return (m, training)
     }
 
-    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil) async throws {
-        try await Captura.gravar(id) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
+    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil,
+                                  tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases) async throws {
+        try await Captura.gravar(id, tamanhos: tamanhos) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-TREINO-003] biblioteca-exercicios-lista")
@@ -288,6 +375,19 @@ import UIKit
         try await gravarBiblioteca("biblioteca-exercicios-filtro", m, t)
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C07 biblioteca-exercicios-filtros")
+    func bibliotecaFiltros() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2)) { m in
+            m.toggle("one-arm-dumbbell-row"); m.toggle("dumbbell-pullover")
+            await m.toggle(region: .back)
+            await m.toggle(equipment: .dumbbellPair)
+            m.filtersOpen = true
+        }
+        // Compact only, as on the web and Android: the list behind the sheet is empty in the prototype (DIV-2117).
+        try await gravarBiblioteca("biblioteca-exercicios-filtros", m, t, tamanhos: [.compact])
+    }
+
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")
     func bibliotecaTrocar() async throws {
         let w = await World()
@@ -307,9 +407,24 @@ import UIKit
     @Test("[RF-SAU-EXERCICIO-003] biblioteca-exercicios-criar")
     func bibliotecaCriar() async throws {
         let w = await World()
-        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Subida no caixote com mochila") { $0.creating = true }
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Subida no caixote com mochila") {
+            $0.creating = true
+            $0.draft = .init(name: "Subida no caixote com mochila", primary: [.glutes, .quadriceps], log: .weightReps)
+        }
         try await Captura.gravar("biblioteca-exercicios-criar") {
-            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, draftName: "Subida no caixote com mochila")
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
+        }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] biblioteca-exercicios-criar-tempo")
+    func bibliotecaCriarTempo() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Cadeirinha na parede") {
+            $0.creating = true
+            $0.draft = .init(name: "Cadeirinha na parede", primary: [.glutes, .quadriceps], log: .countdown)
+        }
+        try await Captura.gravar("biblioteca-exercicios-criar-tempo") {
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
         }
     }
 
@@ -368,6 +483,34 @@ import UIKit
         let f = try await sessaoPullover(w, logFirst: true)
         w.clock.advance(segundos - 2)
         return f
+    }
+
+    /// Último exercício com as séries feitas: "Concluir treino" no rodapé.
+    @Test("[RF-SAU-EXECUCAO-007] execucao-treino-ultimo")
+    func execucaoUltimo() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w, current: 6)
+        var s = try #require(f.session)
+        for i in s.exercises[6].sets.indices {
+            _ = SessionRules.logSet(&s, exercise: 6, set: i, value: LoggedSet(loadKg: 20, reps: 12), at: w.clock.now)
+        }
+        s.rest = nil
+        s.currentIndex = 6
+        // 20 kg × 12 na última vez: "1RM estimado da última vez: 28 kg", como no protótipo.
+        s.exercises[6].history = [ExerciseHistoryEntry(sessionId: "s-rope", date: w.clock.now.addingTimeInterval(-6 * 86_400), workoutName: "Puxar 1",
+                                                       sets: Array(repeating: LoggedSet(loadKg: 20, reps: 12), count: 3))]
+        s.exercises[6].historyRead = true
+        f.session = s
+        try await gravarSessao("execucao-treino-ultimo", w, f)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001] execucao-treino-nao-iniciado")
+    func execucaoNaoIniciado() async throws {
+        let w = await World()
+        let t = await plano(w)
+        t.tab = .day(try #require(t.data?.days.first { $0.workout?.id == "w-pull1" }).position)
+        await t.openExercise(try #require(t.selectedDay?.workout?.items[3]))
+        try await gravarSessao("execucao-treino-nao-iniciado", w, t.flow)
     }
 
     @Test("[RF-SAU-EXECUCAO-011] execucao-treino-pausado")
@@ -558,6 +701,9 @@ import UIKit
                     if e == 0 { v = LoggedSet(reps: [6, 5, 7][i]) }
                     if e == 1 { v = LoggedSet(loadKg: 50, reps: [10, 10, 9][i]) }
                     if e == 2 { v = LoggedSet(loadKg: 22, reps: 10) }  // r12: 22 kg × 10 nas três, 1RM 29 kg
+                    // Como na web: as cargas que somam os 6.748 kg do protótipo, atrás de "Ver os outros 3 exercícios".
+                    if e == 4 { v = LoggedSet(loadKg: [56, 56, 60][i], reps: [12, 12, 10][i]) }
+                    if e == 5 { v = LoggedSet(loadKg: [25, 26, 26][i], reps: [12, 10, 10][i]) }
                     if e == 3 { v = LoggedSet(loadKg: 14, reps: [14, 12, 12][i]) }
                     _ = SessionRules.logSet(&s, exercise: e, set: i, value: v, at: w.clock.now)
                 }
@@ -582,6 +728,22 @@ import UIKit
     func resumoResumo() async throws {
         let w = await World()
         try await gravarResumo("resumo-treino-resumo", try await resumo(w))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] resumo-treino-por-fazer")
+    func resumoPorFazer() async throws {
+        let w = await World()
+        try await gravarResumo("resumo-treino-por-fazer", try await resumo(w, done: 6))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] resumo-treino-corrigir")
+    func resumoCorrigir() async throws {
+        let w = await World()
+        let m = try await resumo(w)
+        // Série 1 do pullover com 16 já digitado, como o protótipo.
+        m.editSet(try #require(m.flow.session?.exercises[3].id), 0)
+        m.edit?.load = "16"
+        try await gravarResumo("resumo-treino-corrigir", m)
     }
 
     @Test("[RF-SAU-EXECUCAO-007] resumo-treino-incompleto")
@@ -642,6 +804,37 @@ import UIKit
         // O estado mostra o momento depois de marcar "Salvar como treino novo" (padrão desmarcado).
         m.updateWorkout = true
         try await gravarResumo("resumo-treino-livre", m)
+    }
+
+    /// Not a capture: the clock is read again every second on the real screen, which the model tests do not see (DIV-527).
+    @Test("[RF-SAU-EXECUCAO-004] C09 Pausar o descanso, o relógio do treino segue na tela")
+    func clockKeepsMovingOnScreen() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        _ = SessionRules.logSet(&s, exercise: 0, set: 0, value: nil, at: w.clock.now)
+        let f = flow(w)
+        f.session = s; f.stack = [.session]
+        let m = SessionModel(useCases: w.uc, flow: f)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = UIHostingController(rootView: SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {}))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        // The top bar only: the workout name and its clock.
+        func topBar() -> Data? {
+            UIGraphicsImageRenderer(size: CGSize(width: 390, height: 120)).image { window.layer.render(in: $0.cgContext) }.pngData()
+        }
+        try await Task.sleep(for: .seconds(1.5))
+        m.toggleRest()
+        #expect(m.session?.rest?.isPaused == true)
+        try await Task.sleep(for: .seconds(1.5))
+        var last = topBar()
+        for second in 1...4 {
+            w.clock.advance(1)
+            try await Task.sleep(for: .seconds(1.5))
+            let now = topBar()
+            #expect(now != last, "o relógio parou na tela na leitura \(second)")
+            last = now
+        }
     }
 
     @Test("[RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] resumo-treino-sem-recorde")

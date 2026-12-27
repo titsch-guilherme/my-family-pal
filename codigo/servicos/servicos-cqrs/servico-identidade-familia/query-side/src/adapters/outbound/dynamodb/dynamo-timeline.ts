@@ -1,4 +1,4 @@
-import { BatchWriteCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, PutCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import { TIMELINE_MONTHS, type TimelineEntry, type TimelineOwner } from '../../../domain/timeline.ts';
 import type { TimelineStore } from '../../../ports/timeline.ts';
 import type { DocumentClientLike } from './document-client.ts';
@@ -9,14 +9,25 @@ const BATCH = 25;
 const ATTEMPTS = 5;
 const RETENTION_SECONDS = TIMELINE_MONTHS * 31 * 24 * 60 * 60;
 
+/** Key of the mark of a deleted owner. The keys of the entries start with the year, so they all come before `AFTER_ENTRIES`. */
+const DELETED = 'DELETED';
+const AFTER_ENTRIES = ':';
+/** More than the 14 days a message can wait in the queue and in its DLQ. */
+const MARK_SECONDS = 30 * 24 * 60 * 60;
+
 const partitionOf = (owner: TimelineOwner): string => ('familyId' in owner ? `FAMILY#${owner.familyId}` : `USER#${owner.userId}`);
+
+const isRefusedByMark = (error: unknown): boolean =>
+  error instanceof Error &&
+  error.name === 'TransactionCanceledException' &&
+  ((error as { CancellationReasons?: ReadonlyArray<{ Code?: string }> }).CancellationReasons ?? []).some(({ Code }) => Code === 'ConditionalCheckFailed');
 
 interface Page {
   readonly Items?: ReadonlyArray<TimelineEntry & { readonly PK: string; readonly SK: string; readonly expiresAt: number }>;
   readonly LastEvaluatedKey?: Record<string, unknown>;
 }
 
-/** Table `mfp-<env>-identidade-familia-timeline`: `PK=FAMILY#<id>` or `USER#<id>`, `SK=<at>#<id>`. */
+/** Table `mfp-<env>-identidade-familia-timeline`: `PK=FAMILY#<id>` or `USER#<id>`, `SK=<at>#<id>`, or `SK=DELETED` for 30 days. */
 export class DynamoTimeline implements TimelineStore {
   readonly #client: DocumentClientLike;
   readonly #table: string;
@@ -26,20 +37,42 @@ export class DynamoTimeline implements TimelineStore {
     this.#table = tableName;
   }
 
+  /**
+   * The entry may come after the deletion: the queue does not keep the order, and a sign-in can still happen while the
+   * login is being removed. One transaction looks for the mark and writes, so an entry is either refused by the mark or
+   * was there before it, and `delete` finds it.
+   */
   async put(owner: TimelineOwner, entry: TimelineEntry): Promise<void> {
+    const PK = partitionOf(owner);
     const expiresAt = Math.floor(Date.parse(entry.at) / 1000) + RETENTION_SECONDS;
-    await this.#client.send(new PutCommand({ TableName: this.#table, Item: { PK: partitionOf(owner), SK: `${entry.at}#${entry.id}`, ...entry, expiresAt } }));
+    try {
+      await this.#client.send(
+        new TransactWriteCommand({
+          TransactItems: [
+            { ConditionCheck: { TableName: this.#table, Key: { PK, SK: DELETED }, ConditionExpression: 'attribute_not_exists(PK)' } },
+            { Put: { TableName: this.#table, Item: { PK, SK: `${entry.at}#${entry.id}`, ...entry, expiresAt } } },
+          ],
+        }),
+      );
+    } catch (error) {
+      if (!isRefusedByMark(error)) throw error;
+    }
   }
 
-  async *read(owner: TimelineOwner, before?: string): AsyncGenerator<TimelineEntry> {
+  read(owner: TimelineOwner, before?: string): AsyncGenerator<TimelineEntry> {
+    return this.#read(owner, before ?? AFTER_ENTRIES, false);
+  }
+
+  async *#read(owner: TimelineOwner, before: string, consistent: boolean): AsyncGenerator<TimelineEntry> {
     let start: Record<string, unknown> | undefined;
     do {
       const page = (await this.#client.send(
         new QueryCommand({
           TableName: this.#table,
-          KeyConditionExpression: before ? 'PK = :pk AND SK < :before' : 'PK = :pk',
-          ExpressionAttributeValues: { ':pk': partitionOf(owner), ...(before ? { ':before': before } : {}) },
+          KeyConditionExpression: 'PK = :pk AND SK < :before',
+          ExpressionAttributeValues: { ':pk': partitionOf(owner), ':before': before },
           ScanIndexForward: false,
+          ConsistentRead: consistent,
           Limit: PAGE,
           ...(start ? { ExclusiveStartKey: start } : {}),
         }),
@@ -51,8 +84,10 @@ export class DynamoTimeline implements TimelineStore {
 
   async delete(owner: TimelineOwner): Promise<void> {
     const PK = partitionOf(owner);
+    // Before reading what there is to delete: see `put`.
+    await this.#client.send(new PutCommand({ TableName: this.#table, Item: { PK, SK: DELETED, expiresAt: Math.floor(Date.now() / 1000) + MARK_SECONDS } }));
     const keys: { PK: string; SK: string }[] = [];
-    for await (const { at, id } of this.read(owner)) keys.push({ PK, SK: `${at}#${id}` });
+    for await (const { at, id } of this.#read(owner, AFTER_ENTRIES, true)) keys.push({ PK, SK: `${at}#${id}` });
     for (let i = 0; i < keys.length; i += BATCH) {
       let pending: unknown[] = keys.slice(i, i + BATCH).map((Key) => ({ DeleteRequest: { Key } }));
       for (let attempt = 1; pending.length > 0; attempt += 1) {

@@ -164,16 +164,19 @@ const kindOf = (changes: ReadonlyArray<FieldChange>, after: BaseItem): BaseChang
 /**
  * RF-BKO-CATBASE-005: a correction. A new nutritional value drops the seal, unless the operator checked the label, which
  * gives it (RN-BKO-CATBASE-004, -007). `undefined` when nothing changes. `keepsNutrients`: the nutrients that `changes`
- * does not name stay, instead of leaving the item.
+ * does not name stay, instead of leaving the item. `previous`: the item before its last change, whose name comes back
+ * with its translation, however long it is.
  */
-export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecked: boolean, nextId: () => string, keepsNutrients = false): ItemRevision | undefined {
+export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecked: boolean, nextId: () => string, keepsNutrients = false, previous?: BaseItem): ItemRevision | undefined {
+  const renamed = changes.name !== undefined && changes.name !== item.name;
+  const comesBack = renamed && changes.name === previous?.name;
   const measures = changes.measures ? checkMeasures(changes.measures, nextId, BASE_MEASURE_NAME_MAX) : item.measures;
   const keepsDefault = measures.some((m) => m.measureId === item.defaultMeasureId);
   const edited: { -readonly [Field in keyof BaseItem]: BaseItem[Field] } = {
     ...item,
     ...valuesPer100(item, changes, keepsNutrients),
     // The names of the load go past the limit of a new one: sent back as it is, the name is not a change (DEC-1431).
-    name: changes.name === undefined || changes.name === item.name ? item.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
+    name: !renamed ? item.name : comesBack ? previous.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: changes.brand == null ? (changes.brand === null ? null : item.brand) : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: changes.barcode === undefined ? item.barcode : checkBarcode(changes.barcode),
     state: changes.state ?? item.state,
@@ -187,6 +190,8 @@ export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecke
   if (edited.name !== item.name) {
     delete edited.names;
     delete edited.translation;
+    if (comesBack && previous.names) edited.names = previous.names;
+    if (comesBack && previous.translation) edited.translation = previous.translation;
   }
   const losesSeal = differences(item, edited).some(isNutritional);
   return revisionTo(item, { ...edited, verified: labelChecked || (item.verified && !losesSeal) });

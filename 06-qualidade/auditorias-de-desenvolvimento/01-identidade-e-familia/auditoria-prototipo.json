@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "440b83eaed",
-  "gerado_em": "2026-12-25T00:52:06",
+  "sha": "c1bf943f3",
+  "gerado_em": "2026-12-25T06:35:03",
   "tamanhos": [
     "compact",
     "medium",
@@ -473,7 +473,7 @@
     "SobreApp": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
       "etapa": "3-aprovado",
-      "hash": "191845bd061605be",
+      "hash": "7309cbfb41878db8",
       "estados": [
         "inicio",
         "faq",
@@ -487,7 +487,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 69,
+        "catalogo": 71,
         "dado": 4,
         "fora": 0
       },
@@ -552,7 +552,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 770,
+      "catalogo": 772,
       "dado": 39,
       "fora": 0
     }

@@ -96,7 +96,8 @@
       "descricao": "Filtros abertos: grupos musculares e equipamentos",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises?state=filtros",
@@ -844,7 +845,8 @@
       ],
       "descricao": "Registrar como feito, sem a execução",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "workouts?state=registrarFeito",
@@ -866,7 +868,8 @@
       ],
       "descricao": "Treino registrado, com o próximo dia no aviso",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "workouts?state=registrado",
@@ -888,7 +891,8 @@
       ],
       "descricao": "Tirar do plano: o treino vira livre",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=tirarDoPlano",
@@ -909,7 +913,8 @@
       "criterios": [],
       "descricao": "Ações do plano de treino: planos, copiar, arquivar",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=acoesPlano",
@@ -931,7 +936,8 @@
       ],
       "descricao": "Planos de treino: ativo, guardados da família e treinos livres",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/plans?state=planos",
@@ -954,7 +960,8 @@
       ],
       "descricao": "Arquivar o plano de treino",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/plans?state=arquivarPlano",
@@ -976,7 +983,8 @@
       ],
       "descricao": "Sem plano de treino ativo, com os treinos livres",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=semPlano",
@@ -998,7 +1006,8 @@
       ],
       "descricao": "Escolher um plano guardado próprio",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/plans?state=escolherPlano",
@@ -1020,7 +1029,8 @@
       ],
       "descricao": "Escolher o plano guardado da Marina: vira uma cópia",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/plans?state=escolherPlanoOutro",
@@ -1042,7 +1052,8 @@
       ],
       "descricao": "Excluir um plano guardado",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/plans?state=excluirPlano",
@@ -1064,7 +1075,8 @@
       ],
       "descricao": "Novo treino: nome antes dos exercícios, entra no fim do ciclo",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=novoTreino",
@@ -1086,7 +1098,8 @@
       ],
       "descricao": "Novo treino no plano semanal: escolher o dia",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=novoTreinoSemanal&member=m-marina",
@@ -1108,7 +1121,8 @@
       ],
       "descricao": "Novo treino sem plano de treino ativo: fica livre",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=novoTreinoSemPlano",
@@ -1894,7 +1908,11 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série"
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "resumo-treino-resumo",
@@ -2651,7 +2669,9 @@
       ],
       "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=treinoEmAndamento",
@@ -2674,7 +2694,9 @@
       ],
       "descricao": "Cartão Continuar com o descanso correndo",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=treinoDescanso",

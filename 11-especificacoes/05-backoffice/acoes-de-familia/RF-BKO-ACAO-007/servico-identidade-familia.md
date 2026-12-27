@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-ACAO-007-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (nuvem)
 rf: RF-BKO-ACAO-007
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
 base: a91c3875c396e5ad
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-ACAO-007 · servico-identidade-familia — Exportar os dados de um usuário a pedido do titular
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → implementada | Claude (nuvem) |

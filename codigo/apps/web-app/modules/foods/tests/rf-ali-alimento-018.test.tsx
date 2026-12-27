@@ -40,14 +40,14 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     expect(screen.getAllByText(/ · \d+ kcal$/).map((el) => el.textContent)).toEqual(['150 mL · 3 kcal', '50 mL · 31 kcal', '10 g · 39 kcal']);
     fireEvent.click(save());
     await waitFor(() => expect(family(h.state, 'Café com leite')).toBeTruthy());
-    expect(h.calls.createCompositeFood).toHaveBeenCalledWith(expect.any(String), { name: 'Café com leite', servingName: '1 xícara', ingredients: INGREDIENTS });
+    expect(h.calls.createCompositeFood).toHaveBeenCalledWith(expect.any(String), { name: 'Café com leite', servingName: '1 xícara', servings: 1, ingredients: INGREDIENTS });
     // "1 xícara" is the default measure of the food on the list.
     expect(await screen.findByText(/1 xícara.*210 g.*73 kcal/)).toBeTruthy();
   });
 
   it('[RF-ALI-ALIMENTO-018] C02 Aparece na busca do diário', async () => {
     const h = await renderFoods('/foods');
-    await h.gateway.createCompositeFood('f', { name: 'Café com leite', servingName: '1 xícara', ingredients: INGREDIENTS });
+    await h.gateway.createCompositeFood('f', { name: 'Café com leite', servingName: '1 xícara', servings: 1, ingredients: INGREDIENTS });
     cleanup();
     await renderFoods('/diary/add', { state: h.state });
     fireEvent.change(await screen.findByLabelText('Buscar alimento ou receita'), { target: { value: 'café' } });
@@ -118,7 +118,7 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
 
   it('[RN-ALI-ALIMENTO-020] editar o composto pelos ingredientes; os alérgenos vêm deles', async () => {
     const h = await renderFoods('/foods/new');
-    await h.gateway.createCompositeFood('f', { name: 'Café com leite', servingName: '1 xícara', ingredients: INGREDIENTS });
+    await h.gateway.createCompositeFood('f', { name: 'Café com leite', servingName: '1 xícara', servings: 1, ingredients: INGREDIENTS });
     const { foodId } = family(h.state, 'Café com leite')!;
     cleanup();
     const again = await renderFoods(`/foods/${foodId}`, { state: h.state });
@@ -133,7 +133,7 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     await click('Tirar Açúcar');
     fireEvent.click(save());
     await heading('Café com leite');
-    expect(again.calls.updateCompositeFood).toHaveBeenCalledWith(expect.any(String), foodId, { name: 'Café com leite', servingName: '1 xícara', ingredients: INGREDIENTS.slice(0, 2) });
+    expect(again.calls.updateCompositeFood).toHaveBeenCalledWith(expect.any(String), foodId, { name: 'Café com leite', servingName: '1 xícara', servings: 1, ingredients: INGREDIENTS.slice(0, 2) });
     expect(await screen.findByText('1 xícara · 200 g')).toBeTruthy();
   });
 });

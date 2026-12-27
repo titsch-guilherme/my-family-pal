@@ -25,6 +25,8 @@ import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.recipes.adapters.inbound.AppRecipeRoute
+import com.myfamilypal.feature.recipes.adapters.inbound.AppRecipeViewModel
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipeDetailRoute
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipeDetailViewModel
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipeFormRoute
@@ -33,17 +35,18 @@ import com.myfamilypal.feature.recipes.adapters.inbound.RecipesChanges
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesListViewModel
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesRoute
 import com.myfamilypal.feature.recipes.application.RecipesUseCases
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
 import com.myfamilypal.feature.recipes.fake.FakeRecipesState
+import java.time.Duration
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.time.Duration
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /** Navigation of the tests: records the routes and the "back" presses. */
 class RecordingNavigator : MfpNavigator {
@@ -58,10 +61,10 @@ class RecordingNavigator : MfpNavigator {
 }
 
 /** The example family of the prototypes (Guilherme, Marina and Lia) over the in-memory gateway. */
-class RecipesWorld(persona: FakeRecipesPersona = FakeRecipesPersona.Adult) {
+class RecipesWorld(persona: FakeRecipesPersona = FakeRecipesPersona.Adult, service: (RecipesGateway) -> RecipesGateway = { it }) {
     val state = FakeRecipesState(persona)
     val gateway = FakeRecipesGateway(state)
-    val useCases = RecipesUseCases(gateway)
+    val useCases = RecipesUseCases(service(gateway))
     val changes = RecipesChanges()
     val createdFood = CreatedFood()
     val navigator = RecordingNavigator()
@@ -98,6 +101,8 @@ class RecipesScreens(
 
     fun list(meal: String? = null) = RecipesListViewModel(world.useCases, world.changes).also { vm -> show { RecipesRoute(vm, meal) } }
     fun detail(id: String = CURRY) = RecipeDetailViewModel(world.useCases, world.changes).also { vm -> show { RecipeDetailRoute(id, vm) } }
+    fun appRecipe(id: String = "receita-feijao-caseiro", useCases: RecipesUseCases = world.useCases) =
+        AppRecipeViewModel(useCases, world.changes).also { vm -> show { AppRecipeRoute(id, vm) } }
     fun form(id: String? = null) = RecipeFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { RecipeFormRoute(id, vm) } }
 
     fun type(label: String, text: String) {

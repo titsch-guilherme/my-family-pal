@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r22",
+  "gerado_em": "2026-12-24T12:22:15",
+  "exportado_em": "2026-12-24T12:35:58Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread da frente em 2026-12-24 12:35 UTC (\"Aprovado\").",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5831b60225201b14",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:backoffice/FichaFamilia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "00b9b8a57bfc62f4",
+      "tipo": "TELA",
+      "id": "backoffice/FichaFamilia",
+      "titulo": "4. Ficha da família"
+    }
+  }
+}

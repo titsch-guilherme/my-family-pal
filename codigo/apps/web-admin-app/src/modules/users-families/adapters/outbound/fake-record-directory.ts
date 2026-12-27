@@ -2,7 +2,7 @@
 import type { RecordDirectory } from '../../domain/records.ts';
 import { familyOf, userOf, type FamilyDto, type UserDto } from './http-record-directory.ts';
 
-const today = (hour: number, minute: number): string => {
+export const today = (hour: number, minute: number): string => {
   const at = new Date();
   at.setHours(hour, minute, 0, 0);
   return at.toISOString();
