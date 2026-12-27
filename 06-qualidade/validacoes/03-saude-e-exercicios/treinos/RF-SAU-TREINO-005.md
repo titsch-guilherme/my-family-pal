@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-SAU-TREINO-005 Excluir treino
@@ -54,8 +54,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Exclusão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino005Test.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Exclusão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-005.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Exclusão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino005Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Exclusão | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C01 Exclusão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreinoPlanStatesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Exclusão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Exclusão | and | unitário (JVM, modelo da tela + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao001ReopenTest.kt` | Local (JVM, Gradle) | E16 | passou |
+| C01 Exclusão | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/59-sessao-do-treino-excluido.yaml` | dev | E17 | passou |
 
 ## 2. Execuções
 
@@ -75,6 +78,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-25 | `dd9e379d85` | Local Linux (nuvem): Vitest (web-app: workouts 392, goals 119, ui-web 134), teclado e capturas no Chromium | passou | [PR 670](https://github.com/titsch-guilherme/my-family-pal/pull/670): web-app `workouts` 392/392, com quem sai da tela (da lista ou do editor) antes de a exclusão responder ficando onde está; 47 capturas do web com 97,8% ou mais |
 | E11 | 2026-12-25 | `41ff5dcc4` | CI ci-app-android (JVM, na `main`) | passou | [run 51693362647](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51693362647); protótipo e componentes da tela sem mudança desde então |
 | E12 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; protótipo e componentes da tela sem mudança desde então |
+| E13 | 2026-12-26 | `4ec01b8a08` | Local (swift test, macOS) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911): Workouts 497 testes, 0 falhas; os casos na tela em `RfSauTreinoEditScreenTests` |
+| E14 | 2026-12-27 | `d2f1852924` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#873, DIV-1615; `:feature:workouts`, `:feature:goals` e `:core:designsystem`, 1.171 testes, nenhum falhou; capturas das telas tocadas refeitas |
+| E15 | 2026-12-27 | `c3d8772ca3` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#873; jornada `03/59-sessao-do-treino-excluido` |
+| E16 | 2026-12-27 | `479bcecff5` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#873, com a correção da revisão (o dia aberto fecha quando o plano é arquivado ou trocado); `:feature:workouts`, `:feature:goals` e `:core:designsystem`, 1.173 testes, nenhum falhou; capturas das telas tocadas refeitas |
+| E17 | 2026-12-27 | `407dbf7a32` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#873, com a correção da revisão; jornada `03/59-sessao-do-treino-excluido` |
 
 ## 3. RNF verificados junto
 

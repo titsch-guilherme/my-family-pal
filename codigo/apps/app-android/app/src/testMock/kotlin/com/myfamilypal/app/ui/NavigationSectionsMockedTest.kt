@@ -167,6 +167,8 @@ class NavigationSectionsMockedTest {
     fun `(RF-APP-NAV-007) C04 Secoes na gaveta`() {
         signIn()
         val drawer = hasAnyAncestor(hasTestTag(MfpNavTags.DRAWER))
+        // The introduction closes before the account is read: the drawer is only there afterwards.
+        see(hasText("Saúde") and drawer)
         app.onAllNodes(hasText("Saúde") and drawer).onFirst().performClick()
         // The sections of the current destination are rows of the drawer, the current one selected.
         see(hasText("Treinos") and drawer and isSelected())

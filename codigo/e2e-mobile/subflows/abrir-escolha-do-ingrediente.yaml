@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "abrir Escolha o ingrediente"
+---
+- scrollUntilVisible:
+    element: "Adicionar ingrediente"
+    direction: DOWN
+- tapOn: "Adicionar ingrediente"
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000

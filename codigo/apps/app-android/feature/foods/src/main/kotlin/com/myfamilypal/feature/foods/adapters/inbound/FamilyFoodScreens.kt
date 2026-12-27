@@ -115,7 +115,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         val listLabel = stringResource(R.string.foods_measures)
         MfpList(Modifier.semantics { contentDescription = listLabel }) {
             food.measures.forEach { m ->
-                MfpListItem(title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)), meta = FoodsFormat.amount(res, m.baseAmount, food.liquid))
+                MfpListItem(title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(res, m)), meta = FoodsFormat.amount(res, m.baseAmount, food.liquid))
             }
         }
         Panel {
@@ -126,7 +126,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
                     PickerField(
                         label = stringResource(R.string.nutrition_measure),
                         value = kind,
-                        options = NutritionNames.measureKinds.map { it.id to FoodsFormat.lower(FoodsFormat.measureKindName(it.id)) },
+                        options = NutritionNames.measureKinds.map { it.id to FoodsFormat.measureKindName(res, it.id) },
                         onPick = { kind = it },
                     )
                 }

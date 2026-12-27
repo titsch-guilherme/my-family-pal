@@ -10,17 +10,19 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let locale: String
     private let encoder = JSONEncoder()
     private var context: Viewer?
+    /// The keys of the creations whose answer was lost, for when the person tries again (DIV-2155).
+    private var creations = CreationKeys()
     /// Goes up when a person leaves the account: an answer asked before that is not kept for the next one (DIV-1617).
     private var account = 0
     private var exerciseCache: [String: Exercise] = [:]
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
     static let libraryTTL: TimeInterval = 60
-    /// Family exercises created here that the service does not list yet: its read side answers a little after the command,
-    /// and that copy of the library would hide them for a minute (DIV-2303).
-    private var created: [String: (exercise: Exercise, at: Date)] = [:]
-    /// Past this the service is right: the exercise may have been deleted on another device.
-    static let createdTTL: TimeInterval = 300
+    /// The family exercises written here (nil: deleted) stay over the library for a while: the search is made from an index
+    /// that follows the commands a little later and has no version to wait for, so it could still answer the old name, or
+    /// the exercise that was deleted, or not list yet the one just created (DIV-2303).
+    private var written: [String: (exercise: Exercise?, at: Date)] = [:]
+    static let writtenTTL: TimeInterval = 120
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
@@ -52,8 +54,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         }
     }
 
-    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
+    /// A health query waits for what the health commands of this run wrote (ADR-0078, DEC-900).
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+        try await mapped { try await client.queryHealth(path, params) }
+    }
+
+    /// A query of the family waits for the version this run wrote of it.
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String) async throws -> T {
         try await mapped {
             try await client.written.read(aggregateId) { [client] minVersion in
                 try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
@@ -64,7 +71,25 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     @discardableResult
     private func command<B: Encodable>(_ path: String, _ body: B, idempotencyKey: String? = nil) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
+        let answer = try await mapped { try await client.commandHealth(path, body: data, idempotencyKey: idempotencyKey) }
+        creations.answered(path)
+        return answer
+    }
+
+    /// A command that creates something: sent again after a lost answer, it does not create twice.
+    /// `attempt` tells one wish from another when the body alone does not.
+    @discardableResult
+    private func creating<B: Encodable>(_ path: String, _ body: B, attempt: (any Encodable)? = nil) async throws -> Data {
+        let wish = attempt ?? body
+        let key = try creations.key(path, wish)
+        do {
+            let answer = try await command(path, body, idempotencyKey: key)
+            try creations.made(path, wish)
+            return answer
+        } catch {
+            try creations.lost(path, wish, key: key)
+            throw error
+        }
     }
 
     /// The commands and queries of a screen use the family its load read, without asking again.
@@ -164,7 +189,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
         if asked == account {
-            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:]; created = [:] }
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:]; written = [:] }
             context = v
         }
         return v
@@ -175,7 +200,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         context = nil
         exerciseCache = [:]
         libraryCache = [:]
-        created = [:]
+        creations = CreationKeys()
+        written = [:]
     }
 
     public func members() async throws -> [HealthMember] {
@@ -202,9 +228,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let asked = account
         var out = try await library(memberId: nil).map(exercise)
         guard asked == account else { return out }
-        let listed = Set(out.map(\.id))
-        created = created.filter { !listed.contains($0.key) && Date.now.timeIntervalSince($0.value.at) < Self.createdTTL }
-        out += created.values.sorted { $0.at < $1.at }.map(\.exercise)
+        written = written.filter { Date.now.timeIntervalSince($0.value.at) < Self.writtenTTL }
+        let read = Set(out.map(\.id))
+        out = out.compactMap { e in written[e.id].map(\.exercise) ?? e }
+        out += written.values.sorted { $0.at < $1.at }.compactMap(\.exercise).filter { !read.contains($0.id) }
         for e in out { exerciseCache[e.id] = e }
         return out
     }
@@ -255,25 +282,47 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let id = try Self.aggregateId(data)
         let new = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
-        if asked == account { exerciseCache[id] = new; created[id] = (new, .now) }
+        if asked == account { keep(new, id) }
         libraryCache = [:]
         return new
     }
 
+    private func keep(_ e: Exercise?, _ id: String) {
+        exerciseCache[id] = e
+        written[id] = (e, .now)
+    }
+
     public func updateCustomExercise(_ e: Exercise) async throws {
+        let asked = account
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
-            secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
-        created[e.id]?.exercise = e
+            secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue,
+            timerMode: Self.timerMode(e)))
+        if asked == account { keep(e, e.id) }
         libraryCache = [:]
     }
 
     public func deleteCustomExercise(id: String) async throws {
+        let asked = account
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
-        created[id] = nil
+        if asked == account { keep(nil, id) }
         libraryCache = [:]
+    }
+
+    /// Always asked to the service: the video is not in the catalog the app ships with, nor in the library list.
+    public func familySide(exerciseId: String) async throws -> ExerciseFamilySide {
+        let fid = try await familyId()
+        let d: ExerciseDTO = try await query(HealthWorkoutsContracts.getExercisePath, ["familyId": fid, "exerciseId": exerciseId, "locale": locale])
+        return ExerciseFamilySide(createdBy: d.createdBy,
+                                  video: d.video.map { ExerciseVideo(url: $0.url, addedBy: $0.addedBy, addedAt: Self.date($0.addedAt) ?? .now) })
+    }
+
+    public func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo? {
+        let me = try await viewer()
+        try await command(HealthWorkoutsContracts.setExerciseVideoPath, SetExerciseVideoRequest(familyId: me.familyId, exerciseId: exerciseId, url: url))
+        return url.map { ExerciseVideo(url: $0, addedBy: me.memberId, addedAt: .now) }
     }
 
     public func workoutsUsing(exerciseId: String) async throws -> Int {
@@ -383,13 +432,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     @discardableResult
-    public func savePlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: p.id, key: nil) }
+    public func savePlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: p.id) }
 
     /// The service gives the id: a `planId` it does not know is refused with `plan-not-found`.
     @discardableResult
-    public func createPlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: nil, key: p.id) }
+    public func createPlan(_ p: WorkoutPlan) async throws -> String { try await setPlan(p, planId: nil) }
 
-    private func setPlan(_ p: WorkoutPlan, planId: String?, key: String?) async throws -> String {
+    private func setPlan(_ p: WorkoutPlan, planId: String?) async throws -> String {
         let fid = try await familyId()
         let body: WorkoutPlanBodyDTO = switch p.model {
         case .cycle(let c): WorkoutPlanBodyDTO(name: p.name, model: "cycle", days: nil, cycle: c.map { PlanCycleSlotDTO(workoutId: $0.workoutId) })
@@ -397,17 +446,25 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                 days: Weekday.allCases.map { PlanDayDTO(weekday: $0.rawValue, workoutId: d[$0]?.workoutId, time: d[$0]?.time) },
                                                 cycle: nil)
         }
-        return try Self.aggregateId(try await command(HealthWorkoutsContracts.setWorkoutPlanPath,
-                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: planId, plan: body),
-                                                      idempotencyKey: key))
+        let request = SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: planId, plan: body)
+        return try Self.aggregateId(planId == nil ? await creating(HealthWorkoutsContracts.setWorkoutPlanPath, request)
+                                                  : await command(HealthWorkoutsContracts.setWorkoutPlanPath, request))
     }
 
     public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
         let fid = try await familyId()
-        try await command(HealthWorkoutsContracts.removeWorkoutFromPlanPath, p.isCycle
+        let request = p.isCycle
             ? RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, position: position)
-            : RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, weekday: Weekday.allCases[position].rawValue))
+            : RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, weekday: Weekday.allCases[position].rawValue)
+        // The service knows the day by its position, and the next day takes that position: asked again over the same plan, it is
+        // the same removal; over the plan already without the day, it is another one (DIV-2184).
+        let days = p.isCycle ? p.cycle.map(\.workoutId) : Weekday.allCases.map { day in
+            if case .weekly(let week) = p.model { week[day]?.workoutId } else { nil }
+        }
+        try await creating(HealthWorkoutsContracts.removeWorkoutFromPlanPath, request, attempt: Removal(planId: p.id, position: position, days: days))
     }
+
+    private struct Removal: Encodable { let planId: String, position: Int, days: [String?] }
 
     public func plans(memberId: String) async throws -> PlanShelf {
         let r: ListWorkoutPlansResponse = try await query(HealthWorkoutsContracts.listWorkoutPlansPath,
@@ -430,7 +487,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func choosePlan(id: String, memberId: String) async throws {
-        try await command(HealthWorkoutsContracts.chooseWorkoutPlanPath, ["familyId": try await familyId(), "memberId": memberId, "planId": id])
+        // Someone else's plan becomes a copy: asked again after a lost answer, it is not copied twice (DIV-2184).
+        try await creating(HealthWorkoutsContracts.chooseWorkoutPlanPath, ["familyId": try await familyId(), "memberId": memberId, "planId": id])
     }
 
     public func deletePlan(id: String) async throws {
@@ -440,15 +498,15 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     @discardableResult
     public func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy {
         let fid = try await familyId()
-        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
-                                                     CopyWorkoutRequest(familyId: fid, scope: "plan", sourceId: planId, targetMemberId: memberId)))
+        return try Self.copyResult(try await creating(HealthWorkoutsContracts.copyWorkoutPath,
+                                                      CopyWorkoutRequest(familyId: fid, scope: "plan", sourceId: planId, targetMemberId: memberId)))
     }
 
     @discardableResult
     public func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy {
         let fid = try await familyId()
-        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
-                                                     CopyWorkoutRequest(familyId: fid, scope: "workout", sourceId: workoutId, targetMemberId: memberId)))
+        return try Self.copyResult(try await creating(HealthWorkoutsContracts.copyWorkoutPath,
+                                                      CopyWorkoutRequest(familyId: fid, scope: "workout", sourceId: workoutId, targetMemberId: memberId)))
     }
 
     // MARK: Sessões
@@ -492,6 +550,15 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     public func discardSession(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.discardWorkoutSessionPath, ["familyId": fid, "sessionId": id])
+    }
+
+    public func logSession(_ log: QuickLog) async throws {
+        let fid = try await familyId()
+        // The service knows the session by its id and answers a repeated one with the saved session. The id is not the
+        // idempotency key: sent again with another duration after a lost answer, the key would be refused (409) for good.
+        try await command(HealthWorkoutsContracts.logWorkoutSessionPath,
+                          LogWorkoutSessionRequest(familyId: fid, memberId: log.memberId, sessionId: log.sessionId, workoutId: log.workoutId,
+                                                   performedAt: Self.iso(log.performedAt), durationMinutes: log.durationMinutes))
     }
 
     public func savedSession(id: String) async throws -> SavedSession {

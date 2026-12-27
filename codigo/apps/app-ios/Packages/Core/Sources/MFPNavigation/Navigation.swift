@@ -35,6 +35,9 @@ public enum Route: Hashable, Sendable {
     case diaryLogRecipe(recipeId: String)
     /// Alimentos → Cadastrar alimento ("Cadastrar alimento" while choosing an ingredient, RF-ALI-RECEITA-003 C05).
     case foodCreate
+    /// Alimentos → Ler código de barras ("Código de barras" while choosing an ingredient, RF-ALI-RECEITA-013): the food found
+    /// or registered goes back to the recipe.
+    case ingredientBarcode
     /// Receitas → Nova receita ("Nova receita" of the menu without recipes, RF-ALI-CARDAPIO-002 C03).
     case recipeCreate
     /// Receitas on a meal group (`breakfast`, `lunchAndDinner`, `snacks`), the web's `?meal=` ("Adicionar" of the menu
