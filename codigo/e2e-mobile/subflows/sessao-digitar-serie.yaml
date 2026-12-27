@@ -11,6 +11,11 @@ name: "digitar a carga e registrar a série atual"
     when:
       platform: iOS
     commands:
+      # O teclado da tela some e volta sozinho em pouco mais de um segundo: o gesto só o fecha com ele de volta.
+      - extendedWaitUntil:
+          visible: "Delete"
+          timeout: 3000
+          optional: true
       - runFlow: fechar-teclado-da-folha.yaml
 - runFlow:
     when:
@@ -24,5 +29,9 @@ name: "digitar a carga e registrar a série atual"
     when:
       platform: iOS
     commands:
+      - extendedWaitUntil:
+          visible: "Delete"
+          timeout: 3000
+          optional: true
       - runFlow: fechar-teclado-da-folha.yaml
 - tapOn: "Registrar série"
