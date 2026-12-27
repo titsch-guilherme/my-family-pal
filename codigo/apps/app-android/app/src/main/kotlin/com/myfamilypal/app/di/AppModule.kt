@@ -84,7 +84,7 @@ object AppModule {
             foods.signedOut()
             recipes.signedOut()
             menu.signedOut()
-            createdFood.taken()
+            createdFood.signedOut()
             com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
             // The notification of a workout in progress names the workout and the exercise (RN-IDF-AUTH-015): without a
             // session to follow, its worker takes it away and ends.
