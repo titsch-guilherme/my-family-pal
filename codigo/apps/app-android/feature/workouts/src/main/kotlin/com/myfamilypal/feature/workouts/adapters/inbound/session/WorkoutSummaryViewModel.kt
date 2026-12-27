@@ -185,7 +185,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
     fun showAll() = edit { it.copy(showAll = true) }
 
     fun closeDialog() = edit { it.copy(dialog = null) }
-    fun askDiscard() = edit { it.copy(dialog = SummaryDialog.Discard) }
+    fun askDiscard() = edit { if (it.busy || it.saved != null) it else it.copy(dialog = SummaryDialog.Discard) }
 
     // ------------------------------------------------------------------------------- correcting a set here
 
@@ -265,12 +265,13 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         }
     }
 
-    /** "Descartar" confirmed: nothing is kept and the plan does not move. */
+    /** "Descartar" confirmed: nothing is kept and the plan does not move. Not while it is being saved: the service keeps it anyway (DIV-2161). */
     fun discard() {
         val u = ui ?: return
+        if (u.busy || u.saved != null) return
+        edit { it.copy(busy = true, dialog = null) }
         viewModelScope.launch {
             sessions.discard(u.session.id)
-            closeDialog()
             _effects.send(SummaryEffect.Back)
         }
     }

@@ -129,18 +129,6 @@
       "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
     },
     {
-      "arquivo": "ios-avaliacao-corporal-protocolo-expanded-escuro-nativo.png",
-      "tela": "AvaliacaoCorporal",
-      "estado": "protocolo",
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "decisao": "DEC-2110",
-      "prototipo_hash": "08c6207630e4114e",
-      "aderencia": 0.947,
-      "regioes": [],
-      "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
-    },
-    {
       "arquivo": "ios-avaliacao-corporal-protocolo-large-nativo.png",
       "tela": "AvaliacaoCorporal",
       "estado": "protocolo",
@@ -238,6 +226,18 @@
       "aderencia": 0.9487,
       "regioes": [],
       "regra": "métrica da fonte DM Sans no iOS: a linha \"Costas, bíceps · peso corporal · 1RM não se aplica\" quebra uma palavra antes do protótipo, sem correção local"
+    },
+    {
+      "arquivo": "ios-avaliacao-corporal-protocolo-expanded-escuro-nativo.png",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "decisao": "DEC-2110",
+      "prototipo_hash": "08c6207630e4114e",
+      "aderencia": 0.947,
+      "regioes": [],
+      "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
     },
     {
       "arquivo": "ios-treinos-plano-novo-treino-semanal-medium-nativo.png",

@@ -903,6 +903,7 @@
         "android:menu",
         "ios:foods",
         "ios:menu",
+        "android:goals",
         "android:workouts",
         "ios:workouts",
         "web:tasks",
@@ -982,6 +983,7 @@
         "ios:foods",
         "ios:menu",
         "android:workouts",
+        "android:goals",
         "web:tasks",
         "web:calendar",
         "ios:workouts",
@@ -25173,6 +25175,7 @@
         "step"
       ],
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],
@@ -25187,6 +25190,7 @@
         "step"
       ],
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],
@@ -25196,6 +25200,7 @@
       "en-US": "Paused",
       "pt-BR": "Pausado",
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],
@@ -25208,6 +25213,7 @@
         "seconds:number"
       ],
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],
@@ -25217,6 +25223,7 @@
       "en-US": "1 minute",
       "pt-BR": "1 minuto",
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],
@@ -25229,6 +25236,7 @@
         "minutes:number"
       ],
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],

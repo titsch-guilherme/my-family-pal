@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.key
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.offset
@@ -155,6 +156,8 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
     // Another member's workouts (a dependent or another adult): "Saúde · Theo".
     val other = o?.member?.takeIf { it.id != o.viewer.memberId }
     val weekly = o?.plan?.model == PlanModel.Weekly
+    // On a phone the day covers the overview, so back returns to it before leaving Treinos (RF-APP-NAV-009 C04, DIV-2177).
+    BackHandler(enabled = ui?.dayTab == true && !wide) { viewModel.showDay(false) }
     HealthFrame(
         title = stringResource(R.string.nav_workouts_section),
         overline = if (other != null) stringResource(R.string.health_overline_member, other.name) else stringResource(R.string.workouts_title),
@@ -179,7 +182,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         SectionNav()
         when (val s = state) {
             Load.Loading -> MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
-            is Load.Failed -> MfpEmptyState(stringResource(R.string.workouts_error), tone = MfpTone.Danger)
+            is Load.Failed -> LoadFailed(viewModel::retry)
             is Load.Ready -> PlanBody(s.value, viewModel, wide)
         }
     }
@@ -418,7 +421,8 @@ private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel)
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MfpButton(stringResource(R.string.workouts_add_workout), { vm.openNewWorkout(word) }, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add)
-        MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
+        // In a week, a day without a workout already is the rest; a full cycle takes no more days (DIV-2176).
+        if (o.plan.model == PlanModel.Cycle && count < Plans.CYCLE_MAX) MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
     }
 }
 
@@ -831,6 +835,10 @@ private fun ActionsSheet(e: WorkoutExercise, ui: PlanUi, vm: WorkoutsPlanViewMod
     }
 }
 
+/** The general error over the button of a sheet that stays open: the snackbar of the screen is behind it (DIV-2173). */
+@Composable
+private fun NotSavedInSheet() = Text(stringResource(R.string.common_network), style = bodySm(), color = MfpTheme.colors.dangerFg, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+
 @Composable
 private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val c = MfpTheme.colors
@@ -844,7 +852,10 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         actionsGap = 12.dp,
         unsaved = vm.setsChanged(o, e),
         busy = o.saving,
-        actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving) },
+        actions = {
+            if (o.failed) NotSavedInSheet()
+            MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving)
+        },
     ) {
         Column {
             MfpSetTableHead(
@@ -960,7 +971,11 @@ private fun WeeklySheet(o: PlanOverlay.Weekly, ui: PlanUi, vm: WorkoutsPlanViewM
     PlanSheet(
         vm::close,
         stringResource(R.string.workouts_plan_by_weekday),
-        actions = { MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth()) },
+        busy = o.saving,
+        actions = {
+            if (o.failed) NotSavedInSheet()
+            MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth(), busy = o.saving)
+        },
     ) {
         java.time.DayOfWeek.entries.forEach { d ->
             val day = weekdayLong(d)
