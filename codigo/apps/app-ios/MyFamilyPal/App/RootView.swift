@@ -208,17 +208,24 @@ struct RootView: View {
                             sectionNav: AnyView(nutritionSections),
                             onLog: router.allows(.diary) ? { router.go(to: .diaryLogRecipe(recipeId: $0)) } : nil,
                             onCreateFood: router.allows(.foods) ? { router.go(to: .foodCreate) } : nil,
+                            onReadBarcode: router.allows(.foods) ? { router.go(to: .ingredientBarcode) } : nil,
                             initial: router.nutritionEntry == .recipeCreate ? [.create] : [],
                             meal: { if case .recipesOfGroup(let meal) = router.nutritionEntry { meal } else { nil } }(),
                             onDepthChange: { router.foodsDeep = $0 })
                     case .menu:
                         dependencies.menu.makeRootView(connectivity: dependencies.connectivity, sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
                     default:
+                        let asked: FoodsScreen? = switch router.nutritionEntry {
+                        case .foodCreate: .create(barcode: nil)
+                        case .ingredientBarcode: .barcode
+                        default: nil
+                        }
                         dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
-                                                        initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
+                                                        initial: asked.map { [$0] } ?? [],
                                                         onDepthChange: { router.foodsDeep = $0 },
-                                                        onCreateDone: router.nutritionEntry == .foodCreate ? { foodId in
-                                                            // Back to the recipe being written, with the food registered (RF-ALI-RECEITA-003 C05).
+                                                        onCreateDone: asked != nil ? { foodId in
+                                                            // Back to the recipe being written, with the food registered (RF-ALI-RECEITA-003 C05)
+                                                            // or found by its barcode (RF-ALI-RECEITA-013).
                                                             if let foodId { dependencies.recipes.useCreatedFood(foodId) }
                                                             router.go(to: .recipes)
                                                         } : nil)

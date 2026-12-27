@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-022-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-ALIMENTO-022
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
 base: 8848e1b7292a74f9
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # RF-ALI-ALIMENTO-022 · app-ios — Escolher o ingrediente do alimento composto pelo código de barras
@@ -255,3 +255,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-26 | criada | gerada a partir do RF aprovado |
+| 2026-12-27 | status a fazer → implementada |  |

@@ -6280,6 +6280,7 @@
         "android:foods",
         "android:recipes",
         "ios:foods",
+        "ios:recipes",
         "web:foods",
         "web:recipes"
       ]
