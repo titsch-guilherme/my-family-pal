@@ -20,7 +20,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     static let libraryTTL: TimeInterval = 60
     /// The family exercises written here (nil: deleted) stay over the library for a while: the search is made from an index
     /// that follows the commands a little later and has no version to wait for, so it could still answer the old name, or
-    /// the exercise that was deleted.
+    /// the exercise that was deleted, or not list yet the one just created (DIV-2303).
     private var written: [String: (exercise: Exercise?, at: Date)] = [:]
     static let writtenTTL: TimeInterval = 120
 
@@ -189,7 +189,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
         if asked == account {
-            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:] }
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:]; written = [:] }
             context = v
         }
         return v
@@ -231,7 +231,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         written = written.filter { Date.now.timeIntervalSince($0.value.at) < Self.writtenTTL }
         let read = Set(out.map(\.id))
         out = out.compactMap { e in written[e.id].map(\.exercise) ?? e }
-        out += written.values.compactMap(\.exercise).filter { !read.contains($0.id) }
+        out += written.values.sorted { $0.at < $1.at }.compactMap(\.exercise).filter { !read.contains($0.id) }
         for e in out { exerciseCache[e.id] = e }
         return out
     }
@@ -280,12 +280,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
             equipment: e.equipment.rawValue, logType: e.logType.rawValue, timerMode: Self.timerMode(e), duplicatedFrom: nil), idempotencyKey: e.id)
         let id = try Self.aggregateId(data)
-        var created = e
-        created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
+        let new = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
-        if asked == account { keep(created, id) }
+        if asked == account { keep(new, id) }
         libraryCache = [:]
-        return created
+        return new
     }
 
     private func keep(_ e: Exercise?, _ id: String) {
@@ -560,5 +559,64 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         try await command(HealthWorkoutsContracts.logWorkoutSessionPath,
                           LogWorkoutSessionRequest(familyId: fid, memberId: log.memberId, sessionId: log.sessionId, workoutId: log.workoutId,
                                                    performedAt: Self.iso(log.performedAt), durationMinutes: log.durationMinutes))
+    }
+
+    public func savedSession(id: String) async throws -> SavedSession {
+        let fid = try await familyId()
+        let d: WorkoutSessionSummaryResponse = try await query(HealthWorkoutsContracts.getWorkoutSessionSummaryPath, ["familyId": fid, "sessionId": id], of: id)
+        // Os nomes e o tipo de registro vêm da biblioteca; sem ela, ou com o exercício excluído, ficam os da sessão.
+        let library = (try? await exercises()) ?? []
+        return try Self.savedSession(d, library: library)
+    }
+
+    static func savedSession(_ d: WorkoutSessionSummaryResponse, library: [Exercise]) throws -> SavedSession {
+        guard let performed = date(d.performedAt) else { throw WorkoutsError(.network, "GetWorkoutSessionSummary sem performedAt") }
+        let g = d.exercises.map { group($0.supersetGroup) }
+        let exercises = d.exercises.enumerated().map { i, wire -> SessionExercise in
+            let e = library.first { $0.id == wire.exerciseId } ?? unknown(wire)
+            let ordered = wire.sets.sorted { $0.setIndex < $1.setIndex }
+            let values = ordered.map { LoggedSet(loadKg: $0.loadKg, reps: $0.reps, durationSeconds: $0.durationSeconds) }
+            let done = ordered.map { $0.completedAt != nil }
+            let records = SavedRecords.sets(zip(values, done).map { $1 ? $0 : nil }, kinds: d.records.filter { $0.exerciseId == wire.exerciseId }.map(\.kind))
+            let sets = values.indices.map { k in
+                SessionSet(target: SetTarget(reps: values[k].reps, durationSeconds: values[k].durationSeconds, loadKg: values[k].loadKg), value: values[k],
+                           done: done[k], record: records.contains(k), completedAt: date(ordered[k].completedAt))
+            }
+            let from = d.workoutChanges?.swaps.first { $0.to == wire.exerciseName || e.names.pt == $0.to || e.names.en == $0.to }?.from
+            return SessionExercise(id: "\(d.sessionId)-\(i)", exercise: e, sets: sets, restSeconds: wire.restSeconds ?? 90, supersetId: g[i],
+                                   skipped: wire.skipped ?? false, swappedFrom: from.map { named($0, in: library, like: e) }, note: wire.note ?? "")
+        }
+        let summary = SessionSummary(durationMinutes: d.durationMinutes, volumeKg: d.volumeKg, sets: d.setCount, primary: Set(d.musclesPrimary.compactMap(muscle)),
+                                     secondary: Set(d.musclesSecondary.compactMap(muscle)), exercises: exercises)
+        let changes = d.workoutChanges.map { c in
+            SavedChanges(swaps: c.swaps.map { .init(from: $0.from, to: $0.to) }, rests: c.rests.map { .init(exercise: $0.exerciseName, seconds: $0.restSeconds) },
+                         supersets: c.supersets, other: c.other, loadsDiffer: c.loadsDiffer)
+        }
+        return SavedSession(id: d.sessionId, memberId: d.memberId, workoutName: d.workoutName, performedAt: performed, summary: summary, changes: changes,
+                            canSaveAsWorkout: d.canSaveAsWorkout ?? false)
+    }
+
+    /// Exercício que a biblioteca não tem mais: o nome da época, e o tipo de registro pelo que as séries trazem.
+    private static func unknown(_ d: FinishSessionExerciseDTO) -> Exercise {
+        let timed = d.sets.contains { $0.durationSeconds != nil }, loaded = d.sets.contains { $0.loadKg != nil }
+        return Exercise(id: d.exerciseId, names: .init(d.exerciseName ?? d.exerciseId), primary: [], equipment: .other,
+                        logType: timed ? .duration : loaded ? .weightReps : .reps, origin: .family)
+    }
+
+    /// O exercício que saiu do treino vem só pelo nome.
+    private static func named(_ name: String, in library: [Exercise], like e: Exercise) -> Exercise {
+        library.first { $0.names.pt == name || $0.names.en == name }
+            ?? Exercise(id: "", names: .init(name), primary: [], equipment: e.equipment, logType: e.logType, origin: .family)
+    }
+
+    public func takeToWorkout(sessionId: String, options: SaveOptions, key: String) async throws -> SavedTake {
+        let fid = try await familyId()
+        do {
+            try await command(HealthWorkoutsContracts.updateWorkoutFromSessionPath,
+                              UpdateWorkoutFromSessionRequest(familyId: fid, sessionId: sessionId, updateWorkout: options.updateWorkout ? true : nil,
+                                                              useTodayLoadsAsTargets: options.useTodayLoads ? true : nil, saveAsNewWorkoutName: options.newWorkoutName),
+                              idempotencyKey: key)
+            return .updated
+        } catch let e as WorkoutsError where e.code == "workout-changed" { return .workoutChanged }
     }
 }

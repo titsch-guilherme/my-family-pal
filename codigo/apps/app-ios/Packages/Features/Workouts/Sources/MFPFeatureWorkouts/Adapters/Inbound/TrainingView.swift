@@ -933,26 +933,51 @@ public struct TrainingView: View {
     }
 }
 
-/// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015): alvo por série em campos (carga e repetições, ou
-/// duração), "Aplicar às séries seguintes", descanso entre séries e a duração estimada do dia.
-/// What the person types in the sets sheet, not saved yet. Out of the view, so a test can type in it.
-@MainActor @Observable final class SetsDraft {
+/// What is typed in the sets sheet until "Pronto" (RF-SAU-TREINO-011).
+@Observable @MainActor
+final class SetsDraft {
     let item: WorkoutItem
     var loads: [String]
     var reps: [String]
     var rest: String
     var applyForward = false
+    /// "Pronto" was tapped with a time that cannot be read: the sheet stays open and says so (RN-SAU-EXECUCAO-017).
+    private(set) var timeRefused = false
+    private let initial: (loads: [String], reps: [String], rest: String)
 
     init(_ item: WorkoutItem) {
         self.item = item
-        loads = Self.loads(of: item); reps = Self.reps(of: item); rest = Fmt.clock(item.restSeconds)
+        initial = (item.sets.map { $0.loadKg.map(Fmt.loadField) ?? "" },
+                   item.sets.map { s in s.durationSeconds.map(Fmt.setTime) ?? s.reps.map(String.init) ?? "" },
+                   Fmt.clock(item.restSeconds))
+        (loads, reps, rest) = initial
     }
 
     var hasLoad: Bool { item.exercise.logType.hasLoad }
+    var timed: Bool { item.exercise.logType.hasDuration }
+    /// Typed or chosen and not saved yet (the cells of the table are not `MfpField`).
+    var changed: Bool { loads != initial.loads || reps != initial.reps || rest != initial.rest || applyForward }
+    var restSeconds: Int { Fmt.seconds(rest) ?? item.restSeconds }
 
-    /// What was typed or chosen and not saved yet (the cells of the table are not `MfpField`).
-    var changed: Bool {
-        loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds) || applyForward
+    var sets: [SetTarget] {
+        loads.indices.map { i in
+            let load = hasLoad ? Double(loads[i].replacingOccurrences(of: ",", with: ".")).map(Fmt.storedLoad) : nil
+            return timed ? SetTarget(durationSeconds: Fmt.parseSetTime(reps[i]), loadKg: load) : SetTarget(reps: Int(reps[i]), loadKg: load)
+        }
+    }
+
+    /// The sets to save, or nil with a typed time that is not one. An empty field is a set without a target, as it can come
+    /// from the service.
+    func finish() -> [SetTarget]? {
+        timeRefused = timed && reps.contains { !$0.trimmingCharacters(in: .whitespaces).isEmpty && Fmt.parseSetTime($0) == nil }
+        guard !timeRefused else { return nil }
+        return applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
+    }
+
+    func addSet() { loads.append(loads.last ?? ""); reps.append(reps.last ?? "") }
+    func removeSet(_ i: Int) {
+        guard loads.indices.contains(i) else { return }
+        loads.remove(at: i); reps.remove(at: i)
     }
 
     /// The cell of a set. The field of a set just removed may still read or write it once: it finds nothing, instead of
@@ -961,58 +986,38 @@ public struct TrainingView: View {
         Binding(get: { self[keyPath: column].indices.contains(i) ? self[keyPath: column][i] : "" },
                 set: { if self[keyPath: column].indices.contains(i) { self[keyPath: column][i] = $0 } })
     }
-
-    func removeSet(_ i: Int) {
-        guard loads.indices.contains(i) else { return }
-        loads.remove(at: i); reps.remove(at: i)
-    }
-
-    private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.loadField) ?? "" } }
-    private static func reps(of item: WorkoutItem) -> [String] {
-        item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" }
-    }
-
-    var sets: [SetTarget] {
-        loads.indices.map { i in
-            let r = reps[i]
-            let load = Double(loads[i].replacingOccurrences(of: ",", with: ".")).map(Fmt.storedLoad)
-            if item.exercise.logType.hasDuration { return SetTarget(durationSeconds: Fmt.seconds(r), loadKg: hasLoad ? load : nil) }
-            return SetTarget(reps: Int(r), loadKg: hasLoad ? load : nil)
-        }
-    }
 }
 
+/// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015): alvo por série em campos (carga e repetições, ou
+/// duração), "Aplicar às séries seguintes", descanso entre séries e a duração estimada do dia.
 struct SetsSheet: View {
     let item: WorkoutItem
     let model: TrainingModel
     @State private var draft: SetsDraft
     @FocusState private var restFocused: Bool
 
-    init(item: WorkoutItem, model: TrainingModel) {
+    init(item: WorkoutItem, model: TrainingModel, draft: SetsDraft? = nil) {
         self.item = item; self.model = model
-        _draft = State(initialValue: SetsDraft(item))
+        _draft = State(initialValue: draft ?? SetsDraft(item))
     }
-
-    private var hasLoad: Bool { draft.hasLoad }
 
     private var estimate: String? {
         guard let w = model.selectedDay?.workout, let i = w.items.firstIndex(where: { $0.id == item.id }) else { return nil }
         var items = w.items
         items[i].sets = draft.sets
-        items[i].restSeconds = Fmt.seconds(draft.rest) ?? item.restSeconds
+        items[i].restSeconds = draft.restSeconds
         // A duração informada à mão prevalece sobre a calculada (RN-SAU-TREINO-015).
         return T.workoutsEstimatedDuration(Fmt.duration(minutes: w.manualMinutes ?? WorkoutRules.estimatedMinutes(items)))
     }
 
     var body: some View {
-        @Bindable var draft = draft
         MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, unsaved: draft.changed,
                           onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
                     Text(T.healthColSet).frame(width: 40, alignment: .leading)
-                    if hasLoad { Text(T.healthColWeightUnit(Fmt.loadUnit)).frame(maxWidth: .infinity, alignment: .leading) }
-                    Text(item.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
+                    if draft.hasLoad { Text(T.healthColWeightUnit(Fmt.loadUnit)).frame(maxWidth: .infinity, alignment: .leading) }
+                    Text(draft.timed ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
                     Color.clear.frame(width: 44, height: 1)
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
@@ -1021,8 +1026,8 @@ struct SetsSheet: View {
                 ForEach(draft.loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
-                        if hasLoad { SetTargetField(text: draft.cell(\.loads, i), label: T.healthWeightOfSet(i + 1)) }
-                        SetTargetField(text: draft.cell(\.reps, i), label: T.healthRepsOfSet(i + 1))
+                        if draft.hasLoad { SetTargetField(text: draft.cell(\.loads, i), label: T.healthWeightOfSet(i + 1)) }
+                        SetTargetField(text: draft.cell(\.reps, i), label: draft.timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1), time: draft.timed)
                         Button { draft.removeSet(i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
                             .buttonStyle(.mfpIcon())
                             .frame(width: 44)
@@ -1032,9 +1037,7 @@ struct SetsSheet: View {
                     .padding(.horizontal, 16).frame(minHeight: 56)
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
-                Button {
-                    draft.loads.append(draft.loads.last ?? ""); draft.reps.append(draft.reps.last ?? "")
-                } label: {
+                Button { draft.addSet() } label: {
                     HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
                         .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
                         .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
@@ -1044,7 +1047,10 @@ struct SetsSheet: View {
                 }
                 .buttonStyle(.plain)
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    if hasLoad && draft.loads.count > 1 {
+                    if draft.timeRefused {
+                        Text(T.sessionTimeInvalid).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.dangerFg)
+                    }
+                    if draft.hasLoad && draft.loads.count > 1 {
                         MfpCheckbox(T.workoutsApplyToNext, isOn: $draft.applyForward,
                                     description: T.workoutsApplyToNextHelp(1, Fmt.list((2...draft.loads.count).map(String.init))))
                     }
@@ -1069,8 +1075,8 @@ struct SetsSheet: View {
             }
         } actions: {
             MfpButton(T.commonDone) {
-                let out = draft.applyForward ? WorkoutRules.applyLoadForward(draft.sets, from: 0) : draft.sets
-                Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(draft.rest) ?? item.restSeconds) }
+                guard let sets = draft.finish() else { return AccessibilityNotification.Announcement(T.sessionTimeInvalid).post() }
+                Task { await model.saveSets(itemId: item.id, sets: sets, rest: draft.restSeconds) }
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s3)
         }
@@ -1135,14 +1141,16 @@ private struct LogDoneSheet: View {
     }
 }
 
-/// Load or repetitions of a set, as the editable cell of MfpSetRow (`mfp-set-row__input`): 20 semibold, up to 96 pt.
+/// Load, repetitions or time of a set, as the editable cell of MfpSetRow (`mfp-set-row__input`): 20 semibold, up to 96 pt.
 private struct SetTargetField: View {
     @Binding var text: String
     let label: String
+    /// A time needs the colon, which the decimal pad does not have.
+    var time = false
     @FocusState private var focused: Bool
 
     var body: some View {
-        TextField("", text: $text).decimalKeyboard()
+        TextField("", text: $text).decimalKeyboard(time: time)
             .focused($focused)
             .font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
             .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
@@ -1151,7 +1159,7 @@ private struct SetTargetField: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(label)
             .mfpKeptInView(focused)
-            .mfpAdvances($focused, numeric: true)
+            .mfpAdvances($focused, numeric: !time)
     }
 }
 

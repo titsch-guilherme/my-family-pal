@@ -82,7 +82,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Adicionar 1"
     timeout: 20000
+# No iPhone a busca ainda traz o que foi digitado antes; no Android ela volta vazia. Vale para as próximas buscas também.
 - tapOn: "Buscar por nome"
+- eraseText: 40
 - inputText: "rosca direta"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
@@ -143,10 +145,20 @@ onFlowComplete:
     visible: "Editar exercício"
     timeout: 20000
 - runFlow:
+    when:
+      platform: Android
     file: ../../subflows/trocar-texto.yaml
     env:
       ATUAL: "Subida da casa da Ana"
       NOVO: "Subida da varanda da Ana"
+# No iPhone o rótulo e o valor são um elemento só: não há campo abaixo de "Nome".
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Subida da casa da Ana"
+      - eraseText: 40
+      - inputText: "Subida da varanda da Ana"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
@@ -197,6 +209,7 @@ onFlowComplete:
     visible: "Buscar por nome"
     timeout: 20000
 - tapOn: "Buscar por nome"
+- eraseText: 40
 - inputText: "subida da varanda"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
@@ -266,6 +279,7 @@ onFlowComplete:
     visible: "Buscar por nome"
     timeout: 20000
 - tapOn: "Buscar por nome"
+- eraseText: 40
 - inputText: "subida da varanda da ana"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:

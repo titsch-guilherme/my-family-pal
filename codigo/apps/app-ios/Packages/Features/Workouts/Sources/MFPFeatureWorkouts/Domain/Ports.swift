@@ -99,6 +99,10 @@ public protocol WorkoutsGateway: Sendable {
     func discardSession(id: String) async throws
     /// A workout done without the guided session (RF-SAU-TREINO-007 C04); the plan moves on by itself.
     func logSession(_ log: QuickLog) async throws
+    /// O resumo de um treino já salvo (RF-SAU-EXECUCAO-017).
+    func savedSession(id: String) async throws -> SavedSession
+    /// Leva para o treino as mudanças de uma sessão salva; `key` é a mesma ao repetir um pedido que falhou.
+    func takeToWorkout(sessionId: String, options: SaveOptions, key: String) async throws -> SavedTake
 }
 
 /// Resposta do FinishWorkoutSession: `nextWorkoutId` nulo sem plano ativo; `createdWorkoutId` só com "salvar como novo".

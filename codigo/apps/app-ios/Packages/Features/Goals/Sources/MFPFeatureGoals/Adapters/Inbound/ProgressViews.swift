@@ -8,11 +8,13 @@ public struct MeasuresView: View {
     let onOpen: (MeasureKey) -> Void
     let onAssessment: () -> Void
     let onRecord: () -> Void
+    @State private var snackbar = MfpSnackbarCenter()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: MeasuresModel, sectionNav: AnyView, onOpen: @escaping (MeasureKey) -> Void = { _ in },
                 onAssessment: @escaping () -> Void = {}, onRecord: @escaping () -> Void = {}) {
         self.model = model; self.sectionNav = sectionNav; self.onOpen = onOpen; self.onAssessment = onAssessment; self.onRecord = onRecord
+        _snackbar = State(initialValue: goalsArrivalNotice(model.session))
     }
 
     private var data: MemberHealth? { model.data }
@@ -21,12 +23,16 @@ public struct MeasuresView: View {
     public var body: some View {
         GeometryReader { geo in
             HealthPage(title: T.navMeasurements, overline: data.map { $0.member.kind == .dependent ? T.healthOverlineMember($0.member.displayName) : T.navHealth } ?? T.navHealth,
-                       sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } }) {
-                if let d = data { content(d, wide: geo.size.width >= 840) }
+                       sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
+                       snackbar: sizeClass == .regular ? snackbar : nil) {
+                if let d = data { content(d, wide: geo.size.width >= 840) } else { GoalsNotRead(model: model) }
             } dock: {
                 if data?.canManage ?? false { GoalsDock(T.progressRecordAnyMeasure) { onRecord() } }
             }
         }
+        // As in Objetivos: over the tab bar on the phone, over the dock beside the navigation.
+        .overlay { if sizeClass != .regular { Color.clear.mfpSnackbar(snackbar) } }
+        .goalsNotice(model.session, on: snackbar)
         .task { if model.state == .loading || model.showsAnotherMember { await model.refresh() } }
     }
 
@@ -121,11 +127,9 @@ public struct ProgressDetailView: View {
 
     init(model: ProgressModel, sectionNav: AnyView, onBack: @escaping () -> Void, onMore: @escaping (Goal) -> Void,
          onCreateGoal: @escaping (MeasureKey) -> Void, onGoalAction: @escaping (GoalAction, Goal) -> Void) {
+        _snackbar = State(initialValue: goalsArrivalNotice(model.session))
         self.model = model; self.sectionNav = sectionNav; self.onBack = onBack; self.onMore = onMore; self.onCreateGoal = onCreateGoal
         self.onGoalAction = onGoalAction
-        let center = MfpSnackbarCenter()
-        if let f = model.session.flash { center.show(MfpSnackbarMessage(flashText(f))); model.session.flash = nil }
-        _snackbar = State(initialValue: center)
     }
 
     private var data: MemberHealth? { model.data }
@@ -154,7 +158,7 @@ public struct ProgressDetailView: View {
                        },
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
                        largeTitle: data?.member.kind != .dependent, snackbar: snackbar) {
-                if let d = data { content(d, wide: geo.size.width >= 840) }
+                if let d = data { content(d, wide: geo.size.width >= 840) } else { GoalsNotRead(model: model) }
             } dock: {
                 // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
                 if data?.canManage ?? false, model.deleting == nil, model.form == nil, model.actionsFor == nil, model.reachedPrompt == nil {
@@ -164,8 +168,7 @@ public struct ProgressDetailView: View {
         }
         .mfpSheet(isPresented: model.form != nil) { formSheet }
         .task { if model.state == .loading { await model.refresh() } }
-        .onChange(of: model.session.flash) { _, f in show(f) }
-        .onAppear { show(model.session.flash) }
+        .goalsNotice(model.session, on: snackbar)
         // With the entry open, the question goes over its sheet (see `formSheet`).
         .mfpDialog(item: Binding(get: { model.form == nil ? model.deleting : nil }, set: { model.deleting = $0 })) { e in deleteDialog(e) }
         .mfpSheet(item: model.actionsFor) { g in
@@ -180,12 +183,6 @@ public struct ProgressDetailView: View {
                 MfpDialogBody(T.goalsReachedBody(g.title))
             }
         }
-    }
-
-    private func show(_ f: GoalsFlashEvent?) {
-        guard let f else { return }
-        snackbar.show(MfpSnackbarMessage(flashText(f)))
-        model.session.flash = nil
     }
 
     // MARK: Conteúdo
@@ -427,6 +424,7 @@ public struct ProgressDetailView: View {
                                  placeholder: entry == nil ? T.progressNotePlaceholder : nil, optionalLabel: T.commonOptional,
                                  maxLength: ProgressRules.noteMaxLength)
                     }
+                    if model.actionError != nil { MfpFieldMessage(T.commonNetwork, error: true) }
                 }
                 .padding(.horizontal, MfpSpace.s5)
                 // gap 16 do mfp-sheet (8 já vêm do cabeçalho) + `sx-opt` com padding-top: 4.

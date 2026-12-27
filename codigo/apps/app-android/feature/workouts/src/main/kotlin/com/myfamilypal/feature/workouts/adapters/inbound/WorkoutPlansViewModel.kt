@@ -50,6 +50,7 @@ class WorkoutPlansViewModel @Inject constructor(private val workouts: WorkoutUse
     private val ui get() = (_state.value as? Load.Ready)?.value
 
     fun load(memberId: String?) {
+        _state.leaveFailure()
         viewModelScope.launch { _state.value = read(memberId) }
     }
 

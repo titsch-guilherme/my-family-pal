@@ -99,6 +99,10 @@ object Plans {
         return next.takeIf(::validate)
     }
 
+    /** The same plan with the same workouts on the same days, whatever was trained since. */
+    fun sameDays(a: WorkoutPlan, b: WorkoutPlan): Boolean =
+        a.id == b.id && a.model == b.model && a.cycle == b.cycle && a.weekly.filterValues { it != null } == b.weekly.filterValues { it != null }
+
     /** The structure seen by weekday (RF-SAU-TREINO-010 C08): its first seven positions from Monday on; the member adjusts them. */
     fun weekOf(plan: WorkoutPlan): Map<DayOfWeek, String?> =
         DayOfWeek.entries.associateWith { if (plan.model == PlanModel.Weekly) plan.weekly[it] else plan.cycle.getOrNull(it.ordinal) }
@@ -144,8 +148,8 @@ object HealthAccess {
     /** Members whose workouts the viewer can open, themself first. */
     fun visibleMembers(viewer: HealthViewer): List<HealthMember> = viewer.members.filter { canManage(viewer, it.id) }
 
-    /** Copy targets of a plan of [sourceMemberId]: whoever the viewer manages, except the source; a dependent only themself. */
+    /** Copy targets of a plan of [sourceMemberId]: whoever the viewer manages, except the source; a dependent only their own profile, also from it (DIV-2290). */
     fun copyTargets(viewer: HealthViewer, sourceMemberId: String): List<HealthMember> =
-        if (viewer.self.dependent) listOfNotNull(viewer.self.takeIf { it.id != sourceMemberId })
+        if (viewer.self.dependent) listOf(viewer.self)
         else visibleMembers(viewer).filter { it.id != sourceMemberId }
 }

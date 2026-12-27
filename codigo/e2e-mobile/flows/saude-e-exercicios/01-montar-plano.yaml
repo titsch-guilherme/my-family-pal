@@ -11,9 +11,11 @@ tags:
 - tapOn: "Dia 2 · Puxar 1"
 - waitForAnimationToEnd
 - assertVisible: "Iniciar este treino"
+# No meio da tela: na borda, o botão para atrás da barra "Iniciar este treino", e o toque acerta a barra.
 - scrollUntilVisible:
     element: "Adicionar exercício"
     direction: DOWN
+    centerElement: true
 - tapOn: "Adicionar exercício"
 - extendedWaitUntil:
     visible: "Exercícios"

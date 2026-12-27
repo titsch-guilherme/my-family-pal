@@ -92,6 +92,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func loseNextAnswer() { losesAnswer = true }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
+    /// The member leaves the family.
+    public func removeMember(_ id: String) { membersList.removeAll { $0.id == id } }
     public func setViewer(_ id: String) { viewerId = id }
     public func setTrainingDefaults(memberId: String, _ d: TrainingDefaults) { defaults[memberId] = d }
     public func setDefaultsFail(_ value: Bool) { defaultsFail = value }
@@ -490,6 +492,32 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             p.lastDonePosition = done
             plans[log.memberId] = p
         }
+    }
+
+    // MARK: Treino já salvo (RF-SAU-EXECUCAO-017)
+
+    var saved: [String: SavedSession] = [:]
+    /// Treinos editados depois da sessão: levar as mudanças é recusado.
+    var changedLater: Set<String> = []
+    public private(set) var taken: [String: SaveOptions] = [:]
+    public private(set) var takeKeys: [String] = []
+    public func addSaved(_ s: SavedSession) { saved[s.id] = s }
+    public func editWorkoutAfter(sessionId: String) { changedLater.insert(sessionId) }
+
+    public func savedSession(id: String) async throws -> SavedSession {
+        try check()
+        guard let s = saved[id] else { throw WorkoutsError(.notFound) }
+        guard taken[id] != nil || changedLater.contains(id) else { return s }
+        return SavedSession(id: s.id, memberId: s.memberId, workoutName: s.workoutName, performedAt: s.performedAt, summary: s.summary, changes: nil, canSaveAsWorkout: false)
+    }
+
+    public func takeToWorkout(sessionId: String, options: SaveOptions, key: String) async throws -> SavedTake {
+        takeKeys.append(key)
+        try check()
+        guard saved[sessionId] != nil else { throw WorkoutsError(.notFound) }
+        if changedLater.contains(sessionId) { return .workoutChanged }
+        taken[sessionId] = options
+        return .updated
     }
 
     // MARK: Dados de exemplo

@@ -83,8 +83,9 @@ onFlowComplete:
 - waitForAnimationToEnd
 - repeat:
     times: 3
+    # Sem plano de treino, a lista mostra "Novo treino" no lugar de "Adicionar treino".
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Novo treino"
     commands:
       - tapOn: ".*1 exercício.*"
       - waitForAnimationToEnd
@@ -133,8 +134,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Resumo do treino"
     timeout: 10000
+# No iPhone a série do resumo é um botão: "Corrigir a série 1, 135 lb × 12".
 - scrollUntilVisible:
-    element: "135 lb × 12"
+    element: ".*135 lb × 12"
     direction: DOWN
 - takeScreenshot: ${PLAT}-e2e-13-resumo-em-libras
 - scrollUntilVisible:
@@ -157,10 +159,17 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "supino reto com barra"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Supino reto com barra.*"
+# O campo da busca tem o mesmo texto: o exercício é o que fica abaixo dos filtros.
+- tapOn:
+    text: "Supino reto com barra.*"
+    below: "Filtros"
+# "Sua última vez" fica no fim do detalhe, e o botão começa atrás da barra "Adicionar ao treino".
 - extendedWaitUntil:
-    visible: "Ver histórico"
+    visible: "Duplicar como exercício da família"
     timeout: 20000
+- scrollUntilVisible:
+    element: "Ver histórico"
+    direction: DOWN
 - tapOn: "Ver histórico"
 - extendedWaitUntil:
     visible: ".*135 × 12.*"
@@ -168,6 +177,14 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-13-historico-em-libras
 
 # De volta ao Internacional: a série aparece com os quilos guardados.
+# O histórico não tem a barra de navegação no iPhone: volta até ela aparecer.
+- repeat:
+    times: 4
+    while:
+      notVisible: "Família"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - waitForAnimationToEnd
 - tapOn: "Família"
 - runFlow:
     when:
@@ -205,6 +222,29 @@ onFlowComplete:
       - runFlow: ../../subflows/voltar.yaml
       - waitForAnimationToEnd
 - tapOn: "Saúde"
+- waitForAnimationToEnd
+# Onde foi preciso voltar para sair do histórico, ele é aberto de novo.
+- runFlow:
+    when:
+      visible: "Biblioteca de exercícios"
+    commands:
+      - tapOn: "Biblioteca de exercícios"
+      # A biblioteca reabre com a busca de antes.
+      - extendedWaitUntil:
+          visible:
+            text: "Supino reto com barra.*"
+            below: "Filtros"
+          timeout: 30000
+      - tapOn:
+          text: "Supino reto com barra.*"
+          below: "Filtros"
+      - extendedWaitUntil:
+          visible: "Duplicar como exercício da família"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Ver histórico"
+          direction: DOWN
+      - tapOn: "Ver histórico"
 - extendedWaitUntil:
     visible: ".*61,2[0-9]? × 12.*"
     timeout: 20000

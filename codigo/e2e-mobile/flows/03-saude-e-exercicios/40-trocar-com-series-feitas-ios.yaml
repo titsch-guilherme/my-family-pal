@@ -66,8 +66,9 @@ onFlowComplete:
 - waitForAnimationToEnd
 - repeat:
     times: 3
+    # Sem plano de treino, a lista mostra "Novo treino" no lugar de "Adicionar treino".
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Novo treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
@@ -164,12 +165,16 @@ onFlowComplete:
     visible: "Resumo do treino"
     timeout: 5000
 - assertVisible: "1 de 6 séries feitas"
-# O rodapé com "Salvar treino" fica por cima do fim da lista: centraliza a opção antes de tocar nela.
+# A opção traz a descrição no mesmo elemento ("…, Barra fixa vira Puxada na polia em “Treino A”"). O rodapé com "Salvar
+# treino" fica por cima do fim da lista: rola até o fim antes de tocar nela.
 - scrollUntilVisible:
-    element: "Atualizar o treino com essas mudanças"
+    element: "Atualizar o treino com essas mudanças.*"
     direction: DOWN
-    centerElement: true
-- tapOn: "Atualizar o treino com essas mudanças"
+- swipe:
+    start: "50%,70%"
+    end: "50%,30%"
+- waitForAnimationToEnd
+- tapOn: "Atualizar o treino com essas mudanças.*"
 - tapOn: "Salvar treino"
 - extendedWaitUntil:
     visible: "Concluir com 1 de 6 séries?"
@@ -182,13 +187,18 @@ onFlowComplete:
 - waitForAnimationToEnd
 - repeat:
     times: 3
+    # Sem plano de treino, a lista mostra "Novo treino" no lugar de "Adicionar treino".
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Novo treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Iniciar este treino"
+    timeout: 20000
+# Sem sair da tela: o treino já aparece com a troca (DIV-2301).
+- extendedWaitUntil:
+    visible: "Puxada na polia"
     timeout: 20000
 - assertVisible: "Puxada na polia"
 - assertNotVisible: "Barra fixa"

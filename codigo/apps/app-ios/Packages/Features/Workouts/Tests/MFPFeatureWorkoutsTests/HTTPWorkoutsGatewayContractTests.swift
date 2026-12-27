@@ -54,6 +54,7 @@ import Testing
             "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
             "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
             "/LogWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-quick"}"#,
+            "/UpdateWorkoutFromSession": #"{"commandId":"c","status":"completed","aggregateId":"w-1","result":{"workoutId":"w-1","createdWorkoutId":null}}"#,
         ]
     }
 
@@ -114,6 +115,8 @@ import Testing
         for minutes in [62, nil] {
             try await gw.logSession(QuickLog(sessionId: "s-quick", memberId: World.g, workoutId: workout.id, performedAt: at(12, 8, 8, 14), durationMinutes: minutes))
         }
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(updateWorkout: true, useTodayLoads: true), key: "k-1")
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(newWorkoutName: "Novo"), key: "k-2")
     }
 
     @Test("SetWorkoutPlan writes rest days and rest positions as workoutId null (required by the contract)")
@@ -141,7 +144,8 @@ import Testing
         }
         #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "SetExerciseVideo", "CreateWorkout", "UpdateWorkout",
                             "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession",
-                            "LogWorkoutSession", "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
+                            "LogWorkoutSession", "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan",
+                            "UpdateWorkoutFromSession"])
     }
 
     @Test("[RF-SAU-TREINO-007] C04 the quick log sent again does not reuse the session id as the idempotency key")
@@ -316,21 +320,6 @@ import Testing
         #expect(!body(t).contains("timerMode"))
     }
 
-    @Test("[RF-SAU-EXERCICIO-003] C05 a family exercise by time with a stopwatch, read from the service, enters with 1 × 20 min and not 3 × 60 s",
-          arguments: [("stopwatch", [1_200]), ("countdown", [60, 60, 60])])
-    func timerModeSetsTheTarget(mode: String, seconds: [Int]) async throws {
-        var routes = Self.routes(existingWorkout: "w-1")
-        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"\#(mode)","lastUsedAt":null}],"nextToken":null}"#
-        // A second one that the library no longer lists: only the workout says how its time is counted.
-        routes["/GetWorkout"] = #"{"workoutId":"w-1","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[{"exerciseId":"fam-8","sets":[{"reps":null,"durationSeconds":60,"loadKg":null}],"restSeconds":90,"supersetGroup":null,"note":null,"exerciseName":"Pular corda","logType":"duration","equipment":"other","timerMode":"\#(mode)"}],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#
-        let (gw, _) = gateway(routes)
-        let listed = try #require(try await gw.exercises().first { $0.id == "fam-9" })
-        let inWorkout = try #require(try await gw.workouts(memberId: "m-guilherme").first?.items.first?.exercise)
-        for e in [listed, inWorkout] {
-            #expect(WorkoutRules.newItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
-        }
-    }
-
     @Test("[RF-SAU-EXERCICIO-007] the family video is read from GetExercise, and taking it away sends url null")
     func familyVideo() async throws {
         let (gw, t) = gateway(Self.routes())
@@ -362,6 +351,22 @@ import Testing
         #expect(url.path.hasSuffix("/api/health/v1/queries/GetTrainingDefaults"))
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         #expect(items.map { "\($0.name)=\($0.value ?? "")" } == ["familyId=f-1", "memberId=\(World.m)"])
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 a family exercise by time with a stopwatch, read from the service, enters with 1 × 20 min and not 3 × 60 s",
+          arguments: [("stopwatch", [1_200]), ("countdown", [60, 60, 60])])
+    func timerModeSetsTheTarget(mode: String, seconds: [Int]) async throws {
+        var routes = Self.routes(existingWorkout: "w-1")
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"\#(mode)","lastUsedAt":null}],"nextToken":null}"#
+        // A second one that the library no longer lists: only the workout says how its time is counted.
+        routes["/GetWorkout"] = #"{"workoutId":"w-1","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[{"exerciseId":"fam-8","sets":[{"reps":null,"durationSeconds":60,"loadKg":null}],"restSeconds":90,"supersetGroup":null,"note":null,"exerciseName":"Pular corda","logType":"duration","equipment":"other","timerMode":"\#(mode)"}],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#
+        let (gw, _) = gateway(routes)
+        let listed = try #require(try await gw.exercises().first { $0.id == "fam-9" })
+        let inWorkout = try #require(try await gw.workouts(memberId: "m-guilherme").first?.items.first?.exercise)
+        for e in [listed, inWorkout] {
+            #expect(WorkoutRules.newItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
+            #expect(WorkoutRules.newSessionItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
+        }
     }
 
     @Test("B4 by default the header is TimeZone.current")

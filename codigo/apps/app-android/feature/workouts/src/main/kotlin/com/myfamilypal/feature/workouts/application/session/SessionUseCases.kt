@@ -42,6 +42,10 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -82,6 +86,11 @@ class SessionUseCases(
     /** Sessions saved or discarded here: nothing puts them back. */
     private val ended: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    private val _changes = MutableStateFlow(0)
+
+    /** Moves on every time a session on the device starts, changes or ends: whoever shows it reads it again. */
+    val changes: StateFlow<Int> = _changes.asStateFlow()
+
     /** The session ended or another account signed in: nothing read for the previous one stays in memory (DIV-2090). */
     fun signedOut() {
         histories.clear()
@@ -121,6 +130,7 @@ class SessionUseCases(
             member = viewer.member(memberId)?.let { SessionMember(it.name, it.tone, it.dependent) },
         )
         drafts.put(session)
+        _changes.update { it + 1 }
         return MfpResult.Success(StartResult.Started(session))
     }
 
@@ -192,6 +202,7 @@ class SessionUseCases(
         // A tick or a notification action that arrives after the session was saved or discarded does not reopen it.
         if (session.id in ended) return next
         drafts.put(next)
+        _changes.update { it + 1 }
         _kept.tryEmit(next.id)
         when {
             next.timer != session.timer && next.rest == null -> alerts.timerChanged(next)
@@ -405,6 +416,7 @@ class SessionUseCases(
     private suspend fun close(sessionId: String) {
         ended += sessionId
         drafts.remove(sessionId)
+        _changes.update { it + 1 }
         histories.keys.removeAll { it.first == sessionId }
         alerts.sessionEnded()
     }
