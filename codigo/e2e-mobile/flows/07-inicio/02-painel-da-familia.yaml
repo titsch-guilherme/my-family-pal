@@ -87,9 +87,12 @@ onFlowComplete:
     visible: "Nenhum treino ainda"
     timeout: 30000
 - runFlow:
-    file: ../../subflows/criar-plano-por-estrutura.yaml
+    file: ../../subflows/plano-criar-plano.yaml
     env:
       PLANO: "Plano do Rui"
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+      NOME: "Treino do Rui"
 
 # Marina volta, torna o Rui administrador e dispensa os primeiros passos.
 - runFlow:
@@ -139,6 +142,21 @@ onFlowComplete:
     centerElement: true
 - tapOn: "Medidas.*"
 - tapOn: "Salvar"
+# Salvo, volta às Preferências, que não têm a barra de abas: sai por elas e pelo perfil.
+- extendedWaitUntil:
+    visible: "Padrões de treino"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Seu perfil|Sair da conta"
+    timeout: 10000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 10000
+- waitForAnimationToEnd
 
 # O objetivo da Marina: de 90 para 80 kg, agora com 84. Antes dos planos, para Saúde estar nela e não na Lia.
 - tapOn:
@@ -193,19 +211,18 @@ onFlowComplete:
     file: ../../subflows/plano-por-dia-da-semana.yaml
     env:
       PLANO: "Plano da Marina"
+      TREINO: "Treino da Marina"
       DIA: ${output.hoje}
       HORARIO: "21:00"
-- scrollUntilVisible:
-    element: "Lia"
-    direction: UP
-- tapOn: "Lia"
-- extendedWaitUntil:
-    visible: "Treinos do Lia.*"
-    timeout: 30000
+- runFlow:
+    file: ../../subflows/plano-ver-membro.yaml
+    env:
+      MEMBRO: "Lia"
 - runFlow:
     file: ../../subflows/plano-por-dia-da-semana.yaml
     env:
       PLANO: "Plano da Lia"
+      TREINO: "Treino da Lia"
       DIA: ${output.amanha}
       HORARIO: ""
 
@@ -237,6 +254,9 @@ onFlowComplete:
     env:
       DESCRICAO: "Refeição fora"
       KCAL: "1240"
+- scrollUntilVisible:
+    element: "Cardápio"
+    direction: UP
 - tapOn: "Cardápio"
 - runFlow: ../../subflows/gerar-o-cardapio.yaml
 - runFlow: ../../subflows/aprovar-o-cardapio.yaml

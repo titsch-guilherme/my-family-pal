@@ -3,44 +3,39 @@ name: "montar um plano por dia da semana com um treino"
 ---
 # De Treinos aberto no membro certo, sem treinos: cria o plano por estrutura com um treino de "Barra fixa" e passa ao
 # plano por dia da semana, com o treino só no dia pedido. Na mudança, o primeiro treino do ciclo cai na segunda.
-# env: PLANO (nome), DIA (como na folha: "Segunda", "Terça"…) e HORARIO (HH:MM; vazio, sem horário).
-- extendedWaitUntil:
-    visible: "Criar plano"
-    timeout: 30000
+# env: PLANO (nome), TREINO (nome), DIA (como na folha: "Segunda", "Terça"…) e HORARIO (HH:MM; vazio, sem horário).
 - runFlow:
-    file: criar-plano-por-estrutura.yaml
+    file: plano-criar-plano.yaml
     env:
       PLANO: ${PLANO}
-- tapOn: "Ações do plano"
-- extendedWaitUntil:
-    visible: "Por dia da semana"
-    timeout: 10000
-- tapOn: "Por dia da semana"
-- extendedWaitUntil:
-    visible: "Segunda: .*"
-    timeout: 10000
-- copyTextFrom: "Segunda: .*"
-- evalScript: ${output.treinoDoPlano = maestro.copiedText.substring(9)}
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+      NOME: ${TREINO}
+- runFlow: plano-abrir-semana.yaml
 - runFlow:
     when:
       true: ${DIA != 'Segunda'}
     commands:
-      - tapOn: "Segunda: .*"
-      - tapOn:
-          text: "Folga"
-          index: 0
-      - waitForAnimationToEnd
+      - runFlow:
+          file: plano-treino-no-dia.yaml
+          env:
+            DIA: ${DIA}
+            TREINO: ${TREINO}
       - scrollUntilVisible:
-          element: "${DIA}: Folga"
-          direction: DOWN
-          centerElement: true
-      - tapOn: "${DIA}: Folga"
-      - tapOn: ${output.treinoDoPlano}
-      - waitForAnimationToEnd
+          element: "Segunda: .*"
+          direction: UP
+      - runFlow:
+          file: plano-treino-no-dia.yaml
+          env:
+            DIA: "Segunda"
+            TREINO: "Folga"
 - runFlow:
     when:
       true: ${HORARIO != ''}
     commands:
+      - scrollUntilVisible:
+          element: "Horário de ${DIA}"
+          direction: DOWN
       - runFlow:
           file: tocar-campo.yaml
           env:
@@ -49,8 +44,9 @@ name: "montar um plano por dia da semana com um treino"
       - runFlow: fechar-teclado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
-    notVisible: "Salvar"
+    notVisible: "Segunda: .*|Horário de Segunda"
     timeout: 20000
-- extendedWaitUntil:
-    visible: "Por dia da semana.*"
-    timeout: 20000
+- runFlow:
+    file: plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por dia da semana.*"
