@@ -232,11 +232,20 @@ extension View {
             snackbar.show(MfpSnackbarMessage(flashText(e), error: e == .failed))
             session.flash = nil
         }
-        // On arriving, the notice is already in place; it only slides in over a screen that was open.
-        var quiet = Transaction()
-        quiet.disablesAnimations = true
-        return onChange(of: session.flash) { _, e in show(e) }.onAppear { withTransaction(quiet) { show(session.flash) } }
+        return onChange(of: session.flash) { _, e in show(e) }.onAppear {
+            // The notice that came with the screen is already in place (`goalsArrivalNotice`).
+            if let e = session.flash, snackbar.current?.text == flashText(e) { session.flash = nil } else { show(session.flash) }
+        }
     }
+}
+
+/// The notices of a screen that opens, with the pending one already in its place: shown on appearing, it would come from the
+/// side while the screen is still being laid out. The notice stays pending until the screen appears, because the parent may
+/// build the screen more than once and only the first of its states is kept (DIV-2186).
+@MainActor func goalsArrivalNotice(_ session: GoalsSession) -> MfpSnackbarCenter {
+    let center = MfpSnackbarCenter()
+    if let e = session.flash { center.show(MfpSnackbarMessage(flashText(e), error: e == .failed)) }
+    return center
 }
 
 /// The place of the content while nothing was read: the loading, or the error with "Tentar de novo" (RN-APP-DADOS-007, DIV-2163).

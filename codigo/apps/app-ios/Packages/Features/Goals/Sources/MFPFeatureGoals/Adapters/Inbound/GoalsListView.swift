@@ -29,6 +29,7 @@ public struct GoalsListView: View {
     public init(model: GoalsListModel, sectionNav: AnyView, onOpen: @escaping (Goal) -> Void = { _ in }, onCreate: @escaping () -> Void = {},
                 onEdit: @escaping (Goal) -> Void = { _ in }) {
         self.model = model; self.sectionNav = sectionNav; self.onOpen = onOpen; self.onCreate = onCreate; self.onEdit = onEdit
+        _snackbar = State(initialValue: goalsArrivalNotice(model.session))
     }
 
     private var data: MemberHealth? { model.data }

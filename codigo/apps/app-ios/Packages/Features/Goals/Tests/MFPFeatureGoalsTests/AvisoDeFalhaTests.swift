@@ -166,5 +166,27 @@ import AppKit
         #expect(try drawsNotice(host))
         #expect(session.flash == nil)
     }
+
+    @Test("[RF-SAU-OBJETIVO-002] O aviso de quem acabou de criar já está na tela que abre, e uma vez só")
+    func onArriving() async throws {
+        let model = GoalsListModel(useCases: w.useCases, session: session)
+        await model.refresh()
+        session.flash = .goalCreated("Chegar a 76 kg")
+        // The parent may build the screen again before it appears: the notice is still pending.
+        _ = GoalsListView(model: model, sectionNav: AnyView(EmptyView()))
+        #expect(goalsArrivalNotice(session).current?.text == flashText(.goalCreated("Chegar a 76 kg")))
+        #expect(session.flash != nil)
+        let host = NSHostingView(rootView: GoalsListView(model: model, sectionNav: AnyView(EmptyView())))
+        let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 390, height: 844), styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.appearance = NSAppearance(named: .aqua)
+        window.contentView = host
+        window.orderFrontRegardless()
+        defer { window.close() }
+        await until { session.flash == nil }
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(try drawsNotice(host))
+        #expect(session.flash == nil && goalsArrivalNotice(session).current == nil)
+    }
     #endif
 }

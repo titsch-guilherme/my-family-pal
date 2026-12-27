@@ -14,6 +14,7 @@ public struct MeasuresView: View {
     public init(model: MeasuresModel, sectionNav: AnyView, onOpen: @escaping (MeasureKey) -> Void = { _ in },
                 onAssessment: @escaping () -> Void = {}, onRecord: @escaping () -> Void = {}) {
         self.model = model; self.sectionNav = sectionNav; self.onOpen = onOpen; self.onAssessment = onAssessment; self.onRecord = onRecord
+        _snackbar = State(initialValue: goalsArrivalNotice(model.session))
     }
 
     private var data: MemberHealth? { model.data }
@@ -126,6 +127,7 @@ public struct ProgressDetailView: View {
 
     init(model: ProgressModel, sectionNav: AnyView, onBack: @escaping () -> Void, onMore: @escaping (Goal) -> Void,
          onCreateGoal: @escaping (MeasureKey) -> Void, onGoalAction: @escaping (GoalAction, Goal) -> Void) {
+        _snackbar = State(initialValue: goalsArrivalNotice(model.session))
         self.model = model; self.sectionNav = sectionNav; self.onBack = onBack; self.onMore = onMore; self.onCreateGoal = onCreateGoal
         self.onGoalAction = onGoalAction
     }
