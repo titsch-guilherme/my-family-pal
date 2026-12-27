@@ -45,7 +45,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Toggle desligado | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C01 Toggle desligado | and |  |  |  |  |  |
 | C01 Toggle desligado | ios |  |  |  |  |  |
 | C02 Servidor recusa com o toggle desligado | id-fam | unitário (Vitest, gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C02 Servidor recusa com o toggle desligado | id-fam | mockado (Vitest, comandos HTTP com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
@@ -53,7 +52,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Servidor recusa com o toggle desligado | web | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no web | — | — | — |
 | C02 Servidor recusa com o toggle desligado | and | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no Android | — | — | — |
 | C03 Mesma build em dev e prod | web | unitário (Vitest, componente no jsdom) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C03 Mesma build em dev e prod | and |  |  |  |  |  |
+| C03 Mesma build em dev e prod | and | unitário (JUnit, build de dev) | `codigo/apps/app-android/app/src/testDev/kotlin/com/myfamilypal/app/VariantWiringTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Mesma build em dev e prod | and | unitário (JUnit, build de prod) | `codigo/apps/app-android/app/src/testProd/kotlin/com/myfamilypal/app/PasswordLoginInProdTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Mesma build em dev e prod | ios |  |  |  |  |  |
 | C04 Prod começa desligado | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C04 Prod começa desligado | web | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no web | — | — | — |
@@ -62,6 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Conta Google não é afetada | infra |  |  |  |  |  |
 | C05 Conta Google não é afetada | web | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no web | — | — | — |
 | C05 Conta Google não é afetada | and | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no Android | — | — | — |
+| C01 Toggle desligado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +72,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
+| E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E4 | 2026-12-27 | `b8e2b64b01` | Local (Gradle na nuvem, suíte completa com `testDevDebugUnitTest` e `testProdDebugUnitTest`) | passou | PR titsch-guilherme/my-family-pal#940: 3.846 testes, 0 falhas |
 
 ## 3. RNF verificados junto
 

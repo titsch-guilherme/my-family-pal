@@ -88,6 +88,16 @@ class PasswordScreensTest {
     }
 
     @Test
+    fun `(RF-IDF-TESTE-002) C01 a test account uses the form of the product, with no form or notice of its own`() {
+        val vm = PasswordWorld().intro()
+        show { IntroRoute(vm) }
+        assertEquals(2, compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+        button("Entrar com e-mail").assertExists()
+        assertEquals(0, count("contas de teste"))
+        assertEquals(0, count("conta de teste"))
+    }
+
+    @Test
     fun `(RF-IDF-SENHA-009) C01 with the toggle off there is only Google`() {
         val vm = PasswordWorld(on = false).intro()
         show { IntroRoute(vm) }

@@ -159,7 +159,7 @@ class CognitoSessionProviderTest {
     }
 
     @Test
-    fun `(RF-IDF-TESTE-002) the password sign-in of a test account gives the same session as the Google one`() = runTest {
+    fun `(RF-IDF-TESTE-002, RF-IDF-SENHA-003) C02 the password sign-in gives the same session as the Google one`() = runTest {
         val access = jwt("""{"sub":"s-9","mfp:uid":"u-test","mfp:memberships":"","exp":4102444800}""")
         val api = FakePasswordApi(TokenResponse(access, null, "refresh-api", 3600))
         val store = MemoryStore()
@@ -188,7 +188,7 @@ class CognitoSessionProviderTest {
     }
 
     @Test
-    fun `(RF-IDF-TESTE-002) a password session is refreshed through the API and ends when the refresh is refused`() = runTest {
+    fun `(RF-IDF-TESTE-002, RF-IDF-SENHA-003) C02 a password session is kept between openings, refreshed through the API`() = runTest {
         val old = jwt("""{"sub":"u-1","exp":1}""")
         val fresh = jwt("""{"sub":"u-1","exp":4102444800}""")
         val store = MemoryStore(Tokens(old, null, "refresh-api", 1000, viaApi = true))
@@ -199,12 +199,21 @@ class CognitoSessionProviderTest {
         assertEquals(listOf("refresh-api"), api.refreshes)
         assertTrue(endpoint.forms.isEmpty())
         assertTrue(store.value?.viaApi == true)
+    }
 
-        // Toggle turned off on the server: the refresh is refused and the session ends (RN-IDF-TESTE-009).
-        store.value = Tokens(old, null, "refresh-api", 1000, viaApi = true)
-        val refused = CognitoSessionProvider(config, endpoint, store, {}, now = { 10_000 }, passwords = FakePasswordApi(null))
-        assertNull(refused.accessToken())
+    /** The server refuses both while its toggle is off (RN-IDF-TESTE-009): no session starts, and the open one ends. */
+    @Test
+    fun `(RF-IDF-TESTE-003) C03 with the toggle off on the server the sign-in and the refresh are refused`() = runTest {
+        val signIn = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), {}, passwords = FakePasswordApi(null))
+        assertTrue(signIn.signInWithPassword("e2e-x@e2e.my-family-pal.test", "uma-senha-sorteada") is PasswordOutcome.Refused)
+        assertNull(signIn.session.value)
+
+        val old = jwt("""{"sub":"u-1","exp":1}""")
+        val store = MemoryStore(Tokens(old, null, "refresh-api", 1000, viaApi = true))
+        val open = CognitoSessionProvider(config, FakeEndpoint(null), store, {}, now = { 10_000 }, passwords = FakePasswordApi(null))
+        assertNull(open.accessToken())
         assertNull(store.value)
+        assertNull(open.session.value)
     }
 
     @Test
