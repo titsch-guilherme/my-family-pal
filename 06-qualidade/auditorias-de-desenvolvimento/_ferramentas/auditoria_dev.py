@@ -2406,6 +2406,16 @@ def qualidade_da_capacidade(mod: str, cap: str, d: dict, cfg: dict, sem_classe: 
             "adiados": sum(r["veredito"] == "adiado" for r in rfs), "bloqueios": list(dict.fromkeys(bloqueios)), "avisos": avisos}
 
 
+def contagem_da_capacidade(mod: str, cap: str, d: dict, cfg: dict, sem_classe: list[str]) -> dict:
+    """A mesma cobrança, só para o resumo do portão de código: os RFs que o PR não toca não entram em `capturas_a_refazer`."""
+    do_pr = {chave: set(ids) for chave, ids in A_REFAZER.items()}
+    try:
+        return qualidade_da_capacidade(mod, cap, d, cfg, sem_classe)
+    finally:
+        A_REFAZER.clear()
+        A_REFAZER.update(do_pr)
+
+
 def pacote_sem_classe(mod: str, ctx: dict) -> list[str]:
     pac = mudancas_do_pacote(mod, ctx)
     return pac["sem_classe"] if pac else []
@@ -2544,7 +2554,7 @@ def portao_de_codigo(a) -> None:
             b, w = cobrar_rf(r, d, afetados, plats, com_e2e=False)
             bloqueios, avisos = bloqueios + b, avisos + w
         for cap in dict.fromkeys(r["capacidade"] for r in meus):
-            q = qualidade_da_capacidade(mod, cap, d, cfgs[mod], sem_classe)
+            q = contagem_da_capacidade(mod, cap, d, cfgs[mod], sem_classe)
             resumo_caps.append({"id": nome_curto(q["capacidade"]), "rfs_tocados": sorted(r["id"] for r in meus if r["capacidade"] == cap),
                                 "completos": q["completos"], "total": q["total"], "faltam_para_fechar": len(q["bloqueios"])})
     linhas = tamanho_do_pr(base, produto)
