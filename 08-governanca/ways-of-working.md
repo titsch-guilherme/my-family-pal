@@ -66,7 +66,7 @@ Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-
 5. **Correção pedida pela revisão** recaptura só as telas que a correção tocou.
 6. **Jornada em aparelho vence só pela área que ela cobre (`DEC-2380`).** O portão de código confere, contando o que mudou depois da rodada no PR **e na `main`**:
    - mudou o fluxo, um subflow ou script por que ela passa ou um módulo das telas dela (os dos RFs que ela cobre e os das seções que ela abre): ela roda de novo;
-   - mudou só outra área: ela vale;
+   - mudou só outra área, ou só o que o roteiro executa na outra plataforma: ela vale;
    - mudou o código comum do app (sessão, navegação, rede): ela vale, e o portão pede só a `01/01-primeiro-acesso` naquela plataforma, mesmo que o PR não toque RF. A jornada da navegação, que não tem módulo próprio, roda de novo;
    - as suítes antigas da variante `mock` (`app-android/maestro` e `app-ios/maestro`) vencem só com o que elas usam: os roteiros, subflows e scripts delas, os adaptadores simulados e os módulos das telas delas.
 

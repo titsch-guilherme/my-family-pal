@@ -616,6 +616,45 @@ class BatchOfPullRequestsTest(unittest.TestCase):
             self.assertTrue(outdated())
 
 
+class OtherPlatformScriptTest(unittest.TestCase):
+    """DEC-2380: a script changed only for the iPhone owes and expires nothing on Android."""
+    F = f"{ad.JORNADAS_MOBILE}/flows/03-a/01-x.yaml"
+    BASE = "name: x\ntags:\n  - and\n---\n- back\n- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - tapOn: \"A\"\n"
+
+    def changed(self, texto):
+        with tempfile.TemporaryDirectory() as raiz:
+            g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+            p = Path(raiz, self.F)
+            p.parent.mkdir(parents=True)
+            p.write_text(self.BASE, encoding="utf-8")
+            g("init", "-qb", "main")
+            g("add", "-A")
+            g("commit", "-qm", "base")
+            sha = g("rev-parse", "HEAD")
+            p.unlink() if texto is None else p.write_text(texto, encoding="utf-8")
+            jp = ad._ferramenta("jornadas_do_pr", ad.JORNADAS_DO_PR_PY)
+            out = []
+            with mock.patch.object(ad, "R", raiz), mock.patch.object(ad.rr, "ler", lambda f: Path(raiz, f).read_text(encoding="utf-8")), \
+                    mock.patch.object(ad, "_ferramenta", lambda *_: jp):
+                for plat in ("and", "ios"):
+                    for f in (ad._app_mudou, ad._igual_na_plataforma, ad.pontas_do_lote):
+                        f.cache_clear()
+                        self.addCleanup(f.cache_clear)
+                    vence = ad._app_mudou(sha, (self.F,), plat=plat)
+                    self.assertEqual(vence, bool(ad.jornadas_alteradas({self.F}, sha, plat)))
+                    out += [plat] if vence else []
+            return out
+
+    def test_only_the_platform_that_runs_the_change_counts_it(self):
+        self.assertEqual(self.changed(self.BASE.replace('"A"', '"B"')), ["ios"])
+        self.assertEqual(self.changed(self.BASE.replace("  - and\n", "  - and\n  - ios\n")), ["ios"])
+        self.assertEqual(self.changed("# note\n" + self.BASE), [])
+        self.assertEqual(self.changed(self.BASE.replace("- back", "- hideKeyboard")), ["and", "ios"])
+
+    def test_a_script_that_is_gone_counts_on_both(self):
+        self.assertEqual(self.changed(None), ["and", "ios"])
+
+
 class AttemptLogTest(unittest.TestCase):
     """DEC-2384: every attempt of a journey is kept, with the reason of the failure."""
 
@@ -633,6 +672,71 @@ class AttemptLogTest(unittest.TestCase):
                          [("a", "passou", 61.5, ""), ("b", "falhou", 9.0, "Element not found: Salvar"),
                           ("c", "sem resultado", 0.0, "o comando saiu com 1"), ("a", "sem resultado", 0.0, "o comando saiu com 1")])
         self.assertEqual({(l["aparelho"], l["build_s"], l["sha"]) for l in linhas}, {("emulator-5554", 95, "abc")})
+
+
+class KeptFailureTest(unittest.TestCase):
+    """DEC-2384: running a journey again does not erase the proof of why it failed before."""
+
+    def test_only_a_failed_run_is_kept_and_the_oldest_go(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.object(ad, "FALHAS_GUARDADAS", 2):
+            saida, xml = Path(pasta, "out"), os.path.join(pasta, "s.xml")
+            saida.mkdir()
+            for f in ("tela.png", "video.mp4"):
+                (saida / f).write_bytes(b"x")
+
+            def keep(corpo, saiu, hora):
+                Path(xml).write_text(f"<testsuites><testsuite><testcase name='a'>{corpo}</testcase></testsuite></testsuites>", encoding="utf-8")
+                return ad.guardar_falha(xml, str(saida), {"sha": "abcdef0123", "data": f"2026-12-27T21:0{hora}:00", "codigo_saida": saiu}, "app-ios")
+
+            self.assertEqual(keep("", 0, 0), "")
+            ficou = [keep("<failure/>", 1, h) for h in (1, 2, 3)]
+            self.assertEqual(sorted(os.listdir(ficou[2])), ["resultado.xml", "tela.png"])
+            self.assertEqual([os.path.isdir(f) for f in ficou], [False, True, True])
+
+
+class JourneyWarningTest(unittest.TestCase):
+    """DEC-2385: a journey that went on without the keyboard says so in its result, not only in the log."""
+    XML = '<testsuites><testsuite><testcase name="[RF-A] 01 x: y" time="1"/><testcase name="b" time="2"/></testsuite></testsuites>'
+
+    def mark(self, pasta, *capturas):
+        xml = os.path.join(pasta, "s.xml")
+        Path(xml).write_text(self.XML, encoding="utf-8")
+        for c in capturas:
+            p = Path(pasta, "out/2026/[RF-A] 01 x_ y/takeScreenshot", c)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"")
+        return xml, ad.marcar_avisos(xml, os.path.join(pasta, "out"))
+
+    def test_the_warning_goes_with_the_result_of_that_journey(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            xml, avisos = self.mark(pasta, "aviso-sem-teclado-Nome.png", "ios-tela.png")
+            a, b = ad.casos_junit(xml)
+            self.assertEqual((len(avisos), a["status"], b.get("avisos")), (1, "passou", None))
+            self.assertIn("RF-APP-TELA-001 C02", a["avisos"][0])
+            self.assertIn("campo Nome", a["avisos"][0])
+            meta = {"sha": "abc", "data": "d", "codigo_saida": 0}   # it stays when another journey runs alone afterwards
+            antes = (Path(xml).read_text(encoding="utf-8"), meta)
+            Path(xml).write_text('<testsuites><testsuite><testcase name="b"/></testsuite></testsuites>', encoding="utf-8")
+            ad.juntar_rodada_parcial(antes, xml, meta, {"b"})
+            casos = ad.casos_junit(xml)
+        self.assertEqual([len(c.get("avisos", [])) for c in casos], [1, 0])
+        lidos = ad.avisos_das_jornadas([("app-ios", "00")], lambda mod: {"casos_de_jornada": {"app-ios": casos}})
+        self.assertEqual(len(lidos), 1)
+
+    def test_the_quality_gate_shows_it_in_the_capability_of_the_journey(self):
+        casos = {"casos_de_jornada": {"app-ios": [{"nome": "[RF-A] 01 x", "status": "passou", "avisos": ["sem teclado"]}]}}
+        rf = lambda rid, cap: {"id": rid, "capacidade": cap, "componentes": [], "telas": [], "veredito": "completo"}
+        with mock.patch.object(ad, "carregar_testes", return_value=casos), mock.patch.object(ad, "estado_do_modulo", return_value=([], [])), \
+                mock.patch.object(ad, "cobrar_rf", return_value=([], [])), mock.patch.object(ad, "o_que_falta", return_value=[]):
+            avisos = [ad.qualidade_da_capacidade("00", cap, {"rfs": [rf("RF-A", "a"), rf("RF-B", "b")]}, {"suites": []}, [])["avisos"] for cap in "ab"]
+        self.assertEqual([len(x) for x in avisos], [1, 0])
+        self.assertIn("sem teclado", avisos[0][0])
+
+    def test_a_run_with_the_keyboard_has_no_warning(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            xml, avisos = self.mark(pasta, "ios-tela.png")
+            self.assertEqual((avisos, Path(xml).read_text(encoding="utf-8")), ([], self.XML))
 
 
 class PartialRunTest(unittest.TestCase):

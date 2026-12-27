@@ -9,6 +9,8 @@ Entram, por plataforma:
 - **peça**: para cada subflow ou script que ele muda, a jornada mais curta que passa por ele, se nenhuma das escolhidas já
   passa. Uma prova que a peça funciona; as outras jornadas que a usam ficam para a rodada completa.
 
+Mudança que a plataforma não executa (comentário, bloco `when: platform` ou etiqueta da outra) não conta nela.
+
 O portão de código (`auditoria_dev.py gate`) cobra essas jornadas, e não a suíte inteira. A suíte inteira roda na
 `main` quando o responsável a dispara, ao fechar cada módulo (DEC-2021): `codigo/e2e-mobile/scripts/rodada-completa.sh` chama
 `--completa and|ios`, com `--modulo` para um só, e escreve o resumo com cada jornada que falhou.
@@ -219,11 +221,10 @@ def main() -> int:
     mapa = ad.mapa_de_capacidades()
     tocados = (citados & set(mapa)) | ad.rfs_pedidos(a.rfs, mapa)
     e2e, matriz = Path(ad.R, ad.JORNADAS_MOBILE), matriz_completa()
-    das_jornadas = {os.path.relpath(f, ad.JORNADAS_MOBILE) for f in alterados if ad.na_pasta(f, ad.JORNADAS_MOBILE)}
     saida = {}
     for plat, comp in COMPONENTE.items():
         muda_app = any(ad.na_pasta(f, ad.RAIZ_COMP[comp]) for f in alterados)
-        js, sem = escolher(e2e, plat, das_jornadas, tocados, matriz, muda_app, ad.muda_codigo_comum(alterados, plat))
+        js, sem = escolher(e2e, plat, ad.jornadas_alteradas(alterados, base, plat), tocados, matriz, muda_app, ad.muda_codigo_comum(alterados, plat))
         saida[plat] = {"jornadas": [{"modulo": m, "jornada": j, "motivos": mot} for (m, j), mot in js.items()],
                        "rfs_sem_jornada": sem, "minutos": minutos(e2e, plat, js), "minutos_de_todas": minutos(e2e, plat, jornadas(e2e, plat))}
     if a.json:
