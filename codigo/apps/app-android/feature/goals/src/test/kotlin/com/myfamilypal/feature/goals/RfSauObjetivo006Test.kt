@@ -37,12 +37,27 @@ class RfSauObjetivo006Test {
         vm.start(null)
         advanceUntilIdle()
         val goal = vm.snapshotNow().goal("g-waist")!!
-        assertEquals(GoalRules.DeleteConfirmation.Simple, GoalRules.deleteConfirmation(vm.deleteCount(goal)))
+        assertEquals(GoalRules.DeleteConfirmation.Simple, GoalRules.deleteConfirmation(goal.entryCount))
         vm.requestDelete("g-waist")
         vm.confirmDelete()
         advanceUntilIdle()
         assertNull(w.state.goals.firstOrNull { it.id == "g-waist" })
         assertNull(w.state.entries.firstOrNull { it.id == "e-waist-start" })
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) C01 Objetivo sem registros além do inicial - entries from before the goal are not counted and stay (DIV-2093)`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = GoalsViewModel(w.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        val waist = w.state.entries.filter { it.metric == FakeState.WAIST }.map { it.id }
+        assertTrue(waist.size > 1)
+        vm.requestDelete("g-waist")
+        vm.confirmDelete()
+        advanceUntilIdle()
+        assertNull(w.state.goals.firstOrNull { it.id == "g-waist" }, "the simple confirmation is enough")
+        assertEquals(waist - "e-waist-start", w.state.entries.filter { it.metric == FakeState.WAIST }.map { it.id })
     }
 
     @Test
@@ -52,7 +67,7 @@ class RfSauObjetivo006Test {
         vm.start(null)
         advanceUntilIdle()
         val goal = vm.snapshotNow().goal("g-weight")!!
-        val count = vm.deleteCount(goal)
+        val count = goal.entryCount
         assertTrue(count > 1)
         assertEquals(GoalRules.DeleteConfirmation.Reinforced, GoalRules.deleteConfirmation(count))
         vm.requestDelete("g-weight")

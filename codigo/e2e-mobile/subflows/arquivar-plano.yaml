@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: arquivar o plano de treino ativo
+---
+# PLANO: o nome do plano ativo. Parte da visão geral de Treinos e termina em "Sem plano de treino".
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: ".*Arquivar plano de treino.*"
+    timeout: 10000
+- tapOn: ".*Arquivar plano de treino.*"
+- extendedWaitUntil:
+    visible: "Arquivar “${PLANO}”\\?"
+    timeout: 10000
+- tapOn: "Arquivar"
+- extendedWaitUntil:
+    visible: "Sem plano de treino"
+    timeout: 30000
