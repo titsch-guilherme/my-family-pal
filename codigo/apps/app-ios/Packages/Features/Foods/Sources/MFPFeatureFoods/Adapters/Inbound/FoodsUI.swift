@@ -256,7 +256,7 @@ struct PickerField: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 HStack {
-                    // One line, as a `select`: a long name shrinks a little ("porção padrão" in 120 pt). Large text wraps.
+                    // One line, as a `select`: a long name shrinks a little. Large text wraps.
                     Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
