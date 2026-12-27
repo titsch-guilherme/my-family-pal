@@ -104,8 +104,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
-| E15 | 2026-12-27 | `df2055b3cb` | Local Linux (nuvem): Vitest (serviço) | passou | command-side 324, query-side 183 |
-| E16 | 2026-12-27 | `df2055b3cb` | Local (Vitest e captura do web, nuvem) | passou | suítes inteiras no web: workouts 485, goals 170, teclado 25; o app avisa quando o comando falha e mantém o que foi digitado (DIV-2180, DIV-2085); 31 capturas refeitas, ≥ 98,7% |
+| E15 | 2026-12-27 | `df2055b3cb` | Local Linux (nuvem): Vitest (serviço) | passou | PR titsch-guilherme/my-family-pal#906; command-side 324, query-side 183 |
+| E16 | 2026-12-27 | `df2055b3cb` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#906; suítes inteiras no web: workouts 485, goals 170, teclado 25; o app avisa quando o comando falha e mantém o que foi digitado (DIV-2180, DIV-2085); 31 capturas refeitas, ≥ 98,7% |
 | E17 | 2026-12-27 | `9c88178b00` | CI ci-app-android (JVM, na `main`) | passou | [run 52019189249](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52019189249), todos os módulos; o app Android não mudou depois |
 | E18 | 2026-12-26 | `d42ec084b` | Local (swift test, macOS) | passou | [PR 794](https://github.com/titsch-guilherme/my-family-pal/pull/794): pacote Goals, 105 testes; o pacote não mudou depois; no Core mudaram sessão, navegação e componentes da alimentação, e a suíte não foi repetida |
 
