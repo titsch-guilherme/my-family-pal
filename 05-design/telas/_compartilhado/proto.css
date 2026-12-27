@@ -205,3 +205,6 @@ a { color: inherit; }
 input.mfp-field__input,
 select.mfp-field__input,
 button.mfp-date-field__button { line-height: 23px; }
+/* A unidade ("kg", "min") acompanha o número: centrada por `translateY(-50%)`, ela ficava 1 px acima dele em parte
+   das posições. Com a mesma caixa e a mesma linha do campo, as duas linhas de base coincidem. */
+.mfp-field__unit { top: 0; bottom: 0; display: flex; align-items: center; transform: none; line-height: 23px; }
