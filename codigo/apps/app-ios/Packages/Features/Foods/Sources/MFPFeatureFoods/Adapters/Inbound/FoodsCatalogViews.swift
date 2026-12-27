@@ -441,7 +441,8 @@ struct FoodFormView: View {
 
     @ViewBuilder private func basis(_ c: FoodFormModel.Content) -> some View {
         if !c.editing {
-            MfpSegmentedControl(T.foodsHowToEnter, options: [T.foodsPer100g, T.foodsPerLabelServing, T.foodsByIngredients],
+            // The product of an ingredient's barcode has its values on the label: it is not made of ingredients.
+            MfpSegmentedControl(T.foodsHowToEnter, options: [T.foodsPer100g, T.foodsPerLabelServing] + (model.byLabel ? [] : [T.foodsByIngredients]),
                                 selected: FormBasis.allCases.firstIndex(of: c.form.basis) ?? 0, wraps: true) { i in
                 model.edit { $0.basis = FormBasis.allCases[i] }
             }
