@@ -29,6 +29,13 @@ name: "reler os Treinos até um texto aparecer"
       - scrollUntilVisible:
           element: "Objetivos"
           direction: UP
+      # No iPhone a rolagem pode parar com as abas embaixo do título fixo, e o toque cairia nele: vai até o começo.
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - swipe: { start: "50%, 45%", end: "50%, 80%", duration: 300 }
+            - waitForAnimationToEnd
       - tapOn: "Objetivos"
       - waitForAnimationToEnd
       - tapOn: "Treinos"
