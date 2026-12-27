@@ -9793,6 +9793,12 @@
       "aprovados": 8,
       "rejeitados": 2,
       "pendentes": 19
+    },
+    {
+      "rodada": "2026-12-27-r34",
+      "gerada_em": "2026-12-27T13:25:57",
+      "itens": 336,
+      "registrada_em": null
     }
   ],
   "auditorias": [
