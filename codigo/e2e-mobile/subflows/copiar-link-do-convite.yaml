@@ -14,8 +14,9 @@ name: copiar o link do convite da folha de compartilhamento
       - evalScript: ${output.textoDoConvite = maestro.copiedText}
       - evalScript: ${output.link = maestro.copiedText.match(/https:\/\/[a-z.-]+\/invite\/[A-Za-z0-9_-]+/)[0]}
       - back
-# iOS: a folha do sistema mostra só o título e o site do link. A pessoa toca em "Copiar" e cola o link onde quiser;
-# a jornada cola na barra de endereço do Safari para ler o link e volta ao app.
+# iOS: a folha do sistema mostra só o título e o site do link. Os simuladores do mesmo Mac podem dividir a área de
+# transferência, então a jornada fecha a folha e lê o link pela API pública (scripts/link-do-convite-pela-api.js). Só a
+# 01/03, que prova o link copiado, põe `output.lerLinkCopiado = true`: toca em "Copiar" e cola na barra do Safari.
 - runFlow:
     when:
       platform: iOS
@@ -23,5 +24,18 @@ name: copiar o link do convite da folha de compartilhamento
       - extendedWaitUntil:
           visible: "Copy|Copiar"
           timeout: 20000
-      - tapOn: "Copy|Copiar"
-      - runFlow: ler-link-copiado-no-safari.yaml
+      - runFlow:
+          when:
+            true: ${output.lerLinkCopiado === true}
+          commands:
+            - tapOn: "Copy|Copiar"
+            - runFlow: ler-link-copiado-no-safari.yaml
+      - runFlow:
+          when:
+            true: ${output.lerLinkCopiado !== true}
+          commands:
+            - tapOn: "Fechar"
+            - extendedWaitUntil:
+                notVisible: "Copy|Copiar"
+                timeout: 20000
+            - runScript: ../scripts/link-do-convite-pela-api.js
