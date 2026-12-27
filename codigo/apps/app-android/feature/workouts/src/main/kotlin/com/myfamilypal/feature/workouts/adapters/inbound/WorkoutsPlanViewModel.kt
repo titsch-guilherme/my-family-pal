@@ -189,6 +189,9 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** A read was left out because a change was on its way: whoever ends last reads again. */
     private var behind = false
 
+    /** Moves on with each change the service took: a read that started before it brings the workout or the plan as it was (DIV-2292). */
+    private var changed = 0
+
     /** Moves on when the days on the service stop being the ones a queued move was dragged over. */
     private var daysChanged = 0
 
@@ -198,7 +201,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun <T> inTurn(block: suspend () -> T): T {
         sending++
         try {
-            return writes.withLock { block() }
+            return writes.withLock { block().also { if ((it as Any?) !is MfpResult.Failure) changed++ } }
         } finally {
             sending--
             if (sending == 0 && behind) viewModelScope.launch { refresh() }
@@ -236,8 +239,13 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false) {
         val before = ui
         val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
-        val days = daysChanged
-        val r = workouts.overview(memberId)
+        var days: Int
+        var r: MfpResult<WorkoutsOverview>
+        do {
+            days = daysChanged
+            val at = changed
+            r = workouts.overview(memberId)
+        } while (at != changed && sending == 0)
         // A read started before the one on screen, and answered after it, would bring old days back.
         if (days < daysShown || keepView && waitsForAnother()) return
         behind = false
@@ -262,11 +270,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private suspend fun showUpdated(updated: Workout) {
         if (waitsForAnother()) return
         edit { it.copy(overview = it.overview.reordered(updated.id, updated.exercises)) }
+        val at = changed
         for (wait in SETTLE_WAITS) {
             delay(wait)
+            // A later change shows itself: waiting for this one would bring the order before it back (DIV-2292).
+            if (at != changed) return
             val days = daysChanged
             val r = workouts.overview(memberId)
-            if (waitsForAnother()) return
+            if (at != changed || waitsForAnother()) return
             if (days >= daysShown && r is MfpResult.Success && r.value.workouts.firstOrNull { it.id == updated.id }?.exercises == updated.exercises) {
                 val previous = ui?.takeIf { it.overview.member.id == r.value.member.id }
                 if (previous != null) {
