@@ -12,6 +12,7 @@ onFlowComplete:
 #
 # Cobre (requisito · caso):
 #   RF-SAU-EXECUCAO-016 · C04 Um lado de cada vez; C09 Digitar o tempo
+#   RF-SAU-EXERCICIO-002 · C03 Como o tempo é contado
 # Completa a jornada 36. Os 30 s e os 45 s do Gherkin são do exemplo; aqui o alvo é o de um treino novo, 1:00.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
@@ -42,6 +43,52 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
+
+# Como o tempo é contado: a ficha da Prancha diz contagem regressiva, e a da Corrida, cronômetro (EXERCICIO-002 C03). A
+# busca usa o começo do nome para o toque não cair no próprio campo.
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "pranch"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Prancha"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Prancha"
+- extendedWaitUntil:
+    visible: "Ilustração do exercício"
+    timeout: 20000
+- assertVisible: "Tempo com contagem regressiva"
+- tapOn: "Voltar"
+- scrollUntilVisible:
+    element: "pranch"
+    direction: UP
+    timeout: 30000
+- tapOn: "pranch"
+- eraseText: 20
+- inputText: "corrid"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Corrida"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Corrida"
+- extendedWaitUntil:
+    visible: "Ilustração do exercício"
+    timeout: 20000
+- assertVisible: "Distância e tempo \\(cronômetro\\)"
+- tapOn: "Voltar"
+- scrollUntilVisible:
+    element: "corrid"
+    direction: UP
+    timeout: 30000
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 20000
 
 # Treino com dois exercícios de contagem regressiva; o segundo é por lado.
 - runFlow: ../../subflows/abrir-novo-treino.yaml
