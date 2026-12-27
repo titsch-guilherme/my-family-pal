@@ -188,5 +188,29 @@ import AppKit
         #expect(try drawsNotice(host))
         #expect(session.flash == nil && goalsArrivalNotice(session).current == nil)
     }
+
+    @Test("[RF-SAU-OBJETIVO-002] O VoiceOver lê uma vez só o aviso de quem acabou de criar")
+    func announcedOnce() async throws {
+        let text = flashText(.goalCreated("Chegar a 61 kg"))
+        let system = MfpSnackbarCenter.announce
+        var heard: [String] = []
+        MfpSnackbarCenter.announce = { heard.append($0) }
+        defer { MfpSnackbarCenter.announce = system }
+        let model = GoalsListModel(useCases: w.useCases, session: session)
+        await model.refresh()
+        session.flash = .goalCreated("Chegar a 61 kg")
+        // The parent builds the screen more than once; only one of them appears.
+        _ = GoalsListView(model: model, sectionNav: AnyView(EmptyView()))
+        _ = GoalsListView(model: model, sectionNav: AnyView(EmptyView()))
+        #expect(!heard.contains(text), "nothing is read before the screen appears")
+        let host = NSHostingView(rootView: GoalsListView(model: model, sectionNav: AnyView(EmptyView())))
+        let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 390, height: 844), styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = host
+        window.orderFrontRegardless()
+        defer { window.close() }
+        await until { session.flash == nil }
+        #expect(heard.filter { $0 == text }.count == 1)
+    }
     #endif
 }

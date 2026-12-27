@@ -210,9 +210,10 @@ internal fun foodMacros(item: FoodSummary): List<MfpFoodMacro> {
 /** "1 unidade · 40 g · 120 kcal", or "100 g · 61 kcal" without a measure. */
 @Composable
 internal fun foodMeta(item: FoodSummary): String {
-    val total = FoodsFormat.amount(LocalContext.current.resources, item.baseAmount, item.liquid)
+    val res = LocalContext.current.resources
+    val total = FoodsFormat.amount(res, item.baseAmount, item.liquid)
     val kcal = FoodsFormat.num(item.perDefault.kcal, 0)
     val measure = item.defaultMeasure ?: return "$total · $kcal kcal"
-    val line = stringResource(R.string.foods_measure_line, FoodsFormat.num(item.defaultQuantity ?: 1.0, 2), FoodsFormat.defaultMeasureName(measure))
+    val line = stringResource(R.string.foods_measure_line, FoodsFormat.num(item.defaultQuantity ?: 1.0, 2), FoodsFormat.defaultMeasureName(res, measure))
     return stringResource(R.string.foods_item_meta, line, total, kcal)
 }

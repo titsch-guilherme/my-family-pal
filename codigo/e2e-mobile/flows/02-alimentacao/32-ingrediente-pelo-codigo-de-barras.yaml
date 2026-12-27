@@ -3,10 +3,11 @@ name: "[RF-ALI-RECEITA-013][RF-ALI-ALIMENTO-022][RF-ALI-ALIMENTO-016] 32 ingredi
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 32 — O ingrediente pelo código de barras (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 32 — O ingrediente pelo código de barras (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia escreve receitas e monta um alimento composto e escolhe os ingredientes digitando o código, de produtos que
 # ninguém tem e dos que ela acabou de cadastrar. Nada é simulado.
 #
@@ -15,7 +16,7 @@ onFlowComplete:
 #   RF-ALI-RECEITA-013 · C02 Código digitado; C03 Código não encontrado; C05 Desistir do código
 #   RF-ALI-ALIMENTO-016 · C03 Porção personalizada sem nome
 # Os códigos começam com 2, a faixa das etiquetas das lojas: nenhum catálogo os tem. A leitura pela câmera (C01) fica com
-# os testes da JVM.
+# os testes da JVM e os do Swift. Na linha do ingrediente o iPhone põe um espaço fixo antes do "·": o "." de LINHA aceita os dois.
 
 - runScript:
     file: ../../scripts/pre-voo.js
@@ -204,7 +205,7 @@ onFlowComplete:
     file: ../../subflows/medir-ingrediente.yaml
     env:
       GRAMAS: "100"
-      LINHA: "100 g · 150 kcal"
+      LINHA: "100 g.· 150 kcal"
 - scrollUntilVisible:
     element: "Iogurte com granola"
     direction: UP
@@ -223,7 +224,7 @@ onFlowComplete:
     file: ../../subflows/medir-ingrediente.yaml
     env:
       GRAMAS: "50"
-      LINHA: "50 g · 100 kcal"
+      LINHA: "50 g.· 100 kcal"
 - takeScreenshot: ${PLAT}-e2e-02-32-composto
 - scrollUntilVisible:
     element: "Nome da porção"
