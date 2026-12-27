@@ -68,12 +68,21 @@ onFlowComplete:
 - waitForAnimationToEnd
 - eraseText: 6
 - inputText: "45"
-- runFlow: ../../subflows/esperar-teclado.yaml
+# No iPhone, sem fechar o teclado antes, o toque na série seguinte cai nele, e o tempo vai para a série anterior.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - tapOn: "Tempo da série 2"
 - waitForAnimationToEnd
 - eraseText: 6
 - inputText: "45"
-- runFlow: ../../subflows/esperar-teclado.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - tapOn: "Tempo da série 3"
 - waitForAnimationToEnd
 - eraseText: 6

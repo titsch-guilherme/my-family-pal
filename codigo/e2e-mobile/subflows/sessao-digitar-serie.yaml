@@ -5,23 +5,24 @@ name: "digitar a carga e registrar a série atual"
 - tapOn: "Carga da série ${SERIE}"
 - eraseText: 8
 - inputText: ${CARGA}
-- runFlow:
-    when:
-      true: ${typeof REPS !== 'undefined'}
-    commands:
-      - runFlow: esperar-teclado.yaml
-      - tapOn: "Repetições da série ${SERIE}"
-      - eraseText: 4
-      - inputText: ${REPS}
-# No iPhone o teclado numérico sobe depois de digitar e leva o botão junto: espera a tecla de apagar e o fim da animação.
-# Num simulador em que o teclado some depois de digitar (sonda do rodar.sh), segue sem ele.
+# No iPhone a barra "Registrar série" fica sobre o teclado, e o do simulador some e volta: o toque em "Repetições" caía na
+# barra ou em nada, e as repetições entravam na carga. Rolar fecha o teclado, e o campo é achado com a tela parada.
 - runFlow:
     when:
       platform: iOS
     commands:
-      - extendedWaitUntil:
-          visible: "Delete"
-          timeout: 5000
-          optional: true
-      - waitForAnimationToEnd
+      - runFlow: fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      true: ${typeof REPS !== 'undefined'}
+    commands:
+      - tapOn: "Repetições da série ${SERIE}"
+      - eraseText: 4
+      - inputText: ${REPS}
+# Sem o teclado só há um "Registrar série" na tela, o de baixo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: fechar-teclado-da-folha.yaml
 - tapOn: "Registrar série"
