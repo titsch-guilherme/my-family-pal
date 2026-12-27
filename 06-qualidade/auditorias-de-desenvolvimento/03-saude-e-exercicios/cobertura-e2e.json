@@ -122,7 +122,8 @@
       "cenario": "C05",
       "titulo": "Abrir o treino sem iniciar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-executar-o-treino-ios"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -145,7 +146,8 @@
       "cenario": "C06",
       "titulo": "Tocar num exercício com o treino em andamento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-executar-o-treino-ios"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -522,7 +524,8 @@
       "cenario": "C06",
       "titulo": "Superset",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-executar-o-treino-ios"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -569,7 +572,8 @@
       "cenario": "C10",
       "titulo": "Guardar o novo descanso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-executar-o-treino-ios"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -990,7 +994,8 @@
       "cenario": "C06",
       "titulo": "Corrigir uma série no resumo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-executar-o-treino-ios"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -1337,7 +1342,8 @@
       "cenario": "C01",
       "titulo": "Iniciar a contagem regressiva",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1360,7 +1366,8 @@
       "cenario": "C02",
       "titulo": "Contagem chega ao fim",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1383,7 +1390,8 @@
       "cenario": "C03",
       "titulo": "Parar antes do fim",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1406,7 +1414,8 @@
       "cenario": "C04",
       "titulo": "Um lado de cada vez",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1429,7 +1438,8 @@
       "cenario": "C05",
       "titulo": "Registrar com o cronômetro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1452,7 +1462,8 @@
       "cenario": "C07",
       "titulo": "Pausar o relógio da série",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1475,7 +1486,8 @@
       "cenario": "C08",
       "titulo": "Cancelar sem registrar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1498,7 +1510,8 @@
       "cenario": "C09",
       "titulo": "Digitar o tempo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1521,7 +1534,8 @@
       "cenario": "C12",
       "titulo": "App fechado durante a contagem",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1944,7 +1958,8 @@
       "cenario": "C05",
       "titulo": "Exercício por tempo (proposta, 2026-12-24)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",

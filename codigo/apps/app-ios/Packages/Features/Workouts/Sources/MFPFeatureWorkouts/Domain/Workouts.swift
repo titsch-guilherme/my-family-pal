@@ -115,10 +115,10 @@ public enum WorkoutRules {
         WorkoutItem(id: id, exercise: exercise, sets: defaults.sets(of: exercise), restSeconds: defaults.restSeconds)
     }
 
-    /// Exercício adicionado durante a execução: sempre 3 séries e o descanso do app (RF-SAU-EXECUCAO-005 C03).
+    /// Exercício adicionado durante a execução: sempre 3 séries e o descanso do app (RF-SAU-EXECUCAO-005 C03);
+    /// com cronômetro, uma só, de 20 min (SAU-P-34).
     public static func newSessionItem(id: String, exercise: Exercise) -> WorkoutItem {
-        let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 60) : SetTarget(reps: 12)
-        return WorkoutItem(id: id, exercise: exercise, sets: Array(repeating: target, count: defaultNewSets))
+        WorkoutItem(id: id, exercise: exercise, sets: TrainingDefaults.app.sets(of: exercise))
     }
 
     /// "Adicionar N" da biblioteca: entram no fim do treino.

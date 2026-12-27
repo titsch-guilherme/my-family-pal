@@ -163,9 +163,13 @@ onFlowComplete:
 - tapOn:
     text: "Supino reto com barra.*"
     below: "Filtros"
+# "Sua última vez" fica no fim do detalhe, e o botão começa atrás da barra "Adicionar ao treino".
 - extendedWaitUntil:
-    visible: "Ver histórico"
+    visible: "Duplicar como exercício da família"
     timeout: 20000
+- scrollUntilVisible:
+    element: "Ver histórico"
+    direction: DOWN
 - tapOn: "Ver histórico"
 - extendedWaitUntil:
     visible: ".*135 × 12.*"
@@ -235,8 +239,11 @@ onFlowComplete:
           text: "Supino reto com barra.*"
           below: "Filtros"
       - extendedWaitUntil:
-          visible: "Ver histórico"
+          visible: "Duplicar como exercício da família"
           timeout: 20000
+      - scrollUntilVisible:
+          element: "Ver histórico"
+          direction: DOWN
       - tapOn: "Ver histórico"
 - extendedWaitUntil:
     visible: ".*61,2[0-9]? × 12.*"
