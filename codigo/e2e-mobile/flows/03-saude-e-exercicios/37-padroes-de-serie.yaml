@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-019] 37 padrões de série"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 37 — Padrões de série (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia monta um
+# Jornada 37 — Padrões de série (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia monta um
 # treino sem ter mudado os padrões, muda os padrões em Preferências, adiciona mais exercícios ao mesmo treino e muda os
 # padrões de um dependente.
 #
@@ -49,7 +50,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Remada curvada com barra"
     direction: DOWN
@@ -58,7 +59,7 @@ onFlowComplete:
 - tapOn: "remada curvada"
 - eraseText: 30
 - inputText: "prancha lateral"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Prancha lateral"
     direction: DOWN
@@ -78,7 +79,7 @@ onFlowComplete:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Cerca de .* · 2 exercícios · descanso padrão 1:30"
+    visible: "Cerca de .*·.2 exercícios.· descanso padrão 1:30"
     timeout: 30000
 - assertVisible:
     text: "3 × 12.*"
@@ -180,7 +181,7 @@ onFlowComplete:
     timeout: 30000
 - tapOn: "Buscar por nome"
 - inputText: "agachamento livre"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Agachamento livre"
     direction: DOWN
@@ -189,7 +190,7 @@ onFlowComplete:
 - tapOn: "agachamento livre"
 - eraseText: 30
 - inputText: "prancha"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Prancha"
     direction: DOWN
@@ -198,7 +199,7 @@ onFlowComplete:
 - tapOn: "prancha"
 - eraseText: 30
 - inputText: "corrida"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Corrida"
     direction: DOWN
@@ -218,7 +219,7 @@ onFlowComplete:
       - tapOn: ".*5 exercícios.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Cerca de .* · 5 exercícios · .*"
+    visible: "Cerca de .*·.5 exercícios.·.*"
     timeout: 20000
 - assertVisible:
     text: "3 × 12.*"
@@ -298,7 +299,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Remada curvada com barra"
     direction: DOWN

@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-016][RF-SAU-TREINO-018][RF-SAU-TREINO-019] 65 planos entre
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 65 — Planos entre dois adultos (módulo 03, Android). Caixa preta contra dev (ADR-0066): duas contas num
+# Jornada 65 — Planos entre dois adultos (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): duas contas num
 # aparelho, uma por vez. O Bruno entra na família da Ana, muda os próprios padrões de série e monta um plano; a Ana monta
 # um treino para ele, copia o plano dela para o perfil dele, vê os planos guardados da família e escolhe o do Bruno.
 # Nada é simulado.

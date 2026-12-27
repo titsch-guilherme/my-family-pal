@@ -271,6 +271,32 @@ import ViewInspector
         #expect(!created.hasMuscles)
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C03 O exercício sem grupo muscular fica fora do mapa do resumo, na tela")
+    func withoutMusclesInTheSummary() async throws {
+        let w = await World()
+        let free = try await w.uc.createCustomExercise(name: "Corrida na areia", primary: [], equipment: .other, logType: .duration, createdBy: World.g)
+        let press = try #require(try await w.gateway.exercises().first { $0.id == "incline-dumbbell-press" })
+        /// The summary of a free workout with these exercises, one set each: what the map says, and the texts on the screen.
+        func summary(_ exercises: [Exercise]) async throws -> (map: String, texts: [String]) {
+            var s = try await w.start(nil)
+            for (i, e) in exercises.enumerated() {
+                SessionRules.addExercise(&s, e, id: "x\(i)", history: [])
+                _ = SessionRules.logSet(&s, exercise: i, set: 0, value: e.logType == .duration ? LoggedSet(durationSeconds: 60) : LoggedSet(loadKg: 20, reps: 10), at: w.clock.now)
+            }
+            s.endedAt = w.clock.now
+            let flow = WorkoutsFlow(memberId: World.g)
+            flow.session = s
+            let view = SummaryView(model: SummaryModel(useCases: w.uc, flow: flow), onSaved: {}, onDiscarded: {})
+            let map = try view.inspect().find(MfpMuscleMap.self).hStack().accessibilityLabel().string()
+            return (map, try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() })
+        }
+        let both = try await summary([press, free])
+        #expect(both.texts.contains("Corrida na areia"))
+        #expect(both.map == (try await summary([press])).map && !both.map.isEmpty)
+        // Alone, it paints nothing.
+        #expect(try await summary([free]).map.isEmpty)
+    }
+
     @Test("[RF-SAU-EXERCICIO-003] C05 Exercício por tempo na tela: as cinco formas de registrar e o que cada uma quer dizer")
     func timedChoices() async throws {
         let w = await World()

@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-006][RF-SAU-TREINO-010] 44 do plano por estrutura ao seman
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 44 — Do plano por estrutura ao semanal (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 44 — Do plano por estrutura ao semanal (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia cria um plano por estrutura com um treino e muda o modelo para o semanal. Nada é simulado.
 #
 # Cobre (requisito · caso):
