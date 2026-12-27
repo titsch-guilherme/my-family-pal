@@ -41,7 +41,7 @@ extension ViewInspection: @retroactive InspectionEmissary {}
         #expect(router.homeShortcuts.map(\.id) == ["nutrition/recipes", "health/measurements"])
 
         let module = HomeModule(gateway: FakeHomeGateway(), clock: { FakeHomeGateway.timeOf(nil) })
-        let model = module.makeModel(preferences: router.preferences, connectivity: nil)
+        let model = module.makeModel(preferences: router.preferences, connectivity: nil, deviceWorkout: { _ in nil })
         await model.start(HomeLaunched())
         let home = module.makeRootView(model: model, navigator: NoNavigation(), shortcuts: router.homeShortcuts, launched: HomeLaunched())
         let texts = try home.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
