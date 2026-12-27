@@ -130,6 +130,16 @@ onFlowComplete:
     timeout: 20000
 
 # Rosca direta e Tríceps corda em superset: subir um leva os dois, na mesma ordem (C03).
+# A leitura do serviço pode chegar com a ordem de antes e trocar a lista debaixo do toque (família da DIV-243): espera.
+- extendedWaitUntil:
+    visible: "Ordem salva"
+    timeout: 25000
+    optional: true
+- extendedWaitUntil:
+    visible:
+      text: "Rosca direta"
+      below: "Remada curvada com barra"
+    timeout: 20000
 - waitForAnimationToEnd
 - tapOn: "Ações de Rosca direta"
 - waitForAnimationToEnd

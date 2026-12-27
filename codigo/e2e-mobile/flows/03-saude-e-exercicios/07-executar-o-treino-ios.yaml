@@ -107,6 +107,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Barra fixa, .*"
     timeout: 30000
+# O aviso do treino em andamento entra no alto e empurra a lista: espera ela assentar para o toque não cair no de cima.
+- waitForAnimationToEnd
 - tapOn: "Barra fixa, .*"
 - extendedWaitUntil:
     visible: "Exercício 2 de 2( · .*)?"
