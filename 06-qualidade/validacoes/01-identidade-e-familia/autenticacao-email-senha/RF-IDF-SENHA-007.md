@@ -50,20 +50,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Item no perfil | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C01 Item no perfil | and |  |  |  |  |  |
 | C01 Item no perfil | ios |  |  |  |  |  |
 | C02 Conta só com Google | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C02 Conta só com Google | and |  |  |  |  |  |
 | C02 Conta só com Google | ios |  |  |  |  |  |
 | C03 Trocar | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C03 Trocar | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C03 Trocar | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C03 Trocar | and |  |  |  |  |  |
 | C03 Trocar | ios |  |  |  |  |  |
 | C04 Senha atual errada | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C04 Senha atual errada | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-senha-007.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C04 Senha atual errada | and |  |  |  |  |  |
 | C04 Senha atual errada | ios |  |  |  |  |  |
+| C01 Item no perfil | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpLaunchTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Conta só com Google | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordViewModelsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Trocar | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpLaunchTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Senha atual errada | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
+| E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 

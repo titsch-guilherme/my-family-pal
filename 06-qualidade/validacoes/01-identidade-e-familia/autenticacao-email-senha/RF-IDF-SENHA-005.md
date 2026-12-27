@@ -48,28 +48,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Tamanho | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C01 Tamanho | web | unitário (Vitest) | `codigo/apps/web-app/shell/tests/rf-idf-senha-rules.test.ts` | Local (Vitest, Linux) | E2 | passou |
-| C01 Tamanho | and |  |  |  |  |  |
 | C01 Tamanho | ios |  |  |  |  |  |
 | C02 Sem regra de composição | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C02 Sem regra de composição | web | unitário (Vitest) | `codigo/apps/web-app/shell/tests/rf-idf-senha-rules.test.ts` | Local (Vitest, Linux) | E2 | passou |
-| C02 Sem regra de composição | and |  |  |  |  |  |
 | C02 Sem regra de composição | ios |  |  |  |  |  |
 | C03 Senha igual ao e-mail | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C03 Senha igual ao e-mail | web | unitário (Vitest) | `codigo/apps/web-app/shell/tests/rf-idf-senha-rules.test.ts` | Local (Vitest, Linux) | E2 | passou |
-| C03 Senha igual ao e-mail | and |  |  |  |  |  |
 | C03 Senha igual ao e-mail | ios |  |  |  |  |  |
 | C04 Senha comum | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C04 Senha comum | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C04 Senha comum | and |  |  |  |  |  |
 | C04 Senha comum | ios |  |  |  |  |  |
 | C05 Indicação ao digitar | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C05 Indicação ao digitar | and |  |  |  |  |  |
 | C05 Indicação ao digitar | ios |  |  |  |  |  |
 | C06 Servidor confere as mesmas regras | id-fam | unitário (Vitest, gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C06 Servidor confere as mesmas regras | id-fam | mockado (Vitest, comandos HTTP com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C06 Servidor confere as mesmas regras | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C06 Servidor confere as mesmas regras | web | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no web | — | — | — |
 | C06 Servidor confere as mesmas regras | and | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no Android | — | — | — |
+| C01 Tamanho | and | unitário | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Sem regra de composição | and | unitário | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Senha igual ao e-mail | and | unitário | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Senha comum | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Indicação ao digitar | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
+| E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
