@@ -2182,9 +2182,11 @@ def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], base: st
             continue
         if any(c["status"] != "passou" for c in casos):
             out.append(f"{rot}: não passou{porque}")
-        dela = tuple(sorted(os.path.relpath(a, Path(R).resolve()) for a in jp.percurso(arq, plat)[0]))
+        arqs = jp.percurso(arq, plat)[0]
+        dela = [*(os.path.relpath(a, Path(R).resolve()) for a in arqs),
+                *(f"{JORNADAS_MOBILE}/{p}" for p in jp.pecas_implicitas(arqs, plat))]   # rodar.sh, config.yaml: ninguém os cita
         rfs = [m for m in motivos if any(l["rf"] == m for l in matriz)]
-        codigo = [([*dela], [])] + [pastas(mod, rf) for rf in rfs]
+        codigo = [(dela, [])] + [pastas(mod, rf) for rf in rfs]
         if any(_mudou_no_pr(c["sha"], base, tuple(sorted(ps)), tuple(sorted(fora))) for c in casos for ps, fora in codigo):
             out.append(f"{rot}: o PR mudou a jornada ou a tela depois da rodada{porque}")
     return out

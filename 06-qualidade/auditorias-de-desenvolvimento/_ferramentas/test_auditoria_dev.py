@@ -459,12 +459,12 @@ class JourneysOfThePrTest(unittest.TestCase):
 
     MOD, SCREEN = "03-a", "codigo/apps/app-android/feature/a"
 
-    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x"):
+    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back"):
         with tempfile.TemporaryDirectory() as raiz:
             fluxo = Path(raiz, "codigo/e2e-mobile/flows/03-a/01-x.yaml")
             sub = Path(raiz, "codigo/e2e-mobile/subflows/s.yaml")
             for p, texto in ((fluxo, f'appId: x\nname: "[{RF_A}] 01 x"\ntags:\n  - and\n---\n- runFlow: ../../subflows/s.yaml\n'),
-                             (sub, "appId: x\n---\n- back\n")):
+                             (sub, f"appId: x\n---\n{passo}\n")):
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(texto, encoding="utf-8")
             casos = [{"nome": nome, "status": status, "sha": "abc"}] if status else []
@@ -483,8 +483,14 @@ class JourneysOfThePrTest(unittest.TestCase):
         self.assertIn("sem resultado", self.owed(nome="another journey")[0])
 
     def test_what_the_pull_request_changes_after_the_run_outdates_it(self):
-        for f in ("codigo/e2e-mobile/flows/03-a/01-x.yaml", "codigo/e2e-mobile/subflows/s.yaml", self.SCREEN):
+        for f in ("codigo/e2e-mobile/flows/03-a/01-x.yaml", "codigo/e2e-mobile/subflows/s.yaml", self.SCREEN,
+                  "codigo/e2e-mobile/scripts/rodar.sh", "codigo/e2e-mobile/config.yaml"):
             self.assertIn("depois da rodada", self.owed(mudou=[f])[0], f)
+
+    def test_the_invite_link_script_only_counts_for_a_journey_that_opens_a_link(self):
+        script = "codigo/e2e-mobile/scripts/link-do-convite.sh"
+        self.assertEqual(self.owed(mudou=[script]), [])
+        self.assertIn("depois da rodada", self.owed(mudou=[script], passo="- openLink: x")[0])
 
     def test_the_screen_only_counts_when_an_rf_picked_the_journey(self):
         self.assertEqual(self.owed(mudou=[self.SCREEN], motivos=["passa por `subflows/s.yaml`"]), [])

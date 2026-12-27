@@ -101,6 +101,11 @@ def _usa_link(arquivos: frozenset[Path]) -> bool:
     return any("openLink" in a.read_text(encoding="utf-8") for a in arquivos if a.suffix != ".js")
 
 
+def pecas_implicitas(arquivos: frozenset[Path], plat: str) -> tuple[str, ...]:
+    """As peças (relativas a `e2e`) de que uma jornada depende sem as citar, pelos arquivos por que ela passa."""
+    return (*DE_TODAS, *((DO_CONVITE,) if plat == "and" and _usa_link(arquivos) else ()))
+
+
 def escolher(e2e: Path, plat: str, alterados: set[str], tocados: set[str], matriz: list[dict], muda_app: bool) -> tuple[dict, list[str]]:
     """({(módulo, jornada): motivos}, RFs tocados sem jornada na plataforma).
 
@@ -125,10 +130,8 @@ def escolher(e2e: Path, plat: str, alterados: set[str], tocados: set[str], matri
     passa = {j: percurso(arq.resolve(), plat) for j, arq in todas.items()}
     usam: dict[str, set] = {}
     for f in sorted(alterados):
-        if f in DE_TODAS:
-            usam[f] = set(todas)
-        elif f == DO_CONVITE:
-            usam[f] = {j for j, (arqs, _) in passa.items() if _usa_link(arqs)} if plat == "and" else set()
+        if f in DE_TODAS or f == DO_CONVITE:
+            usam[f] = {j for j, (arqs, _) in passa.items() if f in pecas_implicitas(arqs, plat)}
         elif f.startswith(("subflows/", "scripts/")):
             usam[f] = {j for j, (arqs, _) in passa.items() if raiz / f in arqs}
     faltam = {f for f, js in usam.items() if js and not js & set(escolhidas)}
@@ -176,6 +179,8 @@ def rodar_completa(plat: str, modulo: str | None) -> int:
             if ad.roda_jornadas(mod, s) != plat:
                 continue
             # Um módulo que falha não para os outros: o resumo sai com o que cada um deixou.
+            # O resultado de antes sai já: a suíte pulada (ex.: sem o Maestro no PATH) não pode aparecer como passada nesta rodada.
+            Path(ad.arquivo_da_suite(mod, s)).unlink(missing_ok=True)
             subprocess.run([sys.executable, "-I", ad.__file__, "testes", mod, "--executar", "--componentes", f"{s['componente']}/{s['nome']}"],
                            cwd=ad.R)
             casos = {c["nome"]: c["status"] for c in ad.casos_junit(ad.arquivo_da_suite(mod, s))}

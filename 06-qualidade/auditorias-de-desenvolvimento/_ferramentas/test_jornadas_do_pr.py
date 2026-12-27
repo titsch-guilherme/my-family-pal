@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
 import jornadas_do_pr as jp  # noqa: E402
@@ -95,6 +96,22 @@ class CompleteRunSummaryTest(unittest.TestCase):
         texto, passou = jp.resumo_da_rodada("ios", {MOD: {"01-a": "passou"}}, "abc", "d")
         self.assertTrue(passou)
         self.assertNotIn("| Jornada |", texto)
+
+
+class CompleteRunTest(unittest.TestCase):
+    def test_a_skipped_suite_does_not_pass_with_the_result_of_an_earlier_run(self):
+        """`testes` skips the suite when the Maestro is missing and leaves the old file where it was."""
+        with tempfile.TemporaryDirectory() as raiz:
+            resultado = Path(raiz, "app-android__e2e.xml")
+            resultado.write_text('<testsuites><testsuite><testcase name="a"/></testsuite></testsuites>', encoding="utf-8")
+            suite = {"componente": "app-android", "nome": "e2e"}
+            with mock.patch.multiple(jp.ad, R=raiz, config=lambda m: {"suites": [suite]}, roda_jornadas=lambda m, s: "and",
+                                     arquivo_da_suite=lambda m, s: str(resultado), jornadas_da_suite=lambda m, s: {"01-a": "a"},
+                                     sha_atual=lambda: "abc"), \
+                    mock.patch.object(jp, "jornadas", lambda e2e, plat: {(MOD, "01-a"): None}), \
+                    mock.patch.object(jp.subprocess, "run"), mock.patch("builtins.print"):
+                self.assertEqual(jp.rodar_completa("and", None), 1)
+            self.assertIn("sem resultado", Path(raiz, jp.ad.PASTA, jp.ad.LOCAL, "rodada-completa-and.md").read_text(encoding="utf-8"))
 
 
 class RepositoryTest(unittest.TestCase):
