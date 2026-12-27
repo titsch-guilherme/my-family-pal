@@ -137,6 +137,13 @@ class FoodsChanges @Inject constructor() {
     fun keepStale(key: String) = _keptStale.update { it + key }
 
     fun take(): FoodsNotice? = _notice.value.also { _notice.value = null }
+
+    /** The day being opened, the notices kept and the message not shown yet are the account's (DIV-2212). */
+    fun signedOut() {
+        loggedDay = null
+        _keptStale.value = emptySet()
+        _notice.value = null
+    }
 }
 
 abstract class FoodsBaseViewModel(protected val useCases: FoodsUseCases, protected val changes: FoodsChanges) : ViewModel() {

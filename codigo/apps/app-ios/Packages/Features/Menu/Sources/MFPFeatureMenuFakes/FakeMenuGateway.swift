@@ -54,6 +54,10 @@ public let fakeMenuRestrictions: [String: MemberRestrictions] = [
     "lia": MemberRestrictions("lia", diet: nil, restrictions: ["allergy-peanut"], excludedAllergens: ["peanut"]),
 ]
 
+/// A food the family marked for a meal of the menu (RF-ALI-ALIMENTO-019).
+public let fakeMenuFood = RecipeInfo(recipeId: "alimento-pao-de-queijo-da-vo", name: "Pão de queijo da vó", meals: [.breakfast], allergens: ["milk"],
+                                     notForDiets: [], allergenSources: [:])
+
 private func recipeOf(_ id: String) -> FakeMenuRecipe { fakeMenuRecipes.first { $0.recipeId == id }! }
 
 public func fakeMeal(_ date: MenuDay, _ meal: Meal, _ recipeId: String, _ servings: [Double]) -> MenuMeal {
@@ -302,6 +306,12 @@ public actor FakeMenuGateway: MenuGateway {
         try check()
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refuse("recipe-not-found") }
         return RecipeInfo(recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources: r.allergenSources)
+    }
+
+    public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
+        try check()
+        guard foodId == fakeMenuFood.recipeId else { throw refuse("food-not-found") }
+        return fakeMenuFood
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions? {

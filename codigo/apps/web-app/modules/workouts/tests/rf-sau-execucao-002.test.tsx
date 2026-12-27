@@ -134,7 +134,7 @@ describe('RF-SAU-EXECUCAO-002 Registrar série', () => {
     await heading('Pullover com halter');
     await click('Registrar série');
     // Nothing is shown as done when the service refused it: the set comes back with the message.
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(await screen.findByRole('textbox', { name: 'Carga da série 1' })).toBeTruthy();
     expect(pullover(fake).sets[0]!.completedAt).toBeUndefined();
   });

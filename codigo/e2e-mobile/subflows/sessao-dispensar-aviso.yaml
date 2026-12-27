@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "dispensar o pedido de aviso do descanso"
+---
+# Só na primeira série registrada no aparelho. No Android a folha vem antes de registrar; no iPhone, depois, com animação.
+- extendedWaitUntil:
+    visible: "Agora não"
+    timeout: 5000
+    optional: true
+- runFlow:
+    when:
+      visible: "Agora não"
+    commands:
+      - tapOn: "Agora não"
+      - waitForAnimationToEnd

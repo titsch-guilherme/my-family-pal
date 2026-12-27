@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: "abrir um treino da visão geral"
+---
+# Da visão geral dos Treinos, abre o treino NOME e para com "Ações do treino" na tela.
+# No iPhone a linha do treino pode ser lida inteira ("nome, resumo, hoje"); no Android o nome é um texto só dele, e o
+# cartão do plano também cita o treino ("próximo: Dia 1, NOME"), que não pode ser tocado no lugar da linha.
+# env: NOME.
+- evalScript: "${output.linhaDoTreino = PLAT == 'ios' ? '(?!.*próximo: )(.*, )?' + NOME + '(, .*)?' : NOME}"
+- runFlow:
+    file: plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ${output.linhaDoTreino}
+- scrollUntilVisible:
+    element: ${output.linhaDoTreino}
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn: ${output.linhaDoTreino}
+- waitForAnimationToEnd
+# O toque com a lista ainda se acomodando pode se perder: toca de novo se a visão geral continuar na tela.
+- repeat:
+    times: 2
+    while:
+      visible: "Adicionar treino|Criar plano de treino"
+    commands:
+      - tapOn: ${output.linhaDoTreino}
+      - waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Ações do treino"
+    direction: UP

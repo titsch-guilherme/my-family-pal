@@ -8,7 +8,10 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.testing.ContractSchemas
+import com.myfamilypal.core.testing.EN_US
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.core.testing.PT_BR
+import com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource
 import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
 import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
 import com.myfamilypal.feature.workouts.domain.CopyScope
@@ -19,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.PlanPlacement
 import com.myfamilypal.feature.workouts.domain.PlanSlot
@@ -58,6 +62,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import java.io.IOException
 import java.time.Clock
+import java.util.Locale
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -76,6 +81,9 @@ class HttpHealthStoreTest {
     private val calls = mutableListOf<Call>()
     private var offline = false
 
+    /** The service does the command, but its answer never arrives. */
+    private var answersLost = false
+
     /** The status FinishWorkoutSession answers with (null: accepted). */
     private var finishRefusal: HttpStatusCode? = null
 
@@ -90,7 +98,7 @@ class HttpHealthStoreTest {
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"admin","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-theo","displayName":"Theo","kind":"dependent","status":"active","isGuardianOf":false}],"nextToken":null}"""
-    private val workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
+    private var workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
         "exercises":[{"exerciseId":"pull-up","sets":[{"reps":8},{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"Barra fixa","logType":"reps","equipment":"bodyweight"}],
         "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
     private var plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
@@ -104,6 +112,7 @@ class HttpHealthStoreTest {
         if (path.startsWith("/api/health/")) {
             if (offline) throw IOException("no network")
             calls += Call(request, name, body)
+            if (answersLost && request.method == HttpMethod.Post) throw IOException("the answer was lost")
             if (name == "FinishWorkoutSession") queuedAtFinish = cache.get(HttpSessionArchive.KEY)
         }
         val q = request.url.parameters
@@ -180,6 +189,27 @@ class HttpHealthStoreTest {
     }
 
     @Test
+    fun `(RF-SAU-EXERCICIO-001) C03 Busca no idioma do app depois de trocar o idioma com o app aberto (DIV-2295)`() = runTest {
+        val kept = HttpHealthStore(ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" })), clock, baseCatalog = ExerciseCatalogSource::load)
+        suspend fun row() = kept.exercises.catalog().ok().let { c ->
+            assertEquals(c.exercises.first { it.id == "barbell-bent-over-row" }, kept.exercises.get("barbell-bent-over-row").ok(), "the detail follows the list")
+            c.exercises.first { it.id == "barbell-bent-over-row" }.name to c.vocabulary.muscles[Muscles.BACK]
+        }
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(PT_BR)
+            val portuguese = row()
+            Locale.setDefault(EN_US)
+            assertEquals("Barbell bent-over row" to "Back", row())
+            Locale.setDefault(PT_BR)
+            assertEquals(portuguese, row(), "and back")
+            assertTrue(portuguese.first.startsWith("Remada"), portuguese.first)
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
+    @Test
     fun `(RF-SAU-EXERCICIO-007) the family video is read from the service and changed by its contract`() = runTest {
         val e = store.exercises
         assertEquals(ExerciseVideo("https://youtu.be/abc123XYZ_0", "m-mar", LocalDate.of(2026, 12, 7)), e.video("fam-1").ok(), "the day is the one of the person's time zone")
@@ -190,6 +220,37 @@ class HttpHealthStoreTest {
         assertNull(e.setVideo("fam-1", null).ok())
         assertValid("SetExerciseVideo")
         assertEquals(JsonNull, command("SetExerciseVideo").body!!.jsonObject["url"])
+    }
+
+    /** What the service answers for w-1 with the exercises in [order]: it keeps their order and no id for them. */
+    private fun workoutOf(vararg order: String) = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
+        "exercises":[${order.joinToString { """{"exerciseId":"$it","sets":[{"reps":12}],"restSeconds":90,"supersetGroup":null,"exerciseName":"$it","logType":"weight_reps","equipment":"barbell"}""" }}],
+        "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 Mover para cima e depois para baixo mexe no mesmo exercicio (DIV-2293)`() = runTest {
+        val r = store.workoutRepository
+        workout = workoutOf("row", "curl", "pushdown")
+        val before = r.get("w-1").ok()
+        val curl = before.exercises[1].id
+        val up = r.save(before.copy(exercises = Workouts.move(before.exercises, curl, up = true))).ok()
+        assertEquals(listOf("curl", "row", "pushdown"), up.exercises.map { it.exerciseId })
+
+        workout = workoutOf("curl", "row", "pushdown")
+        val read = r.get("w-1").ok()
+        assertEquals(up.exercises.map { it.id }, read.exercises.map { it.id }, "the service reads the same ids the screen kept")
+        assertEquals(listOf("row", "curl", "pushdown"), Workouts.move(read.exercises, up.exercises.first().id, up = false).map { it.exerciseId })
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 O mesmo exercicio duas vezes no treino tem um id para cada vez (DIV-2293)`() = runTest {
+        val r = store.workoutRepository
+        workout = workoutOf("curl", "row", "curl")
+        val before = r.get("w-1").ok()
+        assertEquals(3, before.exercises.map { it.id }.toSet().size)
+        val moved = r.save(before.copy(exercises = Workouts.move(before.exercises, before.exercises[2].id, up = true))).ok()
+        workout = workoutOf("curl", "curl", "row")
+        assertEquals(r.get("w-1").ok().exercises.map { it.id }, moved.exercises.map { it.id })
     }
 
     @Test
@@ -223,6 +284,58 @@ class HttpHealthStoreTest {
         assertNotEquals("s-quick", command("LogWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
         r.logDone(QuickLog("s-quick-2", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), null)).ok()
         assertValid("LogWorkoutSession")
+    }
+
+    @Test
+    fun `DIV-2099 a creation sent again after a lost answer goes with the same key, so nothing is made twice`() = runTest {
+        val r = store.workoutRepository
+        fun workout() = Workout("device-${System.nanoTime()}", "m-mar", "Push A", listOf(item("push-up")))
+        val draft = ExerciseDraft("Remada", listOf("back"), emptyList(), "machine", LogType.WeightReps)
+        val creations = mapOf<String, suspend () -> MfpResult<*>>(
+            "CreateWorkout" to { r.create(workout(), null) },
+            "CreateCustomExercise" to { store.exercises.createCustom(draft) },
+            "CopyWorkout" to { r.copy(CopyScope.Workout, "w-1", "m-theo") },
+            "SetWorkoutPlan" to { r.savePlan(WorkoutPlan("new-${System.nanoTime()}", "m-mar", "Ciclo novo", PlanModel.Cycle, cycle = listOf("w-1"))) },
+        )
+        for ((name, create) in creations) {
+            fun keys() = calls.filter { it.name == name }.map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] }
+            answersLost = true
+            assertIs<MfpResult.Failure>(create())
+            answersLost = false
+            create().ok()
+            assertEquals(1, keys().toSet().size, "$name again is the same creation")
+            create().ok()
+            if (name != "SetWorkoutPlan") assertEquals(2, keys().toSet().size, "$name after an answer is a new creation")
+        }
+    }
+
+    @Test
+    fun `DIV-2174 DIV-2175 removing a day and choosing a plan again after a lost answer go with the same key`() = runTest {
+        val r = store.workoutRepository
+        fun keys(name: String) = calls.filter { it.name == name }.map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] }
+        val plan = WorkoutPlan("p-1", "m-mar", "Ciclo", PlanModel.Cycle, cycle = listOf("w-1", "w-2", "w-1"))
+        answersLost = true
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan, 0))
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan, 0))
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan.copy(cycle = listOf("w-2", "w-1")), 0))
+        assertValid("RemoveWorkoutFromPlan")
+        val (first, again, nextDay) = keys("RemoveWorkoutFromPlan")
+        assertEquals(first, again, "the same day of the same plan")
+        assertNotEquals(first, nextDay, "the plan without it: another day")
+
+        val week = WorkoutPlan("p-3", "m-mar", "Semana", PlanModel.Weekly, weekly = mapOf(DayOfWeek.MONDAY to "w-1", DayOfWeek.TUESDAY to "w-2"))
+        repeat(2) { assertIs<MfpResult.Failure>(r.removeFromPlan(week, 0)) }
+        assertIs<MfpResult.Failure>(r.removeFromPlan(week.copy(weekly = week.weekly + (DayOfWeek.MONDAY to "w-3")), 0))
+        val (monday, mondayAgain, newMonday) = keys("RemoveWorkoutFromPlan").drop(3)
+        assertEquals(monday, mondayAgain, "the same day of the same week")
+        assertNotEquals(monday, newMonday, "another workout was put on that day meanwhile")
+
+        assertIs<MfpResult.Failure>(r.choosePlan("m-mar", "p-2"))
+        answersLost = false
+        r.choosePlan("m-mar", "p-2").ok()
+        r.choosePlan("m-mar", "p-2").ok()
+        assertEquals(2, keys("ChooseWorkoutPlan").toSet().size, "one copy for the lost answer, another when asked again")
+        assertEquals(keys("ChooseWorkoutPlan")[0], keys("ChooseWorkoutPlan")[1])
     }
 
     @Test

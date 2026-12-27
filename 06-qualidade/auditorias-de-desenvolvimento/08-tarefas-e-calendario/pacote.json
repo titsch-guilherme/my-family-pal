@@ -164,10 +164,10 @@
     "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:common.moreActions": "7a9cf56dc09b0eb4",
-    "TEXTO:common.network": "7d5f79ebad596a25",
+    "TEXTO:common.network": "2d3181208cde3a98",
     "TEXTO:common.notNow": "045759acae76469c",
     "TEXTO:common.optional": "edbc77457a5be3b6",
-    "TEXTO:common.retry": "d025101e9a5c78a6",
+    "TEXTO:common.retry": "f8736b6b99eaf29c",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:common.undo": "7f5b270ec12e7d33",
     "TEXTO:common.youSuffix": "29c2bdea993683ea",
@@ -2144,6 +2144,15 @@
       "para": "b0f3569769f0cbe6"
     },
     {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2098",
+      "em": "2026-12-26T10:10:39",
+      "sha": "cabee45d91",
+      "de": "d025101e9a5c78a6",
+      "para": "5ab68657e3c8c832"
+    },
+    {
       "item": "TEXTO:addFood.search",
       "classe": "mecanica",
       "ref": "DIV-2220",
@@ -2151,6 +2160,33 @@
       "sha": "9b516d6b4",
       "de": "c9f23b52bee1a59b",
       "para": "07fa7160ccc9f1c3"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2178",
+      "em": "2026-12-26T20:50:29",
+      "sha": "e7daf20b96",
+      "de": "7d5f79ebad596a25",
+      "para": "cc3d8e0a5a2e2b52"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2186",
+      "em": "2026-12-27T01:37:41",
+      "sha": "c0e9171a0c",
+      "de": "cc3d8e0a5a2e2b52",
+      "para": "2d3181208cde3a98"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2163",
+      "em": "2026-12-27T01:37:42",
+      "sha": "c0e9171a0c",
+      "de": "5ab68657e3c8c832",
+      "para": "f8736b6b99eaf29c"
     }
   ]
 }

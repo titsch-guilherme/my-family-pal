@@ -62,12 +62,27 @@ public protocol WorkoutsGateway: Sendable {
     func workouts(memberId: String) async throws -> [Workout]
     /// Cria ou altera; devolve o id do treino (o do serviço, quando cria: DEC-050).
     @discardableResult func saveWorkout(_ w: Workout) async throws -> String
+    /// A new workout in its `placement` of the active plan; without one, or without an active plan, it is free
+    /// (RN-SAU-TREINO-017). Returns the service's id.
+    @discardableResult func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String
     func deleteWorkout(id: String) async throws
     func plan(memberId: String) async throws -> WorkoutPlan?
     /// Os padrões de série do membro; quem não escolheu recebe os do app (RF-SAU-TREINO-019).
     func trainingDefaults(memberId: String) async throws -> TrainingDefaults
     /// Devolve o id do plano que o serviço guardou (DEC-050).
     @discardableResult func savePlan(_ p: WorkoutPlan) async throws -> String
+    /// A new plan, which becomes the active one; the one active before goes to the saved ones.
+    @discardableResult func createPlan(_ p: WorkoutPlan) async throws -> String
+    /// Takes the workout of a day out of the active plan: the position of the cycle, or the weekday from Monday (RF-SAU-TREINO-017).
+    func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws
+    /// The active plan, the family's saved plans and the free workouts of the member (RF-SAU-TREINO-018).
+    func plans(memberId: String) async throws -> PlanShelf
+    /// The active plan goes to the saved ones.
+    func archivePlan(id: String) async throws
+    /// A saved plan becomes the member's active one: their own as it was, someone else's as an independent copy.
+    func choosePlan(id: String, memberId: String) async throws
+    /// Deletes a saved plan; its workouts stay.
+    func deletePlan(id: String) async throws
     @discardableResult func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy
     @discardableResult func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy
     // Sessões
@@ -75,6 +90,10 @@ public protocol WorkoutsGateway: Sendable {
     /// do plano e o treino criado com "salvar como novo", como o serviço respondeu.
     @discardableResult func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish
     func discardSession(id: String) async throws
+    /// O resumo de um treino já salvo (RF-SAU-EXECUCAO-017).
+    func savedSession(id: String) async throws -> SavedSession
+    /// Leva para o treino as mudanças de uma sessão salva; `key` é a mesma ao repetir um pedido que falhou.
+    func takeToWorkout(sessionId: String, options: SaveOptions, key: String) async throws -> SavedTake
 }
 
 /// Resposta do FinishWorkoutSession: `nextWorkoutId` nulo sem plano ativo; `createdWorkoutId` só com "salvar como novo".
@@ -106,6 +125,9 @@ public protocol RestAlerts: Sendable {
     func requestNotifications() async -> Bool
     /// "Agora não": a pergunta não volta (só o ajuste muda isso depois).
     func declineNotifications() async
+    /// "Som do fim do descanso", no menu da execução: guardado no aparelho; desligado, só vibra (RN-SAU-EXECUCAO-013).
+    func soundOn() async -> Bool
+    func setSound(_ on: Bool) async
     func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async
     func sessionEnded() async
 }

@@ -1,3 +1,4 @@
+import Accessibility
 import Foundation
 import MFPNavigation
 import Observation
@@ -24,6 +25,12 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case saved(nextDay: Int?, nextName: String?)
     /// Série removida na execução, com "Desfazer".
     case setRemoved
+    /// "Pernas 1 saiu do plano e está em Treinos livres."
+    case removedFromPlan(workout: String)
+    /// "Empurrar, puxar e pernas foi guardado. …"
+    case archived(plan: String)
+    /// A change of the plan that the service did not take.
+    case notSaved
 }
 
 /// Onde o usuário está dentro de Treinos.
@@ -34,8 +41,85 @@ public enum WorkoutsScreen: Equatable, Sendable {
     case history(String)
     case session
     case summary
+    /// Resumo de um treino já salvo, pelo id da sessão (RF-SAU-EXECUCAO-017).
+    case savedSummary(String)
     /// "Editar treino" do treino `id` (RF-SAU-TREINO-004).
     case editWorkout(String)
+    /// "Planos de treino" (RF-SAU-TREINO-018).
+    case plans
+}
+
+/// A plan being created without any workout: its first workout is made before it is saved (RF-SAU-TREINO-010 C09).
+public struct NewPlan: Equatable, Sendable {
+    public let name: String
+    public let weekly: Bool
+    public init(name: String, weekly: Bool) { self.name = name; self.weekly = weekly }
+}
+
+/// A new workout waiting for its exercises: the name and the place chosen in "Novo treino" (RF-SAU-TREINO-003).
+public struct NewWorkoutDraft: Equatable, Sendable {
+    public let name: String
+    /// `nil`: a free workout.
+    public let placement: PlanPlacement?
+    /// Name of the plan it is the first workout of.
+    public let newPlan: String?
+    public init(name: String, placement: PlanPlacement? = nil, newPlan: String? = nil) {
+        self.name = name; self.placement = placement; self.newPlan = newPlan
+    }
+}
+
+/// What is typed in the "Novo treino" sheet (TreinosPlano · novoTreino, novoTreinoSemanal and novoTreinoSemPlano).
+public struct NewWorkoutForm: Equatable, Sendable {
+    public enum Place: Equatable, Sendable { case none, cycle(days: Int), week }
+    public var name: String
+    public let suggested: String
+    /// How the active plan (or the one being created) is organized.
+    public let place: Place
+    public var weekday: Weekday
+    /// "Treino livre": out of the plan.
+    public var free = false
+    public let newPlan: NewPlan?
+    /// "Usar um treino que já existe" is offered.
+    public let existing: Bool
+    /// "Escolher exercícios" was tapped with a name that is not valid.
+    public var tried = false
+
+    public var full: Bool { if case .cycle(let days) = place { days >= PlanRules.maxPositions } else { false } }
+    public var valid: Bool { NewWorkouts.validName(name) }
+    public var draft: NewWorkoutDraft {
+        let placement: PlanPlacement? = switch place {
+        case .none: nil
+        case .cycle: free || full ? nil : .cycleEnd
+        case .week: free ? nil : .weekday(weekday)
+        }
+        return NewWorkoutDraft(name: name.trimmingCharacters(in: .whitespacesAndNewlines), placement: placement, newPlan: newPlan?.name)
+    }
+}
+
+/// What is chosen in "Por dia da semana": the workout and the time of each day (RF-SAU-TREINO-006 C01, -010 C08).
+public struct WeekForm: Equatable, Sendable {
+    public var workouts: [Weekday: String] = [:]
+    public var times: [Weekday: String] = [:]
+    /// Name of the plan being created; `nil` changes the active one.
+    public let newPlan: String?
+    public init(newPlan: String) { self.newPlan = newPlan }
+    public init(plan: WorkoutPlan) {
+        newPlan = nil
+        let week = PlanRules.week(of: plan)
+        workouts = week.compactMapValues(\.workoutId)
+        times = week.compactMapValues { $0.workoutId == nil ? nil : $0.time }
+    }
+
+    private func typedTime(_ day: Weekday) -> String { (times[day] ?? "").trimmingCharacters(in: .whitespaces) }
+    /// At least one workout, and each time is empty or a time of the day.
+    public var valid: Bool {
+        !workouts.isEmpty && workouts.keys.allSatisfy { typedTime($0).isEmpty || PlanRules.time(typedTime($0)) != nil }
+    }
+    public var model: PlanModel {
+        .weekly(PlanRules.weekly(workouts, times: Dictionary(uniqueKeysWithValues: workouts.keys.compactMap { d in
+            PlanRules.time(typedTime(d)).map { (d, $0) }
+        })))
+    }
 }
 
 /// Para que a biblioteca foi aberta.
@@ -47,8 +131,8 @@ public enum LibraryPurpose: Equatable, Sendable {
     /// Trocar o exercício `itemId` do dia `position` por outro (mesmos músculos primeiro, RF-SAU-TREINO-014).
     /// `inWorkout`: exercícios que o treino já tem (não entram nas sugestões, RN-SAU-TREINO-014).
     case swap(position: Int, itemId: String, exerciseId: String, inWorkout: [String] = [])
-    /// "Novo treino" com os treinos vazios: os escolhidos viram um treino novo ("Adicionar 2", RF-SAU-TREINO-003).
-    case newWorkout
+    /// "Novo treino": os escolhidos viram um treino novo, no lugar escolhido ("Adicionar 2", RF-SAU-TREINO-003).
+    case newWorkout(NewWorkoutDraft)
     /// Navegar.
     case browse
 }
@@ -58,13 +142,31 @@ public enum LibraryPurpose: Equatable, Sendable {
 public final class WorkoutsFlow {
     public var memberId: String?
     public var stack: [WorkoutsScreen] = []
-    public var session: WorkoutSession? { didSet { if session?.id != oldValue?.id { closing = false } } }
+    public var session: WorkoutSession? {
+        didSet {
+            if session?.id != oldValue?.id { closing = false }
+            if RestCues.cancels(from: oldValue?.rest, to: session?.rest)
+                || !clockTicking && SetTimerRules.interrupts(from: oldValue?.timer, to: session?.timer) { cancelRestSound() }
+        }
+    }
+    /// The clock of the set moves by itself, by the time gone: its sound goes on to the end.
+    @ObservationIgnored var clockTicking = false
+    /// Os testes trocam para saber quando o som para.
+    @ObservationIgnored var cancelRestSound: @MainActor () -> Void = { RestSoundPlayer.cancel() }
     /// A sessão está sendo salva ou descartada: nada mais a muda.
     private(set) var closing = false
     /// Gravações no aparelho, uma de cada vez e na ordem em que aconteceram.
     @ObservationIgnored private var writing: Task<Void, Never>?
     /// Treino de onde a sessão veio (para "Atualizar o treino com essas mudanças").
     public var sessionWorkout: Workout?
+    /// What the session just saved took to its workout, for the plan to show before the reading side does (DIV-2301).
+    var taken: (session: WorkoutSession, options: SaveOptions, workout: Workout?)?
+    /// When the service last changed the list of workouts in a way this device cannot work out: a workout created from a free
+    /// session, or one changed from the summary of a saved session. The plan reads again for a while (DIV-2302).
+    var changedByService: Date?
+    /// O treino mostrado sem começar (RF-SAU-EXECUCAO-001 C05). Enquanto existe, a execução mostra ele, e não a sessão em
+    /// andamento, e nada é guardado.
+    public var preview: WorkoutPreview?
     public var flash: WorkoutsFlash?
     public var language: AppLanguage = .ptBR
     /// Nome da sessão livre ("Treino livre"), do catálogo de textos.
@@ -78,12 +180,28 @@ public final class WorkoutsFlow {
     public var screen: WorkoutsScreen { stack.last ?? .plan }
     public func push(_ s: WorkoutsScreen) { stack.append(s) }
     public func pop() { _ = stack.popLast() }
-    public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? [] }
+    public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? []; preview = nil }
+
+    /// Opens the execution of the session kept on the device. The one already open here is the same or newer: it stays.
+    func goOn(with s: WorkoutSession) {
+        if session?.id != s.id { session = s; sessionWorkout = nil }
+        reset(to: .session)
+    }
+
+    /// The chosen member is not in the family any more. A workout under way stays open: it is already on this device.
+    func memberLeft() {
+        memberId = nil
+        destination?.memberId = nil
+        if !stack.contains(.session), !stack.contains(.summary), !stack.isEmpty { reset() }
+    }
 
     func write(_ job: @escaping @Sendable () async -> Void) {
         let previous = writing
         writing = Task { await previous?.value; await job() }
     }
+
+    /// Espera as gravações a caminho: quem lê a sessão do aparelho não pega a de antes da última série.
+    func settled() async { await writing?.value }
 
     /// Salva ou descarta depois das gravações que já estavam a caminho; se falhar, a sessão continua aberta.
     func close<R: Sendable>(_ job: () async throws -> R) async throws -> R {
@@ -91,6 +209,14 @@ public final class WorkoutsFlow {
         await writing?.value
         do { return try await job() } catch { closing = false; throw error }
     }
+}
+
+/// Um treino aberto sem iniciar: a sessão parada, só para mostrar, e o que "Iniciar treino" precisa para começar.
+public struct WorkoutPreview: Sendable {
+    public var session: WorkoutSession
+    let workout: Workout
+    let member: HealthMember
+    let viewer: Viewer
 }
 
 // MARK: - TreinosPlano
@@ -112,8 +238,22 @@ public final class TrainingModel {
         case copyWorkout
         /// Confirmação de "Excluir treino".
         case deleteWorkout
-        /// "Criar plano": nome e modelo.
+        /// "Criar plano de treino": nome e modelo.
         case createPlan
+        /// "Novo treino": name and place (`newWorkout`).
+        case newWorkout
+        /// "Usar um treino que já existe": the workouts to put at the end of the cycle.
+        case addToPlan
+        /// "Ações do plano de treino".
+        case planActions
+        /// "Por dia da semana" (`week`).
+        case week
+        /// Confirmation of "Tirar do plano" for a day.
+        case removeFromPlan(position: Int)
+        /// The last workout of the plan does not leave it (RF-SAU-TREINO-017 C03).
+        case planNeedsWorkout
+        /// Confirmation of "Arquivar plano de treino".
+        case archivePlan
         /// "Copiar de alguém da família": os planos dos outros.
         case copyFrom([PlanSource])
     }
@@ -130,6 +270,10 @@ public final class TrainingModel {
     public private(set) var offlineSession: WorkoutSession?
     public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
     public var sheet: Sheet?
+    /// The form of `Sheet.newWorkout`.
+    public var newWorkout: NewWorkoutForm?
+    /// The form of `Sheet.week`.
+    public var week: WeekForm?
     public private(set) var busy = false
     public var actionError: WorkoutsError?
     /// Para "Desfazer" a remoção.
@@ -144,15 +288,39 @@ public final class TrainingModel {
     /// Treinos que este aparelho acabou de salvar. O lado de leitura do serviço atrasa o comando: por alguns segundos, a
     /// leitura pode devolver a versão anterior, e a tela voltaria sem os exercícios recém-adicionados (DIV-219). Enquanto a
     /// leitura não alcança, a tela mostra o que foi salvo e relê em 1, 2 e 4 s (o recuo por tempo do ADR-0078, item 5).
-    private var written: [String: (workout: Workout, at: Date)] = [:]
+    /// `before`: the workout as it was, when the service is the one that changes it. Any other answer already is the change,
+    /// even if it is not the one this device expected.
+    private var written: [String: (workout: Workout, before: Workout?, at: Date)] = [:]
     private static let writtenWindow: TimeInterval = 15
+    /// The same for the order of the days: `plan` is shown while the reading side still answers one of the orders `before` it.
+    /// Two days moved in a row leave two of them.
+    private var writtenPlan: (before: [WorkoutPlan], plan: WorkoutPlan, at: Date)?
     private var catchingUp = false
 
     /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
-    public func remember(_ w: Workout) { written[w.id] = (w, useCases.now) }
+    public func remember(_ w: Workout, over before: Workout? = nil) { written[w.id] = (w, before, useCases.now) }
 
+    /// The service has no id for an item: each read names them by place, so what counts is what the person sees.
     private static func same(_ a: Workout, _ b: Workout) -> Bool {
-        a.name == b.name && a.items == b.items && a.manualMinutes == b.manualMinutes
+        func supersets(_ w: Workout) -> [Int?] {
+            w.items.map { item in item.supersetId.flatMap { id in w.items.firstIndex { $0.supersetId == id } } }
+        }
+        return a.name == b.name && a.manualMinutes == b.manualMinutes && a.items.count == b.items.count
+            && zip(a.items, b.items).allSatisfy { $0.exercise.id == $1.exercise.id && $0.sets == $1.sets && $0.restSeconds == $1.restSeconds }
+            && supersets(a) == supersets(b)
+    }
+
+    /// "Atualizar o treino com essas mudanças" and "Usar as cargas de hoje como alvo": the service changes the workout with
+    /// the session, and the plan shows the change at once (RF-SAU-EXECUCAO-008 C02 and C03, DIV-2301).
+    private func rememberTaken() {
+        guard let taken = flow.taken else { return }
+        flow.taken = nil
+        guard let id = taken.session.workoutId,
+              let before = data?.workouts.first(where: { $0.id == id }) ?? taken.workout, before.id == id else { return }
+        var w = SessionRules.updatedWorkout(before, from: taken.session, applyChanges: taken.options.updateWorkout, useLoads: taken.options.useTodayLoads)
+        guard !w.items.isEmpty else { return }
+        w.lastSessionAt = taken.session.endedAt ?? taken.session.lastActivityAt
+        remember(w, over: before)
     }
 
     /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
@@ -162,10 +330,24 @@ public final class TrainingModel {
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
             guard let read = fetched.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
-            if Self.same(read, entry.workout) { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
+            let caughtUp = Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
+            if caughtUp { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
-        return (d, behind)
+        if let w = writtenPlan {
+            // By the days alone: the last done position is a guess of this device until the service answers.
+            let old = fetched.plan.map { read in
+                read.id == w.plan.id && read.model != w.plan.model && w.before.contains { $0.model == read.model }
+            } ?? false
+            if old, useCases.now.timeIntervalSince(w.at) <= Self.writtenWindow {
+                d = d.reordered(w.plan)
+                behind = true
+            } else { writtenPlan = nil }
+        }
+        return (d, behind || rereads)
     }
+
+    /// The reads of `catchUp` fit in this window: 7 s of waiting plus the time each one takes.
+    private var rereads: Bool { flow.changedByService.map { useCases.now.timeIntervalSince($0) <= Self.writtenWindow } ?? false }
 
     private func catchUp() {
         guard !catchingUp else { return }
@@ -173,7 +355,7 @@ public final class TrainingModel {
         Task { [weak self] in
             for wait in [1_000, 2_000, 4_000] {
                 try? await Task.sleep(for: .milliseconds(wait))
-                guard let self, !self.written.isEmpty else { break }
+                guard let self, !self.written.isEmpty || self.writtenPlan != nil || self.rereads else { break }
                 await self.refresh(catchingUp: true)
             }
             self?.catchingUp = false
@@ -183,19 +365,33 @@ public final class TrainingModel {
     public func refresh() async { await refresh(catchingUp: false) }
 
     private func refresh(catchingUp: Bool) async {
+        rememberTaken()
+        // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
+        let chosen = flow.destination?.memberId ?? flow.memberId
         do {
-            // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
-            let fetched = try await useCases.overview(memberId: flow.destination?.memberId ?? flow.memberId, calendar: Fmt.calendar)
-            let (d, behind) = applyWritten(fetched)
-            flow.memberId = d.member.id
-            state = .ready(d)
-            if behind && !catchingUp { catchUp() }
+            show(try await useCases.overview(memberId: chosen, calendar: Fmt.calendar), catchingUp: catchingUp)
         } catch {
-            if state.value == nil {
+            if let chosen, asWorkoutsError(error).kind == .forbidden, let own = try? await useCases.overview(memberId: nil, calendar: Fmt.calendar),
+               !own.members.contains(where: { $0.id == chosen }) {
+                // The chosen member is not in the family any more: back to "Você", with nothing open that was theirs (DIV-2116).
+                sheet = nil
+                undo = nil
+                openedDay = nil
+                tab = .overview
+                flow.memberLeft()
+                show(own, catchingUp: catchingUp)
+            } else if state.value == nil {
                 offlineSession = await useCases.ongoingOnDevice()
                 state = .failed(asWorkoutsError(error))
             }
         }
+    }
+
+    private func show(_ fetched: TrainingOverview, catchingUp: Bool) {
+        let (d, behind) = applyWritten(fetched)
+        flow.memberId = d.member.id
+        state = .ready(d)
+        if behind && !catchingUp { catchUp() }
     }
 
     /// "Tentar de novo" no erro.
@@ -228,6 +424,39 @@ public final class TrainingModel {
         busy = true; actionError = nil
         defer { busy = false }
         do { try await block(); await refresh(); return true } catch { actionError = asWorkoutsError(error); return false }
+    }
+
+    /// Reads again until `done` says the reading side of the service caught up with a command (DIV-219).
+    func settle(until done: (TrainingOverview) -> Bool) async {
+        for wait in [0, 300, 700, 1_000, 2_000, 3_000, 3_000] {
+            if wait > 0 { try? await Task.sleep(for: .milliseconds(wait)) }
+            await refresh()
+            if let d = data, done(d) { return }
+        }
+    }
+
+    /// Reads until the plan is no longer `before`, and goes back to the overview: the days may have moved.
+    func planChanged(from before: WorkoutPlan?, member: String) async {
+        await settle { $0.member.id != member || $0.plan != before }
+        openedDay = nil
+        tab = .overview
+    }
+
+    /// A command that changes the active plan: closes what is open and says when it was not saved.
+    @discardableResult
+    private func changePlan(_ block: (TrainingOverview) async throws -> Void) async -> Bool {
+        guard let d = data, !busy else { return false }
+        sheet = nil
+        busy = true; actionError = nil
+        defer { busy = false }
+        do { try await block(d) } catch {
+            let e = asWorkoutsError(error)
+            actionError = e
+            if e.code == WorkoutsUseCases.planNeedsAWorkout { sheet = .planNeedsWorkout } else { flow.flash = .notSaved }
+            return false
+        }
+        await planChanged(from: d.plan, member: d.member.id)
+        return true
     }
 
     private func update(_ change: (inout Workout) -> Void) async -> Bool {
@@ -362,15 +591,137 @@ public final class TrainingModel {
         return ok
     }
 
-    /// "Criar plano" (RF-SAU-TREINO-006): por estrutura (começa vazio) ou por dia da semana.
+    /// "Criar plano de treino" (RF-SAU-TREINO-006, -010 C09). A plan needs a workout: without any, the first one is made
+    /// now and the plan is saved with it. With workouts, the cycle takes them all and the week asks the day of each one.
     public func createPlan(name: String, weekly: Bool) async {
-        guard let d = data else { return }
+        guard let d = data, NewWorkouts.validName(name) else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
+        if d.workouts.isEmpty { return openNewWorkout(newPlan: NewPlan(name: trimmed, weekly: weekly)) }
+        if weekly {
+            week = WeekForm(newPlan: trimmed)
+            sheet = .week
+            return
+        }
+        await changePlan {
+            let cycle = $0.workouts.prefix(PlanRules.maxPositions).map { CycleSlot.workout($0.id) }
+            try await useCases.createPlan(name: trimmed, model: .cycle(cycle), member: $0.member, viewer: $0.viewer)
+        }
+    }
+
+    // MARK: Novo treino (RF-SAU-TREINO-003 C05 a C09)
+
+    public func openNewWorkout(newPlan: NewPlan? = nil) {
+        guard let d = data else { return }
+        let suggested = NewWorkouts.nextLetter(d.workouts.map(\.name), word: T.workoutsWorkoutWord).map { "\(T.workoutsWorkoutWord) \($0)" } ?? ""
+        let place: NewWorkoutForm.Place = if let newPlan { newPlan.weekly ? .week : .cycle(days: 0) } else {
+            switch d.plan?.model { case nil: .none; case .weekly?: .week; case .cycle(let slots)?: .cycle(days: slots.count) }
+        }
+        let busyDays = newPlan == nil ? d.plan.map(PlanRules.week(of:)) ?? [:] : [:]
+        let today = Weekday(calendarWeekday: Fmt.calendar.component(.weekday, from: useCases.now))
+        newWorkout = NewWorkoutForm(name: suggested, suggested: suggested, place: place, weekday: NewWorkouts.firstRestDay(busyDays, today: today),
+                                    newPlan: newPlan, existing: newPlan == nil && d.plan != nil && !d.workouts.isEmpty)
+        sheet = .newWorkout
+    }
+
+    /// "Escolher exercícios": the draft to take to the library; `nil` while the name is not valid.
+    public func chooseExercises() -> NewWorkoutDraft? {
+        guard let form = newWorkout else { return nil }
+        guard form.valid else { newWorkout?.tried = true; return nil }
         sheet = nil
-        let plan = WorkoutPlan(id: useCases.ids.uuid(), memberId: d.member.id, name: trimmed, model: weekly ? .weekly([:]) : .cycle([]),
-                               createdBy: d.member.id == d.viewer.memberId ? nil : d.viewer.memberId)
-        _ = await act { try await useCases.savePlan(plan, member: d.member, viewer: d.viewer) }
+        return form.draft
+    }
+
+    /// "Usar um treino que já existe": the week to fill, or the workouts to put at the end of the cycle.
+    public func useExisting() {
+        if case .weekly? = data?.plan?.model { openWeek() } else { sheet = .addToPlan }
+    }
+
+    public func addToPlan(_ workoutId: String) async { await append(.workout(workoutId)) }
+    /// A day of the cycle dragged, or moved by its accessibility actions, to another position (RF-SAU-TREINO-010 C07). The list
+    /// changes at once, and the day that was open goes with its workout.
+    public func moveDay(from: Int, to: Int) async {
+        guard let d = data, let plan = d.plan, plan.isCycle, !busy else { return }
+        let moved = PlanRules.movingDay(from, to: to, in: plan)
+        guard moved != plan else { return }
+        let opened = openedDay
+        openedDay = opened.map { $0 < d.days.count ? PlanRules.position($0, movingDay: from, to: to) : $0 }
+        state = .ready(d.reordered(moved))
+        let ok = await act {
+            try await useCases.savePlan(moved, member: d.member, viewer: d.viewer)
+            let earlier = writtenPlan.flatMap { $0.plan.id == plan.id ? $0.before : nil } ?? []
+            writtenPlan = (earlier + [plan], moved, useCases.now)
+        }
+        if !ok {
+            openedDay = opened
+            state = .ready(d)
+            flow.flash = .notSaved
+        }
+    }
+
+    /// "Adicionar folga" no fim do ciclo.
+    public func addRest() async { await append(.rest) }
+    private func append(_ slot: CycleSlot) async {
+        await changePlan { d in
+            guard let plan = d.plan else { return }
+            try await useCases.append(slot, to: plan, member: d.member, viewer: d.viewer)
+        }
+    }
+
+    // MARK: Modelo do plano (RF-SAU-TREINO-006 C01, -010 C08)
+
+    public func openWeek() {
+        guard let plan = data?.plan else { return }
+        week = WeekForm(plan: plan)
+        sheet = .week
+    }
+
+    public func saveWeek() async {
+        guard let form = week, form.valid else { return }
+        if form.newPlan == nil, data?.plan?.model == form.model { sheet = nil; return }
+        await changePlan { d in
+            if let name = form.newPlan {
+                try await useCases.createPlan(name: name, model: form.model, member: d.member, viewer: d.viewer)
+            } else if var plan = d.plan {
+                plan.model = form.model
+                plan.lastDonePosition = nil
+                try await useCases.savePlan(plan, member: d.member, viewer: d.viewer)
+            }
+        }
+    }
+
+    /// "Por estrutura", from a weekly plan.
+    public func useStructure() async {
+        await changePlan { d in
+            guard let plan = d.plan else { return }
+            try await useCases.savePlan(PlanRules.byStructure(plan), member: d.member, viewer: d.viewer)
+        }
+    }
+
+    // MARK: Tirar do plano e arquivar (RF-SAU-TREINO-017, -018)
+
+    public func askRemoveFromPlan() {
+        guard let plan = data?.plan, let day = selectedDay, !day.loose, day.workout != nil else { return }
+        sheet = PlanRules.removingDay(day.position, from: plan) == nil ? .planNeedsWorkout : .removeFromPlan(position: day.position)
+    }
+
+    public func removeFromPlan(position: Int) async {
+        guard let name = data?.day(at: position)?.workout?.name else { return }
+        let ok = await changePlan { d in
+            guard let plan = d.plan else { return }
+            try await useCases.removeFromPlan(plan, position: position, member: d.member, viewer: d.viewer)
+        }
+        if ok { flow.flash = .removedFromPlan(workout: name) }
+    }
+
+    public func archivePlan() async {
+        guard let plan = data?.plan else { return }
+        if await changePlan({ _ in try await useCases.gateway.archivePlan(id: plan.id) }) { flow.flash = .archived(plan: plan.name) }
+    }
+
+    /// Opens the detail of a workout, in the plan or free.
+    public func open(workoutId: String) {
+        guard let d = data, let day = (d.days + d.looseDays).first(where: { $0.workout?.id == workoutId }) else { return }
+        tab = .day(day.position)
     }
 
     /// "Copiar de alguém da família": os planos dos outros membros visíveis.
@@ -384,9 +735,7 @@ public final class TrainingModel {
     }
 
     public func copy(from source: PlanSource) async {
-        guard let d = data else { return }
-        sheet = nil
-        _ = await act { try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
+        await changePlan { d in try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
     }
 
     /// "Iniciar treino": o próximo (overview) ou o dia aberto. Havendo sessão em andamento, pergunta.
@@ -409,6 +758,7 @@ public final class TrainingModel {
         do {
             let s = try await useCases.start(workout: workout, member: member, viewer: viewer, freeName: flow.freeWorkoutName, replacing: replacing)
             sheet = nil
+            flow.preview = nil
             flow.session = s
             flow.sessionWorkout = workout
             flow.push(.session)
@@ -422,8 +772,36 @@ public final class TrainingModel {
         }
     }
 
+    /// Toque num exercício do dia: com o treino em andamento, a sessão nesse exercício (RF-SAU-EXECUCAO-001 C06); senão, o
+    /// treino parado nele, sem iniciar (C05).
+    public func openExercise(_ item: WorkoutItem) async {
+        guard let d = data, let w = selectedDay?.workout, let i = w.items.firstIndex(where: { $0.id == item.id }) else { return }
+        await flow.settled()
+        guard var s = await useCases.ongoing(memberId: d.member.id), s.workoutId == w.id else {
+            flow.preview = WorkoutPreview(session: useCases.preview(w, member: d.member, viewer: d.viewer, exercise: i),
+                                          workout: w, member: d.member, viewer: d.viewer)
+            flow.push(.session)
+            return
+        }
+        // A sessão esquecida pergunta antes: ir ao exercício contaria as horas em que ficou aberta (RF-SAU-EXECUCAO-009 C03).
+        if !SessionRules.isForgotten(s, now: useCases.now) {
+            // A sessão pode ter trocado ou acrescentado exercícios: vale o exercício, e não só o lugar dele no treino.
+            let same = s.exercises.indices.filter { s.exercises[$0].exercise.id == item.exercise.id }
+            if let to = same.contains(i) ? i : same.first, to != s.currentIndex {
+                SessionRules.go(&s, to: to)
+                s.lastActivityAt = useCases.now
+                await useCases.persist(s, language: flow.language)
+            }
+        }
+        flow.preview = nil
+        flow.session = s
+        flow.sessionWorkout = w
+        flow.push(.session)
+    }
+
     /// "Continuar a sessão".
     public func resume() async {
+        flow.preview = nil
         guard case .conflict(let s, _)? = sheet else {
             if let s = data?.ongoing ?? offlineSession { flow.session = s; flow.push(.session) }
             return
@@ -449,11 +827,27 @@ public final class LibraryModel {
     public var regions: Set<MuscleRegion> = []
     public var equipment: Set<Equipment> = []
     public private(set) var results: [Exercise] = []
+    /// The last load answered: only then an empty list means that nothing was found.
+    private var answered = false
+    /// Nothing found by the text or by the filters alone, which has its own message and "Criar exercício da família".
+    public var nothingFound: Bool { results.isEmpty && picked.isEmpty && (!query.isEmpty || answered && activeFilters > 0) }
     public private(set) var recent: [String] = []
     /// Escolhidos (na ordem do toque).
     public var selected: [String] = []
     public var creating = false
+    /// The "Filtros" sheet is open; each choice in it applies at once (RF-SAU-EXERCICIO-001 C07).
+    public var filtersOpen = false
+    public var activeFilters: Int { regions.count + equipment.count }
     public var actionError: WorkoutsError?
+    /// Why the new workout was not created.
+    public enum CreateFailure: Equatable, Sendable {
+        case notSaved
+        /// The plan changed and the chosen place is gone: saving again keeps it as a free workout (RN-SAU-TREINO-017).
+        case placeRefused
+    }
+    public private(set) var createFailure: CreateFailure?
+    public private(set) var savingWorkout = false
+    private var dropsPlace = false
     private var initialized = false
     /// Number of the last load: typing or tapping two filters quickly leaves loads in flight, and an older one that
     /// finishes last must not replace the list of the current search and filters.
@@ -496,12 +890,14 @@ public final class LibraryModel {
                 (regions.isEmpty || e.primary.contains { regions.contains($0.region) } || e.secondary.contains { g in regions.contains { $0.groups.contains(g) } })
                     && (equipment.isEmpty || equipment.contains(e.equipment.filterFamily))
             }.prefix(Self.swapShown))
+            answered = true
             return
         }
-        let found = (try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
-                                                memberId: member)) ?? []
+        let found = try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
+                                               memberId: member)
         guard load == loads else { return }
-        results = found
+        results = found ?? []
+        answered = found != nil
     }
 
     public func toggle(_ id: String) {
@@ -523,11 +919,18 @@ public final class LibraryModel {
         await refresh()
     }
 
+    /// "Limpar": takes every filter off and keeps the sheet open.
+    public func clearFilters() async {
+        regions = []; equipment = []
+        await refresh()
+    }
+
     /// Escolhidos que continuam na lista (busca nova não os tira da seleção).
     public var selectedExercises: [Exercise] {
         get async {
             let all = (try? await useCases.gateway.exercises()) ?? []
-            return selected.compactMap { id in all.first { $0.id == id } }
+            // One that the read does not bring is still chosen: it must not leave the workout without a word (DIV-2303).
+            return selected.compactMap { id in all.first { $0.id == id } ?? known[id] }
         }
     }
 
@@ -551,37 +954,152 @@ public final class LibraryModel {
         } catch { actionError = asWorkoutsError(error); return false }
     }
 
-    /// "Adicionar N" de Novo treino: os escolhidos viram o treino "Novo treino" do membro (RF-SAU-TREINO-003, DIV-211).
-    /// O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
+    /// "Adicionar N" de Novo treino: os escolhidos viram o treino do membro, com o nome e o lugar escolhidos antes
+    /// (RF-SAU-TREINO-003, DIV-211). O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
     /// Treinos voltarem com ele (passivo de E2E contra dev, 2026-12-18).
     public func createWorkout(in training: TrainingModel) async -> Bool {
-        guard case .newWorkout = purpose, let d = training.data else { return false }
+        guard case .newWorkout(let draft) = purpose, let d = training.data, !savingWorkout else { return false }
+        savingWorkout = true
+        createFailure = nil
+        defer { savingWorkout = false }
         let picked = await selectedExercises
         let ids = useCases.ids
         do {
+            let place = dropsPlace ? nil : draft.placement
             let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
-            let w = try await useCases.createWorkout(name: T.workoutsNewWorkout,
-                                                     items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() },
-                                                     for: d.member, viewer: d.viewer)
+            let w = try await useCases.createWorkout(name: draft.name, items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() },
+                                                     for: d.member, viewer: d.viewer, placement: place, newPlan: draft.newPlan)
             selected = []
-            for wait in [0, 300, 700, 1_000, 2_000, 3_000, 3_000] {
-                if wait > 0 { try? await Task.sleep(for: .milliseconds(wait)) }
-                await training.refresh()
-                if training.data?.workouts.contains(where: { $0.id == w.id }) == true { break }
-            }
+            let inPlan = place != nil || draft.newPlan != nil
+            await training.settle { o in inPlan ? o.days.contains { $0.workout?.id == w.id } : o.workouts.contains { $0.id == w.id } }
             return true
-        } catch { actionError = asWorkoutsError(error); return false }
+        } catch {
+            let e = asWorkoutsError(error)
+            actionError = e
+            let refused = e.code.map(WorkoutsUseCases.placeRefused.contains) ?? false
+            if refused { dropsPlace = true }
+            createFailure = refused ? .placeRefused : .notSaved
+            return false
+        }
     }
 
-    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?) async -> Exercise? {
+    /// The family exercise being created (RF-SAU-EXERCICIO-003): up to 3 main muscles. Nothing comes chosen, as on the web:
+    /// what the prototype shows filled in is its example.
+    struct Draft {
+        var name = ""
+        var primary: [MuscleGroup] = []
+        var equipment: Equipment = .other
+        var log: LogChoice?
+        /// "Mais…" was tapped: every muscle instead of the first four.
+        var allMuscles = false
+        /// "Salvar" was tapped with something missing: the fields say what (C02).
+        var checked = false
+
+        var nameError: String? { checked && !(1...ExerciseRules.nameMax).contains(trimmed.count) ? T.exercisesNameInvalid : nil }
+        var logError: String? { checked && log == nil ? T.exercisesLogTypeRequired : nil }
+        private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    }
+
+    var draft = Draft()
+    private var saving = false
+    enum SaveResult: Equatable { case saved, incomplete, busy, failed }
+
+    /// "Salvar e adicionar": with something missing the fields say so (C02), and a failure keeps what was typed.
+    func saveDraft() async -> SaveResult {
+        draft.checked = true
+        guard draft.nameError == nil, let log = draft.log else { return .incomplete }
+        guard !saving else { return .busy }
+        saving = true
+        defer { saving = false }
+        let created = await create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
+                                   logType: log.logType, stopwatch: log.usesStopwatch)
+        return created == nil ? .failed : .saved
+    }
+
+    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()
-            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType, createdBy: viewer.memberId)
+            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
+                                                               stopwatch: stopwatch, createdBy: viewer.memberId)
+            known[e.id] = e
             selected.append(e.id)
             creating = false
             await refresh()
             return e
         } catch { actionError = asWorkoutsError(error); return nil }
+    }
+}
+
+// MARK: - Planos de treino
+
+/// TreinosPlano · planos (RF-SAU-TREINO-018): archive the active plan, choose or delete a saved one, open a free workout.
+@Observable @MainActor
+public final class PlansModel {
+    public enum Sheet: Equatable, Sendable { case archive(PlanSummary), choose(PlanSummary), delete(PlanSummary) }
+    public private(set) var state: Load<PlanShelf> = .loading
+    public var sheet: Sheet?
+    public private(set) var busy = false
+    /// The last command was not saved.
+    public var notSaved = false
+    public let training: TrainingModel
+    private var useCases: WorkoutsUseCases { training.useCases }
+    public init(training: TrainingModel) { self.training = training }
+
+    public var now: Date { useCases.now }
+    private var memberId: String? { training.data?.member.id ?? training.flow.memberId }
+    public var viewerId: String? { training.data?.viewer.memberId }
+    public func owner(_ p: PlanSummary) -> HealthMember? { training.data?.members.first { $0.id == p.memberId } }
+    /// The plan is of the member on screen: it comes back as it was, and it can be deleted.
+    public func own(_ p: PlanSummary) -> Bool { p.memberId == memberId }
+
+    public func refresh() async {
+        if training.data == nil { await training.refresh() }
+        guard let memberId else { state = .failed(WorkoutsError(.network)); return }
+        do { state = .ready(try await useCases.gateway.plans(memberId: memberId)) } catch {
+            if state.value == nil { state = .failed(asWorkoutsError(error)) }
+        }
+    }
+
+    public func retry() async {
+        state = .loading
+        await refresh()
+    }
+
+    private func command(_ block: () async throws -> Void) async -> Bool {
+        guard !busy else { return false }
+        sheet = nil
+        busy = true; notSaved = false
+        defer { busy = false }
+        do { try await block(); return true } catch { notSaved = true; return false }
+    }
+
+    public func archive(_ p: PlanSummary) async {
+        guard let memberId else { return }
+        let before = training.data?.plan
+        guard await command({ try await useCases.gateway.archivePlan(id: p.id) }) else { return }
+        await training.planChanged(from: before, member: memberId)
+        training.flow.flash = .archived(plan: p.name)
+        training.flow.pop()
+    }
+
+    /// Their own plan comes back with its history; someone else's becomes an independent copy (C03, C04).
+    public func choose(_ p: PlanSummary) async {
+        guard let memberId else { return }
+        let before = training.data?.plan
+        guard await command({ try await useCases.gateway.choosePlan(id: p.id, memberId: memberId) }) else { return }
+        await training.planChanged(from: before, member: memberId)
+        training.flow.pop()
+    }
+
+    public func delete(_ p: PlanSummary) async {
+        guard await command({ try await useCases.gateway.deletePlan(id: p.id) }) else { return }
+        // It is gone now, even while the reading side still lists it (DIV-219).
+        if let s = state.value { state = .ready(PlanShelf(active: s.active, saved: s.saved.filter { $0.id != p.id }, free: s.free)) }
+    }
+
+    public func open(workoutId: String) {
+        training.open(workoutId: workoutId)
+        training.flow.pop()
     }
 }
 
@@ -637,7 +1155,11 @@ public final class ExerciseModel {
 
 @Observable @MainActor
 public final class SessionModel {
-    public enum Sheet: Equatable, Sendable { case menu, history, swap([Exercise]), permission, add }
+    public enum Sheet: Equatable, Sendable {
+        case menu, history, swap([Exercise]), permission, add
+        /// "Iniciar treino" com a sessão de outro treino em andamento.
+        case conflict(WorkoutSession)
+    }
     /// Busca das folhas "Adicionar exercício depois deste" e "Buscar outro exercício" (troca só de hoje).
     public var query = ""
     public private(set) var found: [Exercise] = []
@@ -645,12 +1167,15 @@ public final class SessionModel {
     public var swapSearching = false
     public var sheet: Sheet?
     /// Série removida (para "Desfazer").
-    private var removed: (exercise: Int, set: Int, value: SessionSet)?
+    private var removed: (exercise: SessionExercise, set: Int, value: SessionSet)?
     public let useCases: WorkoutsUseCases
     public let flow: WorkoutsFlow
 
     /// Família (nome de quem treina quando o responsável registra pelo dependente).
     public private(set) var members: [HealthMember] = []
+
+    /// "Som do fim do descanso" deste aparelho (menu da execução).
+    public private(set) var restSound = true
 
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) { self.useCases = useCases; self.flow = flow }
 
@@ -658,6 +1183,7 @@ public final class SessionModel {
 
     /// O que vem da rede chega com a sessão já na tela: a família, o histórico e os supersets do treino.
     public func loadMembers() async {
+        restSound = await useCases.alerts.soundOn()
         async let histories: Void = readHistories()
         async let supersets: Void = followWorkout()
         members = (try? await useCases.gateway.members()) ?? members
@@ -669,6 +1195,13 @@ public final class SessionModel {
         guard !reading else { return }
         reading = true
         defer { reading = false }
+        // Sem iniciar, só o histórico do exercício na tela: é dele que vem a carga da última vez.
+        while let s = flow.preview?.session, let id = s.current?.exercise.id, SessionRules.withoutHistory(s).contains(id) {
+            guard let history = await useCases.history(for: s, exerciseId: id) else { return }
+            guard flow.preview?.session.id == s.id else { break }
+            SessionRules.withHistory(&flow.preview!.session, exerciseId: id, history)
+        }
+        guard !isPreview else { return }
         while let s = session, let id = SessionRules.withoutHistory(s).first {
             guard let history = await useCases.history(for: s, exerciseId: id) else { return }
             mutate(activity: false) { if $0.id == s.id { SessionRules.withHistory(&$0, exerciseId: id, history) } }
@@ -682,7 +1215,7 @@ public final class SessionModel {
         mutate(activity: false) { if $0.id == s.id { SessionRules.followSupersets(&$0, of: items) } }
     }
 
-    private var closed: Bool { flow.closing || flow.session == nil }
+    private var closed: Bool { flow.closing || flow.session == nil || isPreview }
 
     /// De volta ao app: o aviso do descanso que já acabou sai e a Live Activity fica como a sessão está.
     public func becameActive() async {
@@ -692,13 +1225,68 @@ public final class SessionModel {
         await followWorkout()
     }
 
-    public var session: WorkoutSession? { flow.session }
+    /// "Som do fim do descanso: ligado/desligado": vale já para o descanso que está correndo (o aviso é reagendado).
+    public func toggleRestSound() async {
+        restSound.toggle()
+        await useCases.alerts.setSound(restSound)
+        if !restSound { flow.cancelRestSound() }
+        // Com outro treino à mostra, o aviso é do descanso da sessão em andamento.
+        guard let s = flow.session, !flow.closing else { return }
+        // Na fila das gravações: um treino concluído logo depois não recebe o aviso de volta.
+        let uc = useCases, lang = flow.language
+        flow.write { await uc.alerts.sessionChanged(s, language: lang) }
+    }
+
+    public var session: WorkoutSession? { flow.preview?.session ?? flow.session }
+    /// O treino está só à mostra: sem relógio e sem nada para registrar (RF-SAU-EXECUCAO-001 C05).
+    public var isPreview: Bool { flow.preview != nil }
+    private var starting = false
+
+    /// "Iniciar treino" do treino à mostra: começa no primeiro exercício. Com outra sessão em andamento, pergunta.
+    public func startWorkout(replacing: Bool = false) async {
+        guard let p = flow.preview, !starting else { return }
+        starting = true
+        defer { starting = false }
+        do {
+            let s = try await useCases.start(workout: p.workout, member: p.member, viewer: p.viewer, freeName: flow.freeWorkoutName, replacing: replacing)
+            show(s, workout: p.workout)
+        } catch let e as WorkoutsError where e.kind == .conflict {
+            if let open = await useCases.ongoing(memberId: p.member.id) { sheet = .conflict(open) }
+        } catch {}
+        if !isPreview { await loadMembers() }
+    }
+
+    /// "Descartar e começar outra".
+    public func discardAndStart() async {
+        guard case .conflict(let open)? = sheet else { return }
+        sheet = nil
+        _ = try? await flow.close { await useCases.discard(open) }
+        await startWorkout(replacing: true)
+    }
+
+    /// "Continuar a sessão": a que está em andamento, de outro treino.
+    public func continueOpen() async {
+        guard case .conflict(let open)? = sheet else { return }
+        // O treino de onde a sessão veio continua valendo: sem ele, o resumo não oferece "Atualizar o treino com essas mudanças".
+        show(open, workout: flow.sessionWorkout?.id == open.workoutId ? flow.sessionWorkout : nil)
+        await loadMembers()
+    }
+
+    private func show(_ s: WorkoutSession, workout: Workout?) {
+        sheet = nil
+        flow.session = s
+        flow.sessionWorkout = workout
+        flow.preview = nil
+        fieldsOf = nil
+        syncFields()
+    }
     public var now: Date { useCases.now }
 
     /// Mudança na sessão: guarda no aparelho e atualiza a Live Activity.
-    /// `activity`: foi a pessoa quem mudou (conta para a sessão esquecida).
-    private func mutate(activity: Bool = true, _ change: (inout WorkoutSession) -> Void) {
-        guard !flow.closing, let before = flow.session else { return }
+    /// `activity`: foi a pessoa quem mudou (conta para a sessão esquecida). `behindPreview`: vale para a sessão em andamento
+    /// também com outro treino à mostra, como os botões da Live Activity.
+    private func mutate(activity: Bool = true, behindPreview: Bool = false, _ change: (inout WorkoutSession) -> Void) {
+        guard behindPreview || !isPreview, !flow.closing, let before = flow.session else { return }
         var s = before
         change(&s)
         if activity { s.lastActivityAt = now } else if s == before { return }
@@ -722,8 +1310,132 @@ public final class SessionModel {
     public func logCurrentSet(_ value: LoggedSet? = nil) {
         let t = now
         mutate { SessionRules.logCurrentSet(&$0, value: value, at: t) }
-        // A última série do treino leva à última página, o resumo (RF-SAU-EXECUCAO-007 C01).
+        finishIfComplete()
+    }
+
+    /// A última série do treino leva à última página, o resumo (RF-SAU-EXECUCAO-007 C01).
+    private func finishIfComplete() {
         if let s = session, !s.exercises.isEmpty, s.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { finish() }
+    }
+
+    // MARK: Relógio da série (RF-SAU-EXECUCAO-016, RN-SAU-EXECUCAO-017)
+
+    public enum ClockStart: Equatable, Sendable {
+        case started, invalidTime
+        /// Another exercise is being timed: only one clock runs at a time.
+        case otherRunning(name: String, exercise: Int)
+    }
+
+    /// What the signals and the screen reader get; the tests listen here.
+    var signal: @MainActor (_ cue: SetTimerCue, _ soundOn: Bool) -> Void = { RestSoundPlayer.signal($0, soundOn: $1) }
+    var announce: @MainActor (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
+    private var sounded: SetTimerCue?
+    private var said: String?
+
+    /// The clock at this moment, when it is the one of the exercise on screen.
+    public var clock: SetTimerReading? {
+        guard let s = session, let t = s.timer, t.exercise == s.currentIndex else { return nil }
+        return SetTimerRules.read(t, at: now)
+    }
+
+    /// "Iniciar contagem" and "Iniciar cronômetro". A time typed and not logged is the target the person wants now.
+    @discardableResult
+    public func startClock() -> ClockStart {
+        guard let s = session, let e = s.current else { return .invalidTime }
+        if let t = s.timer, t.exercise != s.currentIndex, s.exercises.indices.contains(t.exercise) {
+            return .otherRunning(name: s.exercises[t.exercise].exercise.name(flow.language), exercise: t.exercise)
+        }
+        let target = typedValue?.durationSeconds
+        // A stopwatch may start without a target, never with one that cannot be read.
+        if target == nil, !e.exercise.usesStopwatch || typed { return .invalidTime }
+        let t = now, sides = BaseExerciseCatalog.perSide.contains(e.exercise.id)
+        mutate { SetTimerRules.start(&$0, targetSeconds: target, perSide: sides, at: t) }
+        fieldsOf = nil
+        syncFields()
+        tick()
+        return .started
+    }
+
+    /// The main button while the clock runs: starts now, changes sides, or stops and logs.
+    public func nextOfClock() {
+        guard let r = clockReading else { return }
+        let t = now
+        if r.finished != nil {
+            logEnded(r)
+        } else if r.timer.phase != .run {
+            mutate(behindPreview: true) { SetTimerRules.skipPrepare(&$0, at: t) }
+        } else if r.timer.onFirstSide {
+            mutate(behindPreview: true) { SetTimerRules.endFirstSide(&$0, at: t) }
+        } else {
+            logClock(seconds: r.secondsToLog, at: t)
+            return
+        }
+        tick()
+    }
+
+    /// The action of the Live Activity. It says what the clock was doing when it was last drawn, so with the side changed
+    /// since then, or still taking position, it does nothing.
+    public func nextOfClockOutside() {
+        guard let shown = flow.session?.timer, let r = clockReading, r.timer.phase == .run, r.timer.firstSide == shown.firstSide else { tick(); return }
+        nextOfClock()
+    }
+
+    public func toggleClock() {
+        guard let r = clockReading else { return }
+        let t = now
+        // Already at zero, there is nothing left to pause: the set is logged.
+        if r.finished != nil { logEnded(r) } else { mutate(behindPreview: true) { SetTimerRules.toggle(&$0, at: t) } }
+        tick()
+    }
+    /// "Cancelar": nothing is logged and the set goes back to its target.
+    public func cancelClock() { mutate { $0.timer = nil }; said = nil; sounded = nil }
+
+    /// The clock is always the one of the workout in progress, also with another workout on screen (Live Activity).
+    private var clockReading: SetTimerReading? { flow.session?.timer.map { SetTimerRules.read($0, at: now) } }
+
+    private var inSummary: Bool { flow.screen == .summary }
+
+    /// A countdown that got to zero where nothing follows it: behind another workout or the summary. On its own screen,
+    /// `tick` logs it and says so.
+    private func logEnded(_ r: SetTimerReading) {
+        guard isPreview || inSummary, let f = r.finished else { return }
+        logClock(seconds: f.seconds, at: f.at, activity: false)
+    }
+
+    private func logClock(seconds: Int, at when: Date, activity: Bool = true) {
+        let summary = inSummary
+        mutate(activity: activity, behindPreview: true) {
+            if summary { SetTimerRules.logInSummary(&$0, seconds: seconds, at: when) } else { SetTimerRules.log(&$0, seconds: seconds, at: when) }
+        }
+        logged()
+    }
+
+    private func logged() {
+        said = nil; sounded = nil
+        // From the Live Activity, the person may be on another workout or already on the summary: they stay there.
+        guard !isPreview, !inSummary else { return }
+        Task { await askPermissionIfNeeded() }
+        finishIfComplete()
+    }
+
+    /// Follows the clock while the session is on screen: sounds each signal once, says the news and logs the set of a
+    /// countdown that got to zero, also when that was with the app closed.
+    public func tick() {
+        guard let s = session, let t = s.timer, s.exercises.indices.contains(t.exercise), !closed else { return }
+        let time = now, r = SetTimerRules.read(t, at: time), cue = SetTimerRules.cue(t, at: time)
+        if let cue, cue != sounded { signal(cue, restSound) }
+        sounded = cue
+        flow.clockTicking = true
+        defer { flow.clockTicking = false }
+        if let f = r.finished {
+            announce(T.sessionSetTimeUpNotification(t.set + 1, s.exercises[t.exercise].exercise.name(flow.language)))
+            logClock(seconds: f.seconds, at: f.at, activity: false)
+            return
+        }
+        // The new phase is kept, so the store and the Live Activity follow it.
+        if r.timer != t { mutate(activity: false) { $0.timer = r.timer } }
+        let news = SetClockText.announcement(r)
+        if news != said { said = news; announce(news) }
     }
 
     // MARK: Campos da série atual (RF-SAU-EXECUCAO-002, RN-SAU-EXECUCAO-004)
@@ -746,7 +1458,8 @@ public final class SessionModel {
         // Trocar o exercício mantém o id dele na sessão, então a chave leva também o exercício da biblioteca.
         let key = "\(e.id)#\(e.exercise.id)#\(i)"
         let v = e.sets[i].value
-        let load = v.loadKg.map(Fmt.loadField) ?? "", reps = v.reps.map(String.init) ?? ""
+        let load = v.loadKg.map(Fmt.loadField) ?? ""
+        let reps = e.exercise.logType.hasDuration ? v.durationSeconds.map(Fmt.setTime) ?? "" : v.reps.map(String.init) ?? ""
         let same = key == fieldsOf
         fieldsOf = key
         if !same || loadText == shown.0 { loadText = load; shown.0 = load }
@@ -761,14 +1474,18 @@ public final class SessionModel {
     }
 
     /// O que o serviço aceita numa série (FinishWorkoutSession): fora disso, o treino inteiro seria recusado ao salvar.
-    private static let repsAccepted = 1...200
-    private static let loadAccepted = 0.0...999.0
+    static let repsAccepted = 1...200
+    static let loadAccepted = 0.0...999.0
 
     /// Os valores dos campos da série atual; nil com um campo vazio, que não é número ou que o serviço não aceita.
     public var typedValue: LoggedSet? {
         guard let e = session?.current, let i = e.currentSetIndex else { return nil }
         var v = e.sets[i].value
-        if e.exercise.logType.hasDuration { return v }
+        if e.exercise.logType.hasDuration {
+            guard let time = Fmt.parseSetTime(repsText) else { return nil }
+            v.durationSeconds = time
+            return v
+        }
         if e.exercise.logType.hasLoad {
             // Sem digitar, fica a carga guardada: em lb, reler o texto mudaria 14 kg para 14,02 e daria um recorde falso.
             if v.loadKg == nil || loadText != shown.0 {
@@ -849,8 +1566,8 @@ public final class SessionModel {
         }
     }
 
-    public func adjustRest(by seconds: Int) { let t = now; mutate { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
-    public func skipRest() { mutate { SessionRules.skipRest(&$0) } }
+    public func adjustRest(by seconds: Int) { let t = now; mutate(behindPreview: true) { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
+    public func skipRest() { mutate(behindPreview: true) { SessionRules.skipRest(&$0) } }
 
     // MARK: Pausa (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014)
 
@@ -874,16 +1591,37 @@ public final class SessionModel {
         guard let s = session else { return 0 }
         return Int(SessionPause.elapsed(s, at: isForgotten ? s.lastActivityAt : now))
     }
-    public func go(to index: Int) { mutate { SessionRules.go(&$0, to: index) } }
+    public func go(to index: Int) {
+        guard isPreview else { return mutate { SessionRules.go(&$0, to: index) } }
+        SessionRules.go(&flow.preview!.session, to: index)
+        Task { await readHistories() }
+    }
     /// "Exercício anterior", "Próximo exercício" e o deslizar (RF-SAU-EXECUCAO-005 C05); depois do último, o resumo.
     public var canGoPrevious: Bool { (session?.currentIndex ?? 0) > 0 }
     public func goPrevious() { guard let i = session?.currentIndex, i > 0 else { return }; go(to: i - 1); fieldsOf = nil; syncFields() }
     public var isLastExercise: Bool { session.map { $0.currentIndex >= $0.exercises.count - 1 } ?? true }
     public func goNext() {
         guard let s = session, !s.exercises.isEmpty else { return }
-        if isLastExercise { finish(); return }
+        if isLastExercise { if !isPreview { finish() }; return }
         go(to: s.currentIndex + 1); fieldsOf = nil; syncFields()
     }
+    /// O botão principal do rodapé: com tudo feito, ou no último exercício já feito, é "Concluir treino" (RF-SAU-EXECUCAO-007 C05).
+    public enum MainAction: Equatable, Sendable { case skipRest, addExercise, finish, nextExercise, logSet }
+    public var mainAction: MainAction {
+        guard let s = session else { return .addExercise }
+        if let r = s.rest, r.remaining(at: now) > 0 { return .skipRest }
+        guard let e = s.current else { return .addExercise }
+        if s.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { return .finish }
+        guard e.currentSetIndex == nil else { return .logSet }
+        return isLastExercise ? .finish : .nextExercise
+    }
+
+    /// "Próximo exercício" num exercício já feito: o próximo com série por fazer.
+    public func goToPending() {
+        guard let s = session, let i = SessionRules.nextPending(s, after: s.currentIndex) else { return }
+        go(to: i); fieldsOf = nil; syncFields()
+    }
+
     /// "Fazer em superset com o próximo" ou "Desfazer superset", só nesta sessão (RF-SAU-EXECUCAO-005 C07).
     public var inSuperset: Bool { session.map { SessionRules.group(of: $0.currentIndex, in: $0).count > 1 } ?? false }
     public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: $0.currentIndex) } ?? false }
@@ -896,10 +1634,10 @@ public final class SessionModel {
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
     public func removeSet(_ set: Int) {
-        guard let s = flow.session else { return }
+        guard !isPreview, let s = flow.session, let e = s.current else { return }
         var copy = s
         guard let value = SessionRules.removeSet(&copy, exercise: s.currentIndex, set: set) else { return }
-        removed = (s.currentIndex, set, value)
+        removed = (e, set, value)
         mutate { $0 = copy }
         flow.flash = .setRemoved
     }
@@ -908,7 +1646,7 @@ public final class SessionModel {
         guard let r = removed else { return }
         removed = nil
         flow.flash = nil
-        mutate { SessionRules.undoRemove(&$0, exercise: r.exercise, set: r.set, r.value) }
+        mutate { SessionRules.undoRemove(&$0, from: r.exercise, set: r.set, r.value) }
     }
 
     public func skipExercise() { sheet = nil; mutate { SessionRules.skip(&$0) } }
@@ -916,9 +1654,15 @@ public final class SessionModel {
 
     public func openSwap() async {
         guard let ex = session?.current else { return }
+        guard !ex.isReplaced else { return }
         // Os que já estão na sessão não entram (trocar por um deles repetiria o exercício hoje).
-        let inSession = Set(session?.exercises.map(\.exercise.id) ?? [])
-        let list = (try? await useCases.swapSuggestions(for: ex.swappedFrom ?? ex.exercise, excluding: inSession, language: flow.language)) ?? []
+        let out = session.map(SessionRules.swapExcluded) ?? []
+        let original = ex.swappedFrom ?? ex.exercise
+        var list = (try? await useCases.swapSuggestions(for: original, excluding: out, language: flow.language)) ?? []
+        // O que acabou de ser trocado vem primeiro: escolhê-lo desfaz a troca (RF-SAU-EXECUCAO-005 C11).
+        if let s = session, s.currentIndex > 0, let back = Optional(s.exercises[s.currentIndex - 1].exercise), !out.contains(back.id) {
+            list = [back] + list.filter { $0.id != back.id }
+        }
         sheet = .swap(list)
     }
 
@@ -932,7 +1676,9 @@ public final class SessionModel {
     public func search() async {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty, let member = session?.memberId else { found = []; return }
-        found = (try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)) ?? []
+        let all = (try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)) ?? []
+        let out = swapSearching ? session.map(SessionRules.swapExcluded) ?? [] : []
+        found = all.filter { !out.contains($0.id) }
     }
 
     public func addAfterCurrent(_ exercise: Exercise) async {
@@ -953,6 +1699,7 @@ public final class SessionModel {
 
     /// "Concluir treino": vai para o resumo (a confirmação de séries faltando fica no resumo).
     public func finish() {
+        guard !isPreview else { return }
         sheet = nil
         let t = now
         mutate { $0.endedAt = t; $0.rest = nil }
@@ -970,7 +1717,7 @@ public final class SessionModel {
     public var resumeHandled = false
 
     /// Sessão esquecida (6 h sem atividade); o tempo de treino para na última atividade.
-    public var isForgotten: Bool { session.map { SessionRules.isForgotten($0, now: now) } ?? false }
+    public var isForgotten: Bool { isPreview ? false : session.map { SessionRules.isForgotten($0, now: now) } ?? false }
 }
 
 // MARK: - ResumoTreino
@@ -978,7 +1725,15 @@ public final class SessionModel {
 @Observable @MainActor
 public final class SummaryModel {
     public enum Dialog: Equatable, Sendable { case incomplete(done: Int, total: Int), discard }
+    /// A série em correção, com o texto dos campos (RF-SAU-EXECUCAO-007 C06).
+    public struct Edit: Equatable, Sendable {
+        public let exerciseId: String
+        public let set: Int
+        public var load: String
+        public var reps: String
+    }
     public var dialog: Dialog?
+    public var edit: Edit?
     public var note = ""
     public var updateWorkout = false
     public var useTodayLoads = false
@@ -1010,6 +1765,31 @@ public final class SummaryModel {
         flow.session.map { SessionSummary($0, endedAt: $0.endedAt ?? useCases.now) }
     }
 
+    // MARK: The clock of a set still running (RF-SAU-EXECUCAO-016)
+
+    /// What the end of the set gets here; the tests listen.
+    var signal: @MainActor () -> Void = { RestSoundPlayer.signal(.end, soundOn: false) }
+    var announce: @MainActor (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
+
+    public var clockRunning: Bool { flow.session?.timer != nil && canCorrect }
+
+    /// The summary opened with the countdown of a set running: at zero the set enters the numbers and what is saved, as
+    /// the alert outside the app says. Called while the summary is on screen and before saving.
+    public func followClock() {
+        guard clockRunning, var s = flow.session, let t = s.timer, s.exercises.indices.contains(t.exercise) else { return }
+        let time = useCases.now
+        guard let f = SetTimerRules.read(t, at: time).finished else { return }
+        let fresh = SetTimerRules.cue(t, at: time) == .end
+        SetTimerRules.logInSummary(&s, seconds: f.seconds, at: f.at)
+        flow.clockTicking = true
+        flow.session = s
+        flow.clockTicking = false
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+        if fresh { signal() }
+        announce(T.sessionSetTimeUpNotification(t.set + 1, s.exercises[t.exercise].exercise.name(flow.language)))
+    }
+
     /// Mostra "Atualizar o treino com essas mudanças" só quando a estrutura mudou.
     public var structureChanged: Bool {
         guard let s = flow.session else { return false }
@@ -1019,16 +1799,86 @@ public final class SummaryModel {
     /// "Salvar treino" com séries faltando pergunta antes: "Concluir com 18 de 24 séries?" (RF-SAU-EXECUCAO-007 C03). Devolve
     /// true quando salvou; com a pergunta na tela, false.
     public func requestSave() async -> Bool {
-        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) {
+        followClock()
+        if !busy, !discarding, !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) {
             dialog = .incomplete(done: p.done, total: p.total)
             return false
         }
         return await save()
     }
 
+    // MARK: Corrigir uma série (RF-SAU-EXECUCAO-007 C06)
+
+    /// Salvo no aparelho, o treino já não muda aqui; durante o descarte também não, senão a correção o guardaria de volta.
+    public var canCorrect: Bool {
+        guard let s = flow.session else { return false }
+        return !busy && !discarding && !savedOffline && (s.synced || s.pendingOptions == nil)
+    }
+
+    /// Toca na série: abre os campos dela embaixo da tabela; tocar de novo fecha.
+    public func editSet(_ exerciseId: String, _ set: Int) {
+        guard canCorrect, let e = flow.session?.exercises.first(where: { $0.id == exerciseId }), e.sets.indices.contains(set), e.sets[set].done else { return }
+        if edit?.exerciseId == exerciseId, edit?.set == set { edit = nil; return }
+        let v = e.sets[set].value
+        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.loadField) ?? "", reps: v.durationSeconds.map(Fmt.setTime) ?? v.reps.map(String.init) ?? "")
+    }
+
+    /// Os valores digitados; nil com um campo vazio ou que não serve ("Pronto" fica indisponível).
+    public var editedValue: LoggedSet? {
+        guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }), e.sets.indices.contains(x.set),
+              let count = e.exercise.logType.hasDuration ? Fmt.parseSetTime(x.reps) : Int(x.reps.trimmingCharacters(in: .whitespaces)) else { return nil }
+        var v = e.sets[x.set].value
+        if e.exercise.logType.hasDuration {
+            v.durationSeconds = count
+        } else {
+            guard SessionModel.repsAccepted.contains(count) else { return nil }
+            v.reps = count
+        }
+        // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
+        if e.exercise.logType.hasLoad, x.load != v.loadKg.map(Fmt.loadField) ?? "" {
+            guard let typed = SessionModel.load(x.load) else { return nil }
+            let kg = Fmt.storedLoad(typed)
+            guard SessionModel.loadAccepted.contains(kg) else { return nil }
+            v.loadKg = kg
+        }
+        return v
+    }
+
+    /// "Pronto": volume, recordes e 1RM do resumo saem da série corrigida, que fica guardada no aparelho.
+    public func finishEdit() {
+        guard canCorrect, let x = edit, let v = editedValue, var s = flow.session,
+              let e = s.exercises.firstIndex(where: { $0.id == x.exerciseId }) else { return }
+        SessionRules.correct(&s, exercise: e, set: x.set, value: v)
+        edit = nil
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+    }
+
     public func backToWorkout() {
         dialog = nil
+        keepNote()
         flow.pop()
+    }
+
+    /// A nota escrita aqui fica com a sessão ao voltar a um exercício (RF-SAU-EXECUCAO-007 C05, "sem perder nada"): o
+    /// resumo é refeito quando a pessoa volta a ele.
+    private func keepNote() {
+        guard canCorrect, var s = flow.session, s.note != note else { return }
+        SessionRules.setSessionNote(&s, note)
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+    }
+
+    /// Toque num segmento da barra de passos: volta à sessão nesse exercício, sem perder nada.
+    public func backToExercise(_ index: Int) {
+        guard canCorrect, var s = flow.session, s.exercises.indices.contains(index) else { return }
+        SessionRules.go(&s, to: index)
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+        backToWorkout()
     }
 
     /// Nome digitado sem os espaços das pontas; vazio fica o nome da sessão.
@@ -1038,8 +1888,11 @@ public final class SummaryModel {
     }
 
     public func save() async -> Bool {
-        guard var s = flow.session, !busy else { return false }
-        busy = true; actionError = nil
+        followClock()
+        guard var s = flow.session, !busy, !discarding else { return false }
+        busy = true; actionError = nil; dialog = nil
+        // Salvo no aparelho, o treino já não muda: os campos da correção não ficam na tela sem efeito.
+        edit = nil
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
         let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
@@ -1055,6 +1908,8 @@ public final class SummaryModel {
                 flow.session = s
                 return false
             }
+            if options.updateWorkout || options.useTodayLoads { flow.taken = (closing, options, flow.sessionWorkout) }
+            if options.newWorkoutName != nil { flow.changedByService = useCases.now }
             // Salvo: a tela fecha já; o próximo treino do aviso vem depois, se a rede deixar.
             flow.session = nil
             flow.sessionWorkout = nil
@@ -1073,12 +1928,20 @@ public final class SummaryModel {
         flow.reset()
     }
 
-    public func discard() async {
-        guard let s = flow.session else { return }
-        dialog = nil
+    private var discarding = false
+
+    /// Enquanto o treino é salvo, e depois de salvo (também no aparelho), ele já não pode ser descartado (DIV-2106).
+    public var canDiscard: Bool { flow.session != nil && !busy && !savedOffline && !discarding }
+
+    /// Devolve true quando descartou: um segundo toque não faz a tela sair de novo.
+    public func discard() async -> Bool {
+        guard canDiscard, let s = flow.session else { return false }
+        discarding = true; dialog = nil
+        defer { discarding = false }
         _ = try? await flow.close { await useCases.discard(s) }
         flow.session = nil
         flow.sessionWorkout = nil
         flow.reset()
+        return true
     }
 }

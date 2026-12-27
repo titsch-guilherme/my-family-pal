@@ -158,6 +158,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     fun openRecord() {
         val s = ready() ?: return
         if (!canRecord(s)) return
+        clearError()
         _sheet.value = ProgressSheet.Record(EntryForm(date = s.today))
     }
 
@@ -182,6 +183,8 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     }
 
     fun canSave(form: EntryForm): Boolean = form.value.isNotBlank() && errors(form).isEmpty()
+
+    override val showsOwnError: Boolean get() = _sheet.value != null
 
     fun saveRecord() {
         val s = ready() ?: return
@@ -217,6 +220,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
         val entry = s.entry(entryId) ?: return
         if (!canEditEntries(entry.memberId)) return
         val initial = s.goals.any { it.initialEntryId == entryId && it.memberId == entry.memberId && (goalId == null || it.id == goalId) }
+        clearError()
         _sheet.value = ProgressSheet.Entry(entryId, EntryForm(formatMeasured(entry.metric, entry.value, locale), entry.date, entry.note ?: ""), initial)
     }
 

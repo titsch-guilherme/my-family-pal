@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-SessionBar-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: SessionBar
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/SessionBar]
 afeta: [app-android]
 base: d3f4c87398d38043
-atualizado: 2026-12-19
+atualizado: 2026-12-24
 ---
 
 # SessionBar · app-android
@@ -21,7 +21,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
-| Já existe no código | — | não |
+| Já existe no código | ⚠️ | `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBar.kt`: confira contra o README aprovado e complete variantes e estados |
 
 ## 2. O que implementar
 
@@ -67,3 +67,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do componente do design system |
+| 2026-12-24 | status a fazer → implementada |  |
