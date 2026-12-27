@@ -101,7 +101,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Google recusado ou de outra conta | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest) | E14 | passou |
 | C08 Google recusado ou de outra conta | web | unitário (Vitest) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E14 | passou |
 | C08 Google recusado ou de outra conta | and |  |  |  |  |  |
-| C08 Google recusado ou de outra conta | ios |  |  |  |  |  |
+| C08 Google recusado ou de outra conta | ios | unidade (modelo + sessão em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E20 | passou |
+| C08 Google recusado ou de outra conta | ios | unidade (modelo + sessão em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E20 | passou |
+| C08 Google recusado ou de outra conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E20 | passou |
 
 ## 2. Execuções
 
@@ -127,6 +129,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-26 | `38cbd3344` | Local (Vitest) | passou | main, sem mudança do web no PR titsch-guilherme/my-family-pal#806; conta 24 e família 199; sem a jornada E2E |
 | E18 | 2026-12-26 | `6999f4878` | Local (swift test e simulador, macOS) | passou | PR titsch-guilherme/my-family-pal#806, com a correção da revisão (`DIV-2102`): o perfil de quem tem família também pede a reautenticação. Core 131, conta 30, família 249, capturas 130 e `AppSessionTests`. O teste novo falha sem a correção |
 | E19 | 2026-12-26 | `d7971af98` | Local (swift test e simulador iPhone, macOS) | passou | PR titsch-guilherme/my-family-pal#806: a reautenticação recusa outra conta, mantém a sessão e mostra o aviso (`DIV-2102`); Core 134, conta 31, família 250, capturas 130, Core no simulador e `AppSessionTests`, sem falha. O teste da outra conta falha sem a correção |
+| E20 | 2026-12-26 | `be7ea902a` | Local (swift test, macOS) | passou | branch do aviso "Google recusado" no iPhone, sobre o PR titsch-guilherme/my-family-pal#913; o perfil diz que a conta não foi excluída, e não que faltou rede (C08); conta 50 e família 256, sem falha. Falta a captura `excluir-conta-recusada` no simulador |
 
 ## 3. RNF verificados junto
 
