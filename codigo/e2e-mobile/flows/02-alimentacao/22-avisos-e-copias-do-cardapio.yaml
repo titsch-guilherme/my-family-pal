@@ -136,6 +136,7 @@ onFlowComplete:
     direction: DOWN
 # O `rightOf` só compara a posição horizontal: com o aviso da refeição vazia também na tela, o primeiro "Fechar aviso" é o
 # dele. No iPhone, onde os dois cabem juntos, o botão certo é o que fica abaixo do texto daquele aviso.
+# No Android os dois só cabem juntos em algumas telas: com o outro aviso à vista vale o mesmo; sem ele, basta o `rightOf`.
 - runFlow:
     when:
       platform: iOS
@@ -147,6 +148,17 @@ onFlowComplete:
 - runFlow:
     when:
       platform: Android
+      visible: "Não há receitas para .*: a refeição ficou vazia\\."
+    commands:
+      - tapOn:
+          text: "Fechar aviso"
+          rightOf: "Meta de proteína de Marina Teste não atendida"
+          below: "Não há receitas para .*: a refeição ficou vazia\\."
+      - evalScript: ${output.avisoFechado = true}
+- runFlow:
+    when:
+      platform: Android
+      true: ${!output.avisoFechado}
     commands:
       - tapOn:
           text: "Fechar aviso"
