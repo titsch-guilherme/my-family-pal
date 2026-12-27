@@ -173,7 +173,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E25 | 2026-12-26 | `ee61f12e74` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#848: app-android unit-jvm 1048 (03); o descanso guardado vai com o treino salvo (DIV-230) |
 | E26 | 2026-12-26 | `e7166d9ae` | Local (swift test e simulador, macOS) | passou | PR titsch-guilherme/my-family-pal#822; relógio do treino que parava na tela (`DIV-527`), com a main em `94836c261`: Core 139, Workouts 269, Goals 105 e capturas 93 |
 | E27 | 2026-12-26 | `a839b5f83` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 837](https://github.com/titsch-guilherme/my-family-pal/pull/837); app-ios: Core 132, Workouts 273, capturas do 03 94; o som de 4 s, cancelado ao pular, ajustar ou pausar, a música de volta ao volume dela, o som desligado e o modo silencioso |
-| E28 | 2026-12-27 | `04b9e7480` | Local (swift test, macOS) | passou | app-ios: Workouts 481, Core 158, Goals 191; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
+| E28 | 2026-12-27 | `04b9e7480` | Local (swift test, macOS) | passou | app-ios: Workouts 481, Core 158, Goals 191, no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
 
 ## 3. RNF verificados junto
 
