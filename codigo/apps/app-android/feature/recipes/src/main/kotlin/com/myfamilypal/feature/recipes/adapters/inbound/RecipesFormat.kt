@@ -99,8 +99,13 @@ internal object RecipesFormat {
     }
 
     /** Name of a measure in a line: "xícara", "colheres de sopa"; universal ones by their catalog name. */
-    fun measureLabel(measureName: String?, quantity: Double): String {
+    fun measureLabel(res: Resources, measureName: String?, quantity: Double): String {
         if (measureName.isNullOrEmpty()) return ""
+        // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+        if (measureName == "serving") {
+            val one = if (pt()) quantity < 2 else quantity == 1.0
+            return res.getString(if (one) R.string.nutrition_serving else R.string.nutrition_servings)
+        }
         val universal = NutritionNames.universalMeasures.firstOrNull { it.id == measureName }
         val kind = NutritionNames.measureKinds.firstOrNull { it.id == measureName }
         val name = universal?.let { lower(it.name(locale())) } ?: kind?.let { lower(it.name(locale())) } ?: measureName
@@ -113,7 +118,7 @@ internal object RecipesFormat {
     /** "500 g", "1 xícara · 185 g"; "17,6 oz" in the US units. */
     fun ingredientMeta(res: Resources, i: RecipeIngredient): String {
         if (FoodUnits.plain(i.measureName)) return amount(res, i.quantity, i.measureName == "milliliter", 2)
-        val main = "${num(i.quantity, 2)} ${measureLabel(i.measureName, i.quantity)}".trim()
+        val main = "${num(i.quantity, 2)} ${measureLabel(res, i.measureName, i.quantity)}".trim()
         return if (i.baseAmount == null) main else "$main · ${amount(res, i.baseAmount, i.liquid)}"
     }
 
@@ -123,7 +128,7 @@ internal object RecipesFormat {
         if (FoodUnits.plain(m.measureId)) {
             return if (FoodUnits.us) res.getString(if (liquid) R.string.nutrition_fluid_ounces else R.string.nutrition_ounces) else lower(universal!!.name(locale()))
         }
-        val name = universal?.let { lower(it.name(locale())) } ?: m.name ?: lower(NutritionNames.measureKinds.nameOf(m.kind, locale()))
+        val name = universal?.let { lower(it.name(locale())) } ?: m.name ?: measureLabel(res, m.kind, 1.0)
         return "$name (${amount(res, m.baseAmount, liquid, 2)})"
     }
 

@@ -233,8 +233,13 @@ extension View {
             session.flash = nil
         }
         return onChange(of: session.flash) { _, e in show(e) }.onAppear {
-            // The notice that came with the screen is already in place (`goalsArrivalNotice`).
-            if let e = session.flash, snackbar.current?.text == flashText(e) { session.flash = nil } else { show(session.flash) }
+            // The notice that came with the screen is already in place (`goalsArrivalNotice`): it is told now, once.
+            if let e = session.flash, let placed = snackbar.current, placed.text == flashText(e) {
+                snackbar.show(placed)
+                session.flash = nil
+            } else {
+                show(session.flash)
+            }
         }
     }
 }
@@ -243,9 +248,7 @@ extension View {
 /// side while the screen is still being laid out. The notice stays pending until the screen appears, because the parent may
 /// build the screen more than once and only the first of its states is kept (DIV-2186).
 @MainActor func goalsArrivalNotice(_ session: GoalsSession) -> MfpSnackbarCenter {
-    let center = MfpSnackbarCenter()
-    if let e = session.flash { center.show(MfpSnackbarMessage(flashText(e), error: e == .failed)) }
-    return center
+    MfpSnackbarCenter(arriving: session.flash.map { MfpSnackbarMessage(flashText($0), error: $0 == .failed) })
 }
 
 /// The place of the content while nothing was read: the loading, or the error with "Tentar de novo" (RN-APP-DADOS-007, DIV-2163).

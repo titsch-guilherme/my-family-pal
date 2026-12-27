@@ -862,8 +862,7 @@ public struct MfpScannerFrame<Camera: View, Actions: View>: View {
             }
             .frame(minHeight: 340)
             .clipped()
-            HStack(spacing: 12) { actions }
-                .frame(maxWidth: .infinity)
+            ScannerBar { actions }
                 .padding(16)
                 .background(Color.black.opacity(0.45))
                 .environment(\.colorScheme, .dark)
@@ -874,6 +873,44 @@ public struct MfpScannerFrame<Camera: View, Actions: View>: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
         .onChange(of: hint) { _, text in AccessibilityNotification.Announcement(text).post() }
+    }
+}
+
+/// `.mfp-scanner__bar`: the buttons at the two ends, never closer than 12 pt; one alone stays at the start. When the labels
+/// do not fit in one line, the last button takes the width that is left and wraps, as the flex item of the prototype. Give
+/// it full-width buttons: the bar is what says how wide each one is.
+struct ScannerBar: Layout {
+    static let gap: CGFloat = 12
+
+    /// The width of each button in a bar of `width`. The first ones keep their own, up to an equal share of the bar when the
+    /// text is too large, so the last one never disappears.
+    static func widths(ideal: [CGFloat], in width: CGFloat) -> [CGFloat] {
+        guard let last = ideal.last else { return [] }
+        let available = max(0, width - gap * CGFloat(ideal.count - 1))
+        if ideal.reduce(0, +) <= available { return ideal }
+        let share = available / CGFloat(ideal.count)
+        let first = ideal.dropLast().map { min($0, max(share, available - last)) }
+        return first + [max(0, available - first.reduce(0, +))]
+    }
+
+    private func labels(_ subviews: Subviews) -> [CGFloat] { subviews.map { ceil($0.sizeThatFits(.unspecified).width) } }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let ideal = labels(subviews)
+        let width = proposal.replacingUnspecifiedDimensions(by: CGSize(width: ideal.reduce(0, +) + Self.gap * CGFloat(max(0, ideal.count - 1)), height: 0)).width
+        let heights = zip(subviews, Self.widths(ideal: ideal, in: width)).map { $0.sizeThatFits(ProposedViewSize(width: $1, height: nil)).height }
+        return CGSize(width: width, height: heights.max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let widths = Self.widths(ideal: labels(subviews), in: bounds.width)
+        let free = max(0, bounds.width - widths.reduce(0, +))
+        let between = subviews.count > 1 ? free / CGFloat(subviews.count - 1) : 0
+        var x = bounds.minX
+        for (button, width) in zip(subviews, widths) {
+            button.place(at: CGPoint(x: x, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: width, height: nil))
+            x += width + between
+        }
     }
 }
 
