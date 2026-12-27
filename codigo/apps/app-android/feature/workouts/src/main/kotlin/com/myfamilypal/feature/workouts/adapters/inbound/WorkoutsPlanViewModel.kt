@@ -616,7 +616,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         workouts.superset(day.id, exerciseId, withAbove = i == day.exercises.lastIndex)
     }
 
-    fun undoSuperset(group: Int) = change { day -> workouts.undoSuperset(day.id, group) }
+    fun undoSuperset(exerciseId: String) = change { day -> workouts.undoSuperset(day.id, exerciseId) }
 
     fun remove(exerciseId: String) {
         val s = ui ?: return
