@@ -51,6 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sessão igual à de qualquer conta | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 Sessão igual à de qualquer conta | dev | — | N/A — só se prova ponta a ponta contra dev; entra na jornada E2E do módulo depois da publicação (ADR-0066, seção Transição) | — | — | pendente |
 | C01 Mesmo formulário do produto | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Mesmo formulário do produto | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E8 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-26 | `59538cff1` | CI `ci-app-android` (JVM, app inteiro) | passou | [execução 51957471283](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51957471283), na `main`; PR titsch-guilherme/my-family-pal#879 não muda o Android |
 | E6 | 2026-12-25 | `6dbcc1250` | Local macOS (swift test) | passou | suítes `account` e `core` do iPhone; PR titsch-guilherme/my-family-pal#879 não muda o iPhone |
 | E7 | 2026-12-26 | `118ea2497` | Local Linux (nuvem): Vitest (servico-identidade-familia) | passou | comandos 246 testes; PR titsch-guilherme/my-family-pal#879 não muda o serviço |
+| E8 | 2026-12-27 | `3fc015dcbc` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
