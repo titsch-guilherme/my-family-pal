@@ -909,7 +909,8 @@ public final class LibraryModel {
     public var selectedExercises: [Exercise] {
         get async {
             let all = (try? await useCases.gateway.exercises()) ?? []
-            return selected.compactMap { id in all.first { $0.id == id } }
+            // One that the read does not bring is still chosen: it must not leave the workout without a word (DIV-2303).
+            return selected.compactMap { id in all.first { $0.id == id } ?? known[id] }
         }
     }
 
@@ -1000,6 +1001,7 @@ public final class LibraryModel {
             let viewer = try await useCases.gateway.viewer()
             let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
                                                                stopwatch: stopwatch, createdBy: viewer.memberId)
+            known[e.id] = e
             selected.append(e.id)
             creating = false
             await refresh()
