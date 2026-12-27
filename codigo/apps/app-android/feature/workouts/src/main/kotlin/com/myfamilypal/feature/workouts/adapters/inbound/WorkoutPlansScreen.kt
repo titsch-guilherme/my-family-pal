@@ -30,7 +30,6 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpDialog
-import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpHealthGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
@@ -38,7 +37,6 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
-import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.R
@@ -66,7 +64,7 @@ fun WorkoutPlansRoute(route: MfpRoute.WorkoutPlans, viewModel: WorkoutPlansViewM
     ) {
         when (val s = state) {
             Load.Loading -> MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
-            is Load.Failed -> MfpEmptyState(stringResource(R.string.workouts_error), tone = MfpTone.Danger)
+            is Load.Failed -> LoadFailed { viewModel.load(route.memberId) }
             is Load.Ready -> Plans(s.value, viewModel)
         }
     }

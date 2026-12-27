@@ -46,6 +46,8 @@ public enum Route: Hashable, Sendable {
     /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
     case memberTargets(memberId: String)
     case workouts
+    /// Summary of a workout already saved, "Abrir resumo" of the assistant (RF-SAU-EXECUCAO-017).
+    case savedWorkoutSummary(sessionId: String)
     case goals
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).
     case measurements

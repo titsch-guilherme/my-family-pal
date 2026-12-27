@@ -6,6 +6,7 @@ import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel
 import com.myfamilypal.feature.family.adapters.inbound.FamilyDataEnvironment
+import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.FamilySnapshot
 import com.myfamilypal.feature.family.domain.FamilySnapshots
 import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
@@ -60,5 +61,15 @@ class MemorySnapshots(var value: FamilySnapshot? = null) : FamilySnapshots {
     override suspend fun read(): FamilySnapshot? = value
     override suspend fun write(snapshot: FamilySnapshot) {
         value = snapshot
+        markFamily(mayOpen = !FamilyRules.hasNewTerms(snapshot.context))
+    }
+    var marked = false
+    override suspend fun markFamily(mayOpen: Boolean) {
+        marked = mayOpen
+    }
+    override suspend fun hasFamily() = marked
+    override suspend fun clear() {
+        marked = false
+        value = null
     }
 }

@@ -903,10 +903,12 @@
         "android:menu",
         "ios:foods",
         "ios:menu",
+        "android:goals",
         "android:workouts",
         "ios:workouts",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "ios:goals"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -960,7 +962,8 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "common.network": {
@@ -980,9 +983,11 @@
         "ios:foods",
         "ios:menu",
         "android:workouts",
+        "android:goals",
         "web:tasks",
         "web:calendar",
-        "ios:workouts"
+        "ios:workouts",
+        "ios:goals"
       ]
     },
     "common.loading": {
@@ -1058,7 +1063,8 @@
         "ios:foods",
         "ios:recipes",
         "ios:menu",
-        "ios:workouts"
+        "ios:workouts",
+        "ios:goals"
       ],
       "chaves": {
         "android:home": "home_error",
@@ -3940,7 +3946,8 @@
       "pt-BR": "Som do fim do descanso",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "preferences.restSoundBody": {
@@ -3948,7 +3955,8 @@
       "pt-BR": "Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "preferences.restSoundClassic": {
@@ -3956,7 +3964,8 @@
       "pt-BR": "Clássico",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "preferences.restSoundClassicDetail": {
@@ -3964,7 +3973,8 @@
       "pt-BR": "Três toques e um sinal longo no fim. É o padrão.",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "preferences.restSoundLow": {
@@ -3972,7 +3982,8 @@
       "pt-BR": "Grave",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "preferences.restSoundLowDetail": {
@@ -3980,7 +3991,8 @@
       "pt-BR": "Os mesmos toques, em tons mais baixos.",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "preferences.training": {
@@ -16969,6 +16981,7 @@
       "pt-BR": "Filtros",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Botão que abre os filtros da biblioteca e título do painel (RF-SAU-EXERCICIO-001 C07)."
@@ -16981,6 +16994,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com um filtro escolhido."
@@ -16993,6 +17007,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com dois filtros ou mais."
@@ -17002,6 +17017,7 @@
       "pt-BR": "Filtros ativos",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do grupo de filtros escolhidos, abaixo da busca."
@@ -17014,6 +17030,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do chip removível."
@@ -17023,6 +17040,7 @@
       "pt-BR": "Grupo muscular",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Título do grupo no painel de filtros."
@@ -17035,6 +17053,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros, com um resultado."
@@ -17047,6 +17066,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros (zero, dois ou mais)."
@@ -17056,6 +17076,7 @@
       "pt-BR": "Limpar",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Tira todos os filtros."
@@ -17065,6 +17086,7 @@
       "pt-BR": "Não achou? Crie um exercício da família.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dica do atalho de criação na busca (RF-SAU-EXERCICIO-003 C04)."
@@ -17639,7 +17661,8 @@
       "pt-BR": "Digite um nome de 1 a 80 caracteres.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RN-SAU-EXERCICIO-002."
     },
@@ -17648,7 +17671,8 @@
       "pt-BR": "Escolha como registrar.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-003, C02."
     },
@@ -17899,19 +17923,13 @@
         "web:workouts"
       ]
     },
-    "workouts.emptyBody": {
-      "en-US": "Create a workout with exercises, sets and weights. Then organize your workouts into a weekly plan or a rotation of workouts and rest days (like \"A B C rest\"). You can also copy a family member's plan.",
-      "pt-BR": "Crie um treino com os exercícios, as séries e as cargas. Depois, organize os treinos num plano por dia da semana ou numa estrutura de treinos e folgas (como \"A B C folga\"). Você também pode copiar o plano de alguém da família.",
-      "destinos": [
-        "ios:workouts"
-      ]
-    },
     "workouts.emptyBodyPlan": {
       "en-US": "Create a workout with exercises, sets and weights. Then organize your workouts into a workout plan by structure, with workouts and rest days (like \"A B C rest\"), or by weekday. You can also copy a family member's plan.",
       "pt-BR": "Crie um treino com os exercícios, as séries e as cargas. Depois, organize os treinos num plano de treino por estrutura de treinos e folgas (como \"A B C folga\") ou por dia da semana. Você também pode copiar o plano de alguém da família.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -17930,7 +17948,8 @@
       "pt-BR": "Treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -17939,7 +17958,8 @@
       "pt-BR": "Dia no plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -17948,7 +17968,8 @@
       "pt-BR": "Num dia que já tem treino, o novo toma o lugar dele, e o antigo vai para Treinos livres.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -17960,7 +17981,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -17972,7 +17994,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -17981,7 +18004,8 @@
       "pt-BR": "Você ainda não tem um plano de treino. Ele fica em Treinos livres.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -17990,7 +18014,8 @@
       "pt-BR": "Treino livre",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -17999,7 +18024,8 @@
       "pt-BR": "Fica fora do plano de treino, em Treinos livres",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -18008,7 +18034,8 @@
       "pt-BR": "Escolher exercícios",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
     },
@@ -18017,16 +18044,10 @@
       "pt-BR": "Usar um treino que já existe",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
-    },
-    "workouts.createPlan": {
-      "en-US": "Create plan",
-      "pt-BR": "Criar plano",
-      "destinos": [
-        "ios:workouts"
-      ]
     },
     "workouts.copyFromFamily": {
       "en-US": "Copy from a family member",
@@ -18085,36 +18106,23 @@
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
-    "workouts.planActions": {
-      "en-US": "Plan actions",
-      "pt-BR": "Ações do plano",
-      "destinos": [
-        "ios:workouts"
-      ]
-    },
     "workouts.workoutPlanActions": {
       "en-US": "Workout plan actions",
       "pt-BR": "Ações do plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
-      ],
-      "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
-    },
-    "workouts.planByStructure": {
-      "en-US": "Rotation",
-      "pt-BR": "Por estrutura",
-      "destinos": [
+        "web:workouts",
         "ios:workouts"
       ],
-      "nota": "Modelo de plano por ciclo de treinos e folgas (RF-SAU-TREINO-010)."
+      "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
     "workouts.workoutPlanByStructure": {
       "en-US": "By structure",
       "pt-BR": "Por estrutura",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Web, TRE-08 e TRE-09: o termo \"rotation\" não é usado (RN-SAU-TREINO-010)."
     },
@@ -18128,19 +18136,13 @@
       ],
       "nota": "Modelo de plano por dia da semana (RF-SAU-TREINO-006)."
     },
-    "workouts.planModel": {
-      "en-US": "Plan model",
-      "pt-BR": "Modelo do plano",
-      "destinos": [
-        "ios:workouts"
-      ]
-    },
     "workouts.workoutPlanModel": {
       "en-US": "Workout plan type",
       "pt-BR": "Modelo do plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -18160,8 +18162,9 @@
         "day:string"
       ],
       "destinos": [
-        "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
       ]
     },
     "workouts.cycleSummary": {
@@ -18342,19 +18345,13 @@
       ],
       "nota": "Rótulo pequeno acima do número do dia."
     },
-    "workouts.planView": {
-      "en-US": "Plan view",
-      "pt-BR": "Visão do plano",
-      "destinos": [
-        "ios:workouts"
-      ]
-    },
     "workouts.workoutPlanView": {
       "en-US": "Workout plan view",
       "pt-BR": "Visão do plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -18500,13 +18497,6 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts"
-      ]
-    },
-    "workouts.otherWorkouts": {
-      "en-US": "Other workouts",
-      "pt-BR": "Outros treinos",
-      "destinos": [
-        "ios:workouts"
       ]
     },
     "workouts.nextWorkout": {
@@ -19026,16 +19016,6 @@
         "web:assistant"
       ]
     },
-    "workouts.copied": {
-      "en-US": "Plan copied to {name}. Future changes won't carry over.",
-      "pt-BR": "Plano copiado para {name}. As mudanças daqui em diante não se propagam.",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "ios:workouts"
-      ]
-    },
     "workouts.workoutPlanCopied": {
       "en-US": "Workout plan copied to {name}. Future changes won't carry over.",
       "pt-BR": "Plano de treino copiado para {name}. As mudanças daqui em diante não se propagam.",
@@ -19044,7 +19024,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -19139,7 +19120,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Duração estimada de um treino livre (\"cerca de 20 min\"); RF-SAU-TREINO-018."
     },
@@ -19149,7 +19131,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:assistant"
+        "web:assistant",
+        "ios:workouts"
       ],
       "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
     },
@@ -19158,7 +19141,8 @@
       "pt-BR": "ainda não feito",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Treino livre que ainda não teve sessão (tela de planos, RF-SAU-TREINO-018)."
     },
@@ -19168,7 +19152,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:assistant"
+        "web:assistant",
+        "ios:workouts"
       ],
       "nota": "Ação do treino do dia; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -19177,7 +19162,8 @@
       "pt-BR": "Ele fica em Treinos livres",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -19190,7 +19176,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:assistant"
+        "web:assistant",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -19375,7 +19362,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -19384,7 +19372,8 @@
       "pt-BR": "Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Plano semanal (RF-SAU-TREINO-017 C02)."
     },
@@ -19396,7 +19385,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -19405,7 +19395,8 @@
       "pt-BR": "O plano precisa de ao menos um treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 C03, código plan-needs-a-workout."
     },
@@ -19414,7 +19405,8 @@
       "pt-BR": "Para deixar de seguir o plano de treino, arquive-o. Os treinos continuam em Treinos livres.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 C03: oferece workouts.archivePlan."
     },
@@ -19423,7 +19415,8 @@
       "pt-BR": "Planos de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Ação do plano e título da tela de planos; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19432,7 +19425,8 @@
       "pt-BR": "Guardados da família e treinos livres",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19441,7 +19435,8 @@
       "pt-BR": "Arquivar plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19450,7 +19445,8 @@
       "pt-BR": "Os treinos ficam em Treinos livres",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19460,7 +19456,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:assistant"
+        "web:assistant",
+        "ios:workouts"
       ],
       "nota": "Botão do plano ativo na tela de planos e da confirmação; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19473,7 +19470,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:assistant"
+        "web:assistant",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
     },
@@ -19485,7 +19483,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "workouts vem de workouts.countWorkouts (\"6 treinos\"); RF-SAU-TREINO-018 C02."
     },
@@ -19497,7 +19496,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C02 (snackbar do estado semPlano)."
     },
@@ -19506,7 +19506,8 @@
       "pt-BR": "Sem plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C02 (estado semPlano)."
     },
@@ -19515,7 +19516,8 @@
       "pt-BR": "Seus treinos continuam aqui, como treinos livres. Crie um plano de treino ou escolha um dos planos guardados da família.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
     },
@@ -19524,7 +19526,8 @@
       "pt-BR": "Escolher plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19533,7 +19536,8 @@
       "pt-BR": "Treinos livres",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Treinos fora do plano ativo; RF-SAU-TREINO-017 e -018."
     },
@@ -19542,7 +19546,8 @@
       "pt-BR": "Treinos fora do plano de treino. Você pode iniciá-los quando quiser.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19551,7 +19556,8 @@
       "pt-BR": "Plano de treino ativo",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Seção da tela de planos; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19560,7 +19566,8 @@
       "pt-BR": "Planos guardados da família",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19569,7 +19576,8 @@
       "pt-BR": "Escolha um para usar. O seu volta como estava; o de outra pessoa vira uma cópia sua.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19581,7 +19589,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "date em formato curto (\"2 de nov.\"); RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -19591,7 +19600,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:assistant"
+        "web:assistant",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
     },
@@ -19600,7 +19610,8 @@
       "pt-BR": "Ele volta como estava, com o histórico. O plano de treino de agora fica guardado.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
     },
@@ -19609,7 +19620,8 @@
       "pt-BR": "Usar uma cópia",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C04."
     },
@@ -19621,7 +19633,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C04. Forma sem pronome, que não depende do gênero (o protótipo diz \"da Marina\" e \"dela\")."
     },
@@ -19630,7 +19643,8 @@
       "pt-BR": "Excluir plano de treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C05; a confirmação usa workouts.deleteTitle."
     },
@@ -19642,7 +19656,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "workouts vem de workouts.countWorkouts; RF-SAU-TREINO-018 C05."
     },
@@ -19659,7 +19674,8 @@
       "en-US": "Pick at least one exercise.",
       "pt-BR": "Escolha ao menos um exercício.",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ],
       "nota": "RN-SAU-TREINO-004."
     },
@@ -20746,6 +20762,7 @@
       "en-US": "Take to the workout",
       "pt-BR": "Levar para o treino",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20754,6 +20771,7 @@
       "en-US": "Update workout",
       "pt-BR": "Atualizar treino",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20762,6 +20780,7 @@
       "en-US": "Save new workout",
       "pt-BR": "Salvar treino novo",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20770,6 +20789,7 @@
       "en-US": "Workout updated.",
       "pt-BR": "Treino atualizado.",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -20778,6 +20798,7 @@
       "en-US": "The workout changed after this session. Nothing was updated.",
       "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
       "destinos": [
+        "ios:workouts",
         "web:workouts",
         "android:workouts"
       ]
@@ -25162,7 +25183,8 @@
       "pt-BR": "Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-010 C09 (TreinosPlano `criarPlano`)."
     },
@@ -25171,7 +25193,8 @@
       "pt-BR": "Cada treino num dia fixo da semana, com horário se quiser.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-010 C09 (TreinosPlano `criarPlano`)."
     },
@@ -25181,7 +25204,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:goals"
+        "web:goals",
+        "ios:workouts"
       ],
       "nota": "Editor do treino, quando o serviço não responde (RF-SAU-TREINO-003 e -010)."
     },
@@ -25194,6 +25218,8 @@
         "step"
       ],
       "destinos": [
+        "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do cartão do treino em andamento (SessionBar, RF-SAU-EXECUCAO-015 C07); {time} em minutos ou o descanso."
@@ -25207,6 +25233,8 @@
         "step"
       ],
       "destinos": [
+        "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do cartão com o treino pausado (RF-SAU-EXECUCAO-015 C04 e C07)."
@@ -25215,6 +25243,8 @@
       "en-US": "Paused",
       "pt-BR": "Pausado",
       "destinos": [
+        "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "No lugar do tempo, no cartão do treino em andamento (RF-SAU-EXECUCAO-015 C04)."
@@ -25226,6 +25256,8 @@
         "seconds:number"
       ],
       "destinos": [
+        "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C03)."
@@ -25234,6 +25266,8 @@
       "en-US": "1 minute",
       "pt-BR": "1 minuto",
       "destinos": [
+        "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
@@ -25245,6 +25279,8 @@
         "minutes:number"
       ],
       "destinos": [
+        "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
@@ -25254,7 +25290,8 @@
       "pt-BR": "O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "Editor do treino novo, quando o serviço recusa o lugar no plano (RF-SAU-TREINO-003 C06 e C07)."
     },

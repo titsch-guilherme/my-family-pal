@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "ler os treinos de novo"
+---
+# Sai pela aba Início e volta à visão geral dos Treinos: a tela lê o serviço de novo, que atrasa um pouco o comando.
+- tapOn:
+    text: "Início"
+    index: -1
+# A saudação do Início muda com a hora: "Bom dia", "Boa tarde", "Boa noite".
+- extendedWaitUntil:
+    visible: "(Bom|Boa) .*"
+    timeout: 15000
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+# Sem plano, a visão geral não tem esse botão; ele só aparece com um treino aberto.
+- tapOn:
+    text: "Visão geral"
+    optional: true
+- waitForAnimationToEnd

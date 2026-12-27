@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "ver os treinos de um membro pelo seletor"
+---
+# Toca no membro no seletor dos Treinos e espera a tela ser dele: "Saúde · Theo" no topo, ou só "Saúde" para "Você".
+# env: MEMBRO (regex do nome no seletor; "Você" para quem usa o app).
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Objetivos"
+    direction: UP
+- extendedWaitUntil:
+    visible: ${MEMBRO}
+    timeout: 30000
+- tapOn: ${MEMBRO}
+- runFlow:
+    when:
+      true: ${MEMBRO == 'Você'}
+    commands:
+      - extendedWaitUntil:
+          notVisible: "(Saúde.·.|Treinos d[oe] ).*"
+          timeout: 30000
+- runFlow:
+    when:
+      true: ${MEMBRO != 'Você'}
+    commands:
+      - extendedWaitUntil:
+          visible: "(Saúde.·.|Treinos d[oe] )${MEMBRO}.*"
+          timeout: 30000
+- waitForAnimationToEnd

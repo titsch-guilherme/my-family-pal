@@ -1,0 +1,189 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-008] 08 sair sem conexão e entrar com outra conta"
+tags:
+  - 01-identidade-e-familia
+  - and
+onFlowComplete:
+  - setAirplaneMode: disabled
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 08 — Sair da conta sem conexão e entrar com outra, sem fechar o app (módulo 01, Android). Caixa preta contra
+# dev (ADR-0066): duas contas de teste num aparelho, uma por vez. A Ana cria um exercício da família e um treino, fica
+# sem conexão e sai da conta pelo avatar do Início. A Bia entra em seguida: não vê nada da Ana, e o treino que ela faz
+# fica gravado na família dela. Nada é simulado; o modo avião é o do próprio aparelho.
+#
+# Cobre (requisito · caso):
+#   RF-IDF-AUTH-008 · C01 Sair da conta (sem conexão)
+# Divergências que ela prova no aparelho: DIV-2165 (o perfil que não abriu também deixa sair) e DIV-2090 (os dados de
+# Saúde da conta anterior ficavam na memória do app). O app não pode ser fechado entre as duas contas: fechar apaga a
+# memória e esconde o defeito.
+# Só Android: o Maestro não liga o modo avião no simulador do iPhone.
+
+- setAirplaneMode: disabled
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bia Teste"
+      CONTA: bia
+
+# A Ana entra, cria o exercício da família a partir da busca e monta um treino com ele.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- tapOn: "Buscar por nome"
+- inputText: "Subida da Ana"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Nenhum exercício com esse nome"
+    timeout: 20000
+- tapOn: "Criar exercício da família"
+- extendedWaitUntil:
+    visible: "Novo exercício da família"
+    timeout: 20000
+- assertVisible: "Subida da Ana"
+- scrollUntilVisible:
+    element: "Como registrar"
+    direction: DOWN
+- tapOn: "Como registrar"
+- waitForAnimationToEnd
+- tapOn: "Carga e repetições"
+- tapOn: "Salvar e adicionar"
+- extendedWaitUntil:
+    visible: "Adicionar 1"
+    timeout: 20000
+- tapOn: "Adicionar 1"
+- extendedWaitUntil:
+    visible: "1 exercício · .*"
+    timeout: 30000
+- runFlow: ../../subflows/sessao-reler-treinos.yaml
+- extendedWaitUntil:
+    visible: "1 exercício · .*"
+    timeout: 30000
+
+# Sem conexão, o perfil não abre (a aba Família nunca foi aberta neste aparelho), e "Sair da conta" continua ali.
+- setAirplaneMode: enabled
+- tapOn:
+    text: "Início"
+    index: -1
+- extendedWaitUntil:
+    visible: "(Bom|Boa) .*"
+    timeout: 15000
+- tapOn: "Seu perfil"
+- extendedWaitUntil:
+    visible: "Não foi possível abrir sua conta"
+    timeout: 60000
+- assertVisible: "Tentar de novo"
+- assertVisible: "Sair da conta"
+- takeScreenshot: ${PLAT}-e2e-01-08-perfil-sem-conexao
+- tapOn: "Sair da conta"
+- extendedWaitUntil:
+    visible: "Sair da conta neste dispositivo\\?"
+    timeout: 10000
+# O botão da confirmação fica abaixo do texto dela.
+- tapOn:
+    text: "Sair da conta"
+    below: "Você pode entrar de novo com a mesma conta Google quando quiser\\."
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-01-08-saiu-sem-conexao
+
+# A conexão volta e a Bia entra, com o app ainda aberto.
+- setAirplaneMode: disabled
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.bia.email}
+      SENHA: ${output.bia.senha}
+# O aparelho leva alguns segundos para voltar à rede: tenta de novo enquanto a entrada estiver na tela.
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 20000
+    optional: true
+- repeat:
+    times: 3
+    while:
+      visible: "Entrar com e-mail"
+    commands:
+      - tapOn: "Entrar com e-mail"
+      - extendedWaitUntil:
+          visible: "Aceitar e criar conta"
+          timeout: 20000
+          optional: true
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+
+# Nos Treinos da Bia não há nada da Ana: nem o treino, nem ela como membro, nem o exercício da família dela.
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- assertNotVisible: "Ana.*"
+- assertNotVisible: "1 exercício · .*"
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- tapOn: "Buscar por nome"
+- inputText: "Subida da Ana"
+- waitForAnimationToEnd
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Nenhum exercício com esse nome"
+    timeout: 20000
+- assertNotVisible: "Escolher Subida da Ana"
+- takeScreenshot: ${PLAT}-e2e-01-08-sem-o-exercicio-da-ana
+
+# O treino da Bia é gravado na família dela: com a família da Ana o serviço o recusaria, e "hoje" não apareceria.
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      ANTERIOR: "Subida da Ana"
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+- tapOn: "Adicionar 1"
+- runFlow:
+    file: ../../subflows/sessao-abrir-treino.yaml
+    env:
+      CARTAO: "1 exercício.*"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "60", REPS: "10" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Concluir com 1 de 3 séries\\?"
+    timeout: 10000
+- tapOn: "Salvar assim"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+- repeat:
+    times: 5
+    while:
+      notVisible: ".*hoje"
+    commands:
+      - runFlow: ../../subflows/sessao-reler-treinos.yaml
+- assertVisible: ".*hoje"
+- takeScreenshot: ${PLAT}-e2e-01-08-treino-da-bia

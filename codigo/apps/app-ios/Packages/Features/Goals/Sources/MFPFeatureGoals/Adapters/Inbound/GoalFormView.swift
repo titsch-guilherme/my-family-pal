@@ -7,6 +7,7 @@ public struct GoalFormView: View {
     let sectionNav: AnyView
     let onBack: () -> Void
     let onDone: () -> Void
+    @State private var snackbar = MfpSnackbarCenter()
 
     /// Medidas mais comuns em objetivos, mostradas antes de "Ver as 25 medidas" (as do protótipo aprovado).
     static let featured = ["circumference-waist", "circumference-abdomen", "circumference-arm-flexed-right",
@@ -20,11 +21,13 @@ public struct GoalFormView: View {
 
     public var body: some View {
         HealthPage(title: editing ? T.goalsEditTitle : T.goalsNew, overline: T.navHealth, onBack: back, sectionNav: sectionNav,
-                   data: model.data, select: { id in Task { await model.select(member: id) } }, form: true, spacing: 10) {
-            if editing { editFields } else { steps }
+                   data: model.data, select: { id in Task { await model.select(member: id) } }, form: true, spacing: 10,
+                   snackbar: snackbar) {
+            if model.data == nil { GoalsNotRead(model: model) } else if editing { editFields } else { steps }
         } dock: {
-            GoalsDock(dockTitle, disabled: !model.canContinue, busy: model.busy) { primary() }
+            if model.data != nil { GoalsDock(dockTitle, disabled: !model.canContinue, busy: model.busy) { primary() } }
         }
+        .goalsNotice(model.session, on: snackbar)
         .task { if model.state == .loading { await model.refresh() } }
     }
 
@@ -139,12 +142,14 @@ public struct GoalFormView: View {
     }
 
     private var targetField: some View {
-        MfpField(T.goalsTarget, text: $model.targetText, help: editing ? nil : targetHelp, kind: .decimal, unit: GFmt.unit(model.unit, model.measure))
+        MfpField(T.goalsTarget, text: $model.targetText, help: editing ? nil : targetHelp,
+                 error: model.targetRefused ? T.goalsErrorTargetEqualsStart : nil, kind: .decimal, unit: GFmt.unit(model.unit, model.measure))
             .onChange(of: model.targetText) { _, _ in if !model.titleEdited { model.title = suggestedTitle } }
     }
 
     private var deadlineField: some View {
-        DateFieldRow(label: T.goalsDeadline, optional: true, day: $model.deadline, today: model.data?.today)
+        DateFieldRow(label: T.goalsDeadline, optional: true, day: $model.deadline, today: model.data?.today,
+                     error: model.deadlinePast ? T.goalsErrorDeadlinePast : nil)
     }
 
     private var nameField: some View {

@@ -1,0 +1,256 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-008] 57 nota, descanso e correção na sessão"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 57 — Nota, descanso e correção na sessão (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia cria um plano com os treinos A e B; começa o dia do plano e descarta; depois faz o B, corrige
+# uma série já feita, guarda um descanso novo, anota e leva a mudança para o treino. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-001 · C01 Iniciar o próximo dia do plano; C02 Iniciar outro treino
+#   RF-SAU-EXECUCAO-002 · C07 Corrigir série já registrada
+#   RF-SAU-EXECUCAO-004 · C10 Guardar o novo descanso
+#   RF-SAU-EXECUCAO-006 · C01 Nota do exercício
+#   RF-SAU-EXECUCAO-008 · C04 Descartar
+# Os valores do Gherkin (descanso de 1:00 para 1:15) são do exemplo; aqui o descanso padrão de 1:30 vira 1:45. A nota
+# geral (EXECUCAO-006 C02) é conferida ao voltar do resumo; depois de salva, nenhuma tela a mostra, e o caso fica fora.
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow:
+    file: ../../subflows/plano-criar-plano.yaml
+    env:
+      PLANO: "Rotina"
+      BUSCA: "rosca dir"
+      EXERCICIO: "Rosca direta"
+      NOME: "A rosca"
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Adicionar treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "supino reto com bar"
+      EXERCICIO: "Supino reto com barra"
+      NOME: "B peito"
+
+# "Iniciar treino" começa o próximo dia do plano, no primeiro exercício (EXECUCAO-001 C01).
+- tapOn: "Iniciar treino.·.Dia 1"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+- assertVisible: "A rosca"
+- assertVisible: "Rosca direta"
+- assertVisible: "[0-9]+:[0-9]{2} de treino"
+
+# Com uma série feita, "Descartar" não guarda nada e o plano continua no Dia 1 (EXECUCAO-008 C04).
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "10", REPS: "12" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Descartar treino"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Descartar treino"
+- extendedWaitUntil:
+    visible: "Descartar este treino\\?"
+    timeout: 5000
+- assertVisible: "Nada do que você registrou hoje será guardado, e o plano continua no Dia 1\\."
+- waitForAnimationToEnd
+- tapOn: "Descartar"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ".*próximo: Dia 1, A rosca"
+- assertVisible: "Iniciar treino.·.Dia 1"
+- assertNotVisible: "Treino em andamento"
+- assertNotVisible: ".*hoje"
+
+# "Iniciar este treino" começa o B, que não é o próximo do plano (EXECUCAO-001 C02).
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "B peito"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+- assertVisible: "B peito"
+- assertVisible: "Supino reto com barra"
+
+# "+15 s" e "Usar 1:45 sempre": as próximas séries descansam 1:45 (EXECUCAO-004 C10).
+- assertVisible: "Descanso 1:30"
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "60", REPS: "8" }
+- extendedWaitUntil:
+    visible: "Mais 15 segundos"
+    timeout: 10000
+- tapOn: "Mais 15 segundos"
+- tapOn: "Usar 1:45 sempre"
+- extendedWaitUntil:
+    visible: "Descanso 1:45"
+    timeout: 5000
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+
+# A série 1 entra com 8 repetições e é corrigida para 10 depois de feita; a carga continua (EXECUCAO-002 C07).
+- tapOn:
+    text: "8"
+    above: "Registrar série 2"
+- extendedWaitUntil:
+    visible: "Supino reto com barra · Série 1"
+    timeout: 10000
+- waitForAnimationToEnd
+# A tela de trás continua na árvore do Android: o campo da folha é o que fica abaixo do título dela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "8"
+          below: "Supino reto com barra · Série 1"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # O rótulo e o campo têm o mesmo nome: o campo é o segundo, e o toque é depois do número.
+      - tapOn:
+          text: "Repetições da série 1"
+          index: 1
+          point: "90%,50%"
+- eraseText: 4
+- inputText: "10"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- waitForAnimationToEnd
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Supino reto com barra · Série 1"
+    timeout: 10000
+- assertVisible:
+    text: "10"
+    above: "Registrar série 2"
+- takeScreenshot: ${PLAT}-e2e-03-57-serie-corrigida
+
+# A nota do exercício fica na sessão (EXECUCAO-006 C01).
+- tapOn: "Nota"
+- extendedWaitUntil:
+    visible: "Nota · Supino reto com barra"
+    timeout: 10000
+- waitForAnimationToEnd
+# O rótulo do campo e o campo têm o mesmo texto: o campo é o segundo.
+- tapOn:
+    text: "Nota"
+    below: "Nota · Supino reto com barra"
+    index: 1
+- inputText: "Banco no furo tres"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Nota · Supino reto com barra"
+    commands:
+      - tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "nota: Banco no furo tres"
+    timeout: 10000
+
+# O volume do resumo já é o da série corrigida, 60 kg × 10; a nota do treino fica ao voltar à sessão.
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- assertVisible: "600 kg"
+- scrollUntilVisible:
+    element: "Atualizar o treino com essas mudanças.*"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+# No Android o toque no rótulo não põe o cursor no campo: o toque é no texto de dentro.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Ex\\.: dormi mal, ombro incomodou"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "(Nota do treino|Ex\\.: dormi mal, ombro incomodou)"
+- waitForAnimationToEnd
+- inputText: "Dormi mal"
+# No Android a tela rola com o teclado aberto; o comando que o fecha sai do resumo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/fechar-teclado.yaml
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Voltar ao treino"
+    direction: UP
+- tapOn: "Voltar ao treino"
+- extendedWaitUntil:
+    visible: "Registrar série 2"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Dormi mal"
+    direction: DOWN
+    centerElement: true
+
+# "Atualizar o treino com essas mudanças" leva o novo descanso ao treino (EXECUCAO-004 C10).
+- scrollUntilVisible:
+    element: "Atualizar o treino com essas mudanças.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Atualizar o treino com essas mudanças.*"
+- takeScreenshot: ${PLAT}-e2e-03-57-antes-de-salvar
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Concluir com 1 de 3 séries\\?"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Salvar assim"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/sessao-reler-treinos.yaml
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "B peito"
+- repeat:
+    times: 4
+    while:
+      notVisible: ".*descanso padrão 1:45.*"
+    commands:
+      - runFlow: ../../subflows/sessao-reler-treinos.yaml
+      - runFlow:
+          file: ../../subflows/plano-abrir-treino.yaml
+          env:
+            NOME: "B peito"
+- assertVisible: ".*descanso padrão 1:45.*"
+
+# Na próxima sessão, o descanso novo e a nota da última vez (EXECUCAO-004 C10, EXECUCAO-006 C01).
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Nota da última vez: Banco no furo tres"
+    timeout: 30000
+- assertVisible: "Descanso 1:45"
+- takeScreenshot: ${PLAT}-e2e-03-57-nota-da-ultima-vez

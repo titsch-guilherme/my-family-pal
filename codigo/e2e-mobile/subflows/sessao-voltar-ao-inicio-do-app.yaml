@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "fechar o app e abrir de novo nos Treinos"
+---
+# Fecha o app de verdade (sem limpar os dados) e volta aos Treinos.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Saúde"
+    index: -1

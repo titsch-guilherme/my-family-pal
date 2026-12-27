@@ -129,17 +129,20 @@ describe('RF-SAU-TREINO-011', () => {
     const [first, second] = fake.state.library.workouts.get('w-legs-1')!.exercises.map((e) => e.exerciseName);
     const update = fake.library.updateWorkout.bind(fake.library);
     let calls = 0;
+    // The first change only fails once the second is made, however slow the machine.
+    let answer = () => undefined as void;
+    const answered = new Promise<void>((resolve) => (answer = resolve));
     fake.library.updateWorkout = async (...args) => {
       calls += 1;
-      const mine = calls;
-      await new Promise((resolve) => setTimeout(resolve, 60));
-      if (mine === 1) throw new Error('no answer');
-      return update(...args);
+      if (calls > 1) return update(...args);
+      await answered;
+      throw new Error('no answer');
     };
     fireEvent.click(await button(`Ações de ${first}`));
     fireEvent.click(await button('Mover para baixo'));
     fireEvent.click(await button(`Ações de ${first}`));
     fireEvent.click(await button('Mover para baixo'));
+    answer();
     await waitFor(() => expect(fake.state.library.workouts.get('w-legs-1')!.exercises[2]!.exerciseName).toBe(first));
     expect(fake.state.library.workouts.get('w-legs-1')!.exercises[0]!.exerciseName).toBe(second);
     expect(calls).toBe(2);

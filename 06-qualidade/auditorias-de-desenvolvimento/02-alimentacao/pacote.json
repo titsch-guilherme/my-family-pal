@@ -58,7 +58,7 @@
     "TEXTO:addFood.unchoose": "22c97411ffe97a91",
     "TEXTO:addFood.viewDiary": "1d58ba4496c8dbaa",
     "TEXTO:common.loadError": "f13bfc3045725d23",
-    "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
+    "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:diary.above": "739fd6b98fb2f323",
     "TEXTO:diary.aboveRange": "d2d66a7d6e02c8b1",
@@ -360,8 +360,8 @@
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.mainAction": "1a786801f1110792",
-    "TEXTO:common.network": "7d5f79ebad596a25",
-    "TEXTO:common.retry": "d025101e9a5c78a6",
+    "TEXTO:common.network": "2d3181208cde3a98",
+    "TEXTO:common.retry": "f8736b6b99eaf29c",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:foods.allergensSaved": "7fc7c2cc67ad17b3",
     "TEXTO:foods.barcodeLine": "be0f4dec636ee3d2",
@@ -9851,6 +9851,15 @@
       "para": "66d251ae2fa97e41"
     },
     {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2098",
+      "em": "2026-12-26T10:10:36",
+      "sha": "cabee45d91",
+      "de": "d025101e9a5c78a6",
+      "para": "5ab68657e3c8c832"
+    },
+    {
       "item": "TELA:Alimentos",
       "classe": "decisao",
       "ref": "DEC-2220",
@@ -10047,6 +10056,42 @@
       "sha": "d75161808",
       "de": "15783eccc9439a0c",
       "para": "386e3921f46ed7fd"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2178",
+      "em": "2026-12-26T20:50:12",
+      "sha": "e7daf20b96",
+      "de": "7d5f79ebad596a25",
+      "para": "cc3d8e0a5a2e2b52"
+    },
+    {
+      "item": "TEXTO:common.loadErrorRetry",
+      "classe": "mecanica",
+      "ref": "DIV-2163",
+      "em": "2026-12-27T01:37:32",
+      "sha": "c0e9171a0c",
+      "de": "9fb430cbcb517a1d",
+      "para": "fcf68a70c2eceaf1"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-2186",
+      "em": "2026-12-27T01:37:33",
+      "sha": "c0e9171a0c",
+      "de": "cc3d8e0a5a2e2b52",
+      "para": "2d3181208cde3a98"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-2163",
+      "em": "2026-12-27T01:37:34",
+      "sha": "c0e9171a0c",
+      "de": "5ab68657e3c8c832",
+      "para": "f8736b6b99eaf29c"
     }
   ]
 }

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decisões pendentes 27/12</title>
+<meta name="claude:search" content="Relatório de decisões pendentes de um projeto de aplicativo, agrupadas por módulo e ordenadas pelo que trava mais trabalho. Cada item traz contexto, opções com consequência, recomendação e o que muda na escolha contrária. A pessoa marca as respostas no celular e copia tudo em texto. Visual verde escuro com rosé.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131714);--ink:light-dark(#1c211e,#eef1ee);--soft:light-dark(#56605a,#b3bdb6);--line:light-dark(#d5dcd7,#38413b);--green:light-dark(#345C47,#A9C5B3);--pick:light-dark(#EAF1EC,#1f3327);--rose:light-dark(#F5DEDA,#5F2A33);--roseink:light-dark(#5F2A33,#F5DEDA);--btn:light-dark(#345C47,#A9C5B3);--btnink:light-dark(#fff,#112419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.w{max-width:820px;margin:auto;padding-inline:18px}
+header{background:#234032;color:#fff;padding-block:32px 28px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,48px)}
+header p{margin:14px 0 0;max-width:62ch}
+header a{color:#fff}
+.first{background:var(--rose);color:var(--roseink);padding-block:24px}
+.first h2{font-size:24px}
+.first ol{margin:12px 0 0;padding-left:22px}.first li{margin:8px 0}.first a{color:inherit;font-weight:700}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding-block:18px 4px}
+.scroll a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none}
+section>h2{font-size:30px;margin-top:44px}
+section>p{color:var(--soft);margin:8px 0 0}
+article{border-top:1px solid var(--line);padding-block:24px;margin-top:20px}
+article+article{margin-top:0}
+h3{font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+.id{color:var(--soft);font-size:14px;margin:0 0 4px}
+.lock{display:inline-block;background:var(--rose);color:var(--roseink);padding:3px 10px;border-radius:6px;font-size:14px;font-weight:500;margin:10px 0 0}
+article p{margin:10px 0 0;overflow-wrap:anywhere}
+fieldset{border:0;padding:0;margin:16px 0 0;display:grid;gap:8px}
+legend{padding:0;margin-bottom:8px;font-weight:700}
+label.o{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+label.o:has(:checked){background:var(--pick);border-color:var(--green)}
+label.o input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green)}
+label.o b{display:block}label.o span span{color:var(--soft);display:block}
+label.o i{font-style:normal;font-weight:700;font-size:14px;color:var(--green)}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+textarea{width:100%;font:16px/1.45 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--green);font-weight:500}
+ul{padding-left:20px}li{margin:6px 0}
+.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .w{display:flex;gap:12px;align-items:center;justify-content:space-between}
+button{font:700 16px "DM Sans",system-ui,sans-serif;min-height:46px;border-radius:23px;padding:0 20px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+button.alt{background:none;color:var(--green)}
+#n{font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><div class="w"><h1>Decisões que esperam por você</h1>
+<p><span id="tot"></span> itens, conferidos às 7h12 de 27/12 (horário de Nova York) na main, nos PRs abertos e nas threads. Marque as respostas, toque em Copiar e cole na conversa. Nada muda no repositório até você enviar.</p></div></header>
+<div class="first"><div class="w"><h2>Comece por estas seis</h2>
+<p style="margin:8px 0 0">São as que seguram trabalho. Quase todas as outras confirmam o que já entrou ou respondem perguntas de requisito.</p>
+<ol id="top"></ol></div></div>
+<div class="w"><nav class="scroll" id="nav" aria-label="Módulos"></nav><main id="m"></main>
+<section id="fora"><h2>Não precisam de decisão</h2>
+<ul>
+<li><b>Teste "Confirmar com o Google" em dev:</b> já foi feito, às 22h23 de 26/12. Numa conta com senha e Google, "Excluir conta" pediu a senha e ofereceu o botão. O teste parou ali: o botão não foi tocado e nada foi excluído. Antes de ligar o login por senha em prod, ainda falta testar a entrega do e-mail do código (DIV-2199).</li>
+<li><b>DEC-2330:</b> não achei nenhuma decisão com esse número, na main nem nas branches publicadas. O que existe na thread é a DIV-2330, que está na lista de Saúde.</li>
+<li><b>DEC-2290:</b> já está encerrada. Os dois adiamentos saíram quando o PR 908 entrou.</li>
+<li><b>PQ-1532:</b> você respondeu em 24/12 (DEC-1535). O arquivo da pergunta é que não foi atualizado.</li>
+<li><b>DEC-1652, forma dos runners:</b> ainda diz "a revisar", mas em 24/12 você escolheu passar para 6 máquinas (PR 604).</li>
+<li><b>ADRs 0031 e 0033 a 0036:</b> a memória do projeto registra o seu ok em 20/12, mas os arquivos continuam como "proposto". É só acertar o registro.</li>
+<li><b>137 perguntas antigas</b> (até a PQ-349) não têm marca de resposta. Olhei a lista por cima: muitas já foram resolvidas na prática ou adiadas por você. Só trouxe a PQ-215 e a PQ-349. As outras pedem uma limpeza do registro antes de chegarem a você.</li>
+</ul></section>
+<section id="env"><h2>Suas respostas</h2><p>Se o botão Copiar não funcionar, selecione o texto daqui.</p>
+<textarea id="saida" rows="12" readonly aria-label="Respostas em texto"></textarea>
+<p><button class="alt" id="rec" type="button">Aceitar as recomendações no que falta</button></p></section></div>
+<div class="bar"><div class="w"><span id="n" role="status"></span><button id="cp" type="button">Copiar</button></div></div>
+<script>{
+// k: chave estável; r: índice da opção recomendada; top: ordem na lista "Comece por estas".
+const OK='Confirmar';
+const G=[
+{k:'saude',n:'Saúde',itens:[
+{k:'dec-2340',id:'DEC-2340 e DIV-2088',top:1,t:'Fechar a Saúde no web com capturas que o portão não encontra',trava:'Condição para o PR que fecha o web e o serviço da Saúde, com registros de 37 requisitos',
+c:'O portão diz que faltam na Saúde as capturas de Preferências (som do descanso e padrões de série) e do Dependente. Elas já estão no roteiro do módulo 01; a ferramenta é que não olha o outro módulo. A decisão ainda não foi publicada: ela vai no PR de fechamento, que também espera o PR 911 e o PR 919.',
+o:[['Aceitar a exceção até a ferramenta ser corrigida','O fechamento segue assim que os PRs 911 e 919 entrarem. A DIV-2088 fica com a thread do web da Saúde.'],['Corrigir a ferramenta antes','O fechamento espera mais um PR, com teste e revisão, na ferramenta que todos os módulos usam.']],r:0,
+p:'as capturas existem e o defeito é da ferramenta, não do app.',d:'nada muda nas telas; só a ordem do trabalho, e o fechamento demora mais.'},
+{k:'specs-assistente',id:'EXECUCAO-006 C02, EXECUCAO-017 C01/C02/C03/C08 e EXERCICIO-004 C01',top:3,t:'Três requisitos do Android que só fecham com o assistente',trava:'Impede marcar 3 requisitos da Saúde como implementados no Android',
+c:'A nota geral, o resumo do treino salvo e o nome antigo de um exercício só aparecem no resumo de um treino já salvo. No Android, essa tela só abre pela conversa do assistente, que ainda não chegou ao app. Você já aceitou esperar no EXECUCAO-017 (DEC-2042); falta decidir os outros dois.',
+o:[['Esperar o assistente nos três','Os três ficam em aberto no Android, com o motivo registrado. As telas já têm teste próprio.'],['Abrir o resumo por outro caminho','Por exemplo, pelo histórico. Pede requisito, protótipo e código nos três apps, e permite fechar sem o assistente.'],['Tirar a jornada E2E desses casos no Android','Fecha antes, mas ninguém percorre esses casos no aparelho. Muda a tabela de testes aprovada.']],r:0,
+p:'mantém o percentual honesto e não cria tela só para satisfazer o teste.',d:'a segunda opção melhora o app, porque a pessoa passa a rever treinos antigos, mas é trabalho novo. A terceira troca prova por velocidade.'},
+{k:'exercicio-003',id:'EXERCICIO-003 C03',top:4,t:'Como provar que o exercício sem grupo muscular não aparece no mapa',trava:'Impede fechar 1 requisito da Saúde no Android',
+c:'O mapa muscular do resumo é um desenho sem texto, e a jornada no aparelho não consegue ler o que está pintado. A jornada 68 já confere que o exercício é salvo sem grupo. A tabela aprovada pede E2E no Android, no iPhone e no web; no web, o caso já está coberto.',
+o:[['Provar por teste de tela e captura no Android e no iPhone','Sai a exigência de jornada nos dois apps. Vai na próxima rodada da Saúde, porque muda uma tabela aprovada.'],['Dar ao mapa uma descrição em texto','A jornada passa a ler os grupos, e o leitor de tela também. Pede texto novo e mudança nos três apps.'],['Manter como está','O requisito continua sem fechar no Android.']],r:0,
+p:'o que se quer provar é visual, e a captura mostra exatamente isso.',d:'a descrição em texto tem valor próprio para acessibilidade, mas custa uma mudança nos três apps.'},
+{k:'pr-618',id:'PR 618',t:'Fechar o PR do som do fim do descanso',trava:'',
+c:'Tudo o que estava no PR 618 já entrou na main por outros quatro PRs: base, web, Android e iPhone. Ele está aberto com 0 arquivos alterados. Em 26/12 você pediu para não fechar e tratar o som junto dos itens de treino, o que já foi feito.',
+o:[['Fechar o PR','A branch continua guardada. Falta só a jornada do iPhone, que segue na frente da Saúde.'],['Manter aberto','Fica na lista de PRs sem nada para revisar.']],r:0,p:'não há mais nada nele para entrar.',d:'nada muda no app; o PR continua aparecendo como pendência.'},
+{k:'dec-2309',id:'DEC-2309',t:'O PR 908 entrou sem repetir 7 jornadas no Android',
+c:'O PR 908 é do iPhone e não muda o app Android. As 7 jornadas tinham passado, mas no app de antes do PR 886. Cinco delas passaram também no app novo com os roteiros anteriores; a 06 e a 13 nunca rodaram nele.',
+o:[[OK,'A 06 e a 13 rodam na rodada de 43 jornadas do PR 873. Se falharem, vira correção.'],['Rodar as 7 agora','Ocupa o emulador antes do PR 873 e atrasa a fila do Android.']],r:0,p:'o PR já entrou, e a rodada completa cobre o que falta.',d:'você teria a prova mais cedo, mas as mesmas jornadas rodariam duas vezes.'},
+{k:'dec-2291',id:'DEC-2291',t:'O PR 886 entrou com resultados marcados como velhos',
+c:'Só dois roteiros mudaram depois da rodada, o 33 e o 43, e a decisão manda rodar os dois de novo; o app era o mesmo. A jornada 42 saiu do PR porque achou um defeito que já estava na main: depois de mover um exercício, a mudança seguinte podia atingir outro. O PR 917 já corrigiu esse defeito e entrou na main.',
+o:[[OK,'A decisão se encerra, porque o PR já entrou.'],['Não aceitar a exceção','O PR não sai da main, mas exceções parecidas passam a esperar você. A rodada do PR 873 repete as jornadas.']],r:0,p:'o app não mudou entre a rodada e a entrada, e o defeito achado já foi corrigido.',d:'o efeito é para a frente: PRs grandes ficam parados quando só um roteiro muda.'},
+{k:'dec-2171',id:'DEC-2171',t:'Nove PRs da Saúde no Android entraram juntos no PR 886',
+c:'Os nove mexiam no mesmo app e pediriam as mesmas jornadas, uma vez cada. É o mesmo modelo que você aprovou para o PR 894. Passa do limite de 1.500 linhas e da regra de não empilhar.',
+o:[[OK,'Vale só para o PR 886, que já entrou.'],['Não usar mais esse modelo','Cada PR de aparelho volta a entrar sozinho, com jornadas próprias.']],r:0,p:'trocou nove rodadas em aparelho por uma.',d:'PRs menores são mais fáceis de desfazer, mas a fila dos aparelhos cresce.'},
+{k:'dec-2101',id:'DEC-2101',t:'Jornadas do resumo do treino salvo no iPhone esperam o assistente',
+c:'É a mesma decisão que você confirmou para o Android (DEC-2042), agora no iPhone. A única entrada da tela é "Abrir resumo", do assistente, que ainda não chegou ao iPhone. A tela, os testes e as capturas já entraram pelo PR 912.',
+o:[[OK,'Quatro casos esperam a conversa do assistente no iPhone.'],['Não adiar','Pede outro caminho para abrir o resumo, como na decisão dos três requisitos do Android.']],r:0,p:'mantém os dois apps com a mesma regra.',d:'só faz sentido junto com um caminho novo para o resumo.'},
+{k:'dec-2102',id:'DEC-2102 e DIV-2107',t:'Cronômetro no iPhone com 94,3% de aderência',
+c:'O mínimo é 95%, e só a versão clara no telefone ficou abaixo; a escura deu 95,7%. O protótipo mostra "Remover série" num exercício com uma série só, e os três apps escondem o botão, porque a única série não pode sair.',
+o:[['Confirmar e corrigir o protótipo','A correção do desenho já está pronta para a próxima rodada da Saúde. Depois dela, a exceção sai.'],['Mudar os apps para seguir o desenho','O botão aparece nos três apps numa situação em que não pode funcionar.']],r:0,p:'quem está errado é o protótipo; o requisito diz que a única série não sai.',d:'a segunda opção contraria o requisito aprovado.'},
+{k:'pr-873',id:'PR 873, sem registro',t:'Rodar as 43 jornadas Android da Saúde de uma vez',
+c:'O coordenador decidiu que o PR 873 leva a rodada completa, em vez de só o que o portão cobra. Hoje 17 requisitos da Saúde já passam na regra de "implementado" no Android, e 39 esperam prova em aparelho. Uma rodada feita antes do PR 873 venceria quando ele entrasse.',
+o:[[OK,'Uma passada longa no aparelho, e depois um PR só de documentos marca os requisitos.'],['Rodar só o que o portão cobra','O PR 873 entra antes, mas falta outra rodada para fechar a Saúde.']],r:0,p:'evita repetir as mesmas jornadas.',d:'o PR sai mais cedo e o fechamento, mais tarde.'},
+{k:'pr-911',id:'PR 911, tamanho',t:'PR do iPhone 35 linhas acima do limite',
+c:'O PR 911 traz Treinos e Biblioteca no iPhone, com cerca de 1.535 linhas novas. A sua regra é cerca de 1.500 por PR (DEC-732). O código já foi aprovado na revisão, e ele é o primeiro da fila do iPhone.',
+o:[[OK,'O PR segue como está.'],['Dividir em dois','Pede novas jornadas e segura os PRs 919 e 913, que vêm depois.']],r:0,p:'a diferença é pequena e o código já foi revisado.',d:'a fila inteira do iPhone atrasa.'},
+{k:'div-2330',id:'DIV-2330',t:'Igualar o iPhone ao Android num detalhe da biblioteca',
+c:'O coordenador mandou igualar o iPhone ao Android e deixar a decisão para você rever. O registro ainda não foi publicado. Pelo andamento da thread, trata de limpar a busca depois de criar um exercício. Vai num PR pequeno, depois do PR 911.',
+o:[[OK,'Os dois apps se comportam igual.'],['Ver o registro antes','A correção espera, e a thread manda o texto completo da divergência.']],r:0,p:'é uma mudança pequena e fácil de desfazer. Baseei o assunto no andamento da thread, não no registro.',d:'o PR pequeno leva só as outras correções até você responder.'},
+{k:'div-2185',id:'DIV-2185',t:'Seletor de pessoa quando só há uma pessoa',
+c:'Na conta de um dependente, Objetivos e Progresso mostram a fileira "De quem são os dados" só com ele mesmo. Treinos, no Android e no iPhone, já esconde a fileira nesse caso, e o Diário também não a mostra. Web, Android e iPhone seguem o desenho aprovado.',
+o:[['Esconder quando há uma pessoa só','Muda dois protótipos, os três apps e as capturas, na próxima rodada da Saúde.'],['Manter o desenho','Nada muda no app; só a jornada deixa de cobrar.']],r:0,p:'um seletor com uma opção não serve para nada, e as outras áreas já o escondem.',d:'custa menos agora, mas as áreas continuam diferentes entre si.'},
+{k:'div-2187',id:'DIV-2187',t:'O que o app diz ao editar um objetivo e excluir um registro',
+c:'No iPhone, editar um objetivo mostra "Salvar", que é o texto do botão, e excluir um registro mostra "Registro salvo.". O requisito não diz se essas ações avisam. Android e web ainda precisam ser conferidos.',
+o:[['Avisar com texto próprio','Sugiro "Objetivo atualizado." e "Registro excluído.". Entram na próxima rodada, nos três apps.'],['Não avisar','A tela só atualiza. Também corrige o texto errado.']],r:0,p:'excluir sem confirmação visível deixa dúvida. Os dois textos são sugestão minha.',d:'fica mais simples, mas a pessoa só percebe pela mudança na lista.'},
+{k:'pq-2290',id:'PQ-2290',t:'Valor inicial de um segundo objetivo da mesma medida',
+c:'Quem já tem um objetivo de peso cria outro e informa um valor inicial. Hoje esse valor fica só no objetivo novo. Se ele for diferente do último registro, os dois objetivos mostram pesos atuais diferentes. A regra geral diz que um registro conta para todos.',
+o:[['Valor igual fica só no novo; diferente conta para todos','Sem ponto repetido no histórico e sem dois pesos atuais. Muda o serviço.'],['Manter como está','Cada objetivo com o seu valor inicial. Precisa virar exceção escrita na regra.'],['Sempre contar para todos','Mais simples, mas repete um ponto no histórico quando o valor é igual.']],r:0,p:'a pessoa tem um peso só, e o app deve mostrar o mesmo número nos dois.',d:'manter não custa código, mas aceita dois valores atuais para a mesma medida.'},
+{k:'pq-1533',id:'PQ-1533',t:'Atualizar um treino que outra pessoa mudou durante a sessão',
+c:'Ao terminar, o resumo oferece "Atualizar treino" com as mudanças do dia. Se outra pessoa editou o treino durante a sessão, ele ainda oferece, e aceitar pode trazer de volta um exercício que ela tirou.',
+o:[['Não oferecer se houve edição depois do início','A edição da outra pessoa fica protegida. Vai na próxima rodada.'],['Manter como está','Só uma edição feita depois do fim da sessão retira a oferta.']],r:0,p:'não desfaz sem aviso o que outra pessoa fez.',d:'quem treinou pode levar as cargas do dia, com risco de apagar a edição da outra pessoa.'},
+{k:'pq-2291',id:'PQ-2291',t:'Quem é o autor de um treino copiado',
+c:'Hoje o autor é quem fez a cópia. Quando a Ana copia para si o plano do Bruno, o plano dela não diz que o Bruno montou. Quando ela copia um plano para o Bruno, o dele diz "montado por Ana".',
+o:[['Quem fez a cópia','Só escreve na regra o que o serviço já faz. A origem continua registrada.'],['Quem montou o original','Muda o serviço e o que os três apps mostram.']],r:0,p:'é igual às outras ações sobre treinos de outra pessoa.',d:'dá crédito a quem montou, mas esconde quem pôs o treino no perfil. Mostrar "copiado de Bruno" seria um pedido à parte.'}
+]},
+{k:'conta',n:'Conta e família',itens:[
+{k:'div-2194',id:'Exceção das 10 capturas com senha (DIV-2194)',top:2,t:'"Excluir conta" com senha no Android abaixo de 95%',trava:'Só o seu ok libera esta exceção no portão. O PR 897, que vinha antes, já entrou na main',
+c:'Dez capturas de "Excluir conta" com senha ficam entre 89% e 95%. O protótipo mostra "Trocar senha" atrás da janela, e essa opção só chega ao Android no PR do login por senha. O código está pronto, com 3.612 testes sem falha; falta a prova no aparelho.',
+o:[['Aceitar até o PR de "Trocar senha"','O PR segue. As capturas são refeitas e a exceção sai quando "Trocar senha" entrar.'],['Esperar "Trocar senha" entrar primeiro','Sem exceção, mas "Excluir conta" com senha fica parada até lá.']],r:0,p:'a diferença é uma linha atrás da janela, não a janela em si.',d:'o login por senha está desligado em prod, então esperar não afeta ninguém hoje; só alonga a fila.'},
+{k:'r38',id:'r38 do módulo 01 (DIV-2198)',top:5,t:'Texto de "Sair da conta" para quem não tem família',trava:'Trava as capturas dos três apps e o PR do texto',
+c:'Quem ainda não tem família lê "Você pode entrar de novo com a mesma conta Google quando quiser.", mesmo quando entrou com senha. A rodada tem 3 itens: o catálogo de textos e as telas "Criar família" e "Perfil".',
+x:'<p><b>Texto novo:</b> "Você pode entrar de novo quando quiser."</p><p><a href="https://claude.ai/artifact/SuuEL1rNPTwCzhrSV79ek9">Abrir a rodada r38</a></p>',
+o:[['Aprovar os 3 itens','Um texto só, certo para Google e para senha. As telas são recapturadas nos três apps.'],['Manter o texto atual','Fica errado para quem usa senha. Hoje só aparece em dev.'],['Outro texto','Escreva no comentário, e a rodada é refeita.']],r:0,p:'um texto só evita manter duas versões.',d:'é preciso resolver antes de ligar o login por senha em prod.'},
+{k:'pq-215',id:'PQ-215',t:'O que acontece com as receitas de quem exclui a conta',
+c:'Em 07/12 você adiou esta pergunta até existirem a exclusão de conta e as receitas. As duas já existem. Quem sai da família deixa as receitas nela, mas a regra de exclusão ainda diz "em aberto". Pelo código, a alimentação apaga os dados pessoais de quem sai e não mexe nas receitas.',
+o:[['Ficam na família, sem o nome de quem criou','Igual à saída da família. Falta conferir se algum lugar ainda mostra o nome.'],['São excluídas com a conta','A família perde receitas que usa, inclusive no cardápio. Pede código novo.']],r:0,p:'as receitas são da família, e o cardápio dela depende delas.',d:'apagar é a leitura mais literal do pedido de exclusão, mas afeta quem continua no app.'}
+]},
+{k:'alimentacao',n:'Alimentação',itens:[
+{k:'div-2224',id:'DIV-2224',top:6,t:'"Porção padrão" ou "porção"',trava:'Trava a correção do texto nos três apps, mas não o PR 914',
+c:'Uma porção sem nome aparece como "porção padrão (50 g)" em Receitas e como "porção (50 g)" em Alimentos e no Diário. É assim no Android e, pela leitura do código, no iPhone e no web. O roteiro do teste no PR 914 aceita os dois textos por enquanto.',
+o:[['"porção" em todo lugar','É o texto do protótipo aprovado de "Adicionar alimento". Muda Receitas nos três apps.'],['"porção padrão" em todo lugar','Diz que é a medida principal, mas fica mais longo. Muda Alimentos e Diário nos três apps, e o protótipo.'],['Manter os dois','Nada muda, e a mesma medida segue com dois nomes.']],r:0,p:'já está no protótipo aprovado e é mais curto.',d:'"porção padrão" pede também reaprovar uma tela.'},
+{k:'dec-2133',id:'DEC-2133',t:'Seis capturas do iPhone abaixo de 95% no PR 909',
+c:'Quatro são de "Medidas" e "Alterar registro" (88,3% a 93,7%), com o conteúdo 1 ponto mais baixo que no protótipo. Duas são do Diário (94,5% e 94,8%), porque falta o ícone da lista de compras. O PR já entrou, e a decisão também manteve as 8 capturas do leitor de código, que é animado.',
+o:[[OK,'O PR 913 corrige as quatro primeiras. As duas do Diário saem quando o ícone chegar ao iPhone.'],['Exigir a correção já','Abre um PR só para isso, com as jornadas do iPhone repetidas.']],r:0,p:'as diferenças são pequenas, e a correção de quatro delas já está no PR 913.',d:'a fila do iPhone ganha um PR a mais, com o mesmo resultado.'},
+{k:'dec-2254',id:'DEC-2254',t:'O PR 889 entrou com jornadas de uma versão anterior',
+c:'O PR trouxe o leitor de código de barras ao ingrediente no Android. As cinco jornadas passaram, uma delas na terceira tentativa, depois de um ajuste no roteiro. Entre a rodada e a entrada, a main mudou outras áreas do app, nada em alimentos, receitas ou navegação.',
+o:[[OK,'Vale só para esse PR, que já está na main.'],['Repetir as cinco jornadas','Usa o emulador do Android para provar o que já entrou.']],r:0,p:'o que mudou não toca as telas testadas.',d:'você teria uma prova nova, com mais fila no aparelho.'}
+]},
+{k:'base',n:'Base do app e processo',itens:[
+{k:'juridico',id:'PQ-050 (ADI-009)',t:'Validação jurídica de privacidade',
+c:'Você adiou em 07/12 para antes de coletar dados reais em prod. Hoje prod aceita qualquer conta Google, então famílias de fora já podem guardar dados de saúde e de crianças. A análise cobre a lei americana de dados de crianças (COPPA), leis estaduais dos EUA e a LGPD.',
+o:[['Começar agora','Procurar um advogado de privacidade. O app continua no ar.'],['Fechar prod a convidados até validar','Só e-mails da lista entram. Reduz a exposição, mas impede novos cadastros.'],['Continuar adiando, com novo gatilho','Escreva no comentário qual, por exemplo antes das lojas. O risco fica com você.']],r:0,p:'a condição que você escreveu já pode ter acontecido, e a validação leva tempo. Não verifiquei quantas famílias de fora usam prod.',d:'convidados é a escolha mais segura; adiar é a mais barata e a de maior risco. Sem a validação, a foto do dependente ao assistente também não é liberada em prod.'},
+{k:'div-2125',id:'DIV-2125',t:'Repetir o envio quando o servidor recusa por excesso de pedidos',
+c:'O limite é de 20 pedidos por segundo, com picos de 50, somando todos os usuários. Antes, quando um salvamento era recusado, a pessoa precisava salvar de novo. Agora web, Android e iPhone repetem sozinhos até três vezes, sem duplicar.',
+o:[['Confirmar a repetição e manter o limite','Protege o custo. É preciso rever quando houver mais famílias.'],['Confirmar a repetição e aumentar o limite','Diga o número no comentário. Menos recusas, com teto de custo maior.'],['Voltar ao aviso de erro','A pessoa volta a salvar de novo por conta própria.']],r:0,p:'a recusa apareceu com três jornadas de teste ao mesmo tempo em dev. Não medi o uso em prod.',d:'aumentar é uma mudança pequena de infraestrutura, com deploy.'},
+{k:'fila',id:'Ordem dos merges, sem registro',t:'Ordem dos PRs de aparelho nesta madrugada',
+c:'No Android, o PR 897 passou na frente do PR 914, depois que o PR 920 mudou o app, e entrou na main às 7h11. No iPhone, a ordem ficou PR 911, PR 919 e PR 913. As duas escolhas são do coordenador e não estão registradas.',
+o:[[OK,'A fila segue assim.'],['Mudar a ordem do que falta','Escreva a ordem no comentário. Pode exigir repetir jornadas.']],r:0,p:'o PR 897 já entrou, e no iPhone a ordem segue o que já está mais adiantado.',d:'trazer outro PR para a frente envelhece as jornadas já rodadas.'}
+]},
+{k:'tarefas',n:'Tarefas e calendário',itens:[
+{k:'textos-588',id:'21 textos do PR 588',t:'Textos novos que você ainda não leu',
+c:'Entraram depois da sua aprovação dos grupos de textos do módulo, em 24/12. Outros 3 textos mudaram de palavras. O módulo está escondido em prod.',
+x:'<details><summary>Ler os 24 textos</summary><p><b>Mudaram:</b></p><ul><li>"Ajustar estrelas" virou "Ajustar"</li><li>"Quantas" virou "Quantidade"</li><li>"Do plano de cada um" virou "Do cardápio" (refeições no calendário)</li></ul><p><b>Novos:</b></p><ul><li>{regra} às {hora}</li><li>{primeiro dia} a {último dia}</li><li>faltam</li><li>Cronômetro contando</li><li>Falta 1 minuto</li><li>Dia {dia}, feito em parte</li><li>Do plano de cada um (treinos no calendário)</li><li>Os treinos não carregaram. Os eventos estão completos.</li><li>Sem lembrete</li><li>Escolha a hora de início.</li><li>às {hora}</li><li>{dia} às {hora}</li><li>Carregando as agendas conectadas</li><li>Conectando a conta</li><li>Dê um nome para a agenda.</li><li>Esta agenda é grande demais para o app.</li><li>Este link não respondeu. Confira o endereço e tente de novo.</li><li>A família já tem 5 contas conectadas. Desconecte uma para conectar outra.</li><li>Esta é outra conta do Google. Escolha a mesma conta para reconectar.</li><li>A autorização venceu. Comece a conexão de novo.</li><li>Esta agenda não está mais conectada.</li></ul></details>',
+o:[['Aprovar os 24','Nada muda no app.'],['Mudar algum','Escreva qual e o texto novo no comentário.']],r:0,p:'são curtos, dizem o que fazer e cabem nos grupos que você já aprovou.',d:'cada troca muda o catálogo e as telas que usam o texto.'},
+{k:'pq-1268',id:'PQ-1268',t:'Quem recebe o lembrete de uma tarefa livre',
+c:'O lembrete de uma tarefa livre, que qualquer adulto pode pegar, vai para todos os adultos. Mas a tela diz "Só para quem é responsável".',
+o:[['"Para todos os adultos"','Muda uma linha de uma tela aprovada e o aviso que pede permissão. Vai na próxima rodada.'],['Manter o texto','A tela segue dizendo algo que não acontece.']],r:0,p:'o texto passa a dizer o que o app faz.',d:'a única outra saída coerente seria mudar quem recebe o lembrete.'},
+{k:'pq-1264',id:'PQ-1264',t:'Lembrete de uma tarefa desmarcada',
+c:'A pessoa marca a tarefa como feita e o lembrete é cancelado. Depois ela desmarca, ou desfaz o "pular", antes da hora marcada.',
+o:[['O lembrete volta se a hora não passou','É como os contratos já estão escritos.'],['O lembrete não volta','Muda o contrato. A tarefa volta a ficar por fazer sem aviso.']],r:0,p:'a tarefa voltou a existir, e o aviso faz falta.',d:'haveria menos avisos, com risco de esquecer a tarefa.'},
+{k:'pq-1265',id:'PQ-1265',t:'Em que fuso valem as 9h do evento de dia inteiro',
+c:'O lembrete de um evento de dia inteiro sai às 9h do dia anterior. A família não tem fuso próprio, e as pessoas podem estar em lugares diferentes.',
+o:[['No fuso do aparelho de quem criou','Fica guardado só nesse evento. É como os contratos já estão.'],['No fuso de cada pessoa','Cada um recebe às 9h locais. Pede guardar o fuso de cada membro.']],r:0,p:'é simples e igual à regra das tarefas com hora que se repetem.',d:'funciona melhor para famílias em fusos diferentes, com mais trabalho.'},
+{k:'pq-1266',id:'PQ-1266',t:'Trocar quem fez uma tarefa livre já marcada',
+c:'Alguém marcou a tarefa em nome da pessoa errada, e as estrelas foram para ela.',
+o:[['Marcar de novo com a pessoa certa','Um passo só, e as estrelas mudam de dono. Só adulto troca, e só na tarefa livre.'],['Desmarcar e marcar de novo','Dois passos. Muda o contrato.']],r:0,p:'é mais rápido e o contrato já está assim.',d:'o histórico fica mais explícito, com um passo a mais.'},
+{k:'div-1254',id:'DIV-1254',t:'Tarefa que não foi feita num dia passado',
+c:'O requisito diz que ela é encerrada como "Não feita". O protótipo aprovado mostra só o círculo vazio, que ainda pode ser marcado por 7 dias, e o web segue o protótipo.',
+o:[['Manter só o círculo','Acerta o texto do requisito. O app não muda.'],['Escrever "Não feita"','Pede texto novo e protótipo. Precisa combinar com o fato de ainda dar para marcar.']],r:0,p:'"Não feita" soa definitivo num item que ainda pode ser marcado.',d:'fica mais claro para quem olha o passado, com mudança de tela.'},
+{k:'pq-1267',id:'PQ-1267',t:'Por quanto tempo aparece que a recompensa foi recusada',
+c:'O dependente pede uma recompensa e o adulto recusa. As estrelas voltam na hora. Falta dizer por quanto tempo ele vê a recusa.',
+o:[['7 dias, ou até pedir de novo','Só quem pediu vê.'],['Outro prazo','Escreva no comentário.']],r:0,p:'dá tempo de ver sem ficar para sempre.',d:'só muda o prazo da regra.'}
+]},
+{k:'assistente',n:'Assistente',itens:[
+{k:'pq-1520',id:'PQ-1520',t:'Prazo para apagar uma foto que o assistente não leu',
+c:'O requisito diz 24 horas, mas a limpeza automática da AWS conta em dias inteiros. No pior caso, a foto some entre 24 e 48 horas. A foto que foi lida some em segundos.',
+o:[['Escrever "em até 48 horas"','Acerta o texto na próxima rodada do assistente.'],['Garantir as 24 horas','Pede uma tarefa de hora em hora só para isso.']],r:0,p:'é raro acontecer, e o texto passa a ser verdadeiro.',d:'o prazo fica menor, com mais uma peça para manter.'},
+{k:'pq-1531',id:'PQ-1531',t:'Faixa "Treino em andamento" quando o treino é de um dependente',
+c:'Fora do modo treino, a faixa não diz de quem é o treino. O protótipo só mostra o caso do treino da própria pessoa.',
+o:[['Mostrar o nome do dependente','Ao lado do nome do treino, como no painel aberto. Vai na próxima rodada.'],['Manter sem nome','Quem acompanha mais de uma pessoa pode confundir.']],r:0,p:'evita registrar a série na pessoa errada.',d:'nada muda na tela.'},
+{k:'pq-349',id:'PQ-349',t:'O assistente pode suspender alguém sozinho',
+c:'O sistema detecta sinais de abuso, como muitas recusas em série. A pergunta é se isso suspende a pessoa automaticamente ou só avisa um operador. O assistente está escondido em prod.',
+o:[['Só avisar','Um operador decide. Revê depois de 30 dias de uso em prod.'],['Suspender automaticamente','Reage mais rápido, mas pode bloquear alguém por engano. Pede definir o prazo.']],r:0,p:'ainda não há uso real para medir quantos alarmes seriam falsos.',d:'protege mais o custo, com risco para usuários legítimos.'}
+]}
+];
+
+const $=i=>document.getElementById(i),K='mfp-decisoes-2026-12-27';let st={};
+try{st=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const all=G.flatMap(g=>g.itens);
+const link=t=>t.replace(/PR (\d{3})\b/g,'<a href="https://github.com/titsch-guilherme/my-family-pal/pull/$1">PR $1</a>');
+$('tot').textContent=all.length;
+$('top').innerHTML=all.filter(i=>i.top).sort((a,b)=>a.top-b.top).map(i=>`<li><a href="#${i.k}">${i.t}</a><br>${i.trava}</li>`).join('');
+$('nav').innerHTML=G.map(g=>`<a href="#${g.k}">${g.n} (${g.itens.length})</a>`).join('');
+$('m').innerHTML=G.map(g=>`<section id="${g.k}"><h2>${g.n}</h2>${g.itens.map(i=>`<article id="${i.k}"><p class="id">${i.id}</p><h3>${i.t}</h3>${i.trava?`<div class="lock">${i.trava}</div>`:''}<p>${link(i.c)}</p>${i.x||''}
+<fieldset><legend>Opções</legend>${i.o.map((o,n)=>`<label class="o"><input type="radio" name="${i.k}" id="${i.k}-${n}" value="${n}"><span>${n===i.r?'<i>Recomendada</i>':''}<b>${o[0]}</b><span>${o[1]}</span></span></label>`).join('')}</fieldset>
+<p><b>Por que recomendo:</b> ${i.p}</p><p><b>Se escolher diferente:</b> ${i.d}</p>
+<details><summary>Escrever um comentário</summary><textarea rows="3" id="${i.k}-nota" aria-label="Comentário sobre ${i.id}"></textarea></details></article>`).join('')}</section>`).join('');
+const texto=()=>{const f=[],p=[];for(const i of all){const s=st[i.k]||{};const n=(s.n||'').trim();if(s.v==null&&!n){p.push(i.id);continue}f.push(`- ${i.id} (${i.t}): ${s.v==null?'sem opção marcada':i.o[s.v][0]}${n?`. Comentário: ${n}`:''}`)}return`Decisões de 27/12\n${f.join('\n')||'(nenhuma resposta ainda)'}${p.length?`\n\nSem resposta: ${p.join('; ')}`:''}`};
+const up=()=>{$('saida').value=texto();$('n').textContent=`${all.filter(i=>st[i.k]?.v!=null).length} de ${all.length} respondidas`;try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const show=()=>{for(const i of all){const s=st[i.k];if(!s)continue;if(s.v!=null&&$(`${i.k}-${s.v}`))$(`${i.k}-${s.v}`).checked=true;if(s.n){$(i.k+'-nota').value=s.n;$(i.k+'-nota').closest('details').open=true}}};
+$('m').addEventListener('input',e=>{const t=e.target,k=t.type==='radio'?t.name:t.id.replace(/-nota$/,'');st[k]=st[k]||{};if(t.type==='radio')st[k].v=+t.value;else st[k].n=t.value;up()});
+$('rec').onclick=()=>{for(const i of all){st[i.k]=st[i.k]||{};if(st[i.k].v==null)st[i.k].v=i.r}show();up()};
+$('cp').onclick=async()=>{const b=$('cp');try{await navigator.clipboard.writeText(texto());b.textContent='Copiado'}catch{$('saida').focus();$('saida').select();$('env').scrollIntoView();b.textContent='Selecione o texto'}setTimeout(()=>b.textContent='Copiar',2500)};
+show();up();if(location.hash){const e=document.getElementById(location.hash.slice(1));e&&e.scrollIntoView()}
+}</script></body></html>

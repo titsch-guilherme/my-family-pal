@@ -833,6 +833,80 @@ class CobrarRfTest(unittest.TestCase):
         self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
 
 
+class CapturasDeOutrosModulosTest(unittest.TestCase):
+    """DIV-2088: the screen of another module that shows an RF of this one is captured there and proves it here."""
+
+    RID, TELA = "RF-SAU-X-001", "Preferencias"
+    ITEM = {"id": "pref", "tela": TELA, "rfs": [RID], "plataformas": ["web"], "criterios": [f"{RID}:C01"]}
+    CAP = {"arquivo": "web-pref.png", "tipo": "imagem", "plataforma": "web", "roteiro": "pref", "tela": TELA, "rfs": [RID], "sha": "x", "origem": "x"}
+    CMP = {"arquivo": "web-pref.png", "plataforma": "web", "tela": TELA, "aderencia": 0.9}
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def juntar(self, mod="03-b", minima=0.95, **trocas):
+        arquivos = {"01-a/roteiro-de-captura.json": {"capturas": [self.ITEM, {**self.ITEM, "id": "outro", "rfs": ["RF-IDF-X-001"]}]},
+                    "01-a/capturas.json": {"capturas": [self.CAP, {**self.CAP, "arquivo": "web-outro.png", "rfs": ["RF-IDF-X-001"]}]},
+                    "01-a/aderencia-design.json": {"comparacoes": [self.CMP, {**self.CMP, "arquivo": "web-outro.png"}]},
+                    "01-a/config.json": {"aderencia_minima": minima},
+                    "03-b/capturas.json": {"capturas": [{**self.CAP, "arquivo": "web-propria.png"}]}, **trocas}
+        ler = lambda p, padrao=None: json.loads(json.dumps(arquivos.get(p.removeprefix(f"{ad.PASTA}/"), padrao)))
+        with mock.patch.object(ad, "ler_json", side_effect=ler), mock.patch.object(ad.rr, "listar_dirs", return_value=["01-a", "03-b"]), \
+                mock.patch.object(ad, "suites_de_jornada", return_value=[]):
+            return ad.capturas_de_outros_modulos(mod, {self.RID})
+
+    def cobrar(self, de_fora, proprias=(), velha=False, **rf):
+        d = {"modulo": "03-b", "rfs": [], "aderencia": {"comparacoes": [*de_fora["comparacoes"]], "limiar": 0.95},
+             "roteiro": de_fora["roteiro"], "capturas": [*proprias, *de_fora["capturas"]]}
+        r = {"id": self.RID, "componentes": ["web-app"], "plataformas_ui": ["web"], "a_revalidar": None,
+             "testes": {"web-app": [{"nome": "t", "status": "passou"}]}, "sem_linha": [], "cenarios": [], "casos_faltas": [],
+             "checks": [{"chave": k, "status": ad.OK, "detalhe": ""} for k in ("registro", "base", "criterios", "execucao", "casos")]}
+        with mock.patch.object(ad, "captura_velha", return_value=velha), mock.patch.object(ad, "modulos_de_outras_telas", return_value=[]):
+            return ad.cobrar_rf({**r, **rf}, d, ["web-app"], {"web"}, False)[0]
+
+    def test_only_what_cites_the_rf_comes_with_its_module(self):
+        out = self.juntar()
+        self.assertEqual([(i["id"], i["modulo"]) for i in out["roteiro"]], [("pref", "01-a")])
+        self.assertEqual([ad.chave_captura(c) for c in out["capturas"]], [("01-a", "web-pref.png")])
+        self.assertEqual([(ad.chave_captura(c), c["status"]) for c in out["comparacoes"]], [(("01-a", "web-pref.png"), "abaixo")])
+
+    def test_the_module_itself_is_not_read_twice(self):
+        self.assertEqual(self.juntar(mod="01-a")["roteiro"], [])
+
+    def test_the_gate_uses_the_adherence_and_the_minimum_of_the_module_that_keeps_the_capture(self):
+        self.assertIn("aderência 90% ao protótipo (mínimo 95%)", self.cobrar(self.juntar())[0])
+        self.assertEqual(self.cobrar(self.juntar(minima=0.85)), [])
+
+    def test_a_capture_of_this_module_with_the_same_item_name_does_not_stand_in(self):
+        sem = self.juntar(**{"01-a/capturas.json": {"capturas": []}})
+        self.assertEqual(self.cobrar(sem, proprias=[self.CAP]), [f"{self.RID}: falta captura `pref` (Web)"])
+
+    def test_the_capture_to_redo_is_listed_in_the_module_that_keeps_it(self):
+        ad.A_REFAZER.clear()
+        self.addCleanup(ad.A_REFAZER.clear)
+        self.assertIn("é de antes da última mudança", self.cobrar(self.juntar(), velha=True)[0])
+        self.assertEqual(ad.A_REFAZER, {("01-a", "web"): {"pref"}})
+
+    def test_a_change_in_the_module_that_draws_the_screen_ages_the_capture(self):
+        d = {"modulo": "03-saude-e-exercicios", "rfs": [{"id": self.RID, "capacidade": "treinos"}]}
+        item = {**self.ITEM, "modulo": "01-identidade-e-familia"}
+        for plat, pasta in (("web", "codigo/apps/web-app/modules/family"), ("ios", None), ("and", None)):
+            fora = ad.modulos_de_outras_telas(item, plat, d)
+            propria = pasta or ad.MODULOS_PLAT[plat].format(m="family", M="Family")
+            self.assertIn(propria, ad.modulos_de_outras_telas(self.ITEM, plat, d))
+            self.assertNotIn(propria, fora)
+            self.assertTrue(fora)
+
+    def test_the_audit_of_health_finds_the_preferences_captures(self):
+        """The real case: RF-SAU-EXECUCAO-014 and RF-SAU-TREINO-019, whose screens are captured in module 01."""
+        rfs = {r["id"]: r for r in ad.coletar("03-saude-e-exercicios")["rfs"]}
+        for rid in ("RF-SAU-EXECUCAO-014", "RF-SAU-TREINO-019"):
+            visual = next(c for c in rfs[rid]["checks"] if c["chave"] == "visual")
+            self.assertEqual(visual["status"], ad.OK, visual["detalhe"])
+            self.assertTrue(rfs[rid]["design"])
+
+
 class CapturaVelhaTest(unittest.TestCase):
     """A capture grows old with the module that draws the screen and with the shared base, not with the other modules."""
 

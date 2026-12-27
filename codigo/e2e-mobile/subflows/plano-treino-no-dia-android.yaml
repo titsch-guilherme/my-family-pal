@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "escolher o treino de um dia da semana no Android"
+---
+# Parte Android de plano-treino-no-dia: a lista não tem rótulo próprio, então tenta uma opção de cada vez.
+# env: DIA e TREINO.
+- scrollUntilVisible:
+    element: "${DIA}: .*"
+    direction: DOWN
+- evalScript: ${output.vez = 0}
+- repeat:
+    times: 12
+    while:
+      notVisible: "${DIA}: ${TREINO}"
+    commands:
+      - tapOn: "${DIA}: .*"
+      - waitForAnimationToEnd
+      - tapOn:
+          text: ${TREINO}
+          index: ${output.vez}
+          optional: true
+      - waitForAnimationToEnd
+      - evalScript: ${output.vez = output.vez + 1}
+- assertVisible: "${DIA}: ${TREINO}"
