@@ -34,8 +34,25 @@ export const LEGACY = [
 export const REAL_SIGN_IN = /subflows\/entrar-conta-de-teste(-no-safari)?\.yaml/;
 const legacy = (file) => LEGACY.includes(relative(HERE, file));
 
-/** A flow (not a subflow) that never calls the real sign-in is not a journey: it depends on a session someone forged. */
-export const entersForReal = (text) => REAL_SIGN_IN.test(text);
+const SUBFLOW = /^\s*(?:-\s*runFlow|file):\s*['"]?([^\s'"#]+\.ya?ml)/gm;
+
+/**
+ * A flow (not a subflow) that never calls the real sign-in is not a journey: it depends on a session someone forged.
+ * With `folder`, the one of the flow, the sign-in may also be inside a subflow it calls.
+ */
+export const entersForReal = (text, folder, seen = new Set()) => {
+  const calls = text.replace(/^\s*#.*$/gm, '');
+  if (REAL_SIGN_IN.test(calls)) return true;
+  // Between subflows the path has no folder.
+  if (/(?:runFlow|file):\s*entrar-conta-de-teste(-no-safari)?\.yaml/.test(calls)) return true;
+  if (!folder) return false;
+  return [...calls.matchAll(SUBFLOW)].some(([, called]) => {
+    const path = resolve(folder, called);
+    if (seen.has(path) || !existsSync(path)) return false;
+    seen.add(path);
+    return entersForReal(readFileSync(path, 'utf8'), dirname(path), seen);
+  });
+};
 
 /** The quoted entries of `export const LEGACY = [...]` in the source of this script at another revision. */
 export const legacyOf = (source) => {
@@ -100,7 +117,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     for (const file of walk(folder)) {
       if (legacy(file) || file === fileURLToPath(import.meta.url) || /\.test\.mjs$/.test(file)) continue;
       files += 1;
-      if (relative(HERE, file).startsWith('flows/') && !entersForReal(readFileSync(file, 'utf8'))) {
+      if (relative(HERE, file).startsWith('flows/') && !entersForReal(readFileSync(file, 'utf8'), dirname(file))) {
         failures += 1;
         console.error(`${relative(process.cwd(), file)}: no real sign-in (subflows/entrar-conta-de-teste.yaml); a flow on simulated data is not E2E`);
       }

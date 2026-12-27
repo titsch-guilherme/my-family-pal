@@ -39,6 +39,18 @@ class RfAppNav009Test {
     }
 
     @Test
+    fun `(RF-APP-NAV-009) C04 Voltar de um treino livre, sem plano, tira o botao de iniciar o treino (DIV-2294)`() {
+        x.world.store.archive(com.myfamilypal.feature.workouts.fake.FakeHealthStore.GUILHERME)
+        x.plan()
+        x.doesNotSee("Iniciar este treino")
+        x.tap("Pernas 1")
+        x.sees("Iniciar este treino")
+        back()
+        x.sees("Pernas 1")
+        x.doesNotSee("Iniciar este treino")
+    }
+
+    @Test
     @Config(qualifiers = "pt-rBR-w1000dp-h2000dp")
     fun `(RF-APP-NAV-009) C04 Com os dois paineis lado a lado, o voltar e da navegacao`() {
         x.plan()
