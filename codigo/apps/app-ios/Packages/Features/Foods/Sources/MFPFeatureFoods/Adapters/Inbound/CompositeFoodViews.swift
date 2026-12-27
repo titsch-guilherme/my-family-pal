@@ -132,7 +132,8 @@ struct FoodMenuMealsView: View {
     }
 }
 
-/// The two steps of `FoodPickerModel`, as the ingredient of a recipe (prototype Receitas `ingrediente`).
+/// The two steps of `FoodPickerModel`, as the ingredient of a recipe (prototype Receitas `ingrediente`), and the reader over
+/// the search (prototype Alimentos `escolherIngrediente`, `leitorIngrediente`).
 struct FoodPickerView: View {
     @Bindable var model: FoodPickerModel
     let title: String
@@ -140,19 +141,33 @@ struct FoodPickerView: View {
     var busy = false
     var error: ActionError?
     @State private var picking = false
+    @State private var snackbar = MfpSnackbarCenter()
 
     var body: some View {
+        if let form = model.register {
+            FoodFormView(model: form, onBack: { Task { await model.closeRegister() } })
+        } else if let reader = model.reader {
+            FoodBarcodeView(model: reader, snackbar: snackbar, onBack: model.closeReader, onReplace: { next in Task { await model.replaceReader(next) } })
+        } else {
+            steps
+        }
+    }
+
+    @ViewBuilder private var steps: some View {
         switch model.food {
         case nil: search
-        case .loading: FoodsPage(title: title, onBack: model.back) { FoodsLoading() }
-        case .failed: FoodsPage(title: title, onBack: model.back) { FoodsLoadError { Task { await model.retryFood() } } }
+        case .loading: FoodsPage(title: title, large: true, onBack: model.back) { FoodsLoading() }
+        case .failed: FoodsPage(title: title, large: true, onBack: model.back) { FoodsLoadError { Task { await model.retryFood() } } }
         case .ready(let food): quantity(food)
         }
     }
 
     private var search: some View {
-        FoodsPage(title: searchTitle, onBack: model.back) {
+        FoodsPage(title: searchTitle, large: true, onBack: model.back) {
             MfpSearchField(T.foodsSearchPlaceholder, text: Binding(get: { model.text }, set: { model.setText($0) }), placeholder: T.foodsSearchPlaceholder)
+            if model.readsBarcode {
+                MfpChip(T.addFoodBarcode, check: false, action: model.readBarcode) { MfpStrokeIcon(FoodGlyph.barcode, size: 18, lineWidth: 2) }
+            }
             switch model.results {
             case nil: EmptyView()
             case .loading: FoodsLoading(shape: .list)
@@ -174,7 +189,7 @@ struct FoodPickerView: View {
     private func quantity(_ food: FoodDetail) -> some View {
         let measures = DiaryFmt.recordableMeasures(food).map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food.liquid)) }
         let unit = Fmt.unit(food.liquid)
-        return FoodsPage(title: title, onBack: model.back, spacing: MfpSpace.s3) {
+        return FoodsPage(title: title, large: true, onBack: model.back, spacing: MfpSpace.s3) {
             picked(food.name, food.source, food.verified, Fmt.amount(100, unit), food.per100)
             if model.duplicate { MfpBanner(T.foodsDuplicateIngredient, tone: .danger) }
             if let error { MfpBanner(commandErrorText(error), tone: .danger) }

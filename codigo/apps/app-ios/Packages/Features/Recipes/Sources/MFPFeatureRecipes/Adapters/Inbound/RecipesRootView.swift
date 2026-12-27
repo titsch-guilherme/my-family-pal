@@ -10,6 +10,7 @@ public struct RecipesRootView: View {
     let sectionNav: AnyView?
     let onLog: ((String) -> Void)?
     let onCreateFood: (() -> Void)?
+    let onReadBarcode: (() -> Void)?
     let onDepthChange: (Bool) -> Void
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
@@ -21,12 +22,13 @@ public struct RecipesRootView: View {
     /// - Parameters:
     ///   - onLog: "Registrar no diário" with the recipe (nil hides it).
     ///   - onCreateFood: "Cadastrar alimento" while choosing an ingredient (nil hides it).
+    ///   - onReadBarcode: "Código de barras" while choosing an ingredient (nil hides it).
     ///   - meal: the meal group the list opens on (`breakfast`, `lunchAndDinner`, `snacks`; the menu guide).
     public init(useCases: RecipesUseCases, changes: RecipesChanges, flow: RecipesFlow = RecipesFlow(), sectionNav: AnyView? = nil,
-                onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, initial: [RecipesScreen] = [], meal: String? = nil,
-                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, onReadBarcode: (() -> Void)? = nil,
+                initial: [RecipesScreen] = [], meal: String? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav
-        self.onLog = onLog; self.onCreateFood = onCreateFood; self.initial = initial; self.onDepthChange = onDepthChange
+        self.onLog = onLog; self.onCreateFood = onCreateFood; self.onReadBarcode = onReadBarcode; self.initial = initial; self.onDepthChange = onDepthChange
         _list = State(initialValue: RecipesListModel(useCases: useCases, changes: changes, meal: meal))
     }
 
@@ -65,7 +67,8 @@ public struct RecipesRootView: View {
             }
         case .create, .edit:
             if let m = models.form {
-                RecipeFormView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onCreated: { flow.replace(.detail($0)) }, onCreateFood: onCreateFood)
+                RecipeFormView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onCreated: { flow.replace(.detail($0)) }, onCreateFood: onCreateFood,
+                               onReadBarcode: onReadBarcode)
                     .id(ObjectIdentifier(m)) // a new model is a new screen, which loads it (DIV-1304)
             }
         }
