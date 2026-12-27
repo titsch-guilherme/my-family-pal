@@ -66,6 +66,32 @@ import Testing
         #expect(await saved(w).prefix(2).map(\.exercise.id) == ["leg-press-45", "push-up"])
     }
 
+    @Test("[RF-SAU-TREINO-012] A remoção que esperava a vez tira o exercício escolhido, mesmo com outra pessoa escolhida antes")
+    func removalWaitingWhileAnotherMemberIsChosen() async throws {
+        let w = await World()
+        let m = await legs(w)
+        await m.move(itemId: try item(m, "back-squat").id, by: 1)
+        let press = try item(m, "leg-press-45"), squat = try item(m, "back-squat")
+        await w.gateway.holdNextSave()
+        let saving = Task { await m.saveSets(itemId: press.id, sets: [SetTarget(reps: 5, loadKg: 99)], rest: 45) }
+        var held = false
+        for _ in 0..<500 where !held {
+            held = await w.gateway.saveIsHeld
+            if !held { try await Task.sleep(for: .milliseconds(10)) }
+        }
+        try #require(held)
+        let removing = Task { await m.remove(itemId: squat.id) }
+        // Time for the removal to get in line.
+        try await Task.sleep(for: .milliseconds(200))
+        await m.select(member: World.m)
+        await w.gateway.releaseSave()
+        await saving.value
+        await removing.value
+        let left = await saved(w).map(\.exercise.id)
+        #expect(left.first == "leg-press-45" && !left.contains("back-squat"))
+        #expect(m.data?.member.id == World.m)
+    }
+
     @Test("[RF-SAU-TREINO-012] Desfazer depois de uma leitura não deixa dois exercícios com o mesmo id")
     func undoAfterReading() async throws {
         let w = await World()

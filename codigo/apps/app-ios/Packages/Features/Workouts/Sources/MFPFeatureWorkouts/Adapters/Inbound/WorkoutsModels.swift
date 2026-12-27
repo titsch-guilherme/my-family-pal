@@ -373,15 +373,21 @@ public final class TrainingModel {
         remember(w, over: before)
     }
 
-    /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
-    private func applyWritten(_ fetched: TrainingOverview) -> (TrainingOverview, behind: Bool) {
+    /// The workouts read, with the exercises named as in the ones `shown` (DIV-2293).
+    private static func keepingIds(_ fetched: TrainingOverview, of shown: (String) -> Workout?) -> TrainingOverview {
         var d = fetched
         for read in fetched.workouts {
-            guard let shown = written[read.id]?.workout ?? state.value?.workouts.first(where: { $0.id == read.id }) else { continue }
+            guard let known = shown(read.id) else { continue }
             var same = read
-            same.items = WorkoutRules.keepingIds(read.items, of: shown.items)
+            same.items = WorkoutRules.keepingIds(read.items, of: known.items)
             if same.items != read.items { d = d.replacing(same) }
         }
+        return d
+    }
+
+    /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
+    private func applyWritten(_ fetched: TrainingOverview) -> (TrainingOverview, behind: Bool) {
+        var d = Self.keepingIds(fetched) { id in written[id]?.workout ?? state.value?.workouts.first { $0.id == id } }
         var behind = false
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
@@ -536,7 +542,9 @@ public final class TrainingModel {
     /// chosen meanwhile.
     private func latest(_ asked: TrainingOverview) async -> TrainingOverview {
         if let d = data, d.member.id == asked.member.id { return d }
-        return (try? await useCases.overview(memberId: asked.member.id, calendar: Fmt.calendar)) ?? asked
+        guard let read = try? await useCases.overview(memberId: asked.member.id, calendar: Fmt.calendar) else { return asked }
+        // The command names the exercises as the screen it was made on did (DIV-2293).
+        return Self.keepingIds(read) { id in asked.workouts.first { $0.id == id } }
     }
 
     @ObservationIgnored private var running: Set<String> = []
