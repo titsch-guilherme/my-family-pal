@@ -12,8 +12,7 @@ name: "pôr um treino que já existe no fim do ciclo"
     visible: "Escolher exercícios"
     timeout: 10000
 - waitForAnimationToEnd
-- hideKeyboard
-- waitForAnimationToEnd
+# Sem "hideKeyboard": com o teclado fechado, ele vira "voltar" e fecha a folha (33, 65 e 66).
 - scrollUntilVisible:
     element: "Usar um treino que já existe"
     direction: DOWN
