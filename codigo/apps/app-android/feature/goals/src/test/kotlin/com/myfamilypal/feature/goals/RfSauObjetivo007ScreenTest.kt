@@ -5,6 +5,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.goals.domain.GoalStatus
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,6 +41,13 @@ class RfSauObjetivo007ScreenTest {
         assertEquals(GoalStatus.Active, goal.status)
         assertEquals("guilherme", app.state.entries.single { it.memberId == "theo" && it.value == 50.0 }.authorId)
         app.sees("Ganhar massa: 56 kg")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-007) C01 Responsável cria o objetivo - whose data it is stays to choose with more than one person`() {
+        val app = HealthScreens(compose)
+        app.goals()
+        assertTrue(app.hasControl("Você") && app.hasControl("Theo"))
     }
 
     @Test
@@ -87,6 +96,8 @@ class RfSauObjetivo007ScreenTest {
         val app = HealthScreens(compose, World(viewer = "theo"))
         app.goals()
         app.sees("Nadar 50 m contínuos")
+        // Only him to choose: "De quem são os dados" is not there (RN-SAU-OBJETIVO-008).
+        assertFalse(app.hasControl("Você"))
         app.goal("g-theo-swim")
         app.tap("Mais ações")
         app.tap("Editar nome, alvo ou prazo")
