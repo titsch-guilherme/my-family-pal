@@ -129,7 +129,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E25 | 2026-12-26 | `204ca5aa0` | CI (Vitest) | passou | [ci-servicos](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51930497034), com o serviço e os contratos iguais aos da main trazida |
 | E26 | 2026-12-26 | `25a26ce54a` | Local (Vitest, nuvem) | passou | [PR 859](https://github.com/titsch-guilherme/my-family-pal/pull/859): workouts 448; o módulo de treinos, os pacotes e os contratos são iguais aos da main trazida |
 | E27 | 2026-12-26 | `204ca5aa0` | CI (JVM, Gradle) | passou | [ci-app-android](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51930497082), com o Android igual ao da main trazida |
-| E28 | 2026-12-27 | `a3e9b4eee` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | branch `claude/rodada-saude-ios`, os 13 PRs do iPhone juntos (DEC-2100); app-ios: Core 151, Workouts 406, Goals 169, capturas do 03 116, Core no simulador 32 |
+| E28 | 2026-12-27 | `07aaef1a6` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | branch `claude/rodada-saude-ios`, os 13 PRs do iPhone juntos (DEC-2100); app-ios: Core 151, Workouts 406, Goals 169, capturas do 03 116, Core no simulador 32 |
 
 ## 3. RNF verificados junto
 
