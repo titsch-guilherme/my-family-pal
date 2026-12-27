@@ -127,7 +127,8 @@ onFlowComplete:
 - tapOn: "supino reto"
 - eraseText: 20
 - inputText: "Subida no caixote"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
+- waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000
