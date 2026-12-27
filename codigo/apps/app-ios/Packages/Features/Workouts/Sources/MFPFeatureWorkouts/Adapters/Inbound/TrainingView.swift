@@ -919,8 +919,6 @@ public struct TrainingView: View {
     }
 }
 
-/// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015): alvo por série em campos (carga e repetições, ou
-/// duração), "Aplicar às séries seguintes", descanso entre séries e a duração estimada do dia.
 /// What is typed in the sets sheet until "Pronto" (RF-SAU-TREINO-011).
 @Observable @MainActor
 final class SetsDraft {
@@ -966,6 +964,8 @@ final class SetsDraft {
     func removeSet(_ i: Int) { loads.remove(at: i); reps.remove(at: i) }
 }
 
+/// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015): alvo por série em campos (carga e repetições, ou
+/// duração), "Aplicar às séries seguintes", descanso entre séries e a duração estimada do dia.
 struct SetsSheet: View {
     let item: WorkoutItem
     let model: TrainingModel
