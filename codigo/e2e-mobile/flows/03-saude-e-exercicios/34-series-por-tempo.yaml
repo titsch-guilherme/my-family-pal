@@ -67,7 +67,7 @@ onFlowComplete:
           index: 1
 - tapOn: "Tempo com contagem regressiva"
 - assertVisible: "O tempo é a meta: conta para baixo e avisa no fim, como a prancha."
-- tapOn: "Salvar"
+- tapOn: "Salvar( e adicionar)?"
 - extendedWaitUntil:
     visible: "Escolher cadeirinha da varanda"
     timeout: 20000
@@ -172,14 +172,20 @@ onFlowComplete:
 - tapOn: "Retomar"
 
 # A contagem chega a zero: a série fica feita sem nenhum toque e o descanso começa (C02).
+# No primeiro descanso, a folha que oferece o aviso sobe por cima dele e o esconde no iPhone.
 - extendedWaitUntil:
-    visible: "DESCANSO"
+    visible: "DESCANSO|Agora não"
     timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 3000
 - runFlow:
     when:
       visible: "Agora não"
     commands:
       - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 90000
 - assertVisible: "Registrar série 2|Série 2"
 - assertVisible:
     text: "1:00"
@@ -229,13 +235,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Prancha lateral, Troque de lado, [1-5]"
     timeout: 80000
+# O Maestro conta o prazo desde o último toque, que ficou no começo do primeiro lado: os dois prazos somam a espera toda.
 - extendedWaitUntil:
     visible: "Parar e registrar"
-    timeout: 10000
+    timeout: 100000
 - assertNotVisible: "Registrar série 2"
 - extendedWaitUntil:
     visible: "DESCANSO"
-    timeout: 80000
+    timeout: 180000
 - assertVisible: "Registrar série 2"
 - tapOn: "Pular descanso"
 
