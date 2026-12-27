@@ -145,7 +145,7 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         val s = ready() ?: return
         val member = selectedMember(s)
         if (!HealthAccess.canManageGoals(s.viewer, member)) return
-        if (member.kind == MemberKind.Dependent && member.id != s.viewerId && member.id !in warned) {
+        if (member.kind == MemberKind.Dependent && member.id != s.viewerId && !useCases.wasWarned(member.id)) {
             _dialog.value = GoalDialog.DependentWarning(member.id, measureId = measureId)
             return
         }

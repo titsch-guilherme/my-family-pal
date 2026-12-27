@@ -116,9 +116,6 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     protected val _edit = MutableStateFlow<Pair<String, GoalForm>?>(null)
     val edit: StateFlow<Pair<String, GoalForm>?> = _edit.asStateFlow()
 
-    /** Dependents whose health warning was already shown in this session (RN-SAU-OBJETIVO-009). */
-    protected val warned = mutableSetOf<String>()
-
     protected val locale: Locale get() = Locale.getDefault()
 
     /** A sheet over the screen shows [actionError] itself: the Snackbar of the screen would sit behind it. */
@@ -253,7 +250,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         val goal = s.goal(goalId) ?: return
         _sheetGoal.value = null
         // The guardian's warning (DEC-643): not for the dependent editing their own goal.
-        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId != s.viewerId && goal.memberId !in warned) {
+        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId != s.viewerId && !useCases.wasWarned(goal.memberId)) {
             _dialog.value = GoalDialog.DependentWarning(goal.memberId, editGoalId = goalId)
             return
         }
@@ -356,7 +353,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     /** "Entendi" on the health warning of a dependent: create or edit goes on (RN-SAU-OBJETIVO-009). */
     fun acceptWarning() {
         val d = _dialog.value as? GoalDialog.DependentWarning ?: return
-        warned += d.memberId
+        useCases.rememberWarned(d.memberId)
         _dialog.value = null
         if (d.editGoalId != null) startEdit(d.editGoalId, skipWarning = true) else onWarningAccepted(d.measureId)
     }

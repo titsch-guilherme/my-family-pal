@@ -52,6 +52,31 @@ class RfSauObjetivo007Test {
     }
 
     @Test
+    fun `(RF-SAU-OBJETIVO-007) C02 Aviso de saúde - Entendi holds for the same dependent on every screen until the session ends (DEC-2297)`() = runTest(main.dispatcher) {
+        val w = World()
+        val goals = GoalsViewModel(w.useCases)
+        goals.start("theo")
+        advanceUntilIdle()
+        goals.startCreate()
+        goals.acceptWarning()
+
+        val progress = ProgressViewModel(w.useCases)
+        progress.startGoal("g-theo-swim", "theo")
+        advanceUntilIdle()
+        progress.startEdit("g-theo-swim")
+        assertNull(progress.dialog.value)
+        assertEquals("g-theo-swim", progress.edit.value?.first)
+
+        // Whoever signs in next has not read it.
+        w.useCases.forgetSaved()
+        val next = GoalsViewModel(w.useCases)
+        next.start("theo")
+        advanceUntilIdle()
+        next.startCreate()
+        assertEquals(GoalDialog.DependentWarning("theo"), next.dialog.value)
+    }
+
+    @Test
     fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta vinculada`() = runTest(main.dispatcher) {
         val w = World(viewer = "theo")
         val vm = GoalsViewModel(w.useCases)
