@@ -402,11 +402,13 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       };
       try {
         // The result names the next workout by id (`nextWorkoutId`, x-result of CMD-FinishWorkoutSession).
-        const r = await send<{ nextWorkoutId?: string | null }>('FinishWorkoutSession', body);
+        const r = await send<{ nextWorkoutId?: string | null; workoutUpdated?: boolean }>('FinishWorkoutSession', body);
         writeDevice(session.sessionId, null);
         // The exercises of this workout are now "used": the library list read before is out of date.
         library?.forget?.();
-        return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false };
+        // Asked for and refused: somebody edited the workout meanwhile (RF-SAU-EXECUCAO-008 C07).
+        const workoutChanged = (options.updateWorkout || options.useTodayLoadsAsTargets) && r.result?.workoutUpdated === false;
+        return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false, ...(workoutChanged ? { workoutChanged } : {}) };
       } catch (e) {
         if (!isOffline(e)) throw e;
         // Nothing of the session goes to the browser's storage (cr01 SAU-007): the draft is in the service. While the

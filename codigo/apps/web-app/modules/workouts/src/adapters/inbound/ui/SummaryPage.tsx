@@ -94,13 +94,14 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const pending = missing.length > 0;
   const none = summary.setCount === 0;
   const changeLines = changeLinesOf(sessionChanges(session), session.workoutName);
-  const [loadsDiffer, setLoadsDiffer] = useState(false);
+  const [{ loadsDiffer, edited }, setWorkoutNow] = useState({ loadsDiffer: false, edited: false });
   useEffect(() => {
     const controller = new AbortController();
-    void uc.loadsDiffer(session, { signal: controller.signal }).then((x) => !controller.signal.aborted && setLoadsDiffer(x));
+    void uc.workoutNow(session, { signal: controller.signal }).then((x) => !controller.signal.aborted && setWorkoutNow(x));
     return () => controller.abort();
   }, [uc, session]);
-  const canUpdate = hasChanges(session);
+  const canUpdate = hasChanges(session) && !edited;
+  const canUseLoads = loadsDiffer && !edited;
 
   /**
    * Corrects a set already done, here (RF-SAU-EXECUCAO-007 C06): volume, records and 1RM follow from the session. "Salvar
@@ -134,7 +135,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
       const result = await uc.finish(session, {
         ...(note.trim() ? { note: note.trim() } : {}),
         updateWorkout: updateWorkout && canUpdate,
-        useTodayLoadsAsTargets: useLoads && loadsDiffer,
+        useTodayLoadsAsTargets: useLoads && canUseLoads,
         ...(!session.workoutId && saveAsNew && newName.trim() ? { saveAsNewWorkoutName: newName.trim() } : {}),
         recordedBy: household.viewerMemberId,
       });
@@ -144,7 +145,8 @@ function Summary({ household, member, session, setSession }: { readonly househol
       }
       setSession(null);
       ended(uc.versionedCommands() > versionedBefore);
-      if (result.next) snackbar({ text: t.summary.saved(result.next.position ? t.workouts.dayWithName(result.next.position, result.next.workoutName) : result.next.workoutName) });
+      if (result.workoutChanged) snackbar({ text: `${t.summary.savedPlain} ${t.summary.workoutChanged}` });
+      else if (result.next) snackbar({ text: t.summary.saved(result.next.position ? t.workouts.dayWithName(result.next.position, result.next.workoutName) : result.next.workoutName) });
       // Replaces the summary: "back" does not reopen this workout (RF-SAU-EXECUCAO-008 C06).
       navigate(plan, { replace: true });
     } catch {
@@ -292,7 +294,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
         <h2 className="mfp-card__title">{t.summary.beforeSave}</h2>
         <Field className="mfp-rs-field" label={t.summary.noteLabel} optionalLabel={t.common.optional} placeholder={t.summary.notePlaceholder} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
         {session.workoutId ? (
-          canUpdate || loadsDiffer ? <div className="mfp-rs-options">
+          canUpdate || canUseLoads ? <div className="mfp-rs-options">
             {canUpdate ? (
               <Checkbox
                 label={t.summary.updateWorkout}
@@ -301,7 +303,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
                 onChange={(e) => setUpdateWorkout(e.target.checked)}
               />
             ) : null}
-            {loadsDiffer ? <Checkbox label={t.summary.useTodayWeights} checked={useLoads} onChange={(e) => setUseLoads(e.target.checked)} /> : null}
+            {canUseLoads ? <Checkbox label={t.summary.useTodayWeights} checked={useLoads} onChange={(e) => setUseLoads(e.target.checked)} /> : null}
           </div> : null
         ) : (
           <div className="mfp-rs-options">

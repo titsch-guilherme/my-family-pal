@@ -66,7 +66,10 @@ export interface ProgressEntry {
   readonly note?: string | null;
   readonly source: EntrySource;
   readonly assessmentId?: string | null;
+  /** The starting value of the goal read; without a goal, of any goal of the member. */
   readonly isGoalInitial?: boolean;
+  /** Starts another goal of the measure and counts for this one too: it is corrected here, not deleted alone. */
+  readonly isOtherGoalInitial?: boolean;
   readonly createdBy: string;
   readonly editedBy?: string | null;
   /** When the entry was recorded (UTC ISO instant, never changes; DEC-050). */
