@@ -88,7 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Ver as próprias quantidades | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C07 Ver as próprias quantidades | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C07 Ver as próprias quantidades | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
-| C08 Ver as quantidades de todos e o total a preparar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C08 Ver as quantidades de todos e o total a preparar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E9 | passou |
 | C08 Ver as quantidades de todos e o total a preparar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C08 Ver as quantidades de todos e o total a preparar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C09 Mudar uma quantidade à mão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
@@ -126,6 +126,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
 | E7 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
 | E8 | 2026-12-25 | `60b4d4cd` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`, com "1.500" na quantidade da pessoa: o total a preparar soma 1.500 g (DEC-2011); suíte E2E do módulo, 25 de 25 |
+| E9 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 
