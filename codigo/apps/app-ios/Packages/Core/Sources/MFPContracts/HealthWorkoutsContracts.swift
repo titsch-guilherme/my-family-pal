@@ -67,6 +67,8 @@ public struct ExerciseListItemDTO: Codable, Equatable, Sendable {
     public let lastUsedAt: String?
     /// Opcional (ADR-0076): a resposta de um serviço anterior não traz.
     public let secondaryMuscles: [String]?
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010).
+    public let timerMode: String?
 }
 
 public struct SearchExercisesResponse: Codable, Equatable, Sendable {
@@ -162,6 +164,8 @@ public struct WorkoutExerciseDTO: Codable, Equatable, Sendable {
     public let exerciseName: String
     public let logType: String
     public let equipment: String
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010).
+    public let timerMode: String?
 }
 
 public struct WorkoutDTO: Codable, Equatable, Sendable {
@@ -292,6 +296,8 @@ public struct ActivePlanDTO: Codable, Equatable, Sendable {
     public let model: String
     public let days: [PlanDayDTO]?
     public let cycle: [PlanCycleSlotDTO]?
+    /// Who built the plan: a member id, or "Equipe My Family Pal". Missing from a service older than PR 801.
+    public let createdBy: String?
 }
 
 public struct PlanNextDTO: Codable, Equatable, Sendable {
@@ -379,10 +385,12 @@ public struct CreateCustomExerciseRequest: Codable, Equatable, Sendable {
     public let secondaryMuscles: [String]
     public let equipment: String
     public let logType: String
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010).
+    public let timerMode: String?
     public let duplicatedFrom: String?
-    public init(familyId: String, name: String, primaryMuscles: [String], secondaryMuscles: [String], equipment: String, logType: String, duplicatedFrom: String?) {
+    public init(familyId: String, name: String, primaryMuscles: [String], secondaryMuscles: [String], equipment: String, logType: String, timerMode: String?, duplicatedFrom: String?) {
         self.familyId = familyId; self.name = name; self.primaryMuscles = primaryMuscles; self.secondaryMuscles = secondaryMuscles
-        self.equipment = equipment; self.logType = logType; self.duplicatedFrom = duplicatedFrom
+        self.equipment = equipment; self.logType = logType; self.timerMode = timerMode; self.duplicatedFrom = duplicatedFrom
     }
 }
 
@@ -408,9 +416,16 @@ public struct FinishSessionExerciseDTO: Codable, Equatable, Sendable {
     public let supersetGroup: Int?
     public let note: String?
     public let skipped: Bool?
-    public init(exerciseId: String, exerciseName: String?, sets: [HistorySetDTO], restSeconds: Int?, supersetGroup: Int?, note: String?, skipped: Bool?) {
+    /// Exercício do treino que este substituiu só hoje; `.some(nil)` vai como `null`, o acrescentado hoje. `nil` não vai, e o
+    /// serviço deduz pela ordem (DIV-166).
+    public let replacesExerciseId: String??
+    /// Trocado depois de ter séries feitas: vai só com elas, e quem tomou o lugar dele vem depois. Sem o campo, não.
+    public let replaced: Bool?
+    public init(exerciseId: String, exerciseName: String?, sets: [HistorySetDTO], restSeconds: Int?, supersetGroup: Int?, note: String?, skipped: Bool?,
+                replacesExerciseId: String?? = nil, replaced: Bool? = nil) {
         self.exerciseId = exerciseId; self.exerciseName = exerciseName; self.sets = sets; self.restSeconds = restSeconds
         self.supersetGroup = supersetGroup; self.note = note; self.skipped = skipped
+        self.replacesExerciseId = replacesExerciseId; self.replaced = replaced
     }
 }
 

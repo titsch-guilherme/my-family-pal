@@ -97,8 +97,34 @@ import UIKit
     @Test("[RF-SAU-OBJETIVO-001] objetivos-lista")
     func objetivosLista() async throws { try await gravarLista("objetivos-lista", await lista(World())) }
 
+    /// O cartão que o app põe acima da navegação, com os textos do protótipo; aqui, sobre o rodapé de Objetivos.
+    private func gravarTreino(_ id: String, time: String, style: MfpSessionBarStyle) async throws {
+        let m = await lista(World())
+        try await Captura.gravar(id, moldura: .destino) {
+            GoalsListView(model: m, sectionNav: secoes(1))
+                .environment(\.mfpAboveNavigation, AnyView(MfpSessionBar(title: "Puxar 1", time: time, meta: "Exercício 3 de 7",
+                                                                         actionTitle: "Continuar", label: "Treino em andamento", style: style) {}))
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-015] C01 C05 objetivos-treino-em-andamento")
+    func objetivosTreinoEmAndamento() async throws { try await gravarTreino("objetivos-treino-em-andamento", time: "12:04", style: .running) }
+
+    @Test("[RF-SAU-EXECUCAO-015] C03 objetivos-treino-descanso")
+    func objetivosTreinoDescanso() async throws { try await gravarTreino("objetivos-treino-descanso", time: "Descanso 0:45", style: .rest) }
+
     @Test("[RF-SAU-OBJETIVO-001] objetivos-vazio")
     func objetivosVazio() async throws { try await gravarLista("objetivos-vazio", await lista(World(), member: F.marina)) }
+
+    @Test("[RF-SAU-OBJETIVO-001] objetivos-outro-adulto")
+    func objetivosOutroAdulto() async throws {
+        try await gravarLista("objetivos-outro-adulto", await lista(World(viewer: F.marina), member: F.guilherme))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-007] objetivos-dependente-proprio")
+    func objetivosDependenteProprio() async throws {
+        try await gravarLista("objetivos-dependente-proprio", await lista(World(viewer: F.theo)))
+    }
 
     @Test("[RF-SAU-OBJETIVO-002] objetivos-criar-tipo")
     func objetivosCriarTipo() async throws {

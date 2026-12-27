@@ -17,7 +17,7 @@ Protótipo: [`LoginComSenha.dc.html`](LoginComSenha.dc.html) (abrir por um servi
 
 | | |
 |---|---|
-| Estados (`?state=`) | `padrao`, `preenchido`, `senhaVisivel`, `vazio`, `entrando`, `incorretos`, `bloqueio`, `naoConfirmada`, `senhaCriada`, `erroRede`, `devRestrito`, `convite` |
+| Estados (`?state=`) | `padrao`, `preenchido`, `senhaVisivel`, `entrando`, `incorretos`, `bloqueio`, `naoConfirmada`, `senhaCriada`, `erroRede`, `devRestrito`, `convite` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` (`?size=`): mesmo layout de entrada da tela 1 (`proto-entry`), com a arte da capa ao lado a partir do foldable |
 | Requisitos | RF-IDF-SENHA-003, -006, -002, -004, -009; RF-IDF-AUTH-002, -005, -007 (com o toggle); RF-IDF-TESTE-002 (a conta de teste entra por aqui) |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md) |

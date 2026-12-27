@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 rf: RF-IDF-SENHA-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-SENHA-003 Entrar com e-mail e senha
@@ -52,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Entrar | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E2 | passou |
 | C01 Entrar | and |  |  |  |  |  |
 | C01 Entrar | ios |  |  |  |  |  |
+| C01 Entrar | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
 | C02 Sessão igual à do login com Google | id-fam | mockado (Vitest, rota de sessão com Cognito simulado) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C02 Sessão igual à do login com Google | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E2 | passou |
 | C02 Sessão igual à do login com Google | and |  |  |  |  |  |
@@ -59,19 +60,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 E-mail ou senha incorretos | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E2 | passou |
 | C03 E-mail ou senha incorretos | and |  |  |  |  |  |
 | C03 E-mail ou senha incorretos | ios |  |  |  |  |  |
+| C03 E-mail ou senha incorretos | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
 | C04 Campos vazios | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E2 | passou |
 | C04 Campos vazios | and |  |  |  |  |  |
 | C04 Campos vazios | ios |  |  |  |  |  |
-| C05 Mostrar a senha | web |  |  |  |  |  |
+| C04 Campos vazios | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
+| C05 Mostrar a senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
 | C05 Mostrar a senha | and |  |  |  |  |  |
 | C05 Mostrar a senha | ios |  |  |  |  |  |
-| C06 Gerenciador de senhas | web |  |  |  |  |  |
+| C06 Gerenciador de senhas | web | unitário (Vitest, componente no jsdom) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
 | C06 Gerenciador de senhas | and |  |  |  |  |  |
 | C06 Gerenciador de senhas | ios |  |  |  |  |  |
-| C07 Entrar a partir do convite | web |  |  |  |  |  |
+| C07 Entrar a partir do convite | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E3 | passou |
 | C07 Entrar a partir do convite | and |  |  |  |  |  |
 | C07 Entrar a partir do convite | ios |  |  |  |  |  |
-| C08 Falha de rede | web |  |  |  |  |  |
+| C08 Falha de rede | web | mockado (Vitest, tela com a rede simulada) | `codigo/pacotes/web-auth/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E3 | passou |
 | C08 Falha de rede | and |  |  |  |  |  |
 | C08 Falha de rede | ios |  |  |  |  |  |
 
@@ -83,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-25 | `2e4647b14e` | dev (web publicado): jornada `01-primeiro-acesso`, com conta de teste criada e apagada pela própria jornada | passou | PR titsch-guilherme/my-family-pal#696 |
+| E3 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 
 ## 3. RNF verificados junto
 
@@ -105,8 +109,9 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- **Apps:** as telas novas do login com e-mail e senha ainda não existem no Android, no iPhone nem no web. As linhas dos apps ficam vazias até a implementação.
-- O web entra hoje pelo formulário das contas de teste (`RF-IDF-TESTE-002`), só em dev. A jornada E2E prova C01 a C04 por ele, contra o Cognito real.
+- **Apps:** as telas do login com e-mail e senha existem no web desde 2026-12-26. No Android e no iPhone ainda não: as linhas deles ficam vazias até a implementação.
+- As provas novas do web são de tela, com a rede simulada. Falta a jornada E2E em dev, que só pode rodar depois do merge.
+- A jornada E2E provou C01 a C04 contra o Cognito real, pelo formulário das contas de teste que existia antes. O formulário novo usa a mesma rota, e a jornada repete depois do merge.
 - C03 no serviço: `query-side/tests/rf-idf-auth-006.test.ts` prova que senha errada e e-mail sem conta recebem a mesma resposta.
 - C02 no serviço ainda não tem o teste unitário que a tabela pede. C07 não tem jornada E2E.
 - No Android e no iPhone a jornada `01-primeiro-acesso` existe, mas não rodou nesta validação.

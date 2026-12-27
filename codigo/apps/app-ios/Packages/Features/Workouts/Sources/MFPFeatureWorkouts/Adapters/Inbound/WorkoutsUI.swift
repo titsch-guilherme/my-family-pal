@@ -6,6 +6,7 @@ import SwiftUI
 
 enum HealthGlyph {
     static let back = "M15 6l-6 6 6 6"
+    static let filters = "M4 6h16M7 12h10M10 18h4"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"
     static let info = "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
     static let clock = "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
@@ -13,6 +14,7 @@ enum HealthGlyph {
     static let barbell = "M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
     static let handle = "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"
+    static let sound = "M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 0 1 0 6"
     static let plus = "M12 5v14M5 12h14"
     static let minus = "M5 12h14"
     static let minusCircle = "M8 12h8M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
@@ -69,7 +71,7 @@ struct HealthEmptyState<Actions: View>: View {
     }
     var body: some View {
         VStack(spacing: MfpSpace.s3) {
-            MfpStrokeIcon(glyph, size: 40).foregroundStyle(MfpColor.moduleSaudeFg)
+            MfpStrokeIcon(glyph, size: 40, lineWidth: 40 / 12).foregroundStyle(MfpColor.moduleSaudeFg)
                 .frame(width: 96, height: 96).background(MfpColor.moduleSaudeBg, in: .circle)
             MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
                 .padding(.top, MfpSpace.s2)

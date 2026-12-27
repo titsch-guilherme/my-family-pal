@@ -1,7 +1,12 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -375,6 +380,47 @@ class SessionScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 Trocar com séries já feitas`() {
+        x.session(x.prepare { sessions.log(sessions.goTo(start(PULL1), 1), 1, 0) })
+        x.tapLabel("Mais ações do exercício")
+        x.tap("Trocar só hoje")
+        val plank = x.w.store.exercise("plank")!!
+        compose.runOnIdle { x.vm.pick(plank) }
+        compose.waitForIdle()
+        x.sees(plank.name)
+        val (old, new) = x.current.exercises.slice(1..2)
+        assertEquals("barbell-bent-over-row" to 1, old.item.exerciseId to old.doneSets)
+        assertEquals("plank" to 2, new.item.exerciseId to new.sets.size)
+        x.sees("Exercício 3 de ${x.current.exercises.size}")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C12 Exercício trocado que ficou na sessão`() {
+        val plank = x.w.store.exercise("plank")!!
+        x.session(x.prepare { sessions.goTo(sessions.swap(sessions.log(sessions.toggleSuperset(sessions.goTo(start(PULL1), 1), 1), 1, 0), 1, plank), 1) })
+        x.sees("Exercício 2 de ${x.current.exercises.size}")
+        listOf("Adicionar série", "Pular exercício").forEach { compose.onAllNodesWithText(it).assertCountEquals(0) }
+        compose.onNodeWithContentDescription("Trocar").assertIsNotEnabled()
+        x.tapLabel("Mais ações do exercício")
+        x.sees("Adicionar exercício depois deste")
+        listOf("Trocar só hoje", "Desfazer superset").forEach { compose.onAllNodesWithText(it).assertCountEquals(0) }
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C11 a folha de troca oferece de novo o exercício trocado`() {
+        val row = x.w.store.exercise("barbell-bent-over-row")!!
+        x.session(x.prepare { sessions.swap(sessions.log(sessions.goTo(start(PULL1), 1), 1, 0), 1, x.w.store.exercise("one-arm-dumbbell-row")!!) })
+        x.tapLabel("Mais ações do exercício")
+        x.tap("Trocar só hoje")
+        x.tap("Buscar outro exercício")
+        compose.runOnIdle { x.vm.search("remada curvada") }
+        compose.waitForIdle()
+        x.tap(row.name)
+        assertEquals(row.id to 1, x.current.exercises[1].let { it.item.exerciseId to it.doneSets })
+        assertEquals(1, x.current.exercises.count { it.item.exerciseId == row.id })
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-005) C03 Adicionar exercício na hora`() {
         openedPullover()
         x.tapLabel("Mais ações do exercício")
@@ -437,6 +483,17 @@ class SessionScreenTest {
         assertEquals(MfpRoute.ExerciseDetail(x.current.exercises[pullover].item.exerciseId, GUILHERME), x.navigated.single())
         assertNotNull(x.current.rest, "the clocks go on")
         assertEquals(1, x.current.exercises[pullover].pendingSet, "\"voltar\" falls on the same set")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-007) C06 Na execução`() {
+        x.w.store.videos[PULLOVER] = ExerciseVideo("https://youtu.be/abc123XYZ_0", GUILHERME, LocalDate.of(2026, 12, 7))
+        openedPullover()
+        x.tap("Registrar série")
+        x.tap(name)
+        x.followToDetail()
+        x.sees("Vídeo da família", "Ver vídeo")
+        assertNotNull(x.current.rest, "the clocks go on")
     }
 
     // ------------------------------------------------------------------------------------ RF-SAU-EXECUCAO-006

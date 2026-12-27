@@ -87,7 +87,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         }
     }
 
-    private func familyId() async throws -> String { try await viewer().familyId }
+    /// The commands and queries of a screen use the family its load read, without asking again.
+    private func known() async throws -> Viewer {
+        if let context { return context }
+        return try await viewer()
+    }
+
+    private func familyId() async throws -> String { try await known().familyId }
 
     /// `aggregateId` do `CommandAccepted`: vem sempre nos commands que criam (DEC-050); sem ele, a resposta é inválida.
     static func aggregateId(_ data: Data) throws -> String {
@@ -119,6 +125,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     static func muscle(_ v: String) -> MuscleGroup? { MuscleGroup(rawValue: v) }
     static func equipment(_ v: String) -> Equipment { Equipment(rawValue: v) ?? .other }
     static func logType(_ v: String) -> LogType { LogType(rawValue: v) ?? .weightReps }
+    /// `timerMode` of the contract; nil when the service did not say (the type of record decides).
+    static func stopwatch(_ v: String?) -> Bool? { v.map { $0 == "stopwatch" } }
+    static func timerMode(_ e: Exercise) -> String? { e.logType.hasDuration ? (e.usesStopwatch ? "stopwatch" : "countdown") : nil }
     static func date(_ v: String?) -> Date? {
         guard let v else { return nil }
         return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(v)) ?? (try? Date.ISO8601FormatStyle().parse(v))
@@ -143,7 +152,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
                         primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
                         equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
-                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: base?.stopwatch)
+                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: Self.stopwatch(d.timerMode) ?? base?.stopwatch)
     }
 
     static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
@@ -157,13 +166,27 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     // MARK: Quem é o membro
 
+    /// Asked again on each load of a screen: an invite moves the person to another family without leaving the account
+    /// (DIV-2101). Without network, who the person was still answers.
     public func viewer() async throws -> Viewer {
-        if let context { return context }
         let asked = account
-        let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        do { return try await readViewer(asked) } catch let error as WorkoutsError where error.kind == .network {
+            if asked == account, let context { return context }
+            throw error
+        }
+    }
+
+    private func readViewer(_ asked: Int) async throws -> Viewer {
+        let first: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        // Whose account it is comes in the first read. If this run wrote that account (an invite just accepted), the read
+        // that counts waits for it (ADR-0078): the first one may still bring the previous family (DIV-2108).
+        let d = await client.written.minVersion(first.userId) == nil ? first : try await query(FamilyContracts.getMyContextPath, [:], of: first.userId)
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
-        if asked == account { context = v }
+        if asked == account {
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:] }
+            context = v
+        }
         return v
     }
 
@@ -176,7 +199,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func members() async throws -> [HealthMember] {
-        let v = try await viewer()
+        let v = try await known()
         var out: [HealthMember] = []
         var next: String?
         repeat {
@@ -244,11 +267,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let fid = try await familyId()
         let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
-            equipment: e.equipment.rawValue, logType: e.logType.rawValue, duplicatedFrom: nil), idempotencyKey: e.id)
+            equipment: e.equipment.rawValue, logType: e.logType.rawValue, timerMode: Self.timerMode(e), duplicatedFrom: nil), idempotencyKey: e.id)
         let id = try Self.aggregateId(data)
         var created = e
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
-                           origin: .family, steps: e.steps, createdBy: e.createdBy)
+                           origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
         if asked == account { exerciseCache[id] = created }
         libraryCache = [:]
         return created
@@ -306,7 +329,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let d: WorkoutDTO = try await query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": item.workoutId])
             let items = d.exercises.enumerated().map { i, x in
                 let e = exerciseCache[x.exerciseId] ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
-                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family)
+                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family,
+                                                                 stopwatch: Self.stopwatch(x.timerMode))
                 return WorkoutItem(id: "\(d.workoutId)-\(i)", exercise: e,
                                    sets: x.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: $0.loadKg) },
                                    restSeconds: x.restSeconds, supersetId: Self.group(x.supersetGroup))
@@ -361,7 +385,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         if a.model == "weekly" {
             var days: [Weekday: WeeklySlot] = [:]
             for day in a.days ?? [] { if let wd = Weekday(rawValue: day.weekday) { days[wd] = WeeklySlot(workoutId: day.workoutId, time: day.time) } }
-            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }))
+            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }),
+                               createdBy: a.createdBy)
         }
         let cycle = (a.cycle ?? []).map { $0.workoutId.map(CycleSlot.workout) ?? .rest }
         var lastDone: Int?
@@ -369,7 +394,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let back = (d.next?.restSuggestedBefore ?? 0) + 1
             lastDone = d.next?.restSuggestedBefore == nil && p == 0 ? nil : ((p - back) % cycle.count + cycle.count) % cycle.count
         }
-        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone)
+        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone, createdBy: a.createdBy)
     }
 
     @discardableResult
@@ -467,7 +492,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                        completedAt: set.done ? at(set) : nil)
                                      },
                                      restSeconds: ex.restSeconds, supersetGroup: g[i], note: ex.note.isEmpty ? nil : ex.note,
-                                     skipped: ex.skipped ? true : nil)
+                                     skipped: ex.skipped ? true : nil,
+                                     // O trocado hoje diz de quem é o lugar, e o acrescentado hoje, que não tem (DIV-166).
+                                     replacesExerciseId: ex.swappedFrom.map { .some($0.id) } ?? (ex.addedToday ? .some(nil) : nil),
+                                     replaced: ex.isReplaced ? true : nil)
         }
         return FinishWorkoutSessionRequest(familyId: familyId, memberId: s.memberId, sessionId: s.id, workoutId: s.workoutId,
                                            startedAt: iso(s.startedAt), finishedAt: iso(finished), exercises: exercises,

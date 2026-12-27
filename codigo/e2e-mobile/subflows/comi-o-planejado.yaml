@@ -7,6 +7,24 @@ name: "registrar uma refeição como planejada"
     text: "Comi o planejado"
     below: ${REFEICAO}
 - waitForAnimationToEnd
+# Com a refeição no pé da tela, o botão flutuante cobre o "Comi o planejado", e o toque abre a folha dele: fecha, sobe a
+# tela e toca de novo.
+- runFlow:
+    when:
+      visible: "Adicionar em"
+    commands:
+      - tapOn: "Fechar"
+      - extendedWaitUntil:
+          notVisible: "Adicionar em"
+          timeout: 10000
+      - swipe:
+          start: 50%,60%
+          end: 50%,40%
+      - waitForAnimationToEnd
+      - tapOn:
+          text: "Comi o planejado"
+          below: ${REFEICAO}
+      - waitForAnimationToEnd
 - runFlow:
     when:
       visible: "Registrar tudo"

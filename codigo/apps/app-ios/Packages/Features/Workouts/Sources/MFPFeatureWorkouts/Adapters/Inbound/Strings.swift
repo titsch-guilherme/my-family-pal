@@ -83,6 +83,16 @@ enum T {
     static var exercisesFilterLegs: String { pick("Pernas", "Legs") }
     static var exercisesFilterArms: String { pick("Braços", "Arms") }
     static var exercisesFilterDumbbells: String { pick("Halteres", "Dumbbells") }
+    static var exercisesFilters: String { pick("Filtros", "Filters") }
+    static func exercisesFiltersActiveOne(_ count: Int) -> String { pick("Filtros, \(count) ativo", "Filters, \(count) active") }
+    static func exercisesFiltersActive(_ count: Int) -> String { pick("Filtros, \(count) ativos", "Filters, \(count) active") }
+    static var exercisesActiveFilters: String { pick("Filtros ativos", "Active filters") }
+    static func exercisesRemoveFilter(_ filter: String) -> String { pick("Tirar o filtro \(filter)", "Remove the filter \(filter)") }
+    static var exercisesFilterMuscle: String { pick("Grupo muscular", "Muscle group") }
+    static func exercisesShowCountOne(_ count: Int) -> String { pick("Ver \(count) exercício", "See \(count) exercise") }
+    static func exercisesShowCount(_ count: Int) -> String { pick("Ver \(count) exercícios", "See \(count) exercises") }
+    static var exercisesClearFilters: String { pick("Limpar", "Clear") }
+    static var exercisesCreateHint: String { pick("Não achou? Crie um exercício da família.", "Can't find it? Create a family exercise.") }
     static func exercisesSameMuscles(_ muscles: String) -> String { pick("Mesmos músculos · \(muscles)", "Same muscles · \(muscles)") }
     static var exercisesRecent: String { pick("Usados recentemente", "Recently used") }
     static func exercisesSelect(_ name: String) -> String { pick("Escolher \(name)", "Select \(name)") }
@@ -136,6 +146,9 @@ enum T {
     static func exercisesDeleteBody(_ count: Int) -> String { pick("Ele sai de \(count) treinos. As sessões já registradas ficam.", "It will be removed from \(count) workouts. Logged sessions are kept.") }
     static func exercisesDeleteBodyOne(_ count: Int) -> String { pick("Ele sai de \(count) treino. As sessões já registradas ficam.", "It will be removed from \(count) workout. Logged sessions are kept.") }
     static var exercisesDeleteBodyUnused: String { pick("Ele não está em nenhum treino.", "It isn't in any workout.") }
+    static func exercisesDeleteOnlyExercise(_ name: String) -> String { pick("“\(name)” é o único exercício de um treino. Edite ou exclua esse treino antes.", "“\(name)” is the only exercise in a workout. Edit or delete that workout first.") }
+    static var exercisesNameInvalid: String { pick("Digite um nome de 1 a 80 caracteres.", "Enter a name with 1 to 80 characters.") }
+    static var exercisesLogTypeRequired: String { pick("Escolha como registrar.", "Choose how to log it.") }
     static var exercisesLogTypeCountdown: String { pick("Tempo com contagem regressiva", "Time, counting down") }
     static var exercisesLogTypeStopwatch: String { pick("Tempo com cronômetro", "Time, with a stopwatch") }
     static var exercisesLogTypeDistance: String { pick("Distância e tempo (cronômetro)", "Distance and time (stopwatch)") }
@@ -454,5 +467,11 @@ enum T {
     static var workoutsModelCycleHelp: String { pick("Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.", "Workouts and rest days in a sequence you follow at your own pace, with no fixed weekday.") }
     static var workoutsModelWeeklyHelp: String { pick("Cada treino num dia fixo da semana, com horário se quiser.", "Each workout on a fixed weekday, with a time if you want.") }
     static var workoutsSaveFailed: String { pick("Não foi possível salvar. Tente de novo.", "Couldn't save. Try again.") }
+    static func workoutsSessionBarLabel(_ workout: String, _ time: String, _ step: String) -> String { pick("Treino em andamento: \(workout), \(time), \(step). Continuar", "Workout in progress: \(workout), \(time), \(step). Continue") }
+    static func workoutsSessionBarPausedLabel(_ workout: String, _ time: String, _ step: String) -> String { pick("Treino pausado: \(workout), \(time), \(step). Continuar", "Workout paused: \(workout), \(time), \(step). Continue") }
+    static var workoutsSessionBarPaused: String { pick("Pausado", "Paused") }
+    static func workoutsSessionBarRestSpoken(_ seconds: Int) -> String { pick("descanso de \(seconds) segundos", "\(seconds) seconds of rest") }
+    static var workoutsSessionBarMinute: String { pick("1 minuto", "1 minute") }
+    static func workoutsSessionBarMinutes(_ minutes: Int) -> String { pick("\(minutes) minutos", "\(minutes) minutes") }
     static var workoutsPlaceRefused: String { pick("O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.", "The plan changed and the place you chose is gone. Save again to keep this as a free workout.") }
 }

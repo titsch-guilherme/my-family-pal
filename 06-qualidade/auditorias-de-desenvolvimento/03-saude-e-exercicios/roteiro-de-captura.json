@@ -96,7 +96,8 @@
       "descricao": "Filtros abertos: grupos musculares e equipamentos",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises?state=filtros",
@@ -1907,7 +1908,11 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série"
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "resumo-treino-resumo",
@@ -2664,7 +2669,8 @@
       ],
       "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=treinoEmAndamento",
@@ -2687,7 +2693,8 @@
       ],
       "descricao": "Cartão Continuar com o descanso correndo",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=treinoDescanso",

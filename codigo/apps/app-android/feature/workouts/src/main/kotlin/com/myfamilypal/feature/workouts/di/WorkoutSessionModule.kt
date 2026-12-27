@@ -5,16 +5,19 @@ import com.myfamilypal.core.common.RandomUuidGenerator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.storage.LocalCache
+import com.myfamilypal.feature.workouts.adapters.inbound.session.SavedSummaryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryRoute
 import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
 import com.myfamilypal.feature.workouts.adapters.outbound.session.LocalSessionDrafts
+import com.myfamilypal.feature.workouts.application.session.SavedSessionUseCases
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import com.myfamilypal.feature.workouts.domain.ActiveSessionProbe
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
+import com.myfamilypal.feature.workouts.domain.session.SavedSessions
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import dagger.Module
@@ -54,6 +57,9 @@ object WorkoutSessionModule {
         alerts: RestAlerts,
     ) = SessionUseCases(workouts, exercises, members, drafts, archive, alerts, Clock.systemDefaultZone(), RandomUuidGenerator)
 
+    @Provides
+    fun provideSavedSessionUseCases(saved: SavedSessions, members: HealthMembers) = SavedSessionUseCases(saved, members, Clock.systemDefaultZone())
+
     /** The plan screen asks the session side whether a session is open (TreinosPlano · emAndamento). */
     @Provides
     fun provideActiveSessionProbe(sessions: SessionUseCases): ActiveSessionProbe = sessions
@@ -63,5 +69,6 @@ object WorkoutSessionModule {
     fun provideSessionNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.WorkoutSession> { WorkoutSessionRoute(it) }
         scope.entry<MfpRoute.WorkoutSummary> { WorkoutSummaryRoute(it) }
+        scope.entry<MfpRoute.SavedWorkoutSummary> { SavedSummaryRoute(it) }
     }
 }

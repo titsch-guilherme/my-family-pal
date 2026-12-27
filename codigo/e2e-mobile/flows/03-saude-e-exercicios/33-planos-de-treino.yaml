@@ -38,7 +38,9 @@ onFlowComplete:
 - tapOn: "Criar família"
 
 # Plano por estrutura numa conta sem treinos: o plano precisa de um treino, então o primeiro é criado antes de salvar.
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
@@ -129,10 +131,23 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".*Ciclo de 1 dias?.*"
     timeout: 30000
+# Com plano ativo, os treinos livres ficam na tela Planos de treino, e não na visão geral (RN-SAU-TREINO-010).
 - scrollUntilVisible:
-    element: "Treinos livres"
-    direction: DOWN
-- assertVisible: ".*Costas da jornada.*"
+    element: "Ações do plano de treino"
+    direction: UP
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: ".*Guardados da família e treinos livres.*"
+    timeout: 10000
+- tapOn: ".*Guardados da família e treinos livres.*"
+- extendedWaitUntil:
+    visible: "Treinos livres"
+    timeout: 30000
+- assertVisible: "Costas da jornada.*"
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Ações do plano de treino"
+    timeout: 30000
 
 # Arquivar: a tela fica sem plano, com os dois treinos livres.
 - scrollUntilVisible:

@@ -92,11 +92,13 @@ describe('DIV-166 the session says what was swapped and what was added today', (
     const { http, calls } = fakeHttp({ ...context, UpdateWorkoutSessionDraft: { status: 'completed', aggregateId: 's-1' } });
     const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
     const [own] = session.exercises;
-    const taker = { ...own!, exerciseId: 'one-arm-dumbbell-row', swappedFrom: { exerciseId: own!.exerciseId, exerciseName: own!.exerciseName } };
+    const taker = { ...own!, exerciseId: 'one-arm-dumbbell-row', swappedFrom: { exerciseId: own!.exerciseId, exerciseName: own!.exerciseName }, extraSet: true };
     const saved = { ...session, exercises: [{ ...own!, replaced: true }, taker] };
     await gateway.saveDraft(saved);
     const { exercises } = calls.at(-1)!.body as { exercises: ReadonlyArray<object> };
     expect(exercises).toMatchObject([{ replaced: true }, { replacesExerciseId: own!.exerciseId }]);
+    // The set it got only to have something to do (C10) is known after a reload, for the swap back (C11).
+    expect(JSON.parse(localStorage.getItem(`mfp.workouts.session.${session.sessionId}`)!).changed).toEqual([{}, { extraSet: true }]);
     localStorage.clear();
     const { http: other } = fakeHttp({
       ...context,

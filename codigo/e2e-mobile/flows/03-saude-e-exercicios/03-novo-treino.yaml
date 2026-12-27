@@ -42,7 +42,9 @@ onFlowComplete:
 - tapOn: "Criar família"
 
 # Treinos sem nenhum treino: Novo treino pede o nome e abre a biblioteca para escolher.
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000

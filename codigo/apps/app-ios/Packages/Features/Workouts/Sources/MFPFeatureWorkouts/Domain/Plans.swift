@@ -34,7 +34,10 @@ public struct WorkoutPlan: Sendable, Equatable, Identifiable {
     public var model: PlanModel
     /// Posição (0-based) da última sessão feita do ciclo; `nil` sem sessão.
     public var lastDonePosition: Int?
+    /// Who built it: a member id, or `teamAuthor`.
     public var createdBy: String?
+    /// What the service sends when the team built the plan (RN-BKO-API-004).
+    public static let teamAuthor = "Equipe My Family Pal"
     public init(id: String, memberId: String, name: String, model: PlanModel, lastDonePosition: Int? = nil, createdBy: String? = nil) {
         self.id = id; self.memberId = memberId; self.name = name; self.model = model; self.lastDonePosition = lastDonePosition
         self.createdBy = createdBy
