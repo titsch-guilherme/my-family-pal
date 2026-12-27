@@ -44,7 +44,7 @@ import Testing
         #expect(slots(ready, .ready) == PanelSlot.allCases)
     }
 
-    @Test("a falha de Saúde fica nos widgets que dependem dela")
+    @Test("[RF-INI-PAINEL-008] C08 a falha de Saúde fica nos widgets que dependem dela, sem sequência zerada")
     func healthFailed() {
         let failed = with { $0.health = .failed }
         #expect(slots(failed, .ready) == [.diary, .menuToday, .menuWeek])

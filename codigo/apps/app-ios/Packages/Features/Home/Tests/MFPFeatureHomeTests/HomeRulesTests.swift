@@ -45,7 +45,33 @@ import Testing
         #expect(next?.tomorrow == true)
     }
 
-    @Test("[RF-INI-RESUMO-003] C04 até as 4h vale o lanche da noite de ontem")
+    /// The slot of the next meal at `now`, with only these meals on the menu.
+    private func slot(_ now: LocalDateTime, _ meals: (Int, MealSlot)...) -> MealSlot? {
+        let all = meals.map { MenuMeal(date: tuesday.adding(days: $0.0), slot: $0.1, recipeId: "R", recipeName: "Receita") }
+        return nextMeal([WeekMenu(menuId: "MENU-2", weekStart: LocalDate(2026, 12, 7), draft: false, meals: all)], now: now)?.meal.slot
+    }
+
+    @Test("[RF-INI-RESUMO-003] C02 a janela troca às 14h01")
+    func windowChanges() {
+        #expect(slot(at(14), (0, .lunch), (0, .afternoonSnack), (0, .dinner)) == .lunch)
+        #expect(slot(at(14, 1), (0, .lunch), (0, .afternoonSnack), (0, .dinner)) == .afternoonSnack)
+    }
+
+    @Test("[RF-INI-RESUMO-003] C04 sem a refeição da janela vale a seguinte")
+    func missingSlot() { #expect(slot(at(15), (0, .lunch), (0, .dinner)) == .dinner) }
+
+    @Test("[RF-INI-RESUMO-003] C05 às 23h sem lanche da noite vem o café de amanhã")
+    func noLateSnack() { #expect(slot(at(23), (0, .dinner), (1, .breakfast)) == .breakfast) }
+
+    @Test("[RF-INI-RESUMO-003] C06 o lanche da noite vale até as 4h")
+    func lateSnackMeal() {
+        let tomorrow = tuesday.adding(days: 1)
+        #expect(slot(at(23), (0, .lateSnack), (1, .breakfast)) == .lateSnack)
+        #expect(slot(at(1, 0, tomorrow), (0, .lateSnack), (1, .breakfast)) == .lateSnack)
+        #expect(slot(at(4, 1, tomorrow), (0, .lateSnack), (1, .breakfast)) == .breakfast)
+    }
+
+    @Test("[RF-INI-RESUMO-003] C06 até as 4h vale o lanche da noite de ontem")
     func lateSnack() {
         #expect(currentWindow(at(3, 59)).slot == .lateSnack)
         #expect(currentWindow(at(3, 59)).date == tuesday.adding(days: -1))

@@ -208,7 +208,7 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
 
     // MARK: RF-INI-PAINEL Painel
 
-    @Test("[RF-INI-PAINEL-011] C01 a energia do dia abre o diário de quem está usando")
+    @Test("[RF-INI-PAINEL-011] C01 e C05 a energia do dia abre o diário de quem está usando")
     func energy() async throws {
         let (v, _) = await screen()
         try v.inspect().find(viewWithAccessibilityIdentifier: PanelTags.energy).find(ViewType.Button.self).tap()

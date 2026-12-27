@@ -34,7 +34,7 @@ import ViewInspector
         try view.inspect().find(viewWithAccessibilityIdentifier: id).find(ViewType.Button.self).tap()
     }
 
-    @Test("[RF-INI-PAINEL-001] C01 o painel em andamento")
+    @Test("[RF-INI-PAINEL-001] C01 [RF-INI-PAINEL-003] C01 [RF-INI-PAINEL-004] C01 [RF-INI-PAINEL-005] C01 [RF-INI-PAINEL-006] C01 [RF-INI-PAINEL-007] C03 [RF-INI-PAINEL-009] C02 o painel em andamento")
     func ongoing() throws {
         let v = panel("andamento")
         try says(v, PanelTags.energy, "Restam 860 kcal", "1.240 de 2.100 kcal")
@@ -49,6 +49,19 @@ import ViewInspector
         #expect(!has(v, PanelTags.celebration))
     }
 
+    @Test("[RF-INI-PAINEL-012] C01 e C03 o cardápio da semana, com o selo de rascunho")
+    func draftWeek() throws { try says(panel("andamento"), PanelTags.menuWeek, "Rascunho", "7 a 13 de dezembro", "7 de 28 refeições registradas") }
+
+    @Test("[RF-INI-PAINEL-001] C04 [RF-INI-PAINEL-005] C02 [RF-INI-PAINEL-012] C05 cada widget leva ao módulo dono")
+    func owners() throws {
+        let v = panel("andamento")
+        for id in [PanelTags.menuToday, PanelTags.workoutToday, PanelTags.fullDay, PanelTags.menuWeek, PanelTags.workoutWeek, PanelTags.goals] { try tap(v, id) }
+        #expect(seen.routes == [.menuToday, .workouts, .diary, .menu, .workouts, .goals])
+    }
+
+    @Test("[RF-INI-PAINEL-005] C03 a semana sem treinos")
+    func emptyWeek() throws { try says(panel("vazio"), PanelTags.workoutWeek, "Nenhum treino nesta semana") }
+
     @Test("[RF-INI-PAINEL-011] C02 acima da meta, sem o jantar faltando")
     func overTarget() throws {
         let v = panel("acimaDaMeta")
@@ -56,7 +69,7 @@ import ViewInspector
         try says(v, PanelTags.fullDay, "4 de 5", "Falta o treino")
     }
 
-    @Test("[RF-INI-PAINEL-007] C01 e C04 o dia feito comemora")
+    @Test("[RF-INI-PAINEL-007] C01 e C04 [RF-INI-PAINEL-009] C03 o dia feito comemora")
     func done() throws {
         let v = panel("feito")
         try says(v, PanelTags.fullDay, "Completo")
@@ -81,6 +94,14 @@ import ViewInspector
         try tap(v, PanelTags.diary)
         try tap(v, PanelTags.goals)
         #expect(seen.routes == [.diary, .goalCreate])
+    }
+
+    @Test("[RF-INI-PAINEL-002] C01 e C04 um anel por membro, lido com o estado dele")
+    func ringLabels() throws {
+        let rings = try panel("andamento").inspect().find(viewWithAccessibilityIdentifier: PanelTags.diary).findAll(ViewType.Button.self)
+        let labels = try rings.map { try $0.accessibilityLabel().string() }
+        #expect(labels.count == 3)
+        for (label, text) in zip(labels, ["Guilherme, 1.240 de 2.100 calorias", "Marina, 1.800 de 1.800 calorias", "Lia, 2 de 4 refeições"]) { #expect(label.contains(text)) }
     }
 
     @Test("[RF-INI-PAINEL-002] C03 cada anel abre o diário daquele membro")
@@ -122,7 +143,7 @@ import ViewInspector
         #expect(seen.routes == [.goalCreate])
     }
 
-    @Test("[RF-INI-RESUMO-007] C01 Saúde com erro não derruba a Alimentação")
+    @Test("[RF-INI-RESUMO-007] C01 [RF-INI-PAINEL-007] C05 [RF-INI-PAINEL-008] C08 Saúde com erro não derruba a Alimentação, e a sequência não aparece zerada")
     func healthError() throws {
         let v = panel("erroSaude")
         try says(v, PanelTags.workoutToday, "Não foi possível carregar os treinos")
@@ -130,6 +151,7 @@ import ViewInspector
         try says(v, PanelTags.diary, "Marina")
         try says(v, PanelTags.menuWeek, "7 de 28 refeições registradas")
         #expect(!has(v, PanelTags.workoutWeek))
+        #expect(try v.inspect().findAll(ViewType.Text.self).allSatisfy { try $0.string() != "0 dias" })
         try tap(v, PanelTags.workoutToday)
         #expect(seen.retried == 1)
     }
