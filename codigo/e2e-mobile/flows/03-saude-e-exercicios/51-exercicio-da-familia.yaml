@@ -146,40 +146,45 @@ onFlowComplete:
     timeout: 30000
 
 # Excluir em uso: a confirmação diz de quantos treinos ele sai (EXERCICIO-004 C02).
+# No iPhone, editar e excluir o exercício da família ficam na jornada 09.
 - runFlow:
     when:
-      notVisible: "Biblioteca de exercícios"
+      platform: Android
     commands:
+      - runFlow:
+          when:
+            notVisible: "Biblioteca de exercícios"
+          commands:
+            - tapOn: "Voltar"
+      - tapOn: "Biblioteca de exercícios"
+      - extendedWaitUntil:
+          visible: "Buscar por nome"
+          timeout: 20000
+      - tapOn: "Buscar por nome"
+      - inputText: "subida com rem"
+      - waitForAnimationToEnd
+      - runFlow: ../../subflows/fechar-teclado.yaml
+      - extendedWaitUntil:
+          visible: "Subida com remada renegada.*"
+          timeout: 20000
+      - tapOn: "Subida com remada renegada.*"
+      - extendedWaitUntil:
+          visible: "Exercício da família"
+          timeout: 20000
+      - tapOn: "Excluir"
+      - extendedWaitUntil:
+          visible: "Ele sai de 2 treinos\\. As sessões já registradas ficam\\."
+          timeout: 20000
+      - takeScreenshot: ${PLAT}-e2e-03-51-excluir-em-uso
+      - tapOn: "Excluir"
+      - extendedWaitUntil:
+          visible: "Exercícios"
+          timeout: 20000
+      - extendedWaitUntil:
+          visible: "Nenhum exercício com esse nome"
+          timeout: 20000
       - tapOn: "Voltar"
-- tapOn: "Biblioteca de exercícios"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 20000
-- tapOn: "Buscar por nome"
-- inputText: "subida com rem"
-- waitForAnimationToEnd
-- runFlow: ../../subflows/fechar-teclado.yaml
-- extendedWaitUntil:
-    visible: "Subida com remada renegada.*"
-    timeout: 20000
-- tapOn: "Subida com remada renegada.*"
-- extendedWaitUntil:
-    visible: "Exercício da família"
-    timeout: 20000
-- tapOn: "Excluir"
-- extendedWaitUntil:
-    visible: "Ele sai de 2 treinos\\. As sessões já registradas ficam\\."
-    timeout: 20000
-- takeScreenshot: ${PLAT}-e2e-03-51-excluir-em-uso
-- tapOn: "Excluir"
-- extendedWaitUntil:
-    visible: "Exercícios"
-    timeout: 20000
-- extendedWaitUntil:
-    visible: "Nenhum exercício com esse nome"
-    timeout: 20000
-- tapOn: "Voltar"
-- extendedWaitUntil:
-    visible: "1 exercício.· .*"
-    timeout: 30000
-- takeScreenshot: ${PLAT}-e2e-03-51-treino-sem-o-exercicio
+      - extendedWaitUntil:
+          visible: "1 exercício.· .*"
+          timeout: 30000
+      - takeScreenshot: ${PLAT}-e2e-03-51-treino-sem-o-exercicio

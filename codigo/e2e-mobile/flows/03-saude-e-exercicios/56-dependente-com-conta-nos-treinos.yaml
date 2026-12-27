@@ -7,7 +7,7 @@ tags:
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 56 — Dependente com conta nos treinos (módulo 03, Android). Caixa preta contra dev (ADR-0066): duas contas num
+# Jornada 56 — Dependente com conta nos treinos (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): duas contas num
 # aparelho, uma por vez. A Ana cadastra os dependentes Theo e Lia e monta um treino para o Theo; a Lia vincula a conta,
 # encontra só os próprios treinos, cria um, registra a sessão dele e o copia para si. Nada é simulado.
 #

@@ -7,7 +7,7 @@ tags:
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 42 — Reordenar os exercícios do treino (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 42 — Reordenar os exercícios do treino (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia monta um treino com três exercícios, muda a ordem pelo menu e move um superset inteiro. Nada é simulado.
 #
 # Cobre (requisito · caso):

@@ -101,6 +101,9 @@ name: entrar no web-app pelo Safari com a conta de teste
       - evalScript: ${console.log('CONTORNO DO TECLADO, o OK não fechou o teclado no Safari, novo toque (1 vez)')}
       - tapOn: "OK"
 - assertNotVisible: "OK"
+# O botão pode parar embaixo da barra de endereço do Safari, que fica sobre a página: o toque abriria o endereço.
+- swipe: { start: "50%, 55%", end: "50%, 35%", duration: 400 }
+- waitForAnimationToEnd
 - tapOn:
     text: "Entrar com e-mail"
     enabled: true

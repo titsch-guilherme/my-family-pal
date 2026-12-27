@@ -7,7 +7,7 @@ tags:
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 68 — Criar um exercício da família (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta vazia
+# Jornada 68 — Criar um exercício da família (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta vazia
 # procura um exercício que não existe, cria um por tempo a partir da busca, sem grupo muscular, e faz a primeira série
 # dele com a contagem para baixo. Nada é simulado.
 #
