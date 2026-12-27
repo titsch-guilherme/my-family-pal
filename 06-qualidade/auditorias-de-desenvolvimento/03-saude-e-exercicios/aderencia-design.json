@@ -29339,7 +29339,7 @@
       "prototipo_img": "proto-TreinosPlano-acoesPlano-compact-light-web.png",
       "diff_img": "diff-web-treinos-plano-acoes-plano-compact.png",
       "ssim": 0.9994,
-      "layout": 1,
+      "layout": 0.9998,
       "cor": 0.9996,
       "conteudo": 0.5248,
       "aderencia": 0.9996,
@@ -29347,8 +29347,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "df2055b3cb",
-      "comparado_em": "2026-12-27T01:28:29"
+      "sha": "9c030f2f36",
+      "comparado_em": "2026-12-27T02:04:02"
     },
     {
       "arquivo": "web-treinos-plano-acoes-treino-compact-escuro.png",
@@ -29554,8 +29554,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:47:01"
+      "sha": "9c030f2f36",
+      "comparado_em": "2026-12-27T02:04:03"
     },
     {
       "arquivo": "web-treinos-plano-copiar-compact-escuro.png",
@@ -29600,8 +29600,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:47:03"
+      "sha": "9c030f2f36",
+      "comparado_em": "2026-12-27T02:04:05"
     },
     {
       "arquivo": "web-treinos-plano-copiar-de-compact-escuro.png",
@@ -29646,8 +29646,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:47:04"
+      "sha": "9c030f2f36",
+      "comparado_em": "2026-12-27T02:04:06"
     },
     {
       "arquivo": "web-treinos-plano-criar-plano-compact-escuro.png",
@@ -29784,8 +29784,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:47:07"
+      "sha": "9c030f2f36",
+      "comparado_em": "2026-12-27T02:04:07"
     },
     {
       "arquivo": "web-treinos-plano-editar-treino-compact-escuro.png",
@@ -30313,8 +30313,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:47:29"
+      "sha": "9c030f2f36",
+      "comparado_em": "2026-12-27T02:04:09"
     },
     {
       "arquivo": "web-treinos-plano-sessao-aberta-compact-escuro.png",
@@ -30382,8 +30382,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "df2055b3cb",
-      "comparado_em": "2026-12-27T01:28:44"
+      "sha": "9c030f2f36",
+      "comparado_em": "2026-12-27T02:04:10"
     },
     {
       "arquivo": "web-treinos-plano-trocar-compact-escuro.png",
