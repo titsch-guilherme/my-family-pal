@@ -7449,6 +7449,12 @@
         "em": "2026-12-26T08:38:19",
         "confirmado_por": "Guilherme, mensagem no projeto, 2026-12-26 13:26 UTC (R40 aprovado)"
       }
+    },
+    {
+      "rodada": "2026-12-27-r41",
+      "gerada_em": "2026-12-27T12:31:44",
+      "itens": 219,
+      "registrada_em": null
     }
   ],
   "auditorias": [

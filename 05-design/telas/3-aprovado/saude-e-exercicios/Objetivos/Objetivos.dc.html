@@ -80,9 +80,11 @@
         <nav class="mfp-segmented sx-section" aria-label="Seções de saúde">
           <sc-for list="{{sections}}" as="s"><a class="mfp-segmented__item" href="{{s.href}}" aria-pressed="{{s.pressed}}" style="flex:1;text-align:center;text-decoration:none">{{s.label}}</a></sc-for>
         </nav>
+        <sc-if value="{{showMembers}}">
         <div class="sx-members" role="group" aria-label="De quem são os dados">
           <sc-for list="{{members}}" as="m"><a class="mfp-chip" href="{{m.href}}" aria-pressed="{{m.pressed}}"><span class="{{m.avatar}}" aria-hidden="true" style="width:22px;height:22px;font-size:11px">{{m.initial}}</span>{{m.label}}</a></sc-for>
         </div>
+        </sc-if>
         <sc-if value="{{isGuardian}}">
           <div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Objetivos do Theo. Você é responsável por ele e pode criar, alterar e registrar o progresso.</p></div></div>
         </sc-if>
@@ -382,7 +384,7 @@ class Component extends DCLogic {
     const railSecs = sections.map((s) => ({ label: s.label, href: s.href, current: s.pressed === 'true' ? 'page' : 'false' }));
     const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     return {
-      ...common, railTabs, members, sections, statuses,
+      ...common, railTabs, members, showMembers: members.length > 1, sections, statuses,
       tbc: 'SAU-P-06 (tipos), SAU-P-10 (concluir), SAU-P-11 (dependentes), SAU-P-12 (excluir); TRE-04 (decisão de 2026-12-15)',
       overline: other ? 'Saúde · Guilherme' : (who === 'theo' && !ownDependent ? 'Saúde · Theo' : 'Saúde'), title: titles[state] || 'Objetivos',
       backHref: create || state === 'editar' ? self('lista') : '', moreHref: '',

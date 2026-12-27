@@ -3,7 +3,7 @@ id: MOD-SAU
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-09-001-treinos-expandidos.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-24
+atualizado: 2026-12-27
 aprovado_em: 2026-12-10   # revisão r03 do módulo 03
 ---
 
@@ -104,7 +104,7 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 
 ## Perguntas em aberto
 
-Todas estão decididas; `SAU-P-37`, na revisão r38 (2026-12-26), `SAU-P-32` a `SAU-P-36`, na revisão r35 (2026-12-24), `SAU-P-30` e `SAU-P-31`, na revisão r34 (2026-12-23), e `SAU-P-26` a `SAU-P-29`, na revisão r23 (2026-12-16). As anteriores: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
+As de `SAU-P-38` a `SAU-P-42` esperam a rodada r41. As outras estão decididas: `SAU-P-37`, na revisão r38 (2026-12-26), `SAU-P-32` a `SAU-P-36`, na revisão r35 (2026-12-24), `SAU-P-30` e `SAU-P-31`, na revisão r34 (2026-12-23), e `SAU-P-26` a `SAU-P-29`, na revisão r23 (2026-12-16). As anteriores: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
 
 | # | Pergunta | Decisão | Afeta |
 |---|---|---|---|
@@ -145,3 +145,8 @@ Todas estão decididas; `SAU-P-37`, na revisão r38 (2026-12-26), `SAU-P-32` a `
 | SAU-P-35 | A série por tempo também registra **distância** (corrida, bicicleta) e **carga** (caminhada do fazendeiro, cadeirinha na parede com anilha)? Hoje nenhum app pede esses dois valores | **Decidido em 2026-12-24 (revisão r35; DEC-1323):** fica para uma entrega seguinte, com requisito próprio, porque muda a tabela de séries, o histórico e os recordes | `RN-SAU-EXERCICIO-002`; futuro |
 | SAU-P-36 | Nos 96 exercícios de contagem regressiva feitos um lado de cada vez (prancha lateral, alongamentos), o app conta os dois lados? | **Decidido em 2026-12-24 (revisão r35; DEC-1324):** sim: conta um lado, dá 5 s para trocar, conta o outro e registra uma série. Descartado: uma contagem por série | `RN-SAU-EXECUCAO-017`; C04 |
 | SAU-P-37 | No meio do treino, a pessoa fez séries de um exercício e troca, só hoje, por outro. O que acontece com as séries feitas? | **Decidido em 2026-12-26 (revisão r38; DEC-2070):** o exercício antigo fica na sessão com as séries feitas, e o novo entra logo depois com as que faltam. Vale para toda troca, para o histórico e os recordes ficarem no exercício certo. Descartados: só entre repetições e tempo; e passar as séries ao novo, ou apagá-las quando a medida muda | `RN-SAU-EXECUCAO-006`; `RF-SAU-EXECUCAO-005` C09 |
+| SAU-P-38 | Quem já tem um objetivo ativo de uma medida cria outro da mesma medida. O valor inicial do novo conta para o que já existia? Hoje fica só no novo, e os dois podem mostrar valores atuais diferentes (PQ-2290) | **Sugestão:** valor igual ao último registro fica só no objetivo novo; valor diferente conta para todos. Alternativas: manter como está, com a exceção escrita; contar sempre para todos, com ponto repetido no histórico | `RN-SAU-PROGRESSO-008`, `RN-SAU-OBJETIVO-003`; `RF-SAU-OBJETIVO-002` C06 |
+| SAU-P-39 | Se alguém edita o treino durante a sessão, o resumo ainda oferece "Atualizar o treino"? Hoje oferece, e aceitar pode trazer de volta um exercício que a outra pessoa tirou (PQ-1533) | **Sugestão:** não oferecer quando houve edição depois do início da sessão, ao concluir e no resumo do treino já salvo. Alternativa: manter como está, em que só a edição feita depois do fim retira a oferta | `RN-SAU-EXECUCAO-006`, `-018`; `RF-SAU-EXECUCAO-008` C07, `RF-SAU-EXECUCAO-017` C06 |
+| SAU-P-40 | Quem é o autor de um treino ou plano copiado: quem copiou ou quem montou o original? (PQ-2291) | **Sugestão:** quem fez a cópia, como o serviço já grava; a origem continua registrada. Alternativa: quem montou o original, com mudança no serviço e no que os três apps mostram | `RN-SAU-TREINO-016` |
+| SAU-P-41 | Na conta de um dependente, Objetivos e Progresso mostram a escolha "De quem são os dados" só com ele. A fileira continua? (DIV-2185) | **Sugestão:** esconder quando só há uma pessoa, como em Treinos e no Diário. Alternativa: manter o desenho | `RN-SAU-OBJETIVO-008`; `RF-SAU-OBJETIVO-007` C03, `RF-SAU-PROGRESSO-006` C02; telas Objetivos e Progresso |
+| SAU-P-42 | O que o app diz ao editar um objetivo e ao excluir um registro? No iPhone aparece "Salvar" e "Registro salvo." (DIV-2187) | **Sugestão:** "Objetivo atualizado." e "Registro excluído.", nos três apps. Alternativa: não avisar | `RF-SAU-OBJETIVO-004` C01, `RF-SAU-PROGRESSO-004` C01 |
