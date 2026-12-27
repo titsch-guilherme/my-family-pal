@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.key
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.offset
@@ -155,6 +156,8 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
     // Another member's workouts (a dependent or another adult): "Saúde · Theo".
     val other = o?.member?.takeIf { it.id != o.viewer.memberId }
     val weekly = o?.plan?.model == PlanModel.Weekly
+    // On a phone the day covers the overview, so back returns to it before leaving Treinos (RF-APP-NAV-009 C04, DIV-2177).
+    BackHandler(enabled = ui?.dayTab == true && !wide) { viewModel.showDay(false) }
     HealthFrame(
         title = stringResource(R.string.nav_workouts_section),
         overline = if (other != null) stringResource(R.string.health_overline_member, other.name) else stringResource(R.string.workouts_title),
