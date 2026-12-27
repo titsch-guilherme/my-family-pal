@@ -76,7 +76,6 @@ import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.adapters.inbound.clock
 import com.myfamilypal.feature.workouts.adapters.inbound.joinedList
 import com.myfamilypal.feature.workouts.adapters.inbound.kg
-import com.myfamilypal.feature.workouts.adapters.inbound.loadLabel
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Strength
@@ -378,7 +377,7 @@ private fun EditSet(e: SessionExercise, x: SummaryEdit, vm: WorkoutSummaryViewMo
     val time = e.isTime(e.sets[x.set])
     val filled = (WorkoutSessionViewModel.countOf(e, x.reps, time) ?: 0) > 0 && WorkoutSessionViewModel.accepted(e, x.load, x.reps, time) && (!e.weighted || WorkoutSessionViewModel.parse(x.load) != null || e.sets[x.set].loadKg == null)
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-        if (e.weighted) MfpField(stringResource(R.string.summary_set_weight, n, loadLabel()), x.load, { vm.editFields(it, x.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, onSubmit = vm::saveEdit)
+        if (e.weighted) MfpField(stringResource(R.string.summary_set_weight, n), x.load, { vm.editFields(it, x.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, onSubmit = vm::saveEdit)
         MfpField(if (time) stringResource(R.string.session_time_of_set, n) else stringResource(R.string.health_col_reps), x.reps, { vm.editFields(x.load, it) }, Modifier.weight(1f), kind = if (time) MfpFieldKind.Text else MfpFieldKind.Integer, onSubmit = vm::saveEdit)
         MfpButton(stringResource(R.string.summary_edit_done), vm::saveEdit, enabled = filled)
     }

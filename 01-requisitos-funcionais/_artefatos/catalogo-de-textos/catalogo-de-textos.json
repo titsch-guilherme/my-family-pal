@@ -24933,11 +24933,10 @@
       ]
     },
     "summary.setWeight": {
-      "en-US": "Set {n} · {unit}",
-      "pt-BR": "Série {n} · {unit}",
+      "en-US": "Set {n} · kg",
+      "pt-BR": "Série {n} · kg",
       "parametros": [
-        "n:number",
-        "unit:string"
+        "n:number"
       ],
       "destinos": [
         "android:workouts",
