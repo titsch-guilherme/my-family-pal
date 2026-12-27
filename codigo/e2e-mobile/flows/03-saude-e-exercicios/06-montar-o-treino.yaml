@@ -77,17 +77,26 @@ onFlowComplete:
 - eraseText: 40
 - inputText: "remada curvada"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Escolher Remada curvada com barra"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Remada curvada com barra"
 - tapOn: "remada curvada"
 - eraseText: 20
 - inputText: "rosca direta"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Escolher Rosca direta"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "rosca direta"
 - eraseText: 20
 - inputText: "triceps corda"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Escolher Tríceps corda"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Tríceps corda"
 - tapOn: "Adicionar 4"
 - extendedWaitUntil:
     visible: ".*4 exercícios.*"
