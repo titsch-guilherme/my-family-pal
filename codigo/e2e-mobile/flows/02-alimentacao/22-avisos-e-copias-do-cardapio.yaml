@@ -3,10 +3,11 @@ name: "[RF-ALI-CARDAPIO-005][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-010] 22 avisos
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 22 — Avisos empilhados do cardápio e refeição repetida em outro dia (módulo 02, Android). Caixa preta contra dev
+# Jornada 22 — Avisos empilhados do cardápio e refeição repetida em outro dia (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): duas contas de teste vazias num aparelho só. Nada é simulado. Porte das jornadas web 13 e 22. Precisa do
 # app com os avisos que se fecham e com a refeição de destino em "Repetir em outros dias" (PR do Cardápio, frente 3).
 #
@@ -123,7 +124,12 @@ onFlowComplete:
     timeout: 10000
 - assertNotVisible: "Meta de proteína de Marina Teste não atendida"
 
-# Marina fecha o aviso da proteína: some para ela, também ao abrir a tela de novo (CARDAPIO-009 C05).
+# Marina fecha o aviso da proteína: some para ela, também ao abrir a tela de novo (CARDAPIO-009 C05). Recolhida a lista, no
+# iPhone o botão pode ficar atrás do cabeçalho: volta ao meio da tela antes do toque.
+- scrollUntilVisible:
+    element: "Mais \\d+ avisos"
+    direction: UP
+    centerElement: true
 - tapOn: "Mais \\d+ avisos"
 - scrollUntilVisible:
     element: "Meta de proteína de Marina Teste não atendida"

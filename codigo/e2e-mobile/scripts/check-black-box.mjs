@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { allJourneys, checkJourneys } from './checar-roteiro.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /**
@@ -132,4 +133,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(1);
   }
   console.log(`ok: ${files} file(s), black box`);
+  // The mistakes that fail a journey on the device only warn (DEC-2384); rodar.sh and the CI print them from here.
+  for (const warning of checkJourneys(allJourneys())) console.log(`AVISO ${warning}`);
 }

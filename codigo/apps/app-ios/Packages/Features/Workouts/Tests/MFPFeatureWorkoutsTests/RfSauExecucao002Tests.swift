@@ -86,7 +86,7 @@ import Testing
 }
 
 /// Os campos da série atual na tela (mockado: o modelo da ExecucaoTreino com o gateway em memória).
-@Suite struct RfSauExecucao002FieldTests {
+@MainActor @Suite struct RfSauExecucao002FieldTests {
     /// A tela da sessão no Pullover com halter (14 kg × 12 sugeridos).
     @MainActor func screen() async throws -> (World, SessionModel, Int) {
         let w = await World()

@@ -59,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Responsável registra para o dependente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-011.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Responsável registra para o dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario011AddTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Responsável registra para o dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario011AddTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Responsável registra para o dependente | ios | unidade (quem registrou) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/WhoLeftTheFamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C01 Responsável registra para o dependente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-011.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Adulto vê o diário de outro adulto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-011.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Adulto vê o diário de outro adulto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario011Test.kt` | Local (JVM, Gradle) | E2 | passou |
@@ -72,13 +73,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Outro adulto da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario011Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Outro adulto da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario011Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C04 Outro adulto da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-011.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Responsável registra para o dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Dependente com conta vê só o próprio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C04 Outro adulto da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C01 Responsável registra para o dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Responsável registra para o dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MembersNotReadTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Responsável registra para o dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario011Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C04 Outro adulto da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/WhoLeftTheFamilyTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Responsável registra para o dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Dependente com conta vê só o próprio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Outro adulto da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -88,8 +85,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2026-12-26 | `7c3d82465` | Local (swift test, macOS) | passou | branch `local/alimentos-729`, PR a abrir; a lista de membros que não carrega (DIV-2123): Foods 239 |
-| E4 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
+| E3 | 2026-12-26 | `2a8a8feae` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; o diário diz quem registrou (DIV-1996); Foods 206 testes |
+| E4 | 2026-12-26 | `7c3d82465` | Local (swift test, macOS) | passou | branch `local/alimentos-729`, PR a abrir; a lista de membros que não carrega (DIV-2123): Foods 239 |
 
 ## 3. RNF verificados junto
 

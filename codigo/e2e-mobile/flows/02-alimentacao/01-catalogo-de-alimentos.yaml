@@ -26,7 +26,7 @@ onFlowComplete:
 #   RF-ALI-ALIMENTO-013 · C02 e C03
 #   RF-ALI-ALIMENTO-014 · C01
 #   RF-ALI-ALIMENTO-015 · C01 e C02
-#   RF-ALI-ALIMENTO-016 · C01
+#   RF-ALI-ALIMENTO-016 · C01 e C03
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -526,3 +526,70 @@ onFlowComplete:
     visible: "Da família \\(4\\)"
     timeout: 20000
 - assertNotVisible: "Filé de frango"
+
+# Porção personalizada sem nome: o alimento é salvo com a quantidade informada (ALIMENTO-016 C03).
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Granola da casa"
+- tapOn: "Por porção do rótulo"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Porção do rótulo, g"
+      VALOR: "40"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "180"
+      NOVO: "sim"
+# No iPhone o campo seguinte pode ficar atrás do teclado, e o toque não o alcança.
+- scrollUntilVisible:
+    element: "Carboidrato, g"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "20"
+      NOVO: "sim"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "3"
+      NOVO: "sim"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "5"
+      NOVO: "sim"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “porção = 40 g”."
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
+- extendedWaitUntil:
+    visible: "Da família \\(5\\)"
+    timeout: 20000
+- tapOn: "Buscar alimento"
+- inputText: "granola"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Granola da casa"
+- extendedWaitUntil:
+    visible: "Informação nutricional \\(por 100 g\\)"
+    timeout: 15000
+- assertVisible: ".*40 g.*"

@@ -24,6 +24,16 @@ public enum SignInOutcome: Equatable, Sendable {
     case success, cancelled, failed
     /// Conta não convidada no ambiente dev (allowlist do Cognito).
     case restricted
+    /// Blocked account (RF-IDF-AUTH-012): no session is created.
+    case blocked
+}
+
+/// Cognito refused the sign-in or the refresh because the account is blocked (RN-IDF-AUTH-013): the trigger that issues
+/// the tokens fails with a fixed message, which Cognito passes on inside its own error text.
+public struct AccountBlockedError: Error {
+    private static let refusal = "The account is blocked."
+    public init() {}
+    static func isRefusal(_ text: String) -> Bool { text.localizedCaseInsensitiveContains(refusal) }
 }
 
 /// Porta de sessão consumida pelo networking e pelas telas. O adaptador real é `CognitoSessionProvider`
@@ -37,11 +47,17 @@ public protocol SessionProvider: Sendable {
     /// destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002). Defaults to `signIn()`.
     func reauthenticate() async -> SignInOutcome
     func signOut() async
+    /// The session ended because the account is blocked; `signOut()` and a new sign-in end that state.
+    func isBlocked() async -> Bool
+    /// A service refused a request because the account is blocked: ends the session. Without a session, does nothing.
+    func block() async
 }
 
 extension SessionProvider {
     public func currentSession() async -> Session? { await accessToken() == nil ? nil : Session(userId: "unknown") }
     public func signIn() async -> SignInOutcome { .failed }
     public func reauthenticate() async -> SignInOutcome { await signIn() }
+    public func isBlocked() async -> Bool { false }
+    public func block() async {}
 }
 

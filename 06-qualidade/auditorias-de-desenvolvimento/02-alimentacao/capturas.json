@@ -31980,6 +31980,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-cardapio-hoje-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-hoje-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-hoje-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-hoje-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-hoje-flexivel-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-hoje-flexivel-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-hoje-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-hoje-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "hojeFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-hoje-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-cardapio-hoje-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -32344,6 +32512,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-cardapio-refeicao-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-flexivel-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-flexivel-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "refeicaoFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+      "roteiro": "cardapio-refeicao-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-cardapio-refeicao-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -32437,6 +32773,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "b90781e0e4",
       "capturado_em": "2026-12-27T02:17:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-atendida-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaAtendida",
+      "rfs": [
+        "RF-ALI-CARDAPIO-003"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+      "roteiro": "cardapio-semana-atendida",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -32561,6 +33065,182 @@
       "dados": "app com adaptadores simulados",
       "sha": "a2d08d7091",
       "capturado_em": "2026-12-27T13:33:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-cardapio-semana-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Cardapio",
+      "estado": "semanaFlexivel",
+      "rfs": [
+        "RF-ALI-CARDAPIO-014"
+      ],
+      "criterios": [
+        "C01",
+        "C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+      "roteiro": "cardapio-semana-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "4941ce0ff",
+      "capturado_em": "2026-12-26T13:57:05",
       "origem": "swift-snapshot-testing"
     },
     {
