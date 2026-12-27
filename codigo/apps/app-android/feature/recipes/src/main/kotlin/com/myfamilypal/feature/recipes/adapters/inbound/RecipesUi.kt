@@ -50,6 +50,7 @@ import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
 import com.myfamilypal.core.designsystem.components.MfpNutritionLevel
 import com.myfamilypal.core.designsystem.components.MfpNutritionRow
+import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSkeleton
 import com.myfamilypal.core.designsystem.components.MfpSkeletonCard
@@ -64,6 +65,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.recipes.R
 import com.myfamilypal.feature.recipes.domain.Macros
@@ -75,8 +77,11 @@ import kotlinx.coroutines.flow.Flow
 
 /** Line icons of the Receitas prototype (24x24, stroke 2). */
 internal object RecipeIcons {
+    /** Shopping cart, as the menu draws it (prototype Cardapio). */
+    val Cart: ImageVector by lazy { mfpStrokeIcon("RecipeCart", "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01") }
     val More: ImageVector by lazy { mfpStrokeIcon("RecipeMore", "M5 12h.01M12 12h.01M19 12h.01", 2.5f) }
     val Search: ImageVector by lazy { mfpStrokeIcon("RecipeSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
+    val Barcode: ImageVector by lazy { mfpStrokeIcon("RecipeBarcode", "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8") }
     val Edit: ImageVector by lazy { mfpStrokeIcon("RecipeEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
     val Leaf: ImageVector by lazy { mfpStrokeIcon("RecipeLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("RecipeTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
@@ -287,6 +292,13 @@ internal fun SheetAction(icon: ImageVector, title: String, danger: Boolean = fal
     CompositionLocalProvider(LocalContentColor provides tint) {
         MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp)) }, onClick = onClick)
     }
+}
+
+/** The shopping list opens from every section of Alimentação; "Voltar" comes back to the section it was opened from (RF-ALI-COMPRAS-008). */
+@Composable
+internal fun ShoppingListButton() {
+    val navigator = LocalMfpNavigator.current
+    MfpIconButton(RecipeIcons.Cart, stringResource(R.string.shopping_title), { navigator.navigate(MfpRoute.ShoppingList) })
 }
 
 /** Destination section selector (RN-APP-NAV-008), provided by the shell. */

@@ -58,6 +58,13 @@
         </dl>
       </section>
 
+      <sc-if value="{{hasReauthRefused}}">
+        <!-- Volta do Google com outra conta, ou recusada (RF-IDF-AUTH-010 C08, FL-IDF-AUTH-05 E1) -->
+        <div class="mfp-banner mfp-banner--danger" role="alert">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.</p></div>
+        </div>
+      </sc-if>
       <sc-if value="{{hasPasswordChanged}}">
         <!-- De volta de "Trocar senha" (RF-IDF-SENHA-007 C03, FL-IDF-SENHA-04) -->
         <div class="mfp-banner mfp-banner--success" role="status">
@@ -129,9 +136,23 @@
               <p class="mfp-field__help" id="nome-h">Aparece para toda a família. Até 60 caracteres.</p>
             </div>
           </sc-if>
+          <sc-if value="{{dialogTooMany}}">
+            <div class="mfp-banner mfp-banner--warning" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Muitas tentativas. Espere alguns minutos e tente de novo.</p></div></div>
+          </sc-if>
+          <sc-if value="{{dialogHasPassword}}">
+            <!-- Reautenticação de "Excluir conta" com a senha atual (RF-IDF-AUTH-010 C05, RN-IDF-SENHA-014) -->
+            <div class="{{passwordCls}}">
+              <label class="mfp-field__label" for="atual">Senha atual</label>
+              <div class="mfp-field__control"><input class="mfp-field__input" id="atual" type="password" value="{{passwordValue}}" onChange="{{onPassword}}" autocomplete="current-password" aria-invalid="{{passwordInvalid}}" aria-describedby="atual-h"><button type="button" class="mfp-icon-button mfp-field__trailing" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+              <sc-if value="{{passwordWrong}}"><p class="mfp-field__error" id="atual-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Senha atual incorreta.</p></sc-if>
+            </div>
+            <a class="mfp-link" href="{{forgotHref}}" style="align-self:flex-start">Esqueci minha senha</a>
+            <sc-if value="{{dialogHasGoogle}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--block" onClick="{{useGoogle}}">Confirmar com o Google</button></sc-if>
+          </sc-if>
           <div class="mfp-dialog__actions">
             <button type="button" class="mfp-button mfp-button--text" onClick="{{closeDialog}}">{{dialogCancel}}</button>
-            <button type="button" class="{{dialogConfirmCls}}" disabled="{{dialogConfirmDisabled}}" onClick="{{confirm}}">{{dialogConfirm}}</button>
+            <sc-if value="{{dialogBusy}}"><button type="button" class="{{dialogConfirmCls}}" aria-busy="true"><span class="mfp-spinner" aria-hidden="true"></span>Excluindo…</button></sc-if>
+            <sc-if value="{{dialogIdle}}"><button type="button" class="{{dialogConfirmCls}}" disabled="{{dialogConfirmDisabled}}" onClick="{{confirm}}">{{dialogConfirm}}</button></sc-if>
           </div>
         </section>
       </div>
@@ -205,6 +226,13 @@ class Component extends DCLogic {
       ['confirmarExcluirConta', 'Confirmar: excluir conta (reforçada)'],
       ['confirmarExcluirContaUnico', 'Confirmar: excluir conta sendo o único administrador ou adulto (a família deixa de existir)'],
       ['confirmarExcluirContaUltimoAdmin', 'Confirmar: excluir conta sendo o único administrador, com outro adulto na família (a família deixa de existir)'],
+      ['reautenticarSenha', 'Excluir conta: confirmar com a senha atual (RF-IDF-AUTH-010 C05)'],
+      ['reautenticarSenhaErrada', 'Excluir conta: senha atual errada (RF-IDF-AUTH-010 C06)'],
+      ['reautenticarSenhaLimite', 'Excluir conta: muitas tentativas (RF-IDF-AUTH-010 C06)'],
+      ['reautenticarSenhaExcluindo', 'Excluir conta: excluindo depois da senha certa'],
+      ['reautenticarSenhaOuGoogle', 'Excluir conta: conta com senha e Google, escolhe um dos dois (RF-IDF-AUTH-010 C07)'],
+      ['reautenticarGoogle', 'Excluir conta: conta só com Google, entrar de novo'],
+      ['reautenticacaoRecusada', 'Excluir conta: voltou do Google com outra conta (RF-IDF-AUTH-010 C08)'],
       ['editarNome', 'Editar o próprio nome'],
     ];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
@@ -226,7 +254,7 @@ class Component extends DCLogic {
       semFamilia: { who: gui, own: true, noFamily: true, actions: () => [B('mfp-button--outline', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../CriarFamilia/CriarFamilia.dc.html', tbc: ''},
       proprioComSenha: { who: gui, own: true, role: 'Administrador', password: true, actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--outline', 'Remover meu papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], tbc: ''}
     };
-    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin', idioma: 'proprioAdmin', unidades: 'proprioAdmin', unidadesGranular: 'proprioAdmin', senhaTrocada: 'proprioComSenha' };
+    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin', idioma: 'proprioAdmin', unidades: 'proprioAdmin', unidadesGranular: 'proprioAdmin', senhaTrocada: 'proprioComSenha', reautenticarSenha: 'proprioComSenha', reautenticarSenhaErrada: 'proprioComSenha', reautenticarSenhaLimite: 'proprioComSenha', reautenticarSenhaExcluindo: 'proprioComSenha', reautenticarSenhaOuGoogle: 'proprioComSenha', reautenticarGoogle: 'proprioAdmin', reautenticacaoRecusada: 'proprioAdmin' };
     const baseState = P[state] ? state : (st.base && P[st.base] ? st.base : baseFor[state]);
     const p = P[baseState];
     const who = p.who;
@@ -238,7 +266,16 @@ class Component extends DCLogic {
       : (p.own
         ? [{ k: 'E-mail', v: email }, { k: 'Papel', v: p.role }, { k: 'Status', v: 'Ativo' }, { k: 'Família', v: 'Família de Guilherme' }]
         : [{ k: 'Papel', v: p.role }, { k: 'Status', v: 'Ativo' }]);
+    // Depois da confirmação reforçada, a reautenticação (RN-IDF-SENHA-014): senha atual, Google, ou um dos dois.
+    const deletesFamily = baseState === 'proprioUnicoAdulto' || baseState === 'proprioUltimoAdmin';
+    const byPassword = { danger: true, title: 'Confirme que é você', body: 'Para excluir a conta, digite a sua senha atual.', password: true, confirm: deletesFamily ? 'Excluir conta e família' : 'Excluir minha conta', cls: 'mfp-button--danger', href: '../Login/Login.dc.html' };
     const D = {
+      reautenticarSenha: byPassword,
+      reautenticarSenhaErrada: { ...byPassword, wrong: true },
+      reautenticarSenhaLimite: { ...byPassword, tooMany: true },
+      reautenticarSenhaExcluindo: { ...byPassword, busy: true },
+      reautenticarSenhaOuGoogle: { ...byPassword, google: true },
+      reautenticarGoogle: { title: 'Confirme que é você', body: 'Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.', confirm: 'Entrar de novo', cls: 'mfp-button--primary', href: '../Login/Login.dc.html' },
       confirmarPromover: { title: 'Tornar Marina administrador?', body: 'Marina poderá convidar e remover adultos, mudar papéis e renomear a família.', confirm: 'Tornar administrador', cls: 'mfp-button--primary', href: 'PerfilAdulto.dc.html?state=adminVeAdmin' },
       confirmarRebaixar: baseState === 'proprioAdmin'
         ? { title: 'Deixar de ser administrador?', body: 'Você continua na família como Membro. Só um administrador pode devolver o papel a você.', confirm: 'Deixar de ser administrador', cls: 'mfp-button--primary', href: '../Familia/Familia.dc.html' }
@@ -250,13 +287,14 @@ class Component extends DCLogic {
       confirmarSairConta: { title: 'Sair da conta neste dispositivo?', body: p.noFamily ? 'Você pode entrar de novo com a mesma conta Google quando quiser.' : 'Você continua na família e pode entrar de novo quando quiser.', confirm: 'Sair da conta', cls: 'mfp-button--primary', href: '../Login/Login.dc.html' },
       // Sobre o próprio perfil de único administrador (o seed do app): o mesmo diálogo de sair da conta.
       confirmarSairContaUltimoAdmin: { title: 'Sair da conta neste dispositivo?', body: p.noFamily ? 'Você pode entrar de novo com a mesma conta Google quando quiser.' : 'Você continua na família e pode entrar de novo quando quiser.', confirm: 'Sair da conta', cls: 'mfp-button--primary', href: '../Login/Login.dc.html' },
-      confirmarExcluirContaUnico: { danger: true, title: 'Excluir sua conta e a família?', items: ['Você é o único administrador ou o único adulto ativo: a Família de Guilherme deixa de existir.', 'Perdem o acesso: Marina. Os convites pendentes deixam de funcionar.', 'São excluídos: Lia, os convites e todos os dados da família.', 'Não dá para desfazer.'], confirm: 'Excluir conta e família', cls: 'mfp-button--danger', href: '../Login/Login.dc.html' },
+      confirmarExcluirContaUnico: { danger: true, title: 'Excluir sua conta e a família?', items: ['Você é o único administrador ou o único adulto ativo: a Família de Guilherme deixa de existir.', 'Perdem o acesso: Marina. Os convites pendentes deixam de funcionar.', 'São excluídos: Lia, os convites e todos os dados da família.', 'Não dá para desfazer.'], confirm: 'Excluir conta e família', cls: 'mfp-button--danger', next: p.password ? 'reautenticarSenha' : 'reautenticarGoogle' },
       // Sobre o próprio perfil de único administrador (Marina adulta e ativa), como o app faz: o mesmo diálogo reforçado.
-      confirmarExcluirContaUltimoAdmin: { danger: true, title: 'Excluir sua conta e a família?', items: ['Você é o único administrador ou o único adulto ativo: a Família de Guilherme deixa de existir.', 'Perdem o acesso: Marina. Os convites pendentes deixam de funcionar.', 'São excluídos: Lia, os convites e todos os dados da família.', 'Não dá para desfazer.'], confirm: 'Excluir conta e família', cls: 'mfp-button--danger', href: '../Login/Login.dc.html' },
-      confirmarExcluirConta: { danger: true, title: 'Excluir sua conta?', items: ['Sua conta e os seus dados dentro da família (metas, objetivos, progresso, treinos, medidas) serão excluídos.', 'Você sai da família agora e perde o acesso em todos os dispositivos e no assistente.', 'As receitas que você criou continuam na família.', 'Não dá para desfazer.'], confirm: 'Excluir minha conta', cls: 'mfp-button--danger', href: '../Login/Login.dc.html' },
+      confirmarExcluirContaUltimoAdmin: { danger: true, title: 'Excluir sua conta e a família?', items: ['Você é o único administrador ou o único adulto ativo: a Família de Guilherme deixa de existir.', 'Perdem o acesso: Marina. Os convites pendentes deixam de funcionar.', 'São excluídos: Lia, os convites e todos os dados da família.', 'Não dá para desfazer.'], confirm: 'Excluir conta e família', cls: 'mfp-button--danger', next: p.password ? 'reautenticarSenha' : 'reautenticarGoogle' },
+      confirmarExcluirConta: { danger: true, title: 'Excluir sua conta?', items: ['Sua conta e os seus dados dentro da família (metas, objetivos, progresso, treinos, medidas) serão excluídos.', 'Você sai da família agora e perde o acesso em todos os dispositivos e no assistente.', 'As receitas que você criou continuam na família.', 'Não dá para desfazer.'], confirm: 'Excluir minha conta', cls: 'mfp-button--danger', next: p.password ? 'reautenticarSenha' : 'reautenticarGoogle' },
       editarNome: { title: 'Editar nome', field: true, confirm: 'Salvar', cls: 'mfp-button--primary', href: '#' }
     };
     const d = P[state] ? null : D[state];
+    const passwordValue = st.password !== undefined ? st.password : (state === 'reautenticarSenha' || state === 'reautenticarSenhaOuGoogle' ? '' : '••••••••••••');
     const renameValue = st.rename !== undefined ? st.rename : displayName;
     const renameEmpty = renameValue.trim().length === 0;
     const all = p.actions();
@@ -302,14 +340,26 @@ class Component extends DCLogic {
       dialogCancel: (d && d.cancel) || 'Cancelar',
       dialogConfirm: d ? d.confirm : '',
       dialogConfirmCls: 'mfp-button ' + (d ? d.cls : ''),
-      dialogConfirmDisabled: !!(d && d.field && renameEmpty),
+      dialogConfirmDisabled: !!(d && ((d.field && renameEmpty) || (d.password && !passwordValue))),
+      dialogBusy: !!(d && d.busy), dialogIdle: !(d && d.busy),
+      dialogTooMany: !!(d && d.tooMany),
+      dialogHasPassword: !!(d && d.password),
+      dialogHasGoogle: !!(d && d.google),
+      passwordCls: 'mfp-field' + (d && d.wrong ? ' mfp-field--error' : ''),
+      passwordWrong: !!(d && d.wrong), passwordInvalid: String(!!(d && d.wrong)),
+      passwordValue,
+      onPassword: (e) => this.setState({ password: e.target.value }),
+      forgotHref: keep('../EsqueciSenha/EsqueciSenha.dc.html'),
+      useGoogle: go('reautenticarGoogle'),
+      hasReauthRefused: state === 'reautenticacaoRecusada',
       renameValue,
       onRename: (e) => this.setState({ rename: e.target.value }),
       confirm: () => {
         if (d && d.field) { this.setState({ state: baseState, base: undefined, rename: undefined, ownName: renameValue.trim() }); return; }
+        if (d && d.next) { go(d.next)(); return; }
         if (d) window.location.href = d.href;
       },
-      closeDialog: () => this.setState({ state: baseState, base: undefined, rename: undefined, granular: undefined })
+      closeDialog: () => this.setState({ state: baseState, base: undefined, rename: undefined, granular: undefined, password: undefined })
     };
   }
 }

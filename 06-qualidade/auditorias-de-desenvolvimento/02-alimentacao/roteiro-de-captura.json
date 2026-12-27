@@ -844,12 +844,14 @@
    "rfs": [
     "RF-ALI-ALIMENTO-001",
     "RF-ALI-ALIMENTO-012",
-    "RF-ALI-ALIMENTO-015"
+    "RF-ALI-ALIMENTO-015",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-001:C01",
     "RF-ALI-ALIMENTO-012:C02",
-    "RF-ALI-ALIMENTO-015:C01"
+    "RF-ALI-ALIMENTO-015:C01",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Catálogo: família e base, por categoria",
    "plataformas": [
@@ -2493,7 +2495,8 @@
     "RF-ALI-CARDAPIO-001",
     "RF-ALI-CARDAPIO-003",
     "RF-ALI-CARDAPIO-008",
-    "RF-ALI-COMPRAS-001"
+    "RF-ALI-COMPRAS-001",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-001:C01",
@@ -2501,7 +2504,8 @@
     "RF-ALI-CARDAPIO-003:C02",
     "RF-ALI-CARDAPIO-003:C03",
     "RF-ALI-CARDAPIO-008:C01",
-    "RF-ALI-COMPRAS-001:C01"
+    "RF-ALI-COMPRAS-001:C01",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Semana aprovada com a cobertura das metas",
    "plataformas": [
@@ -3589,7 +3593,8 @@
     "RF-ALI-DIARIO-013",
     "RF-ALI-DIARIO-014",
     "RF-ALI-DIARIO-016",
-    "RF-ALI-DIARIO-006"
+    "RF-ALI-DIARIO-006",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-DIARIO-001:C01",
@@ -3597,7 +3602,8 @@
     "RF-ALI-DIARIO-014:C01",
     "RF-ALI-DIARIO-014:C02",
     "RF-ALI-DIARIO-016:C01",
-    "RF-ALI-DIARIO-006:C03"
+    "RF-ALI-DIARIO-006:C03",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Hoje, com meta",
    "plataformas": [
@@ -4924,12 +4930,14 @@
    "estado": "lista",
    "rfs": [
     "RF-ALI-RECEITA-001",
-    "RF-ALI-RESTRICAO-005"
+    "RF-ALI-RESTRICAO-005",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-RECEITA-001:C01",
     "RF-ALI-RECEITA-001:C02",
-    "RF-ALI-RESTRICAO-005:C02"
+    "RF-ALI-RESTRICAO-005:C02",
+    "RF-ALI-COMPRAS-008:C01"
    ],
    "descricao": "Receitas da família, com aviso de restrição",
    "plataformas": [
