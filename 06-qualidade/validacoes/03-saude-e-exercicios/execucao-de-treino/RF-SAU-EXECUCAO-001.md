@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-EXECUCAO-001 Iniciar sessão guiada
@@ -17,43 +17,44 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-001` | `77e6a6468d52e6e7` | E2 | — |
-| Cenário | `Iniciar o próximo dia do plano` | `fe356836f3a6def7` | E2 | — |
-| Cenário | `Iniciar outro treino` | `5262cf2b15071a1c` | E2 | — |
-| Cenário | `Treino livre` | `49d4a0f89f8472b0` | E2 | — |
-| Cenário | `Já há uma sessão em andamento` | `f0d730ba9a42f488` | E2 | — |
-| Cenário | `Abrir o treino sem iniciar` | `0dd009e9a98ad5f2` | E15 | ios, sau |
-| Cenário | `Tocar num exercício com o treino em andamento` | `462ff619f7545542` | E15 | ios, sau |
-| RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` | E15 | ios, sau |
-| RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` | E15 | ios, sau |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `e189f1fba6ce8b9b` | E15 | ios, sau |
-| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` | E15 | ios, sau |
-| Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` | E2 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` | E15 | ios |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b6970de6cdf3a62f` | E15 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E15 | ios |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 | ios |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E15 | ios |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E15 | ios |
-| Componente | `Sheet` | `3bc0c698c67722db` | E15 | ios |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E15 | ios |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E15 | ios |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-001` | `77e6a6468d52e6e7` | E2 |
+| Cenário | `Iniciar o próximo dia do plano` | `fe356836f3a6def7` | E2 |
+| Cenário | `Iniciar outro treino` | `5262cf2b15071a1c` | E2 |
+| Cenário | `Treino livre` | `49d4a0f89f8472b0` | E2 |
+| Cenário | `Já há uma sessão em andamento` | `f0d730ba9a42f488` | E2 |
+| Cenário | `Abrir o treino sem iniciar` | `0dd009e9a98ad5f2` | E19 |
+| Cenário | `Tocar num exercício com o treino em andamento` | `462ff619f7545542` | E19 |
+| RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` | E19 |
+| RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` | E19 |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `b83463a6528ec41e` | E20 |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `e6dc7951a24a4acd` | E20 |
+| Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` | E2 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `bf699a3a9f545954` | E20 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E20 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E17 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E20 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E17 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E17 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E17 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E20 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E17 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E20 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E17 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E17 |
 
 ## 1. Critérios de aceite → testes
 
@@ -61,37 +62,42 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Iniciar o próximo dia do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
-| C01 Iniciar o próximo dia do plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E16 | passou |
-| C01 Iniciar o próximo dia do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E14 | passou |
-| C02 Iniciar outro treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
-| C02 Iniciar outro treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Iniciar outro treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E14 | passou |
-| C03 Treino livre | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
-| C03 Treino livre | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E16 | passou |
-| C03 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E14 | passou |
-| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
-| C04 Já há uma sessão em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E16 | passou |
-| C04 Já há uma sessão em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E14 | passou |
-| C01 Iniciar o próximo dia do plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C02 Iniciar outro treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C03 Treino livre | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C04 Já há uma sessão em andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E8 | passou |
-| C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C01 Iniciar o próximo dia do plano | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C01 Iniciar o próximo dia do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI (Vitest) | E19 | passou |
+| C01 Iniciar o próximo dia do plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI (JVM, Gradle) | E20 | passou |
+| C01 Iniciar o próximo dia do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI (Vitest) | E18 | passou |
+| C02 Iniciar outro treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI (Vitest) | E19 | passou |
+| C02 Iniciar outro treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI (JVM, Gradle) | E20 | passou |
+| C02 Iniciar outro treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI (Vitest) | E18 | passou |
+| C03 Treino livre | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI (Vitest) | E19 | passou |
+| C03 Treino livre | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI (JVM, Gradle) | E20 | passou |
+| C03 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI (Vitest) | E18 | passou |
+| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI (Vitest) | E19 | passou |
+| C04 Já há uma sessão em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI (JVM, Gradle) | E20 | passou |
+| C04 Já há uma sessão em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI (Vitest) | E18 | passou |
+| C01 Iniciar o próximo dia do plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C02 Iniciar outro treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C02 Iniciar outro treino | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C03 Treino livre | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C03 Treino livre | ios | mockado (modelo da tela, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C04 Já há uma sessão em andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C04 Já há uma sessão em andamento | ios | mockado (SwiftUI, modelo da tela + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | CI (Vitest) | E19 | passou |
+| C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | CI (JVM, Gradle) | E20 | passou |
+| C01 Iniciar o próximo dia do plano | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C01 Iniciar o próximo dia do plano | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
 | C05 Abrir o treino sem iniciar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C05 Abrir o treino sem iniciar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E14 | passou |
-| C05 Abrir o treino sem iniciar | ios |  |  |  |  |  |
+| C05 Abrir o treino sem iniciar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI (Vitest) | E18 | passou |
+| C05 Abrir o treino sem iniciar | ios | mockado (SwiftUI, modelo da tela + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C05 Abrir o treino sem iniciar | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E21 | passou |
 | C06 Tocar num exercício com o treino em andamento | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C06 Tocar num exercício com o treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E14 | passou |
-| C06 Tocar num exercício com o treino em andamento | ios |  |  |  |  |  |
-| C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Iniciar outro treino | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C03 Treino livre | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C04 Já há uma sessão em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C05 Abrir o treino sem iniciar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C06 Tocar num exercício com o treino em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
+| C06 Tocar num exercício com o treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI (Vitest) | E18 | passou |
+| C06 Tocar num exercício com o treino em andamento | ios | mockado (SwiftUI, modelo da tela + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI (JVM, Gradle) | E20 | passou |
+| C02 Iniciar outro treino | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI (JVM, Gradle) | E20 | passou |
+| C03 Treino livre | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI (JVM, Gradle) | E20 | passou |
+| C04 Já há uma sessão em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI (JVM, Gradle) | E20 | passou |
+| C05 Abrir o treino sem iniciar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI (JVM, Gradle) | E20 | passou |
+| C06 Tocar num exercício com o treino em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI (JVM, Gradle) | E20 | passou |
 
 ## 2. Execuções
 
@@ -115,6 +121,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 | E15 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E16 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E17 | 2026-12-26 | `0996a7f8b` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 843](https://github.com/titsch-guilherme/my-family-pal/pull/843); app-ios: Core 131, Workouts 277, Goals 105, capturas do 03 93, Core no simulador 32 |
+| E18 | 2026-12-26 | `0996a7f8b` | CI ci-web-app (Vitest) | passou | [run 51915899249](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51915899249), no PR 843, que não muda o web |
+| E19 | 2026-12-26 | `b449c53c7` | CI ci-servicos (Vitest) | passou | [run 51914023155](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51914023155), em outra branch; inclui os dois lados do servico-saude, que o PR 843 não muda |
+| E20 | 2026-12-26 | `360975661` | CI ci-app-android (JVM, na `main`) | passou | [run 51908778924](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51908778924); todos os módulos; o PR 843 não muda o Android |
+| E21 | 2026-12-26 | `7c45e1db6` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 843](https://github.com/titsch-guilherme/my-family-pal/pull/843), com as correções da revisão; app-ios: Core 131, Workouts 280, Goals 105, capturas do 03 93, Core no simulador 32 |
 
 ## 3. RNF verificados junto
 
@@ -134,6 +145,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2026-12-17 | só web: Cenário `Abrir o treino sem iniciar` falta em and, ios, sau; Cenário `Tocar num exercício com o treino em andamento` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-001` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-002` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `ActionDock` 8b6041c4→d67f7589; Componente `NavigationRail` 4feab192→6018bfc4; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` d93df143→3bc0c698; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E12 |
 | V6 | 2026-12-17 | só web: Cenário `Abrir o treino sem iniciar` falta em and, ios, sau; Cenário `Tocar num exercício com o treino em andamento` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-001` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-002` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` a8eae146→312d0c84; Tela `saude-e-exercicios/TreinosPlano` 08eaf45a→b6970de6; Componente `ActionDock` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E13 |
 | V7 | 2026-12-17 | só and: Cenário `Abrir o treino sem iniciar` falta em and, ios, sau; Cenário `Tocar num exercício com o treino em andamento` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-001` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-002` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios; Componente `ActionDock` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E15 |
+| V8 | 2026-12-26 | só ios: Cenário `Abrir o treino sem iniciar` falta em ios, sau; Cenário `Tocar num exercício com o treino em andamento` falta em ios, sau; RN `RN-SAU-EXECUCAO-001` falta em ios, sau; RN `RN-SAU-EXECUCAO-002` falta em ios, sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` e189f1fb→b83463a6; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` 509a342b→e6dc7951; Tela `saude-e-exercicios/ExecucaoTreino` 312d0c84→bf699a3a; Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` novo; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03, C04, C05, C06 | — | E17 |
+| V9 | 2026-12-26 | só web: Cenário `Abrir o treino sem iniciar` falta em sau; Cenário `Tocar num exercício com o treino em andamento` falta em sau; RN `RN-SAU-EXECUCAO-001` falta em sau; RN `RN-SAU-EXECUCAO-002` falta em sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, sau, web; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, web; Componente `Chip` falta em and, web; Componente `SetTimer` falta em and, web; Componente `Snackbar` falta em and, web | C01, C02, C03, C04, C05, C06 | — | E18 |
+| V10 | 2026-12-26 | só sau: Cenário `Abrir o treino sem iniciar` falta em sau; Cenário `Tocar num exercício com o treino em andamento` falta em sau; RN `RN-SAU-EXECUCAO-001` falta em sau; RN `RN-SAU-EXECUCAO-002` falta em sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, sau; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and; Tela `saude-e-exercicios/TreinosPlano` falta em and; Componente `Chip` falta em and; Componente `SetTimer` falta em and; Componente `Snackbar` falta em and | C01, C02, C03, C04, C05, C06 | — | E19 |
+| V11 | 2026-12-26 | só and: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and; Tela `saude-e-exercicios/ExecucaoTreino` falta em and; Tela `saude-e-exercicios/TreinosPlano` falta em and; Componente `Chip` falta em and; Componente `SetTimer` falta em and; Componente `Snackbar` falta em and | C01, C02, C03, C04, C05, C06 | — | E20 |
 
 ## 5. Critérios retirados
 

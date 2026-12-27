@@ -61,6 +61,14 @@ public struct SummaryView: View {
     }
 
     @ViewBuilder private func content(_ s: WorkoutSession, _ sum: SessionSummary, wide: Bool, regular: Bool) -> some View {
+        // O resumo é a última página da sessão: a mesma barra de passos leva de volta a um exercício (RF-SAU-EXECUCAO-007 C05).
+        if !s.isFree {
+            MfpStepProgress(steps: SessionView.steps(s, page: nil), label: T.summaryPageLabel,
+                            summary: .init(label: T.sessionSummaryPage, current: true, enabled: true)) { i in
+                if s.exercises.indices.contains(i) { model.backToExercise(i) }
+            }
+            .accessibilityElement(children: .contain).accessibilityLabel(T.sessionExercises)
+        }
         if model.savedOffline || !s.synced && s.pendingOptions != nil {
             MfpBanner(T.summaryOffline(T.sessionNotSynced), tone: .warning, glyph: HealthGlyph.wifiOff)
         }
@@ -199,18 +207,10 @@ public struct SummaryView: View {
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
-                ForEach(Array(row.rows.enumerated()), id: \.offset) { i, r in
+                ForEach(row.rows, id: \.index) { r in
                     HStack(spacing: 0) {
-                        Text("\(i + 1)").frame(width: 44, alignment: .leading)
-                        HStack(spacing: 6) {
-                            Text(value(r.set.value, e.exercise))
-                            if r.set.record {
-                                HStack(spacing: 4) { MfpStrokeIcon(HealthGlyph.star, size: 12); Text(T.healthRecordBadge) }
-                                    .font(MfpFont.sans(11, .caption2, .bold)).foregroundStyle(MfpColor.accentFg)
-                                    .padding(.horizontal, 8).padding(.vertical, 2).background(MfpColor.accentBg, in: .capsule)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        Text("\(r.index + 1)").frame(width: 44, alignment: .leading)
+                        setValue(r, e)
                         Text(oneRm(r, e.exercise)).frame(width: 112, alignment: .trailing)
                     }
                     .font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
@@ -220,10 +220,67 @@ public struct SummaryView: View {
                 }
             }
             .padding(.top, 8)
+            if let x = model.edit, x.exerciseId == e.id { editRow(x, e) }
         }
         .padding(MfpSpace.s4)
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay(RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
+    }
+
+    /// Carga × repetições; tocar abre a correção da série, e o sublinhado diz que dá para tocar (RF-SAU-EXECUCAO-007 C06).
+    @ViewBuilder private func setValue(_ r: SessionSummary.Row, _ e: SessionExercise) -> some View {
+        let text = value(r.set.value, e.exercise)
+        if model.canCorrect {
+            Button { model.editSet(e.id, r.index) } label: {
+                withBadge(Text(text).underline(true, color: MfpColor.borderStrong), r)
+                // .rs-sets td a: 44 de altura mínima.
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel([T.summaryEditSet(r.index + 1), text, r.set.record ? T.healthRecordBadge : ""].filter { !$0.isEmpty }.joined(separator: ", "))
+        } else {
+            withBadge(Text(text), r).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// "Recorde" ao lado dos valores; sem largura para os dois, desce para a linha de baixo em vez de quebrar os valores.
+    @ViewBuilder private func withBadge(_ text: Text, _ r: SessionSummary.Row) -> some View {
+        if r.set.record {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { text; recordBadge(r) }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: 2) { text; recordBadge(r) }
+            }
+        } else {
+            text
+        }
+    }
+
+    @ViewBuilder private func recordBadge(_ r: SessionSummary.Row) -> some View {
+        if r.set.record {
+            HStack(spacing: 4) { MfpStrokeIcon(HealthGlyph.star, size: 12); Text(T.healthRecordBadge) }
+                .font(MfpFont.sans(11, .caption2, .bold)).foregroundStyle(MfpColor.accentFg)
+                .padding(.horizontal, 8).padding(.vertical, 2).background(MfpColor.accentBg, in: .capsule)
+        }
+    }
+
+    /// `.rs-edit`: carga, repetições e "Pronto", com 8 entre eles e 8 em cima e embaixo.
+    private func editRow(_ x: SummaryModel.Edit, _ e: SessionExercise) -> some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            if e.exercise.logType.hasLoad {
+                // A unidade é a de quem usa o app (RF-SAU-EXECUCAO-013).
+                MfpField(T.healthJoinDot(T.healthSetN(x.set + 1), Fmt.loadUnit),
+                         text: Binding(get: { model.edit?.load ?? "" }, set: { model.edit?.load = $0 }), kind: .decimal, maxLength: 7, onSubmit: model.finishEdit)
+            }
+            MfpField(e.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps,
+                     text: Binding(get: { model.edit?.reps ?? "" }, set: { model.edit?.reps = $0 }), kind: .integer, maxLength: 4, onSubmit: model.finishEdit)
+            MfpButton(T.summaryEditDone) { model.finishEdit() }
+                .disabled(model.editedValue == nil)
+                .fixedSize()
+        }
+        .padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.summaryEditSet(x.set + 1))
     }
 
     private func value(_ v: LoggedSet, _ e: Exercise) -> String {
@@ -248,7 +305,7 @@ public struct SummaryView: View {
                     .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
             } else {
                 Button { model.dialog = .discard } label: { MfpStrokeIcon(HealthGlyph.trash) }
-                    .buttonStyle(.mfpIcon(.outline))
+                    .buttonStyle(.mfpIcon(.outline, large: true))
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.summaryDiscardWorkout)
                 MfpButton(T.summarySave, busy: model.busy, large: true) {

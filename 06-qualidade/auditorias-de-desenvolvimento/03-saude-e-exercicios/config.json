@@ -129,6 +129,18 @@
       "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
     },
     {
+      "arquivo": "ios-avaliacao-corporal-protocolo-expanded-escuro-nativo.png",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "decisao": "DEC-2110",
+      "prototipo_hash": "08c6207630e4114e",
+      "aderencia": 0.947,
+      "regioes": [],
+      "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
+    },
+    {
       "arquivo": "ios-avaliacao-corporal-protocolo-large-nativo.png",
       "tela": "AvaliacaoCorporal",
       "estado": "protocolo",
@@ -226,6 +238,160 @@
       "aderencia": 0.9487,
       "regioes": [],
       "regra": "métrica da fonte DM Sans no iOS: a linha \"Costas, bíceps · peso corporal · 1RM não se aplica\" quebra uma palavra antes do protótipo, sem correção local"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-compact-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7997,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-compact-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7992,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7426,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0469,
+          "x": 0.359,
+          "y": 0.302,
+          "w": 0.547,
+          "h": 0.146
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-expanded-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7265,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0315,
+          "x": 0.375,
+          "y": 0.313,
+          "w": 0.523,
+          "h": 0.094
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-large-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "large",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7589,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0285,
+          "x": 0.483,
+          "y": 0.258,
+          "w": 0.389,
+          "h": 0.124
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-large-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7417,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0201,
+          "x": 0.494,
+          "y": 0.267,
+          "w": 0.372,
+          "h": 0.089
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-medium-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7319,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-medium-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7409,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0227,
+          "x": 0.439,
+          "y": 0.285,
+          "w": 0.534,
+          "h": 0.086
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-treinos-plano-novo-treino-semanal-medium-nativo.png",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemanal",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "17e3ff6063a73260",
+      "aderencia": 0.9516,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0255,
+          "x": 0.237,
+          "y": 0.494,
+          "w": 0.665,
+          "h": 0.048
+        }
+      ],
+      "regra": "borda de 1,5 do chip, que o Chromium desenha com 1 no protótipo"
     }
   ],
   "telas_por_plataforma": [],
@@ -263,40 +429,6 @@
       "motivo": "O iPhone ainda não mostra a primeira vez de um exercício sem \"Recorde\" na execução (captura execucao-treino-primeira-vez, RF-SAU-EXERCICIO-006:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
     },
     {
-      "rf": "RF-SAU-EXERCICIO-001",
-      "telas": [
-        "BibliotecaExercicios"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "casos": [
-        "C07"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-812",
-      "gatilho": "PR da biblioteca da r31",
-      "motivo": "C07 (filtros recolhidos) entrou com a r31 depois que o PR 383 (tela de treinos do iPhone) já estava pronto; a biblioteca da r31 é o PR seguinte da thread da tela de treinos. Aprovado pelo Guilherme em 2026-12-20."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-001",
-      "telas": [
-        "BibliotecaExercicios"
-      ],
-      "verificacoes": [
-        "design"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-812",
-      "gatilho": "PR da biblioteca da r31",
-      "motivo": "A r31 redesenhou a BibliotecaExercicios (filtros recolhidos); o iPhone ainda mostra a versão anterior até o PR da biblioteca da r31, e as capturas ficam entre 62% e 76% de aderência. As capturas continuam sendo feitas. Extensão aprovada pelo Guilherme em 2026-12-20."
-    },
-    {
       "rf": "RF-SAU-EXECUCAO-004",
       "componentes": [
         "app-ios"
@@ -314,39 +446,6 @@
       "decisao": "DEC-653",
       "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
       "motivo": "O som dos últimos segundos do descanso no iPhone (C07), com o aparelho no silencioso (C11) e desligado (C12) entra com o PR do som do fim do descanso, que muda esse som nas três plataformas (aprovado pelo Guilherme em 2026-12-20 00:31 UTC, \"Pode seguir com A\")."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-007",
-      "componentes": [
-        "app-ios"
-      ],
-      "casos": [
-        "C06"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "decisao": "DEC-655",
-      "gatilho": "PR do resumo do treino no iPhone, logo depois do PR 384",
-      "motivo": "Corrigir uma série no resumo do iPhone, com o recálculo de volume e recordes, entra no PR próprio do resumo no iPhone, que abre na main depois do merge do PR 384 (aprovado pelo Guilherme em 2026-12-20 02:06 UTC, \"A\")."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-007",
-      "componentes": [
-        "app-ios"
-      ],
-      "telas": [
-        "ResumoTreino",
-        "ExecucaoTreino"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-655",
-      "gatilho": "PR do resumo do treino no iPhone, logo depois do PR 384",
-      "motivo": "As capturas do iPhone do último exercício (execucao-treino-ultimo), do resumo com séries por fazer (resumo-treino-por-fazer) e da correção no resumo (resumo-treino-corrigir) entram com o PR do resumo no iPhone (aprovado pelo Guilherme em 2026-12-20 02:06 UTC, \"A\")."
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",

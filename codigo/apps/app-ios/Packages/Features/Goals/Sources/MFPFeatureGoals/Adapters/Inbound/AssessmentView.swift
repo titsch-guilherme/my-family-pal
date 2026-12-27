@@ -73,7 +73,7 @@ public struct AssessmentView: View {
             GoalsDock(T.commonContinue, disabled: model.choice == nil) { Task { await model.chooseProtocol() } }
         case .values:
             GoalsDock(T.assessmentSave, disabled: !model.canSave && !model.onlyMissing) {
-                if model.onlyMissing || model.proceed() { confirming = true }
+                if model.requestSave() { confirming = true }
             }
         case .profile:
             GoalsDock(T.assessmentCalcAndSave, disabled: !model.profileValid, busy: model.busy) { Task { _ = await model.save() } }
@@ -100,10 +100,8 @@ public struct AssessmentView: View {
         StepLabel(T.healthStep(1, 2, T.assessmentStepProtocol))
         // sx-opt: as opções e a dica com 10 entre si; a dica em body-sm (14/1.45).
         VStack(alignment: .leading, spacing: 10) {
-            if !dependent {
-                option(T.assessmentProtocolSkinfold3, T.assessmentProtocolSkinfold3Help, MeasureCatalog.jp3Male)
-                option(catalog.protocol(MeasureCatalog.jp7)?.name(portuguese: T.portuguese) ?? "", T.assessmentProtocolSkinfold7Help, MeasureCatalog.jp7)
-            }
+            option(T.assessmentProtocolSkinfold3, T.assessmentProtocolSkinfold3Help, MeasureCatalog.jp3Male)
+            option(catalog.protocol(MeasureCatalog.jp7)?.name(portuguese: T.portuguese) ?? "", T.assessmentProtocolSkinfold7Help, MeasureCatalog.jp7)
             option(catalog.protocol(MeasureCatalog.circumferencesFull)?.name(portuguese: T.portuguese) ?? "", T.assessmentProtocolCircumferencesHelp,
                    MeasureCatalog.circumferencesFull)
             option(T.assessmentProtocolCustom, T.assessmentProtocolCustomHelp(catalog.measures.count), AssessmentModel.free)
@@ -119,7 +117,7 @@ public struct AssessmentView: View {
             switch issue {
             case .outOfRange(_, let r): return T.assessmentRangeError(Int(r.lowerBound), Int(r.upperBound))
             case .invalid: return T.progressErrorPositive
-            default: return nil
+            default: return model.required.contains(id) ? T.assessmentRequiredInProtocol : nil
             }
         }()
         return MfpField(m?.name(portuguese: T.portuguese) ?? id, text: Binding(get: { model.texts[id] ?? "" }, set: { model.texts[id] = $0 }),
@@ -140,6 +138,9 @@ public struct AssessmentView: View {
         }
         DateFieldRow(label: T.assessmentDate, day: Binding(get: { model.date }, set: { if let d = $0 { model.date = d } }), today: model.data?.today,
                      error: model.issues.contains(.futureDate) ? T.progressErrorFutureDate : nil)
+        if !model.required.isEmpty {
+            MfpButton(T.assessmentSaveAsFree, variant: .text, fullWidth: false) { model.saveAsFree(); confirming = true }
+        }
     }
 
     @ViewBuilder private var valuesFields: some View {
@@ -172,7 +173,7 @@ public struct AssessmentView: View {
     @State private var allMeasures = false
 
     private var measureChips: some View {
-        let all = catalog.measures.filter { $0.group != .skinfold || !dependent }.map(\.id)
+        let all = catalog.measures.map(\.id)
         let shown = allMeasures ? all : Self.featuredMeasures.filter { id in all.contains(id) }
         return VStack(alignment: .leading, spacing: 10) {
             Text(T.assessmentMeasuresLabel).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
@@ -271,14 +272,12 @@ public struct AssessmentView: View {
 
     private var confirmDialog: some View {
         let skin = model.protocolId.flatMap { catalog.protocol($0) }?.isSkinfold == true
-        let name = model.onlyMissing ? T.assessmentProtocolCustomName : model.protocolId.flatMap { catalog.protocol($0) }.map { $0.isSkinfold ? T.assessmentSkinfoldShort($0.measures.count) : $0.name(portuguese: T.portuguese) }
+        let name = model.protocolId.flatMap { catalog.protocol($0) }.map { $0.isSkinfold ? T.assessmentSkinfoldShort($0.measures.count) : $0.name(portuguese: T.portuguese) }
             ?? T.assessmentProtocolCustomName
-        let free = model.onlyMissing
-        let estimates = skin && !dependent && !free
+        let estimates = skin && !dependent
         return MfpDialog(T.assessmentConfirmTitle(GFmt.day(model.date)), actions: [
             MfpDialogAction(T.assessmentReview) { confirming = false },
             MfpDialogAction(T.commonSave, variant: .primary, busy: model.busy) {
-                if free { model.saveAsFree() }
                 Task { if await model.save() { confirming = false } }
             },
         ], onDismiss: { confirming = false }) {

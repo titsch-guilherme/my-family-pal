@@ -94,6 +94,8 @@ import Testing
     @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos")
     func sound() {
         #expect((0...10).filter(RestCues.pulse) == [1, 2, 3])
+        // O arquivo do som já traz os três pulsos e o sinal final: começa uma vez, a 3 s do fim.
+        #expect((0...10).filter { RestCues.plays(remaining: $0, soundOn: true) } == [3])
     }
 
     @Test("[RF-SAU-EXECUCAO-004] C08 Movimento reduzido")
@@ -228,6 +230,76 @@ import Testing
         #expect(m.session?.rest?.isPaused == true && m.session?.rest?.remaining(at: w.clock.now) == 40 && !m.isPaused)
         m.toggleRest()
         #expect(m.session?.rest?.isPaused == false)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos na tela")
+    @MainActor func soundScreen() async throws {
+        let (w, m) = try await screen()
+        #expect(m.logTyped())
+        var played: [Int] = [], vibrated: [Int] = []
+        var last = try #require(m.session?.rest?.remaining(at: m.now))
+        // Segundo a segundo, como o relógio da tela: o som de 4 s começa uma vez só, e a vibração vem no fim.
+        while last > 0 {
+            w.clock.advance(1)
+            let v = m.session?.rest?.remaining(at: m.now) ?? 0
+            if RestCues.plays(remaining: v, soundOn: m.restSound) { played.append(v) }
+            if RestCues.finished(from: last, to: v) { vibrated.append(v) }
+            last = v
+        }
+        #expect(played == [3] && vibrated == [0])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos: pular, ajustar ou pausar cancela o som que começou")
+    @MainActor func soundCancelled() async throws {
+        // Cada ação com 2 s para o fim, quando os pulsos já estão tocando.
+        let actions: [(String, @MainActor (SessionModel) async -> Void)] = [
+            ("pular", { $0.skipRest() }), ("+15 s", { $0.adjustRest(by: 15) }), ("-15 s", { $0.adjustRest(by: -15) }),
+            ("pausar o descanso", { $0.toggleRest() }), ("pausar o treino", { $0.togglePause() }),
+            ("desligar o som", { await $0.toggleRestSound() }), ("descartar", { await $0.discard() }),
+        ]
+        for (name, act) in actions {
+            let (w, m) = try await screen()
+            #expect(m.logTyped())
+            var cancelled = 0
+            m.flow.cancelRestSound = { cancelled += 1 }
+            let left = try #require(m.session?.rest?.remaining(at: m.now))
+            w.clock.advance(Double(left - 2))
+            #expect(m.session?.rest?.remaining(at: m.now) == 2)
+            #expect(cancelled == 0)
+            await act(m)
+            #expect(cancelled == 1, "\(name)")
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos: no fim normal, e no que não mexe na contagem, o som segue")
+    @MainActor func soundNotCancelled() async throws {
+        let (w, m) = try await screen()
+        #expect(m.logTyped())
+        m.adjustRest(by: 15)
+        var cancelled = 0
+        m.flow.cancelRestSound = { cancelled += 1 }
+        m.keepRest()
+        let left = try #require(m.session?.rest?.remaining(at: m.now))
+        w.clock.advance(Double(left))
+        await m.becameActive()
+        #expect(m.session?.rest?.remaining(at: m.now) == 0)
+        #expect(cancelled == 0)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C12 Som desligado: o menu desliga, o aparelho guarda e nada toca")
+    @MainActor func soundOffScreen() async throws {
+        let (_, m) = try await screen()
+        #expect(m.restSound)
+        await m.toggleRestSound()
+        #expect(!m.restSound)
+        #expect(await m.useCases.alerts.soundOn() == false)
+        #expect(!(0...10).contains { RestCues.plays(remaining: $0, soundOn: m.restSound) })
+        // A vibração do fim continua.
+        #expect(RestCues.finished(from: 1, to: 0))
+        // Outra abertura da tela lê o que ficou no aparelho.
+        let again = SessionModel(useCases: m.useCases, flow: m.flow)
+        await again.loadMembers()
+        #expect(!again.restSound)
     }
 
     @Test("[RF-SAU-EXECUCAO-004] C10 Guardar o novo descanso na tela")

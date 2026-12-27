@@ -211,7 +211,7 @@
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.name": "eb23c6b48867fa6a",
     "TEXTO:common.nameHelp": "7500943e31e1e82e",
-    "TEXTO:common.nameInvalid": "9b3b96825d457ab2",
+    "TEXTO:common.nameInvalid": "6d8068684e4e60a6",
     "TEXTO:common.network": "7d5f79ebad596a25",
     "TEXTO:common.retry": "d025101e9a5c78a6",
     "TEXTO:common.save": "36f35733c7be3fb9",
@@ -508,12 +508,12 @@
     "ROTEIRO": "7d4214764e0d2194",
     "TEXTO:about.offOpenCopyBody": "b8c2e99c481045ad",
     "TEXTO:about.openDataLink": "78740450c4041c1f",
-    "TEXTO:preferences.restSound": "56a2bfadfb7a8b84",
-    "TEXTO:preferences.restSoundBody": "a39d65fc26c346a9",
-    "TEXTO:preferences.restSoundClassic": "e3e0aa5c49d792e4",
-    "TEXTO:preferences.restSoundClassicDetail": "c20e8e44961a4e2b",
-    "TEXTO:preferences.restSoundLow": "a0cc6cc89439a515",
-    "TEXTO:preferences.restSoundLowDetail": "edbc5cd7fc3ff262",
+    "TEXTO:preferences.restSound": "a8852a9287ce2f38",
+    "TEXTO:preferences.restSoundBody": "0a2a8774e7f475cd",
+    "TEXTO:preferences.restSoundClassic": "dae73e6d7fa1c301",
+    "TEXTO:preferences.restSoundClassicDetail": "2a6078cb0842f338",
+    "TEXTO:preferences.restSoundLow": "4f1d1b38dbbb5a93",
+    "TEXTO:preferences.restSoundLowDetail": "b8eb733c33177333",
     "TEXTO:terms.newAccept": "43ea12e2d6b59f1b",
     "TEXTO:terms.newHello": "04d6a145ee9b4226",
     "TEXTO:terms.newLead": "ff3495e92d19dbf4",
@@ -566,6 +566,69 @@
       "sha": "e10a96711c",
       "de": "",
       "para": "78740450c4041c1f"
+    },
+    {
+      "item": "TEXTO:common.nameInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-26T00:47:40",
+      "sha": "e79465ca4",
+      "de": "9b3b96825d457ab2",
+      "para": "6d8068684e4e60a6"
+    },
+    {
+      "item": "TEXTO:preferences.restSound",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T01:29:47",
+      "sha": "c87ff0499",
+      "de": "56a2bfadfb7a8b84",
+      "para": "a8852a9287ce2f38"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundBody",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T01:29:49",
+      "sha": "c87ff0499",
+      "de": "a39d65fc26c346a9",
+      "para": "0a2a8774e7f475cd"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundClassic",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T01:29:50",
+      "sha": "c87ff0499",
+      "de": "e3e0aa5c49d792e4",
+      "para": "dae73e6d7fa1c301"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundClassicDetail",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T01:29:51",
+      "sha": "c87ff0499",
+      "de": "c20e8e44961a4e2b",
+      "para": "2a6078cb0842f338"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundLow",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T01:29:52",
+      "sha": "c87ff0499",
+      "de": "a0cc6cc89439a515",
+      "para": "4f1d1b38dbbb5a93"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundLowDetail",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T01:29:53",
+      "sha": "c87ff0499",
+      "de": "edbc5cd7fc3ff262",
+      "para": "b8eb733c33177333"
     },
     {
       "item": "TELA:Preferencias",
@@ -946,6 +1009,15 @@
       "para": "eb1040f79aee0776"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2191",
+      "em": "2026-12-26T14:59:05",
+      "sha": "bd46b1d1a4",
+      "de": "3306525b9be19ead",
+      "para": "7d4214764e0d2194"
+    },
+    {
       "item": "TELA:CriarConta",
       "classe": "mecanica",
       "ref": "DIV-2193",
@@ -1178,15 +1250,6 @@
       "sha": "afc2d10e20",
       "de": "",
       "para": "b22916e875c4d9fd"
-    },
-    {
-      "item": "ROTEIRO",
-      "classe": "mecanica",
-      "ref": "DIV-2191",
-      "em": "2026-12-26T14:59:05",
-      "sha": "bd46b1d1a4",
-      "de": "3306525b9be19ead",
-      "para": "7d4214764e0d2194"
     }
   ]
 }

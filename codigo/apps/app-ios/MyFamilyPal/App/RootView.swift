@@ -37,6 +37,10 @@ struct RootView: View {
         .onChange(of: router.preferences.preferences.units?.value ?? nil, initial: true) { _, units in
             UnitsInUse.shared.set(UnitChoice.effective(units, language: .of()))
         }
+        // Rest end sound of the account, Classic when never chosen (RF-SAU-EXECUCAO-014).
+        .onChange(of: router.preferences.preferences.restSound?.value ?? nil, initial: true) { _, sound in
+            RestSoundInUse.shared.set(sound ?? .classic)
+        }
         // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
         .onChange(of: router.entry == nil) { _, inMainArea in
             if inMainArea { Task { await dependencies.connectPreferences() } }
