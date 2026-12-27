@@ -23,3 +23,13 @@ Resposta do Guilherme à r33 (13:18 UTC), com o `decisoes.json` exportado (cópi
 > ALI-P-62: ao passar no dia adicionar uma "copiar do dia anterior" para copiar no almoco a refeição que foi feita na janta pr exemplo, no primeiro dia ele pega do cardapio anterior se houver
 >
 > Tela Cardápio: No "gerando" vamos melhorar a UX usando o mesmo conceito de animação do onboarding, e também vamos fazer uma visão como no "The Sims" que tinha exibia varias frazes do que estava sendo feito para dar a sensação de progresso
+
+Guilherme, no chat do projeto (16:11 UTC):
+
+> O diário ainda mostra o "comi o planejado"  mesmo quando já há logs no dia, esse botão não deveria estar visível, apenas quando não tem log nenhum naquela refeição
+>
+> Faça junto com as mudanças do diário e cardápio em andamento
+
+Guilherme, nesta thread (16:14 UTC):
+
+> No cardápio coloque uma ação para limpar  o planejamento do dia, e outro para descartar o cardápio como um todo
