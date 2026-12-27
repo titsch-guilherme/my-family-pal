@@ -11,4 +11,18 @@ import Testing
         #expect(try await HTTPMenuGateway(client: client).context()?.members.map(\.displayName) == ["Guilherme", "Leo"])
         #expect(await service.asked == ["2", "2"])
     }
+
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: o Cardápio abre na família nova logo depois de aceitar o convite (DIV-2108)")
+    func waitsForTheAccount() async throws {
+        let (client, service) = await AccountBehindTransport.client()
+        #expect(try await HTTPMenuGateway(client: client).context()?.familyId == "f-1")
+        #expect(await service.asked == [nil, "5"])
+    }
+
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: sem mudança na conta, a pessoa é lida uma vez só")
+    func readsTheAccountOnce() async throws {
+        let (client, service) = await AccountBehindTransport.client(accepted: nil)
+        _ = try await HTTPMenuGateway(client: client).context()
+        #expect(await service.asked == [nil])
+    }
 }
