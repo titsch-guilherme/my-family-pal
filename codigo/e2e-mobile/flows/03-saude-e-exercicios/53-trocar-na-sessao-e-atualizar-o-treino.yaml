@@ -1,0 +1,157 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] 53 trocar na sessão e atualizar o treino"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 53 — Trocar na sessão e atualizar o treino (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia troca a barra fixa pelo pullover durante a sessão, faz 3 séries com 14 kg por halter, acrescenta uma série com
+# 23,75 kg e salva levando as mudanças para o treino. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-002 · C11 Carga com duas casas decimais
+#   RF-SAU-EXECUCAO-007 · C04 Volume com par de halteres
+#   RF-SAU-EXECUCAO-008 · C02 Atualizar o treino
+# Os exercícios trocados no Gherkin são do exemplo; aqui a barra fixa vira o pullover.
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow:
+    file: ../../subflows/sessao-criar-treino.yaml
+    env:
+      BUSCA: "barra fi"
+      EXERCICIO: "Barra fixa"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+
+# A troca, pela busca da folha.
+- tapOn: "Mais ações do exercício"
+- waitForAnimationToEnd
+- tapOn: "Trocar só hoje.*"
+- extendedWaitUntil:
+    visible: "Buscar outro exercício"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Buscar outro exercício"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Buscar por nome"
+- inputText: "pullover com h"
+# No iPhone a linha é um elemento só, com o nome e os músculos.
+- extendedWaitUntil:
+    visible: "Pullover com halter(, .*)?"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Pullover com halter(, .*)?"
+- extendedWaitUntil:
+    notVisible: "Trocar Barra fixa"
+    timeout: 10000
+- waitForAnimationToEnd
+- assertVisible: "Pullover com halter"
+
+# Três séries de 12 com 14 kg em cada halter: o volume soma os dois, 1.008 kg (EXECUCAO-007 C04).
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "14", REPS: "12" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- tapOn: "Registrar série 2"
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- tapOn: "Registrar série 3"
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 15000
+- assertVisible: "1\\.008 kg"
+- scrollUntilVisible:
+    element: "3 séries · por halter"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "14 kg × 12"
+- takeScreenshot: ${PLAT}-e2e-03-53-volume-do-par
+
+# De volta ao treino, mais uma série, com 23,75 kg: o valor vale na série, no resumo e no histórico (EXECUCAO-002 C11).
+- tapOn: "Voltar ao treino"
+- extendedWaitUntil:
+    visible: "Adicionar série"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Adicionar série"
+- extendedWaitUntil:
+    visible: "Registrar série 4"
+    timeout: 5000
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "4", CARGA: "23,75", REPS: "12" }
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 15000
+- tapOn: "Voltar ao treino"
+- extendedWaitUntil:
+    visible: "Adicionar série"
+    timeout: 10000
+- assertVisible: "23,75"
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 10000
+- assertVisible: "1\\.578 kg"
+- scrollUntilVisible:
+    element: "23,75 kg × 12"
+    direction: DOWN
+    centerElement: true
+
+# "Atualizar o treino com essas mudanças": o treino fica com o pullover e com quatro séries (EXECUCAO-008 C02).
+- scrollUntilVisible:
+    element: "Atualizar o treino com essas mudanças.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Atualizar o treino com essas mudanças.*"
+- takeScreenshot: ${PLAT}-e2e-03-53-atualizar-o-treino
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/sessao-reler-treinos.yaml
+- runFlow:
+    file: ../../subflows/sessao-abrir-treino.yaml
+    env:
+      CARTAO: ".*1 exercício.*"
+- repeat:
+    times: 4
+    while:
+      notVisible: "Pullover com halter"
+    commands:
+      - runFlow: ../../subflows/sessao-reler-treinos.yaml
+      - runFlow:
+          file: ../../subflows/sessao-abrir-treino.yaml
+          env:
+            CARTAO: ".*1 exercício.*"
+- assertVisible: "Pullover com halter"
+- assertVisible: "4 × 12.*"
+- assertNotVisible: "Barra fixa"
+- takeScreenshot: ${PLAT}-e2e-03-53-treino-atualizado
+
+# O histórico guarda as quatro séries, com 23,75 kg (EXECUCAO-002 C11).
+- runFlow:
+    file: ../../subflows/sessao-abrir-historico.yaml
+    env:
+      BUSCA: "pullover com h"
+      EXERCICIO: "Pullover com halter"
+      ESPERADO: ".*14 × 12.*14 × 12.*14 × 12.*23,75 × 12.*"
+- tapOn: "Ver histórico"
+- extendedWaitUntil:
+    visible: "1RM estimado por sessão: .*"
+    timeout: 20000
+- assertVisible: ".*14 × 12.*14 × 12.*14 × 12.*23,75 × 12.*"
+# Com uma só sessão do exercício ainda não há recorde (RN-SAU-EXERCICIO-007).
+- assertNotVisible: "Recordes"
+- takeScreenshot: ${PLAT}-e2e-03-53-historico

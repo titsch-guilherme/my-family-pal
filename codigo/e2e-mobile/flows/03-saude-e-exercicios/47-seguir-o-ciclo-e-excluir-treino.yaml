@@ -1,0 +1,217 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-008][RF-SAU-TREINO-010] 47 seguir o ciclo e excluir treino"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 47 — Seguir o ciclo do plano e excluir um treino (módulo 03). Caixa preta contra dev (ADR-0066): uma
+# conta vazia monta o ciclo "A, folga, B", faz os dois treinos na ordem, arrasta uma folga e, com o
+# plano por dia da semana, exclui o treino A, que já tem sessão. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-008 · C01 Salvar
+#   RF-SAU-TREINO-010 · C04 Próximo treino pula a folga; C06 Volta ao início
+#
+# A exclusão do treino é conferida aqui no plano; TREINO-005 C01, com o nome do treino no histórico, está na jornada 59.
+# As posições do Gherkin são do exemplo; aqui a folga é o Dia 2. TREINO-010 C07 (Reordenar o ciclo) é só do Android: no
+# iPhone a lista do plano não se arrasta (DIV-168).
+# TREINO-010 C02 e C03 (os tamanhos de ciclo do exemplo) estão na jornada 66.
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+
+# O ciclo: o treino A, uma folga e o treino B.
+- runFlow:
+    file: ../../subflows/plano-criar-plano.yaml
+    env:
+      PLANO: "Dois treinos"
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+      NOME: "A costas"
+- scrollUntilVisible:
+    element: "Adicionar folga"
+    direction: DOWN
+- tapOn: "Adicionar folga"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de 2 dias.·.1 treino, 1 folga.*"
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+- tapOn: "Adicionar treino"
+- extendedWaitUntil:
+    visible: "Entra no fim do plano de treino, como Dia 3\\."
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "flexão de braços"
+      EXERCICIO: "Flexão de braços"
+      NOME: "B peito"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de 3 dias.·.2 treinos, 1 folga.·.próximo: Dia 1, A costas"
+
+# Feito o Dia 1, ele mostra "hoje" (EXECUCAO-008 C01), o Dia 2 é a folga sugerida, o Dia 3 é o próximo e "Iniciar treino" abre o treino B (TREINO-010 C04).
+- tapOn: "Iniciar treino.·.Dia 1"
+- runFlow: ../../subflows/plano-fazer-treino.yaml
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ".*próximo: Dia 3, B peito"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "B peito"
+          direction: DOWN
+      - assertVisible:
+          text: "Folga sugerida entre treinos"
+          below: "A costas"
+          above: "B peito"
+      - assertVisible:
+          text: "Próximo"
+          rightOf: "B peito"
+      - assertNotVisible:
+          text: "Próximo"
+          index: 1
+      - assertVisible:
+          text: "hoje"
+          rightOf: "A costas"
+# No iPhone cada linha é lida inteira.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "A costas, .*hoje.*"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Folga, Folga sugerida entre treinos.*"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "B peito, .*Próximo.*"
+          direction: DOWN
+      - assertNotVisible: "A costas, .*Próximo.*"
+- takeScreenshot: ${PLAT}-e2e-03-47-proximo-pula-a-folga
+- tapOn: "Iniciar treino.·.Dia 3"
+- extendedWaitUntil:
+    visible: "Flexão de braços"
+    timeout: 30000
+
+# O Dia 3 é o último com treino: feito, o próximo volta a ser o Dia 1 (TREINO-010 C06).
+- runFlow: ../../subflows/plano-fazer-treino.yaml
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ".*próximo: Dia 1, A costas"
+- assertVisible: "Iniciar treino.·.Dia 1"
+
+# Arrastar a folga do Dia 2 para o começo renumera o ciclo, e as sessões continuam nos treinos (TREINO-010 C07, só no Android). A linha
+# só se solta depois de tocar e segurar; o gesto do Maestro não para no começo, então vai bem devagar: nos primeiros
+# instantes o dedo quase não anda, e o app entende como segurar.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: "Folga"
+            index: 0
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd
+      - swipe:
+          from:
+            text: "Folga"
+            index: 0
+          direction: UP
+          duration: 30000
+      - runFlow:
+          file: ../../subflows/plano-reler-ate-ver.yaml
+          env:
+            TEXTO: ".*próximo: Dia 2, A costas"
+      - scrollUntilVisible:
+          element: "B peito"
+          direction: DOWN
+      - assertVisible:
+          text: "A costas"
+          below: "Folga sugerida entre treinos"
+          above: "B peito"
+      - assertVisible:
+          text: "2"
+          leftOf: "A costas"
+      - assertVisible:
+          text: "hoje"
+          rightOf: "A costas"
+      - assertVisible:
+          text: "hoje"
+          index: 1
+      - takeScreenshot: ${PLAT}-e2e-03-47-ciclo-reordenado
+
+# Com o plano por dia da semana, o treino A fica na terça (no iPhone, sem o arrasto, na segunda). Excluído, ele sai da lista e do plano.
+- runFlow: ../../subflows/plano-abrir-semana.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: "Terça: A costas"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Segunda: .*|Horário de Segunda"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por dia da semana.·.2 treinos.*"
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "A costas"
+- tapOn: "Ações do treino"
+- waitForAnimationToEnd
+- tapOn: "Excluir treino"
+- extendedWaitUntil:
+    visible: "Excluir “A costas”\\?"
+    timeout: 10000
+- assertVisible: "Ele sai do plano. As sessões já registradas ficam."
+- waitForAnimationToEnd
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    notVisible: "Excluir “A costas”\\?"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por dia da semana.·.1 treino.·.*"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Terça"
+          direction: DOWN
+      - assertVisible:
+          text: "Folga"
+          above: "Terça"
+      - assertNotVisible: "A costas"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Folga, Segunda"
+          direction: DOWN
+      - assertNotVisible: "(.*, )?A costas(, .*)?"
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+- assertNotVisible: "(.*, )?A costas(, .*)?"
+- takeScreenshot: ${PLAT}-e2e-03-47-treino-excluido

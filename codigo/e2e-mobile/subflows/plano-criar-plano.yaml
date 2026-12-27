@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "criar um plano por estrutura com o primeiro treino"
+---
+# Nos Treinos sem plano: "Criar plano de treino" com o nome PLANO e o modelo por estrutura, que já vem escolhido. O plano
+# pede o primeiro treino, que vira o Dia 1. Termina na visão geral.
+# env: PLANO; BUSCA, EXERCICIO e NOME do primeiro treino.
+- scrollUntilVisible:
+    element: "Criar plano de treino"
+    direction: DOWN
+- tapOn: "Criar plano de treino"
+- extendedWaitUntil:
+    visible: "Modelo do plano de treino"
+    timeout: 10000
+- waitForAnimationToEnd
+- runFlow:
+    file: preencher.yaml
+    env:
+      CAMPO: "Nome"
+      TEXTO: ${PLANO}
+- runFlow:
+    file: salvar-dialogo.yaml
+    env:
+      AJUDA: "Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo."
+- runFlow:
+    file: plano-criar-treino.yaml
+    env:
+      BUSCA: ${BUSCA}
+      EXERCICIO: ${EXERCICIO}
+      NOME: ${NOME}
