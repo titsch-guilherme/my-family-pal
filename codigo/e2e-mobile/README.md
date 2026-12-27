@@ -14,7 +14,7 @@ e2e-mobile/
     ├── pre-voo.js                        # cria a conta de teste vazia (CMD-CreateTestAccount)
     ├── limpeza.js                        # apaga as contas que a jornada criou (onFlowComplete)
     ├── check-black-box.mjs               # falha se uma jornada usar mock, mfp.*, credencial fixa ou alvo local
-    └── rodar.sh                          # roda as jornadas de um módulo num aparelho
+    └── rodar.sh                          # roda as jornadas de um módulo num aparelho, ou só as de MFP_JORNADAS
 ```
 
 - **Conta vazia:** toda jornada começa com `runScript: scripts/pre-voo.js`, que cria a conta pela API e deixa `output.conta` (`email`, `senha`, `nome`). A senha é sorteada a cada execução. Uma segunda conta na mesma jornada: `env: { CONTA: "outra", NOME: "..." }` e `output.outra`.
@@ -34,8 +34,11 @@ e2e-mobile/
 cd codigo/e2e-mobile
 sh scripts/rodar.sh and 01-identidade-e-familia     # Android
 sh scripts/rodar.sh ios 01-identidade-e-familia     # iOS
+MFP_JORNADAS=02-receitas-da-familia,03-diario-alimentar sh scripts/rodar.sh and 02-alimentacao   # só estas jornadas
 node scripts/check-black-box.mjs                    # só a verificação de caixa preta
 ```
+
+**Quais jornadas rodar num PR (`DEC-2020`):** `jornadas_do_pr.py` lista as do que o PR muda, com o comando que as roda e guarda o resultado para a auditoria ([auditorias de desenvolvimento](../../06-qualidade/auditorias-de-desenvolvimento/README.md), passo 1). A escolha segue os `runFlow` e `runScript` de cada fluxo e o `when: platform:`; escreva o caminho do subflow por extenso, sem variável.
 
 **Trava de caixa preta (CI, job `caixa-preta` de `ci-e2e.yml`):** todo PR roda `check-black-box.mjs`. Fluxo novo é jornada real (entra por `subflows/entrar-conta-de-teste.yaml`) ou vira teste nativo com dados simulados no app; fluxo na variante Mock não entra. A lista `LEGACY` do verificador é a dívida dos fluxos mock que ainda existem, arquivo por arquivo: só diminui (o PR falha se ela crescer em relação à base, ou se listar arquivo que já saiu).
 
