@@ -16,7 +16,7 @@ import Testing
         await m.refresh()
         #expect(m.data?.member.id == World.t)
         m.sheet = .workoutActions
-        flow.push(.library(.newWorkout))
+        flow.push(.library(.newWorkout(NewWorkoutDraft(name: "Treino A"))))
         await w.gateway.removeMember(World.t)
         await m.refresh()
         #expect(m.data?.member.id == World.g)
