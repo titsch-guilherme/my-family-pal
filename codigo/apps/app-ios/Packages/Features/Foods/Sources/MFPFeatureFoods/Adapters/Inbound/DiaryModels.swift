@@ -77,7 +77,9 @@ public final class DiaryModel: FoodsCommandModel {
     /// Opens the diary of `memberId` (or the user) on `date` (or today). A later call, back on the diary, rereads the day: the menu
     /// or another member may have changed it meanwhile (as the web); after a change made here it rereads twice.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
-        if let day {
+        // Whom another screen opened meanwhile (the target's member chips, the menu) is whose diary shows here too: what
+        // is added next goes to that member (DIV-2123).
+        if let day, (changes.memberId ?? day.memberId) == day.memberId {
             let changed = changes.version != seenVersion
             seenVersion = changes.version
             await fetch(day)
@@ -89,7 +91,7 @@ public final class DiaryModel: FoodsCommandModel {
         do {
             let context = try await useCases.context()
             let today = useCases.today()
-            let d = Day(context: context, memberId: useCases.member(context, asked: memberId ?? changes.memberId), date: date ?? changes.date ?? today,
+            let d = Day(context: context, memberId: try useCases.member(context, asked: memberId ?? changes.memberId), date: date ?? changes.date ?? today,
                         today: today, now: useCases.now())
             await open(d)
         } catch {
@@ -106,7 +108,7 @@ public final class DiaryModel: FoodsCommandModel {
         guard var d = day else { return }
         clearError()
         d.date = date ?? d.date
-        if let memberId { d.memberId = useCases.member(d.context, asked: memberId) }
+        if let memberId { d.memberId = (try? useCases.member(d.context, asked: memberId)) ?? d.memberId }
         d.diary = .loading
         await open(d)
     }
@@ -169,7 +171,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it.
     public func atePlanned(_ plan: PlannedMeal) async {
-        await logPlanned(plan.meal, [PlannedPick(name: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion))])
+        await logPlanned(plan.meal, [PlannedPick(name: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion, plan.serving))])
     }
 
     /// RF-ALI-DIARIO-006, RN-ALI-DIARIO-020: "Registrar tudo" logs one entry per checked item; "Desfazer" removes them all.

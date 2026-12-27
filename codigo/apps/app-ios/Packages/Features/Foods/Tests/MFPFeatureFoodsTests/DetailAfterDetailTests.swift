@@ -1,4 +1,5 @@
 #if canImport(UIKit)
+import MFPDesignSystem
 import SwiftUI
 import Testing
 import UIKit
@@ -39,6 +40,23 @@ import UIKit
         flow.push(.detail(second))
         try await Task.sleep(for: .milliseconds(300))
         #expect(try await waitsForDetail(window))
+    }
+
+    @Test("[RF-ALI-ALIMENTO-019] C01 Usar no cardápio: um alimento depois de outro carrega o segundo")
+    func menuMealsAfterMenuMeals() async throws {
+        let w = FoodsWorld(), models = FoodsScreenModels()
+        func open(_ id: String) { models.prepare(.menuMeals(id), useCases: w.useCases, changes: w.changes) }
+        func loads(_ id: String) async throws -> Bool {
+            for _ in 0..<40 where models.family?.content?.food.foodId != id { try await Task.sleep(for: .milliseconds(50)) }
+            return models.family?.content?.food.foodId == id
+        }
+        open(first)
+        let window = show(FoodsCatalogScreen(screen: .menuMeals(first), models: models, snackbar: MfpSnackbarCenter(), flow: FoodsFlow()))
+        #expect(try await loads(first))
+        // The model changes with the screen already there, as when the stack opens it for another food.
+        open(second)
+        #expect(try await loads(second))
+        withExtendedLifetime(window) {}
     }
 }
 #endif
