@@ -309,7 +309,7 @@ public struct SessionView: View {
 
     private func chips(_ e: SessionExercise) -> some View {
         ChipFlow(spacing: MfpSpace.s2) {
-            MfpChip(T.sessionRestChip(Fmt.clock(e.restSeconds)), action: { model.sheet = .rest }) { MfpStrokeIcon(HealthGlyph.clock, size: 18) }
+            MfpChip(T.sessionRestChip(Fmt.clock(e.restSeconds)), action: { model.openRest() }) { MfpStrokeIcon(HealthGlyph.clock, size: 18) }
                 .disabled(model.isPreview)
             MfpChip(T.sessionHistory, action: { model.sheet = .history }) { MfpStrokeIcon(HealthGlyph.chart, size: 18) }
             MfpChip(T.healthNote, action: { model.openNote() }) { MfpStrokeIcon(HealthGlyph.note, size: 18) }
@@ -533,8 +533,8 @@ public struct SessionView: View {
             case .swap(let list)?: swap(e, list)
             case .add?: addSheet(e)
             case .note?: noteSheet
-            case .rest?: restSheet(e)
-            case .editSet?: editSetSheet(e)
+            case .rest?: restSheet(model.sheetExercise ?? e)
+            case .editSet?: editSetSheet(model.sheetExercise ?? e)
             case .permission?: permission(e, s)
             case .conflict(let open)?: conflict(open, s)
             case nil: EmptyView()
@@ -663,7 +663,7 @@ public struct SessionView: View {
 
     /// "Nota" do exercício (RF-SAU-EXECUCAO-006 C01), como no Android.
     private var noteSheet: some View {
-        MfpContainedSheet(model.session?.current.map { T.healthJoinDot(T.healthNote, $0.exercise.name(Fmt.language)) } ?? T.healthNote,
+        MfpContainedSheet(model.sheetExercise.map { T.healthJoinDot(T.healthNote, $0.exercise.name(Fmt.language)) } ?? T.healthNote,
                           closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             MfpField(T.healthNote, text: Binding(get: { model.noteText }, set: { model.noteText = $0 }), maxLength: SessionRules.noteMax,
                      onSubmit: { model.saveNote() })
