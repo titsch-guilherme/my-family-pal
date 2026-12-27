@@ -2665,7 +2665,8 @@
       ],
       "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=treinoEmAndamento",
@@ -2688,7 +2689,8 @@
       ],
       "descricao": "Cartão Continuar com o descanso correndo",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=treinoDescanso",

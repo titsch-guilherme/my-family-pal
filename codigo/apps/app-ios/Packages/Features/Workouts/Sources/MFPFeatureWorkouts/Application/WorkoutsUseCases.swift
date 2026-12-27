@@ -92,6 +92,8 @@ public struct WorkoutsUseCases: Sendable {
     public let ids: any IDGenerator
     private let currentUser: @Sendable () async -> String?
     private let closed = ClosedSessions()
+    /// A session on this device started, changed or ended.
+    public let sessionChanges = SessionChanges()
     /// `currentUser`: the signed-in user; the upload queue is kept per user, so another account on the device never sends it.
     public init(gateway: any WorkoutsGateway, store: any SessionStore, alerts: any RestAlerts, clock: any MFPClock, ids: any IDGenerator,
                 currentUser: @escaping @Sendable () async -> String? = { nil }) {
@@ -339,6 +341,7 @@ public struct WorkoutsUseCases: Sendable {
                                    freeName: freeName, history: [:])
         s.member = .init(name: member.name, dependent: member.isDependent)
         await store.save(s)
+        sessionChanges.send()
         return s
     }
 
@@ -355,6 +358,7 @@ public struct WorkoutsUseCases: Sendable {
     public func persist(_ s: WorkoutSession, language: AppLanguage) async {
         guard await !closed.contains(s.id) else { return }
         await store.save(s)
+        sessionChanges.send()
         await alerts.sessionChanged(s, language: language)
     }
 
@@ -401,6 +405,7 @@ public struct WorkoutsUseCases: Sendable {
     private func ended(_ s: WorkoutSession) async {
         await closed.add(s.id)
         await store.clear(memberId: s.memberId)
+        sessionChanges.send()
         await alerts.sessionEnded()
     }
 

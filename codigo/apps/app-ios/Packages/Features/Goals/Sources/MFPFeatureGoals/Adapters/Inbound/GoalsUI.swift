@@ -234,7 +234,10 @@ struct GoalsDock<Leading: View>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
-        let regular = sizeClass == .regular
+        MfpAboveDock { dock(regular: sizeClass == .regular) }
+    }
+
+    private func dock(regular: Bool) -> some View {
         HStack(spacing: 10) {
             if regular { Spacer(minLength: 0) }
             leading()

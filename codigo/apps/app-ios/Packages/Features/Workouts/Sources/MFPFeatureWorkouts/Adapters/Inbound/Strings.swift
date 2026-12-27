@@ -467,5 +467,11 @@ enum T {
     static var workoutsModelCycleHelp: String { pick("Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.", "Workouts and rest days in a sequence you follow at your own pace, with no fixed weekday.") }
     static var workoutsModelWeeklyHelp: String { pick("Cada treino num dia fixo da semana, com horário se quiser.", "Each workout on a fixed weekday, with a time if you want.") }
     static var workoutsSaveFailed: String { pick("Não foi possível salvar. Tente de novo.", "Couldn't save. Try again.") }
+    static func workoutsSessionBarLabel(_ workout: String, _ time: String, _ step: String) -> String { pick("Treino em andamento: \(workout), \(time), \(step). Continuar", "Workout in progress: \(workout), \(time), \(step). Continue") }
+    static func workoutsSessionBarPausedLabel(_ workout: String, _ time: String, _ step: String) -> String { pick("Treino pausado: \(workout), \(time), \(step). Continuar", "Workout paused: \(workout), \(time), \(step). Continue") }
+    static var workoutsSessionBarPaused: String { pick("Pausado", "Paused") }
+    static func workoutsSessionBarRestSpoken(_ seconds: Int) -> String { pick("descanso de \(seconds) segundos", "\(seconds) seconds of rest") }
+    static var workoutsSessionBarMinute: String { pick("1 minuto", "1 minute") }
+    static func workoutsSessionBarMinutes(_ minutes: Int) -> String { pick("\(minutes) minutos", "\(minutes) minutes") }
     static var workoutsPlaceRefused: String { pick("O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.", "The plan changed and the place you chose is gone. Save again to keep this as a free workout.") }
 }
