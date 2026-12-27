@@ -16,6 +16,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
     static let libraryTTL: TimeInterval = 60
+    /// Family exercises created here that the service does not list yet: its read side answers a little after the command,
+    /// and that copy of the library would hide them for a minute (DIV-2303).
+    private var created: [String: (exercise: Exercise, at: Date)] = [:]
+    /// Past this the service is right: the exercise may have been deleted on another device.
+    static let createdTTL: TimeInterval = 300
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
@@ -159,7 +164,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
         if asked == account {
-            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:] }
+            if let context, context.familyId != v.familyId { exerciseCache = [:]; libraryCache = [:]; created = [:] }
             context = v
         }
         return v
@@ -170,6 +175,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         context = nil
         exerciseCache = [:]
         libraryCache = [:]
+        created = [:]
     }
 
     public func members() async throws -> [HealthMember] {
@@ -194,8 +200,12 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func exercises() async throws -> [Exercise] {
         let asked = account
-        let out = try await library(memberId: nil).map(exercise)
-        if asked == account { for e in out { exerciseCache[e.id] = e } }
+        var out = try await library(memberId: nil).map(exercise)
+        guard asked == account else { return out }
+        let listed = Set(out.map(\.id))
+        created = created.filter { !listed.contains($0.key) && Date.now.timeIntervalSince($0.value.at) < Self.createdTTL }
+        out += created.values.sorted { $0.at < $1.at }.map(\.exercise)
+        for e in out { exerciseCache[e.id] = e }
         return out
     }
 
@@ -243,12 +253,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
             equipment: e.equipment.rawValue, logType: e.logType.rawValue, timerMode: Self.timerMode(e), duplicatedFrom: nil), idempotencyKey: e.id)
         let id = try Self.aggregateId(data)
-        var created = e
-        created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
+        let new = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
-        if asked == account { exerciseCache[id] = created }
+        if asked == account { exerciseCache[id] = new; created[id] = (new, .now) }
         libraryCache = [:]
-        return created
+        return new
     }
 
     public func updateCustomExercise(_ e: Exercise) async throws {
@@ -256,12 +265,14 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
             secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
+        created[e.id]?.exercise = e
         libraryCache = [:]
     }
 
     public func deleteCustomExercise(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
+        created[id] = nil
         libraryCache = [:]
     }
 
