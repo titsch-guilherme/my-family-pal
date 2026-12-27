@@ -32,7 +32,8 @@ data class EntryForm(val value: String = "", val date: LocalDate, val note: Stri
 
 sealed interface ProgressSheet {
     data class Record(val form: EntryForm) : ProgressSheet
-    data class Entry(val entryId: String, val form: EntryForm, val initial: Boolean) : ProgressSheet
+    /** [initial]: the start of the goal on screen. [deletable] is also false for the start of another goal of the same measure. */
+    data class Entry(val entryId: String, val form: EntryForm, val initial: Boolean, val deletable: Boolean = !initial) : ProgressSheet
 }
 
 /** Chart periods (RN-SAU-PROGRESSO-005): 2 months by default, then 6 months, 1 year and everything. */
@@ -221,7 +222,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
         if (!canEditEntries(entry.memberId)) return
         val initial = s.goals.any { it.initialEntryId == entryId && it.memberId == entry.memberId && (goalId == null || it.id == goalId) }
         clearError()
-        _sheet.value = ProgressSheet.Entry(entryId, EntryForm(formatMeasured(entry.metric, entry.value, locale), entry.date, entry.note ?: ""), initial)
+        _sheet.value = ProgressSheet.Entry(entryId, EntryForm(formatMeasured(entry.metric, entry.value, locale), entry.date, entry.note ?: ""), initial, deletable = !entry.startsGoal && s.goals.none { it.initialEntryId == entryId })
     }
 
     fun saveEntry() {
@@ -242,7 +243,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     /** RF-SAU-PROGRESSO-004: simple confirmation; the initial entry of a goal is refused (C02). */
     fun requestDeleteEntry() {
         val sheet = _sheet.value as? ProgressSheet.Entry ?: return
-        if (sheet.initial) return
+        if (!sheet.deletable) return
         _sheet.value = null
         _deleteEntry.value = sheet.entryId
     }
