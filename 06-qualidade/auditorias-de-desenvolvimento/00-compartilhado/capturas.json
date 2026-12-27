@@ -79,8 +79,8 @@
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
       "dados": "app com adaptadores simulados",
-      "sha": "3e54f21298",
-      "capturado_em": "2026-12-27T06:22:06",
+      "sha": "0f73274866",
+      "capturado_em": "2026-12-27T10:22:57",
       "origem": "roborazzi"
     },
     {
@@ -100,8 +100,8 @@
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
       "dados": "app com adaptadores simulados",
-      "sha": "3e54f21298",
-      "capturado_em": "2026-12-27T06:22:06",
+      "sha": "0f73274866",
+      "capturado_em": "2026-12-27T10:22:57",
       "origem": "roborazzi"
     },
     {
@@ -121,8 +121,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "3e54f21298",
-      "capturado_em": "2026-12-27T06:22:06",
+      "sha": "0f73274866",
+      "capturado_em": "2026-12-27T10:22:57",
       "origem": "roborazzi"
     },
     {
@@ -162,8 +162,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "3e54f21298",
-      "capturado_em": "2026-12-27T06:22:06",
+      "sha": "0f73274866",
+      "capturado_em": "2026-12-27T10:22:57",
       "origem": "roborazzi"
     },
     {
@@ -184,8 +184,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "3e54f21298",
-      "capturado_em": "2026-12-27T06:22:06",
+      "sha": "0f73274866",
+      "capturado_em": "2026-12-27T10:22:57",
       "origem": "roborazzi"
     },
     {
@@ -207,8 +207,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "3e54f21298",
-      "capturado_em": "2026-12-27T06:22:06",
+      "sha": "0f73274866",
+      "capturado_em": "2026-12-27T10:22:57",
       "origem": "roborazzi"
     },
     {
