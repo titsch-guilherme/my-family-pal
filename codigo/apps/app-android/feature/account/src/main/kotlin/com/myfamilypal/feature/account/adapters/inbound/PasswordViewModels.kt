@@ -61,8 +61,8 @@ abstract class PasswordScreenViewModel(
         }
     }
 
-    protected fun enter() {
-        flow.signedIn()
+    protected fun enter(session: SessionProvider) {
+        flow.signedIn(session.session.value?.userId)
         go(MfpRoute.AccountStart, reset = true)
     }
 
@@ -184,6 +184,7 @@ class ConfirmEmailViewModel @Inject constructor(
     passwords: PasswordLogin,
     private val gateway: PasswordGateway,
     flow: PasswordFlow,
+    private val session: SessionProvider,
 ) : CodeViewModel(passwords, flow) {
     /** The code works once: after it, trying again only signs in. */
     private var confirmed = false
@@ -201,7 +202,7 @@ class ConfirmEmailViewModel @Inject constructor(
         if (refused != null) return@submitCode refused.toProblem()
         confirmed = true
         when (val entered = passwords.signInWithPassword(account.email, account.password)) {
-            PasswordOutcome.Success -> null.also { enter() }
+            PasswordOutcome.Success -> null.also { enter(session) }
             // The shell shows the blocked screen in place of the app (RF-IDF-AUTH-012).
             PasswordOutcome.Blocked -> null
             is PasswordOutcome.Refused -> if (entered.reason == PasswordRefusal.WrongCredentials) {
@@ -255,7 +256,7 @@ class NewPasswordViewModel @Inject constructor(
     passwords: PasswordLogin,
     private val gateway: PasswordGateway,
     flow: PasswordFlow,
-    session: SessionProvider,
+    private val session: SessionProvider,
 ) : CodeViewModel(passwords, flow, signedIn = session.session.value != null) {
     private val _password = MutableStateFlow("")
     val password: StateFlow<String> = _password.asStateFlow()
@@ -283,7 +284,7 @@ class NewPasswordViewModel @Inject constructor(
                 backToProfile()
             } else if (refused == null) {
                 when (passwords.signInWithPassword(email, typed)) {
-                    PasswordOutcome.Success -> enter()
+                    PasswordOutcome.Success -> enter(session)
                     PasswordOutcome.Blocked -> Unit
                     is PasswordOutcome.Refused -> {
                         // The password is already the new one: the entry screen says so and asks for it.
