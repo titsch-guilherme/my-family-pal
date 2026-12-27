@@ -218,7 +218,7 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
                   await uc.discard(session);
                   setSession(null);
                 } catch {
-                  snackbar({ text: t.common.loadError, tone: 'error' });
+                  snackbar({ text: t.workouts.saveFailed, tone: 'error' });
                 } finally {
                   setStarting(false);
                 }
@@ -922,7 +922,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                   await uc.discard(session);
                   navigate(plan);
                 } catch {
-                  snackbar({ text: t.common.loadError, tone: 'error' });
+                  snackbar({ text: t.workouts.saveFailed, tone: 'error' });
                 }
               }}
             >
