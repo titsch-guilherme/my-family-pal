@@ -74,4 +74,15 @@ import Testing
         #expect(list.data?.member.memberId == G.theo && list.healthNotice)
         #expect(destination.memberId == G.theo && list.session.departures == 0)
     }
+
+    @Test("[RF-SAU-PROGRESSO-001] A pessoa sai logo depois do registro: a tela não lê de novo com os dados de quem usa o app")
+    func leavesAfterTheCommand() async throws {
+        destination.memberId = G.marina
+        let progress = ProgressModel(useCases: w.useCases, session: session, subject: .measure(.bodyWeight))
+        await progress.refresh()
+        let gateway = w.gateway
+        let done: Bool? = await progress.act({ _ in await gateway.removeMember(G.marina); return true }, settled: { _, _ in false })
+        #expect(done == true && progress.state == .failed(.forbidden))
+        #expect(progress.session.departures == 1)
+    }
 }

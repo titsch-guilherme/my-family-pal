@@ -224,7 +224,6 @@ struct HealthPage<Content: View, Dock: View>: View {
     }
 }
 
-/// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
 extension View {
     /// Shows the quick notice of the last action, on arriving or while the screen is open, once (DIV-2186).
     func goalsNotice(_ session: GoalsSession, on snackbar: MfpSnackbarCenter) -> some View {
@@ -260,6 +259,7 @@ struct GoalsNotRead: View {
     }
 }
 
+/// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
 struct GoalsDock<Leading: View>: View {
     let title: String
     var disabled = false

@@ -25,7 +25,6 @@ public enum GoalsFlashEvent: Equatable, Sendable {
     case entryRecorded(MeasureKey, unit: String, remaining: Double?)
     case entryUpdated
     case entryDeleted
-    case assessmentDeleted
     /// The service refused the command or did not answer: nothing was saved (DIV-2186).
     case failed
 }
@@ -169,6 +168,8 @@ public class GoalsActionModel {
             if let settled {
                 for wait in Self.settleWaits {
                     if let now = data, settled(now, value) { break }
+                    // The member left meanwhile: reading again would bring the data of who uses the app (DIV-2116).
+                    if case .failed(let error) = state, error.kind == .forbidden, !picksMember { break }
                     try? await Task.sleep(for: .milliseconds(wait))
                     await refresh()
                 }
@@ -675,7 +676,7 @@ public final class AssessmentModel: GoalsActionModel {
     public func deleteSaved() async -> Bool {
         guard let a = saved else { return false }
         let ok = await act { try await useCases.deleteAssessment($0, a) } != nil
-        if ok { session.flash = .assessmentDeleted; saved = nil }
+        if ok { saved = nil }  // no notice, as on the web: Medidas opens without the assessment
         return ok
     }
 

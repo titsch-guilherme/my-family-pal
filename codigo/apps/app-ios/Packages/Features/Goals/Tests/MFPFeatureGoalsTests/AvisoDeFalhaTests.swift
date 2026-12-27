@@ -128,6 +128,11 @@ import AppKit
         await w.gateway.setFailingCommands(true)
         #expect(await m.deleteSaved() == false)
         #expect(session.flash == .failed && m.saved != nil)
+        // Deleted, no notice goes to Medidas: "Registro salvo." would be wrong there.
+        session.flash = nil
+        await w.gateway.setFailingCommands(false)
+        #expect(await m.deleteSaved())
+        #expect(session.flash == nil && m.saved == nil)
     }
 
     #if canImport(AppKit)

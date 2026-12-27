@@ -12,7 +12,6 @@ func flashText(_ e: GoalsFlashEvent) -> String {
         remaining.map { T.progressRecorded(GFmt.plain($0, unit, measure)) } ?? T.progressRecordedNoGoal
     case .entryUpdated: T.progressRecordedNoGoal
     case .entryDeleted: T.progressRecordedNoGoal
-    case .assessmentDeleted: T.progressRecordedNoGoal
     case .failed: T.commonNetwork
     }
 }
