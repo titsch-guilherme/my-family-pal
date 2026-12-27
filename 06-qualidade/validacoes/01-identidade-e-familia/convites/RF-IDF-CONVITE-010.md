@@ -28,7 +28,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` | E4 |
 | Contrato | `codigo/contratos/family/events/InviteAccepted.v1.json` | `80d1e006eecb5ed0` | E2 |
 | Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` | E2 |
-| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E4 |
+| Tela | `identidade-e-familia/AceitarConvite` | `37c68950fc9cd51e` | E10 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -44,19 +44,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Aceite com login | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Aceite com login | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Aceite com login | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E7 | passou |
-| C01 Aceite com login | and | mockado (tela Compose no Robolectric, adaptadores em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C01 Aceite com login | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E9 | passou |
+| C01 Aceite com login | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C01 Aceite com login | and | mockado (tela Compose no Robolectric, adaptadores em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C01 Aceite com login | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Aceite com login | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Aceite com sessão já aberta e sem família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts` | Local (Vitest) | E4 | passou |
-| C02 Aceite com sessão já aberta e sem família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E8 | passou |
-| C02 Aceite com sessão já aberta e sem família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C02 Aceite com sessão já aberta e sem família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Aceite com sessão já aberta e sem família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Aceite com sessão já aberta e sem família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Aceite com sessão já aberta e sem família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Convite expira entre a abertura e o aceite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts` | Local (Vitest) | E4 | passou |
-| C03 Convite expira entre a abertura e o aceite | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E8 | passou |
-| C03 Convite expira entre a abertura e o aceite | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C03 Convite expira entre a abertura e o aceite | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E9 | passou |
+| C03 Convite expira entre a abertura e o aceite | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Convite expira entre a abertura e o aceite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 
 ## 2. Execuções
@@ -73,6 +73,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
 | E7 | 2026-12-23 | `6fc314770` | Local macOS: Gradle JVM (Android) e swift test (iOS) | passou | a mesma execução da E9 do RF-IDF-AUTH-005, no [PR 463](https://github.com/titsch-guilherme/my-family-pal/pull/463): Android família 356; iOS família 232. Desde então a tela do aceite e o `Sheet` não mudaram, e o fluxo só mudou de texto no README (r34, DEC-1662) |
 | E8 | 2026-12-26 | `c5c4f1e19` | Local Linux (nuvem): Vitest (web-app), teclado e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#813 (branch `claude/sair-da-familia-web`, DIV-2122); web: família 202 e teclado 16; capturas do módulo a partir de 95% do protótipo |
+| E9 | 2026-12-26 | `a11a3969d` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR da branch `claude/project-thread-ir8laz` (DIV-2190, DIV-2191 e DIV-2192); web: conta 24, família 217, shell 162; capturas do módulo a partir de 95% do protótipo |
+| E10 | 2026-12-26 | `59538cff1` | CI `ci-app-android` (JVM, app inteiro) | passou | [execução 51957471283](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51957471283), na `main` |
 
 ## 3. RNF verificados junto
 
@@ -91,6 +93,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só web: Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E6 |
 | V5 | 2026-12-26 | só and, ios: Componente `Sheet` falta em and, ios; Fluxo `identidade-e-familia/03-aceitar-convite` d0a13056→458ca73c | C01, C02, C03 | — | E7 |
 | V6 | 2026-12-26 | só web: Fluxo `identidade-e-familia/03-aceitar-convite` falta em web | C01, C02, C03 | — | E8 |
+| V7 | 2026-12-26 | só web: Tela `identidade-e-familia/AceitarConvite` 8e8304c3→37c68950 | C01, C02, C03 | — | E9 |
+| V8 | 2026-12-26 | só and: Tela `identidade-e-familia/AceitarConvite` falta em and, ios | C01, C02, C03 | — | E10 |
+| V9 | 2026-12-26 | só ios: Tela `identidade-e-familia/AceitarConvite` falta em ios | — | C01: a DIV-2190 só mudou no protótipo os estados de quem já está em outra família, que são do RF-IDF-CONVITE-013; C02: a DIV-2190 só mudou no protótipo os estados de quem já está em outra família, que são do RF-IDF-CONVITE-013; C03: a DIV-2190 só mudou no protótipo os estados de quem já está em outra família, que são do RF-IDF-CONVITE-013 | E10 |
 
 ## 5. Critérios retirados
 

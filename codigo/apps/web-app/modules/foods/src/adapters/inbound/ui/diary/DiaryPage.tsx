@@ -18,17 +18,18 @@ import {
   energySummaryActionClass,
   useOnlineStatus,
   useSnackbar,
+  iconButtonClass,
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
-import { useRef, useState, type ReactNode } from 'react';
+import { DestinationSectionNav, ShoppingListLink } from '@mfp/web-navigation/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal, type PlannedMeal } from '../../../../domain/diary.ts';
 import { authorName } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
-import { BackIcon, MoreIcon } from '../icons.tsx';
+import { BackIcon, CartIcon, MoreIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
@@ -146,6 +147,14 @@ export function DiaryPage() {
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const [plannedOpen, setPlannedOpen] = useState<Meal | null>(null);
+  // Who left the family with a sheet open gave place to the user: it would change the wrong person's data (DIV-2148).
+  useEffect(() => {
+    setAddOpen(false);
+    setMoreOpen(false);
+    setItemOpen(null);
+    setCopyTo(null);
+    setPlannedOpen(null);
+  }, [params.gone]);
   const dateInput = useRef<HTMLInputElement>(null);
   // RN-ALI-DIARIO-019: offline the diary is read only, with the days already on this device; changing it says so and
   // nothing is queued.
@@ -168,9 +177,14 @@ export function DiaryPage() {
       // Prototype Diario `marina` and `lia`: another member's diary names them in the overline.
       {...(!params.self && params.member ? { overline: `${t.nav.nutrition} · ${params.member.displayName}` } : {})}
       actions={
-        <IconButton label={t.nutrition.moreActions} onClick={() => setMoreOpen(true)}>
-          <MoreIcon />
-        </IconButton>
+        <>
+          <ShoppingListLink label={t.shopping.title} className={iconButtonClass()}>
+            <CartIcon />
+          </ShoppingListLink>
+          <IconButton label={t.nutrition.moreActions} onClick={() => setMoreOpen(true)}>
+            <MoreIcon />
+          </IconButton>
+        </>
       }
     />
   );

@@ -1,0 +1,63 @@
+appId: ${APP_ID}
+name: "trocar de conta e entrar na família pelo convite"
+---
+# Sai da conta DE, entra com a conta nova e aceita o convite dela. No Android o link abre no app. No iPhone de dev ele
+# abre no Safari (PQ-182): a pessoa aceita pelo web-app e depois entra no app, já na família.
+# env: DE (nome da conta atual na lista da Família); EMAIL e SENHA da conta que entra; LINK; BOTAO ("Aceitar convite" ou
+# "Vincular conta"); AREA (o que esperar na área principal). SAIR: "sim" se outra pessoa ainda vai aceitar um convite.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: trocar-de-conta.yaml
+          env:
+            DE: ${DE}
+            EMAIL: ${EMAIL}
+            SENHA: ${SENHA}
+      - extendedWaitUntil:
+          visible: "Aceitar e criar conta"
+          timeout: 30000
+      - tapOn: "Aceitar e criar conta"
+      - extendedWaitUntil:
+          visible: "Criar família"
+          timeout: 30000
+      - openLink: ${LINK}
+      - extendedWaitUntil:
+          visible: ${BOTAO}
+          timeout: 30000
+      - tapOn: ${BOTAO}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: entrar-conta-de-teste-no-safari.yaml
+          env:
+            EMAIL: ${EMAIL}
+            SENHA: ${SENHA}
+      - extendedWaitUntil:
+          visible: "Aceitar e criar conta"
+          timeout: 30000
+      - tapOn: "Aceitar e criar conta"
+      - extendedWaitUntil:
+          visible: "Criar família"
+          timeout: 30000
+      - runFlow:
+          file: aceitar-convite-no-safari.yaml
+          env:
+            LINK: ${LINK}
+            BOTAO: ${BOTAO}
+      - runFlow:
+          when:
+            true: ${typeof SAIR !== 'undefined' && SAIR == 'sim'}
+          file: sair-no-safari.yaml
+      - runFlow:
+          file: trocar-de-conta.yaml
+          env:
+            DE: ${DE}
+            EMAIL: ${EMAIL}
+            SENHA: ${SENHA}
+- extendedWaitUntil:
+    visible: ${AREA}
+    timeout: 30000

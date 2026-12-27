@@ -43,9 +43,17 @@ public enum AccountRules {
     public static func startDestination(_ context: AccountContext?) -> StartDestination {
         guard let context else { return .terms }
         // New version of the terms (RF-IDF-AUTH-011 C03): must accept again to continue.
-        if let accepted = context.termsAcceptedVersion, accepted != termsInForce(context) { return .terms }
-        return context.familyName == nil ? .createFamily : .home
+        return needsNewAcceptance(context) ? .terms : afterTerms(context)
     }
+
+    /// A newer version of the terms is in force than the one the account accepted (RF-IDF-AUTH-011 C03).
+    public static func needsNewAcceptance(_ context: AccountContext) -> Bool {
+        guard let accepted = context.termsAcceptedVersion else { return false }
+        return accepted != termsInForce(context)
+    }
+
+    /// Where the person goes once the terms in force are accepted.
+    public static func afterTerms(_ context: AccountContext?) -> StartDestination { context?.familyName == nil ? .createFamily : .home }
 
     public static func firstName(_ name: String) -> String { name.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? "" }
 }

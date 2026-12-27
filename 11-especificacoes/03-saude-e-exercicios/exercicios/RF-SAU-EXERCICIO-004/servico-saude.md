@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 3c01cfec64ad3c23
-atualizado: 2026-12-24
+base: 0945b46d254f92e3
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-EXERCICIO-004 · servico-saude — Editar e excluir exercício personalizado
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r07 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-26-r40 (2026-12-26) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -52,7 +52,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXERCICIO-003` | **Personalizado pertence à família**, não ao membro: todos os membros o veem; adultos criam, editam e excluem; dependente com conta cria e edita só os que ele criou. Nomes podem repetir os da base (aparecem com o selo "Da família"). Ao sair da família, os personalizados que o membro criou ficam com a família. |
-| `RN-SAU-EXERCICIO-005` | Excluir um personalizado o tira dos treinos que o usam (com aviso de quantos) e mantém sessões, histórico e recordes com o nome da época. Confirmação simples. Exercício base não é editado nem excluído pela família; "Duplicar como personalizado" copia os atributos para a família. |
+| `RN-SAU-EXERCICIO-005` | Excluir um personalizado o tira dos treinos que o usam (com aviso de quantos) e mantém sessões, histórico e recordes com o nome da época. Confirmação simples. Se ele é o único exercício de um treino, a exclusão é recusada e nada muda, porque um treino precisa de pelo menos um exercício (`RN-SAU-TREINO-004`). Exercício base não é editado nem excluído pela família; "Duplicar como personalizado" copia os atributos para a família. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/regras-de-negocio/README.md).
 
@@ -69,6 +69,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Editar | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-004.test.ts` |
 | C02 Excluir em uso | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-004.test.ts` |
 | C03 Exercício base não é editável | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-004.test.ts` |
+| C04 Excluir o único exercício de um treino | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-004.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-004] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-004 codigo/` achar todos.
 
@@ -87,9 +88,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-EXERCICIO-004` | `923a976aa38d23f3` |
 | Cenário | `Editar` | `8f6f0720d6a2cc62` |
 | Cenário | `Excluir em uso` | `646dd7cbb7907744` |
+| Cenário | `Excluir o único exercício de um treino` | `6295858eb82e1740` |
 | Cenário | `Exercício base não é editável` | `3c476fb22ef01e28` |
 | RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` |
-| RN | `RN-SAU-EXERCICIO-005` | `433f9b2ca641d61b` |
+| RN | `RN-SAU-EXERCICIO-005` | `83c268add8316e49` |
 | Contrato | `codigo/contratos/health/commands/DeleteCustomExercise.v1.json` | `2880b87dbf47fd3c` |
 | Contrato | `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` | `69ccebd1562c1fed` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseDeleted.v1.json` | `020f394088319d59` |
@@ -109,3 +111,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` (c40f681f→69ccebd1) |
+| 2026-12-26 | base alterada | Cenário `Excluir o único exercício de um treino` (novo); RN `RN-SAU-EXERCICIO-005` (433f9b2c→83c268ad) |

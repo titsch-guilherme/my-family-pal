@@ -7,8 +7,9 @@ import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
 import { resumeWorkout } from '../domain/session-pause.ts';
 import { lastNoteOf, suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
+import { byDuration } from '../domain/plan.ts';
 import type { ExerciseHistoryItem, Member } from '../domain/workouts.ts';
-import { afterLog, currentExercise, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionProgress, type SessionSet } from '../domain/session.ts';
+import { afterLog, currentExercise, doneSets, isFinished, logSet, setValues, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionProgress, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
 import type { SessionGateway } from '../domain/session-gateway.ts';
 import type { Call } from '../domain/household-gateway.ts';
@@ -227,10 +228,25 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
       }
     },
 
+    /** Values of a set of the last session, for an exercise that takes the place of another today (C09); empty without one. */
+    async lastSet(memberId: string, ex: Pick<SessionExercise, 'exerciseId' | 'logType'>): Promise<SessionSet> {
+      try {
+        const history = await session.exerciseHistory(memberId, ex.exerciseId);
+        const durationSeconds = lastDurationOf(history);
+        if (byDuration(ex.logType)) return durationSeconds ? { durationSeconds } : {};
+        const { reps, loadKg } = history[0]?.sets[0] ?? {};
+        return setValues({ reps, loadKg });
+      } catch {
+        return {};
+      }
+    },
+
     exerciseHistory: (memberId: string, exerciseId: string, call?: Call) => session.exerciseHistory(memberId, exerciseId, call),
     async exerciseChoices(s: ActiveSession, exerciseId: string | null, text: string, call?: Call) {
-      // The session already has these: neither a swap (RN-SAU-TREINO-014) nor an addition offers them again.
-      const inSession = new Set(s.exercises.map((e) => e.exerciseId));
+      // The session already has these: neither a swap (RN-SAU-TREINO-014) nor an addition offers them again. The exercise
+      // just swapped with sets done is the exception: the one in its place can give it back.
+      const back = s.exercises.find((e, i) => e.replaced && s.exercises[i + 1]?.exerciseId === exerciseId && doneSets(s.exercises[i + 1]!) === 0);
+      const inSession = new Set(s.exercises.filter((e) => e !== back).map((e) => e.exerciseId));
       return (await session.exerciseChoices(s.memberId, exerciseId, text, call)).filter((c) => !inSession.has(c.exercise.exerciseId));
     },
   };

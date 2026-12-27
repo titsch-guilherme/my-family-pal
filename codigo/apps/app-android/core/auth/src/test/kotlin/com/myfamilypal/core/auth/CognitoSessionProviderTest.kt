@@ -1,6 +1,7 @@
 package com.myfamilypal.core.auth
 
 import kotlinx.coroutines.async
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import java.util.Base64
@@ -64,6 +65,43 @@ class CognitoSessionProviderTest {
         AuthRedirects.deliver("com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=${stateOf(opened)}")
         assertEquals(SignInOutcome.Success, result.await())
         assertTrue(!provider.authorizeUrl("c", "s").contains("prompt="))
+    }
+
+    /** The outcome of a reauthentication that comes back with [response], over the session of [store]. */
+    private suspend fun TestScope.reauthenticated(endpoint: FakeEndpoint, store: MemoryStore): Pair<SignInOutcome, CognitoSessionProvider> {
+        var opened = ""
+        val provider = CognitoSessionProvider(config, endpoint, store, { opened = it })
+        val result = async { provider.reauthenticate() }
+        yield()
+        AuthRedirects.deliver("com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        return result.await() to provider
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C02 reauthentication with another account is refused and keeps the current session (DIV-2140)`() = runTest {
+        val ana = Tokens(jwt("""{"sub":"s-1","mfp:uid":"u-ana","exp":4102444800}"""), null, "refresh-ana", Long.MAX_VALUE)
+        val store = MemoryStore(ana)
+        val other = jwt("""{"sub":"s-2","mfp:uid":"u-bia","exp":4102444800}""")
+        val endpoint = FakeEndpoint(TokenResponse(other, null, "refresh-bia", 3600))
+        val (outcome, provider) = reauthenticated(endpoint, store)
+        assertEquals(SignInOutcome.Failed, outcome)
+        assertEquals("u-ana", provider.session.value?.userId)
+        assertEquals(ana.accessToken, provider.accessToken())
+        assertEquals(ana, store.value)
+        assertEquals(listOf("refresh-bia"), endpoint.revoked)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C02 reauthentication with the same account takes the new tokens (DIV-2140)`() = runTest {
+        // The old token has no `mfp:uid`; the `sub` tells it is the same account.
+        val store = MemoryStore(Tokens(jwt("""{"sub":"s-1","exp":4102444800}"""), null, "refresh-old", Long.MAX_VALUE))
+        val fresh = jwt("""{"sub":"s-1","mfp:uid":"u-ana","exp":4102444800}""")
+        val endpoint = FakeEndpoint(TokenResponse(fresh, null, "refresh-new", 3600))
+        val (outcome, provider) = reauthenticated(endpoint, store)
+        assertEquals(SignInOutcome.Success, outcome)
+        assertEquals("u-ana", provider.session.value?.userId)
+        assertEquals("refresh-new", store.value?.refreshToken)
+        assertTrue(endpoint.revoked.isEmpty())
     }
 
     @Test
@@ -240,6 +278,35 @@ class CognitoSessionProviderTest {
         AuthRedirects.deliver("x:/oauth2redirect?code=abc&state=${stateOf(opened)}")
         assertEquals(SignInOutcome.Blocked, second.await())
         assertTrue(refusedByToken.blocked.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) a reauthentication refused by the block keeps the session, for the account may be another one (DIV-2143)`() = runTest {
+        var opened = ""
+        val byRedirectStore = MemoryStore(live)
+        val byRedirect = CognitoSessionProvider(config, FakeEndpoint(null), byRedirectStore, { opened = it })
+        val first = async { byRedirect.reauthenticate() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?error=invalid_request&error_description=${blockedText.replace(' ', '+')}&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Failed, first.await())
+
+        val byTokenStore = MemoryStore(live)
+        val byToken = CognitoSessionProvider(config, BlockedEndpoint(), byTokenStore, { opened = it })
+        val second = async { byToken.reauthenticate() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Failed, second.await())
+
+        for ((provider, store) in listOf(byRedirect to byRedirectStore, byToken to byTokenStore)) {
+            assertTrue(!provider.blocked.value)
+            assertEquals("u-1", provider.session.value?.userId)
+            assertEquals(live, store.value)
+        }
+
+        // The current account is the blocked one: the next service request says so.
+        byRedirect.block()
+        assertTrue(byRedirect.blocked.value)
+        assertNull(byRedirect.session.value)
     }
 
     @Test

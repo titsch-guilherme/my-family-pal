@@ -6,6 +6,7 @@ import SwiftUI
 public struct WorkoutsRootView: View {
     let useCases: WorkoutsUseCases
     let sectionNav: AnyView
+    let sessionBar: SessionBarModel?
     let onDepthChange: (Bool) -> Void
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
@@ -15,15 +16,16 @@ public struct WorkoutsRootView: View {
     @State private var library: LibraryModel?
     @State private var exercise: ExerciseModel?
     @State private var summary: SummaryModel?
+    @State private var plans: PlansModel?
     @State private var savedSummary: SavedSummaryModel?
     /// O treino salvo que o app pediu para mostrar ("Abrir resumo" do assistente).
     let savedSession: String?
     let onSavedSessionClosed: (_ back: Bool) -> Void
 
     /// `onSavedSessionClosed`: o resumo pedido saiu da tela; `back` diz que foi por "Voltar".
-    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, savedSession: String? = nil,
-                onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
-        self.useCases = useCases; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, sessionBar: SessionBarModel? = nil,
+                savedSession: String? = nil, onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+        self.useCases = useCases; self.sectionNav = sectionNav; self.sessionBar = sessionBar; self.onDepthChange = onDepthChange
         self.savedSession = savedSession; self.onSavedSessionClosed = onSavedSessionClosed
         flow.freeWorkoutName = T.workoutsFreeWorkout
         flow.language = Fmt.language
@@ -43,6 +45,12 @@ public struct WorkoutsRootView: View {
             .onChange(of: savedSession) { _, _ in openSaved() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
             .onAppear { openSaved(); prepare(); onDepthChange(!flow.stack.isEmpty) }
+            // "Continuar" on the card of the main screens (RF-SAU-EXECUCAO-015 C01).
+            .onChange(of: sessionBar?.requested, initial: true) { _, requested in
+                guard let requested else { return }
+                sessionBar?.requested = nil
+                flow.goOn(with: requested)
+            }
     }
 
     private func openSaved() {
@@ -57,7 +65,12 @@ public struct WorkoutsRootView: View {
         case .library(let p): if library?.purpose != p { library = LibraryModel(purpose: p, useCases: useCases, flow: flow) }
         case .exercise(let id), .history(let id): if exercise?.exerciseId != id { exercise = ExerciseModel(exerciseId: id, useCases: useCases, flow: flow) }
         case .summary: if summary == nil { summary = SummaryModel(useCases: useCases, flow: flow) }
-        case .plan: summary = nil; savedSummary = nil; Task { await training.refresh() }
+        case .plan:
+            summary = nil; savedSummary = nil; plans = nil
+            // Each "Novo treino" starts without anything chosen.
+            if case .newWorkout? = library?.purpose { library = nil }
+            Task { await training.refresh() }
+        case .plans: if plans == nil { plans = PlansModel(training: training) }
         case .session: summary = nil
         case .savedSummary(let id): if savedSummary?.sessionId != id { savedSummary = SavedSummaryModel(sessionId: id, useCases: useCases, flow: flow) }
         case .editWorkout: break
@@ -97,6 +110,8 @@ public struct WorkoutsRootView: View {
                         onDetail: { flow.push(.exercise($0)) })
         case .summary:
             if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
+        case .plans:
+            if let plans { PlansView(model: plans, onBack: { flow.pop() }) }
         case .savedSummary:
             if let savedSummary {
                 SavedSummaryView(model: savedSummary, onBack: { onSavedSessionClosed(true); flow.pop() }).id(ObjectIdentifier(savedSummary))

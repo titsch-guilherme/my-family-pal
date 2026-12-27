@@ -183,6 +183,8 @@ export interface SessionExercise {
   readonly skipped?: boolean;
   /** Exercise of the workout this one was done in place of today; null when it was added today; absent when the client did not say (DIV-166). */
   readonly replacesExerciseId?: string | null;
+  /** Swapped after some of its sets: it stays with those, and the exercise that took its place comes later (RN-SAU-EXECUCAO-006). */
+  readonly replaced?: boolean;
 }
 
 export interface Session extends DocBase<'SESSION'> {

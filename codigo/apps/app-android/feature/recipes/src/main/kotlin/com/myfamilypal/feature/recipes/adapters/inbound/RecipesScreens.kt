@@ -113,6 +113,7 @@ internal fun RecipesScreen(
         title = stringResource(R.string.recipes_title),
         snackbar = snackbar,
         back = false,
+        actions = { ShoppingListButton() },
         fab = if (s != null && s.context.canEdit && !s.emptyFamily && !s.fromApp) ({ MfpFab(addLabel, onCreate) }) else null,
     ) {
         SectionNav()

@@ -2,9 +2,9 @@
 // skinfolds, full circumferences) with the "how to measure" of each; skinfolds estimate body fat for adults, from the
 // sex and date of birth of the health profile, checked or entered before calculating (RN-SAU-PROGRESSO-010, -011).
 
-import { ActionDock, Banner, Checkbox, Chip, ChipGroup, Dialog, EmptyState, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass } from '@mfp/ui';
+import { ActionDock, Banner, Checkbox, Chip, ChipGroup, Dialog, EmptyState, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import { ADULT_AGE, ageOn, entryKey, latestAdultBirthDate, parseDecimal, type AssessmentProtocolId, type HealthProfileChanges, type Household, type Sex } from '../../../domain/health.ts';
@@ -78,12 +78,14 @@ function protoSetup(proto: string | null) {
 /** /measurements/assessment — a new body assessment. */
 export function AssessmentPage() {
   const household = useHousehold();
-  const [paramMember] = useMemberParam(household.data);
+  const [paramMember, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const member = proto === 'dependente' && household.data ? (household.data.members.find((m) => m.kind === 'dependent') ?? paramMember) : paramMember;
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
+  const snackbar = useSnackbar();
   const save = useCommand(uc.recordBodyAssessment);
+  const sent = useRef<{ readonly content: string; readonly assessmentId: string } | null>(null);
   const saveProfile = useCommand(uc.updateHealthProfile);
   const [setup] = useState(() => protoSetup(proto));
   const [choice, setChoice] = useState<Choice>(setup.choice);
@@ -132,7 +134,7 @@ export function AssessmentPage() {
     setAllMeasures(kept.allMeasures);
   });
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh: Household = household.data;
   const forMember = memberQuery(hh, member);
   const dependent = member.kind === 'dependent';
@@ -166,20 +168,22 @@ export function AssessmentPage() {
   const back = `${routes.measurements.root()}${forMember}`;
 
   const submit = async () => {
-    const assessmentId = newId();
     // Only one of the two informed: it still goes into the health profile, and the skinfolds are saved without the estimate.
     const partial: HealthProfileChanges = estimates && !estimateInputs ? { ...(sex && sex !== profile.data?.sex ? { sex } : {}), ...(birthDate && !birthDateError && birthDate !== profile.data?.birthDate ? { birthDate } : {}) } : {};
     if (Object.keys(partial).length > 0) await saveProfile.mutateAsync([member.memberId, partial]);
-    await save.mutateAsync([
-      {
-        assessmentId,
-        memberId: member.memberId,
-        protocolId: protocol ? protocolId : null,
-        date,
-        measures: parsed.filter((p) => p.value !== null).map((p) => ({ measureId: p.id, value: p.value! })),
-        ...(estimateInputs ? { estimateInputs } : {}),
-      },
-    ]);
+    const assessment = {
+      memberId: member.memberId,
+      protocolId: protocol ? protocolId : null,
+      date,
+      measures: parsed.filter((p) => p.value !== null).map((p) => ({ measureId: p.id, value: p.value! })),
+      ...(estimateInputs ? { estimateInputs } : {}),
+    };
+    // The same assessment saved again after a lost answer is the same one. With other values it is another: for a known id
+    // the service answers with what it had saved, and the correction would be lost.
+    const content = JSON.stringify(assessment);
+    if (sent.current?.content !== content) sent.current = { content, assessmentId: newId() };
+    const { assessmentId } = sent.current;
+    await save.mutateAsync([{ assessmentId, ...assessment }]);
     forgetDraft();
     navigate(`${routes.measurements.root()}/assessment/${assessmentId}${forMember}`);
   };
@@ -370,7 +374,7 @@ export function AssessmentPage() {
             <button type="button" className="mfp-button mfp-button--text" onClick={() => setConfirm(false)}>
               {t.assessment.review}
             </button>
-            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending || saveProfile.isPending} onClick={() => void submit()}>
+            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending || saveProfile.isPending} onClick={() => void submit().catch(() => snackbar({ text: t.common.loadError, tone: 'error' }))}>
               {t.common.save}
             </button>
           </>
@@ -385,7 +389,7 @@ export function AssessmentResultPage() {
   useUnitsChoice();
   const { assessmentId } = useParams();
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const history = useHistory(member ? { memberId: member.memberId } : null);
   const goals = useGoals(member?.memberId, 'active');
@@ -394,7 +398,7 @@ export function AssessmentResultPage() {
   const remove = useCommand(uc.deleteBodyAssessment);
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;
-  if (!hh || !member || !history.data) return <LoadState of={[household, history]} />;
+  if (!hh || !member || !history.data) return <LoadState of={[familyRead, history]} />;
   const entries = history.data.items.filter((e) => e.assessmentId === assessmentId);
   const forMember = memberQuery(hh, member);
   const measuresHref = `${routes.measurements.root()}${forMember}`;

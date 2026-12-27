@@ -106,7 +106,16 @@ public final class AppRouter: Navigator {
     }
 
     /// RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto; o rail e a gaveta ficam sempre.
-    public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && atRoot && !keyboardOpen }
+    public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && onMainScreen(keyboardOpen: keyboardOpen) }
+
+    /// Tela principal, em qualquer forma da navegação, com o teclado fechado.
+    private func onMainScreen(keyboardOpen: Bool) -> Bool { atRoot && !keyboardOpen }
+
+    /// Onde o cartão do treino em andamento aparece (RF-SAU-EXECUCAO-015 C01 e C02): nas telas principais, menos em
+    /// Treinos, que já mostra o treino no próprio aviso.
+    public func showsSessionBar(keyboardOpen: Bool) -> Bool {
+        onMainScreen(keyboardOpen: keyboardOpen) && !(selectedTab == .health && section(of: .health) == .workouts)
+    }
 
     public func go(to route: Route) {
         launched = true
@@ -179,7 +188,26 @@ public final class AppRouter: Navigator {
         }
     }
 
-    /// Sessão encerrada (sair, excluir conta): volta à introdução; um convite aberto continua na frente.
+    /// Goes up when the person changes family by an invite: the app builds the main area again, because each destination
+    /// stays mounted with what it read of the previous family (DIV-2101).
+    public private(set) var familyChanges = 0
+
+    /// What the app erases and reads again when the family changes, given by the app: it runs before the main area is built again.
+    @ObservationIgnored public var onFamilyChange: (@MainActor () async -> Void)?
+
+    public func familyChanged() async {
+        familyPath = []
+        workoutsDeep = false
+        goalsDeep = false
+        foodsDeep = false
+        nutritionEntry = nil
+        DestinationMember.shared.memberId = nil
+        DestinationBadges.shared.clearAll()
+        await onFamilyChange?()
+        familyChanges += 1
+    }
+
+    /// Sessão encerrada (sair, excluir conta, renovação recusada): volta à introdução; um convite aberto continua na frente.
     /// As preferências são de cada membro (RN-APP-NAV-013): a sessão encerrada as esquece no aparelho, para quem entrar
     /// depois não herdar as de outro membro (DEC-034); elas continuam no serviço.
     public func sessionEnded() {

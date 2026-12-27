@@ -31,6 +31,36 @@ import Testing
         #expect(updated.items[0].sets.count == 4)
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C02 Atualizar o treino depois de trocar no meio: o novo toma o lugar com as séries do treino")
+    func updateWorkoutAfterSwapHalfway() async throws {
+        let w = await World()
+        let original = await w.workout("w-pull1")
+        var s = try await w.start("w-pull1")
+        SessionRules.logSet(&s, exercise: 1, set: 0, at: w.clock.now)
+        SessionRules.go(&s, to: 1)
+        SessionRules.swap(&s, to: ex("one-arm-dumbbell-row"), history: [])
+        #expect(SessionRules.swapToKeep(s)?.exercise.id == "one-arm-dumbbell-row" && SessionRules.structureChanged(s, original: original))
+        let updated = SessionRules.updatedWorkout(original, from: s, applyChanges: true, useLoads: false)
+        #expect(updated.items.count == original.items.count)
+        #expect(updated.items[1].exercise.id == "one-arm-dumbbell-row" && updated.items[1].sets.count == original.items[1].sets.count)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C02 A troca pulada depois não vai para o treino (DEC-566)")
+    func skippedSwapIsNotOffered() async throws {
+        let w = await World()
+        let original = await w.workout("w-pull1")
+        var s = try await w.start("w-pull1")
+        SessionRules.go(&s, to: 1)
+        SessionRules.swap(&s, to: ex("one-arm-dumbbell-row"), history: [])
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        SessionRules.go(&s, to: 1)
+        SessionRules.swap(&s, to: ex("plank"), history: [])
+        SessionRules.skip(&s)
+        #expect(SessionRules.swapToKeep(s) == nil && !SessionRules.structureChanged(s, original: original))
+        let updated = SessionRules.updatedWorkout(original, from: s, applyChanges: true, useLoads: false)
+        #expect(updated.items.map(\.exercise.id) == original.items.map(\.exercise.id) && updated.items.map(\.sets) == original.items.map(\.sets))
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo")
     func updateLoads() async throws {
         let w = await World()

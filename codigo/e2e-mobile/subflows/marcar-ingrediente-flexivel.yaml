@@ -1,0 +1,64 @@
+appId: ${APP_ID}
+name: "marcar ou desmarcar um ingrediente como flexível"
+---
+# Do detalhe de uma receita: abre a edição, toca em "Quantidade flexível" no ingrediente, salva e volta ao detalhe.
+# No Android a caixa é o nó que contém o rótulo. O Maestro não acha a caixa desmarcada por "checked: false" com
+# containsChild: desmarcada é o rótulo na tela sem nenhuma caixa marcada que o contenha.
+# env: INGREDIENTE (o nome, em regex), ANTES e DEPOIS ("true" ou "false": como a caixa está e como deve ficar).
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- tapOn: "Mais ações"
+- tapOn: "Editar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: ${INGREDIENTE}
+    direction: DOWN
+- tapOn: ${INGREDIENTE}
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Quantidade flexível"
+    direction: DOWN
+- runFlow:
+    when:
+      true: ${ANTES == "true"}
+    commands:
+      - assertVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
+- runFlow:
+    when:
+      true: ${ANTES == "false"}
+    commands:
+      - assertVisible: "Quantidade flexível"
+      - assertNotVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
+- tapOn: "Quantidade flexível"
+- runFlow:
+    when:
+      true: ${DEPOIS == "true"}
+    commands:
+      - assertVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
+- runFlow:
+    when:
+      true: ${DEPOIS == "false"}
+    commands:
+      - assertVisible: "Quantidade flexível"
+      - assertNotVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000

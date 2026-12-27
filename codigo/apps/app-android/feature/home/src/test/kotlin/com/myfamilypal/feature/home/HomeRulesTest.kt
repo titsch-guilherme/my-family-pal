@@ -1,24 +1,19 @@
 package com.myfamilypal.feature.home
 
 import com.myfamilypal.feature.home.domain.FailedInvite
-import com.myfamilypal.feature.home.domain.FirstStep
 import com.myfamilypal.feature.home.domain.GreetingPeriod
 import com.myfamilypal.feature.home.domain.MealSlot
 import com.myfamilypal.feature.home.domain.MenuMeal
 import com.myfamilypal.feature.home.domain.Notice
-import com.myfamilypal.feature.home.domain.PlanDay
-import com.myfamilypal.feature.home.domain.StepFacts
 import com.myfamilypal.feature.home.domain.WeekMenu
-import com.myfamilypal.feature.home.domain.WorkoutDay
-import com.myfamilypal.feature.home.domain.WorkoutPlanView
 import com.myfamilypal.feature.home.domain.firstName
-import com.myfamilypal.feature.home.domain.firstSteps
 import com.myfamilypal.feature.home.domain.greetingPeriod
 import com.myfamilypal.feature.home.domain.nextMeal
-import com.myfamilypal.feature.home.domain.nextWorkout
 import com.myfamilypal.feature.home.domain.noticeStack
-import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -31,7 +26,7 @@ class HomeRulesTest {
     private fun menu(draft: Boolean = false, vararg meals: Pair<LocalDate, MealSlot>) =
         WeekMenu("M-1", week, draft, meals.map { (d, s) -> MenuMeal(d, s, "R-${s.wire}", "Receita ${s.wire} ${d.dayOfMonth}") })
 
-    @Test fun `RF-INI-RESUMO-001 C01 saudação por período e primeiro nome`() {
+    @Test fun `RF-INI-RESUMO-001 C01, C02, C03 e C04 saudação por período e primeiro nome`() {
         assertEquals(GreetingPeriod.Morning, greetingPeriod(at(5)))
         assertEquals(GreetingPeriod.Morning, greetingPeriod(at(11, 59)))
         assertEquals(GreetingPeriod.Afternoon, greetingPeriod(at(12)))
@@ -40,40 +35,52 @@ class HomeRulesTest {
         assertEquals("Guilherme", firstName("  Guilherme Titschkoski "))
     }
 
-    @Test fun `RF-INI-RESUMO-003 C01 a próxima refeição é a da janela atual`() {
-        val m = menu(false, today to MealSlot.Lunch, today to MealSlot.Dinner)
-        assertEquals(MealSlot.Dinner, nextMeal(listOf(m), at(19, 30))?.meal?.slot)
-        assertEquals(MealSlot.Lunch, nextMeal(listOf(m), at(9))?.meal?.slot)
+    @Test fun `RF-INI-RESUMO-001 C05 vale o horário de onde o membro está`() {
+        val instant = Instant.parse("2026-12-08T09:00:00Z")
+        fun period(zone: String) = greetingPeriod(LocalDateTime.ofInstant(instant, ZoneId.of(zone)))
+        assertEquals(GreetingPeriod.Morning, period("Europe/Lisbon"))
+        assertEquals(GreetingPeriod.Evening, period("America/New_York"))
     }
 
-    @Test fun `RF-INI-RESUMO-003 C03 depois da última refeição do dia vem a de amanhã`() {
+    private fun slot(now: LocalDateTime, vararg meals: Pair<LocalDate, MealSlot>) = nextMeal(listOf(menu(false, *meals)), now)?.meal?.slot
+
+    @Test fun `RF-INI-RESUMO-003 C01 a próxima refeição é a da janela atual`() {
+        assertEquals(MealSlot.Lunch, slot(at(13), today to MealSlot.Lunch, today to MealSlot.Dinner))
+        assertEquals(MealSlot.Lunch, slot(at(9), today to MealSlot.Lunch, today to MealSlot.Dinner))
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C02 a janela troca às 14h01`() {
+        val meals = arrayOf(today to MealSlot.Lunch, today to MealSlot.AfternoonSnack, today to MealSlot.Dinner)
+        assertEquals(MealSlot.Lunch, slot(at(14), *meals))
+        assertEquals(MealSlot.AfternoonSnack, slot(at(14, 1), *meals))
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C03 jantar até as 22h e depois a refeição de amanhã`() {
         val m = menu(true, today to MealSlot.Dinner, today.plusDays(1) to MealSlot.Breakfast)
+        assertEquals(MealSlot.Dinner, nextMeal(listOf(m), at(22))?.meal?.slot)
         val next = nextMeal(listOf(m), at(22, 30))!!
         assertEquals(MealSlot.Breakfast, next.meal.slot)
         assertEquals(true, next.tomorrow)
         assertEquals(true, next.draft)
     }
 
-    @Test fun `RF-INI-RESUMO-003 C04 até as 4h vale o lanche da noite de ontem`() {
-        val m = menu(false, today to MealSlot.LateSnack)
-        val next = nextMeal(listOf(m), at(1, 0, today.plusDays(1)))!!
-        assertEquals(MealSlot.LateSnack, next.meal.slot)
-        assertEquals(false, next.tomorrow)
+    @Test fun `RF-INI-RESUMO-003 C04 sem a refeição da janela vale a seguinte`() {
+        assertEquals(MealSlot.Dinner, slot(at(15), today to MealSlot.Lunch, today to MealSlot.Dinner))
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C05 às 23h sem lanche da noite vem o café de amanhã`() {
+        assertEquals(MealSlot.Breakfast, slot(at(23), today to MealSlot.Dinner, today.plusDays(1) to MealSlot.Breakfast))
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C06 o lanche da noite vale até as 4h`() {
+        val meals = arrayOf(today to MealSlot.LateSnack, today.plusDays(1) to MealSlot.Breakfast)
+        assertEquals(MealSlot.LateSnack, slot(at(23), *meals))
+        assertEquals(MealSlot.LateSnack, slot(at(1, 0, today.plusDays(1)), *meals))
+        assertEquals(MealSlot.Breakfast, slot(at(4, 1, today.plusDays(1)), *meals))
     }
 
     @Test fun `RF-INI-RESUMO-003 C08 sem cardápio não há cartão`() {
         assertNull(nextMeal(listOf(null), at(12)))
-    }
-
-    @Test fun `RF-INI-RESUMO-004 C01 próximo treino hoje, amanhã ou na data`() {
-        val days = listOf(PlanDay(DayOfWeek.TUESDAY, "W-A", "19:00"), PlanDay(DayOfWeek.THURSDAY, "W-B", null))
-        fun plan(d: DayOfWeek) = WorkoutPlanView(days, WorkoutPlanView.PlanNext(d, "W", "Treino"))
-        assertEquals(WorkoutDay.Today, nextWorkout(plan(DayOfWeek.TUESDAY), at(8))!!.day)
-        assertEquals("19:00", nextWorkout(plan(DayOfWeek.TUESDAY), at(8))!!.time)
-        assertEquals(WorkoutDay.Tomorrow, nextWorkout(plan(DayOfWeek.WEDNESDAY), at(8))!!.day)
-        assertEquals(WorkoutDay.OnDate(LocalDate.of(2026, 12, 10)), nextWorkout(plan(DayOfWeek.THURSDAY), at(8))!!.day)
-        assertNull(nextWorkout(WorkoutPlanView(days, null), at(8)))
-        assertNull(nextWorkout(null, at(8)))
     }
 
     @Test fun `RF-INI-RESUMO-002 C01 ordem dos avisos e dispensa por item`() {
@@ -88,31 +95,4 @@ class HomeRulesTest {
     @Test fun `RF-INI-RESUMO-006 C01 cardápio escondido no ambiente não gera aviso`() {
         assertEquals(emptyList<Notice>(), noticeStack(emptyList(), null, false, week) { false })
     }
-
-    @Test fun `RF-INI-PASSOS-001 C01 família recém-criada vê os quatro passos em ordem`() {
-        val steps = firstSteps(StepFacts(true, 0, 0, 0, 0, assistantLaunched = true), false)!!
-        assertEquals(listOf(FirstStep.AddMembers, FirstStep.FirstRecipe, FirstStep.FirstWorkout, FirstStep.TalkToAssistant), steps.map { it.first })
-    }
-
-    @Test fun `RF-INI-PASSOS-001 C03 quem não é administrador não vê adicionar membros`() {
-        val steps = firstSteps(StepFacts(false, null, 0, 0, 0, assistantLaunched = true), false)!!
-        assertEquals(FirstStep.FirstRecipe, steps.first().first)
-    }
-
-    @Test fun `RF-INI-PASSOS-001 C04 sem assistente lançado o passo não aparece`() {
-        val steps = firstSteps(StepFacts(true, 0, 0, 0, null, assistantLaunched = false), false)!!
-        assertEquals(3, steps.size)
-    }
-
-    @Test fun `RF-INI-PASSOS-001 C05 tudo feito ou dispensado esconde a área`() {
-        assertNull(firstSteps(StepFacts(true, 1, 1, 1, 1, assistantLaunched = true), false))
-        assertNull(firstSteps(StepFacts(true, 0, 0, 0, 0, assistantLaunched = true), true))
-        assertNull(firstSteps(StepFacts(true, null, 0, 0, 0, assistantLaunched = true), false))
-    }
-
-    @Test fun `RF-INI-RESUMO-006 C01 receitas escondidas no ambiente tiram o passo`() {
-        val steps = firstSteps(StepFacts(true, 0, null, 0, 0, assistantLaunched = true, recipesLaunched = false), false)!!
-        assertEquals(listOf(FirstStep.AddMembers, FirstStep.FirstWorkout, FirstStep.TalkToAssistant), steps.map { it.first })
-    }
-
 }

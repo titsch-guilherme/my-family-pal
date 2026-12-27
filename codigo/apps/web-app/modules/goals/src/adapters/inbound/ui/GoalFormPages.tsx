@@ -39,7 +39,7 @@ function MeasureOption(props: { readonly measure: MeasureDef; readonly latest: P
 
 export function GoalCreatePage() {
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const [params] = useSearchParams();
   const askedMeasure = params.get('measure');
@@ -97,7 +97,7 @@ export function GoalCreatePage() {
     return map;
   }, [entries]);
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const back = `${routes.goals.root()}${forMember}`;

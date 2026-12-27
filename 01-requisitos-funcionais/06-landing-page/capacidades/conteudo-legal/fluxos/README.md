@@ -41,13 +41,13 @@ atualizado: 2026-12-08
 **Caminho feliz**
 1. A página explica o passo a passo no app e no navegador e o que é excluído.
 2. A pessoa toca em "Excluir pelo navegador".
-3. O `web-app` abre em `/app/` e a pessoa entra com Google.
+3. O `web-app` abre em `/app/` e a pessoa entra com o Google ou com e-mail e senha.
 4. A pessoa segue Perfil, "Excluir conta", reautentica e confirma (`FL-IDF-AUTH-05`, `RF-IDF-AUTH-010`).
 
 **Caminhos alternativos**
 - A1: no passo 2, a pessoa tem o app instalado e prefere excluir por lá: segue o passo a passo no app.
 - A2: no passo 1, a pessoa quer remover o perfil de um filho: a página orienta o caminho da tela Família (`RF-IDF-FAMILIA-007`).
-- A3: no passo 3, a pessoa não consegue mais entrar com a conta Google: escreve para o contato público `support@my-family-pal.com` (decidido em 2026-12-08, LND-P-03, PQ-234).
+- A3: no passo 3, a pessoa não consegue mais entrar na conta: escreve para o contato público `support@my-family-pal.com` (decidido em 2026-12-08, LND-P-03, PQ-234).
 
 **Erros**
 - E1: no passo 3, o `web-app` está indisponível: o erro é tratado pelo `web-app`; a página da landing continua disponível com o passo a passo.
