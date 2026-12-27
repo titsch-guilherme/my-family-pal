@@ -15,4 +15,16 @@ data class FamilySnapshot(
 interface FamilySnapshots {
     suspend fun read(): FamilySnapshot?
     suspend fun write(snapshot: FamilySnapshot)
+
+    /**
+     * A read of the account said the person is in a family, even if Família never opened here (DIV-2210). [mayOpen] is
+     * `false` with new terms to accept (RF-IDF-AUTH-011 C03): the app does not open offline, and the family stays stored.
+     */
+    suspend fun markFamily(mayOpen: Boolean)
+
+    /** The last read of the account, by [markFamily] or [write], lets the app open offline with the family. */
+    suspend fun hasFamily(): Boolean
+
+    /** The person has no family any more: neither the family nor the mark stays. */
+    suspend fun clear()
 }

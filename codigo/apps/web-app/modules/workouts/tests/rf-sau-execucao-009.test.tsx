@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-EXECUCAO-009 Retomar sessão interrompida, on the web-app over the fake gateways.
-import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
 import { doneSetCount } from '../src/domain/session.ts';
@@ -70,6 +70,25 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(within(dialog).getByRole('button', { name: 'Descartar' })).toBeTruthy();
     await click('Concluir com o que foi registrado');
     expect(await heading('Resumo do treino')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C03 descartar ao retomar: dois toques descartam uma vez só, e dá para tentar de novo se falhar (DIV-2089)', async () => {
+    let calls = 0;
+    let fail = () => undefined as void;
+    const fake = await open('/workouts/session?state=retomar', { edit: (f) => ((f.session as { discardSession: unknown }).discardSession = () => new Promise((_resolve, reject) => ((calls += 1), (fail = () => reject(new Error('down')))))) });
+    const dialog = within(await screen.findByRole('alertdialog', { name: 'Você deixou um treino aberto' }));
+    const discard = () => dialog.getByRole('button', { name: 'Descartar' }) as HTMLButtonElement;
+    const finish = () => dialog.getByRole('button', { name: 'Concluir com o que foi registrado' }) as HTMLButtonElement;
+    fireEvent.click(discard());
+    fireEvent.click(discard());
+    await waitFor(() => expect(finish().disabled).toBe(true));
+    expect(calls).toBe(1);
+    fail();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    await waitFor(() => expect(finish().disabled).toBe(false));
+    fireEvent.click(discard());
+    expect(calls).toBe(2);
+    expect(sessionOf(fake)).toBeTruthy();
   });
 
   it('[RF-SAU-EXECUCAO-009] C01 sair logo depois de começar: a lista mostra o treino em andamento mesmo com a leitura atrasada', async () => {
