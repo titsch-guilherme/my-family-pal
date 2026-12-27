@@ -218,11 +218,15 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** With another change on its way, what was read or saved is already old, and would undo on screen what comes next. */
     private fun waitsForAnother(): Boolean = (sending > 0).also { if (it) behind = true }
 
-    /** Without a member, the one chosen in another section of Saúde (RN-APP-NAV-008), then the last one shown here. */
+    /**
+     * The screen opened, or came back to the front. Without a member, the one chosen in another section of Saúde
+     * (RN-APP-NAV-008), then the last one shown here. Back from the session or the library, the workout that was open
+     * stays open (DIV-1615).
+     */
     fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
         viewModelScope.launch {
-            refresh(keepView = false)
+            refresh(entering = true)
             val member = ui?.overview?.member?.id ?: return@launch
             when (val back = workouts.takeReturnToPlan(member)) {
                 null -> Unit
@@ -251,8 +255,11 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         return vocabulary
     }
 
-    /** [quiet]: without an answer, what is on screen stays, for a read nobody asked for. */
-    private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false) {
+    /**
+     * [quiet]: without an answer, what is on screen stays, for a read nobody asked for. [entering]: the screen opened or
+     * came back to the front.
+     */
+    private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false, entering: Boolean = false) {
         val before = ui
         val v = readVocabulary()
         var days: Int
@@ -263,15 +270,24 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             r = workouts.overview(memberId)
         } while (at != changed && sending == 0)
         // A read started before the one on screen, and answered after it, would bring old days back.
-        if (days < daysShown || keepView && waitsForAnother()) return
+        if (days < daysShown || keepView && !entering && waitsForAnother()) return
         behind = false
         when (r) {
             is MfpResult.Success -> {
                 daysShown = days
                 // A read can take seconds while the projection catches up with a command (ADR-0078). What the person
                 // opened meanwhile (a workout, a day) stays: the E2E journey Android 03/06 against dev lost that tap.
-                val previous = ui?.takeIf { (keepView || it !== before) && it.overview.member.id == r.value.member.id }
-                _state.value = Load.Ready(previous?.with(r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
+                val shown = ui?.takeIf { (keepView || it !== before) && it.overview.member.id == r.value.member.id }
+                val previous = when {
+                    !entering || shown !== before -> shown
+                    // The workout that was open was deleted in its own screen: back to the overview.
+                    shown?.day?.id.let { id -> id != null && r.value.workouts.none { it.id == id } } -> null
+                    // The plan was archived or changed for another one: its open day is not a day of the new one.
+                    shown?.workoutId == null && shown?.overview?.plan?.id != r.value.plan?.id -> null
+                    else -> shown?.copy(overlay = null)
+                }
+                val names = v ?: previous?.vocabulary ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())
+                _state.value = Load.Ready(previous?.with(r.value)?.copy(vocabulary = names) ?: PlanUi(r.value, names))
             }
             is MfpResult.Failure -> if (!quiet) _state.value = Load.Failed(r.error)
         }
