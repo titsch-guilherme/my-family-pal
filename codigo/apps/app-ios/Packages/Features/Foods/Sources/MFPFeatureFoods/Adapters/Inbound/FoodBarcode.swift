@@ -76,7 +76,7 @@ struct FoodBarcodeView: View {
 
     var body: some View {
         let scan = model.scan
-        FoodsPage(title: { if case .typing = scan { T.addFoodTypeCode } else { T.addFoodScanTitle } }(), overline: T.navNutrition,
+        FoodsPage(title: { if case .typing = scan { T.addFoodTypeCode } else { T.addFoodScanTitle } }(), large: true,
                   onBack: { if scan == .camera { onBack() } else { model.openScanner() } }, maxWidth: 720, snackbar: snackbar) {
             switch model.context {
             case .loading: FoodsLoading()
