@@ -450,12 +450,47 @@ import UIKit
         }
     }
 
+    /// The detail with the family's video, or its sheet open with `link` typed (RF-SAU-EXERCICIO-007).
+    private func video(_ id: String, seeded: Bool = false, link: String? = nil, save: Bool = false) async throws {
+        let w = await World()
+        if seeded {
+            await w.gateway.seedVideo(exerciseId: "dumbbell-pullover", ExerciseVideo(url: "https://youtu.be/abc123XYZ_0", addedBy: World.g, addedAt: at(12, 15)))
+        }
+        let m = ExerciseModel(exerciseId: "dumbbell-pullover", useCases: w.uc, flow: flow(w))
+        await m.refresh()
+        if let link { m.editVideo(); m.videoLink = link }
+        if save { await m.saveVideo() }
+        try await Captura.gravar(id) { ExerciseView(model: m, history: false, addLabel: T.exercisesAddToWorkout, onBack: {}) }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-007] C01 biblioteca-exercicios-detalhe-video")
+    func bibliotecaDetalheVideo() async throws { try await video("biblioteca-exercicios-detalhe-video", seeded: true) }
+
+    @Test("[RF-SAU-EXERCICIO-007] C01 biblioteca-exercicios-adicionar-video")
+    func bibliotecaAdicionarVideo() async throws { try await video("biblioteca-exercicios-adicionar-video", link: "https://youtu.be/abc123XYZ_0") }
+
+    @Test("[RF-SAU-EXERCICIO-007] C03 biblioteca-exercicios-video-invalido")
+    func bibliotecaVideoInvalido() async throws { try await video("biblioteca-exercicios-video-invalido", link: "https://example.com/video", save: true) }
+
     @Test("[RF-SAU-EXERCICIO-005][RF-SAU-EXERCICIO-006] biblioteca-exercicios-historico")
     func bibliotecaHistorico() async throws {
         let w = await World()
         let m = ExerciseModel(exerciseId: "dumbbell-pullover", useCases: w.uc, flow: flow(w))
         await m.refresh()
         try await Captura.gravar("biblioteca-exercicios-historico") { ExerciseView(model: m, history: true, onBack: {}) }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-005] C03 biblioteca-exercicios-historico-membro")
+    func bibliotecaHistoricoMembro() async throws {
+        let w = await World()
+        // The two sessions of Marina in the prototype.
+        await w.gateway.setHistory(memberId: World.m, exerciseId: "back-squat", [
+            ExerciseHistoryEntry(sessionId: "m-1", date: at(11, 26), workoutName: "Treino livre", sets: [LoggedSet(loadKg: 55, reps: 8)]),
+            ExerciseHistoryEntry(sessionId: "m-2", date: at(12, 4), workoutName: "Treino livre", sets: [LoggedSet(loadKg: 60, reps: 8)]),
+        ])
+        let m = ExerciseModel(exerciseId: "back-squat", useCases: w.uc, flow: flow(w, member: World.m))
+        await m.refresh()
+        try await Captura.gravar("biblioteca-exercicios-historico-membro") { ExerciseView(model: m, history: true, onBack: {}) }
     }
 
     // MARK: ExecucaoTreino
@@ -480,6 +515,14 @@ import UIKit
     func execucaoDescanso() async throws {
         let w = await World()
         try await gravarSessao("execucao-treino-descanso", w, try await sessaoPullover(w, logFirst: true))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-006] C03 execucao-treino-primeira-vez")
+    func execucaoPrimeiraVez() async throws {
+        let w = await World()
+        // Nobody did the exercise before: no "Recorde", no last 1RM and no note of the last time.
+        await w.gateway.setHistory(memberId: World.g, exerciseId: "dumbbell-pullover", [])
+        try await gravarSessao("execucao-treino-primeira-vez", w, try await sessaoPullover(w, logFirst: true))
     }
 
     @Test("[RF-SAU-EXECUCAO-004] execucao-treino-descanso-fim")

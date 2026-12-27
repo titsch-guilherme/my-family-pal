@@ -39,6 +39,8 @@ import Testing
             "/CreateCustomExercise": #"{"commandId":"c","status":"completed","aggregateId":"fam-1"}"#,
             "/UpdateCustomExercise": #"{"commandId":"c","status":"completed"}"#,
             "/DeleteCustomExercise": #"{"commandId":"c","status":"completed"}"#,
+            "/GetExercise": #"{"exerciseId":"fam-1","origin":"family","name":"A","primaryMuscles":["back"],"secondaryMuscles":[],"equipment":"other","logType":"weight_reps","status":"active","createdBy":"m-lia","video":{"url":"https://youtu.be/abc123XYZ_0","addedBy":"m-marina","addedAt":"2026-12-07T12:00:00Z"}}"#,
+            "/SetExerciseVideo": #"{"commandId":"c","status":"completed"}"#,
             "/CreateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-new"}"#,
             "/UpdateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-1"}"#,
             "/DeleteWorkout": #"{"commandId":"c","status":"completed"}"#,
@@ -82,6 +84,8 @@ import Testing
         _ = try await gw.createCustomExercise(FakeWorkoutsGateway.boxStepUp)
         try await gw.updateCustomExercise(FakeWorkoutsGateway.boxStepUp)
         try await gw.deleteCustomExercise(id: "fam-box-step-up")
+        _ = try await gw.setVideo(exerciseId: "fam-1", url: "https://youtu.be/abc123XYZ_0")
+        _ = try await gw.setVideo(exerciseId: "fam-1", url: nil)
         _ = try await gw.saveWorkout(workout)
         _ = try await updating.saveWorkout(Workout(id: "w-1", memberId: World.g, name: workout.name, manualMinutes: 45, items: workout.items))
         try await gw.deleteWorkout(id: workout.id)
@@ -135,7 +139,7 @@ import Testing
             #expect(violations.isEmpty, "\(name): \(violations)")
             checked.insert(name)
         }
-        #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
+        #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "SetExerciseVideo", "CreateWorkout", "UpdateWorkout",
                             "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession",
                             "LogWorkoutSession", "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
     }
@@ -261,6 +265,80 @@ import Testing
         #expect(shelf.saved.first?.weekly == true && shelf.saved.first?.memberId == "m-marina1")
         #expect(shelf.saved.first?.slots == [PlanSlot(weekday: .mon, workoutName: "A", exerciseCount: 6), PlanSlot(weekday: .tue, workoutName: nil)])
         #expect(shelf.free == [FreeWorkout(id: "w-2", name: "B", exerciseCount: 5, minutes: 20, lastSessionAt: nil)])
+    }
+
+    @Test("[RF-SAU-EXERCICIO-004] C01 the change goes with how the time is counted, and stays over a library still with the old name")
+    func editedStaysOverTheOldLibrary() async throws {
+        var routes = Self.routes()
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-1","origin":"family","name":"Antigo","primaryMuscles":["back"],"equipment":"other","logType":"duration","timerMode":"countdown"}],"nextToken":null}"#
+        let (gw, t) = gateway(routes)
+        var e = try #require(try await gw.exercises().first)
+        #expect(try await gw.familySide(exerciseId: "fam-1").createdBy == "m-lia")
+        e.names = .init("Novo")
+        e.stopwatch = true
+        try await gw.updateCustomExercise(e)
+        let body = String(decoding: try #require(t.requests.last?.httpBody), as: UTF8.self)
+        #expect(body.contains(#""timerMode":"stopwatch""#), "\(body)")
+        #expect(try await gw.exercises().map { $0.name(.ptBR) } == ["Novo"])
+        // Deleted, it does not come back either; and the next account sees what the service says.
+        try await gw.deleteCustomExercise(id: "fam-1")
+        #expect(try await gw.exercises().isEmpty)
+        let account: any WorkoutsGateway = gw
+        await account.signedOut()
+        #expect(try await gw.exercises().map { $0.name(.ptBR) } == ["Antigo"])
+    }
+
+    private func body(_ t: RoutedTransport) -> String { String(decoding: t.requests.last { $0.httpBody != nil }?.httpBody ?? Data(), as: UTF8.self) }
+
+    @Test("[RF-SAU-EXERCICIO-003] C01 the new exercise is in the library even while the service does not list it yet")
+    func createdIsListed() async throws {
+        let (gw, _) = gateway(Self.routes())
+        var e = FakeWorkoutsGateway.boxStepUp
+        e.names = .init("Remada nova")
+        #expect(try await gw.createCustomExercise(e).id == "fam-1")
+        #expect(try await gw.exercises().map { $0.name(.ptBR) } == ["Remada nova"])
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 the way the time is counted goes in the command and comes back in the queries")
+    func timerMode() async throws {
+        var routes = Self.routes()
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"stopwatch","lastUsedAt":null}],"nextToken":null}"#
+        let (gw, t) = gateway(routes)
+        var e = try #require(try await gw.exercises().first)
+        #expect(e.usesStopwatch)
+        #expect(try await gw.createCustomExercise(e).usesStopwatch)
+        #expect(body(t).contains(#""timerMode":"stopwatch""#))
+        e.stopwatch = false
+        try await gw.updateCustomExercise(e)
+        #expect(body(t).contains(#""timerMode":"countdown""#))
+        e.logType = .reps
+        try await gw.updateCustomExercise(e)
+        #expect(!body(t).contains("timerMode"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 a family exercise by time with a stopwatch, read from the service, enters with 1 × 20 min and not 3 × 60 s",
+          arguments: [("stopwatch", [1_200]), ("countdown", [60, 60, 60])])
+    func timerModeSetsTheTarget(mode: String, seconds: [Int]) async throws {
+        var routes = Self.routes(existingWorkout: "w-1")
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"\#(mode)","lastUsedAt":null}],"nextToken":null}"#
+        // A second one that the library no longer lists: only the workout says how its time is counted.
+        routes["/GetWorkout"] = #"{"workoutId":"w-1","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[{"exerciseId":"fam-8","sets":[{"reps":null,"durationSeconds":60,"loadKg":null}],"restSeconds":90,"supersetGroup":null,"note":null,"exerciseName":"Pular corda","logType":"duration","equipment":"other","timerMode":"\#(mode)"}],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#
+        let (gw, _) = gateway(routes)
+        let listed = try #require(try await gw.exercises().first { $0.id == "fam-9" })
+        let inWorkout = try #require(try await gw.workouts(memberId: "m-guilherme").first?.items.first?.exercise)
+        for e in [listed, inWorkout] {
+            #expect(WorkoutRules.newItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
+        }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-007] the family video is read from GetExercise, and taking it away sends url null")
+    func familyVideo() async throws {
+        let (gw, t) = gateway(Self.routes())
+        #expect(try await gw.familySide(exerciseId: "fam-1").video == ExerciseVideo(url: "https://youtu.be/abc123XYZ_0", addedBy: "m-marina", addedAt: HTTPWorkoutsGateway.date("2026-12-07T12:00:00Z")!))
+        #expect(try await gw.setVideo(exerciseId: "fam-1", url: "https://youtu.be/abc123XYZ_0")?.addedBy == "m-guilherme")
+        #expect(try await gw.setVideo(exerciseId: "fam-1", url: nil) == nil)
+        let body = String(decoding: try #require(t.requests.last?.httpBody), as: UTF8.self)
+        #expect(body.contains(#""url":null"#), "\(body)")
     }
 
     @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")

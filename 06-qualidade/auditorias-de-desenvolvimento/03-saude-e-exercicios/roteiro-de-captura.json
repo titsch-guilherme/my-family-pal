@@ -246,7 +246,8 @@
       ],
       "descricao": "Detalhe do exercício com o vídeo da família",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises/dumbbell-pullover?state=detalheVideo",
@@ -268,7 +269,8 @@
       ],
       "descricao": "Adicionar o vídeo de execução",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises/dumbbell-pullover?state=adicionarVideo",
@@ -290,7 +292,8 @@
       ],
       "descricao": "Link que não é do YouTube",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises/dumbbell-pullover?state=videoInvalido",

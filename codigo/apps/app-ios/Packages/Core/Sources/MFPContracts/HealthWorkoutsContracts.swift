@@ -17,6 +17,7 @@ public enum HealthWorkoutsContracts {
     public static let createCustomExercisePath = c("CreateCustomExercise")
     public static let updateCustomExercisePath = c("UpdateCustomExercise")
     public static let deleteCustomExercisePath = c("DeleteCustomExercise")
+    public static let setExerciseVideoPath = c("SetExerciseVideo")
     public static let createWorkoutPath = c("CreateWorkout")
     public static let updateWorkoutPath = c("UpdateWorkout")
     public static let deleteWorkoutPath = c("DeleteWorkout")
@@ -91,6 +92,14 @@ public struct ExerciseDTO: Codable, Equatable, Sendable {
     /// `active` | `inactive`
     public let status: String
     public let createdBy: String?
+    public let video: ExerciseVideoDTO?
+}
+
+/// The family's video of an exercise (RF-SAU-EXERCICIO-007).
+public struct ExerciseVideoDTO: Codable, Equatable, Sendable {
+    public let url: String
+    public let addedBy: String
+    public let addedAt: String
 }
 
 public struct HistorySetDTO: Codable, Equatable, Sendable {
@@ -403,9 +412,28 @@ public struct UpdateCustomExerciseRequest: Codable, Equatable, Sendable {
     public let secondaryMuscles: [String]?
     public let equipment: String?
     public let logType: String?
-    public init(familyId: String, exerciseId: String, name: String?, primaryMuscles: [String]?, secondaryMuscles: [String]?, equipment: String?, logType: String?) {
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010); left out, the exercise keeps the one it has.
+    public let timerMode: String?
+    public init(familyId: String, exerciseId: String, name: String?, primaryMuscles: [String]?, secondaryMuscles: [String]?, equipment: String?, logType: String?,
+                timerMode: String?) {
         self.familyId = familyId; self.exerciseId = exerciseId; self.name = name; self.primaryMuscles = primaryMuscles
-        self.secondaryMuscles = secondaryMuscles; self.equipment = equipment; self.logType = logType
+        self.secondaryMuscles = secondaryMuscles; self.equipment = equipment; self.logType = logType; self.timerMode = timerMode
+    }
+}
+
+/// `url` nil takes the video away, and the contract wants the `null` written.
+public struct SetExerciseVideoRequest: Encodable, Equatable, Sendable {
+    public let familyId: String
+    public let exerciseId: String
+    public let url: String?
+    public init(familyId: String, exerciseId: String, url: String?) { self.familyId = familyId; self.exerciseId = exerciseId; self.url = url }
+
+    private enum CodingKeys: String, CodingKey { case familyId, exerciseId, url }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(familyId, forKey: .familyId)
+        try c.encode(exerciseId, forKey: .exerciseId)
+        try c.encode(url, forKey: .url)
     }
 }
 

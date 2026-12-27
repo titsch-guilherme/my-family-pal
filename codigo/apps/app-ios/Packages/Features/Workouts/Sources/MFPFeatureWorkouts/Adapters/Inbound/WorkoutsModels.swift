@@ -1012,6 +1012,28 @@ public final class LibraryModel {
         await refresh()
     }
 
+    /// Chosen on its own page (a new copy, for example).
+    public func pick(_ e: Exercise) {
+        known[e.id] = e
+        if !selected.contains(e.id) { selected.append(e.id) }
+    }
+
+    /// Changed on its own page: the chosen ones on top of the list do not come from the search.
+    public func changed(_ e: Exercise) {
+        if known[e.id] != nil { known[e.id] = e }
+        results = results.map { $0.id == e.id ? e : $0 }
+        sent = nil
+    }
+
+    /// Deleted on its own page: it leaves the chosen ones and the list. The key of a creation without an answer goes too,
+    /// since the service would answer it with an exercise that is gone.
+    public func forget(_ id: String) {
+        selected.removeAll { $0 == id }
+        known[id] = nil
+        results.removeAll { $0.id == id }
+        sent = nil
+    }
+
     /// "Limpar": takes every filter off and keeps the sheet open.
     public func clearFilters() async {
         regions = []; equipment = []
@@ -1110,24 +1132,13 @@ public final class LibraryModel {
         }
     }
 
-    /// The family exercise being created (RF-SAU-EXERCICIO-003): up to 3 main muscles. Nothing comes chosen, as on the web:
-    /// what the prototype shows filled in is its example.
-    struct Draft {
-        var name = ""
-        var primary: [MuscleGroup] = []
-        var equipment: Equipment = .other
-        var log: LogChoice?
-        /// "Mais…" was tapped: every muscle instead of the first four.
-        var allMuscles = false
-        /// "Salvar" was tapped with something missing: the fields say what (C02).
-        var checked = false
-
-        var nameError: String? { checked && !(1...ExerciseRules.nameMax).contains(trimmed.count) ? T.exercisesNameInvalid : nil }
-        var logError: String? { checked && log == nil ? T.exercisesLogTypeRequired : nil }
-        private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    /// The family exercise being created (RF-SAU-EXERCICIO-003).
+    var draft = ExerciseDraft()
+    private struct NewExercise: Equatable {
+        let name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool?
     }
-
-    var draft = Draft()
+    /// What was sent without an answer yet, and its key.
+    private var sent: (content: NewExercise, id: String)?
     private var saving = false
     enum SaveResult: Equatable { case saved, incomplete, busy, failed }
 
@@ -1146,8 +1157,14 @@ public final class LibraryModel {
     public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()
-            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
+            // Tried again after a lost answer, the same exercise goes with the same key. Changed, it is another command: the
+            // service refuses a key that comes back with other content.
+            let content = NewExercise(name: name, primary: primary, equipment: equipment, logType: logType, stopwatch: stopwatch)
+            let id = sent?.content == content ? sent!.id : useCases.newId()
+            sent = (content, id)
+            let e = try await useCases.createCustomExercise(id: id, name: name, primary: primary, equipment: equipment, logType: logType,
                                                                stopwatch: stopwatch, createdBy: viewer.memberId)
+            sent = nil
             selected.append(e.id)
             creating = false
             await refresh()
@@ -1234,12 +1251,23 @@ public final class PlansModel {
 public final class ExerciseModel {
     public enum Metric: Equatable, Sendable, CaseIterable { case oneRepMax, heaviest, volume }
     public struct Content: Equatable, Sendable {
-        public let exercise: Exercise
+        public fileprivate(set) var exercise: Exercise
         public let history: [ExerciseHistoryEntry]
-        public let records: [PersonalRecord]
+        public fileprivate(set) var records: [PersonalRecord]
         public let viewer: Viewer
+        /// Whose history it is.
+        public let member: HealthMember?
+        /// The card "Vídeo da família" (RF-SAU-EXERCICIO-007); nil leaves it out.
+        public var video: FamilyVideo?
     }
     public private(set) var state: Load<Content> = .loading
+    private var members: [HealthMember] = []
+    /// The sheet "Vídeo de execução"; its errors go away when the link changes.
+    public private(set) var editingVideo = false
+    public var videoLink = "" { didSet { if videoLink != oldValue { videoInvalid = false; videoFailed = false } } }
+    public private(set) var videoInvalid = false
+    public private(set) var videoFailed = false
+    public private(set) var videoBusy = false
     public var metric: Metric = .oneRepMax
     public let exerciseId: String
     public let useCases: WorkoutsUseCases
@@ -1251,13 +1279,61 @@ public final class ExerciseModel {
 
     public func refresh() async {
         do {
-            let e = try await useCases.exercise(exerciseId)
+            var e = try await useCases.exercise(exerciseId)
             let viewer = try await useCases.gateway.viewer()
-            let member = try await useCases.gateway.members().first { $0.id == (flow.memberId ?? viewer.memberId) }
+            // A video that could not be read leaves its card out; the rest of the detail stays.
+            async let reading = readFamilySide()
+            members = try await useCases.gateway.members()
+            let member = members.first { $0.id == (flow.memberId ?? viewer.memberId) }
             var history: [ExerciseHistoryEntry] = []
             if let member { history = try await useCases.history(of: member, exerciseId: exerciseId, viewer: viewer) }
-            state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer))
-        } catch { state = .failed(asWorkoutsError(error)) }
+            let side = await reading
+            // The library does not say who created it, and a dependent only changes what they created (RN-SAU-EXERCICIO-003).
+            e.createdBy = side?.createdBy ?? e.createdBy
+            state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer,
+                                   member: member, video: side.flatMap { FamilyVideo($0.video, members: members, viewer: viewer) }))
+        } catch {
+            // What was already read of this same person stays on the screen; otherwise it says that it could not load.
+            if let shown = state.value, shown.member?.id == (flow.memberId ?? shown.viewer.memberId) { return }
+            state = .failed(asWorkoutsError(error))
+        }
+    }
+
+    /// "Tentar de novo": the skeleton again, then the reading.
+    public func retry() async {
+        state = .loading
+        await refresh()
+    }
+
+    private func readFamilySide() async -> ExerciseFamilySide? { try? await useCases.gateway.familySide(exerciseId: exerciseId) }
+
+    public func editVideo() {
+        guard state.value?.video?.canChange == true, !videoBusy else { return }
+        videoLink = ""; videoInvalid = false; videoFailed = false
+        editingVideo = true
+    }
+
+    public func closeVideo() { editingVideo = false }
+
+    /// "Salvar": a link that is not of YouTube stays in the field with the error, and nothing is sent (C03).
+    public func saveVideo() async {
+        guard editingVideo else { return }
+        guard VideoLink.normalize(videoLink) != nil else { videoInvalid = true; return }
+        if await changeVideo(videoLink) { editingVideo = false } else { videoFailed = true }
+    }
+
+    /// false when it failed; with no sheet open, the screen says it in a snackbar.
+    public func removeVideo() async -> Bool { await changeVideo(nil) }
+
+    private func changeVideo(_ link: String?) async -> Bool {
+        guard case .ready(var c) = state, !videoBusy else { return true }
+        videoBusy = true
+        defer { videoBusy = false }
+        do {
+            c.video = FamilyVideo(try await useCases.setVideo(exerciseId: exerciseId, link: link, viewer: c.viewer), members: members, viewer: c.viewer)
+            state = .ready(c)
+            return true
+        } catch { return false }
     }
 
     /// Pontos do gráfico, da sessão mais antiga para a mais recente.
@@ -1271,9 +1347,105 @@ public final class ExerciseModel {
         }
     }
 
-    public func duplicate() async -> Exercise? {
-        guard let c = state.value else { return nil }
-        return try? await useCases.duplicateAsFamily(c.exercise, language: flow.language, createdBy: c.viewer.memberId)
+    // MARK: Family exercise (RF-SAU-EXERCICIO-004)
+
+    public enum FormKind: Equatable, Sendable { case edit, duplicate }
+    /// The form is open, to change the family exercise or to copy this one.
+    public private(set) var form: FormKind?
+    var draft = ExerciseDraft()
+    /// Workouts that lose the exercise: the confirmation is open.
+    public var deleting: Int?
+    public private(set) var busy = false
+    private var deleted = false
+    /// The copy that was asked for and has no answer yet, and its key.
+    private var sent: (content: Exercise, id: String)?
+
+    public enum SaveResult: Equatable, Sendable {
+        case edited(Exercise), copied(Exercise), incomplete, failed
+        /// Already saving, or the person left the form before the answer.
+        case ignored
+    }
+
+    public var canEdit: Bool { state.value.map { ExerciseRules.canEdit($0.exercise, viewer: $0.viewer) } ?? false }
+    public var canDelete: Bool { state.value.map { ExerciseRules.canDelete($0.exercise, viewer: $0.viewer) } ?? false }
+
+    public func open(_ kind: FormKind) {
+        guard let c = state.value, kind == .duplicate || canEdit else { return }
+        draft = ExerciseDraft(c.exercise, language: flow.language)
+        form = kind
+    }
+
+    public func closeForm() { form = nil }
+
+    /// "Salvar": with something missing the fields say so, and a failure keeps the form open with what was typed.
+    public func save() async -> SaveResult {
+        guard let c = state.value, let kind = form, !busy else { return .ignored }
+        guard let changed = draft.applied(to: c.exercise) else { return .incomplete }
+        busy = true
+        defer { busy = false }
+        do {
+            switch kind {
+            case .edit:
+                try await useCases.updateCustomExercise(changed, viewer: c.viewer)
+                if var now = state.value {
+                    now.exercise = changed
+                    now.records = Records.personalRecords(now.history, equipment: changed.equipment)
+                    state = .ready(now)
+                }
+                form = nil
+                return .edited(changed)
+            case .duplicate:
+                // Asked again after a lost answer, the same copy goes with the same key. Changed, it is another command, and
+                // once made, asking again is another copy (DIV-2119).
+                let id = sent?.content == changed ? sent!.id : useCases.newId()
+                sent = (changed, id)
+                let copy = try await useCases.duplicateAsFamily(changed, id: id, language: flow.language, createdBy: c.viewer.memberId)
+                sent = nil
+                guard form == kind else { return .ignored }
+                form = nil
+                return .copied(copy)
+            }
+        } catch { return .failed }
+    }
+
+    /// Counts the workouts and opens the confirmation. Without the count it stays closed and answers false: "em nenhum
+    /// treino" would be a guess (DIV-2018).
+    public func askDelete() async -> Bool {
+        guard let c = state.value, canDelete, !busy else { return true }
+        busy = true
+        defer { busy = false }
+        guard let count = try? await useCases.deletionImpact(c.exercise) else { return false }
+        deleting = count
+        return true
+    }
+
+    public enum DeleteResult: Equatable, Sendable {
+        case deleted, failed
+        /// Some workout has nothing but this exercise: nothing was deleted (C04).
+        case onlyExercise
+        /// A second tap: the first one is on its way or already took it out.
+        case ignored
+    }
+
+    public func delete() async -> DeleteResult {
+        guard let c = state.value, !busy, !deleted else { return .ignored }
+        busy = true
+        defer { busy = false }
+        deleting = nil
+        do { try await useCases.deleteCustomExercise(c.exercise, viewer: c.viewer) } catch {
+            return (error as? WorkoutsError)?.code == WorkoutsError.onlyExerciseOfWorkout ? .onlyExercise : .failed
+        }
+        deleted = true
+        return .deleted
+    }
+
+    /// What the page says when the deletion did not happen.
+    func notice(_ result: DeleteResult) -> String? {
+        switch result {
+        case .deleted, .ignored: nil
+        case .failed: T.commonNetwork
+        case .onlyExercise: T.exercisesDeleteOnlyExercise(state.value?.exercise.name(Fmt.language) ?? "")
+        }
     }
 }
 

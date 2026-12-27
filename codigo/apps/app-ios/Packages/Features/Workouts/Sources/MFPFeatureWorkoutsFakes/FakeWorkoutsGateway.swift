@@ -53,6 +53,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     /// The next new plan is saved, but its answer does not arrive.
     public func loseNextPlanAnswer() { losesPlanAnswer = true }
     var createdWorkouts: [String: Workout] = [:]
+    var losesAnswer = false
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
     private var heldHistory: [CheckedContinuation<Void, Never>]?
@@ -84,6 +85,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func loseNextWriteAnswer() { losesWriteAnswer = true }
     /// New plans fail with `error`; with `deletionToo`, so does taking away the workout made for them.
     public func refusePlans(_ error: WorkoutsError?, deletionToo: Bool = false) { planRefusal = error; deletionFails = deletionToo }
+    /// The next exercise is created, but its answer does not arrive.
+    public func loseNextAnswer() { losesAnswer = true }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
@@ -146,7 +149,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
         try check()
+        // The same key again answers what was created the first time, as the service does.
+        if let made = catalog.first(where: { $0.id == e.id }) { return made }
         catalog.append(e)
+        if losesAnswer { losesAnswer = false; throw WorkoutsError(.network) }
         return e
     }
 
@@ -163,12 +169,36 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func deleteCustomExercise(id: String) async throws {
         try check()
-        guard let e = catalog.first(where: { $0.id == id }), e.isFamily else { throw WorkoutsError(.forbidden) }
+        guard let e = catalog.first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
+        guard e.isFamily else { throw WorkoutsError(.forbidden) }
+        // As the service: a workout is never left without exercises.
+        if workoutsById.values.contains(where: { !$0.items.isEmpty && $0.items.allSatisfy { $0.exercise.id == id } }) {
+            throw WorkoutsError(.conflict, WorkoutsError.onlyExerciseOfWorkout)
+        }
         catalog.removeAll { $0.id == id }
         for (wid, var w) in workoutsById {
             w.items.removeAll { $0.exercise.id == id }
             workoutsById[wid] = w
         }
+        if losesAnswer { losesAnswer = false; throw WorkoutsError(.network) }
+    }
+
+    /// The family's video of each exercise (RF-SAU-EXERCICIO-007), by exercise id.
+    public private(set) var videos: [String: ExerciseVideo] = [:]
+    private var videoFailure = false
+    public func seedVideo(exerciseId: String, _ video: ExerciseVideo?) { videos[exerciseId] = video }
+    /// Makes the next change of a video fail, as the service not answering.
+    public func failNextVideo() { videoFailure = true }
+
+    public func familySide(exerciseId: String) async throws -> ExerciseFamilySide {
+        try check()
+        return ExerciseFamilySide(createdBy: catalog.first { $0.id == exerciseId }?.createdBy, video: videos[exerciseId])
+    }
+    public func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo? {
+        try check()
+        if videoFailure { videoFailure = false; throw WorkoutsError(.network) }
+        videos[exerciseId] = url.map { ExerciseVideo(url: $0, addedBy: viewerId, addedAt: Self.now) }
+        return videos[exerciseId]
     }
 
     public func workoutsUsing(exerciseId: String) async throws -> Int {

@@ -120,42 +120,57 @@ public struct WorkoutsUseCases: Sendable {
         ExerciseRules.swapSuggestions(for: exercise, in: try await gateway.exercises(), excluding: excluding, language: language)
     }
 
+    public func newId() -> String { ids.uuid() }
+
     /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
-    public func createCustomExercise(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
+    /// `id` is the idempotency key: sent again with the same one, the exercise is created only once (DIV-2119).
+    public func createCustomExercise(id: String? = nil, name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
                                      logType: LogType?, stopwatch: Bool? = nil, createdBy: String) async throws -> Exercise {
         let errors = ExerciseRules.validate(name: name, logType: logType, primary: primary, secondary: secondary)
         guard errors.isEmpty, let logType else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
-        let e = Exercise(id: ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
+        let e = Exercise(id: id ?? ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
                          secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy,
                          stopwatch: stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
     /// "Duplicar como exercício da família" (RF-SAU-EXERCICIO-004 C03).
-    public func duplicateAsFamily(_ base: Exercise, language: AppLanguage, createdBy: String) async throws -> Exercise {
+    public func duplicateAsFamily(_ base: Exercise, id: String? = nil, language: AppLanguage, createdBy: String) async throws -> Exercise {
         var e = base
-        e = Exercise(id: ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
+        e = Exercise(id: id ?? ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
                      logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy,
                      stopwatch: e.stopwatch)
+        try Self.check(e)
         return try await gateway.createCustomExercise(e)
     }
 
-    public func renameCustomExercise(_ e: Exercise, to name: String, viewer: Viewer) async throws {
+    /// Saves the exercise as the form left it (RF-SAU-EXERCICIO-004 C01).
+    public func updateCustomExercise(_ e: Exercise, viewer: Viewer) async throws {
         guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        guard ExerciseRules.validate(name: name, logType: e.logType, primary: e.primary, secondary: e.secondary).isEmpty else {
-            throw WorkoutsError(.validation, "name")
-        }
-        var updated = e
-        updated.names = .init(name.trimmingCharacters(in: .whitespacesAndNewlines))
-        try await gateway.updateCustomExercise(updated)
+        try Self.check(e)
+        try await gateway.updateCustomExercise(e)
+    }
+
+    private static func check(_ e: Exercise) throws {
+        let errors = ExerciseRules.validate(name: e.names.pt, logType: e.logType, primary: e.primary, secondary: e.secondary)
+        guard errors.isEmpty else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
     }
 
     /// Quantos treinos perdem o exercício ao excluir (a confirmação simples diz o número).
     public func deletionImpact(_ e: Exercise) async throws -> Int { try await gateway.workoutsUsing(exerciseId: e.id) }
 
     public func deleteCustomExercise(_ e: Exercise, viewer: Viewer) async throws {
-        guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        try await gateway.deleteCustomExercise(id: e.id)
+        guard ExerciseRules.canDelete(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        // Asked again after a lost answer, it is already gone.
+        do { try await gateway.deleteCustomExercise(id: e.id) } catch let error as WorkoutsError where error.kind == .notFound {}
+    }
+
+    /// Adds, changes or takes away (nil) the family's video (RF-SAU-EXERCICIO-007 C01, C03, C05).
+    public func setVideo(exerciseId: String, link: String?, viewer: Viewer) async throws -> ExerciseVideo? {
+        guard viewer.isAdult else { throw WorkoutsError(.forbidden) }
+        guard let link else { return try await gateway.setVideo(exerciseId: exerciseId, url: nil) }
+        guard let url = VideoLink.normalize(link) else { throw WorkoutsError(.validation) }
+        return try await gateway.setVideo(exerciseId: exerciseId, url: url)
     }
 
     /// Histórico do membro no exercício (RF-SAU-EXERCICIO-005): outro adulto vê; dependente com conta vê só o próprio.

@@ -149,6 +149,21 @@ enum T {
     static func exercisesDeleteOnlyExercise(_ name: String) -> String { pick("“\(name)” é o único exercício de um treino. Edite ou exclua esse treino antes.", "“\(name)” is the only exercise in a workout. Edit or delete that workout first.") }
     static var exercisesNameInvalid: String { pick("Digite um nome de 1 a 80 caracteres.", "Enter a name with 1 to 80 characters.") }
     static var exercisesLogTypeRequired: String { pick("Escolha como registrar.", "Choose how to log it.") }
+    static var exercisesFamilyVideo: String { pick("Vídeo da família", "Family video") }
+    static var exercisesVideoIntro: String { pick("Guarde o link de um vídeo do YouTube que mostra a execução. Só a sua família vê.", "Save the link to a YouTube video that shows how to do it. Only your family sees it.") }
+    static var exercisesAddVideo: String { pick("Adicionar vídeo", "Add video") }
+    static func exercisesVideoAddedBy(_ name: String, _ date: String) -> String { pick("adicionado por \(name) em \(date)", "added by \(name) on \(date)") }
+    static func exercisesVideoAddedOn(_ date: String) -> String { pick("adicionado em \(date)", "added on \(date)") }
+    static var exercisesWatchVideo: String { pick("Ver vídeo", "Watch video") }
+    static var exercisesChangeVideo: String { pick("Trocar vídeo", "Change video") }
+    static var exercisesRemoveVideo: String { pick("Tirar vídeo", "Remove video") }
+    static var exercisesVideoOutside: String { pick("Abre no YouTube, fora do app. Só a sua família vê este link.", "Opens on YouTube, outside the app. Only your family sees this link.") }
+    static var exercisesVideoTitle: String { pick("Vídeo de execução", "Exercise video") }
+    static var exercisesVideoLink: String { pick("Link do YouTube", "YouTube link") }
+    static var exercisesVideoLinkPlaceholder: String { pick("https://youtu.be/…", "https://youtu.be/…") }
+    static var exercisesVideoLinkHelp: String { pick("Só a sua família vê. O vídeo abre no YouTube, fora do app.", "Only your family sees it. The video opens on YouTube, outside the app.") }
+    static var exercisesVideoLinkInvalid: String { pick("Use um link do YouTube.", "Use a YouTube link.") }
+    static var exercisesVideoFailed: String { pick("Não foi possível mudar o vídeo. Tente de novo.", "Couldn't change the video. Try again.") }
     static var exercisesLogTypeCountdown: String { pick("Tempo com contagem regressiva", "Time, counting down") }
     static var exercisesLogTypeStopwatch: String { pick("Tempo com cronômetro", "Time, with a stopwatch") }
     static var exercisesLogTypeDistance: String { pick("Distância e tempo (cronômetro)", "Distance and time (stopwatch)") }
