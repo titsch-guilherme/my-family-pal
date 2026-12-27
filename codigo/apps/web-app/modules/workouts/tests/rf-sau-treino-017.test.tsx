@@ -137,6 +137,14 @@ describe('RF-SAU-TREINO-017', () => {
     expect(fake.state.session.discarded).toHaveLength(1);
   });
 
+  it('[RF-SAU-TREINO-017] descartar a sessão em andamento para começar outra: quando falha, avisa, e fica onde está (DIV-2180)', async () => {
+    const fake = await renderWorkouts('/workouts?state=sessaoAberta', { edit: (f) => void Object.assign(f.session, { discardSession: () => Promise.reject(new Error('no answer')) }) });
+    fireEvent.click(await button('Descartar e começar outra'));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect(await button('Ações do plano de treino')).toBeTruthy();
+    expect(fake.state.session.discarded).toHaveLength(0);
+  });
+
   it('[RF-SAU-TREINO-017] C04 O próximo continua certo', async () => {
     const fake = await renderWorkouts('/workouts?day=1', {
       protoStates: false,
