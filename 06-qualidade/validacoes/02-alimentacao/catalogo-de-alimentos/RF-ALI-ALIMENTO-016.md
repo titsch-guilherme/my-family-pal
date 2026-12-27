@@ -77,7 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `5c4c41780` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#748; 12 testes do serviço e do web, e a jornada do web contra dev |
-| E4 | 2026-12-27 | `84561ac8a` | Local (JVM, Gradle) | passou | PR do Android do C03 (branch `claude/project-thread-hh46n3`); suíte de `feature:foods`, na nuvem |
+| E4 | 2026-12-27 | `a8fe7da31` | Local (JVM, Gradle) | passou | PR do Android do C03 (branch `claude/project-thread-hh46n3`); suíte unitária do app inteira (3.453 testes), na nuvem |
 
 ## 3. RNF verificados junto
 

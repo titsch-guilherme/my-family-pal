@@ -4807,8 +4807,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:41"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:32"
     },
     {
       "arquivo": "and-alimentos-criar-porcao-compact-nativo.png",
@@ -4830,8 +4830,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:42"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:34"
     },
     {
       "arquivo": "and-alimentos-criar-porcao-expanded-escuro-nativo.png",
@@ -4853,8 +4853,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:43"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:35"
     },
     {
       "arquivo": "and-alimentos-criar-porcao-expanded-nativo.png",
@@ -4876,8 +4876,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:45"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:37"
     },
     {
       "arquivo": "and-alimentos-criar-porcao-large-escuro-nativo.png",
@@ -4899,8 +4899,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:46"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:38"
     },
     {
       "arquivo": "and-alimentos-criar-porcao-large-nativo.png",
@@ -4922,8 +4922,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:48"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:40"
     },
     {
       "arquivo": "and-alimentos-criar-porcao-medium-escuro-nativo.png",
@@ -4945,8 +4945,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:49"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:41"
     },
     {
       "arquivo": "and-alimentos-criar-porcao-medium-nativo.png",
@@ -4968,8 +4968,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:43:50"
+      "sha": "a8fe7da316",
+      "comparado_em": "2026-12-27T03:40:43"
     },
     {
       "arquivo": "and-alimentos-detalhe-base-compact-escuro-nativo.png",
