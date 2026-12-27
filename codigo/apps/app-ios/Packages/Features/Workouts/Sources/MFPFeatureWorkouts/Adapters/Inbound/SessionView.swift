@@ -526,15 +526,15 @@ public struct SessionView: View {
     // MARK: Folhas e diálogos
 
     @ViewBuilder private var sheets: some View {
-        if let s = model.session, let e = s.current {
+        if let s = model.session, let e = model.sheetExercise ?? s.current {
             switch model.sheet {
             case .menu?: menu(e)
             case .history?: history(e)
             case .swap(let list)?: swap(e, list)
             case .add?: addSheet(e)
             case .note?: noteSheet
-            case .rest?: restSheet(model.sheetExercise ?? e)
-            case .editSet?: editSetSheet(model.sheetExercise ?? e)
+            case .rest?: restSheet(e)
+            case .editSet?: editSetSheet(e)
             case .permission?: permission(e, s)
             case .conflict(let open)?: conflict(open, s)
             case nil: EmptyView()

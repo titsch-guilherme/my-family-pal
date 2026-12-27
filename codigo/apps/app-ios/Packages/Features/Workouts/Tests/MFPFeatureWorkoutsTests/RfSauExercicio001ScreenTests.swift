@@ -278,6 +278,7 @@ import ViewInspector
         let press = try #require(try await w.gateway.exercises().first { $0.id == "incline-dumbbell-press" })
         /// The summary of a free workout with these exercises, one set each: what the map says, and the texts on the screen.
         func summary(_ exercises: [Exercise]) async throws -> (map: String, texts: [String]) {
+            let w = await World()
             var s = try await w.start(nil)
             for (i, e) in exercises.enumerated() {
                 SessionRules.addExercise(&s, e, id: "x\(i)", history: [])

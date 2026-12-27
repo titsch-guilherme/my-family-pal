@@ -1529,15 +1529,21 @@ public final class SessionModel {
     public private(set) var found: [Exercise] = []
     /// Na folha de troca, a busca no lugar das sugestões.
     public var swapSearching = false
-    public var sheet: Sheet?
+    public var sheet: Sheet? {
+        didSet {
+            if sheet == nil { sheetExerciseId = nil } else if oldValue == nil { sheetExerciseId = session?.current?.id }
+        }
+    }
     /// What is typed in the sheets of the note and of the set being corrected, until "Salvar".
     public var noteText = ""
     public var setEdit: SummaryModel.Edit?
-    /// The exercise that was on the screen when the note, rest or correction sheet opened. The clock of a set can end
-    /// with the sheet open and make another exercise the current one: the sheet stays on this one.
+    /// The exercise that was on the screen when the sheet opened, also for the sheets that come from its menu. The clock
+    /// of a set can end with the sheet open and make another exercise the current one: the sheet stays on this one.
     private var sheetExerciseId: String?
     public var sheetExercise: SessionExercise? { session?.exercises.first { $0.id == sheetExerciseId } }
     private var sheetExerciseIndex: Int? { session?.exercises.firstIndex { $0.id == sheetExerciseId } }
+    /// The exercise that the actions of the menu change: the one of the open sheet, or the current one.
+    private var target: Int? { sheetExerciseIndex ?? session?.currentIndex }
     /// Série removida (para "Desfazer").
     private var removed: (exercise: SessionExercise, set: Int, value: SessionSet)?
     public let useCases: WorkoutsUseCases
@@ -1943,7 +1949,6 @@ public final class SessionModel {
 
     public func openNote() {
         guard let e = session?.current else { return }
-        sheetExerciseId = e.id
         noteText = e.note
         sheet = .note
     }
@@ -1953,11 +1958,7 @@ public final class SessionModel {
         sheet = nil
     }
 
-    public func openRest() {
-        guard let e = session?.current else { return }
-        sheetExerciseId = e.id
-        sheet = .rest
-    }
+    public func openRest() { if session?.current != nil { sheet = .rest } }
 
     public func changeRest(by seconds: Int) {
         guard let i = sheetExerciseIndex else { return }
@@ -1968,7 +1969,6 @@ public final class SessionModel {
     /// Tap on a set already done: volume and records are counted again when it is saved (RF-SAU-EXECUCAO-002 C07).
     public func openSet(_ set: Int) {
         guard !isPreview, let e = session?.current, e.sets.indices.contains(set), e.sets[set].done else { return }
-        sheetExerciseId = e.id
         setEdit = SummaryModel.Edit(e, set: set)
         sheet = .editSet
     }
@@ -2043,13 +2043,15 @@ public final class SessionModel {
     }
 
     /// "Fazer em superset com o próximo" ou "Desfazer superset", só nesta sessão (RF-SAU-EXECUCAO-005 C07).
-    public var inSuperset: Bool { session.map { SessionRules.group(of: $0.currentIndex, in: $0).count > 1 } ?? false }
-    public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: $0.currentIndex) } ?? false }
+    public var inSuperset: Bool { session.map { SessionRules.group(of: target ?? $0.currentIndex, in: $0).count > 1 } ?? false }
+    public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: target ?? $0.currentIndex) } ?? false }
     public func toggleSuperset() {
+        guard let i = target else { return }
+        let linked = inSuperset
         sheet = nil
         let t = now
-        if inSuperset { mutate { SessionRules.unlinkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
-        else { mutate { SessionRules.linkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
+        if linked { mutate { SessionRules.unlinkSuperset(&$0, exercise: i, at: t) } }
+        else { mutate { SessionRules.linkSuperset(&$0, exercise: i, at: t) } }
     }
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
@@ -2072,17 +2074,18 @@ public final class SessionModel {
     public func skipExercise() { sheet = nil; mutate { SessionRules.skip(&$0) } }
 
     public func openSwap() async {
-        guard let ex = session?.current else { return }
-        guard !ex.isReplaced else { return }
+        guard let ex = sheetExercise ?? session?.current, !ex.isReplaced else { return }
         // Os que já estão na sessão não entram (trocar por um deles repetiria o exercício hoje).
         let out = session.map(SessionRules.swapExcluded) ?? []
         let original = ex.swappedFrom ?? ex.exercise
         var list = (try? await useCases.swapSuggestions(for: original, excluding: out, language: flow.language)) ?? []
         // O que acabou de ser trocado vem primeiro: escolhê-lo desfaz a troca (RF-SAU-EXECUCAO-005 C11).
-        if let s = session, s.currentIndex > 0, let back = Optional(s.exercises[s.currentIndex - 1].exercise), !out.contains(back.id) {
-            list = [back] + list.filter { $0.id != back.id }
+        if let s = session, let i = s.exercises.firstIndex(where: { $0.id == ex.id }), i > 0 {
+            let back = s.exercises[i - 1].exercise
+            if !out.contains(back.id) { list = [back] + list.filter { $0.id != back.id } }
         }
         sheet = .swap(list)
+        sheetExerciseId = ex.id
     }
 
     /// "Adicionar exercício depois deste" (RF-SAU-EXECUCAO-005): folha com a busca.
@@ -2101,11 +2104,18 @@ public final class SessionModel {
     }
 
     public func addAfterCurrent(_ exercise: Exercise) async {
+        backToTheSheetExercise()
         sheet = nil
         await add(exercise)
     }
 
+    /// The two actions below change the exercise on the screen and stay on it: it comes back when the clock went on.
+    private func backToTheSheetExercise() {
+        if let i = sheetExerciseIndex, i != session?.currentIndex { mutate { $0.currentIndex = i } }
+    }
+
     public func swap(to exercise: Exercise) async {
+        backToTheSheetExercise()
         sheet = nil
         swapSearching = false
         mutate { SessionRules.swap(&$0, to: exercise, history: nil) }
@@ -2120,7 +2130,7 @@ public final class SessionModel {
     public func finish() {
         guard !isPreview else { return }
         // The clock of the last set can end the workout while the person types: what is there is kept.
-        if sheet == .note { saveNote() }
+        if sheet == .note { saveNote() } else if sheet == .editSet { saveSet() }
         sheet = nil
         let t = now
         mutate { $0.endedAt = t; $0.rest = nil }

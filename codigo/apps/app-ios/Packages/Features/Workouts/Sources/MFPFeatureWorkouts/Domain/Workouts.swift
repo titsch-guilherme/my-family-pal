@@ -57,13 +57,6 @@ public enum WorkoutBlock: Sendable, Equatable {
 public enum WorkoutRules {
     public static let defaultRestSeconds = 90
 
-    /// "descanso padrão 1:30" of a workout: the rest most of its exercises have, the first of them in a tie.
-    public static func usualRest(_ items: [WorkoutItem]) -> Int {
-        var count: [Int: Int] = [:]
-        for i in items { count[i.restSeconds, default: 0] += 1 }
-        guard let most = count.values.max() else { return defaultRestSeconds }
-        return items.first { count[$0.restSeconds] == most }?.restSeconds ?? defaultRestSeconds
-    }
     public static let nameMax = 60
     public static let defaultNewSets = 3
 
