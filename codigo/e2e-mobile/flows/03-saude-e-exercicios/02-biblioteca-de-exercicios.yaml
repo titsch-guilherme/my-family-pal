@@ -102,7 +102,9 @@ onFlowComplete:
 # excluir, com "Duplicar como exercício da família" (EXERCICIO-002 C01, EXERCICIO-004 C03).
 - tapOn: "Buscar por nome"
 - inputText: "supino reto"
+# No iPhone, o comando do Maestro que fecha o teclado toca na tela e pode abrir o exercício vizinho.
 - runFlow: ../../subflows/fechar-teclado.yaml
+- waitForAnimationToEnd
 - tapOn: "Supino reto com barra"
 - extendedWaitUntil:
     visible: "Ilustração do exercício"
@@ -126,6 +128,7 @@ onFlowComplete:
 - eraseText: 20
 - inputText: "Subida no caixote"
 - runFlow: ../../subflows/fechar-teclado.yaml
+- waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000

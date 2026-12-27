@@ -17680,7 +17680,8 @@
       "pt-BR": "Vídeo da família",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17689,7 +17690,8 @@
       "pt-BR": "Guarde o link de um vídeo do YouTube que mostra a execução. Só a sua família vê.",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17698,7 +17700,8 @@
       "pt-BR": "Adicionar vídeo",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17711,7 +17714,8 @@
       ],
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007. Depois do link do vídeo; data curta (\"15 de dez.\")."
     },
@@ -17723,7 +17727,8 @@
       ],
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007. Quem adicionou o vídeo saiu da família."
     },
@@ -17732,7 +17737,8 @@
       "pt-BR": "Ver vídeo",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17741,7 +17747,8 @@
       "pt-BR": "Trocar vídeo",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17750,7 +17757,8 @@
       "pt-BR": "Tirar vídeo",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17759,7 +17767,8 @@
       "pt-BR": "Abre no YouTube, fora do app. Só a sua família vê este link.",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17768,7 +17777,8 @@
       "pt-BR": "Vídeo de execução",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007. Título da folha que adiciona ou troca o vídeo."
     },
@@ -17777,7 +17787,8 @@
       "pt-BR": "Link do YouTube",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17786,7 +17797,8 @@
       "pt-BR": "https://youtu.be/…",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17795,7 +17807,8 @@
       "pt-BR": "Só a sua família vê. O vídeo abre no YouTube, fora do app.",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17804,7 +17817,8 @@
       "pt-BR": "Use um link do YouTube.",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007."
     },
@@ -17813,7 +17827,8 @@
       "pt-BR": "Não foi possível mudar o vídeo. Tente de novo.",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-007. O serviço recusou ou não respondeu; a folha continua aberta."
     },
@@ -19185,7 +19200,8 @@
       "pt-BR": "Registrar como feito",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19194,7 +19210,8 @@
       "pt-BR": "Sem passar pela execução",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19204,7 +19221,8 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
-        "web:assistant"
+        "web:assistant",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19216,7 +19234,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19230,7 +19249,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). done e next: workouts.dayN."
     },
@@ -19239,7 +19259,8 @@
       "pt-BR": "Data",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19248,7 +19269,8 @@
       "pt-BR": "Hora",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19265,7 +19287,8 @@
       "pt-BR": "Informe uma data dos últimos 30 dias.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C05: data digitada fora do limite."
     },
@@ -19274,7 +19297,8 @@
       "pt-BR": "Informe uma hora até agora.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). C05."
     },
@@ -19283,7 +19307,8 @@
       "pt-BR": "A estimada do treino. Ajuste se foi diferente.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19295,7 +19320,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19304,7 +19330,8 @@
       "pt-BR": "Registrar",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -19313,7 +19340,8 @@
       "pt-BR": "Não foi possível registrar o treino. Tente de novo.",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007: o serviço recusou ou não respondeu; a folha continua aberta."
     },
@@ -19326,7 +19354,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). when: workouts.lastDoneToday, lastDoneYesterday ou lastDoneDaysAgo."
     },
@@ -19340,7 +19369,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). next: workouts.dayN."
     },
@@ -19349,7 +19379,8 @@
       "pt-BR": "Continuar treino",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C06: há uma sessão guiada aberta do treino."
     },
@@ -23005,7 +23036,8 @@
         "web:workouts",
         "web:admin-assistant",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "ios:workouts"
       ]
     },
     "datePicker.yesterday": {
@@ -23016,7 +23048,8 @@
         "web:workouts",
         "web:admin-assistant",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "ios:workouts"
       ]
     },
     "datePicker.inOneMonth": {
