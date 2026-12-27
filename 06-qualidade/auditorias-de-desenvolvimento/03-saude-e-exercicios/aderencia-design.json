@@ -23675,8 +23675,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:49"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:31"
     },
     {
       "arquivo": "ios-treinos-plano-dependente-compact-nativo.png",
@@ -23698,8 +23698,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:50"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:32"
     },
     {
       "arquivo": "ios-treinos-plano-dependente-expanded-escuro-nativo.png",
@@ -23721,8 +23721,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:51"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:33"
     },
     {
       "arquivo": "ios-treinos-plano-dependente-expanded-nativo.png",
@@ -23744,8 +23744,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:53"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:34"
     },
     {
       "arquivo": "ios-treinos-plano-dependente-large-escuro-nativo.png",
@@ -23767,8 +23767,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:54"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:36"
     },
     {
       "arquivo": "ios-treinos-plano-dependente-large-nativo.png",
@@ -23790,8 +23790,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:55"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:37"
     },
     {
       "arquivo": "ios-treinos-plano-dependente-medium-escuro-nativo.png",
@@ -23813,8 +23813,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:56"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:38"
     },
     {
       "arquivo": "ios-treinos-plano-dependente-medium-nativo.png",
@@ -23836,8 +23836,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "07aaef1a66",
-      "comparado_em": "2026-12-27T01:59:58"
+      "sha": "2e8f3f305a",
+      "comparado_em": "2026-12-27T06:48:39"
     },
     {
       "arquivo": "ios-treinos-plano-dia-compact-escuro-nativo.png",
