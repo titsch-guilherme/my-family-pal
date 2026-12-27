@@ -76,7 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 | E9 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
-| E11 | 2026-12-27 | `04b9e7480` | Local (swift test, macOS) | passou | app-ios: Workouts 482, Core 158, Goals 191, no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
+| E11 | 2026-12-27 | `130cc6617` | Local (swift test, macOS) | passou | app-ios: Workouts 487 (Core 158 e Goals 191 em `8d6dc2324`, sem mudança depois), no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
 | E12 | 2026-12-27 | `426cd8f25` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#933; workouts do web 499, command-side da saúde 324 |
 | E13 | 2026-12-27 | `4d9dcd81d` | CI ci-app-android (JVM, na `main`) | passou | [run 52109504796](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52109504796); o PR 933 não muda o Android |
 

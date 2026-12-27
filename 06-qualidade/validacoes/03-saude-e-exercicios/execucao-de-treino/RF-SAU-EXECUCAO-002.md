@@ -164,7 +164,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E34 | 2026-12-24 | `7e0b5705b` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: unit-jvm e Roborazzi do módulo 03, 793 testes |
 | E35 | 2026-12-24 | `45c5ad551` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: workouts 392, goals 119, ui-web 133, teclado 16, command-side 295, query-side 173, api-agente 607; 55 capturas web |
 | E36 | 2026-12-24 | `45c5ad551` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444; main mais nova: unit-jvm e Roborazzi do módulo 03, 793 testes; Maestro 2 e E2E 10 no emulador |
-| E37 | 2026-12-27 | `04b9e7480` | Local (swift test, macOS) | passou | app-ios: Workouts 481, Core 158, Goals 191, no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
+| E37 | 2026-12-27 | `130cc6617` | Local (swift test, macOS) | passou | app-ios: Workouts 487 (Core 158 e Goals 191 em `8d6dc2324`, sem mudança depois), no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
 | E38 | 2026-12-27 | `426cd8f25` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#933; workouts do web 499, command-side da saúde 324 |
 | E39 | 2026-12-27 | `4d9dcd81d` | CI ci-app-android (JVM, na `main`) | passou | [run 52109504796](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52109504796); o PR 933 não muda o Android |
 
