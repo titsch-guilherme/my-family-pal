@@ -356,6 +356,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         if (!visible) return
         viewModelScope.launch {
             readKept(id)
+            summaryAfterSheet()
             followWorkout()
         }
     }
@@ -686,7 +687,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun fullHistory() {
         val u = ui ?: return
         val e = u.sheetExercise ?: return
-        close()
+        // Not close(): a summary that is due would take the place of the history. It opens when the person comes back.
+        edit { it.copy(overlay = null) }
         _effects.trySend(SessionEffect.Navigate(MfpRoute.ExerciseHistory(e.item.exerciseId, u.session.memberId)))
     }
 

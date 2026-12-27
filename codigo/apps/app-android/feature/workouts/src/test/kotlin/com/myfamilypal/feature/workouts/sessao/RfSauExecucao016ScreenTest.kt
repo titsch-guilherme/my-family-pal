@@ -115,8 +115,8 @@ class RfSauExecucao016ScreenTest {
         assertEquals(before.mapIndexed { i, r -> if (i == PLANK) r + 15 else r }, x.current.exercises.map { it.item.restSeconds })
     }
 
-    @Test
-    fun `(RF-SAU-EXECUCAO-016) C02 a ultima serie acaba com a nota aberta, e o resumo espera por ela (DIV-2296)`() {
+    /** Only the last set of the plank is still to do, and its clock is about to end. */
+    private fun lastSet() {
         open(PLANK) { s ->
             runBlocking {
                 var next = s
@@ -128,6 +128,11 @@ class RfSauExecucao016ScreenTest {
         }
         x.tap("Iniciar contagem")
         x.advance(17)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 a ultima serie acaba com a nota aberta, e o resumo espera por ela (DIV-2296)`() {
+        lastSet()
         compose.runOnIdle { x.vm.openNote(); x.vm.editNote("quadril alto") }
         x.advance(18)
         assertTrue(x.current.allDone)
@@ -135,6 +140,22 @@ class RfSauExecucao016ScreenTest {
         assertTrue(x.replaced.isEmpty(), "the summary does not take the note away")
         x.tap("Salvar")
         assertEquals("quadril alto", x.current.exercises[PLANK].note)
+        assertIs<MfpRoute.WorkoutSummary>(x.replaced.single())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 o historico completo aberto pela folha nao da lugar ao resumo, que abre na volta (DIV-2296)`() {
+        lastSet()
+        compose.runOnIdle { x.vm.openHistory() }
+        x.advance(18)
+        assertTrue(x.current.allDone)
+        compose.runOnIdle { x.vm.fullHistory() }
+        compose.waitForIdle()
+        assertIs<MfpRoute.ExerciseHistory>(x.navigated.single())
+        assertTrue(x.replaced.isEmpty(), "the summary would take the place of the history just opened")
+        // Back from it, the screen of the execution starts again.
+        compose.runOnIdle { x.vm.visible(false); x.vm.visible(true) }
+        compose.waitForIdle()
         assertIs<MfpRoute.WorkoutSummary>(x.replaced.single())
     }
 
