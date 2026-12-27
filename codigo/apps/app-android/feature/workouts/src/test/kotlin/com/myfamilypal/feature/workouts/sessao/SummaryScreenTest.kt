@@ -1,9 +1,14 @@
 package com.myfamilypal.feature.workouts.sessao
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
@@ -13,6 +18,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import java.time.LocalDate
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -55,6 +61,34 @@ class SummaryScreenTest {
     private fun save() {
         x.tap("Salvar treino")
         if (x.summary.ui!!.dialog != null) x.tap("Salvar assim")
+    }
+
+    /** The highlights the muscle map draws on its two figures: the primary groups and the secondary ones. */
+    private fun mapHighlights(): Set<String> {
+        val levels = mapOf(x.colors.moduleSaudeFg.toArgb() to "primary", lerp(x.colors.moduleSaudeFg, x.colors.bgSurface, 0.5f).toArgb() to "secondary")
+        return listOf("Frente", "Costas").flatMap { figure ->
+            val pixels = compose.onNodeWithContentDescription(figure).captureToImage().toPixelMap()
+            (0 until pixels.height).flatMap { row -> (0 until pixels.width).mapNotNull { levels[pixels[it, row].toArgb()] } }
+        }.toSet()
+    }
+
+    // ------------------------------------------------------------------------------------ RF-SAU-EXERCICIO-003
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-003) C03 Sem grupo muscular não aparece no mapa do resumo`() {
+        x.summary(x.prepare { withoutMuscles() })
+        x.sees("Músculos trabalhados", "1 exercício", "Alongamento livre")
+        assertEquals(emptySet(), mapHighlights(), "no muscle is highlighted")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-003) C03 Sem grupo muscular ao lado de um exercício com grupo`() {
+        x.summary(x.prepare { withoutMuscles(PULLOVER) })
+        x.sees("2 exercícios", "Alongamento livre", name)
+        assertEquals(setOf("primary", "secondary"), mapHighlights())
+        val pulloverItem = x.w.store.exercise(PULLOVER)!!
+        val summary = x.summary.ui!!.summary
+        assertEquals(pulloverItem.primaryMuscles.toSet() to pulloverItem.secondaryMuscles.toSet(), summary.primaryMuscles to summary.secondaryMuscles, "only the pullover lights the map")
     }
 
     // ------------------------------------------------------------------------------------ RF-SAU-EXECUCAO-006

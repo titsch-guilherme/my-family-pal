@@ -2,10 +2,12 @@ package com.myfamilypal.feature.workouts.sessao
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
+import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
@@ -99,6 +101,19 @@ class SessionWorld(
             val set = s.exercises[exercise].pendingSet ?: break
             s = sessions.skipRest(sessions.log(s, exercise, set))
         }
+        return s
+    }
+
+    /** A free workout, done, with "Alongamento livre", a family exercise without a muscle group, and then the exercises given. */
+    suspend fun withoutMuscles(vararg others: String): WorkoutSession {
+        val stretch = store.exercises.createCustom(ExerciseDraft("Alongamento livre", primaryMuscles = emptyList(), logType = LogType.Reps)).ok()
+        var s = start(workoutId = null)
+        clock.advance(12 * 60)
+        for (e in listOf(stretch) + others.map { store.exercise(it)!! }) {
+            sessions.addAfter(s, s.exercises.lastIndex.coerceAtLeast(0), e)
+            s = sessions.session(s.id)!!
+        }
+        for (e in s.exercises.indices) s = logAll(s, e)
         return s
     }
 }

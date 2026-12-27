@@ -2073,6 +2073,25 @@
       "como_chegar": "Saúde → ResumoTreino, estado \"semRecorde\" do protótipo: Sem recordes e sem séries: só descartar"
     },
     {
+      "id": "resumo-treino-sem-grupo-muscular",
+      "tela": "ResumoTreino",
+      "estado": "resumo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C03"
+      ],
+      "descricao": "Só um exercício sem grupo muscular: ele aparece na lista e o mapa fica sem destaque (o protótipo não desenha este estado)",
+      "plataformas": [
+        "and"
+      ],
+      "so_evidencia": [
+        "and"
+      ],
+      "como_chegar": "Treino livre com um exercício da família criado sem grupo muscular → Concluir treino"
+    },
+    {
       "id": "resumo-treino-livre",
       "tela": "ResumoTreino",
       "estado": "livre",

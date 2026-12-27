@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.myfamilypal.core.designsystem.theme.MfpColors
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -49,6 +50,7 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
     val replaced = mutableListOf<MfpRoute>()
     var backs = 0
     private var view: View? = null
+    lateinit var colors: MfpColors
     lateinit var vm: WorkoutSessionViewModel
     lateinit var summary: WorkoutSummaryViewModel
 
@@ -62,7 +64,7 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
         Locale.setDefault(Locale.forLanguageTag("pt-BR"))
         compose.setContent {
             view = LocalView.current
-            CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { Surface(Modifier.fillMaxSize()) { content() } } }
+            CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { colors = MfpTheme.colors; Surface(Modifier.fillMaxSize()) { content() } } }
         }
         compose.waitForIdle()
     }
