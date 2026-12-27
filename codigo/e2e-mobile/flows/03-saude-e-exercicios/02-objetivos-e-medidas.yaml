@@ -139,7 +139,10 @@ onFlowComplete:
           while:
             visible: "Salvar registro"
           commands:
-            - tapOn: "Salvar registro"
+            # A folha pode fechar entre a condição e o toque; o registro salvo é conferido adiante.
+            - tapOn:
+                text: "Salvar registro"
+                optional: true
             - waitForAnimationToEnd
       # A página do peso mostra o registro que acabou de salvar (DIV-241); depois, a lista de medidas também.
       - extendedWaitUntil:
@@ -244,7 +247,20 @@ onFlowComplete:
     timeout: 30000
 - assertVisible: "78 kg"
 - assertVisible: "2 kg"
-- assertVisible: ".*partida: 80,0 kg.*"
+# Com um registro só, o Android mostra o valor de partida na lista, e não na linha do andamento (DIV-175).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: ".*partida: 80,0 kg.*"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          text: "80,0 kg"
+          below: "Registros"
+      - assertVisible: ".*valor de partida.*"
 - runFlow: ../../subflows/voltar.yaml
 
 # O responsável cria um objetivo para o dependente depois do aviso de saúde.

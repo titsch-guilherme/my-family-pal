@@ -6,6 +6,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LoggedSet
+import com.myfamilypal.feature.workouts.domain.Workout
 import java.time.LocalDate
 
 /**
@@ -22,6 +23,22 @@ object SessionSeed {
     const val CURL = "barbell-curl"
     const val ROPE = "triceps-rope-pushdown"
     const val LAST_NOTE = "banco no furo 3; segurar 1 s embaixo."
+
+    const val CARDIO_CORE = "w-cardio-core"
+    const val RUNNING = "running"
+    const val PLANK = "plank"
+    const val SIDE_PLANK = "side-bridge"
+
+    /** "Cardio e core" of ExecucaoTreino (RF-SAU-EXECUCAO-016): a stopwatch, a countdown and a countdown for each side. */
+    fun timed(store: FakeHealthStore): FakeHealthStore = store.apply {
+        workouts[CARDIO_CORE] = Workout(
+            CARDIO_CORE, GUILHERME, "Cardio e core",
+            listOf(item(RUNNING, 1200 to null, rest = 60), item(PLANK, 30 to null, 30 to null, 30 to null, rest = 60), item(SIDE_PLANK, 30 to null, 30 to null, rest = 60)),
+        )
+        listOf(RUNNING to 1270, PLANK to 30, SIDE_PLANK to 25).forEach { (id, seconds) ->
+            history[GUILHERME to id] = mutableListOf(ExerciseSession("s-cc-1", LocalDate.of(2026, 12, 4), "Cardio e core", listOf(LoggedSet(durationSeconds = seconds))))
+        }
+    }
 
     fun apply(store: FakeHealthStore): FakeHealthStore = store.apply {
         val pull1 = workouts[PULL1] ?: return@apply
