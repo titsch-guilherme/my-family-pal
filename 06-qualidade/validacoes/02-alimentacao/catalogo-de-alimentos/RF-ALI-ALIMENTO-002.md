@@ -58,6 +58,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Produto encontrado pela câmera | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Produto encontrado pela câmera | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Produto encontrado pela câmera | web | — | N/A — o web não lê pela câmera (ADR-0048): "Código de barras" abre "Digitar o código", coberto pelos outros casos (DEC-741) | — | — | — |
+| C01 Produto encontrado pela câmera | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/LateBarcodeAnswerTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Código digitado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Código digitado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Código digitado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
@@ -69,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Código inválido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Código inválido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Código digitado | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-codigo-de-barras.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Código digitado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/LateBarcodeAnswerTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C04 Código inválido | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-codigo-de-barras.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
@@ -82,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-18 | `7f3eb4881` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#320; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-26 | `1f65f17f7` | Local (JVM, Gradle) | passou | DIV-2222: resposta que chega depois de "Voltar" é ignorada; PR do Android da DIV-2222; suítes de `feature:foods` e do app mock, na nuvem (branch `claude/project-thread-hh46n3`) |
 | E5 | 2026-12-26 | `b2502e634` | Local (JVM, Gradle) | passou | DIV-2222, correção da revisão do PR titsch-guilherme/my-family-pal#898: a câmera que lê o código de novo não reabre "Quanto?"; suíte JVM do Android inteira, na nuvem |
+| E6 | 2026-12-27 | `2eac6e441` | Local (swift test, macOS) | passou | DIV-2222 no iPhone, nos dois leitores: resposta que chega depois de "Voltar" é ignorada, e o código lido de novo durante a busca não é buscado outra vez; PR do iPhone do RF-ALI-RECEITA-013; suítes Core (132), Foods (271) e Recipes (68), num Mac; a câmera é simulada nos testes |
 
 ## 3. RNF verificados junto
 

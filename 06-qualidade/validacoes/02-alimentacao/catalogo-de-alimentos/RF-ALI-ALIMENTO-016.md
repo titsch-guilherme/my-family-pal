@@ -65,7 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Cadastro numa página | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Porção personalizada sem nome | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Porção personalizada sem nome | and | — | N/A — sem teste do texto novo da r27: entra no próximo PR da plataforma | — | — | — |
-| C03 Porção personalizada sem nome | ios | — | N/A — sem teste do texto novo da r27: entra no próximo PR da plataforma | — | — | — |
+| C03 Porção personalizada sem nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C03 Porção personalizada sem nome | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
@@ -77,6 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `5c4c41780` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#748; 12 testes do serviço e do web, e a jornada do web contra dev |
+| E5 | 2026-12-27 | `2eac6e441` | Local (swift test, macOS) | passou | PR do iPhone do RF-ALI-RECEITA-013; a E4 é a do Android, no PR titsch-guilherme/my-family-pal#914; suítes Core (132), Foods (271) e Recipes (68), num Mac; a câmera é simulada nos testes |
 
 ## 3. RNF verificados junto
 
@@ -99,4 +100,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- A r27 (2026-12-25) trocou o C02 e o C03 pelo que a tela aprovada faz. O web e o serviço têm teste do C03; faltam o Android e o iPhone.
+- A r27 (2026-12-25) trocou o C02 e o C03 pelo que a tela aprovada faz. O web e o serviço têm teste do C03; o do iPhone entrou com o RF-ALI-RECEITA-013 e o do Android está no PR 914.
