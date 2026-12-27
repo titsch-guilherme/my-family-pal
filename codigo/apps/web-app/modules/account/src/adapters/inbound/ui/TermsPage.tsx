@@ -8,7 +8,7 @@ import { retryThrottled } from '@mfp/web-networking';
 import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 import { firstName, needsNewAcceptance } from '../../../domain/account.ts';
 import { useAccountUseCases } from '../../../di/account-dependencies.tsx';
 import { t } from './texts.ts';
@@ -54,7 +54,7 @@ export function TermsPage() {
           </>
         }
         bottom={
-          <Button size="lg" block onClick={() => void session.signIn({ returnTo: routes.account.start() })}>
+          <Button size="lg" block onClick={() => navigate(routes.auth.signIn(), { replace: true })}>
             {t.terms.backToStart}
           </Button>
         }
@@ -70,6 +70,8 @@ export function TermsPage() {
       </EntryScreen>
     );
   }
+  // The account was never read: whether it exists is unknown, and the start has the message and "Tentar de novo".
+  if (context.isLoadingError) return <Navigate to={routes.account.start()} replace />;
   // Once seen, it stays: accepting reads the account again just before the screen is left.
   if (context.data && needsNewAcceptance(context.data)) older.current = true;
   const changed = older.current;

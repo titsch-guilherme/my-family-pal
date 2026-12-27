@@ -70,4 +70,19 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     await click('Concluir objetivo');
     await waitFor(() => expect(goal(state, 'g-weight').status).toBe('completed'));
   });
+
+  it('[RF-SAU-PROGRESSO-001] C01 quando o registro falha, avisa, e a folha fica com o valor (DIV-2085)', async () => {
+    let fails = true;
+    const { state } = await renderGoals('/goals/g-weight', { gateway: (real) => ({ recordProgress: async (entry) => (fails ? Promise.reject(new Error('network')) : real.recordProgress(entry)) }) });
+    await click('Registrar peso');
+    const form = await sheet();
+    type('Peso', '81');
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    expect((within(form).getByLabelText('Peso') as HTMLInputElement).value).toBe('81');
+    fails = false;
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
+    expect(await screen.findByText('Registro salvo. Faltam 3,0 kg para o alvo.')).toBeTruthy();
+    expect(state.entries.filter((e) => e.value === 81)).toHaveLength(1);
+  });
 });

@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: "criar um plano por estrutura com todos os treinos da conta"
+---
+# Sem plano ativo e com treinos: "Criar plano de treino" com o nome PLANO já entra com todos no ciclo. Termina com o
+# resumo do plano na tela.
+# env: PLANO e DIAS (como "3 dias").
+- scrollUntilVisible:
+    element: "Criar plano de treino"
+    direction: UP
+- tapOn: "Criar plano de treino"
+- extendedWaitUntil:
+    visible: "Modelo do plano de treino"
+    timeout: 10000
+- waitForAnimationToEnd
+- runFlow:
+    file: preencher.yaml
+    env:
+      CAMPO: "Nome"
+      TEXTO: ${PLANO}
+- runFlow:
+    file: salvar-dialogo.yaml
+    env:
+      AJUDA: "Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo."
+- runFlow:
+    file: plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de ${DIAS}.*"
+# Com quatro treinos ou mais, a lista rolada esconde o nome do plano: volta ao topo do cartão.
+- scrollUntilVisible:
+    element: ${PLANO}
+    direction: UP

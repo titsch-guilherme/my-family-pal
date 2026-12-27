@@ -30,7 +30,7 @@
 //   RF-LND-LEGAL-002   · C01 Página pública
 //   RF-LND-LEGAL-003   · C01 Versão visível
 //   RF-LND-LEGAL-004   · C01 Conteúdo da página; C02 Excluir pelo navegador; C03 A página não exclui nada; C04 Perfil de
-//                        dependente; C05 Sem acesso à conta Google
+//                        dependente; C05 Sem acesso à conta
 //   RF-LND-IDIOMA-004  · C03 Endereços que não têm idioma
 //   RF-LND-IDIOMA-005  · C01 Usar no navegador em pt-BR
 //   RF-LND-INEXISTENTE-001 · C01 Endereço inexistente; C02 Idioma do 404; C03 Não indexar
@@ -349,7 +349,7 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     const main = page.getByRole('main');
     await expect(main.getByRole('heading', { level: 1 })).toHaveText('Como excluir sua conta');
     await expect(main).toContainText('Toque em Excluir conta');
-    await expect(main).toContainText('Entre de novo com o Google');
+    await expect(main).toContainText('entre de novo com o Google ou, se você entra com e-mail e senha, digite a sua senha atual');
     await expect(main).toContainText('my-family-pal.com/app');
     await expect(section(page, 'O que é excluído')).toContainText('Sua participação na família');
     await expect(main).toContainText('Excluir a sua conta exclui a família inteira');

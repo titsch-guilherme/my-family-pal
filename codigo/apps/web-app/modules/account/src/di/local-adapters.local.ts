@@ -13,11 +13,18 @@ export interface LocalAdapters {
 
 let fake: AccountGateway | undefined;
 
-/** `?terms=old` on the first page: the account accepted a version before the one in force, to look at "Os termos mudaram". */
-const askedOldTerms = () => new URLSearchParams(globalThis.location?.search ?? '').get('terms') === 'old';
+const asked = (name: string, value: string) => new URLSearchParams(globalThis.location?.search ?? '').get(name) === value;
 
-const localState = () =>
-  createFakeAccountState(askedOldTerms() ? { userId: 'u-guilherme', displayName: 'Guilherme', family: null, termsAcceptedVersion: 'terms-0.0+privacy-0.0' } : undefined);
+/**
+ * Asked on the first page. `?terms=old`: the account accepted a version before the one in force, to look at "Os termos
+ * mudaram". `?account=family`: the account already has the family of the simulated family module, so its own profile is there.
+ */
+const localState = () => {
+  const person = { userId: 'u-guilherme', displayName: 'Guilherme', family: null };
+  if (asked('terms', 'old')) return createFakeAccountState({ ...person, termsAcceptedVersion: 'terms-0.0+privacy-0.0' });
+  if (asked('account', 'family')) return createFakeAccountState({ ...person, family: { familyId: 'f-lima', name: 'Família de Guilherme', memberId: 'm-guilherme' } });
+  return createFakeAccountState();
+};
 
 const adapters: LocalAdapters = { gateway: () => (fake ??= createFakeAccountGateway(localState(), 150)) };
 

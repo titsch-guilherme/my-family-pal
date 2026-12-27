@@ -1786,7 +1786,8 @@
       "cenario": "C03",
       "titulo": "Porção personalizada sem nome",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
@@ -2198,7 +2199,8 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2212,14 +2214,16 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2233,14 +2237,16 @@
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
       "cenario": "C04",
       "titulo": "Desistir do código",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2254,7 +2260,8 @@
       "cenario": "C04",
       "titulo": "Desistir do código",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-001",
@@ -2898,7 +2905,8 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
@@ -2912,14 +2920,16 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
@@ -2933,14 +2943,16 @@
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
       "cenario": "C05",
       "titulo": "Desistir do código",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
@@ -2954,7 +2966,8 @@
       "cenario": "C05",
       "titulo": "Desistir do código",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-DIARIO-001",
@@ -4923,6 +4936,72 @@
       "rf": "RF-ALI-COMPRAS-007",
       "cenario": "C01",
       "titulo": "Limpar e desfazer",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C01",
+      "titulo": "Ícone nas quatro seções",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C01",
+      "titulo": "Ícone nas quatro seções",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C01",
+      "titulo": "Ícone nas quatro seções",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C02",
+      "titulo": "Abrir a lista pelo Diário",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C02",
+      "titulo": "Abrir a lista pelo Diário",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C02",
+      "titulo": "Abrir a lista pelo Diário",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C03",
+      "titulo": "Voltar para a seção de origem",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C03",
+      "titulo": "Voltar para a seção de origem",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-008",
+      "cenario": "C03",
+      "titulo": "Voltar para a seção de origem",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "14-lista-de-compras"

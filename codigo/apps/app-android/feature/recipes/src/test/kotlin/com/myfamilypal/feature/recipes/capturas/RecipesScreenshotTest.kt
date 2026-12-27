@@ -68,6 +68,10 @@ class RecipesScreenshotTest(private val v: Variante<RecipesScreens>) {
                 click("Leite de coco")
                 type("Quanto?", "200")
             },
+            caso("RF-ALI-RECEITA-013", "receitas-escolher-ingrediente") {
+                form()
+                click("Adicionar ingrediente")
+            },
             caso("RF-ALI-RECEITA-012", "receitas-detalhe-flexivel") { detail() },
             caso("RF-ALI-RECEITA-012", "receitas-ingrediente-flexivel") {
                 form()

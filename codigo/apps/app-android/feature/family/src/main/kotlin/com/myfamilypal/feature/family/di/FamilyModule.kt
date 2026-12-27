@@ -3,6 +3,7 @@ package com.myfamilypal.feature.family.di
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.SessionObserver
+import com.myfamilypal.core.navigation.StoredFamily
 import com.myfamilypal.feature.family.adapters.inbound.AboutFaqRoute
 import com.myfamilypal.feature.family.adapters.inbound.AboutLicenseRoute
 import com.myfamilypal.feature.family.adapters.inbound.AboutLicensesRoute
@@ -16,6 +17,7 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.PreferencesRoute
 import com.myfamilypal.feature.family.adapters.outbound.AboutLibrariesLicenseSource
 import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
+import com.myfamilypal.feature.family.adapters.outbound.SnapshotStoredFamily
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilySnapshots
@@ -43,6 +45,9 @@ object FamilyModule {
     fun provideFamilySnapshots(store: FamilySnapshotStore): FamilySnapshots = store
 
     @Provides
+    fun provideStoredFamily(stored: SnapshotStoredFamily): StoredFamily = stored
+
+    @Provides
     fun provideFamilyUseCases(gateway: FamilyGateway) = FamilyUseCases(gateway)
 
     /** Licenças desta build (ADR-0068): o JSON do AboutLibraries e as fontes e ícones empacotados, em todas as variantes. */
@@ -54,8 +59,8 @@ object FamilyModule {
     @Provides
     @Singleton
     @IntoSet
-    fun provideBadgePublisher(gateway: FamilyGateway, @ApplicationContext context: Context): SessionObserver =
-        FamilyBadgePublisher(gateway, context, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+    fun provideBadgePublisher(gateway: FamilyGateway, @ApplicationContext context: Context, snapshots: FamilySnapshots): SessionObserver =
+        FamilyBadgePublisher(gateway, context, snapshots, CoroutineScope(SupervisorJob() + Dispatchers.Default))
 
     /** Registra as telas deste módulo na navegação do app (multibinding). */
     @Provides

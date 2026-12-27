@@ -184,9 +184,22 @@ public actor FakeGoalsGateway: GoalsGateway {
 
     // MARK: Queries
 
-    public func viewer() async throws -> HealthViewer { viewerValue() }
+    /// Without network, no read starts.
+    public func setOffline(_ on: Bool) { offline = on }
+    private var offline = false
+    /// Every command is refused or gets no answer; the reads go on.
+    public func setFailingCommands(_ on: Bool) { failingCommands = on }
+    private var failingCommands = false
+    private func answer() throws { if failingCommands { throw GoalsError(.network) } }
+
+    public func viewer() async throws -> HealthViewer {
+        if offline { throw GoalsError(.network) }
+        return viewerValue()
+    }
     public func members(_ familyId: String) async throws -> [HealthMember] { members }
     public func today() async -> Day { todayValue }
+    /// The member leaves the family.
+    public func removeMember(_ id: String) { members.removeAll { $0.memberId == id } }
 
     /// Leituras que ainda mostram os objetivos de antes da última mudança de situação, como o lado de leitura do serviço
     /// em dev (DIV-213): os testes ligam para provar que a tela espera a leitura alcançar o comando.
@@ -217,6 +230,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     // MARK: Objetivos
 
     public func createGoal(_ familyId: String, _ draft: GoalDraft) async throws -> String {
+        try answer()
         try requireManage(draft.memberId)
         let d = try GoalRules.validate(draft, today: todayValue)
         let id = nextId("g")
@@ -230,6 +244,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     }
 
     public func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws -> GoalUpdateResult {
+        try answer()
         guard let i = goals.firstIndex(where: { $0.goalId == goalId }) else { throw GoalsError.notFound }
         try requireManage(goals[i].memberId)
         let c = try GoalRules.validate(change, of: goals[i])
@@ -252,6 +267,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     }
 
     public func deleteGoal(_ familyId: String, goalId: String) async throws {
+        try answer()
         guard let goal = goals.first(where: { $0.goalId == goalId }) else { throw GoalsError.notFound }
         try requireManage(goal.memberId)
         // Apaga o objetivo e os registros dele: o de partida e os posteriores à criação (RN-SAU-OBJETIVO-007).
@@ -267,6 +283,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     // MARK: Progresso
 
     public func recordProgress(_ familyId: String, _ draft: EntryDraft) async throws -> RecordResult {
+        try answer()
         try requireManage(draft.memberId)
         let d = try ProgressRules.validate(draft, today: todayValue)
         let id = nextId("e")
@@ -280,6 +297,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     }
 
     public func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws -> [String] {
+        try answer()
         guard let i = entries.firstIndex(where: { $0.entryId == entryId }) else { throw GoalsError.notFound }
         try requireEdit(entries[i].memberId)
         let d = try ProgressRules.validate(EntryDraft(memberId: entries[i].memberId, measure: entries[i].measure, unit: entries[i].unit,
@@ -293,6 +311,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     }
 
     public func deleteEntry(_ familyId: String, entryId: String) async throws {
+        try answer()
         guard let entry = entries.first(where: { $0.entryId == entryId }) else { throw GoalsError.notFound }
         try requireEdit(entry.memberId)
         guard ProgressRules.canDelete(entry) else { throw GoalsError.initialEntry }
@@ -326,6 +345,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     // MARK: Avaliação corporal
 
     public func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> AssessmentRecorded {
+        try answer()
         try requireManage(draft.memberId)
         guard AssessmentRules.issues(draft, catalog: catalog, today: todayValue).isEmpty else { throw GoalsError(.validation, "assessment-invalid") }
         let target = try member(draft.memberId)
@@ -369,6 +389,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     }
 
     public func deleteAssessment(_ familyId: String, assessmentId: String) async throws {
+        try answer()
         guard let a = assessments.first(where: { $0.assessmentId == assessmentId }) else { throw GoalsError.notFound }
         try requireEdit(a.memberId)
         entries.removeAll { $0.assessmentId == assessmentId }

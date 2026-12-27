@@ -19,6 +19,9 @@ import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.core.designsystem.components.MfpModule
@@ -49,6 +52,7 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.PreferencesContent
 import com.myfamilypal.feature.family.adapters.inbound.PreferencesSheet
+import com.myfamilypal.feature.family.adapters.inbound.TrainingUi
 import com.myfamilypal.core.navigation.AppLanguage
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
@@ -59,12 +63,21 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.onFirst
 import com.myfamilypal.core.common.MfpResult
+import kotlinx.coroutines.flow.MutableStateFlow
+import com.myfamilypal.feature.family.domain.MemberRole
+import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.auth.Session
+import com.myfamilypal.core.auth.Reauthentication
+import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.feature.family.adapters.inbound.loadFamily
 import com.myfamilypal.feature.family.adapters.inbound.toSnapshot
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.MemberItem
 import com.myfamilypal.feature.family.domain.MyContext
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -205,11 +218,11 @@ class FamilyScreenshotTest(private val v: Variante) {
          * Preferências (Preferencias): the screen with the account's choices fixed, the system in Português (Brasil). `dependente`:
          * the linked dependent's family (Lia), with the note.
          */
-        private fun preferencias(folha: PreferencesSheet? = null, granular: Boolean = false, unidades: UnitChoice? = null, dependente: Boolean = false): (World) -> @Composable () -> Unit = { w ->
+        private fun preferencias(folha: PreferencesSheet? = null, granular: Boolean = false, unidades: UnitChoice? = null, dependente: Boolean = false, treinos: TrainingDefaults = TrainingDefaults(3, 12, 60, 90)): (World) -> @Composable () -> Unit = { w ->
             if (dependente) w.state.signInAsLinkedDependent()
             val familia = runBlocking { (w.useCases.loadFamily() as MfpResult.Success).value }
             val tela: @Composable () -> Unit = {
-                PreferencesContent(null, unidades, familia, system = AppLanguage.Portuguese, initialSheet = folha, initialGranular = granular, onLanguage = {}, onUnits = {})
+                PreferencesContent(null, unidades, familia, system = AppLanguage.Portuguese, initialSheet = folha, initialGranular = granular, onLanguage = {}, onUnits = {}, training = TrainingUi(saved = treinos))
             }
             tela
         }
@@ -222,6 +235,48 @@ class FamilyScreenshotTest(private val v: Variante) {
                 mainClock.autoAdvance = false
             }
             node.performClick()
+        }
+
+        /** More than 5 minutes after the sign-in, and Guilherme is not the only admin (base proprioComSenha of the prototype). */
+        private val loginAntigo: (World) -> Unit = { w ->
+            runBlocking { w.useCases.changeRole("f-1", "m-marina1", MemberRole.Admin) }
+            w.state.recentSignIn = false
+            w.session.nextSignIn = SignInOutcome.Refused
+        }
+
+        /** The own profile of an account with a password; `resposta = null`: the answer about the password never comes. */
+        private fun reautenticar(resposta: PasswordConfirmation? = PasswordConfirmation.Confirmed, comSenha: Boolean = true, comGoogle: Boolean = false): (World) -> @Composable () -> Unit = { w ->
+            val conta = FakeSessionProvider(Session("u-guilherme", null, null, email = "guilherme@example.test", hasPassword = comSenha, hasGoogle = comGoogle))
+            conta.nextSignIn = w.session.nextSignIn
+            val senhas = object : TestSignIn {
+                override val available = MutableStateFlow(true)
+                override suspend fun signIn(email: String, password: String) = SignInOutcome.Failed
+                override suspend fun confirm(password: String) = resposta ?: awaitCancellation()
+            }
+            val vm = MemberViewModel(w.useCases, conta, w.data, Reauthentication(conta, senhas))
+            val tela: @Composable () -> Unit = { MemberRoute("m-guilherme", vm) }
+            tela
+        }
+
+        private fun ComposeContentTestRule.assentar() = repeat(3) {
+            mainClock.advanceTimeBy(500)
+            ShadowLooper.idleMainLooper()
+        }
+
+        private val pedirExclusao: ComposeContentTestRule.() -> Unit = {
+            toque("Excluir conta")()
+            assentar()
+            onNodeWithText("Excluir minha conta").performClick()
+            assentar()
+        }
+
+        private fun pedirSenha(confirmar: String? = null): ComposeContentTestRule.() -> Unit = {
+            pedirExclusao()
+            if (confirmar != null) {
+                onNodeWithContentDescription("Senha atual").performTextInput("senha-errada")
+                assentar()
+                onNodeWithText(confirmar).performClick()
+            }
         }
 
         /** Network that never answers: the refresh stays in progress (Familia · carregando). */
@@ -296,6 +351,17 @@ class FamilyScreenshotTest(private val v: Variante) {
             // Seu perfil with a family, as its only admin (PerfilAdulto · proprioUltimoAdmin); "Avatar/Seu perfil".
             Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme"), detalhe = true),
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), detalhe = true),
+            // "Confirme que é você" after the reinforced confirmation (PerfilAdulto · reautenticar*, RF-IDF-AUTH-010 C05 to C08).
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-senha", reautenticar(), pedirSenha(), detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-senha-errada", reautenticar(PasswordConfirmation.Wrong), pedirSenha("Excluir minha conta"), detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-senha-limite", reautenticar(PasswordConfirmation.TooManyAttempts), pedirSenha("Excluir minha conta"), detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-senha-excluindo", reautenticar(null), pedirSenha("Excluir minha conta"), detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-senha-ou-google", reautenticar(comGoogle = true), pedirSenha(), detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-google", reautenticar(comSenha = false), pedirExclusao, detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta-recusada", reautenticar(comSenha = false), {
+                pedirExclusao()
+                onNodeWithText("Entrar de novo").performClick()
+            }, detalhe = true, preparar = loginAntigo, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta"), detalhe = true),
             // Sobre o app (SobreApp): telas internas de Família, sem TabBar no compact (RF-APP-NAV-005, DEC-215).
             // Compact and medium: the SobreApp prototype draws only the full screen; from 840 dp About is the
@@ -315,7 +381,16 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-MEMBRO-011"), "preferencias-idioma", preferencias(PreferencesSheet.Language), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades", preferencias(PreferencesSheet.Units), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades-granular", preferencias(PreferencesSheet.Units, granular = true, unidades = UnitChoice.International.copy(trainingLoad = UnitChoice.Mass.Lb)), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-SAU-EXECUCAO-014"), "preferencias-som-descanso", preferencias(PreferencesSheet.RestSound), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-011", "RF-IDF-MEMBRO-012"), "preferencias-dependente", preferencias(dependente = true), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-SAU-TREINO-019"), "preferencias-treinos", preferencias(PreferencesSheet.Training, treinos = TrainingDefaults(4, 10, 45, 120)), detalhe = true, tamanhos = listOf(Tamanho.compact)),
+            // 25 series and "Salvar": the field says the limit.
+            Caso(listOf("RF-SAU-TREINO-019"), "preferencias-treinos-erro", preferencias(PreferencesSheet.Training, treinos = TrainingDefaults(4, 10, 45, 120)), {
+                onNode(hasSetTextAction() and hasContentDescription("Séries", substring = true)).performTextReplacement("25")
+                mainClock.advanceTimeByFrame()
+                onNodeWithText("Salvar").performClick()
+            }, detalhe = true, tamanhos = listOf(Tamanho.compact), soltarFoco = true),
+            Caso(listOf("RF-SAU-TREINO-019"), "dependente-padroes-treino", membro("m-lia1"), toque("Padrões de treino"), detalhe = true, tamanhos = listOf(Tamanho.compact)),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),
         )

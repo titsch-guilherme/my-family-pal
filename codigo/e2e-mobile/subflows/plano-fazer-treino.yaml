@@ -1,0 +1,43 @@
+appId: ${APP_ID}
+name: "fazer e salvar um treino de um exercício"
+---
+# Com a sessão recém-iniciada de um treino de um exercício e três séries: registra as três, pula os descansos e salva.
+# Termina de volta nos Treinos.
+- extendedWaitUntil:
+    visible: "Registrar série"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn: "Registrar série"
+# Só na primeira vez no aparelho: o app oferece o aviso do fim do descanso (no iPhone a folha sobe com animação).
+- extendedWaitUntil:
+    visible: "Agora não"
+    timeout: 4000
+    optional: true
+- runFlow:
+    when:
+      visible: "Agora não"
+    commands:
+      - tapOn: "Agora não"
+      - waitForAnimationToEnd
+- repeat:
+    times: 2
+    commands:
+      - extendedWaitUntil:
+          visible: "Pular descanso"
+          timeout: 15000
+      - tapOn: "Pular descanso"
+      - extendedWaitUntil:
+          notVisible: "Pular descanso"
+          timeout: 10000
+      - waitForAnimationToEnd
+      - tapOn: "Registrar série"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 15000
+- waitForAnimationToEnd
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 30000
+- waitForAnimationToEnd
