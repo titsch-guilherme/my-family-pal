@@ -101,7 +101,7 @@ struct FoodsCatalogScreen: View {
         case .allergens:
             if let m = models.family { FoodAllergensView(model: m, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         case .menuMeals:
-            if let m = models.family { FoodMenuMealsView(model: m, onBack: { flow.pop() }) }
+            if let m = models.family { FoodMenuMealsView(model: m, onBack: { flow.pop() }).id(ObjectIdentifier(m)) }
         case .barcode:
             if let m = models.barcode { FoodBarcodeView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onReplace: { flow.replace($0) }) }
         default:

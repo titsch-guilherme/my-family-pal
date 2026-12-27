@@ -20,14 +20,16 @@ public enum MeasureText {
 
     /// Whether a free name, made up by the family or from the base catalog, is a whole word whose plural is safe to write.
     /// The base catalog names its measures in English also when the app is in Portuguese: there only a word that ends in a
-    /// vowel changes, and "colher" ("2 roll" stays).
+    /// vowel changes, and "colher" and "noz" ("2 roll" stays). A name of three letters is a word when it reads as one: a vowel
+    /// in the first two letters in Portuguese ("ovo"), any in English ("jar"). The same rule as the web's `takesPlural`.
     static func takesPlural(_ name: String, pt: Bool) -> Bool {
         let n = name.lowercased()
         if pt {
-            guard !["pão", "mão", "colher"].contains(n) else { return true }
-            return n.count >= 4 && n.allSatisfy(\.isLetter) && isVowel(n.last)
+            if ["pé", "pá", "noz", "colher"].contains(n) { return true }
+            guard n.count >= 3, n.allSatisfy(\.isLetter), isVowel(n.last) else { return false }
+            return n.count > 3 || n.prefix(2).contains { isVowel($0) }
         }
-        return n.count >= 4 && n.allSatisfy { $0.isASCII && $0.isLetter } && n.contains { isVowel($0) }
+        return n.count >= 3 && n.allSatisfy { $0.isASCII && $0.isLetter } && n.contains { isVowel($0) }
     }
 
     /// "fatia" → "fatias", "porção" → "porções", "colher de sopa" → "colheres de sopa", "onça fluida" → "onças fluidas". In
@@ -66,6 +68,6 @@ public enum MeasureText {
         if n == "goose" { return english(name) }
         if n == "pão" { return name.dropLast(2) + "ães" }
         if n.hasSuffix("ão"), n != "grão", n != "mão" { return name.dropLast(2) + "ões" }
-        return ends(n, "r", "potato", "tomato") ? name + "es" : name + "s"
+        return ends(n, "r", "z", "potato", "tomato") ? name + "es" : name + "s"
     }
 }
