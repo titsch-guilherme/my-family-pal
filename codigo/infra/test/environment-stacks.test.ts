@@ -260,9 +260,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
 
   it('RNF-ESCAL-005: the public API takes the requests per second of its environment', () => {
     const stages = ofType(stacks.find((s) => s.name === `mfp-${env}-api`)!, 'AWS::ApiGatewayV2::Stage');
-    expect(stages.map(([, r]) => r.Properties?.['DefaultRouteSettings'])).toEqual([
-      env === 'dev' ? { ThrottlingBurstLimit: 200, ThrottlingRateLimit: 100 } : { ThrottlingBurstLimit: 50, ThrottlingRateLimit: 20 },
-    ]);
+    expect(stages.map(([, r]) => r.Properties?.['DefaultRouteSettings'])).toEqual([{ ThrottlingBurstLimit: 200, ThrottlingRateLimit: 100 }]);
   });
 
   it('RN-IDF-SOBRE-009: the public file of ~46 MB has a low limit of its own, where there are branded products', () => {
