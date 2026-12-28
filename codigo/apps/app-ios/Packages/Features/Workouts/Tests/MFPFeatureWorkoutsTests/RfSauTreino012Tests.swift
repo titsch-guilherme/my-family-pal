@@ -123,4 +123,30 @@ import Testing
         #expect(order.preview(3) == [1, 2, 0])
         #expect(order.drop(3) == 2)
     }
+
+    /// Three places of 73 pt; the second is a superset of two rows. The text of each row starts after the handle, at 40 pt.
+    private func held(_ index: Int, slides: CGFloat = 0) -> DragOrder {
+        let order = DragOrder()
+        for (i, top) in [0, 73, 219].enumerated() { order.place(i, top: CGFloat(top), height: i == 1 ? 146 : 73) }
+        for (i, id) in ["a", "b", "c", "d"].enumerated() { order.row(id, frame: CGRect(x: 40, y: CGFloat(i) * 73, width: 260, height: 73)) }
+        order.start(index)
+        order.by(slides)
+        return order
+    }
+
+    @Test("[RF-SAU-TREINO-012] C01 Segurar um exercício e soltar sem arrastar abre esse exercício (DIV-2335)")
+    func holdWithoutDragging() {
+        #expect(held(0).release(3, at: CGPoint(x: 100, y: 30), slid: .zero) == .opens("a"))
+        #expect(held(0, slides: 6).release(3, at: CGPoint(x: 100, y: 30), slid: CGSize(width: 3, height: 6)) == .opens("a"))
+        // In a superset, the exercise under the finger and not the first of the group.
+        #expect(held(1).release(3, at: CGPoint(x: 100, y: 170), slid: .zero) == .opens("c"))
+    }
+
+    @Test("[RF-SAU-TREINO-012] C01 Arrastar não abre o exercício, e segurar a alça também não")
+    func dragOpensNothing() {
+        #expect(held(0, slides: 200).release(3, at: CGPoint(x: 100, y: 30), slid: CGSize(width: 0, height: 200)) == .moves(to: 2))
+        #expect(held(0, slides: 20).release(3, at: CGPoint(x: 100, y: 30), slid: CGSize(width: 0, height: 20)) == .stays)
+        #expect(held(0).release(3, at: CGPoint(x: 10, y: 30), slid: .zero) == .stays)
+        #expect(held(0).release(3, at: nil, slid: .zero) == .stays)
+    }
 }

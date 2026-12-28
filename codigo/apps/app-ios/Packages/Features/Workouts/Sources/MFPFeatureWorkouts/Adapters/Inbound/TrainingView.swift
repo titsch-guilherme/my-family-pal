@@ -602,7 +602,9 @@ public struct TrainingView: View {
                         superset(id, group)
                     }
                 }
-                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, onMove: move))
+                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, onMove: move, onHold: { id in
+                    if let item = w.items.first(where: { $0.id == id }) { open(item) }
+                }))
             }
         }
         .coordinateSpace(.named(DragOrder.space))
@@ -645,6 +647,7 @@ public struct TrainingView: View {
                 // Um toque, e não um Button: o Button tomaria o "tocar e segurar" que move o superset (RF-SAU-TREINO-012).
                 exerciseText(item)
                     .contentShape(.rect)
+                    .dragRow(order, id: item.id)
                     .simultaneousGesture(TapGesture().onEnded { open(item) })
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isButton)
@@ -1203,8 +1206,9 @@ private struct DragItemModifier: ViewModifier {
     let count: Int
     let enabled: Bool
     let onMove: (Int, Int) -> Void
+    var onHold: (String) -> Void = { _ in }
 
     func body(content: Content) -> some View {
-        if enabled { content.dragItem(order, index: index, count: count, onMove: onMove) } else { content }
+        if enabled { content.dragItem(order, index: index, count: count, onMove: onMove, onHold: onHold) } else { content }
     }
 }
