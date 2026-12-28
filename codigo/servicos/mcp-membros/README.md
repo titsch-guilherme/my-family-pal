@@ -12,7 +12,7 @@ Código do servidor MCP para membros liberados. Ficha: [`04-componentes/mcp-memb
 
 Pacote `@mfp/mcp-membros`: Fastify com o SDK oficial do MCP (`@modelcontextprotocol/server`), sem estado entre requisições.
 
-**Ainda não é publicado.** Faltam a conferência real do acesso, a pausa do assistente, o emissor do token derivado e o registro das ações. Por isso não há entrada de Lambda: só a composição local e a dos testes.
+**Ainda não é publicado.** Os adaptadores reais existem (acesso, token, pausa e registro); faltam a entrada de Lambda e a infraestrutura. Por ora há só a composição local e a dos testes.
 
 | Pasta | O que tem |
 |---|---|
@@ -20,7 +20,7 @@ Pacote `@mfp/mcp-membros`: Fastify com o SDK oficial do MCP (`@modelcontextproto
 | `src/ports` | O que o servidor pede para fora: quem é a pessoa, se tem acesso, o que a equipe exige, o token derivado, o que guarda e o registro |
 | `src/application` | A conferência feita em toda chamada, a lista conforme o papel, a prévia e a chamada de uma ferramenta |
 | `src/adapters/inbound/http` | Rota `/mcp`, metadados do recurso protegido e o servidor MCP |
-| `src/adapters/outbound` | Validação do token da pessoa, ferramentas do assistente e tabela do servidor |
+| `src/adapters/outbound` | Validação do token da pessoa, ferramentas do assistente, tabela do servidor, funções de outros serviços e evento das ações |
 | `tests` | Cliente MCP oficial com serviços simulados e com os serviços reais em memória, paridade com os contratos, tokens recusados, tabela e arquitetura |
 
 ## Ferramentas

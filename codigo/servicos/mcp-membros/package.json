@@ -12,9 +12,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@aws-sdk/client-eventbridge": "3.1185.0",
     "@aws-sdk/client-lambda": "3.1185.0",
     "@aws-sdk/lib-dynamodb": "3.1185.0",
     "@mfp/api-agente": "workspace:*",
+    "@mfp/contracts": "workspace:*",
     "@mfp/service-kit": "workspace:*",
     "@modelcontextprotocol/server": "2.6.0",
     "aws-jwt-verify": "5.2.1",
@@ -23,6 +25,7 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",
     "@types/node": "26.6.11",
+    "ajv": "8.20.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   }
