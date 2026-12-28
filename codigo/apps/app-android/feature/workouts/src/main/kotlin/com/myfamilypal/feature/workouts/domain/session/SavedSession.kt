@@ -15,7 +15,7 @@ data class SavedSession(
     val summary: SessionSummary,
     /** The exercises with some set done, in the order of the session. */
     val exercises: List<SessionExercise>,
-    /** Null when there is nothing to take, or when the workout changed after the session (RN-SAU-EXECUCAO-018). */
+    /** Null when there is nothing to take, or when the workout changed after the session started (RN-SAU-EXECUCAO-018). */
     val changes: SessionChanges?,
     /** A load of the session is not the target of the workout. */
     val loadsDiffer: Boolean,
@@ -51,7 +51,7 @@ data class WorkoutTake(val updateWorkout: Boolean = false, val useTodayLoads: Bo
 enum class TakeResult {
     Updated,
 
-    /** The workout changed after the session: nothing was updated (RF-SAU-EXECUCAO-017 C06). */
+    /** The workout changed after the session started: nothing was updated (RF-SAU-EXECUCAO-017 C06). */
     WorkoutChanged,
 }
 

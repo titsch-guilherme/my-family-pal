@@ -1,7 +1,7 @@
 // Texts of the assistant usage screens, from the catalog. `t` follows the UI language (`<html lang>`, RNF-I18N-001).
 import { localized } from '@mfp/web-navigation';
 import type { AlertKind } from '../../../domain/controls.ts';
-import type { LimitName, SettingName } from '../../../domain/settings.ts';
+import type { Channel, LimitName, SettingName } from '../../../domain/settings.ts';
 import { EN_US, PT_BR, type Texts } from './texts.generated.ts';
 
 export const t: Texts = localized<Texts>({ 'pt-BR': PT_BR, 'en-US': EN_US });
@@ -27,3 +27,9 @@ const ALERT = {
 } as const satisfies Record<AlertKind, keyof Texts['opsUsage']>;
 
 export const alertName = (kind: AlertKind): string => t.opsUsage[ALERT[kind]];
+
+export const channelName = (channel: Channel | null): string => {
+  if (channel === 'web') return t.ops.channelWeb;
+  if (channel === 'api') return t.ops.channelApi;
+  return channel === 'mcp' ? t.ops.channelMcp : '—';
+};

@@ -1,7 +1,7 @@
 import { FLAG_PASSWORD_SIGN_IN } from '@mfp/contracts';
-import { IDEMPOTENCY_TTL_SECONDS, formatTraceparent, newSpanId, newTraceId, ulid, uuid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
+import { ulid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
 import { flagsFromEnvironment } from '@mfp/service-kit/flags';
-import { createCommandHandlers, type CommandEnvelope, type CommandHandlers } from '../application/commands.ts';
+import { createCommandHandlers, type CommandHandlers } from '../application/commands.ts';
 import { replayingInviteLinks } from '../application/invite-link-replay.ts';
 import { createHmac } from 'node:crypto';
 import { createInviteExpirySweep, type SweepResult } from '../application/invite-expiry.ts';
@@ -13,7 +13,8 @@ import { createFieldCipher } from '@mfp/service-kit/crypto';
 import { fieldCipherSealer } from '../adapters/outbound/crypto/invite-token-sealer.ts';
 import { randomInviteTokens } from '../adapters/outbound/crypto/invite-tokens.ts';
 import type { Clock, IdGenerator, IdentityRepository, InviteTokenSealer, InviteTokens } from '../ports/identity-repository.ts';
-import type { Config } from './config.ts';
+import { MCP_NOTICE_VERSION, type Config } from './config.ts';
+import { systemEnvelope } from './system-envelope.ts';
 
 export interface Container {
   readonly config: Config;
@@ -88,6 +89,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     tokens: overrides.tokens ?? randomInviteTokens,
     sealer,
     termsVersion: config.termsVersion,
+    mcpNoticeVersion: MCP_NOTICE_VERSION,
     inviteBaseUrl: config.inviteBaseUrl,
   });
   return {
@@ -100,38 +102,8 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     expireOverdueInvites: createInviteExpirySweep({
       repo,
       clock,
-      expire: (inviteId) => handlers.expireInvite(systemEnvelope('ExpireInvite', inviteId, INVITE_SCHEDULER), { inviteId }),
+      expire: (inviteId) => handlers.expireInvite(systemEnvelope('ExpireInvite', inviteId, 'system-invite-expiry'), { inviteId }),
     }),
-  };
-};
-
-const SYSTEM_ACTOR = { userId: 'system-test-accounts', familyId: undefined, roles: [], memberships: {}, type: 'system' } as const;
-const INVITE_SCHEDULER = { ...SYSTEM_ACTOR, userId: 'system-invite-expiry' } as const;
-
-/** Envelope of a command the service runs for itself: its own correlation and a fresh idempotency key. */
-const systemEnvelope = (operation: string, subject: string, actor: typeof SYSTEM_ACTOR | typeof INVITE_SCHEDULER = SYSTEM_ACTOR): CommandEnvelope => {
-  const key = ulid();
-  const fingerprint = `${operation}:${subject}`;
-  return {
-    actor,
-    correlationId: uuid(),
-    traceparent: formatTraceparent(newTraceId(), newSpanId()),
-    idempotency: {
-      key,
-      scope: actor.userId,
-      operation,
-      fingerprint,
-      recordFor: (output) => ({
-        scope: actor.userId,
-        key,
-        operation,
-        fingerprint,
-        status: 200,
-        body: output,
-        createdAt: new Date().toISOString(),
-        expiresAt: Math.floor(Date.now() / 1000) + IDEMPOTENCY_TTL_SECONDS,
-      }),
-    },
   };
 };
 
@@ -161,8 +133,11 @@ const testAccounts = async (
     ids: core.ids,
     deleteAccountData: async (userId) => {
       if (!(await core.repo.getUser(userId))) return false;
-      await core.handlers.deleteTestAccountData(systemEnvelope('DeleteTestAccount', userId), userId);
+      await core.handlers.deleteTestAccountData(systemEnvelope('DeleteTestAccount', userId, 'system-test-accounts'), userId);
       return true;
+    },
+    setMcpAccess: async (userId, granted) => {
+      await core.handlers.setTestAccountMcpAccess(systemEnvelope('SetTestAccountMcpAccess', userId, 'system-test-accounts'), userId, granted);
     },
   });
 };

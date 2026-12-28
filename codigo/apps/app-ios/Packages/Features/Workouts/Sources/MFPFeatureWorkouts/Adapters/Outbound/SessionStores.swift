@@ -2,7 +2,7 @@ import Foundation
 
 /// Sessão em andamento guardada em arquivo no aparelho (RN-SAU-EXECUCAO-010): sobrevive ao app fechado ou reiniciado.
 public actor FileSessionStore: SessionStore {
-    struct Snapshot: Codable { var sessions: [String: WorkoutSession] = [:]; var uploads: [WorkoutSession] = [] }
+    struct Snapshot: Codable { var sessions: [String: WorkoutSession] = [:]; var uploads: [WorkoutSession] = []; var notUpdated: Set<String>? }
     let url: URL
     var state: Snapshot
 
@@ -23,6 +23,12 @@ public actor FileSessionStore: SessionStore {
     public func pendingUploads() async -> [WorkoutSession] { state.uploads }
     public func enqueueUpload(_ s: WorkoutSession) async { state.uploads.removeAll { $0.id == s.id }; state.uploads.append(s); flush() }
     public func removeUpload(id: String) async { state.uploads.removeAll { $0.id == id }; flush() }
+    public func leaveNotUpdatedNotice(user: String?) async { state.notUpdated = (state.notUpdated ?? []).union([user ?? ""]); flush() }
+    public func takeNotUpdatedNotice(user: String?) async -> Bool {
+        guard state.notUpdated?.remove(user ?? "") != nil else { return false }
+        flush()
+        return true
+    }
 }
 
 /// Avisos que não fazem nada: o fallback fora do iOS (sem ActivityKit) e o padrão de quem não passa avisos. Não guarda

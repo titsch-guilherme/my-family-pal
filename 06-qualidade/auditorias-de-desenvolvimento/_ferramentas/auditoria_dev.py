@@ -77,7 +77,8 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
   "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
   conta como completo nem como parcial. Em `casos`, `criterios`, `base`, `design` e `visual`, `"componentes":
   ["app-ios"]` (opcional) limita o adiamento a esses componentes (em `design` e `visual`, às plataformas deles e às
-  `telas`), e em `casos` e `criterios` `"casos": ["C05"]` o limita a esses casos; o resto continua cobrado. Só o
+  `telas`), e em `casos` e `criterios` `"casos": ["C05"]` o limita a esses casos; em `casos`, `"camadas": ["e2e"]` o
+  limita a essas camadas (`unitário`, `mockado`, `screenshot`, `e2e`); o resto continua cobrado. Só o
   adiamento limitado deixa de bloquear o `gate` naquilo que cobre (vira aviso); `componentes` numa verificação do RF
   inteiro (`requisito`, `specs`, `registro`, `status_teste`, `execucao`) é erro de config.
 - `sem_estado_visual`: `[{"rf", "decisao": "DEC-NNN", "motivo"}]`: o protótipo aprovado diz que o RF não tem estado
@@ -93,6 +94,7 @@ mídias para uma pasta pronta para publicar ou anexar ao PR.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import datetime as dt
 import functools
@@ -106,6 +108,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -118,7 +121,7 @@ TIPOS_IMAGENS = ("midia", "design")  # capturas e vídeos; protótipos e mapas d
 PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "web-admin-app": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
-               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente", "mcp-backoffice": "MCP"}
+               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente", "mcp-membros": "MCP", "mcp-backoffice": "MCP"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
 DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
@@ -282,8 +285,10 @@ def cmd_testes(a) -> None:
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", saida)
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
-            r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
-                               env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
+            simulador = os.environ.get("MFP_IOS_DEVICE", "") if s["componente"] == "app-ios" and na_pasta(s["pasta"], JORNADAS_MOBILE) else ""
+            with teclado_na_tela(simulador):
+                r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
+                                   env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
@@ -366,6 +371,57 @@ def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[st
     return [j for j, t in titulos.items() if t in caidas or (t not in casos and not any(t in l for l in falhas))]
 
 
+DOMINIOS_DO_TECLADO = ("com.apple.keyboard.preferences", "com.apple.Preferences")
+
+
+def ajustar_teclado(udid: str) -> tuple[list[str], list[str]]:
+    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; ([domínios em que estava ligada], [em que falhou])."""
+    voltou, falhou = [], []
+    for dominio in DOMINIOS_DO_TECLADO:
+        def defaults(acao: str, *valor: str) -> subprocess.CompletedProcess:
+            return subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", acao, dominio, "AutomaticMinimizationEnabled", *valor],
+                                  capture_output=True, text=True, timeout=30)
+        try:
+            if defaults("read").stdout.strip() == "0":
+                continue
+            (voltou if defaults("write", "-bool", "false").returncode == 0 else falhou).append(dominio)
+        except (OSError, subprocess.TimeoutExpired):
+            falhou.append(dominio)
+    return voltou, falhou
+
+
+@contextlib.contextmanager
+def teclado_na_tela(udid: str, intervalo: float = 30):
+    """Enquanto a rodada do iPhone corre, mantém desligada a preferência que esconde o teclado.
+
+    O sistema a liga de novo sozinho no meio das jornadas (2026-12-28), e o Maestro roda todas num comando só: por isso a
+    conferência é por tempo. Fica aqui, e não no `rodar.sh`, porque mudar aquele arquivo vence todas as jornadas. Sem UDID, nada.
+    """
+    if not udid:
+        yield
+        return
+    fim, voltas, falhas = threading.Event(), [], []
+
+    def cuidar() -> None:
+        while not fim.wait(intervalo):
+            voltou, falhou = ajustar_teclado(udid)
+            voltas.extend(voltou[:1])   # os dois domínios voltam juntos: uma vez por conferência
+            falhas.extend(falhou[:1])
+
+    falhas += ajustar_teclado(udid)[1][:1]
+    vigia = threading.Thread(target=cuidar, daemon=True)
+    vigia.start()
+    try:
+        yield
+    finally:
+        fim.set()
+        vigia.join(timeout=60)
+        if voltas:
+            print(f"  teclado do simulador: a preferência voltou sozinha e foi desligada de novo {len(voltas)} vez(es)")
+        if falhas:
+            print(f"  AVISO: teclado do simulador não ajustado {len(falhas)} vez(es)")
+
+
 def reiniciar_simulador(udid: str) -> bool:
     """Desliga e liga o simulador `udid`, e só ele; False se não há UDID ou se ele não voltou em 3 minutos.
 
@@ -378,10 +434,8 @@ def reiniciar_simulador(udid: str) -> bool:
         subprocess.run(["xcrun", "simctl", "shutdown", udid], capture_output=True, timeout=60)   # já desligado sai com erro, e serve
         if subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True, timeout=180).returncode != 0:
             return False
-        for dominio in ("com.apple.keyboard.preferences", "com.apple.Preferences"):
-            if subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", dominio, "AutomaticMinimizationEnabled", "-bool", "false"],
-                              capture_output=True, timeout=30).returncode != 0:
-                print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
+        for dominio in ajustar_teclado(udid)[1]:
+            print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
         return True
     except (OSError, subprocess.TimeoutExpired):
         return False
@@ -440,17 +494,25 @@ def resumo_junit(arqs: list[str]) -> dict:
     return t
 
 
-def nomes_swift() -> dict[str, str]:
-    """Nome da função -> nome de exibição do @Test("...") nos testes do app iOS.
+def nomes_swift() -> dict[tuple[str, str], str]:
+    """("alvo.suíte", nome da função) -> nome de exibição do @Test("...") nos testes do app iOS.
 
-    O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto.
+    O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto. Duas suítes repetem nomes
+    de função (`dependent`, `free`), e dois pacotes repetem o nome da suíte (`Adr0078FamilyTests`), por isso a chave é o
+    `classname` do XML (`MFPFeatureHomeTests.Adr0078FamilyTests`): o alvo é a pasta logo abaixo de `Tests/`.
     """
-    out: dict[str, str] = {}
-    pat = re.compile(r'@Test\(\s*"((?:[^"\\]|\\.)*)"[^)]*\)\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:(?:private|internal|public|static|mutating|nonisolated|async|throws)\s+)*func\s+(\w+)', re.S)
+    out: dict[tuple[str, str], str] = {}
+    pat = re.compile(r'^(?:@\w+(?:\([^\n]*\))?\s+)*(?:(?:public|final|private|fileprivate|internal)\s+)*(?:struct|class|actor|enum|extension)\s+(\w+)'
+                     r'|@Test\(\s*"((?:[^"\\]|\\.)*)".*?\bfunc\s+(\w+)', re.S | re.M)
     for arq in glob.glob(os.path.join(R, "codigo/apps/app-ios/**/Tests/**/*.swift"), recursive=True):
+        suite = ""
+        alvo = arq.replace(os.sep, "/").rsplit("/Tests/", 1)[1].split("/")[0]
         with open(arq, encoding="utf-8") as f:
             for m in pat.finditer(f.read()):
-                out.setdefault(m.group(2), m.group(1))
+                if m.group(1):
+                    suite = m.group(1)
+                else:
+                    out.setdefault((f"{alvo}.{suite}", m.group(3)), m.group(2))
     return out
 
 
@@ -470,8 +532,9 @@ def carregar_testes(mod: str) -> dict:
             mapa = nomes_swift()
             for c in casos:
                 func = re.sub(r"\(.*$", "", c["nome"]).split(".")[-1].split("/")[-1]
-                if not RF_ID.search(c["nome"]) and func in mapa:
-                    c["nome"] = f"{mapa[func]} ({func})"
+                titulo = mapa.get((c["classe"], func))
+                if not RF_ID.search(c["nome"]) and titulo:
+                    c["nome"] = f"{titulo} ({func})"
         tot = resumo_junit([x])
         suites.append({"componente": comp, "nome": nome or comp, "arquivo": os.path.relpath(x, R), **tot, **meta})
         if comp in ("app-android", "app-ios") and nome in ("e2e", "maestro"):
@@ -808,6 +871,13 @@ def regras_de_cobranca(mod: str) -> dict:
                              + (f"`componentes` só limita {', '.join(POR_COMPONENTE)}; {', '.join(fora)} é do RF inteiro" if fora
                                 else f"componente desconhecido: {', '.join(nomes)}"))
                 continue
+        if a.get("camadas"):
+            # A camada só existe em `casos`: em outra verificação, o limite seria ignorado em silêncio.
+            fora = sorted(set(a["camadas"]) - set(rr.ROTULO_CAMADA))
+            if fora or a["verificacoes"] != ["casos"]:
+                erros.append(f"config.json `adiamentos` ({a['rf']}, {a['decisao']}): "
+                             + (f"camada desconhecida: {', '.join(fora)}" if fora else "`camadas` só limita `casos`"))
+                continue
         adiamentos.setdefault(a["rf"], []).append(a)
     sem_visual = {e["rf"]: e for e in cfg.get("sem_estado_visual", []) if valida(e, "sem_estado_visual", ("rf", "decisao", "motivo"))}
     return {"telas": telas, "adiamentos": adiamentos, "sem_visual": sem_visual, "erros": erros}
@@ -971,11 +1041,12 @@ DO_RF_INTEIRO = ("requisito", "specs", "registro", "status_teste", "execucao")  
 
 
 def adiamento_limitado(a: dict, chave: str = "casos") -> bool:
-    """O adiamento da verificação diz quais componentes (ou, em `casos` e `criterios`, quais casos) cobre, em vez do
-    RF inteiro?"""
+    """O adiamento da verificação diz quais componentes (ou, em `casos` e `criterios`, quais casos; em `casos`, quais
+    camadas) cobre, em vez do RF inteiro?"""
     if chave not in a["verificacoes"]:
         return False
-    return bool(a.get("componentes") or (chave in ("casos", "criterios") and a.get("casos")))
+    return bool(a.get("componentes") or (chave in ("casos", "criterios") and a.get("casos"))
+                or (chave == "casos" and a.get("camadas")))
 
 
 def criterio_adiado(adiamentos: list[dict], componente: str, cenario: str) -> dict | None:
@@ -1053,7 +1124,8 @@ def adiar_casos(check: dict, faltas: list[dict], adiamentos: list[dict]) -> list
         if not adiamento_limitado(a):
             continue
         cobre = [f for f in faltas if f["caso"] in (a.get("casos") or [f["caso"]])
-                 and f["componente"] in (a.get("componentes") or [f["componente"]])]
+                 and f["componente"] in (a.get("componentes") or [f["componente"]])
+                 and (not a.get("camadas") or f["camada"] in a["camadas"])]
         if not cobre:
             continue
         faltas = [f for f in faltas if f not in cobre]

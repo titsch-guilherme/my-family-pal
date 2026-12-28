@@ -29,6 +29,18 @@ public enum GoalsFlashEvent: Equatable, Sendable {
     case failed
 }
 
+/// Dependents whose health notice was read since the app opened: after "Entendi" it does not come back for the same
+/// dependent, creating or editing, in Objetivos or in Medidas, as on the web and Android (DIV-2334). Kept by who read it:
+/// another guardian signing in on the device reads it too.
+@MainActor
+public final class HealthNotices {
+    public static let shared = HealthNotices()
+    private var noticed: Set<[String]> = []
+    nonisolated public init() {}
+    func wasRead(for memberId: String, by viewerId: String) -> Bool { noticed.contains([viewerId, memberId]) }
+    func read(for memberId: String, by viewerId: String) { noticed.insert([viewerId, memberId]) }
+}
+
 /// Estado compartilhado entre as telas do módulo: o membro escolhido e o aviso rápido.
 @Observable @MainActor
 public final class GoalsSession {
@@ -38,8 +50,8 @@ public final class GoalsSession {
     public private(set) var departures = 0
     /// Onde a escolha do membro é dividida com as outras seções de Saúde (RN-APP-NAV-008); `nil` fora delas.
     public let destination: DestinationMember?
-    public init(memberId: String? = nil, destination: DestinationMember? = nil) {
-        self.memberId = memberId; self.destination = destination
+    public init(memberId: String? = nil, destination: DestinationMember? = nil, notices: HealthNotices = HealthNotices()) {
+        self.memberId = memberId; self.destination = destination; self.notices = notices
     }
 
     /// The section goes back to "Você".
@@ -53,6 +65,15 @@ public final class GoalsSession {
         chooseSelf()
         departures += 1
     }
+
+    /// Where the health notices already read are kept: the whole app shares one, the tests and previews have their own.
+    @ObservationIgnored let notices: HealthNotices
+    /// The notice is the guardian's: the dependent with an account of their own goes straight to the form (RN-SAU-OBJETIVO-009, DEC-643).
+    func needsHealthNotice(_ d: MemberHealth?) -> Bool {
+        guard let d else { return false }
+        return d.member.kind == .dependent && d.member.memberId != d.viewer.memberId && !notices.wasRead(for: d.member.memberId, by: d.viewer.memberId)
+    }
+    func healthNoticeRead(_ d: MemberHealth) { notices.read(for: d.member.memberId, by: d.viewer.memberId) }
 
     /// How long a goal created here waits for the read model (the settle of DEC-372 takes up to 15 s).
     public static let savedGoalWindow: TimeInterval = 60
@@ -280,8 +301,6 @@ public final class GoalFormModel: GoalsActionModel {
     public var title = ""
     /// A pessoa mexeu no nome: o app para de sugerir.
     public var titleEdited = false
-    /// Aviso de saúde do dependente já aceito nesta abertura.
-    public var healthNoticeAccepted = false
 
     public init(useCases: GoalsUseCases, session: GoalsSession, editing: Goal? = nil) {
         self.editing = editing
@@ -388,8 +407,6 @@ public final class GoalFormModel: GoalsActionModel {
         return true
     }
 
-    /// Precisa do aviso de saúde antes de salvar (dependente, RF-SAU-OBJETIVO-007 C02).
-    public var needsHealthNotice: Bool { data?.member.kind == .dependent && !healthNoticeAccepted }
 
     public func save() async -> Bool {
         if targetEqualsInitial { targetRefused = true; return false }
@@ -478,10 +495,12 @@ public final class ProgressModel: GoalsActionModel {
         return measure.map { d.history(of: $0) } ?? []
     }
 
-    public var listed: [ProgressEntry] { goal == nil ? Array(history.prefix(ProgressRules.recentInList + 1)) : ProgressRules.listed(history) }
+    public var listed: [ProgressEntry] { goal == nil ? Array(history.prefix(ProgressRules.recentInList + 1)) : ProgressRules.listed(history, start: initialEntry) }
     public var chartPoints: [ProgressEntry] { data.map { ProgressRules.chartPoints(history, period: period, today: $0.today) } ?? [] }
     public var current: ProgressEntry? { ProgressRules.current(history) }
-    public var initialEntry: ProgressEntry? { history.first { $0.isGoalInitial } }
+    public var initialEntry: ProgressEntry? { goal.map { ProgressRules.start(of: $0, in: history) } ?? history.first { $0.isGoalInitial } }
+    /// The start of the goal on screen; without a goal, the start of any. The start of another goal is an entry like the others.
+    public func isStart(_ e: ProgressEntry) -> Bool { goal == nil ? e.isGoalInitial : e.entryId == initialEntry?.entryId }
     /// Medida com registro e sem objetivo ativo: sugere criar (RF-SAU-PROGRESSO-005 C01).
     public var suggestsGoal: Bool { goal == nil && !history.isEmpty && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
 

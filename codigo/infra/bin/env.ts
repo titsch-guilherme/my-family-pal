@@ -16,6 +16,7 @@ import { BackofficeWebStack, backofficeApiParameter, backofficeClientParameter }
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
+import { McpMembersStack } from '../lib/services/mcp-members-stack.ts';
 import { CiRunnersStack } from '../lib/ci-runners-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
@@ -130,7 +131,7 @@ if (config.backoffice) {
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
 );
-stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'personal', (id) =>
+const svcIdentity = stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'personal', (id) =>
   new IdentidadeFamiliaStack(app, id, config, {
     env,
     key: data.key,
@@ -153,7 +154,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
   new SaudeDataStack(app, id, config, data.key, { env }),
 );
-stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
+const svcSaude = stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
   new SaudeStack(app, id, config, {
     env,
     key: data.key,
@@ -252,6 +253,25 @@ const agentStack = agent
       }),
     )
   : undefined;
+// MCP server of the members (ADR-0084), where the environment has its login. It comes after the services it calls.
+const { memberMcp } = config.auth;
+const memberMcpStack =
+  memberMcp && svcIdentity.memberMcp && agentStack?.mcpControls
+    ? stack('mcp-membros', 'service', 'mcp-membros', 'personal', (id) =>
+        new McpMembersStack(app, id, config, {
+          env,
+          memberMcp,
+          key: data.key,
+          api: api.api,
+          userPool: identity.userPool,
+          bus: messaging.bus,
+          identity: svcIdentity.memberMcp!,
+          controls: agentStack.mcpControls!,
+          services: [svcIdentity.sides, svcSaude.sides, svcAlimentacao.sides],
+          version,
+        }),
+      )
+    : undefined;
 // Read at deploy time, like the values below: the preview stack has no cross-stack export of the assistant.
 const agentOrigin = (scope: Construct): string =>
   `https://${ssm.StringParameter.valueForStringParameter(scope, agentApiParameter(config.name))}.execute-api.${config.region}.amazonaws.com`;
@@ -366,6 +386,8 @@ if (config.preview && (config.preview.inPipeline || flag('preview'))) {
   preview.addStackDependency(identity);
   preview.addStackDependency(observability);
   if (agentStack) preview.addStackDependency(agentStack);
+  // Its rules send `/mcp` to a route that has to exist.
+  if (memberMcpStack) preview.addStackDependency(memberMcpStack);
 }
 
 Tags.of(app).add('project', 'myfamilypal');

@@ -6,7 +6,7 @@ import type { CommandOutput } from '@mfp/service-kit';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { dailyFoodValues, type MemberDailyFoods } from '../domain/daily-foods.ts';
 import { localDateOf } from '../domain/local-date.ts';
-import type { Meal } from '../domain/diary.ts';
+import type { Meal, RecipeSnapshot } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
 import { named, type Locale } from '../domain/food.ts';
 import type { MemberRestrictions, MemberTargets } from '../domain/member-data.ts';
@@ -31,6 +31,7 @@ import {
   type MenuMember,
   type WeeklyMenu,
 } from '../domain/menu.ts';
+import { chosenDishes, plansLateSnack, type MealChoice } from '../domain/menu-plan.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
@@ -46,6 +47,8 @@ export interface GenerateWeeklyMenuBody {
   readonly weekStart: string;
   readonly replaceExisting?: boolean;
   readonly options?: { readonly includeLateSnack?: boolean; readonly constraints?: ReadonlyArray<MenuConstraint> };
+  /** What the family chose step by step (RF-ALI-CARDAPIO-016); absent, the app chooses everything. */
+  readonly plan?: { readonly choices: ReadonlyArray<MealChoice>; readonly missing: 'complete' | 'empty' };
   /** The app's language: a marked base food enters the menu with its name in it (DEC-1565). */
   readonly locale?: Locale;
 }
@@ -59,6 +62,10 @@ export interface UpdateMenuMealBody {
   readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
   /** Amounts of flexible ingredients set by hand (RN-ALI-CARDAPIO-018). */
   readonly ingredientAmounts?: ReadonlyArray<IngredientAmount>;
+  /** Members back to the calculated amounts in this meal (RN-ALI-CARDAPIO-020). */
+  readonly recalculate?: ReadonlyArray<string>;
+  /** The app's language, for the name of a marked base food (DEC-1565). */
+  readonly locale?: Locale;
   /** Kept in the contract for compatibility; the "leftover" type no longer exists (RF-ALI-CARDAPIO-010), so it is ignored. */
   readonly leftoverOf?: { readonly date: string; readonly meal: Meal } | null;
 }
@@ -133,6 +140,39 @@ export const loadMembers = async (deps: MenuDeps, familyId: string): Promise<Men
   );
 };
 
+/** The food as a dish of one serving, while it is marked for some meal. */
+const markedDish = async (deps: MenuDeps, familyId: string, { foodId, meals }: FoodMenuMeals, locale: Locale | undefined): Promise<Dish[]> => {
+  const food = meals.length > 0 ? await foodLoader(deps)(familyId, foodId) : null;
+  return food ? [dishOfFood(named(food, locale), meals)] : [];
+};
+
+/**
+ * What the family can plan with: its recipes and the foods marked for at least one meal, as dishes of one serving, base
+ * foods named in `locale` (RF-ALI-ALIMENTO-019).
+ */
+export const loadDishes = async (deps: MenuDeps, familyId: string, locale: Locale | undefined): Promise<Dish[]> => {
+  const markedFoods = async () => {
+    const marked = await deps.store.list<FoodMenuMeals>(familyId, 'foodmeals');
+    return (await Promise.all(marked.map(({ data }) => markedDish(deps, familyId, data, locale)))).flat();
+  };
+  const [recipes, marked, foods] = await Promise.all([listRecipes(deps.store, familyId), markedFoods(), familyFoods(deps, familyId)]);
+  return [...recipes.map((r): Dish => r.data), ...marked].map((dish) => withOpenComposites(dish, foods));
+};
+
+/**
+ * The dish for a meal of the menu: a recipe of the family or a food marked for it. A food already in this menu is kept as
+ * it was copied (RF-ALI-ALIMENTO-019).
+ */
+export const dishFor = async (deps: MenuDeps, familyId: string, menu: WeeklyMenu, recipeId: string, locale: Locale | undefined): Promise<RecipeSnapshot> => {
+  const planned = menu.meals.find((m) => m.recipe.food && m.recipe.recipeId === recipeId)?.recipe;
+  if (planned) return planned;
+  const recipe = await deps.store.get<Recipe>(familyId, 'recipe', recipeId);
+  const marked = recipe ? undefined : await deps.store.get<FoodMenuMeals>(familyId, 'foodmeals', recipeId);
+  const dish = recipe?.data ?? (marked ? (await markedDish(deps, familyId, marked.data, locale))[0] : undefined);
+  if (!dish) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
+  return snapshotOf(withOpenComposites(dish, await familyFoods(deps, familyId)));
+};
+
 export function menuCommands(deps: MenuDeps) {
   const nextId = () => deps.ids.next();
   const now = () => deps.clock.now();
@@ -170,18 +210,6 @@ export function menuCommands(deps: MenuDeps) {
 
   const loadFood = foodLoader(deps);
 
-  /** The foods marked for at least one meal, as dishes of one serving, base foods named in `locale` (RF-ALI-ALIMENTO-019). */
-  const markedFoods = async (familyId: string, locale: Locale | undefined): Promise<Dish[]> => {
-    const marked = (await deps.store.list<FoodMenuMeals>(familyId, 'foodmeals')).filter((r) => r.data.meals.length > 0);
-    const dishes = await Promise.all(
-      marked.map(async ({ data }) => {
-        const food = await loadFood(familyId, data.foodId);
-        return food ? [dishOfFood(named(food, locale), data.meals)] : [];
-      }),
-    );
-    return dishes.flat();
-  };
-
   /** Category of each food of the dishes: the family's copy, else the base item (for `exclude_category`). */
   const categoriesOf = async (familyId: string, recipes: ReadonlyArray<Dish>) => {
     const ids = [...new Set(recipes.flatMap((r) => foodIdsOf(r)))];
@@ -199,8 +227,8 @@ export function menuCommands(deps: MenuDeps) {
         const weekStart = checkWeekStart(body.weekStart);
         assertNotPast(weekStart, today(env));
         const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
-        const [recipes, marked, members, foods] = await Promise.all([listRecipes(deps.store, body.familyId), markedFoods(body.familyId, body.locale), loadMembers(deps, body.familyId), familyFoods(deps, body.familyId)]);
-        const dishes = [...recipes.map((r): Dish => r.data), ...marked].map((dish) => withOpenComposites(dish, foods));
+        const [dishes, members] = await Promise.all([loadDishes(deps, body.familyId, body.locale), loadMembers(deps, body.familyId)]);
+        const choices = body.plan?.choices ?? [];
         const constraints = body.options?.constraints ?? [];
         const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, dishes) : new Map<string, string | null>();
         const menu = newMenu({
@@ -209,9 +237,10 @@ export function menuCommands(deps: MenuDeps) {
           weekStart,
           recipes: dishes,
           members,
-          includeLateSnack: body.options?.includeLateSnack ?? current?.data.includeLateSnack ?? false,
+          includeLateSnack: plansLateSnack(body.options?.includeLateSnack, choices, current?.data.includeLateSnack),
           constraints,
           categoryOf: (foodId) => categories.get(foodId) ?? null,
+          ...(body.plan ? { plan: { chosen: chosenDishes(choices, dishes, weekStart), missing: body.plan.missing, ...(current ? { past: { before: today(env), meals: current.data.meals } } : {}) } } : {}),
           createdBy: member.memberId,
           now: now(),
           previousVersion: current?.version ?? 0,
@@ -227,20 +256,14 @@ export function menuCommands(deps: MenuDeps) {
     /** CMD-UpdateMenuMeal (RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-005 C02). */
     updateMenuMeal: (env: CommandEnvelope, body: UpdateMenuMealBody): Promise<CommandOutput> =>
       changeMenu(env, body, async (menu, members, by, at) => {
-        let recipe;
-        if (body.recipeId) {
-          // A food of the menu comes with its own id as `recipeId` (RF-ALI-ALIMENTO-019): it is kept as it was copied.
-          const planned = menu.meals.find((m) => m.recipe.food && m.recipe.recipeId === body.recipeId)?.recipe;
-          const found = planned ? undefined : await deps.store.get<Recipe>(body.familyId, 'recipe', body.recipeId);
-          if (!planned && !found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
-          recipe = planned ?? snapshotOf(withOpenComposites(found!.data, await familyFoods(deps, body.familyId)));
-        }
+        const recipe = body.recipeId ? await dishFor(deps, body.familyId, menu, body.recipeId, body.locale) : undefined;
         const input = {
           date: body.date,
           meal: body.meal,
           ...(recipe ? { recipe } : {}),
           ...(body.servings?.length ? { servings: body.servings } : {}),
           ...(body.ingredientAmounts?.length ? { ingredientAmounts: body.ingredientAmounts } : {}),
+          ...(body.recalculate?.length ? { recalculate: body.recalculate } : {}),
         };
         return { menu: updateMeal(menu, input, members, by, at), changed: [{ date: body.date, meal: body.meal }] };
       }),

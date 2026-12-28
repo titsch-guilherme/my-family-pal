@@ -444,7 +444,9 @@ public struct WorkoutsUseCases: Sendable {
         return (try? await gateway.workouts(memberId: s.memberId))?.first { $0.id == id }?.items
     }
 
-    public enum SaveResult: Sendable, Equatable { case saved, savedOffline }
+    /// `savedWorkoutChanged`: the session was saved, but the workout changed after it started and kept its own version, though
+    /// an option to update it was marked (RF-SAU-EXECUCAO-008 C07).
+    public enum SaveResult: Sendable, Equatable { case saved, savedWorkoutChanged, savedOffline }
 
     /// Salva a sessão (RF-SAU-EXECUCAO-008): exige ao menos uma série feita; sem rede, fica "Não sincronizada" no
     /// aparelho e é enviada depois sem duplicar (RF-SAU-EXECUCAO-009). A sessão entra na fila antes do envio e só sai
@@ -460,10 +462,10 @@ public struct WorkoutsUseCases: Sendable {
         done.savedBy = await currentUser()
         await store.enqueueUpload(done)
         do {
-            try await gateway.finishSession(done, options: options)
+            let finish = try await gateway.finishSession(done, options: options)
             await store.removeUpload(id: done.id)
             await ended(s)
-            return .saved
+            return Self.keptItsVersion(s, options, finish) ? .savedWorkoutChanged : .saved
         } catch let e as WorkoutsError where e.kind == .network {
             await ended(s)
             return .savedOffline
@@ -472,6 +474,17 @@ public struct WorkoutsUseCases: Sendable {
             throw error
         }
     }
+
+    private static func keptItsVersion(_ s: WorkoutSession, _ options: SaveOptions, _ finish: SessionFinish) -> Bool {
+        s.workoutId != nil && (options.updateWorkout || options.useTodayLoads) && finish.workoutUpdated == false
+    }
+
+    /// The person still has to know that the workout was not updated: Treinos tells when it is on screen.
+    public func leaveNotUpdatedNotice() async {
+        await store.leaveNotUpdatedNotice(user: await currentUser())
+        sessionChanges.send()
+    }
+    public func takeNotUpdatedNotice() async -> Bool { await store.takeNotUpdatedNotice(user: await currentUser()) }
 
     private func ended(_ s: WorkoutSession) async {
         await closed.add(s.id)
@@ -493,8 +506,10 @@ public struct WorkoutsUseCases: Sendable {
                 continue
             }
             do {
-                try await gateway.finishSession(s, options: s.pendingOptions ?? .init())
+                let options = s.pendingOptions ?? .init()
+                let finish = try await gateway.finishSession(s, options: options)
                 await store.removeUpload(id: s.id)
+                if Self.keptItsVersion(s, options, finish) { await leaveNotUpdatedNotice() }
                 // O app fechou entre enviar e receber a resposta: o serviço já tem o treino, então ele fecha aqui também.
                 if await store.load(memberId: s.memberId)?.id == s.id { await ended(s) }
             } catch let e as WorkoutsError where e.kind == .network || (e.kind == .conflict && e.code == "concurrent-update") {

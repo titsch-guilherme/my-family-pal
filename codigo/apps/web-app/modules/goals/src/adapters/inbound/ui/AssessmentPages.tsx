@@ -12,7 +12,7 @@ import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, pro
 import { GoalsDateField, HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
 import { useFormDraft } from './form-draft.ts';
 import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, skinfoldTitle, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
-import { useCommand, useGoals, useHealthProfile, useHistory, useHousehold } from './state.ts';
+import { keys, useCommand, useGoals, useHealthProfile, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
 /** Measures offered first when the person picks the measures (AvaliacaoCorporal dependente); the rest behind "Ver as 25 medidas". */
@@ -395,7 +395,7 @@ export function AssessmentResultPage() {
   const goals = useGoals(member?.memberId, 'active');
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
-  const remove = useCommand(uc.deleteBodyAssessment);
+  const remove = useCommand(uc.deleteBodyAssessment, undefined, keys.history({ memberId: member?.memberId ?? '' }));
   const snackbar = useSnackbar();
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;

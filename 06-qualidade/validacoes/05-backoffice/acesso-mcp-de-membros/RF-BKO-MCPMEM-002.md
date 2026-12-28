@@ -49,14 +49,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Retirar | admin |  |  |  |  |  |
-| C02 Liberar de novo | admin |  |  |  |  |  |
+| C01 Retirar | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Retirar | admin | screenshot (Chromium, captura `bko-ficha-usuario-retirar-mcp`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Liberar de novo | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Fim automático | admin | N/A | N/A — regra do serviço, sem tela própria (tabela de casos de teste) |  |  |  |
 | C01 Retirar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-002.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Liberar de novo | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-002.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Fim automático | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-002.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Fim automático | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-mcpmem-003.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Retirar | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Retirar | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
+| C03 Fim automático | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +68,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `268b1910` | Local (Vitest) | passou | PR do serviço da liberação do MCP; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-28 | `a591de51a` | Local (Vitest e capturas do painel) | passou | PR do painel da liberação do MCP; capturas e anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-28 | `0c8ac16841c86a980542aa35e95fcfe0833da6df` | dev (Playwright, deploy de `932a1b0af`) | passou | PR da jornada do cliente MCP: `08-liberar-o-mcp-a-um-membro`, com o Cognito real; cobre C01 e C03 |
 
 ## 3. RNF verificados junto
 
@@ -87,4 +92,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- O painel (cartão na ficha do usuário e aba "Acesso ao MCP") entra no PR seguinte; as linhas `admin` ficam vazias até lá.
+- A jornada confere que o fim automático tira o membro da lista. A linha "Sistema" da trilha é provada nos testes do serviço, porque o operador de teste só vê o que o próprio grupo fez (`RN-BKO-AUDIT-003`).
+- A recusa do cliente do membro depois de retirar o acesso é provada no MCP dos membros.

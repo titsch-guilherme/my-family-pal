@@ -25,6 +25,7 @@ export const toCloudEvent = (event: DomainEvent, meta: EventMetadata): CloudEven
   actortype: meta.actorType,
   // Which operator it was is for the audit trail only.
   ...(meta.actorId && meta.actorType !== 'admin' ? { actorid: meta.actorId } : {}),
+  ...(meta.origin ? { actorvia: meta.origin.via, actorclient: meta.origin.client } : {}),
   traceparent: meta.traceparent,
   data: event.data,
 });

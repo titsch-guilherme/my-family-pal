@@ -102,6 +102,7 @@ public struct TrainingView: View {
             }
         }
         .task { if model.state == .loading { await model.refresh() } }
+        .task { await model.followNotUpdatedNotices() }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
         // O aviso sai do fluxo quando a Snackbar some (não volta ao reabrir o plano).
         .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
@@ -325,13 +326,15 @@ public struct TrainingView: View {
         }
     }
 
-    /// "amanhã 18:00", "hoje 18:00" ou "quarta 18:00" para o próximo do plano semanal.
+    /// "amanhã 18:00", "hoje às 18:00" ou "quarta · 18:00" para o próximo do plano semanal; sem horário, só o dia.
     private func when(_ day: PlanDay) -> String {
         let time = day.time ?? ""
         switch day.inDays {
-        case 1?: return T.workoutsTomorrowAt(time)
-        case 0?: return T.sessionTodayAt(time)
-        default: return day.weekday.map { T.healthJoinDot(Fmt.weekdayLong($0).lowercased(with: Fmt.locale), time) } ?? time
+        case 1?: return T.workoutsTomorrowAt(time).trimmingCharacters(in: .whitespaces)
+        case 0?: return time.isEmpty ? T.workoutsLastDoneToday : T.sessionTodayAt(time)
+        default:
+            guard let name = day.weekday.map({ Fmt.weekdayLong($0).lowercased(with: Fmt.locale) }) else { return time }
+            return time.isEmpty ? name : T.healthJoinDot(name, time)
         }
     }
 
@@ -411,10 +414,6 @@ public struct TrainingView: View {
                 if !weekly, d.days.count < PlanRules.maxPositions {
                     Button(T.workoutsAddRest) { Task { await model.addRest() } }.buttonStyle(.mfp(.text, fullWidth: false))
                 }
-            }
-            if !d.others.isEmpty {
-                FreeWorkoutsBlock(workouts: d.others.map(FreeWorkout.init), now: model.useCases.now, onOpen: { model.open(workoutId: $0) }) { EmptyView() }
-                    .padding(.top, MfpSpace.s1)
             }
         }
     }
@@ -921,6 +920,7 @@ public struct TrainingView: View {
         case .copied(let member): snackbar.show(MfpSnackbarMessage(T.workoutsWorkoutPlanCopied(member)))
         case .saved(let n, let name):
             if let n, let name { snackbar.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name)))) }
+        case .savedWorkoutChanged: snackbar.show(MfpSnackbarMessage("\(T.summarySavedPlain) \(T.summaryWorkoutChanged)"))
         case .logged(let name, let at, let next):
             let when = Fmt.lastDone(at, now: model.useCases.now) ?? ""
             snackbar.show(MfpSnackbarMessage(next.map { T.workoutsLoggedNext(name, when, T.workoutsDayN($0)) } ?? T.workoutsLogged(name, when)))

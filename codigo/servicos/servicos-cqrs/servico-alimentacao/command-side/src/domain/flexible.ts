@@ -9,9 +9,9 @@ import type { MemberServing } from './menu.ts';
 /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
 export const MET_MIN = 90;
 export const MET_MAX = 110;
-/** RN-ALI-CARDAPIO-017 (4): from half to twice what the recipe gives for the member's serving. */
+/** RN-ALI-CARDAPIO-017 (4): from half to three times what the recipe gives for the member's serving. */
 export const FLEX_MIN = 0.5;
-export const FLEX_MAX = 2;
+export const FLEX_MAX = 3;
 /** RN-ALI-CARDAPIO-017 (5): 5 g or 5 mL, or a quarter of a unit. */
 export const FLEX_STEP = 5;
 export const FLEX_UNIT_STEP = 0.25;
@@ -20,7 +20,7 @@ export const SERVES_SHARE = 0.2;
 
 const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
 type Macro = (typeof MACROS)[number];
-const KCAL_PER_GRAM = { proteinG: 4, carbsG: 4, fatG: 9 } as const;
+export const KCAL_PER_GRAM = { proteinG: 4, carbsG: 4, fatG: 9 } as const;
 const EPSILON = 1e-6;
 
 /** Percentage points outside of the range; 0 when it is met. */
@@ -58,11 +58,16 @@ export function dishFor(recipe: RecipeSnapshot, serving: MemberServing | undefin
   };
 }
 
+/** The member's targets of the day; one of null does not count. */
+export type DayTargets = Readonly<Record<Macro, number | null>>;
+
 /** One flexible ingredient of one meal of the day. */
 export interface Adjustable {
   readonly ingredient: FlexibleIngredient;
   /** What the recipe gives for the member's serving, in g or mL. */
   readonly amount: number;
+  /** Where the adjustment starts, when it is not the recipe's amount (`amountsForKcal`). */
+  readonly from?: number;
 }
 
 const helpsWith = ({ values }: FlexibleIngredient, macro: Macro): boolean =>
@@ -81,16 +86,17 @@ const moved = ({ ingredient, amount }: Adjustable, current: number, factor: numb
 /** From the current amount to any other within the limits, in steps of 1%. */
 const FACTORS = {
   up: Array.from({ length: (FLEX_MAX / FLEX_MIN - 1) * 100 }, (_, i) => 1 + (i + 1) / 100),
-  down: Array.from({ length: (1 - FLEX_MIN / FLEX_MAX) * 100 }, (_, i) => 1 - (i + 1) / 100),
+  down: Array.from({ length: Math.ceil((1 - FLEX_MIN / FLEX_MAX) * 100) }, (_, i) => 1 - (i + 1) / 100),
 };
 
 /**
  * RN-ALI-CARDAPIO-017: the amounts of the day's flexible ingredients, in the order they came. One macro at a time, the
  * furthest from its range first and the calories last, the ingredients that help with it change in the same proportion
  * until it is met. A change that takes a met macro out of its range, or that leaves the day further from the targets,
- * is not made. `eaten` is the day with the recipes' amounts; a target of null does not count.
+ * is not made. `eaten` is the day with the recipes' amounts; a target of null does not count. `distance` is how far the
+ * day still is from the range, in percentage points, all the macros together.
  */
-export function fitToTargets(adjustables: ReadonlyArray<Adjustable>, eaten: Macros, targets: Readonly<Record<Macro, number | null>>): number[] {
+export function fitDay(adjustables: ReadonlyArray<Adjustable>, eaten: Macros, targets: DayTargets): { readonly amounts: number[]; readonly distance: number } {
   const counted = MACROS.filter((macro) => targets[macro]);
   const distancesOf = (amounts: ReadonlyArray<number>) =>
     new Map(
@@ -103,7 +109,7 @@ export function fitToTargets(adjustables: ReadonlyArray<Adjustable>, eaten: Macr
     );
   const sumOf = (distances: ReturnType<typeof distancesOf>) => [...distances.values()].reduce((sum, { out }) => sum + out, 0);
 
-  let amounts = adjustables.map(({ amount }) => amount);
+  let amounts = adjustables.map(({ amount, from }) => from ?? amount);
   let distances = distancesOf(amounts);
   const improve = (macro: Macro): boolean => {
     const { low } = distances.get(macro)!;
@@ -122,5 +128,20 @@ export function fitToTargets(adjustables: ReadonlyArray<Adjustable>, eaten: Macr
   // Every change shortens the total distance and the amounts move in whole steps, so this ends.
   const order = () => counted.filter((m) => distances.get(m)!.out > 0).sort((a, b) => Number(a === 'kcal') - Number(b === 'kcal') || distances.get(b)!.out - distances.get(a)!.out);
   while (order().some(improve));
-  return amounts;
+  return { amounts, distance: sumOf(distances) };
+}
+
+/** Only the amounts of `fitDay`. */
+export const fitToTargets = (adjustables: ReadonlyArray<Adjustable>, eaten: Macros, targets: DayTargets): number[] => fitDay(adjustables, eaten, targets).amounts;
+
+/**
+ * RN-ALI-CARDAPIO-009, -019: the amounts of a dish's flexible ingredients, all in the same proportion, that bring one
+ * serving closest to `kcal`. In a swap they keep the calories the member had, which the servings do in other recipes.
+ */
+export function amountsForKcal(recipe: RecipeSnapshot, kcal: number): Readonly<Record<string, number>> {
+  const adjustables = (recipe.flexibleIngredients ?? []).map((ingredient): Adjustable => ({ ingredient, amount: ingredient.amount }));
+  const flexibleKcal = adjustables.reduce((sum, a) => sum + a.ingredient.values.kcal, 0);
+  if (flexibleKcal <= 0) return {};
+  const factor = Math.max(0, 1 + (kcal - recipe.perServing.kcal) / flexibleKcal);
+  return Object.fromEntries(adjustables.map((a) => [a.ingredient.foodId, moved(a, a.amount, factor)]));
 }

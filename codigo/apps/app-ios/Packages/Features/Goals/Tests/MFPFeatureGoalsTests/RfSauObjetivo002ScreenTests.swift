@@ -66,6 +66,19 @@ import ViewInspector
         #expect(goal.title == "Reduzir a cintura para 86 cm")
     }
 
+    @Test("[RF-SAU-OBJETIVO-002] C03 Desempenho: o nome sugerido é \"Chegar a\" o alvo, aumentando ou reduzindo (DIV-2333)", arguments: ["35", "20"])
+    func performanceTitle(start: String) async {
+        let m = GoalFormModel(useCases: World().useCases, session: GoalsSession())
+        await m.refresh()
+        m.type = .performance
+        m.performanceName = "Corrida 5 km"
+        m.performanceUnit = "min"
+        m.step = .values
+        m.initialText = start
+        m.targetText = "28"
+        #expect(GoalFormView(model: m, sectionNav: AnyView(EmptyView())).suggestedTitle == "Chegar a 28 min")
+    }
+
     @Test("[RF-SAU-OBJETIVO-002] C03 Desempenho: nome e unidade digitados na tela")
     func performanceGoal() async throws {
         let w = World()

@@ -89,6 +89,16 @@ export interface McpAccess {
   /** Name of the operator. */
   readonly grantedBy: string;
   readonly clients: ReadonlyArray<McpClientConnection>;
+  /** The person took the notice back: a sign-in from before this does not come in again (RN-IA-MCP-004). */
+  readonly signInsSince?: string | undefined;
+}
+
+/** The notice of the data that leaves the app, as the person accepted it (RN-IA-MCP-004). */
+export interface McpNotice {
+  readonly version: number;
+  readonly acceptedAt: string;
+  /** IANA time zone of the device where it was accepted: an AI client does not say the one of the person (DEC-2452). */
+  readonly timeZone?: string | undefined;
 }
 
 export interface ClosedMcpConnection {
@@ -138,9 +148,11 @@ export interface UserAccount {
   readonly dataExports?: ReadonlyArray<DataExport> | undefined;
   /** Access to the MCP server of the families (ADR-0084); absent: not granted. */
   readonly mcpAccess?: McpAccess | undefined;
+  /** Absent: not accepted, or taken back. It ends with the access. */
+  readonly mcpNotice?: McpNotice | undefined;
   /** What the operators and the system did to the access in the current family, newest last (RF-BKO-MCPMEM-003). */
   readonly mcpAccessHistory?: ReadonlyArray<McpAccessChange> | undefined;
-  /** Connections closed in the last 30 days: the MCP server refuses their tokens, renewed or not. */
+  /** Connections closed in the last 31 days: the MCP server refuses their tokens, renewed or not. */
   readonly mcpClosedConnections?: ReadonlyArray<ClosedMcpConnection> | undefined;
   readonly version: number;
 }

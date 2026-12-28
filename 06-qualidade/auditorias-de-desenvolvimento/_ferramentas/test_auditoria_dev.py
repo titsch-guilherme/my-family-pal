@@ -186,6 +186,24 @@ class DeferredCasesTest(unittest.TestCase):
         self.assertEqual(ad.adiar_casos(check, [web], [self.deferral()]), [web])
         self.assertFalse(ad.adiamento_limitado(self.deferral()))
 
+    def test_a_deferral_of_the_journey_still_charges_the_screen_test(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        screen, journey = ({**self.missing("C02", "app-ios"), "camada": layer} for layer in ("mockado", "e2e"))
+        entry = self.deferral(casos=["C02"], componentes=["app-ios"], camadas=["e2e"])
+        self.assertEqual(ad.adiar_casos(check, [screen, journey], [entry]), [screen])
+        self.assertEqual(check["status"], ad.AVISO)
+
+    def test_a_layer_is_only_accepted_in_the_cases_check(self):
+        ad.carregar_modulos()
+        good = self.deferral(camadas=["e2e"])
+        cfg = {"adiamentos": [self.deferral(camadas=["jornada"]), {**self.deferral(camadas=["e2e"]), "verificacoes": ["casos", "criterios"]}, good]}
+        with mock.patch.object(ad, "config", return_value=cfg), \
+                mock.patch.object(ad, "decisoes_registradas", return_value={"DEC-901"}):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(regras["adiamentos"], {RF_A: [good]})
+        self.assertEqual(len(regras["erros"]), 2)
+        self.assertTrue(ad.adiamento_limitado(good))
+
 
 class DeferralScopeTest(unittest.TestCase):
     """A base, design or visual deferral that names components covers only them: an iPhone-only decision
@@ -657,6 +675,17 @@ class OtherPlatformScriptTest(unittest.TestCase):
         self.assertEqual(self.changed(self.BASE.replace("  - and\n", "  - and\n  - ios\n")), ["ios"])
         self.assertEqual(self.changed("# note\n" + self.BASE), [])
         self.assertEqual(self.changed(self.BASE.replace("- back", "- hideKeyboard")), ["and", "ios"])
+
+    def test_splitting_a_step_expires_only_the_platform_that_runs_something_else(self):
+        block = "- runFlow:\n    when:\n      platform: {}\n    commands:\n      - {}\n"
+        split = lambda android, ios: self.BASE.replace("- back\n", block.format("Android", android) + block.format("iOS", ios))
+        self.assertEqual(self.changed(split("hideKeyboard", "back")), ["and"])
+        self.assertEqual(self.changed(split("back", "hideKeyboard")), ["ios"])
+        self.assertEqual(self.changed(split("back", "back")), [])
+        self.assertEqual(self.changed(split("hideKeyboard", "scroll")), ["and", "ios"])
+        # A line outside the blocks still runs on both, and one more condition may skip the step.
+        self.assertEqual(self.changed(split("back", "back") + "- scroll\n"), ["and", "ios"])
+        self.assertEqual(self.changed(split("back", "back").replace("platform: Android\n", "platform: Android\n      visible: \"A\"\n")), ["and"])
 
     def test_a_script_that_is_gone_counts_on_both(self):
         self.assertEqual(self.changed(None), ["and", "ios"])
@@ -1584,17 +1613,45 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual(log, [("a", "passou"), ("b", "falhou"), ("c", "sem resultado"), ("b", "passou"), ("c", "passou")])
 
     def test_the_restart_touches_only_that_simulator_and_turns_its_keyboard_back_on(self):
-        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as run:
+        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0, stdout="1")) as run:
             self.assertTrue(ad.reiniciar_simulador("UDID"))
         comandos = [c.args[0] for c in run.call_args_list]
-        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", "spawn", "spawn"])
+        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", *["spawn"] * 4])
         self.assertTrue(all(c[3] == "UDID" for c in comandos))
-        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[2:]))
+        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[3::2]))
 
         with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as run:
             self.assertFalse(ad.reiniciar_simulador("UDID"))   # não ligou: não mexe no teclado
             self.assertFalse(ad.reiniciar_simulador(""))
         self.assertEqual(run.call_count, 2)
+
+    def test_the_keyboard_stays_on_the_screen_while_the_round_runs(self):
+        import threading
+        ligada, consertada = dict.fromkeys(ad.DOMINIOS_DO_TECLADO, "0"), threading.Event()
+
+        def run(cmd, **_):
+            if "write" in cmd:
+                ligada[cmd[6]] = "0"
+                if set(ligada.values()) == {"0"}:
+                    consertada.set()
+            return SimpleNamespace(returncode=0, stdout=ligada[cmd[6]])
+        with mock.patch.object(ad.subprocess, "run", side_effect=run) as chamadas, mock.patch("builtins.print") as diz:
+            with ad.teclado_na_tela("UDID", intervalo=0.01):
+                self.assertFalse(consertada.is_set())   # já desligada: só lê
+                ligada.update(dict.fromkeys(reversed(ligada), "1"))   # o sistema a liga, nos dois domínios, no meio da jornada
+                self.assertTrue(consertada.wait(5))
+        self.assertIn("1 vez(es)", diz.call_args.args[0])
+        self.assertTrue(all(c.args[0][:4] == ["xcrun", "simctl", "spawn", "UDID"] for c in chamadas.call_args_list))
+
+        with mock.patch.object(ad.subprocess, "run") as chamadas, ad.teclado_na_tela(""):
+            pass
+        chamadas.assert_not_called()
+
+    def test_without_xcrun_the_round_goes_on_with_a_warning(self):
+        with mock.patch.object(ad.subprocess, "run", side_effect=OSError), mock.patch("builtins.print") as diz:
+            with ad.teclado_na_tela("UDID"):
+                pass
+        self.assertIn("não ajustado", diz.call_args.args[0])
 
     def test_a_simulator_lost_twice_or_not_restarted_stays_failed(self):
         rodadas, casos, saiu, _, reinicios = self.lose_the_device([self.LOST, self.LOST.replace('<testcase name="a"/>', "")])
@@ -1707,6 +1764,41 @@ class OutroServicoTest(unittest.TestCase):
             erros = ad.dados_do_modulo("05-x", ctx)["erros"]
         self.assertEqual(len(erros), 1)
         self.assertIn("role", erros[0])
+
+
+class NomesDosTestesSwiftTest(unittest.TestCase):
+    """DIV-2071: two suites may use the same function name; each result keeps the title of its own suite."""
+
+    SUITE = '@Suite("x")\nstruct {s} {{\n    @Test("[{rf}] C0{n} Dependente", arguments: [Erro(.rede)])\n    @MainActor func dependent() async throws {{}}\n}}\n'
+    XML = ('<testsuites><testsuite name="s"><testcase classname="PTests.ATests" name="dependent()"/><testcase classname="PTests.BTests" name="dependent()">'
+           '<failure message="x"/></testcase><testcase classname="PTests.CTests" name="dependent()"/></testsuite></testsuites>')
+
+    def test_same_function_name_in_two_suites(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
+            testes = os.path.join(tmp, "codigo/apps/app-ios/Packages/P/Tests/PTests")
+            xml = os.path.join(tmp, ad.PASTA, "03-b", ad.LOCAL, "testes")
+            os.makedirs(testes)
+            os.makedirs(xml)
+            for s, rf, n in (("ATests", "RF-SAU-A-001", 1), ("BTests", "RF-SAU-B-002", 2)):
+                with open(os.path.join(testes, f"{s}.swift"), "w", encoding="utf-8") as f:
+                    f.write(self.SUITE.format(s=s, rf=rf, n=n))
+            with open(os.path.join(xml, "app-ios__p.xml"), "w", encoding="utf-8") as f:
+                f.write(self.XML)
+            por_rf = ad.carregar_testes("03-b")["por_rf"]
+        achado = {rf: [(c["criterios"], c["status"]) for c in comps["app-ios"]] for rf, comps in por_rf.items()}
+        # the result of a suite without that title in the repository (CTests) proves nothing
+        self.assertEqual(achado, {"RF-SAU-A-001": [(["C01"], "passou")], "RF-SAU-B-002": [(["C02"], "falhou")]})
+
+    def test_same_suite_and_function_in_two_packages(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
+            for alvo, rf, n in (("HomeTests", "RF-INI-A-001", 1), ("GoalsTests", "RF-SAU-B-002", 2)):
+                pasta = os.path.join(tmp, "codigo/apps/app-ios/Packages", alvo, "Tests", alvo)
+                os.makedirs(pasta)
+                with open(os.path.join(pasta, "SameTests.swift"), "w", encoding="utf-8") as f:
+                    f.write(self.SUITE.format(s="SameTests", rf=rf, n=n))
+            nomes = ad.nomes_swift()
+        self.assertEqual(nomes, {("HomeTests.SameTests", "dependent"): "[RF-INI-A-001] C01 Dependente",
+                                 ("GoalsTests.SameTests", "dependent"): "[RF-SAU-B-002] C02 Dependente"})
 
 
 if __name__ == "__main__":

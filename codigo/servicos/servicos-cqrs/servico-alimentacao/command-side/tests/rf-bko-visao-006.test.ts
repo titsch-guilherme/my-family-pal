@@ -31,3 +31,13 @@ describe('[RF-BKO-VISAO-006] events of the food service for the timeline', () =>
     ]);
   });
 });
+
+it('an event of the MCP server of the members says so, and with which AI client (ADR-0084 §8)', async () => {
+  const h = await makeHarness();
+  const actor = JSON.stringify({ userId: PEOPLE.guilherme.userId, memberships: { [FAMILY]: 'admin' }, mcpClient: 'Claude' });
+  expect((await h.send(PEOPLE.guilherme, 'CreateFood', BOLO, { 'x-dev-actor': actor })).status).toBe(200);
+  await h.ok(PEOPLE.guilherme, 'CreateFood', { ...BOLO, name: 'Bolo de fubá' });
+  const [byMcp, byApp] = h.store.outbox;
+  expect(byMcp).toMatchObject({ actortype: 'user', actorid: PEOPLE.guilherme.userId, actorvia: 'mcp', actorclient: 'Claude' });
+  expect(byApp).not.toHaveProperty('actorvia');
+});

@@ -186,7 +186,7 @@ class Component extends DCLogic {
   }
   /* resumo do dia em uma faixa (EnergySummaryCompact) */
   daySummary(total, target) {
-    const names = [['proteina', 'P', 'Proteína', 1], ['carboidrato', 'C', 'Carboidrato', 2], ['gordura', 'G', 'Gordura', 3]];
+    const names = [['carboidrato', 'C', 'Carboidrato', 2], ['proteina', 'P', 'Proteína', 1], ['gordura', 'G', 'Gordura', 3]];
     const k = Math.round(total[0]);
     if (!target) return { has: false, none: true, main: this.nf(k) + ' kcal no dia' };
     const left = target[0] - k;
