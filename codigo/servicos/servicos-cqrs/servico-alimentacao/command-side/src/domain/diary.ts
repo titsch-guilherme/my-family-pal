@@ -36,6 +36,21 @@ export type EntryBasis =
       readonly nutrientsPerServing: Readonly<Record<string, number>>;
     };
 
+/** An ingredient of the entry. `values` and `nutrients` are those of `recipeAmount`. */
+export interface EntryIngredient {
+  readonly foodId: string;
+  readonly name: string;
+  readonly unit: 'g' | 'mL';
+  readonly measure: DishIngredient['measure'];
+  readonly flexible: boolean;
+  /** Grams or milliliters the recipe has in this portion. */
+  readonly recipeAmount: number;
+  /** What the member ate; 0 when it was taken out, kept so it can go back (RN-ALI-DIARIO-022). */
+  readonly amount: number;
+  readonly values: Macros;
+  readonly nutrients: Readonly<Record<string, number>>;
+}
+
 export interface DiaryEntry {
   readonly entryId: string;
   readonly familyId: string;
@@ -57,6 +72,11 @@ export interface DiaryEntry {
   readonly allergens: ReadonlyArray<string>;
   readonly notForDiets: ReadonlyArray<string>;
   readonly basis: EntryBasis | null;
+  /**
+   * What the dish was made of (RN-ALI-DIARIO-021), for a recipe or a composite food. Absent in a simple food, in quick
+   * calories and in the entries from before it.
+   */
+  readonly ingredients?: ReadonlyArray<EntryIngredient>;
   /** "Comi o planejado" (RN-ALI-DIARIO-007): the menu meal it came from. */
   readonly menuRef: { readonly menuId: string; readonly meal: Meal } | null;
   readonly recordedBy: string;
@@ -91,6 +111,8 @@ export interface RecipeSnapshot {
   readonly ingredientsPerServing?: ReadonlyArray<DishIngredient>;
   /** The ingredients whose amount the menu may change for each member (RN-ALI-CARDAPIO-017). Only in the menu. */
   readonly flexibleIngredients?: ReadonlyArray<FlexibleIngredient>;
+  /** The other ingredients of one serving, for the diary (RN-ALI-DIARIO-021). Only in the menu, and absent in the older ones. */
+  readonly otherIngredients?: ReadonlyArray<DishIngredient & { readonly values: Macros }>;
 }
 
 export interface DishIngredient {
@@ -317,7 +339,7 @@ export function quickEntry(ctx: EntryContext, input: QuickInput): DiaryEntry {
   };
 }
 
-/** CMD-UpdateDiaryEntry (RF-ALI-DIARIO-008): quantity, measure or meal; values recomputed from the frozen basis. */
+/** CMD-UpdateDiaryEntry (RF-ALI-DIARIO-008): quantity, measure or meal; values recomputed from the frozen basis. The caller brings the ingredients along (`rescaleIngredients`). */
 export function updateEntry(
   entry: DiaryEntry,
   changes: { readonly meal?: string | undefined; readonly measureId?: string | undefined; readonly quantity?: number | undefined },
