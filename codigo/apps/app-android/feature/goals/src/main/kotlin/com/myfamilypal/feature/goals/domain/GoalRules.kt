@@ -61,7 +61,9 @@ object GoalRules {
 
     fun progress(goal: Goal, snapshot: HealthSnapshot): GoalProgress {
         val history = snapshot.history(goal.memberId, goal.metric)
-        val current = if (goal.status == GoalStatus.Active) current(goal, history) else goal.closedValue ?: current(goal, history)
+        // Only the entries that count for this goal: the initial value of another one may not (DIV-2336).
+        val own = history.filter { it.goalIds == null || goal.id in it.goalIds }
+        val current = if (goal.status == GoalStatus.Active) current(goal, own) else goal.closedValue ?: current(goal, own)
         return GoalProgress(
             goal = goal,
             current = current,

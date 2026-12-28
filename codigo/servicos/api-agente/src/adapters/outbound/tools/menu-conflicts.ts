@@ -21,7 +21,7 @@ export const dishConflicts = async (
   { id, isFood }: { readonly id: string; readonly isFood: boolean },
   meal: Meal,
   context: ToolContext,
-): Promise<{ readonly name: string; readonly conflicts: readonly Conflict[] }> => {
+): Promise<{ readonly name: string; readonly conflicts: readonly Conflict[]; readonly mentions: ReadonlyArray<Pick<Member, 'memberId' | 'displayName'>> }> => {
   const [dish, { items }] = await Promise.all([
     isFood ? read<Dish>('nutrition', 'GetFood', { foodId: id }) : read<Dish>('nutrition', 'GetRecipe', { recipeId: id }),
     read<{ items: readonly Member[] }>('family', 'ListFamilyMembers'),
@@ -29,10 +29,12 @@ export const dishConflicts = async (
   const { locale } = context;
   const mealText = (each: Meal): string => mealLabel(each, locale).toLocaleLowerCase(locale);
   // Who was only invited eats nothing yet, and has no restrictions to read.
-  const ofMembers = await Promise.all(items.filter(({ status }) => status === 'active').map((member) => conflictsOf(read, [dish], member, context)));
+  const members = items.filter(({ status }) => status === 'active');
+  const ofMembers = await Promise.all(members.map((member) => conflictsOf(read, [dish], member, context)));
   const meals = dish.meals ?? dish.menuMeals ?? [];
   return {
     name: dish.name,
     conflicts: [...(serves(meals, meal) ? [] : [always(textOf('menu.incompatibleMeal', locale, { meals: meals.map(mealText).join(', '), meal: mealText(meal) }))]), ...ofMembers.flat(2)],
+    mentions: members.filter((_, index) => ofMembers[index]?.flat().length).map(({ memberId, displayName }) => ({ memberId, displayName })),
   };
 };
