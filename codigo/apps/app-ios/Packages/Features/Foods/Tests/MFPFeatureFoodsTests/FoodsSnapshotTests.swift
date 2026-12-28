@@ -144,6 +144,16 @@ import UIKit
         try await dia("diario-ingredientes", m)
     }
 
+    @Test("[RF-ALI-DIARIO-018] C02 diario-ingredientes-abertos")
+    func diarioIngredientesAbertos() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        #expect(await log.logAll())
+        try await Captura.gravar("diario-ingredientes-abertos", moldura: .destino, secao: 0) {
+            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in })
+                .environment(\.mfpIngredientsOpen, true)
+        }
+    }
+
     @Test("[RF-ALI-DIARIO-019] diario-ingredientes-sem-um")
     func diarioIngredientesSemUm() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
@@ -331,10 +341,19 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-005] adicionar-alimento-receita")
     func adicionarReceita() async throws {
-        let m = await FoodsWorld().add(meal: .afternoonSnack, recipe: "receita-frango-ao-curry-com-arroz")
+        let m = await FoodsWorld(edit: { $0.nothingFlexible = true }).add(meal: .afternoonSnack, recipe: "receita-frango-ao-curry-com-arroz")
         let c = try #require(m.opening)
         m.opening = nil
         try await adicionar("adicionar-alimento-receita", m, sheet: .detail(c, confirm: false))
+    }
+
+    /// The ingredients follow the recipe as it comes, with a bar for each flexible one.
+    @Test("[RF-ALI-DIARIO-019] C02 adicionar-alimento-receita-flexivel")
+    func adicionarReceitaFlexivel() async throws {
+        let m = await FoodsWorld().add(meal: .afternoonSnack, recipe: "receita-frango-ao-curry-com-arroz")
+        let c = try #require(m.opening)
+        m.opening = nil
+        try await adicionar("adicionar-alimento-receita-flexivel", m, sheet: .detail(c, confirm: false))
     }
 
     @Test("[RF-ALI-RESTRICAO-005] adicionar-alimento-aviso")

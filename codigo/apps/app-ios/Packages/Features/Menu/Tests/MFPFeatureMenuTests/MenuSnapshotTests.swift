@@ -21,6 +21,25 @@ import UIKit
         }
     }
 
+    /// The week with the notice of what was just done.
+    private func semana(_ id: String, _ m: MenuWeekModel, notice: MenuNotice?) async throws {
+        snackbar.show(MfpSnackbarMessage(noticeText(try #require(notice))))
+        try await semana(id, m)
+    }
+
+    private func gerando() async -> MenuWeekModel {
+        let m = await MenuWorld().week(nextWeek)
+        m.update { $0.generation = .init(weekStart: nextWeek, replaceExisting: false, includeLateSnack: false) }
+        return m
+    }
+
+    private func gerando<V: View>(_ id: String, _ change: (MenuWeekView) -> V) async throws {
+        let m = await gerando()
+        try await Captura.gravar(id, moldura: .destino) {
+            change(MenuWeekView(model: m, sectionNav: Captura.abas(1), snackbar: snackbar, onAdjust: { _ in }, onLink: { _ in }))
+        }
+    }
+
     private func refeicao(_ id: String, _ m: MenuMealModel) async throws {
         try await Captura.gravar(id) { MenuMealView(model: m, snackbar: snackbar, onBack: {}) }
     }
@@ -66,10 +85,14 @@ import UIKit
     }
 
     @Test("[RF-ALI-CARDAPIO-002] [RF-ALI-CARDAPIO-018] C01 cardapio-gerando")
-    func cardapioGerando() async throws {
-        let m = await MenuWorld().week(nextWeek)
-        m.update { $0.generation = .init(weekStart: nextWeek, replaceExisting: false, includeLateSnack: false) }
-        try await semana("cardapio-gerando", m)
+    func cardapioGerando() async throws { try await semana("cardapio-gerando", await gerando()) }
+
+    @Test("[RF-ALI-CARDAPIO-018] C04 cardapio-gerando-demorado")
+    func cardapioGerandoDemorado() async throws { try await gerando("cardapio-gerando-demorado") { $0.environment(\.menuWaitingSlow, true) } }
+
+    @Test("[RF-ALI-CARDAPIO-018] C06 cardapio-gerando-movimento-reduzido")
+    func cardapioGerandoMovimentoReduzido() async throws {
+        try await gerando("cardapio-gerando-movimento-reduzido") { $0.environment(\.menuWaitingStill, true) }
     }
 
     @Test("[RF-ALI-CARDAPIO-005] cardapio-rascunho")
@@ -230,11 +253,11 @@ import UIKit
         try await semana("cardapio-limpar-dia", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-019] C01 cardapio-dia-vazio")
-    func diaVazio() async throws {
+    @Test("[RF-ALI-CARDAPIO-019] C01 cardapio-dia-limpo")
+    func diaLimpo() async throws {
         let m = await MenuWorld().week()
-        await m.clearDay()
-        try await semana("cardapio-dia-vazio", m)
+        let notice = await m.clearDay()
+        try await semana("cardapio-dia-limpo", m, notice: notice)
     }
 
     @Test("[RF-ALI-CARDAPIO-020] C01 cardapio-descartar")
@@ -242,6 +265,13 @@ import UIKit
         let m = await MenuWorld().week()
         m.removing = .week
         try await semana("cardapio-descartar", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-020] C01 cardapio-descartado")
+    func descartado() async throws {
+        let m = await MenuWorld().week()
+        let notice = await m.discard()
+        try await semana("cardapio-descartado", m, notice: notice)
     }
 
     @Test("[RF-ALI-CARDAPIO-010] cardapio-duplicar-refeicao")

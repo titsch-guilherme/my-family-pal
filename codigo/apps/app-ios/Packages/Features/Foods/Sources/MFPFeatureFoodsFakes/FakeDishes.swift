@@ -33,11 +33,11 @@ enum FakeDishes {
     }
 
     /// QRY-GetRecipe: the ingredients of the whole recipe.
-    static func ingredients(of recipeId: String, servings: Int) -> [FoodIngredient]? {
+    static func ingredients(of recipeId: String, servings: Int, flexible: Bool = true) -> [FoodIngredient]? {
         let n = Double(servings)
         return perServing[recipeId]?.map {
             FoodIngredient(foodId: $0.foodId, measureId: $0.measureId, name: $0.name, measureName: $0.measureName, quantity: FoodRules.round2($0.quantity * n),
-                           values: $0.values * n, baseAmount: FoodRules.round2($0.baseAmount * n), liquid: $0.liquid, flexible: $0.flexible)
+                           values: $0.values * n, baseAmount: FoodRules.round2($0.baseAmount * n), liquid: $0.liquid, flexible: flexible && $0.flexible)
         }
     }
 

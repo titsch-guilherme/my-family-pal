@@ -25,6 +25,8 @@ public struct FakeFoodsState: Sendable {
     public var nextId = 1
     /// How long the diary read waits, for the tests of what the screen does while the day is read again.
     public var diaryDelay: Duration = .zero
+    /// No ingredient of the recipes was marked as flexible (prototype AdicionarAlimento `receita`).
+    public var nothingFlexible = false
     /// Time the favorites take to answer.
     public var favoritesDelay: Duration = .zero
 
@@ -714,7 +716,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         try check()
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
         return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens,
-                         ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings))
+                         ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible))
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {

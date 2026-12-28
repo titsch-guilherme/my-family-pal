@@ -673,11 +673,18 @@ public struct MfpMealLogItems: View {
     }
 }
 
+public extension EnvironmentValues {
+    /// The ingredients of the dishes start all shown ("Mostrar menos"), as in the open state of the prototype.
+    @Entry var mfpIngredientsOpen = false
+}
+
 /// `mfp-meal-log__ingredients`: indented under the item, with a line on the left.
 private struct IngredientRows: View {
     let dish: String
     let ingredients: MfpMealLogIngredients
-    @State private var open = false
+    @State private var toggled = false
+    @Environment(\.mfpIngredientsOpen) private var startsOpen
+    private var open: Bool { toggled != startsOpen }
     init(dish: String, _ ingredients: MfpMealLogIngredients) { self.dish = dish; self.ingredients = ingredients }
 
     var body: some View {
@@ -694,7 +701,7 @@ private struct IngredientRows: View {
             }
             if ingredients.items.count > ingredients.shown {
                 let text = open ? ingredients.less : ingredients.more
-                Button { open.toggle() } label: {
+                Button { toggled.toggle() } label: {
                     Text(text).font(sans(13, .semibold)).underline().foregroundStyle(MfpColor.textLink)
                         .frame(minHeight: 44, alignment: .leading).contentShape(.rect)
                 }

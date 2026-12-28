@@ -38,19 +38,29 @@ struct WaitingPace: Equatable {
     func progress(complete: Bool) -> Double { complete ? 1 : slow ? 0.92 : min(0.92, (1 - pow(0.8, Double(turn + 1)))) }
 }
 
+extension EnvironmentValues {
+    /// The states of the captures that depend on the clock and on the device (gerandoDemorado, gerandoMovimentoReduzido).
+    @Entry var menuWaitingSlow = false
+    @Entry var menuWaitingStill = false
+}
+
 /// On screen from the request to `onDone`, which comes after `ready` and the least number of phrases.
 struct GeneratingPanel: View {
     let ready: Bool
     let onDone: () -> Void
     @State private var phrases: [WaitingPhrase]
-    @State private var pace: WaitingPace
-    @Environment(\.accessibilityReduceMotion) private var still
+    @State private var clock = WaitingPace()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.menuWaitingSlow) private var alreadySlow
+    @Environment(\.menuWaitingStill) private var alwaysStill
 
-    init(ready: Bool, pace: WaitingPace = WaitingPace(), onDone: @escaping () -> Void) {
+    private var still: Bool { reduceMotion || alwaysStill }
+    private var pace: WaitingPace { WaitingPace(turn: clock.turn, slow: clock.slow || alreadySlow) }
+
+    init(ready: Bool, onDone: @escaping () -> Void) {
         self.ready = ready; self.onDone = onDone
         var random = SystemRandomNumberGenerator()
         _phrases = State(initialValue: WaitingPhrase.shuffled(using: &random))
-        _pace = State(initialValue: pace)
     }
 
     var body: some View {
@@ -90,12 +100,12 @@ struct GeneratingPanel: View {
         .task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: WaitingPace.phrase)
-                if !Task.isCancelled { pace.turn += 1 }
+                if !Task.isCancelled { clock.turn += 1 }
             }
         }
         .task {
             try? await Task.sleep(for: WaitingPace.slowAfter)
-            if !Task.isCancelled { pace.slow = true }
+            if !Task.isCancelled { clock.slow = true }
         }
         .task(id: complete) {
             guard complete else { return }
