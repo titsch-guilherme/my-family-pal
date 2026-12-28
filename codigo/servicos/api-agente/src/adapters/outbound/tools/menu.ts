@@ -1,8 +1,9 @@
 import type { ToolContext } from '../../../ports/tools.ts';
 import { TO_CONFIRM, card, type Args, type Card } from './confirmation-card.ts';
 import { dateLabel, dayLabel, foodAmountLabel, joined, mealLabel, portionLabel, textOf, type FoodBase, type Meal } from './labels.ts';
-import { dishConflicts, type Conflict } from './menu-conflicts.ts';
+import { dishConflicts } from './menu-conflicts.ts';
 import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
+import type { Conflict } from './restriction-conflicts.ts';
 import type { DescribeDirect, DirectCommand } from './results.ts';
 
 interface Slot {
