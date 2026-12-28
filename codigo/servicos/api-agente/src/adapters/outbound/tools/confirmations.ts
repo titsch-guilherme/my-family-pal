@@ -2,6 +2,7 @@ import type { ToolContext } from '../../../ports/tools.ts';
 import { card, cardOfSomeone, type Args, type Card, type Describe } from './confirmation-card.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
 import { pendingInvites } from './family.ts';
+import { confirmLogFood } from './food-log.ts';
 import { deleteGoal, recordBodyAssessment } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
 import { approveWeeklyMenu, clearMenuDay, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal, discardWeeklyMenu } from './menu.ts';
@@ -166,6 +167,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   DuplicateWeeklyMenu: confirmDuplicateWeeklyMenu,
   GenerateWeeklyMenu: confirmGenerateWeeklyMenu,
   LeaveFamily: leaveFamily,
+  LogFood: confirmLogFood,
   RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
   RemoveShoppingItem: removeShoppingItem,
