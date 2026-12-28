@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operado
 afeta: [web-admin-app]
 rf: RF-BKO-ACESSO-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-BKO-ACESSO-007 Papel limita o que aparece e o que executa
@@ -53,7 +53,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Frontend esconde o que o papel não permite | admin | screenshot (Chromium, captura `bko-operadores-sem-permissao`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 API recusa mesmo sem a tela | admin | mockado | `codigo/apps/web-admin-app/tests/operators.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 API recusa mesmo sem a tela | admin | screenshot (Chromium, captura `bko-operadores-sem-permissao`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C02 API recusa mesmo sem a tela | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/04-cliente-mcp.spec.mjs` | dev (Playwright) | E2 | passou |
 | C03 MCP lista só as ferramentas do papel | admin | — | N/A — a lista de ferramentas é do servidor MCP (DEC-1203) | — | — | — |
+| C03 MCP lista só as ferramentas do papel | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/04-cliente-mcp.spec.mjs` | dev (Playwright) | E2 | passou |
 
 ## 2. Execuções
 
@@ -62,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `be4516f3c` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#502; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-28 | `SHA_JORNADA` | dev (Playwright, deploy de `7ef8f29bb`) | passou | PR da jornada do cliente MCP: `04-cliente-mcp`, com o cliente oficial do MCP e o Cognito real; cobre C02 e C03 |
 
 ## 3. RNF verificados junto
 
@@ -84,4 +87,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Só as áreas que já existem no painel estão no menu: Busca, Catálogo, Uso do assistente e Operadores. C03 espera o servidor MCP. Falta a jornada E2E.
+Só as áreas que já existem no painel estão no menu. C01 na jornada `06-atender-uma-familia`; C02 e C03 em `dev` pela jornada `04-cliente-mcp` (E2), com o papel Suporte.

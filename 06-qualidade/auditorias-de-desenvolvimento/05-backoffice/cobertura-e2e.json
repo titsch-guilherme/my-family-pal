@@ -71,28 +71,33 @@
       "cenario": "C01",
       "titulo": "MCP com a sessão já aberta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-cliente-mcp"
     },
     {
       "rf": "RF-BKO-ACESSO-003",
       "cenario": "C02",
       "titulo": "API por um script",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-cliente-mcp"
     },
     {
       "rf": "RF-BKO-ACESSO-003",
       "cenario": "C03",
       "titulo": "Sessão vencida em todos os canais",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "tempo",
+      "nota": "A sessão vence 8 horas depois de entrar; coberto por teste de serviço, com o relógio adiantado."
     },
     {
       "rf": "RF-BKO-ACESSO-003",
       "cenario": "C04",
       "titulo": "Sair de tudo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-cliente-mcp"
     },
     {
       "rf": "RF-BKO-ACESSO-004",
@@ -202,14 +207,16 @@
       "cenario": "C02",
       "titulo": "API recusa mesmo sem a tela",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-cliente-mcp"
     },
     {
       "rf": "RF-BKO-ACESSO-007",
       "cenario": "C03",
       "titulo": "MCP lista só as ferramentas do papel",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-cliente-mcp"
     },
     {
       "rf": "RF-BKO-ACESSO-008",
@@ -694,14 +701,16 @@
       "cenario": "C01",
       "titulo": "Lista de clientes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-cliente-mcp"
     },
     {
       "rf": "RF-BKO-MCP-007",
       "cenario": "C02",
       "titulo": "Desconectar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-cliente-mcp"
     },
     {
       "rf": "RF-BKO-AUDIT-001",

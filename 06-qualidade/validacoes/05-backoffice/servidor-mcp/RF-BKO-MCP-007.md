@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/hist
 afeta: []
 rf: RF-BKO-MCP-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-BKO-MCP-007 Ver e desconectar clientes MCP
@@ -49,9 +49,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Lista de clientes | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Lista de clientes | mcp | — | N/A — a lista é a página do painel; no MCP, `list_connected_clients` é uma ferramenta como as outras (RF-BKO-MCP-002) | — | — | — |
+| C01 Lista de clientes | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/04-cliente-mcp.spec.mjs` | dev (Playwright) | E2 | passou |
 | C02 Desconectar | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Desconectar | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Desconectar | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Desconectar | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/04-cliente-mcp.spec.mjs` | dev (Playwright) | E2 | passou |
 | C03 Desconectar de outro operador | admin | — | N/A — desativar é do RF-BKO-ACESSO-006 C03; aqui o caso é o efeito no cliente MCP | — | — | — |
 | C03 Desconectar de outro operador | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 
@@ -62,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `4995aebfa` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#657; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-28 | `SHA_JORNADA` | dev (Playwright, deploy de `7ef8f29bb`) | passou | PR da jornada do cliente MCP: `04-cliente-mcp`, com o cliente oficial do MCP e o Cognito real; cobre C01 e C02 |
 
 ## 3. RNF verificados junto
 
@@ -84,4 +87,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-A recusa do login desconectado é da API de gestão (`@mfp/admin-kit`), a mesma para todos os serviços (`DEC-1465`). A aba "Clientes MCP e API" de Operadores revoga de uma vez todos os logins abertos num cliente. Falta a prova em `dev` com um cliente real.
+A recusa do login desconectado é da API de gestão (`@mfp/admin-kit`), a mesma para todos os serviços (`DEC-1465`). A aba "Clientes MCP e API" de Operadores revoga de uma vez todos os logins abertos num cliente. Provado em `dev` com um cliente real: depois de "Desconectar", a chamada seguinte é recusada e o painel continua (E2).

@@ -5840,6 +5840,34 @@
           "hash": "5fcb0ebc97b518d6",
           "hash_anterior": "4db4e7163f4d9b6b",
           "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-1470"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1472: o cliente MCP conecta direto, sem a tela de autorização",
+          "divergencias": [
+            "DIV-1471"
+          ],
+          "hash": "48b91e18cd45a3f8",
+          "hash_anterior": "a76691631e6cf45f",
+          "feedback": "correção mecânica (DEC-1472: o cliente MCP conecta direto, sem a tela de autorização); DIV-1471"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1472: o cliente MCP conecta direto, sem tela de confirmação; saem os 10 textos que ela usava",
+          "divergencias": [
+            "DIV-1471"
+          ],
+          "hash": "c9715c797157879c",
+          "hash_anterior": "5fcb0ebc97b518d6",
+          "feedback": "correção mecânica (DEC-1472: o cliente MCP conecta direto, sem tela de confirmação; saem os 10 textos que ela usava); DIV-1471"
         }
       ],
       "decisao": "aprovado",
@@ -5847,7 +5875,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5fcb0ebc97b518d6"
+      "hash": "c9715c797157879c"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
