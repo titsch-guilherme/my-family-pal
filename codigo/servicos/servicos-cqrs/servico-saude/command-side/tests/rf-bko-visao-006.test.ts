@@ -26,3 +26,10 @@ describe('[RF-BKO-VISAO-006] events of the health service for the timeline', () 
     expect(JSON.stringify(rest)).not.toMatch(/78\.1|body-weight/);
   });
 });
+
+it('an event of the MCP server of the members says so, and with which AI client (ADR-0084 §8)', async () => {
+  const h = await makeHarness();
+  h.headers['x-dev-actor'] = JSON.stringify({ userId: PEOPLE.guilherme.userId, memberships: { [FAMILY]: 'admin' }, mcpClient: 'Claude' });
+  await h.ok(PEOPLE.guilherme, 'RecordProgress', { memberId: 'guilherme', measureId: 'body-weight', value: 78.1 });
+  expect(h.lastEvent()).toMatchObject({ actortype: 'user', actorid: PEOPLE.guilherme.userId, actorvia: 'mcp', actorclient: 'Claude' });
+});

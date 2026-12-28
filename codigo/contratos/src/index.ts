@@ -62,6 +62,9 @@ export interface CloudEvent<TData = unknown> {
   readonly actortype: 'user' | 'assistant' | 'admin' | 'system';
   /** Account of who did it, when it was a person (`actor.sub` of the envelope). Absent in events older than 2026-12-24. */
   readonly actorid?: string;
+  /** Channel that acted for the person (`actor.via` of the envelope), and the name of the AI client. Only when it was the MCP. */
+  readonly actorvia?: 'mcp';
+  readonly actorclient?: string;
   readonly traceparent?: string;
   readonly data: TData;
 }
