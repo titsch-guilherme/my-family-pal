@@ -45,6 +45,10 @@ onFlowComplete:
 - tapOn: "Peso, lb"
 - inputText: "180"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - waitForAnimationToEnd
 # Com o teclado descendo, o primeiro toque pode cair na posição de antes; o segundo só vem se a folha ficou.
 - tapOn: "Salvar registro"

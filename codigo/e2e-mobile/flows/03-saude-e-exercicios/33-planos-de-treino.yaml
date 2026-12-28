@@ -146,6 +146,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Ações do treino"
     timeout: 10000
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - tapOn: "Ações do treino"
 - extendedWaitUntil:
     visible: ".*Tirar do plano.*"
@@ -164,6 +165,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Ações do plano de treino"
     direction: UP
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - tapOn: "Ações do plano de treino"
 - extendedWaitUntil:
     visible: ".*Guardados da família e treinos livres.*"
@@ -182,6 +184,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Ações do plano de treino"
     direction: UP
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - runFlow:
     file: ../../subflows/arquivar-plano.yaml
     env:
@@ -211,6 +214,7 @@ onFlowComplete:
     timeout: 30000
 
 # Arquivado de novo e excluído, sai da lista; os treinos ficam.
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - runFlow:
     file: ../../subflows/arquivar-plano.yaml
     env:

@@ -114,6 +114,12 @@ onFlowComplete:
     timeout: 20000
 
 # Vazio não se salva, e zero é recusado com o motivo (PROGRESSO-001 C03).
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Peso · sem prazo"
 - tapOn: "Peso · sem prazo"
 - extendedWaitUntil:
     visible: "Registrar peso"
@@ -139,6 +145,10 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-58-valor-invalido
 
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn: "Fechar"
 - tapOn:
     text: "Descartar"
@@ -152,6 +162,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: ".*valor de partida"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: ".*valor de partida"
 - tapOn: ".*valor de partida"
 - extendedWaitUntil:
     visible: "Partida do objetivo.*"
@@ -195,6 +211,10 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
     when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
+    when:
       platform: Android
     commands:
       - runFlow:
@@ -203,6 +223,7 @@ onFlowComplete:
             CAMPO: "Nome do objetivo"
             TEXTO: "Reta final"
       - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - runFlow:
     when:
       platform: iOS
@@ -219,6 +240,12 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Reta final: 0% concluído"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Reta final"
 - tapOn: "Reta final"
 - extendedWaitUntil:
     visible: "Registrar peso"
@@ -227,11 +254,19 @@ onFlowComplete:
 - tapOn: "Peso, kg"
 - inputText: "79"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn:
     text: "Ex\\.: depois do treino|Nota.*"
     index: -1
 - inputText: "Depois da corrida"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - assertNotVisible: "Em qual.*"
 - tapOn: "Salvar registro"
 - extendedWaitUntil:
@@ -245,6 +280,12 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-58-dois-objetivos
 
 # O gráfico vai da partida ao último registro, com o alvo; a lista traz valor, data e nota (PROGRESSO-002 C01, C02).
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Chegar a 78 kg"
 - tapOn: "Chegar a 78 kg"
 - extendedWaitUntil:
     visible: "Peso: de 86,0 kg em .* a 79,0 kg em .*; alvo 78(,0)? kg"
@@ -254,6 +295,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Ver os 8 registros"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Ver os 8 registros"
 - tapOn: "Ver os 8 registros"
 - scrollUntilVisible:
     element: ".*nota: Depois da corrida"
@@ -300,6 +347,7 @@ onFlowComplete:
       - tapOn: "Alvo, kg"
       - inputText: "75"
       - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
       - scrollUntilVisible:
           element: "Criar objetivo"
           direction: DOWN
@@ -311,6 +359,10 @@ onFlowComplete:
           notVisible: "Objetivo criado.*"
           timeout: 15000
       - waitForAnimationToEnd
+      - runFlow:
+          file: ../../subflows/levar-ao-meio.yaml
+          env:
+            ELEMENTO: "Chegar a 75 kg"
       - tapOn: "Chegar a 75 kg"
       - extendedWaitUntil:
           visible: "Atual, 81,0 kg"
@@ -319,6 +371,10 @@ onFlowComplete:
       - scrollUntilVisible:
           element: "Chegar a 78 kg: 6[23]% concluído"
           direction: DOWN
+      - runFlow:
+          file: ../../subflows/levar-ao-meio.yaml
+          env:
+            ELEMENTO: "Chegar a 78 kg"
       - tapOn: "Chegar a 78 kg"
       - extendedWaitUntil:
           visible: "Atual, 81,0 kg"
@@ -360,6 +416,10 @@ onFlowComplete:
 - tapOn: "Alvo, kg"
 - inputText: "52"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - scrollUntilVisible:
     element: "Criar objetivo"
     direction: DOWN

@@ -62,10 +62,7 @@ onFlowComplete:
     element: "Adicionar treino"
     direction: DOWN
 - assertNotVisible: "(.*, )?Pernas de vez em quando.*"
-- scrollUntilVisible:
-    element: "Ações do plano de treino"
-    direction: UP
-- waitForAnimationToEnd
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - tapOn: "Ações do plano de treino"
 - extendedWaitUntil:
     visible: ".*Guardados da família e treinos livres.*"
@@ -167,6 +164,7 @@ onFlowComplete:
       TEXTO: "18:00"
 - runFlow: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - assertVisible: "18:00"
 - tapOn: "Registrar"
 - extendedWaitUntil:

@@ -161,11 +161,7 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
-      - scrollUntilVisible:
-          element: "Objetivos"
-          direction: UP
-      - swipe: { start: "70%, 45%", end: "70%, 80%", duration: 300 }
-      - waitForAnimationToEnd
+      - runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
       - swipe: { start: "8%, 68%", end: "8%, 56%", duration: 1200 }
       - runFlow:
           file: ../../subflows/plano-reler-ate-ver.yaml

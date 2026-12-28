@@ -179,6 +179,18 @@ onFlowComplete:
     visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 - waitForAnimationToEnd
+# No iPhone a linha pode estar atrás da barra de abas, que recebe o toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: ".*2 exercícios.*"
+            index: 0
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn:
     text: ".*2 exercícios.*"
     index: 0
@@ -186,11 +198,24 @@ onFlowComplete:
     visible: "Subida da varanda da Ana"
     timeout: 20000
 - assertNotVisible: "Subida da casa da Ana"
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - tapOn: "Visão geral"
 - extendedWaitUntil:
     visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 - waitForAnimationToEnd
+# No iPhone a linha pode estar atrás da barra de abas, que recebe o toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: ".*2 exercícios.*"
+            index: 1
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn:
     text: ".*2 exercícios.*"
     index: 1
@@ -198,6 +223,7 @@ onFlowComplete:
     visible: "Subida da varanda da Ana"
     timeout: 20000
 - assertNotVisible: "Subida da casa da Ana"
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - tapOn: "Visão geral"
 - extendedWaitUntil:
     visible: "Adicionar treino|Criar plano de treino"
@@ -263,6 +289,18 @@ onFlowComplete:
     index: 1
 - assertNotVisible: ".*2 exercícios.*"
 - waitForAnimationToEnd
+# No iPhone a linha pode estar atrás da barra de abas, que recebe o toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: ".*1 exercício.*"
+            index: 0
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn:
     text: ".*1 exercício.*"
     index: 0
@@ -270,6 +308,7 @@ onFlowComplete:
     visible: "Rosca direta"
     timeout: 20000
 - assertNotVisible: "Subida da varanda da Ana"
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
 - tapOn: "Visão geral"
 - extendedWaitUntil:
     visible: "Adicionar treino|Criar plano de treino"
