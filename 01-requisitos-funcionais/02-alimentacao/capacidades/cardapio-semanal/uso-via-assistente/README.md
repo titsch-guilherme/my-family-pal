@@ -22,3 +22,5 @@ As ferramentas do cardápio já existem no catálogo do módulo 04, geradas dos 
 | RF-ALI-CARDAPIO-016 | O passo a passo é só da tela: a conversa já é um passo a passo. "Quero panqueca na segunda e o resto você escolhe" usa a ferramenta de gerar (`generate_weekly_menu`) com as escolhas da pessoa, e o app completa o resto. |
 | RF-ALI-CARDAPIO-017 | Nada a pedir: a regra vale para todo cardápio gerado, também pelo assistente. |
 | RF-ALI-CARDAPIO-018 | Nada a pedir: a animação é só da tela. A conversa segue com o andamento que o assistente já mostra. |
+| RF-ALI-CARDAPIO-019 | "Limpa o sábado do cardápio": uma ferramenta nova (`clear_menu_day`), que diz o dia e quantas refeições saem e pede a confirmação antes. |
+| RF-ALI-CARDAPIO-020 | "Descarta o cardápio desta semana": uma ferramenta nova (`discard_weekly_menu`), sempre com confirmação, porque não dá para desfazer. |

@@ -761,3 +761,119 @@ Cenário: Completar com o app
 | C06 Movimento reduzido | and, ios, web | — | and, ios, web | — |
 | C07 Leitor de tela | and, ios, web | — | — | — |
 | C08 Completar com o app | and, ios, web | — | — | and, ios, web |
+
+### RF-ALI-CARDAPIO-019 — Limpar o planejamento de um dia
+
+**Como** membro adulto, **quero** tirar todas as refeições de um dia do cardápio de uma vez, **para** replanejar aquele dia sem remover refeição por refeição nem mexer no resto da semana.
+
+- Origem: pedido do responsável em 2026-12-27: "No cardápio coloque uma ação para limpar o planejamento do dia". Regras: `RN-ALI-CARDAPIO-024`; `RN-ALI-CARDAPIO-002`, `-011`, `-013`; `RN-ALI-COMPRAS-007`. Fluxo: `FL-ALI-CARDAPIO-06`. Tela: `Cardapio` (estados `maisAcoes`, `limparDia`, `diaLimpo`).
+
+```gherkin
+Cenário: Limpar o dia
+  Dado o cardápio de 7 a 13 de dezembro aprovado, com o sábado, 12, aberto e 4 refeições nele
+  Quando "Guilherme" abre "Mais ações", toca em "Limpar sábado, 12" e confirma em "Limpar o dia"
+  Então o sábado fica sem refeições e os outros dias não mudam
+  E o cardápio continua Aprovado, com a alteração registrada
+
+Cenário: Cancelar
+  Dado a confirmação "Limpar sábado, 12?" aberta
+  Quando "Guilherme" toca em "Cancelar"
+  Então o sábado continua com as 4 refeições
+
+Cenário: Escolher de novo depois de limpar
+  Dado o sábado sem refeições
+  Então cada refeição do dia aparece como "Sem refeição", com "Escolher"
+  Quando "Guilherme" toca em "Escolher" no jantar e escolhe "Omelete de legumes"
+  Então o jantar de sábado fica com "Omelete de legumes", com as quantidades calculadas para cada membro
+  E as outras refeições do dia continuam com "Escolher"
+
+Cenário: O diário não muda
+  Dado que "Marina" já registrou o almoço de sábado pelo "Comi o planejado"
+  Quando "Guilherme" limpa o sábado
+  Então o almoço continua no diário de "Marina"
+  E as refeições de sábado ainda sem registro deixam de mostrar "Comi o planejado"
+
+Cenário: A lista de compras acompanha
+  Dado o cardápio aprovado, "Peito de frango" com 875 g a comprar e 350 g pedidos só pelo sábado
+  Quando "Guilherme" limpa o sábado
+  Então "Peito de frango" passa a 525 g
+  E o que já foi comprado continua em comprados
+
+Cenário: Dia já vazio
+  Dado um dia sem refeições
+  Então "Mais ações" não mostra a ação de limpar o dia
+
+Cenário: Sem permissão ou semana passada
+  Dado que o usuário é dependente com conta vinculada, ou que a semana já terminou
+  Então a ação de limpar o dia não é oferecida
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Limpar o dia | ali | — | and, ios, web | and, ios, web |
+| C02 Cancelar | — | — | — | and, ios, web |
+| C03 Escolher de novo depois de limpar | ali | — | and, ios, web | and, ios, web |
+| C04 O diário não muda | ali | — | — | and, ios, web |
+| C05 A lista de compras acompanha | ali | — | — | — |
+| C06 Dia já vazio | and, ios, web | — | — | — |
+| C07 Sem permissão ou semana passada | ali, and, ios, web | — | — | — |
+
+### RF-ALI-CARDAPIO-020 — Descartar o cardápio da semana
+
+**Como** membro adulto, **quero** descartar o cardápio inteiro da semana, **para** recomeçar do zero ou deixar a semana sem cardápio.
+
+- Origem: pedido do responsável em 2026-12-27: "e outro para descartar o cardápio como um todo". Regras: `RN-ALI-CARDAPIO-025`; `RN-ALI-CARDAPIO-001`, `-011`, `-013`, `-022`; `RN-ALI-COMPRAS-007`. Fluxo: `FL-ALI-CARDAPIO-06`. Tela: `Cardapio` (estados `maisAcoes`, `descartar`, `descartado`).
+
+```gherkin
+Cenário: Descartar
+  Dado o cardápio de 7 a 13 de dezembro, em Rascunho ou Aprovado
+  Quando "Guilherme" abre "Mais ações", toca em "Descartar o cardápio" e confirma em "Descartar"
+  Então a semana volta a "Ainda não há cardápio para esta semana", para toda a família
+  E oferece "Montar passo a passo", "Gerar cardápio" e "Repetir uma semana"
+  E os cardápios das outras semanas não mudam
+
+Cenário: Cancelar
+  Dado a confirmação "Descartar o cardápio de 7 a 13 dez?" aberta
+  Quando "Guilherme" toca em "Cancelar"
+  Então o cardápio continua como estava
+
+Cenário: O diário não muda
+  Dado que "Marina" já registrou refeições pelo "Comi o planejado" nessa semana
+  Quando "Guilherme" descarta o cardápio
+  Então os registros continuam no diário de "Marina", com os mesmos valores
+  E o diário deixa de mostrar "Comi o planejado" nessa semana
+
+Cenário: A lista de compras acompanha
+  Dado o cardápio aprovado, com itens dele a comprar, itens comprados e "Papel-toalha" escrito à mão
+  Quando "Guilherme" descarta o cardápio
+  Então os itens que só esse cardápio pedia saem de "a comprar"
+  E os comprados e "Papel-toalha" continuam
+
+Cenário: Criar outro depois de descartar
+  Dado uma semana com o cardápio descartado
+  Quando "Guilherme" gera ou monta um cardápio para ela
+  Então o cardápio nasce em Rascunho, sem pedir para substituir
+  E o guia de primeiro uso não volta a aparecer
+
+Cenário: Falha ao descartar
+  Quando a conexão cai antes de o serviço responder
+  Então o app mostra a mensagem de erro e o cardápio continua na tela
+
+Cenário: Sem permissão ou semana passada
+  Dado que o usuário é dependente com conta vinculada, ou que a semana já terminou
+  Então "Descartar o cardápio" não é oferecido
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Descartar | ali | — | and, ios, web | and, ios, web |
+| C02 Cancelar | — | — | — | and, ios, web |
+| C03 O diário não muda | ali | — | — | and, ios, web |
+| C04 A lista de compras acompanha | ali | — | — | and, ios, web |
+| C05 Criar outro depois de descartar | ali | — | — | and, ios, web |
+| C06 Falha ao descartar | and, ios, web | — | — | — |
+| C07 Sem permissão ou semana passada | ali, and, ios, web | — | — | — |
