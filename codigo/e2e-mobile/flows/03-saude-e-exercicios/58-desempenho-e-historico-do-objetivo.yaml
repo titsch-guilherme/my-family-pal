@@ -223,7 +223,6 @@ onFlowComplete:
             CAMPO: "Nome do objetivo"
             TEXTO: "Reta final"
       - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
-      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - runFlow:
     when:
       platform: iOS
