@@ -347,6 +347,8 @@ public struct MfpSetRow: View {
             .frame(width: 44, height: 44)
             .background(state == .done ? MfpColor.successBg : .clear, in: .circle)
             .overlay { if state != .done { Circle().strokeBorder(state == .current ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) } }
+            // The inside of an open circle draws nothing: without this only the icon and the ring answer the touch (DIV-2391).
+            .contentShape(.rect)
     }
 
     private func cell(_ value: String, hint: String?, label: String, record: String?, field: MfpSetField) -> some View {
