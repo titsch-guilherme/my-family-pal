@@ -101,6 +101,18 @@ describe('sign-in of a client', () => {
     await expect(own.authenticate(`Bearer ${token()}`)).rejects.toMatchObject({ status: 503 });
   });
 
+  it('logs neither the token, the `username` nor a `code` that comes back to this address (DEC-2450)', async () => {
+    const lines: string[] = [];
+    const { app } = makeWorld({}, { authenticator: authenticator(), logStream: { write: (line) => lines.push(line) } });
+    const good = token();
+    for (const authorization of [`Bearer ${good}`, `Bearer ${token({ exp: 1 })}`, undefined]) {
+      await app.inject({ method: 'GET', url: '/mcp?code=secret-code&state=secret-state', headers: authorization ? { authorization } : {} });
+    }
+    const log = lines.join('');
+    expect(log).toContain('actor_hash');
+    for (const secret of ['google_123', 'secret-code', 'secret-state', '"guilherme"', good.split('.')[1] as string]) expect(log).not.toContain(secret);
+  });
+
   it('refuses the page of another site', async () => {
     expect((await post(`Bearer ${token()}`, { origin: 'https://evil.example' })).status).toBe(403);
   });

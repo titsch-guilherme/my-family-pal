@@ -10,6 +10,11 @@
    "componente": "api-agente",
    "nome": "unit",
    "pasta": "codigo/servicos/api-agente",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida},
+  {
+   "componente": "mcp-membros",
+   "nome": "mcp-membros",
+   "pasta": "codigo/servicos/mcp-membros",
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
