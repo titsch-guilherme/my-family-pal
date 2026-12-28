@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "mudar uma quantidade em Ajustar refeição"
+---
+# As barras têm ao lado um campo com o valor: a jornada digita nele, porque o arrasto não para num valor certo.
+# env: PESSOA (o nome no seletor, ou "Você"), CAMPO ("Porção, em porções" ou "<alimento>, em gramas", em regex) e VALOR.
+- scrollUntilVisible:
+    element: ${PESSOA}
+    direction: UP
+- tapOn: ${PESSOA}
+- waitForAnimationToEnd
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: ${CAMPO}
+      VALOR: ${VALOR}

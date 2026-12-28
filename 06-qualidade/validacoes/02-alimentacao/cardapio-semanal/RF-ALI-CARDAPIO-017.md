@@ -77,6 +77,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Porção mudada à mão | web | N/A | N/A — o que acontece com os flexíveis é calculado no serviço; a barra da porção está no RF-ALI-CARDAPIO-015 | — | — | — |
 | C06 Cardápio de antes da mudança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Cardápio de antes da mudança | web | N/A | N/A — o cardápio antigo é lido como estava, no serviço; provado em `ali` | — | — | — |
+| C02 Receita sem flexível continua mudando a porção | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
+| C03 Quando os flexíveis não bastam | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
+| C05 Porção mudada à mão | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
+| C06 Cardápio de antes da mudança | and | N/A | N/A — regra do serviço, provada em `ali`; a tela mostra o cardápio como foi guardado | — | — | — |
+| C01 Receita com flexível fica em 1 porção | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Trocar por uma receita com flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-28 | `568a69ec92` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#976, com a main do PR 983 (até 60 avisos e `empty-meal` nos contratos): suíte do módulo 02 inteira no Android, 3.911 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
