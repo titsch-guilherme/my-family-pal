@@ -64,6 +64,6 @@ export const preSignUp = createPreSignUpHandler(allowlist, testAccounts, {
   verifySignUp: signUpVerifier(signingKey(process.env.SIGN_UP_KEY_SECRET_ID)),
   directory: new CognitoUserDirectory(),
 });
-export const preTokenGeneration = createPreTokenHandler(container.views, allowlist, testAccounts, passwordSignIn, recordAccess);
+export const preTokenGeneration = createPreTokenHandler(container.views, allowlist, testAccounts, passwordSignIn, recordAccess, process.env.MCP_SCOPE);
 export const preAuthentication = createPreAuthenticationHandler(testAccounts, passwordSignIn);
 export const customMessage = createCustomMessageHandler(passwordSignIn, codeRequestVerifier(signingKey(process.env.SIGN_UP_KEY_SECRET_ID)));
