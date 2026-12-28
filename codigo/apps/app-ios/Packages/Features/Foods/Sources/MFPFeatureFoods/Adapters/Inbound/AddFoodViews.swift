@@ -134,7 +134,8 @@ struct AddFoodView: View {
                         TapRow(title: T.addFoodNewRecipe, meta: T.addFoodNewRecipeHint) { createOpen = false; navigator?.go(to: .recipes) }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s5)  // mfp-list in the sheet: 20 pt from the edges, 8 apart (as Alimentos `acoes`)
+                // mfp-list in the sheet: 20 pt from the edges, 8 apart, 16 below the title (the sheet leaves the first 8).
+                .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
             }
         }
     }
