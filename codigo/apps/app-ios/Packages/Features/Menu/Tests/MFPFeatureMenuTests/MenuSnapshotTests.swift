@@ -44,6 +44,16 @@ import UIKit
         try await Captura.gravar(id) { MenuMealView(model: m, snackbar: snackbar, onBack: {}) }
     }
 
+    private func passo(_ id: String, _ m: MenuPlanModel) async throws {
+        try await Captura.gravar(id) { MenuPlanView(model: m, onBack: {}) }
+    }
+
+    /// The choices of a day of the prototype's step by step.
+    private func dia(_ date: MenuDay, _ count: Int = 4) -> [MealChoice] {
+        let dishes = ["receita-pao-com-ovos-mexidos", "receita-tofu-xadrez", "receita-fruta-com-castanhas", "receita-omelete-de-legumes"]
+        return zip(PlanDraft.firstMeals, dishes).prefix(count).map { MealChoice(date, $0, $1) }
+    }
+
     @Test("[RF-ALI-CARDAPIO-001] cardapio-semana")
     func cardapioSemana() async throws { try await semana("cardapio-semana", await MenuWorld().week()) }
 
@@ -152,6 +162,81 @@ import UIKit
         let m = await MenuWorld(.flexible).adjust(fakeMenuToday, .dinner)
         await m.choose("Salada de grão-de-bico")
         try await refeicao("cardapio-trocar-receita", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C01 cardapio-montar-inicio")
+    func montarInicio() async throws { try await passo("cardapio-montar-inicio", await MenuWorld(.planning).plan()) }
+
+    @Test("[RF-ALI-CARDAPIO-016] C11 cardapio-montar-continuar")
+    func montarContinuar() async throws {
+        try await semana("cardapio-montar-continuar", await MenuWorld(.planning).keep(dia(nextWeek) + dia(nextWeek.adding(days: 1))).week(nextWeek))
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C03 cardapio-montar-dia")
+    func montarDia() async throws { try await passo("cardapio-montar-dia", await MenuWorld(.planning).keep(dia(nextWeek, 1)).plan(.day(nextWeek))) }
+
+    @Test("[RF-ALI-CARDAPIO-016] C05 cardapio-montar-todas")
+    func montarTodas() async throws {
+        let m = await MenuWorld(.planning).keep(dia(nextWeek, 1)).plan(.day(nextWeek))
+        m.sheet = .all
+        try await passo("cardapio-montar-todas", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C04 cardapio-montar-dia-pronto")
+    func montarDiaPronto() async throws { try await passo("cardapio-montar-dia-pronto", await MenuWorld(.planning).keep(dia(nextWeek)).plan(.day(nextWeek))) }
+
+    @Test("[RF-ALI-CARDAPIO-016] C14 cardapio-montar-copiar")
+    func montarCopiar() async throws {
+        let tue = nextWeek.adding(days: 1)
+        let m = await MenuWorld(.planning).keep(dia(nextWeek) + dia(tue, 1)).plan(.day(tue))
+        m.sheet = .copy
+        try await passo("cardapio-montar-copiar", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C15 cardapio-montar-copiar-primeiro")
+    func montarCopiarPrimeiro() async throws {
+        let m = await MenuWorld(.planning).keep(dia(nextWeek, 1)).plan(.day(nextWeek))
+        m.sheet = .copy
+        try await passo("cardapio-montar-copiar-primeiro", m)
+    }
+
+    /// Monday's dinner is Tuesday's lunch.
+    @Test("[RF-ALI-CARDAPIO-016] C14 cardapio-montar-copiado")
+    func montarCopiado() async throws {
+        let tue = nextWeek.adding(days: 1), monday = dia(nextWeek)
+        let dinner = try #require(monday.last)
+        try await passo("cardapio-montar-copiado", await MenuWorld(.planning).keep(monday + dia(tue, 1) + [MealChoice(tue, .lunch, dinner.recipeId)]).plan(.day(tue)))
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C06 cardapio-montar-repetir")
+    func montarRepetir() async throws {
+        let m = await MenuWorld(.planning).keep(dia(nextWeek)).plan(.day(nextWeek))
+        m.openRepeat(.breakfast)
+        for i in 1...3 { m.toggleRepeatDay(nextWeek.adding(days: i)) }
+        try await passo("cardapio-montar-repetir", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-018] C08 cardapio-montar-completando")
+    func montarCompletando() async throws {
+        let m = await MenuWorld(.planning).keep(dia(nextWeek)).plan(.day(nextWeek))
+        m.waiting = .running
+        try await passo("cardapio-montar-completando", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C07 cardapio-montar-resumo")
+    func montarResumo() async throws {
+        let m = await MenuWorld(.planning).keep(dia(nextWeek)).plan(.day(nextWeek))
+        await m.complete()
+        m.finishCompleting()
+        await m.loadPreviews()
+        try await passo("cardapio-montar-resumo", m)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C09 cardapio-montar-substituir")
+    func montarSubstituir() async throws {
+        let m = await MenuWorld(.planning).withDraft().keep(dia(nextWeek)).plan(.summary)
+        m.replacing = true
+        try await passo("cardapio-montar-substituir", m)
     }
 
     @Test("[RF-ALI-CARDAPIO-019] C01 cardapio-mais-acoes")

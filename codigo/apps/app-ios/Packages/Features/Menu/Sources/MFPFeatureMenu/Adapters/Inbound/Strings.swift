@@ -82,7 +82,6 @@ enum T {
     static var menuDay: String { pick("Dia", "Day") }
     static func menuAdjustNamed(_ name: String) -> String { pick("Ajustar \(name)", "Adjust \(name)") }
     static var menuEmptyTitle: String { pick("Ainda não há cardápio para esta semana", "There's no menu for this week yet") }
-    static var menuEmptyBody: String { pick("Gere um cardápio com as receitas da família, as metas de cada um e as restrições, ou repita uma semana anterior.", "Generate a menu from the family's recipes, everyone's targets and restrictions, or repeat a previous week.") }
     static var menuGenerate: String { pick("Gerar cardápio", "Generate menu") }
     static var menuRepeatWeek: String { pick("Repetir uma semana", "Repeat a week") }
     static func menuGenerateBody(_ restrictions: String) -> String { pick("Usa as receitas da família, as metas e as restrições de cada um (\(restrictions)).", "Uses the family's recipes, and everyone's targets and restrictions (\(restrictions)).") }
@@ -287,4 +286,60 @@ enum T {
     static var menuWaitingSlow: String { pick("Está demorando mais que o normal. Ainda estamos montando.", "It is taking longer than usual. We are still putting it together.") }
     static var menuWaitingSeeNow: String { pick("Ver agora", "See it now") }
     static var menuWaitingReady: String { pick("Cardápio pronto", "Menu ready") }
+    static var menuPlanStart: String { pick("Montar passo a passo", "Plan step by step") }
+    static var menuPlanEmptyBody: String { pick("Escolha as refeições dia a dia e o app calcula as quantidades de cada um. Com pressa, ele gera a semana inteira sozinho.", "Choose the meals day by day and the app works out each person's amounts. In a hurry, it generates the whole week by itself.") }
+    static func menuPlanStopped(_ ready: String, _ total: String) -> String { pick("Você começou a montar esta semana. \(ready) de \(total) dias prontos.", "You started planning this week. \(ready) of \(total) days ready.") }
+    static var menuPlanContinue: String { pick("Continuar", "Continue") }
+    static var menuPlanTitle: String { pick("Montar cardápio", "Plan the menu") }
+    static var menuPlanBegin: String { pick("Começar", "Start") }
+    static var menuPlanIntro: String { pick("Você escolhe as refeições de cada dia. O app sugere, calcula a quantidade de cada pessoa e mostra se o dia fecha a meta.", "You choose the meals of each day. The app suggests, works out each person's amount and shows whether the day meets the target.") }
+    static var menuPlanMealsToPlan: String { pick("Refeições para planejar", "Meals to plan") }
+    static var menuPlanConsidered: String { pick("O que o app já considera", "What the app already takes into account") }
+    static func menuPlanTargetsOf(_ names: String) -> String { pick("Metas de \(names).", "Targets of \(names).") }
+    static var menuPlanDaysOfWeek: String { pick("Dias da semana", "Days of the week") }
+    static func menuPlanDayCount(_ day: String, _ total: String) -> String { pick("Dia \(day) de \(total)", "Day \(day) of \(total)") }
+    static func menuPlanCurrentDay(_ day: String) -> String { pick("\(day) (atual)", "\(day) (current)") }
+    static func menuPlanReadyDay(_ day: String) -> String { pick("\(day), pronto", "\(day), ready") }
+    static var menuPlanWeekSummary: String { pick("Resumo da semana", "Week summary") }
+    static var menuPlanComplete: String { pick("Completar com o app", "Complete with the app") }
+    static var menuPlanDayCoverage: String { pick("Cobertura do dia", "Coverage of the day") }
+    static var menuPlanPartial: String { pick("As quantidades se ajustam conforme você escolhe o resto do dia.", "The amounts adjust as you choose the rest of the day.") }
+    static var menuPlanSuggestions: String { pick("Sugestões para a meta e as restrições de todos.", "Suggestions for everyone's targets and restrictions.") }
+    static var menuPlanNoSuggestions: String { pick("Nenhuma receita desta refeição serve para todos.", "No recipe for this meal suits everyone.") }
+    static var menuPlanBest: String { pick("Melhor para o dia", "Best for the day") }
+    static func menuPlanMacrosLine(_ kcal: String, _ protein: String, _ carbs: String, _ fat: String) -> String { pick("\(kcal) kcal · P \(protein) g · C \(carbs) g · G \(fat) g", "\(kcal) kcal · P \(protein) g · C \(carbs) g · F \(fat) g") }
+    static var menuPlanSeeAll: String { pick("Ver todas", "See all") }
+    static var menuPlanSkip: String { pick("Não planejar", "Don't plan") }
+    static var menuPlanSkipped: String { pick("Sem planejar", "Not planned") }
+    static var menuPlanToChoose: String { pick("A escolher", "To choose") }
+    static func menuPlanSwapNamed(_ meal: String) -> String { pick("Trocar \(meal)", "Swap \(meal)") }
+    static func menuPlanRepeatNamed(_ meal: String) -> String { pick("Repetir \(meal) em outros dias", "Repeat \(meal) on other days") }
+    static func menuPlanCopyFrom(_ day: String) -> String { pick("Copiar de \(day)", "Copy from \(day)") }
+    static var menuPlanToSummary: String { pick("Ver o resumo", "See the summary") }
+    static func menuPlanAllTitle(_ meal: String) -> String { pick("\(meal): todas as receitas", "\(meal): all recipes") }
+    static func menuPlanDietOf(_ names: String) -> String { pick("Não combina com a dieta de \(names).", "Not suitable for the diet of \(names).") }
+    static func menuPlanContainsFor(_ allergen: String, _ names: String) -> String { pick("Contém \(allergen): \(names).", "Contains \(allergen): \(names).") }
+    static func menuPlanOtherMeal(_ meals: String) -> String { pick("Receita de \(meals).", "Recipe for \(meals).") }
+    static var menuPlanFromLastWeek: String { pick("Do cardápio da semana anterior", "From last week's menu") }
+    static var menuPlanFromThisWeek: String { pick("Do cardápio desta semana", "From this week's menu") }
+    static func menuPlanCopyFor(_ meal: String, _ day: String) -> String { pick("Para o \(meal) de \(day). As quantidades são calculadas para este dia.", "For \(meal) on \(day). The amounts are worked out for this day.") }
+    static var menuPlanCopyDay: String { pick("Copiar o dia inteiro", "Copy the whole day") }
+    static var menuPlanCopyDayHint: String { pick("O dia inteiro só preenche as refeições que você ainda não escolheu.", "The whole day only fills in the meals you have not chosen yet.") }
+    static func menuPlanRepeatTitle(_ meal: String, _ day: String) -> String { pick("Repetir \(meal) de \(day) em", "Repeat \(meal) of \(day) on") }
+    static func menuPlanRepeatBody(_ name: String) -> String { pick("\(name). As quantidades são calculadas para cada dia.", "\(name). The amounts are worked out for each day.") }
+    static var menuPlanChangeTitle: String { pick("Trocar o que já foi escolhido?", "Change what was already chosen?") }
+    static func menuPlanChangeBody(_ meal: String, _ days: String) -> String { pick("Já há outra escolha para \(meal) em \(days).", "There is already another choice for \(meal) on \(days).") }
+    static var menuPlanKeepChosen: String { pick("Manter", "Keep") }
+    static var menuPlanWeekTitle: String { pick("Sua semana", "Your week") }
+    static func menuPlanWeekHint(_ range: String) -> String { pick("\(range). Toque num dia para mudar.", "\(range). Tap a day to change it.") }
+    static var menuPlanMissingOne: String { pick("1 refeição sem escolha.", "1 meal not chosen.") }
+    static func menuPlanMissing(_ count: String) -> String { pick("\(count) refeições sem escolha.", "\(count) meals not chosen.") }
+    static var menuPlanNoChoice: String { pick("Sem escolha", "Not chosen") }
+    static func menuPlanChangeDay(_ day: String) -> String { pick("Mudar \(day)", "Change \(day)") }
+    static var menuPlanLegend: String { pick("Porcentagem da meta de calorias. O ✓ marca o dia com calorias e macros na faixa.", "Percentage of the calorie target. The ✓ marks the day with calories and macros within range.") }
+    static var menuPlanCreate: String { pick("Criar cardápio", "Create menu") }
+    static var menuPlanReplaceTitle: String { pick("Substituir o cardápio desta semana?", "Replace this week's menu?") }
+    static func menuPlanReplaceBody(_ range: String) -> String { pick("Já existe um cardápio para \(range). Criar este substitui o atual, que não volta.", "There is already a menu for \(range). Creating this one replaces it, and it cannot be brought back.") }
+    static func menuPlanCreated(_ range: String) -> String { pick("Cardápio de \(range) criado em rascunho.", "Menu for \(range) created as a draft.") }
+    static var menuPlanOffline: String { pick("Sem conexão para calcular o dia. Suas escolhas continuam guardadas neste aparelho.", "No connection to work out the day. Your choices are still kept on this device.") }
 }

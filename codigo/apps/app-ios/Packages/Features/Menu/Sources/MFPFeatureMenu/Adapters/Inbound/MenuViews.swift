@@ -1,7 +1,7 @@
 import MFPDesignSystem
 import SwiftUI
 
-// The family's weekly menu (prototype Cardapio, states semana, vazio, gerar, gerando, rascunho, avisos,
+// The family's weekly menu (prototype Cardapio, states semana, vazio, montarContinuar, gerar, gerando, rascunho, avisos,
 // aprovar, aprovado, duplicarSemana, limparDia, descartar and semanaPassada) and today's menu (state hoje), as the Android `MenuScreens` and the web's WeekPage
 // and TodayPage.
 
@@ -18,6 +18,12 @@ public enum MenuLink: Equatable, Sendable {
 func generateNote(_ context: MenuContext, _ restrictions: [MemberRestrictions]?) -> String? {
     guard let restrictions, restrictions.contains(where: { $0.diet != nil || !$0.excludedAllergens.isEmpty }) else { return nil }
     return T.menuGenerateBody(tableRestrictionsText(context.members, restrictions))
+}
+
+/// RF-ALI-CARDAPIO-016 C11: "Você começou a montar esta semana. 2 de 7 dias prontos."
+func stoppedPlanText(_ plan: PlanDraft, today: MenuDay) -> String {
+    let days = MenuRules.planDays(plan.weekStart, today: today)
+    return T.menuPlanStopped(String(days.filter(plan.isReady).count), String(days.count))
 }
 
 /// "Limpar sábado, 12?" or "Descartar o cardápio de 14 a 20 dez?" and what goes away (RF-ALI-CARDAPIO-019, -020).
@@ -79,6 +85,8 @@ struct MenuWeekView: View {
     let snackbar: MfpSnackbarCenter
     let onAdjust: (Slot) -> Void
     let onLink: ((MenuLink) -> Void)?
+    /// "Montar passo a passo" of the week; `resume` goes to the first day still to choose.
+    var onPlan: (_ weekStart: MenuDay, _ resume: Bool) -> Void = { _, _ in }
     var onList: () -> Void = {}
 
     var body: some View {
@@ -120,6 +128,14 @@ struct MenuWeekView: View {
                 }
             }
         }
+        if let plan = s.stoppedPlan, !s.generating {
+            MfpBanner(stoppedPlanText(plan, today: s.today), tone: .info, onDismiss: nil) {
+                MfpCluster(spacing: MfpSpace.s2) {
+                    MfpButton(T.menuPlanContinue, variant: .secondary, fullWidth: false) { onPlan(plan.weekStart, true) }
+                    MfpButton(T.menuDiscard, variant: .text, fullWidth: false) { Task { await model.discardPlan() } }
+                }
+            }
+        }
         if s.past, menu != nil {
             MfpBanner(T.menuPastWeekBanner, tone: .info, glyph: MenuGlyph.clock, onDismiss: nil) {
                 if s.context.canEdit {
@@ -152,10 +168,11 @@ struct MenuWeekView: View {
             case .ready(nil) where s.canEdit && s.guide?.visible == true:
                 if let guide = s.guide { setupGuide(s, guide) }
             case .ready(nil):
-                MfpEmptyState(s.past ? T.menuEmpty : T.menuEmptyTitle, message: s.canEdit ? T.menuEmptyBody : nil, systemImage: "calendar", module: .alimentacao) {
+                MfpEmptyState(s.past ? T.menuEmpty : T.menuEmptyTitle, message: s.canEdit ? T.menuPlanEmptyBody : nil, systemImage: "calendar", module: .alimentacao) {
                     if s.canEdit {
-                        MfpButton(T.menuGenerate) { model.clearError(); model.sheet = .generate }
-                        MfpButton(T.menuRepeatWeek, variant: .outline) { Task { await model.openRepeatWeek() } }
+                        MfpButton(T.menuPlanStart) { onPlan(s.weekStart, false) }
+                        MfpButton(T.menuGenerate, variant: .outline) { model.clearError(); model.sheet = .generate }
+                        MfpButton(T.menuRepeatWeek, variant: .text) { Task { await model.openRepeatWeek() } }
                     }
                 }
             case .ready(.some(let menu)): body(s, menu)
@@ -173,7 +190,8 @@ struct MenuWeekView: View {
         MfpSetupGuide(overline: T.menuGuideOverline, title: T.menuGuideTitle, body: T.menuGuideBody, steps: guideSteps(s, guide, onLink: onLink),
                       progressText: guideProgress, doneText: T.menuGuideDoneStep,
                       dismissTitle: T.menuGuideDismiss, onDismiss: { if !model.busy { Task { await model.dismissGuide() } } }) {
-            MfpButton(T.menuGenerate) { model.clearError(); model.sheet = .generate }.disabled(model.busy)
+            MfpButton(T.menuPlanStart) { onPlan(s.weekStart, false) }
+            MfpButton(T.menuGenerate, variant: .outline) { model.clearError(); model.sheet = .generate }.disabled(model.busy)
         }
     }
 
@@ -261,7 +279,7 @@ struct MenuWeekView: View {
 
     @ViewBuilder private func sheet(_ kind: MenuWeekModel.Sheet, _ s: MenuWeekModel.State, _ menu: WeeklyMenu?) -> some View {
         switch kind {
-        case .generate: GenerateSheet(model: model, state: s, menu: menu, onNotice: show)
+        case .generate: GenerateSheet(model: model, state: s, menu: menu, onNotice: show) { model.sheet = nil; onPlan(s.weekStart, false) }
         case .repeatWeek:
             MfpContainedSheet(T.menuRepeatWhichWeek, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
                 // mfp-list, 8 apart: the four weeks before the one on screen, the current week included, so next week
@@ -348,12 +366,13 @@ struct GenerateSheet: View {
     let state: MenuWeekModel.State
     let menu: WeeklyMenu?
     let onNotice: (MenuNotice?) -> Void
+    let onPlan: () -> Void
     @State private var lateSnack: Bool
     // Approved prototype r11 (DEC-337): "Substituir" starts checked; the warning plus Gerar is the simple confirmation.
     @State private var replaceIt = true
 
-    init(model: MenuWeekModel, state: MenuWeekModel.State, menu: WeeklyMenu?, onNotice: @escaping (MenuNotice?) -> Void) {
-        self.model = model; self.state = state; self.menu = menu; self.onNotice = onNotice
+    init(model: MenuWeekModel, state: MenuWeekModel.State, menu: WeeklyMenu?, onNotice: @escaping (MenuNotice?) -> Void, onPlan: @escaping () -> Void) {
+        self.model = model; self.state = state; self.menu = menu; self.onNotice = onNotice; self.onPlan = onPlan
         _lateSnack = State(initialValue: menu?.includeLateSnack ?? false)
     }
 
@@ -376,6 +395,7 @@ struct GenerateSheet: View {
                     Task { onNotice(await model.generate(replaceExisting: replace, includeLateSnack: late)) }
                 }
                 .disabled(menu != nil && !replaceIt)
+                MfpButton(T.menuPlanStart, variant: .text, action: onPlan)
             }
             .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)
             .padding(.bottom, MfpSpace.s4)

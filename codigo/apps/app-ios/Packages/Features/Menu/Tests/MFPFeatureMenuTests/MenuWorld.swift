@@ -1,4 +1,5 @@
 import Foundation
+import MFPStorage
 @testable import MFPFeatureMenu
 @testable import MFPFeatureMenuFakes
 
@@ -13,11 +14,12 @@ final class MenuWorld {
     let gateway: FakeMenuGateway
     let useCases: MenuUseCases
     let changes = MenuChanges()
+    let plans = MenuPlanStore(cache: InMemoryCacheStore())
 
     init(_ persona: FakeMenuPersona = .adult) {
         T.portuguese = true
         gateway = FakeMenuGateway(FakeMenuState(persona))
-        useCases = MenuUseCases(gateway: gateway, clock: FixedMenuClock(fakeMenuToday))
+        useCases = MenuUseCases(gateway: gateway, plans: plans, clock: FixedMenuClock(fakeMenuToday))
     }
 
     /// The next week generated as a draft (the web's `stateWithDraft`).
@@ -42,6 +44,24 @@ final class MenuWorld {
     func adjust(_ date: MenuDay, _ slot: Meal) async -> MenuMealModel {
         let m = MenuMealModel(date: date, meal: slot, useCases: useCases, changes: changes)
         await m.load()
+        return m
+    }
+
+    /// A plan of `nextWeek` left on this device by Guilherme.
+    func keep(_ choices: [MealChoice], meals: [Meal] = PlanDraft.firstMeals, accepted: [String] = [], savedOn: MenuDay = fakeMenuToday, week: MenuDay = nextWeek) async -> MenuWorld {
+        await plans.write(familyId: "familia-exemplo", memberId: "guilherme", PlanDraft(weekStart: week, meals: meals, choices: choices, accepted: accepted, savedOn: savedOn))
+        return self
+    }
+
+    /// What is on this device of the plan.
+    func kept(_ week: MenuDay = nextWeek) async -> PlanDraft? { await plans.read(familyId: "familia-exemplo", memberId: "guilherme", weekStart: week) }
+
+    /// The step by step of `nextWeek`, on a day as whoever taps it in the bar of the days.
+    func plan(_ step: MenuPlanModel.Step? = nil, resume: Bool = false) async -> MenuPlanModel {
+        let m = MenuPlanModel(weekStart: nextWeek, resume: resume, useCases: useCases, changes: changes)
+        await m.load()
+        if let step { m.go(step) }
+        await m.loadPreviews()
         return m
     }
 

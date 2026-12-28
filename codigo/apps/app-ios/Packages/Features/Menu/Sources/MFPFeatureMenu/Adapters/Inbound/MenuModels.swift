@@ -17,7 +17,7 @@ public enum MenuNotice: Equatable, Sendable {
     case generated(MenuDay), approved(MenuDay), weekRepeated(MenuDay)
     case mealSaved, mealCleared
     case mealRepeated(Int)
-    case dayCleared(MenuDay), discarded(MenuDay)
+    case dayCleared(MenuDay), discarded(MenuDay), planCreated(MenuDay)
 }
 
 /// A refused command: the problem+json `code`, or `network`.
@@ -34,6 +34,9 @@ public struct ActionError: Equatable, Sendable {
 public enum MenuScreen: Hashable, Sendable {
     /// Adjust a meal (prototype Cardapio, `refeicao`).
     case meal(MenuDay, Meal)
+    /// "Montar passo a passo" of a week (prototype Cardapio, `montarInicio` to `montarResumo`); `resume`: straight to the
+    /// first day still to choose.
+    case plan(MenuDay, resume: Bool)
     /// Today's and tomorrow's meals (prototype Cardapio, `hoje`).
     case today
     /// The family's shopping list (prototype ListaDeCompras).
@@ -122,9 +125,13 @@ public final class MenuWeekModel: MenuCommandModel {
         public var day: MenuDay
         public var menu: Load<WeeklyMenu?>
         public var generation: Generation?
+        /// What whoever is using the app left in the middle, on this device (RN-ALI-CARDAPIO-022).
+        public var plan: PlanDraft?
         /// The first-use guide, read when the week has no menu and the member can edit (RF-ALI-CARDAPIO-013).
         public var guide: MenuGuide?
         public var generating: Bool { generation.map { $0.weekStart == weekStart && $0.phase != .failed } ?? false }
+        /// The stopped plan to continue; one without any choice is not worth a banner.
+        public var stoppedPlan: PlanDraft? { canEdit ? plan.flatMap { $0.choices.isEmpty ? nil : $0 } : nil }
         public var past: Bool { MenuRules.isPastWeek(weekStart, today: today) }
         public var canEdit: Bool { context.canEdit && !past }
         /// "Repetir esta semana" on a past week copies it into the week of today.
@@ -191,10 +198,11 @@ public final class MenuWeekModel: MenuCommandModel {
         do { result = .ready(try await useCases.week(s.context, weekStart)) } catch { result = .failed(asMenuError(error)) }
         // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
         var guide: MenuGuide?
+        let plan = s.context.canEdit ? await useCases.plan(s.context, weekStart) : nil
         if case .ready(nil) = result, s.context.canEdit { guide = try? await useCases.guide(s.context) }
         guard let now = current, now.weekStart == weekStart else { return }
-        if case .failed = result, case .ready = now.menu { return } // a failed second read keeps the week on screen
-        update { $0.menu = result; $0.guide = guide }
+        if case .failed = result, case .ready = now.menu { return update { $0.plan = plan } } // a failed second read keeps the week on screen
+        update { $0.menu = result; $0.guide = guide; $0.plan = plan }
     }
 
     func reloadWeek() async {
@@ -224,7 +232,7 @@ public final class MenuWeekModel: MenuCommandModel {
         let d = day.flatMap { MenuRules.mondayOf($0) == monday ? $0 : nil } ?? (MenuRules.mondayOf(s.today) == monday ? s.today : monday)
         update {
             $0.weekStart = monday; $0.day = d
-            if monday != s.weekStart { $0.menu = .loading }
+            if monday != s.weekStart { $0.menu = .loading; $0.plan = nil }
             if monday != s.weekStart, $0.generation?.phase != .running { $0.generation = nil }
         }
         if monday != s.weekStart { await fetch(monday) }
@@ -308,6 +316,12 @@ public final class MenuWeekModel: MenuCommandModel {
         await reloadWeek()
         rereadSoon()
         return notice
+    }
+
+    public func discardPlan() async {
+        guard let s = current else { return }
+        update { $0.plan = nil }
+        await useCases.forgetPlan(s.context, s.weekStart)
     }
 
     /// "Dispensar" (RF-ALI-CARDAPIO-013 C06): the guide leaves for this member; the empty week stays.

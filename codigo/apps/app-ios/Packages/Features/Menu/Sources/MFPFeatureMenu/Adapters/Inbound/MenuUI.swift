@@ -485,6 +485,7 @@ func noticeText(_ notice: MenuNotice) -> String {
     case .mealCleared: T.menuMealCleared
     case .dayCleared(let d): T.menuDayCleared(MFmt.dayLong(d))
     case .discarded(let w): T.menuDiscarded(MFmt.weekRangeShort(w))
+    case .planCreated(let w): T.menuPlanCreated(MFmt.weekRangeShort(w))
     case .mealRepeated(let n): n == 1 ? T.menuMealRepeated(String(n)) : T.menuMealRepeatedPlural(String(n))
     }
 }

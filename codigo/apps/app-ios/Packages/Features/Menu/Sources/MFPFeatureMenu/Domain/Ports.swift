@@ -44,6 +44,13 @@ public protocol MenuGateway: Sendable {
     func dismissWarnings(familyId: String, menuId: String, codes: [String]) async throws
 }
 
+/// The menus being made step by step, on this device and for whoever started them (RN-ALI-CARDAPIO-022).
+public protocol MenuPlans: Sendable {
+    func read(familyId: String, memberId: String, weekStart: MenuDay) async -> PlanDraft?
+    func write(familyId: String, memberId: String, _ plan: PlanDraft) async
+    func remove(familyId: String, memberId: String, weekStart: MenuDay) async
+}
+
 /// "Today" of the menu screens: fixed on 12/12/2026 in the Mock variant (the web's `FAKE_TODAY`), the device's date otherwise.
 public protocol MenuClock: Sendable { func today() -> MenuDay }
 

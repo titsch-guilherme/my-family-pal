@@ -78,6 +78,16 @@ import ViewInspector
         #expect(try phrase.accessibilityHidden())
     }
 
+    @Test("[RF-ALI-CARDAPIO-018] C08 Completar com o app - a mesma cena até o resumo abrir")
+    func c08() async throws {
+        let m = await MenuWorld(.planning).keep([]).plan(.day(nextWeek))
+        await m.complete()
+        #expect(m.waiting == .ready)
+        _ = try MenuPlanView(model: m) {}.inspect().find(GeneratingPanel.self)
+        m.finishCompleting()
+        #expect(m.content?.step == .summary)
+    }
+
     @Test("[RF-ALI-CARDAPIO-018] as frases não citam nome, meta, dieta nem alergia (RN-ALI-CARDAPIO-023)")
     func phrases() {
         let all = (WaitingPhrase.all + [.slow]).map { $0.text.lowercased() }.joined(separator: " ")

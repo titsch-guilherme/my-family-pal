@@ -1,12 +1,13 @@
 import Foundation
 
-/// Use cases of the menu screens (RF-ALI-CARDAPIO-001 to -020, RF-ALI-RESTRICAO-004) over the `MenuGateway` port.
+/// Use cases of the menu screens (RF-ALI-CARDAPIO-001 to -020, RF-ALI-RESTRICAO-004) over the `MenuGateway` and `MenuPlans` ports.
 public struct MenuUseCases: Sendable {
     let gateway: any MenuGateway
+    let plans: any MenuPlans
     let clock: any MenuClock
 
-    public init(gateway: any MenuGateway, clock: any MenuClock = SystemMenuClock()) {
-        self.gateway = gateway; self.clock = clock
+    public init(gateway: any MenuGateway, plans: any MenuPlans, clock: any MenuClock = SystemMenuClock()) {
+        self.gateway = gateway; self.plans = plans; self.clock = clock
     }
 
     public func today() -> MenuDay { clock.today() }
@@ -67,6 +68,19 @@ public struct MenuUseCases: Sendable {
     public func update(_ ctx: MenuContext, menuId: String, _ change: MealChange) async throws {
         try await gateway.updateMeal(familyId: ctx.familyId, menuId: menuId, change: change)
     }
+
+    // MARK: The step by step, kept on this device (RN-ALI-CARDAPIO-022)
+
+    /// The plan in the middle; one too old, or of a week that is over, is forgotten.
+    public func plan(_ ctx: MenuContext, _ weekStart: MenuDay) async -> PlanDraft? {
+        guard let plan = await plans.read(familyId: ctx.familyId, memberId: ctx.memberId, weekStart: weekStart) else { return nil }
+        if plan.isAlive(today()) { return plan }
+        await forgetPlan(ctx, weekStart)
+        return nil
+    }
+
+    public func keep(_ ctx: MenuContext, _ plan: PlanDraft) async { await plans.write(familyId: ctx.familyId, memberId: ctx.memberId, plan) }
+    public func forgetPlan(_ ctx: MenuContext, _ weekStart: MenuDay) async { await plans.remove(familyId: ctx.familyId, memberId: ctx.memberId, weekStart: weekStart) }
 
     public func repeatMeal(_ ctx: MenuContext, menuId: String, meal: MenuMeal, into: Meal, dates: [MenuDay]) async throws {
         try await gateway.duplicateMeal(familyId: ctx.familyId, menuId: menuId, from: Slot(meal.date, meal.meal), to: dates.map { Slot($0, into) })
