@@ -43,6 +43,8 @@ name: "preencher as calorias rápidas"
             CAMPO: "Proteína, g"
             VALOR: ${PROTEINA}
             NOVO: "sim"
+      # O teclado pode voltar sozinho depois do gesto que o fecha, e o toque em "Gordura, g" cairia em "Registrar".
+      - runFlow: conferir-teclado-fechado.yaml
       - runFlow:
           file: preencher-numero.yaml
           env:
