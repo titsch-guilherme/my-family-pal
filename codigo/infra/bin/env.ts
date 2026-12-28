@@ -116,7 +116,7 @@ if (config.backoffice) {
     new McpBackofficeStack(app, id, config, backoffice, { env, management: management.management, version }),
   );
   const web = stack('backoffice-web', 'edge', 'web-admin-app', 'public', (id) =>
-    new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version }),
+    new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version, ...(config.apexZone ? { apexZone: config.apexZone } : {}) }),
   );
   managementAccess = management.management;
   // Order only, no export: it reads both ids from SSM at deploy.

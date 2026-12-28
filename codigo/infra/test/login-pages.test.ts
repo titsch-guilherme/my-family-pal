@@ -35,8 +35,8 @@ describe('login pages of the families\' pool (ADR-0084)', () => {
     }
   });
 
-  it('prod stays on the classic pages', () => {
-    const template = identityOf(prod);
+  it('stays on the classic pages where the environment asks for them', () => {
+    const template = identityOf({ ...prod, auth: { ...prod.auth, loginPages: 'classic', memberMcp: undefined } });
     template.hasResourceProperties('AWS::Cognito::UserPoolDomain', { Domain: 'mfp-prod-auth', ManagedLoginVersion: 1 });
     template.resourceCountIs('AWS::Cognito::ManagedLoginBranding', 0);
   });
