@@ -26,6 +26,12 @@
       "type": "integer",
       "minimum": 1,
       "description": "Versão do texto que a pessoa leu e aceitou."
+    },
+    "timeZone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Fuso do aparelho em que a pessoa aceitou (nome IANA). O cliente de IA não diz o dela, e sem este campo \"hoje\" é a data em America/Sao_Paulo (DEC-2452)."
     }
   },
   "required": [

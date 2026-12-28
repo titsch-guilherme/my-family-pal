@@ -109,7 +109,7 @@ export class Draft {
     if (!userId) return;
     const user = this.user(userId);
     if (!user) return;
-    const { familyId: _family, memberId: _member, mcpAccess: _access, mcpAccessHistory: _history, ...rest } = user;
+    const { familyId: _family, memberId: _member, mcpAccess: _access, mcpNotice: _notice, mcpAccessHistory: _history, ...rest } = user;
     this.putUser(removedFrom === undefined ? rest : { ...rest, removedFromFamilyName: removedFrom });
   }
 

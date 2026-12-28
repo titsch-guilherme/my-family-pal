@@ -15,6 +15,9 @@ import RenewInvite from '@mfp/contracts/family/commands/RenewInvite.v1.json' wit
 import RevokeInvite from '@mfp/contracts/family/commands/RevokeInvite.v1.json' with { type: 'json' };
 import UnlinkAccountFromMember from '@mfp/contracts/family/commands/UnlinkAccountFromMember.v1.json' with { type: 'json' };
 import UpdateMemberProfile from '@mfp/contracts/family/commands/UpdateMemberProfile.v1.json' with { type: 'json' };
+import AcceptMcpNotice from '@mfp/contracts/family/commands/AcceptMcpNotice.v1.json' with { type: 'json' };
+import DisconnectMcpClient from '@mfp/contracts/family/commands/DisconnectMcpClient.v1.json' with { type: 'json' };
+import WithdrawMcpNotice from '@mfp/contracts/family/commands/WithdrawMcpNotice.v1.json' with { type: 'json' };
 import UpdateMyPreferences from '@mfp/contracts/family/commands/UpdateMyPreferences.v1.json' with { type: 'json' };
 import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type { CommandEnvelope, CommandHandlers } from '../../../application/commands.ts';
@@ -53,6 +56,9 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     handlers.deleteUserAccount(env, profileFrom(request, localIdentity)),
   );
   command<PreferencesUpdate>('UpdateMyPreferences', UpdateMyPreferences, handlers.updateMyPreferences);
+  command<{ noticeVersion: number; timeZone?: string }>('AcceptMcpNotice', AcceptMcpNotice, handlers.acceptMcpNotice);
+  command<Record<string, never>>('WithdrawMcpNotice', WithdrawMcpNotice, handlers.withdrawMcpNotice);
+  command<{ connectionId: string }>('DisconnectMcpClient', DisconnectMcpClient, handlers.disconnectMcpClient);
   command<{ name: string }>('CreateFamily', CreateFamily, handlers.createFamily);
   command<{ familyId: string; name: string }>('RenameFamily', RenameFamily, handlers.renameFamily);
   command<{ familyId: string; memberId: string; role: 'admin' | 'member' }>(

@@ -11,7 +11,7 @@ export class MemoryReadModel implements ReadModelRepository, AccountDirectory, A
   readonly users = new Map<string, UserView>();
   readonly previews = new Map<string, InvitePreviewView>();
   readonly accesses = new Map<string, AccessView>();
-  readonly mcpUses: McpUseView[] = [];
+  mcpUses: McpUseView[] = [];
 
   listAccounts() {
     return Promise.resolve({ families: [...this.families.values()], users: [...this.users.values()], accesses: [...this.accesses.values()], mcpUses: this.mcpUses });
@@ -56,7 +56,12 @@ export class MemoryReadModel implements ReadModelRepository, AccountDirectory, A
   deleteUser(userId: string) {
     this.users.delete(userId);
     for (const [key, access] of this.accesses) if (access.userId === userId) this.accesses.delete(key);
+    this.mcpUses = this.mcpUses.filter((use) => use.userId !== userId);
     return Promise.resolve();
+  }
+
+  listMcpUses(userId: string) {
+    return Promise.resolve(this.mcpUses.filter((use) => use.userId === userId));
   }
 
   getPreview(tokenHash: string) {
