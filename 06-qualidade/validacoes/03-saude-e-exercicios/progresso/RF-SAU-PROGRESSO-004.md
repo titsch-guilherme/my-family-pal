@@ -20,14 +20,14 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
 | RF | `RF-SAU-PROGRESSO-004` | `3f537365dfe2928b` | E2 | — |
-| Cenário | `Exclusão confirmada` | `bb38ac2a5954ea84` | E23 | and, ios |
+| Cenário | `Exclusão confirmada` | `bb38ac2a5954ea84` | E24 | and |
 | Cenário | `Registro inicial` | `4f6490b6d55cabc9` | E2 | — |
 | RN | `RN-SAU-PROGRESSO-004` | `108261bb3b5e35f0` | E2 | — |
 | RN | `RN-SAU-PROGRESSO-006` | `47223a6baba0c5f3` | E2 | — |
 | RN | `RN-SAU-PROGRESSO-007` | `9e861df8ea9a1f4e` | E2 | — |
 | Contrato | `codigo/contratos/health/commands/DeleteProgressEntry.v1.json` | `ac92922d3334e704` | E2 | — |
 | Contrato | `codigo/contratos/health/events/ProgressEntryDeleted.v1.json` | `c5af4842a4038dda` | E2 | — |
-| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E23 | and, ios |
+| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E24 | and |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
@@ -61,10 +61,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Exclusão confirmada | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso004ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C02 Registro inicial | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso004ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C02 Registro inicial | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-004.test.tsx` | Local (Vitest) | E23 | passou |
-| C01 Exclusão confirmada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso004Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C01 Exclusão confirmada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Registro inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso004Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Registro inicial | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C01 Exclusão confirmada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso004Tests.swift` | Local (swift test, macOS) | E24 | passou |
+| C01 Exclusão confirmada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
+| C02 Registro inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso004Tests.swift` | Local (swift test, macOS) | E24 | passou |
+| C02 Registro inicial | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E24 | passou |
+| C02 Registro inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E24 | passou |
 
 ## 2. Execuções
 
@@ -95,6 +96,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E21 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
 | E22 | 2026-12-27 | `89c3d9073f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 328 e query-side 184, com a r41 |
 | E23 | 2026-12-27 | `89c3d9073f` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#957: web goals 176; capturas de objetivos e medidas refeitas, de 99% a 100% do protótipo |
+| E24 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
+| E25 | 2026-12-27 | `e28cdb0f2d` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955): jornada 05 do módulo 03 |
 
 ## 3. RNF verificados junto
 
@@ -117,6 +120,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-27 | só ios: Tela `saude-e-exercicios/Progresso` falta em ios; Componente `Card` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios | C01, C02 | — | E18 |
 | V9 | 2026-12-27 | só sau: Cenário `Exclusão confirmada` 175891a8→bb38ac2a; Tela `saude-e-exercicios/Progresso` 9f43ec4e→9c383552 | C01 | — | E22 |
 | V10 | 2026-12-27 | só web: Cenário `Exclusão confirmada` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02 | — | E23 |
+| V11 | 2026-12-27 | só ios: Cenário `Exclusão confirmada` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | C01, C02 | — | E24 |
 
 ## 5. Critérios retirados
 

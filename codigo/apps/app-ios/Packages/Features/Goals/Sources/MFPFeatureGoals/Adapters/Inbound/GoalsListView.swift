@@ -6,12 +6,12 @@ import SwiftUI
 func flashText(_ e: GoalsFlashEvent) -> String {
     switch e {
     case .goalCreated(let t): T.goalsCreated(t)
-    case .goalUpdated: T.commonSave
+    case .goalUpdated: T.goalsUpdated
     case .goalCompleted(let t), .goalArchived(let t), .goalReactivated(let t), .goalDeleted(let t): t
     case .entryRecorded(let measure, let unit, let remaining):
         remaining.map { T.progressRecorded(GFmt.plain($0, unit, measure)) } ?? T.progressRecordedNoGoal
     case .entryUpdated: T.progressRecordedNoGoal
-    case .entryDeleted: T.progressRecordedNoGoal
+    case .entryDeleted: T.progressEntryDeleted
     case .failed: T.commonNetwork
     }
 }
@@ -66,7 +66,7 @@ public struct GoalsListView: View {
     }
 
     private func create() {
-        if data?.member.kind == .dependent { model.healthNotice = true } else { onCreate() }
+        if model.session.needsHealthNotice(data) { model.healthNotice = true } else { onCreate() }
     }
 
     @ViewBuilder private var content: some View {
@@ -125,12 +125,21 @@ public struct GoalsListView: View {
     }
 
     var healthNoticeDialog: some View {
-        MfpDialog(T.goalsDependentWarningTitle(data?.member.displayName ?? ""), actions: [
-            MfpDialogAction(T.commonCancel) { model.healthNotice = false },
-            MfpDialogAction(T.commonGotIt, variant: .primary) { model.healthNotice = false; onCreate() },
-        ], onDismiss: { model.healthNotice = false }) {
-            MfpDialogBody(T.goalsDependentWarningBody)
-        }
+        goalsHealthNotice(data, session: model.session, close: { model.healthNotice = false }, go: onCreate)
+    }
+}
+
+/// The notice before the first goal created or edited for a dependent (RF-SAU-OBJETIVO-007 C02): over Objetivos, and over
+/// the progress of a goal or of a measure when the form is opened from there.
+@MainActor func goalsHealthNotice(_ d: MemberHealth?, session: GoalsSession, close: @escaping () -> Void, go: @escaping () -> Void) -> some View {
+    MfpDialog(T.goalsDependentWarningTitle(d?.member.displayName ?? ""), actions: [
+        MfpDialogAction(T.commonCancel) { close() },
+        MfpDialogAction(T.commonGotIt, variant: .primary) {
+            if let d { session.healthNoticeRead(d) }
+            close(); go()
+        },
+    ], onDismiss: close) {
+        MfpDialogBody(T.goalsDependentWarningBody)
     }
 }
 

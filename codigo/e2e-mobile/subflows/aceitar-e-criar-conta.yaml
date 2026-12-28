@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "aceitar os termos e criar a conta"
+---
+# Depois de entrar com uma conta nova: aceita os termos e chega em "Criar família". No iPhone a oferta de guardar a senha
+# pode aparecer só agora e receber o toque no lugar do botão: a oferta é recusada e o toque é repetido, até três vezes.
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta|Agora Não"
+    timeout: 30000
+- repeat:
+    times: 3
+    while:
+      notVisible: "Criar família"
+    commands:
+      - runFlow:
+          when:
+            visible: "Agora Não"
+          commands:
+            - tapOn: "Agora Não"
+            - waitForAnimationToEnd
+      - tapOn:
+          text: "Aceitar e criar conta"
+          optional: true
+      - extendedWaitUntil:
+          visible: "Criar família|Agora Não"
+          timeout: 20000
+          optional: true
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
