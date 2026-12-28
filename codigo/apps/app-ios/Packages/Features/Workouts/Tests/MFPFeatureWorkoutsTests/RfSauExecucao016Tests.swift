@@ -301,6 +301,23 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
         #expect(n.sheet == nil && n.session?.exercises.allSatisfy { $0.supersetId == nil } == true)
     }
 
+    @Test("[RF-SAU-EXECUCAO-005] C07 \"Fazer em superset com o próximo\" liga o exercício em que o menu abriu (DIV-2308)")
+    func linkStaysOnItsExercise() async throws {
+        let (w, m, _) = try await screen(plank)
+        var s = try #require(m.session)
+        for i in s.exercises[plank].sets.indices.dropLast() { s.exercises[plank].sets[i].done = true }
+        m.flow.session = s
+        m.startClock()
+        m.sheet = .menu
+        pass(w, m, 36)
+        // The last set of the plank ended: the screen went on to the last exercise, which has no next one.
+        #expect(m.session?.currentIndex == plank + 1)
+        #expect(!m.inSuperset && m.canSupersetNext)
+        m.toggleSuperset()
+        let now = try #require(m.session)
+        #expect(now.exercises[plank].supersetId != nil && now.exercises[plank].supersetId == now.exercises[plank + 1].supersetId)
+    }
+
     @Test("[RF-SAU-EXERCICIO-005] o histórico aberto pelo menu é o do exercício em que ele abriu (DIV-2308)")
     func historyStaysOnItsExercise() async throws {
         let (w, m) = try await supersetRunning()
