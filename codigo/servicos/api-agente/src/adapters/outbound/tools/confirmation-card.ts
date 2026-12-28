@@ -1,4 +1,4 @@
-import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
+import type { ActionDraft, ConfirmationSummary } from '../../../domain/pending-action.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { fitted, textOf, type Params, type TextKey } from './labels.ts';
@@ -27,6 +27,7 @@ export interface Card {
   readonly accepted?: Args;
   /** What was asked for in the command, one by one, in words. */
   readonly requests?: readonly string[];
+  readonly mentions?: ActionDraft['mentions'];
 }
 
 /** Of a command whose level depends on what is there: this time, it is only made after a touch on its card. */
@@ -40,6 +41,7 @@ export interface Described {
   readonly level?: ConfirmationSummary['level'];
   readonly accepted?: Args;
   readonly requests?: readonly string[];
+  readonly mentions?: ActionDraft['mentions'];
 }
 
 /** What the card says about an action, read from the services: the model only chose the ids. */
@@ -49,7 +51,7 @@ export type Describe = (services: ServiceClient, context: ToolContext, args: Arg
 const lineOf = (title: TextKey, params: Params | undefined, note: string | undefined, locale: Locale): string =>
   fitted([textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': '));
 
-const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded, level, accepted, requests }: Card, locale: Locale): Described => ({
+const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded, level, accepted, requests, mentions }: Card, locale: Locale): Described => ({
   summary: {
     titleKey: title,
     ...(params ? { titleParams: params } : {}),
@@ -66,6 +68,7 @@ const cardOf = ({ title, params, details, confirm, irreversible, target, note, r
   ...(level ? { level } : {}),
   ...(accepted ? { accepted } : {}),
   ...(requests ? { requests } : {}),
+  ...(mentions?.length ? { mentions } : {}),
 });
 
 export const card =

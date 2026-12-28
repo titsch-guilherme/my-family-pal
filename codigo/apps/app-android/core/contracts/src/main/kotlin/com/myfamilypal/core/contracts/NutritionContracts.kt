@@ -413,12 +413,18 @@ data class BaseRecipeDetailDto(
 
 @Serializable data class MenuServingDto(val memberId: String, val servings: Double, val manual: Boolean? = null)
 /** `itemKind` `food`: [recipeId] is the food's id and [serving] what one serving is (RF-ALI-ALIMENTO-019). */
-@Serializable data class MenuMealDto(val date: String, val meal: String, val recipeId: String, val recipeName: String, val servings: List<MenuServingDto> = emptyList(), val perServing: MacrosDto, val itemKind: String? = null, val serving: FoodServingDto? = null, val flexibleIngredients: List<FlexibleIngredientDto>? = null)
+@Serializable data class MenuMealDto(val date: String, val meal: String, val recipeId: String, val recipeName: String, val servings: List<MenuServingDto> = emptyList(), val perServing: MacrosDto, val itemKind: String? = null, val serving: FoodServingDto? = null, val flexibleIngredients: List<FlexibleIngredientDto>? = null, val ingredients: List<MenuIngredientDto>? = null)
+/** The food's own measure the recipe uses ("slice"), worth [baseAmount] g or mL; its amount moves by a quarter of it (RN-ALI-CARDAPIO-020). */
+@Serializable data class IngredientMeasureDto(val measureId: String, val measureName: String, val baseAmount: Double)
+/** An ingredient of one serving of the dish and what it is worth (RN-ALI-CARDAPIO-020). */
+@Serializable data class MenuIngredientDto(val foodId: String, val name: String, val unit: String, val measure: IngredientMeasureDto? = null, val flexible: Boolean = false, val amountPerServing: Double, val values: MacrosDto)
 /** A flexible ingredient of the meal: what each member eats of it, in [unit] (RN-ALI-CARDAPIO-017, -018). */
-@Serializable data class FlexibleIngredientDto(val foodId: String, val name: String, val unit: String, val amountPerServing: Double, val members: List<FlexibleMemberDto> = emptyList(), val totalAmount: Double = 0.0)
+@Serializable data class FlexibleIngredientDto(val foodId: String, val name: String, val unit: String, val amountPerServing: Double, val members: List<FlexibleMemberDto> = emptyList(), val totalAmount: Double = 0.0, val measure: IngredientMeasureDto? = null)
 @Serializable data class FlexibleMemberDto(val memberId: String, val amount: Double, val adjusted: Boolean = false, val manual: Boolean = false)
 @Serializable data class CoveragePercentDto(val kcal: Double = 0.0, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null)
 @Serializable data class CoverageDto(val memberId: String, val date: String, val percent: CoveragePercentDto)
+/** What the menu gives a member in a day, with or without a target (RN-ALI-CARDAPIO-020). */
+@Serializable data class MenuDayTotalDto(val memberId: String, val date: String, val values: MacrosDto)
 
 @Serializable
 data class WeeklyMenuDto(
@@ -430,6 +436,7 @@ data class WeeklyMenuDto(
     val meals: List<MenuMealDto> = emptyList(),
     val coverage: List<CoverageDto> = emptyList(),
     val warnings: List<String>? = null,
+    val dayTotals: List<MenuDayTotalDto>? = null,
 )
 
 @Serializable data class WeeklyMenuResponse(val menu: WeeklyMenuDto? = null)
@@ -439,7 +446,47 @@ data class WeeklyMenuDto(
 @Serializable data class MenuSlotDto(val date: String, val meal: String)
 @Serializable data class ServingChangeDto(val memberId: String, val servings: Double)
 @Serializable data class IngredientAmountDto(val memberId: String, val foodId: String, val amount: Double)
-@Serializable data class UpdateMenuMealBody(val familyId: String, val menuId: String, val date: String, val meal: String, val recipeId: String? = null, val servings: List<ServingChangeDto>? = null, val ingredientAmounts: List<IngredientAmountDto>? = null)
+@Serializable data class UpdateMenuMealBody(val familyId: String, val menuId: String, val date: String, val meal: String, val recipeId: String? = null, val servings: List<ServingChangeDto>? = null, val ingredientAmounts: List<IngredientAmountDto>? = null, val recalculate: List<String>? = null, val locale: String? = null)
+/** `POST /queries/PreviewMenuDay` (ADR-0092): the only query by POST, for the choices of a week do not fit in the address. */
+@Serializable
+data class MenuChoiceDto(val date: String, val meal: String, val recipeId: String? = null) {
+    /** With the `null` of "Não planejar", which the client leaves out of the other bodies. */
+    fun toWire(): JsonObject = buildJsonObject {
+        put("date", date)
+        put("meal", meal)
+        put("recipeId", recipeId)
+    }
+}
+@Serializable data class MenuAdjustDto(val meal: String, val recipeId: String? = null, val recalculate: List<String>? = null)
+@Serializable data class PreviewMenuDayBody(
+    val familyId: String,
+    val date: String,
+    /** [MenuChoiceDto.toWire]. */
+    val choices: List<JsonObject>,
+    val includeLateSnack: Boolean? = null,
+    val suggestFor: String? = null,
+    val listDishes: Boolean? = null,
+    val complete: Boolean? = null,
+    val adjust: MenuAdjustDto? = null,
+    val locale: String? = null,
+)
+@Serializable data class PreviewMealDto(val meal: String, val recipeId: String, val recipeName: String, val perServing: MacrosDto, val warnings: List<String> = emptyList(), val servings: List<MenuServingDto> = emptyList(), val flexibleIngredients: List<FlexibleIngredientDto>? = null)
+@Serializable data class MenuSuggestionDto(val recipeId: String, val name: String, val perServing: MacrosDto, val flexibleNames: List<String>? = null)
+/** `itemKind` `recipe` | `food`; [warnings] are `allergen:<x>` or `diet:<y>` of who eats (RN-ALI-CARDAPIO-021). */
+@Serializable data class MenuDishDto(val recipeId: String, val itemKind: String, val name: String, val meals: List<String> = emptyList(), val perServing: MacrosDto, val warnings: List<String> = emptyList())
+@Serializable data class AdjustedMealDto(val meal: MenuMealDto, val dayTotals: List<MenuDayTotalDto> = emptyList())
+@Serializable
+data class PreviewMenuDayDto(
+    val date: String,
+    val partial: Boolean = false,
+    val meals: List<PreviewMealDto> = emptyList(),
+    val coverage: List<CoverageDto> = emptyList(),
+    val suggestions: List<MenuSuggestionDto> = emptyList(),
+    val dishes: List<MenuDishDto>? = null,
+    val completed: List<MenuChoiceDto>? = null,
+    val adjusted: AdjustedMealDto? = null,
+    val unavailable: List<MenuSlotDto> = emptyList(),
+)
 @Serializable data class ApproveWeeklyMenuBody(val familyId: String, val menuId: String)
 @Serializable data class DuplicateMealBody(val familyId: String, val menuId: String, val from: MenuSlotDto, val to: List<MenuSlotDto>)
 @Serializable data class DuplicateWeeklyMenuBody(val familyId: String, val sourceWeekStart: String, val targetWeekStart: String, val replaceExisting: Boolean)
@@ -518,6 +565,7 @@ object NutritionContracts {
     val getWeeklyMenu = q("GetWeeklyMenu")
     val getHomeNutritionSummary = q("GetHomeNutritionSummary")
     val generateWeeklyMenu = c("GenerateWeeklyMenu")
+    val previewMenuDay = q("PreviewMenuDay")
     val updateMenuMeal = c("UpdateMenuMeal")
     val approveWeeklyMenu = c("ApproveWeeklyMenu")
     val duplicateMeal = c("DuplicateMeal")
