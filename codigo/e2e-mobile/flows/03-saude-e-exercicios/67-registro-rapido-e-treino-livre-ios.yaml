@@ -48,12 +48,44 @@ onFlowComplete:
     env:
       ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
+# A caixa vem antes do nome, com o teclado fechado: depois de digitar, o teclado volta por cima dela, e o toque vira uma
+# letra no nome (esperar-teclado). Por isso esta jornada não usa plano-criar-treino-livre, que marca a caixa depois.
+- extendedWaitUntil:
+    visible: "Escolher exercícios"
+    timeout: 20000
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      notVisible:
+        text: "Treino livre(, .*)?"
+        checked: true
+    commands:
+      - tapOn: "Treino livre(, .*)?"
+      - waitForAnimationToEnd
+- assertVisible:
+    text: "Treino livre(, .*)?"
+    checked: true
 - runFlow:
-    file: ../../subflows/plano-criar-treino-livre.yaml
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Nome do treino"
+      TEXTO: "Pernas de vez em quando"
+- runFlow: ../../subflows/esperar-teclado.yaml
+- assertVisible:
+    text: "Treino livre(, .*)?"
+    checked: true
+- tapOn: "Escolher exercícios"
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
     env:
       BUSCA: "agachamento liv"
       EXERCICIO: "Agachamento livre"
-      NOME: "Pernas de vez em quando"
+- tapOn: "Adicionar 1.*"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 30000
+- waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
     env:
