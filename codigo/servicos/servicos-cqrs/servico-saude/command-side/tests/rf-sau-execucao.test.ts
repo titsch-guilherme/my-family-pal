@@ -499,7 +499,7 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     exercises[1] = { ...exercises[1]!, exerciseId: EX.oneArmRow, sets: [0, 1].map((setIndex) => ({ setIndex, reps: 10, loadKg: 18, completedAt: START.toISOString() })) };
     exercises[2] = { ...exercises[2]!, sets: [0, 1, 2].map((setIndex) => ({ setIndex, reps: 8, completedAt: START.toISOString() })) };
     await draft(h, exercises);
-    expect((await finishStored(h, 'S-1', { updateWorkout: true })).createdWorkoutId).toBeNull();
+    expect(await finishStored(h, 'S-1', { updateWorkout: true })).toMatchObject({ workoutUpdated: true, createdWorkoutId: null });
     expect(h.events()).toContain('WorkoutUpdated');
     const workout = h.doc<Workout>('WORKOUT', a) as Workout;
     expect(workout.exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
@@ -631,6 +631,31 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
       expect(exercises).toHaveLength(3);
       expect(exercises[1]).toEqual(before[1]);
     });
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão', async () => {
+    const h = await makeHarness();
+    const a = await pull1(h);
+    await start(h, a);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 20 });
+    h.clock.current = new Date(h.clock.current.getTime() + 60_000);
+    const { name, exercises } = h.doc<Workout>('WORKOUT', a) as Workout;
+    await h.ok(PEOPLE.marina, 'UpdateWorkout', { workoutId: a, name, exercises: exercises.slice(0, 1) });
+    const edited = h.doc<Workout>('WORKOUT', a) as Workout;
+    // The options were marked before the edit got there: the session is saved and the workout stays as she left it.
+    expect(await finishStored(h, 'S-1', { updateWorkout: true, useTodayLoadsAsTargets: true })).toMatchObject({ workoutUpdated: false });
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ status: 'completed' });
+    expect(h.doc<Workout>('WORKOUT', a)).toEqual(edited);
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: repetir o Finish que já atualizou não diz que nada mudou', async () => {
+    const h = await makeHarness();
+    const a = await pull1(h);
+    await start(h, a);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 20 });
+    expect(await finishStored(h, 'S-1', { useTodayLoadsAsTargets: true })).toMatchObject({ workoutUpdated: true });
+    // The first answer was lost: the app sends it again, with another key.
+    expect(await finishStored(h, 'S-1', { useTodayLoadsAsTargets: true })).toMatchObject({ workoutUpdated: true });
   });
 
   it('[RF-SAU-EXECUCAO-008] C02 Salvar como treino novo: o exercício pulado não entra', async () => {

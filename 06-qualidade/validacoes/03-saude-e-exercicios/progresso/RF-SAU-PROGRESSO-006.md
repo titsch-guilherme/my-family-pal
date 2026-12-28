@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-PROGRESSO-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-PROGRESSO-006 Registrar progresso de um dependente e do próprio dependente com conta
@@ -17,34 +17,34 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-PROGRESSO-006` | `0fd503f6a2a0d38b` | E2 |
-| Cenário | `Responsável registra` | `bfe0864e925ee34f` | E2 |
-| Cenário | `Dependente com conta registra o próprio` | `7855553fcdab4008` | E2 |
-| Cenário | `Dependente não registra de outro` | `a868b5e1566101fb` | E2 |
-| Cenário | `Quem não é da família` | `a9ef3b4a9cd2b345` | E3 |
-| RN | `RN-SAU-PROGRESSO-002` | `4ffbdd612eff59aa` | E2 |
-| Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `b950d6865f63c9cb` | E2 |
-| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` | E18 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `45548f5420e11dbb` | E16 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E16 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` | E2 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E4 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E18 |
-| Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-PROGRESSO-006` | `a3da1cc359acefc7` | E21 | ios |
+| Cenário | `Responsável registra` | `bfe0864e925ee34f` | E2 | — |
+| Cenário | `Dependente com conta registra o próprio` | `d28fcbda3013e2bc` | E21 | ios |
+| Cenário | `Dependente não registra de outro` | `a868b5e1566101fb` | E2 | — |
+| Cenário | `Quem não é da família` | `a9ef3b4a9cd2b345` | E3 | — |
+| RN | `RN-SAU-PROGRESSO-002` | `4ffbdd612eff59aa` | E2 | — |
+| Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `b950d6865f63c9cb` | E2 | — |
+| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E21 | ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E16 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E16 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
+| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` | E2 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E4 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E18 | — |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -52,26 +52,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Responsável registra | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Responsável registra | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C01 Responsável registra | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E17 | passou |
-| C02 Dependente com conta registra o próprio | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C02 Dependente com conta registra o próprio | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C02 Dependente com conta registra o próprio | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E17 | passou |
-| C03 Dependente não registra de outro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C03 Dependente não registra de outro | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C03 Dependente não registra de outro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E17 | passou |
+| C01 Responsável registra | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E19 | passou |
+| C01 Responsável registra | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E21 | passou |
+| C01 Responsável registra | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E20 | passou |
+| C02 Dependente com conta registra o próprio | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E19 | passou |
+| C02 Dependente com conta registra o próprio | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E21 | passou |
+| C02 Dependente com conta registra o próprio | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E20 | passou |
+| C03 Dependente não registra de outro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E19 | passou |
+| C03 Dependente não registra de outro | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E21 | passou |
+| C03 Dependente não registra de outro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E20 | passou |
 | C01 Responsável registra | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Dependente com conta registra o próprio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C03 Dependente não registra de outro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C04 Quem não é da família | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C04 Quem não é da família | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C01 Responsável registra | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
-| C02 Dependente com conta registra o próprio | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
-| C03 Dependente não registra de outro | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
-| C04 Quem não é da família | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
+| C04 Quem não é da família | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E19 | passou |
+| C04 Quem não é da família | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E21 | passou |
+| C01 Responsável registra | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
+| C02 Dependente com conta registra o próprio | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
+| C03 Dependente não registra de outro | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
+| C04 Quem não é da família | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006ScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
 | C04 Quem não é da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C04 Quem não é da família | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E17 | passou |
+| C04 Quem não é da família | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E20 | passou |
 | C01 Responsável registra | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Dependente com conta registra o próprio | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C03 Dependente não registra de outro | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
@@ -101,6 +101,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-26 | `e51367787` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 165, core 134, snapshots 94; 328 capturas da tela refeitas e comparadas com o protótipo |
 | E17 | 2026-12-26 | `e51367787` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#821: web-app goals 128, ui-web 135; capturas web claras da tela refeitas e comparadas com o protótipo; o web não muda no PR |
 | E18 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
+| E19 | 2026-12-27 | `89c3d9073f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 328 e query-side 184, com a r41 |
+| E20 | 2026-12-27 | `89c3d9073f` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#957: web goals 176; capturas de objetivos e medidas refeitas, de 99% a 100% do protótipo |
+| E21 | 2026-12-28 | `3eb90341c9` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#950: app-android unit-jvm 1182 |
 
 ## 3. RNF verificados junto
 
@@ -122,6 +125,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-25 | só ios: Tela `saude-e-exercicios/Progresso` 6f0f86d0→9f43ec4e; Componente `Card` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04 | — | E16 |
 | V8 | 2026-12-25 | só web: Tela `saude-e-exercicios/Progresso` falta em and, web; Componente `Chip` falta em and, web; Componente `Snackbar` falta em and, web | C01, C02, C03, C04 | — | E17 |
 | V9 | 2026-12-25 | só and: Tela `saude-e-exercicios/Progresso` falta em and; Componente `Chip` falta em and; Componente `Snackbar` falta em and | C01, C02, C03, C04 | — | E18 |
+| V10 | 2026-12-27 | só sau: RF `RF-SAU-PROGRESSO-006` 0fd503f6→a3da1cc3; Cenário `Dependente com conta registra o próprio` 7855553f→d28fcbda; Tela `saude-e-exercicios/Progresso` 9f43ec4e→9c383552 | C01, C02, C03, C04 | — | E19 |
+| V11 | 2026-12-27 | só web: RF `RF-SAU-PROGRESSO-006` falta em and, ios, web; Cenário `Dependente com conta registra o próprio` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02, C03, C04 | — | E20 |
+| V12 | 2026-12-28 | só and: RF `RF-SAU-PROGRESSO-006` falta em and, ios; Cenário `Dependente com conta registra o próprio` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | C01, C02, C03, C04 | — | E21 |
 
 ## 5. Critérios retirados
 

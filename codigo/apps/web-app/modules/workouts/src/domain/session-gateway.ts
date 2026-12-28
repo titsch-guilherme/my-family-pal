@@ -33,7 +33,7 @@ export interface SessionGateway {
   discardSession(session: Pick<ActiveSession, 'sessionId' | 'memberId'>): Promise<void>;
   /** A session already saved, with what it can still take to its workout (RF-SAU-EXECUCAO-017). */
   getSavedSession(sessionId: string, call?: Call): Promise<SavedSession>;
-  /** Takes the saved session to its workout; `changed`: the workout changed after the session, so nothing was updated. */
+  /** Takes the saved session to its workout; `changed`: the workout changed after the session started, so nothing was updated. */
   takeToWorkout(sessionId: string, take: WorkoutTake): Promise<'updated' | 'changed'>;
   /** Sessions of the exercise, newest first (the history sheet, RF-SAU-EXERCICIO-005). */
   exerciseHistory(memberId: string, exerciseId: string, call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>>;

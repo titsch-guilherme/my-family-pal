@@ -89,6 +89,22 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(state.goals.some((g) => g.memberId === MARINA)).toBe(false);
   });
 
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida', async () => {
+    // The screen reads the goals after the second one is created: both cards show the value it started with.
+    let created: Promise<unknown> | undefined;
+    await renderGoals('/goals', {
+      gateway: (real) => ({
+        listGoals: async (...args) => {
+          await (created ??= real.createGoal({ memberId: 'm-guilherme', type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: 'Chegar a 75 kg', initialValue: 80.5, targetValue: 75 }));
+          return real.listGoals(...args);
+        },
+      }),
+    });
+    expect(await screen.findByText('Chegar a 75 kg')).toBeTruthy();
+    expect(screen.getByText('faltam 2,5 kg')).toBeTruthy();
+    expect(screen.getByText('faltam 5,5 kg')).toBeTruthy();
+  });
+
   it('[RF-SAU-OBJETIVO-002] C05 Dependente com conta vinculada', async () => {
     await renderGoals('/goals', { variant: 'theoViewer' });
     expect(await screen.findByText('Nadar 50 m contínuos')).toBeTruthy();
