@@ -80,11 +80,11 @@ describe('login of the member MCP server', () => {
     });
   });
 
-  it('prod has none of it until the owner approves the managed pages (DEC-947)', () => {
+  it('prod trusts the same AI clients as dev, and only with the managed pages (DEC-947)', () => {
     const { identity } = synth(prodConfig);
-    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
-    identity.resourceCountIs('AWS::Cognito::UserPoolClient', 3);
-    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: { clients: memberMcp.clients } } })).toThrow(/managed login/);
+    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 1);
+    expect(prodConfig.auth.memberMcp).toEqual({ clients: memberMcp.clients });
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, loginPages: 'classic' } })).toThrow(/managed login/);
   });
 
   it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: a client apart, with password only, that the trigger and the server know', () => {
