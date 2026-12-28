@@ -5854,6 +5854,21 @@
           "hash": "9954912fbca3b2d7",
           "hash_anterior": "5fcb0ebc97b518d6",
           "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2379"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem os textos aprovados na r41 do 03 (DEC-2293, DEC-2296)",
+          "divergencias": [
+            "DIV-2185",
+            "DIV-2187"
+          ],
+          "hash": "8ba1636d3340d2c1",
+          "hash_anterior": "9954912fbca3b2d7",
+          "feedback": "correção mecânica (DEC-054: valem os textos aprovados na r41 do 03 (DEC-2293, DEC-2296)); DIV-2185, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -5861,7 +5876,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9954912fbca3b2d7"
+      "hash": "8ba1636d3340d2c1"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
