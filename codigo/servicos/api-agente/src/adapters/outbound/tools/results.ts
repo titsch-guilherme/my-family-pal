@@ -120,6 +120,30 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
   return { title: 'diary.editEntry', value: lineOf(result), record, ...whose, result };
 };
 
+/** Only of a channel without proposal cards (RN-IA-MCP-005): the assistant proposes it. */
+const logFood: DescribeDirect = async (args, context, read) => {
+  const memberId = String(args.memberId);
+  const whose = await targetOf(read, context, memberId);
+  if (isRefusal(whose)) return whose;
+  const date = String(args.date);
+  const meal = mealLabel(args.meal as Meal, context.locale);
+  return {
+    title: 'recipes.logToDiary',
+    value: joined(meal, dateLabel(date, context)),
+    record: `${textOf('recipes.logToDiary', context.locale)}: ${joined(meal, dayLabel(date, context))}`,
+    ...whose,
+    result: { title: meal, meta: dateLabel(date, context), link: { destination: 'nutrition.diary', entityId: memberId } },
+  };
+};
+
+/** The same, of a recipe. */
+const createRecipe: DescribeDirect = ({ name }) => ({
+  title: 'recipes.newRecipeTitle',
+  value: String(name),
+  result: { title: String(name), link: { destination: 'nutrition.recipe' } },
+  createdId: (made) => (made as { recipeId: string }).recipeId,
+});
+
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */
 export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   ...FAMILY_RESULTS,
@@ -138,9 +162,11 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   CreateCustomExercise: createCustomExercise,
   CreateFood: createFood,
   CreateGoal: createGoal,
+  CreateRecipe: createRecipe,
   DuplicateMeal: duplicateMeal,
   DuplicateWeeklyMenu: duplicateWeeklyMenu,
   GenerateWeeklyMenu: generateWeeklyMenu,
+  LogFood: logFood,
   LogPlannedMeal: logPlannedMeal,
   LogWorkoutSession: logWorkoutSession,
   RecordProgress: recordProgress,
