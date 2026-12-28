@@ -62,10 +62,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Três formatos no celular e no foldable | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Três formatos no celular e no foldable | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpWidgetTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C02 Três formatos no celular e no foldable | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/WidgetGridTests.swift` | Local (swift test, macOS) | E13 | passou |
+| C02 Três formatos no celular e no foldable | ios | mockado (a grade real desenhada com ImageRenderer e medida, com widgets de exemplo) | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/WidgetGridTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C03 Mais colunas em telas maiores | and, ios |  |  |  |  |  |
 | C03 Mais colunas em telas maiores | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Mais colunas em telas maiores | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpWidgetTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C03 Mais colunas em telas maiores | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/WidgetGridTests.swift` | Local (swift test, macOS) | E13 | passou |
+| C03 Mais colunas em telas maiores | ios | mockado (a grade real desenhada com ImageRenderer e medida, com widgets de exemplo) | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/WidgetGridTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C04 Widget leva ao módulo dono | and, ios |  |  |  |  |  |
 | C04 Widget leva ao módulo dono | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Widget leva ao módulo dono | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/02-painel-da-familia.spec.mjs` | dev | E2 | passou |
