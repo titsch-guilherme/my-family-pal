@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario]
 afeta: [mcp-backoffice]
 rf: RF-BKO-MCP-003
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: verificado em dev   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-28
 ---
 

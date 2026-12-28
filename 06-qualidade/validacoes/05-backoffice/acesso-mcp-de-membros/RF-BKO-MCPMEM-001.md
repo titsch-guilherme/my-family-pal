@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros/historias-de-usuario]
 afeta: [servico-identidade-familia, mcp-backoffice, web-admin-app]
 rf: RF-BKO-MCPMEM-001
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: verificado em dev   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-28
 ---
 
@@ -71,10 +71,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Liberar | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Dependente | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E5 | passou |
 | C05 Suporte não libera | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Liberar | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
-| C02 Só aquele membro | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
-| C05 Suporte não libera | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
-| C06 Trilha | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
+| C01 Liberar | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E6 | passou |
+| C02 Só aquele membro | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E6 | passou |
+| C05 Suporte não libera | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E6 | passou |
+| C06 Trilha | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E6 | passou |
 
 ## 2. Execuções
 
@@ -87,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-28 | `0c8ac16841c86a980542aa35e95fcfe0833da6df` | dev (Playwright, deploy de `932a1b0af`) | passou | PR da jornada do cliente MCP: `08-liberar-o-mcp-a-um-membro`, com o Cognito real; cobre C01, C02, C05 e C06 |
 | E4 | 2026-12-28 | `19da5e92c2e469762321fbe4af734aa0b349b50e` | Local (Vitest) | passou | PR do motivo que atravessa a passkey (`DIV-1473`) |
 | E5 | 2026-12-28 | `84a06b742c61cc12425d003aec51c46caa195752` | Local (Vitest e Chromium) | passou | PR do fechamento do MCP do backoffice: todos os casos fora do E2E; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E6 | 2026-12-28 | `8375844da03536b45f21021e77778202eae72862` | dev (Playwright, deploy de `8f6a74e71`) | passou | PR do fechamento do MCP do backoffice: `08-liberar-o-mcp-a-um-membro`, com o Cognito real; cobre C01, C02, C05 e C06 |
 
 ## 3. RNF verificados junto
 
@@ -110,4 +111,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Até o PR da `DIV-1473`, a ficha pedia de novo o motivo de abertura depois da passkey. A jornada 08 deixa de responder a essa pergunta quando o painel corrigido estiver em `dev`.
+- Até o PR da `DIV-1473`, a ficha pedia de novo o motivo de abertura depois da passkey. Com o painel corrigido em `dev`, a jornada 08 já não responde a essa pergunta (E6).

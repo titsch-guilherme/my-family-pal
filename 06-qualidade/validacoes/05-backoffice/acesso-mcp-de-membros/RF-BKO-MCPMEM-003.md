@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros/historias-de-usuario]
 afeta: [servico-identidade-familia, mcp-backoffice, web-admin-app]
 rf: RF-BKO-MCPMEM-003
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: verificado em dev   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-28
 ---
 
@@ -58,8 +58,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Histórico de um membro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-mcpmem-003.test.ts` | Local (Vitest) | E4 | passou |
 | C04 Ninguém liberado | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-mcpmem-003.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Lista | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Lista | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
-| C03 Histórico de um membro | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E3 | passou |
+| C01 Lista | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E5 | passou |
+| C03 Histórico de um membro | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/08-liberar-o-mcp-a-um-membro.spec.mjs` | dev (Playwright) | E5 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-28 | `a591de51a` | Local (Vitest e capturas do painel) | passou | PR do painel da liberação do MCP; capturas e anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-28 | `0c8ac16841c86a980542aa35e95fcfe0833da6df` | dev (Playwright, deploy de `932a1b0af`) | passou | PR da jornada do cliente MCP: `08-liberar-o-mcp-a-um-membro`, com o Cognito real; cobre C01 e C03 |
 | E4 | 2026-12-28 | `84a06b742c61cc12425d003aec51c46caa195752` | Local (Vitest e Chromium) | passou | PR do fechamento do MCP do backoffice: todos os casos fora do E2E; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E5 | 2026-12-28 | `8375844da03536b45f21021e77778202eae72862` | dev (Playwright, deploy de `8f6a74e71`) | passou | PR do fechamento do MCP do backoffice: `08-liberar-o-mcp-a-um-membro`, com o Cognito real; cobre C01 e C03 |
 
 ## 3. RNF verificados junto
 
