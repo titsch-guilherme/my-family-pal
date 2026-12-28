@@ -3057,12 +3057,14 @@
    "estado": "refeicao",
    "rfs": [
     "RF-ALI-CARDAPIO-004",
-    "RF-ALI-RESTRICAO-004"
+    "RF-ALI-RESTRICAO-004",
+    "RF-ALI-CARDAPIO-015"
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-004:C01",
     "RF-ALI-CARDAPIO-004:C02",
-    "RF-ALI-RESTRICAO-004:C04"
+    "RF-ALI-RESTRICAO-004:C04",
+    "RF-ALI-CARDAPIO-015:C03"
    ],
    "descricao": "Ajustar uma refeição, restrição de quem come",
    "plataformas": [
