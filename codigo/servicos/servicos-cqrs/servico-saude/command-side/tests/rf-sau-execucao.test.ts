@@ -648,6 +648,16 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     expect(h.doc<Workout>('WORKOUT', a)).toEqual(edited);
   });
 
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: repetir o Finish que já atualizou não diz que nada mudou', async () => {
+    const h = await makeHarness();
+    const a = await pull1(h);
+    await start(h, a);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 20 });
+    expect(await finishStored(h, 'S-1', { useTodayLoadsAsTargets: true })).toMatchObject({ workoutUpdated: true });
+    // The first answer was lost: the app sends it again, with another key.
+    expect(await finishStored(h, 'S-1', { useTodayLoadsAsTargets: true })).toMatchObject({ workoutUpdated: true });
+  });
+
   it('[RF-SAU-EXECUCAO-008] C02 Salvar como treino novo: o exercício pulado não entra', async () => {
     const h = await makeHarness();
     await start(h, null);

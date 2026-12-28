@@ -619,7 +619,8 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
   assertAccess(directory, actor, input.memberId);
   const existing = work.get('SESSION', input.sessionId);
   if (existing && existing.memberId !== input.memberId) throw new ConflictError('Sessão de outro membro.', 'session-id-conflict');
-  if (existing?.status === 'completed') return sessionOutput(existing);
+  // Sent again because the answer was lost: it answers the same, also that the workout was updated.
+  if (existing?.status === 'completed') return sessionOutput(existing, { workoutUpdated: !!existing.takenToWorkoutAt });
   notFuture(work, input.finishedAt, '/finishedAt');
   const started = new Date(input.startedAt).getTime();
   const finished = new Date(input.finishedAt).getTime();
@@ -685,6 +686,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
   // The options may have been marked before the edit got there: the session is saved and the workout stays (C07).
   const taken = takeToWorkout(work, actor, session, workout, workout && editedSince(workout, session) ? {} : input);
   if (taken.createdWorkoutId) work.put({ ...session, savedAsWorkoutId: taken.createdWorkoutId });
+  else if (taken.workoutUpdated) work.put({ ...session, takenToWorkoutAt: work.now });
   return sessionOutput(session, taken);
 };
 
