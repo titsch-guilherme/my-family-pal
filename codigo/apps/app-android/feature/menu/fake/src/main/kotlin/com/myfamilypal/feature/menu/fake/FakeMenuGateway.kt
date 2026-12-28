@@ -323,6 +323,9 @@ class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
     /** Adults with a macro target (the guide's first step). */
     var withTargets: Set<String> = if (persona == FakeMenuPersona.FirstMenu) setOf("guilherme") else setOf("guilherme", "marina")
 
+    /** A menu was discarded: the guide does not come back (RN-ALI-CARDAPIO-025). */
+    var hadMenu = false
+
     /** Members who dismissed the guide; the empty family's screens are the week without a menu (`vazio`). */
     var guideDismissed: Set<String> = if (persona == FakeMenuPersona.EmptyFamily) setOf("guilherme") else emptySet()
 
@@ -543,6 +546,20 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         state.dismissedWarnings = state.dismissedWarnings + (menu.weekStart to ofWeek + (self() to ofWeek[self()].orEmpty() + warnings))
     }
 
+    override suspend fun clearDay(familyId: String, menuId: String, date: LocalDate) = call {
+        adult()
+        val menu = find(menuId)
+        if (menu.meals.none { it.date == date }) refuse("day-already-empty")
+        val coverage = menu.coverage.map { if (it.date != date) it else it.copy(kcal = 0.0, protein = it.protein?.let { 0.0 }, carbs = it.carbs?.let { 0.0 }, fat = it.fat?.let { 0.0 }) }
+        save(menu.copy(warnings = menu.warnings.filterNot { date.toString() in it }, coverage = coverage), menu.meals.filter { it.date != date })
+    }
+
+    override suspend fun discardMenu(familyId: String, menuId: String) = call {
+        adult()
+        state.menus = state.menus - find(menuId).weekStart
+        state.hadMenu = true
+    }
+
     override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) = call {
         adult()
         val menu = find(menuId)
@@ -591,7 +608,7 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
             recipeStep(MenuGuideStep.Kind.LunchDinner, setOf(Meal.Lunch, Meal.Dinner), 3),
             recipeStep(MenuGuideStep.Kind.Snack, setOf(Meal.AfternoonSnack, Meal.LateSnack), 2),
         )
-        MenuGuide(me != "lia" && state.menus.isEmpty() && me !in state.guideDismissed, steps)
+        MenuGuide(me != "lia" && state.menus.isEmpty() && !state.hadMenu && me !in state.guideDismissed, steps)
     }
 
     override suspend fun dismissSetupGuide(familyId: String) = call {

@@ -79,6 +79,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Dia já vazio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Sem permissão ou semana passada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-019.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem permissão ou semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-019.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Limpar o dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Cancelar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Escolher de novo depois de limpar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 O diário não muda | and | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
+| C05 A lista de compras acompanha | and | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
+| C06 Dia já vazio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Sem permissão ou semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -88,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-28 | `7e8b43c20a` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1011: suíte do módulo 02 inteira no Android, 4.186 testes sem falha; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -508,6 +508,9 @@ data class PreviewMenuDayDto(
     val unavailable: List<MenuSlotDto> = emptyList(),
 )
 @Serializable data class ApproveWeeklyMenuBody(val familyId: String, val menuId: String)
+/** CMD-ClearMenuDay (RF-ALI-CARDAPIO-019) and CMD-DiscardWeeklyMenu (RF-ALI-CARDAPIO-020). */
+@Serializable data class ClearMenuDayBody(val familyId: String, val menuId: String, val date: String)
+@Serializable data class DiscardWeeklyMenuBody(val familyId: String, val menuId: String)
 @Serializable data class DuplicateMealBody(val familyId: String, val menuId: String, val from: MenuSlotDto, val to: List<MenuSlotDto>)
 @Serializable data class DuplicateWeeklyMenuBody(val familyId: String, val sourceWeekStart: String, val targetWeekStart: String, val replaceExisting: Boolean)
 
@@ -593,6 +596,8 @@ object NutritionContracts {
     val getMenuSetupGuide = q("GetMenuSetupGuide")
     val dismissMenuSetupGuide = c("DismissMenuSetupGuide")
     val dismissMenuWarnings = c("DismissMenuWarnings")
+    val clearMenuDay = c("ClearMenuDay")
+    val discardWeeklyMenu = c("DiscardWeeklyMenu")
 
     val getShoppingList = q("GetShoppingList")
     val prepareShoppingList = c("PrepareShoppingList")
