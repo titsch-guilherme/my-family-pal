@@ -30,6 +30,7 @@ import java.util.Collections
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
@@ -55,10 +56,21 @@ class Adr0078ObjetivosTest {
     private val behindFor = Collections.synchronizedMap(mutableMapOf<String, Int>())
     private var commandVersions = """[{"aggregateId":"goal/g-1","version":1},{"aggregateId":"entry/e-1","version":1}]"""
 
+    /**
+     * The first snapshot's three queries are answered only after all of them left. The engine answers in other threads: a
+     * query answered before another left would prove the projection has the documents, and the other would go without versions.
+     */
+    private val snapshotQueries = setOf("ListGoals", "GetProgressHistory", "ListBodyAssessments")
+    private val allLeft = CompletableDeferred<Unit>()
+
     private val engine = MockEngine { request ->
         val name = request.url.encodedPath.substringAfterLast('/')
         val params = request.url.parameters.names().associateWith { request.url.parameters[it].orEmpty() }
         if (request.method == HttpMethod.Get && request.url.encodedPath.startsWith("/api/health/")) sent += name to params
+        if (name in snapshotQueries) {
+            if (synchronized(sent) { sent.map { it.first }.containsAll(snapshotQueries) }) allLeft.complete(Unit)
+            allLeft.await()
+        }
         when {
             name == "GetMyContext" -> respond("""{"userId":"u-1","displayName":"Marina","family":{"familyId":"f-1","name":"Silva","memberId":"m-mar","kind":"adult","role":"member"},"guardianOf":[]}""", HttpStatusCode.OK, json)
             name == "ListFamilyMembers" -> respond("""{"items":[{"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"member","status":"active"}],"nextToken":null}""", HttpStatusCode.OK, json)
