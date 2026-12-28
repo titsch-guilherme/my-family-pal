@@ -441,22 +441,24 @@ def resumo_junit(arqs: list[str]) -> dict:
 
 
 def nomes_swift() -> dict[tuple[str, str], str]:
-    """(suíte, nome da função) -> nome de exibição do @Test("...") nos testes do app iOS.
+    """("alvo.suíte", nome da função) -> nome de exibição do @Test("...") nos testes do app iOS.
 
     O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto. Duas suítes repetem nomes
-    de função (`dependent`, `free`), por isso a chave leva a suíte.
+    de função (`dependent`, `free`), e dois pacotes repetem o nome da suíte (`Adr0078FamilyTests`), por isso a chave é o
+    `classname` do XML (`MFPFeatureHomeTests.Adr0078FamilyTests`): o alvo é a pasta logo abaixo de `Tests/`.
     """
     out: dict[tuple[str, str], str] = {}
     pat = re.compile(r'^(?:@\w+(?:\([^\n]*\))?\s+)*(?:(?:public|final|private|fileprivate|internal)\s+)*(?:struct|class|actor|enum|extension)\s+(\w+)'
                      r'|@Test\(\s*"((?:[^"\\]|\\.)*)".*?\bfunc\s+(\w+)', re.S | re.M)
     for arq in glob.glob(os.path.join(R, "codigo/apps/app-ios/**/Tests/**/*.swift"), recursive=True):
         suite = ""
+        alvo = arq.replace(os.sep, "/").rsplit("/Tests/", 1)[1].split("/")[0]
         with open(arq, encoding="utf-8") as f:
             for m in pat.finditer(f.read()):
                 if m.group(1):
                     suite = m.group(1)
                 else:
-                    out.setdefault((suite, m.group(3)), m.group(2))
+                    out.setdefault((f"{alvo}.{suite}", m.group(3)), m.group(2))
     return out
 
 
@@ -476,7 +478,7 @@ def carregar_testes(mod: str) -> dict:
             mapa = nomes_swift()
             for c in casos:
                 func = re.sub(r"\(.*$", "", c["nome"]).split(".")[-1].split("/")[-1]
-                titulo = mapa.get((c["classe"].split(".")[-1], func))
+                titulo = mapa.get((c["classe"], func))
                 if not RF_ID.search(c["nome"]) and titulo:
                     c["nome"] = f"{titulo} ({func})"
         tot = resumo_junit([x])

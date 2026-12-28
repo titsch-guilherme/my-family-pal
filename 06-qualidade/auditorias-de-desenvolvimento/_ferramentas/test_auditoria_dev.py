@@ -1735,8 +1735,8 @@ class NomesDosTestesSwiftTest(unittest.TestCase):
     """DIV-2071: two suites may use the same function name; each result keeps the title of its own suite."""
 
     SUITE = '@Suite("x")\nstruct {s} {{\n    @Test("[{rf}] C0{n} Dependente", arguments: [Erro(.rede)])\n    @MainActor func dependent() async throws {{}}\n}}\n'
-    XML = ('<testsuites><testsuite name="s"><testcase classname="Pkg.ATests" name="dependent()"/><testcase classname="Pkg.BTests" name="dependent()">'
-           '<failure message="x"/></testcase><testcase classname="Pkg.CTests" name="dependent()"/></testsuite></testsuites>')
+    XML = ('<testsuites><testsuite name="s"><testcase classname="PTests.ATests" name="dependent()"/><testcase classname="PTests.BTests" name="dependent()">'
+           '<failure message="x"/></testcase><testcase classname="PTests.CTests" name="dependent()"/></testsuite></testsuites>')
 
     def test_same_function_name_in_two_suites(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
@@ -1753,6 +1753,17 @@ class NomesDosTestesSwiftTest(unittest.TestCase):
         achado = {rf: [(c["criterios"], c["status"]) for c in comps["app-ios"]] for rf, comps in por_rf.items()}
         # the result of a suite without that title in the repository (CTests) proves nothing
         self.assertEqual(achado, {"RF-SAU-A-001": [(["C01"], "passou")], "RF-SAU-B-002": [(["C02"], "falhou")]})
+
+    def test_same_suite_and_function_in_two_packages(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
+            for alvo, rf, n in (("HomeTests", "RF-INI-A-001", 1), ("GoalsTests", "RF-SAU-B-002", 2)):
+                pasta = os.path.join(tmp, "codigo/apps/app-ios/Packages", alvo, "Tests", alvo)
+                os.makedirs(pasta)
+                with open(os.path.join(pasta, "SameTests.swift"), "w", encoding="utf-8") as f:
+                    f.write(self.SUITE.format(s="SameTests", rf=rf, n=n))
+            nomes = ad.nomes_swift()
+        self.assertEqual(nomes, {("HomeTests.SameTests", "dependent"): "[RF-INI-A-001] C01 Dependente",
+                                 ("GoalsTests.SameTests", "dependent"): "[RF-SAU-B-002] C02 Dependente"})
 
 
 if __name__ == "__main__":
