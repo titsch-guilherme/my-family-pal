@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-008-mcp-backoffice
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-008
@@ -8,7 +8,7 @@ componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
 base: 8a43dae131bcd9dc
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-MCP-008 · mcp-backoffice — Erros e limites claros para o cliente
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` (57b38496→ff9af9b9) |
 | 2026-12-24 | status a atualizar → em implementação |  |
 | 2026-12-25 | base alterada; status em implementação → a atualizar | RN `RN-BKO-MCP-008` (595170d1→6d5894cb) |
+| 2026-12-28 | status a atualizar → implementada |  |

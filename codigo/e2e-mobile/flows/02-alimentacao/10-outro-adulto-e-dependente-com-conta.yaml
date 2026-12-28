@@ -231,6 +231,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Bananas, cruas.*"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Bananas, cruas.*"
 - tapOn: "Bananas, cruas.*"
 - extendedWaitUntil:
     visible: "Marcar como favorito"

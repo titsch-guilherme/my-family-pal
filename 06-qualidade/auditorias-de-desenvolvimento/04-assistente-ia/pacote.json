@@ -361,7 +361,7 @@
     "TEXTO:share.unknownLink": "a55a3abd15ae6bde",
     "TEXTO:menu.clearDay": "de5c468c7689ff85",
     "TEXTO:menu.clearDayTitle": "9d192588515a2250",
-    "TEXTO:menu.discard": "08244c574ecf099f",
+    "TEXTO:menu.discard": "180b1a3daca96ac8",
     "TEXTO:menu.discardTitle": "f7c6cb196c4c1c34"
   },
   "mudancas": [
@@ -2398,6 +2398,15 @@
       "sha": "0053e168d2",
       "de": "",
       "para": "f7c6cb196c4c1c34"
+    },
+    {
+      "item": "TEXTO:menu.discard",
+      "classe": "mecanica",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T06:41:17",
+      "sha": "078887d463",
+      "de": "08244c574ecf099f",
+      "para": "180b1a3daca96ac8"
     }
   ]
 }

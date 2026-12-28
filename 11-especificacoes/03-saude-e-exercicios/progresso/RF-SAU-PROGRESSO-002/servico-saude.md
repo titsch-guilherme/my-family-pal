@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-PROGRESSO-002-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-PROGRESSO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: f057653d51ba62f9
-atualizado: 2026-12-20
+base: afd9c76d698d882e
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-PROGRESSO-002 · servico-saude — Ver histórico e gráfico de progresso
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lista` | `248f27e82b2b2638` |
 | Cenário | `Poucos dados` | `6d144b6286f740be` |
 | RN | `RN-SAU-PROGRESSO-005` | `150ab7132407c802` |
-| Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `d0f2c8a6a6515653` |
+| Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `f3935e3109010ee7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -102,3 +102,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` (6e6c80d3→5b030b74) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-20 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` (5b030b74→d0f2c8a6) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` (d0f2c8a6→f3935e31) |
+| 2026-12-28 | status a atualizar → implementada |  |
