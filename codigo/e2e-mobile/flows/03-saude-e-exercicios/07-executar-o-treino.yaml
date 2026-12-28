@@ -306,7 +306,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Visão geral"
     timeout: 20000
-# O app volta ao dia do treino que estava aberto; o "hoje" fica na visão geral, e de lá o "voltar" vai ao Início.
+# O app volta ao treino que estava aberto (DIV-1615); o "hoje" fica na visão geral, e de lá o "voltar" vai ao Início.
 - tapOn: "Visão geral"
 - extendedWaitUntil:
     visible: ".*hoje"

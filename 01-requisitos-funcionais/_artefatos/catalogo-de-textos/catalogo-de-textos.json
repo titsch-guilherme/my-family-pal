@@ -20841,21 +20841,17 @@
         "android:workouts"
       ]
     },
-    "summary.workoutChanged": {
-      "en-US": "The workout changed after this session. Nothing was updated.",
-      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
-      "destinos": [
-        "ios:workouts"
-      ],
-      "nota": "Texto de antes da DEC-2293. Sai quando o iPhone usar `summary.workoutEdited`."
-    },
     "summary.workoutEdited": {
       "en-US": "The workout changed after this session started. Nothing was updated.",
       "pt-BR": "O treino mudou depois que esta sessão começou. Nada foi atualizado.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
+      "chaves": {
+        "ios:workouts": "summaryWorkoutChanged"
+      },
       "nota": "DEC-2293. Substitui `summary.workoutChanged` em cada app, no PR da r41 dele."
     },
     "summary.savedPlain": {
@@ -20863,6 +20859,7 @@
       "pt-BR": "Treino salvo.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Sem plano ativo para dizer o próximo dia."
@@ -21598,6 +21595,7 @@
       "pt-BR": "Objetivo atualizado.",
       "destinos": [
         "android:goals",
+        "ios:goals",
         "web:goals"
       ]
     },
@@ -22521,6 +22519,7 @@
       "pt-BR": "Registro excluído.",
       "destinos": [
         "android:goals",
+        "ios:goals",
         "web:goals"
       ]
     },
