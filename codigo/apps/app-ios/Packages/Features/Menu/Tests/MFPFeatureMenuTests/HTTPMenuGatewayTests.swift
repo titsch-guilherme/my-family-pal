@@ -21,7 +21,7 @@ import Testing
     func generatesInTheAppLanguage(locale: String) async throws {
         let transport = RecordingTransport()
         let gateway = HTTPMenuGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: transport), locale: locale)
-        _ = try await gateway.generateMenu(familyId: "f-1", weekStart: MenuDay(2026, 12, 21), replaceExisting: false, includeLateSnack: false)
+        _ = try await gateway.generateMenu(familyId: "f-1", weekStart: MenuDay(2026, 12, 21), replaceExisting: false, includeLateSnack: false, choices: nil)
         let sent = try #require(transport.bodies.last)
         let body = try #require(try JSONSerialization.jsonObject(with: sent) as? [String: Any])
         #expect(body["locale"] as? String == locale)

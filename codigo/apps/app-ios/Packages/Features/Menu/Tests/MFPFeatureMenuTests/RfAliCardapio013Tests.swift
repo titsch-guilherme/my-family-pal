@@ -54,7 +54,8 @@ import Testing
         let m = await MenuWorld(.firstMenu).week()
         #expect(m.s?.guide?.visible == true)
         m.sheet = .generate  // the guide's footer button (MenuViews.setupGuide)
-        #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(fakeMenuToday.adding(days: -5)))
+        await m.generate(replaceExisting: false, includeLateSnack: false)
+        #expect(m.finishGeneration() == .generated(fakeMenuToday.adding(days: -5)))
         #expect(m.menu != nil)
     }
 
@@ -63,7 +64,8 @@ import Testing
         let m = await MenuWorld(.firstMenu).week()
         #expect(m.s?.guide?.visible == true)
         let monday = fakeMenuToday.adding(days: -5)
-        #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(monday))
+        await m.generate(replaceExisting: false, includeLateSnack: false)
+        #expect(m.finishGeneration() == .generated(monday))
         await m.goWeek(monday.adding(days: 7))
         #expect(m.s?.menu == .ready(nil))
         #expect(try #require(m.s?.guide).visible == false) // MenuViews shows the empty week, as after "Dispensar"

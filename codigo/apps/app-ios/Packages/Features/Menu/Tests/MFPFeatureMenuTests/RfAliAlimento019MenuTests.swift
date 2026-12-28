@@ -37,7 +37,7 @@ import Testing
         let m = await withFoodBreakfast().adjust(day, .breakfast)
         #expect(MFmt.perServing(try #require(m.content?.shown)) == "1 xícara por porção · 90 kcal")
         await m.choose("Omelete de legumes")
-        if m.confirm != nil { await m.confirmPick() }
+        if m.confirm != nil { _ = await m.confirmPick() }
         #expect(m.content?.shown.recipeName == "Omelete de legumes")
         #expect(m.content?.shown.serving == nil)
     }

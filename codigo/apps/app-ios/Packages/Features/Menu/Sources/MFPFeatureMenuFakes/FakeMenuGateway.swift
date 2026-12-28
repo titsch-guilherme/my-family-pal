@@ -45,7 +45,7 @@ public let fakeMenuRecipes = [
     FakeMenuRecipe("receita-pao-com-ovos-mexidos", "Pão com ovos mexidos", [.breakfast], 380, 28, 43, 11, allergens: ["egg", "wheat", "gluten-cereals"]),
     FakeMenuRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", [.lunch, .dinner], 620, 43, 65, 21, allergens: ["milk"], notForDiets: meat,
                    allergenSources: ["milk": ["creme de leite"]]),
-    FakeMenuRecipe("receita-iogurte-com-granola", "Iogurte com granola", [.afternoonSnack], 234, 12, 32, 6, allergens: ["milk", "gluten-cereals"],
+    FakeMenuRecipe("receita-iogurte-com-granola", "Iogurte com granola", [.afternoonSnack], 234.3, 12, 32, 6, allergens: ["milk", "gluten-cereals"],
                    allergenSources: ["milk": ["iogurte natural"]]),
     FakeMenuRecipe("receita-omelete-de-legumes", "Omelete de legumes", [.breakfast, .dinner], 410, 36, 15, 23, allergens: ["egg"]),
     FakeMenuRecipe("receita-arroz-com-frango-grelhado", "Arroz com frango grelhado", [.lunch, .dinner], 620, 39, 62, 24, notForDiets: meat),
