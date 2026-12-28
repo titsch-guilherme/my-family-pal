@@ -17,6 +17,9 @@ name: "preencher as calorias rápidas"
     commands:
       - waitForAnimationToEnd
       - runFlow: fechar-teclado-da-folha.yaml
+      # O teclado pode voltar sozinho depois do gesto que o fecha, e o toque no próximo campo cairia em "Registrar", que
+      # sobe com ele: por isso a conferência vem depois da descrição e de cada número.
+      - runFlow: conferir-teclado-fechado.yaml
       - scrollUntilVisible:
           element: "Calorias, kcal"
           direction: UP
@@ -26,6 +29,7 @@ name: "preencher as calorias rápidas"
             CAMPO: "Calorias, kcal"
             VALOR: ${KCAL}
             NOVO: "sim"
+      - runFlow: conferir-teclado-fechado.yaml
 - runFlow:
     when:
       platform: iOS
@@ -37,13 +41,13 @@ name: "preencher as calorias rápidas"
             CAMPO: "Carboidrato, g"
             VALOR: ${CARBOIDRATO}
             NOVO: "sim"
+      - runFlow: conferir-teclado-fechado.yaml
       - runFlow:
           file: preencher-numero.yaml
           env:
             CAMPO: "Proteína, g"
             VALOR: ${PROTEINA}
             NOVO: "sim"
-      # O teclado pode voltar sozinho depois do gesto que o fecha, e o toque em "Gordura, g" cairia em "Registrar".
       - runFlow: conferir-teclado-fechado.yaml
       - runFlow:
           file: preencher-numero.yaml
@@ -51,6 +55,7 @@ name: "preencher as calorias rápidas"
             CAMPO: "Gordura, g"
             VALOR: ${GORDURA}
             NOVO: "sim"
+      - runFlow: conferir-teclado-fechado.yaml
 - runFlow:
     when:
       platform: Android
