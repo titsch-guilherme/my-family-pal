@@ -45,8 +45,11 @@ export type ServiceOutcome =
   | { readonly state: 'refused'; readonly status: number; readonly code?: typeof BLOCKED }
   | { readonly state: 'failed' };
 
-const isBlocked = (response: Response): Promise<boolean> =>
-  response.json().then((problem) => (problem as { readonly code?: unknown } | null)?.code === BLOCKED, () => false);
+const problemOf = (response: Response): Promise<unknown> => response.json().catch(() => undefined);
+const codeOf = (problem: unknown): unknown => (problem as { readonly code?: unknown } | null | undefined)?.code;
+
+/** What a service said when it refused (RFC 9457). The body as it came: only a channel that shows it reads it. */
+export type RefusalObserver = (caller: Caller, refusal: { readonly status: number; readonly problem: unknown }) => void;
 
 /**
  * Only way out to the CQRS services: published contracts, on the one configured origin, with the user's own token
@@ -56,13 +59,15 @@ export class ServiceClient {
   readonly #baseUrl: string;
   readonly #fetch: Fetch;
   readonly #retries: () => Promise<number>;
+  readonly #onRefused: RefusalObserver | undefined;
   /** What each request of a person changed, for its own reads to wait for. A caller lives as long as its request. */
   readonly #written = new WeakMap<Caller, Map<string, number>>();
 
-  constructor(baseUrl: string, fetchImpl: Fetch = fetch, retries: () => Promise<number> = () => Promise.resolve(DEFAULT_SETTINGS.requestLimits.transientRetries)) {
+  constructor(baseUrl: string, fetchImpl: Fetch = fetch, retries: () => Promise<number> = () => Promise.resolve(DEFAULT_SETTINGS.requestLimits.transientRetries), onRefused?: RefusalObserver) {
     this.#baseUrl = new URL(baseUrl).origin;
     this.#fetch = fetchImpl;
     this.#retries = retries;
+    this.#onRefused = onRefused;
   }
 
   /** Reads what this same request changed, once the projection has it (ADR-0078). Lag never becomes an error. */
@@ -76,18 +81,18 @@ export class ServiceClient {
       waiting.searchParams.set('versions', written.map(([aggregateId, version]) => `${aggregateId}:${version}`).join(','));
       for (const wait of [0, ...CATCH_UP_WAITS_MS]) {
         if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-        const outcome = await this.#call(waiting.href, init, TIMEOUT_MS);
+        const outcome = await this.#call(caller, waiting.href, init, TIMEOUT_MS);
         if (outcome.state !== 'refused' || outcome.status !== 409) return outcome;
       }
     }
-    return await this.#call(url.href, init, TIMEOUT_MS);
+    return await this.#call(caller, url.href, init, TIMEOUT_MS);
   }
 
   /** The automatic repetition carries the same key, so the command never executes twice (ADR-0063 §4). */
   async send(caller: Caller, slug: ServiceSlug, name: string, { body, idempotencyKey, conversationId }: CommandOptions): Promise<ServiceOutcome> {
     const url = new URL(commandRoutePath({ slug, major: 1, name }), this.#baseUrl);
     const headers = { ...this.#headers(caller, conversationId), 'content-type': 'application/json', [Headers.idempotencyKey]: idempotencyKey };
-    const outcome = await this.#call(url.href, { method: 'POST', headers, body: JSON.stringify(body) }, COMMAND_TIMEOUT_MS);
+    const outcome = await this.#call(caller, url.href, { method: 'POST', headers, body: JSON.stringify(body) }, COMMAND_TIMEOUT_MS);
     if (outcome.state === 'ok' && WITH_VERSIONS.has(slug)) this.#remember(caller, outcome.body);
     return outcome;
   }
@@ -115,7 +120,7 @@ export class ServiceClient {
   }
 
   /** Repeats on a temporary error as many times as the team set, once by default (RNF-AGENTE-CUSTOS-003). */
-  async #call(url: string, init: RequestInit, timeoutMs: number): Promise<ServiceOutcome> {
+  async #call(caller: Caller, url: string, init: RequestInit, timeoutMs: number): Promise<ServiceOutcome> {
     for (let attempt = 0; attempt === 0 || attempt <= (await this.#retries()); attempt += 1) {
       if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_MS));
       const response = await this.#fetchOnce(url, init, timeoutMs);
@@ -125,11 +130,16 @@ export class ServiceClient {
         if (body) return { state: 'ok', body: body.value };
         continue;
       }
-      const blocked = response?.status === 403 && (await isBlocked(response));
+      const wasRefused = response !== undefined && response.status !== 429 && response.status < 500;
+      const problem = wasRefused && (this.#onRefused || response.status === 403) ? await problemOf(response) : undefined;
+      const blocked = response?.status === 403 && codeOf(problem) === BLOCKED;
       await response?.body?.cancel().catch(() => undefined);
       // The first one may still be running, or have just ended: this conflict says nothing about it.
       if (attempt > 0 && init.method === 'POST' && response?.status === 409) continue;
-      if (response && response.status !== 429 && response.status < 500) return { state: 'refused', status: response.status, ...(blocked ? { code: BLOCKED } : {}) };
+      if (wasRefused) {
+        this.#onRefused?.(caller, { status: response.status, problem });
+        return { state: 'refused', status: response.status, ...(blocked ? { code: BLOCKED } : {}) };
+      }
     }
     return { state: 'failed' };
   }

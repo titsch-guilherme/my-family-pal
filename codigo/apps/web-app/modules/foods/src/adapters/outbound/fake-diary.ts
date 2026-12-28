@@ -25,6 +25,7 @@ import type { Macros, Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { ACTIVITY_LEVELS, NUTRITION_GOALS, RESTRICTIONS as RESTRICTION_NAMES, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { DAILY_FOODS, DIARY_ENTRIES, DIARY_TODAY, FAVORITES, HEALTH, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, PLANNED_TOMORROW_TOTALS, RESTRICTIONS, TARGETS, type FakeHealth, type StoredEntry } from './fake-diary-data.ts';
+import { changeIngredients, recipeIngredients, rescaled, withIngredients } from './fake-dishes.ts';
 import type { FakeFood } from './fake-foods-gateway.ts';
 
 export interface FakeRecipe {
@@ -55,6 +56,8 @@ export interface FakeDiaryState {
   planned: Record<string, Record<string, PlannedMeal[]>>;
   /** The family uses the late-night snack in the menu (RN-ALI-CARDAPIO-003). */
   lateSnack: boolean;
+  /** Whether the recipes keep their flexible ingredients. */
+  flexibleRecipes?: boolean;
   /** The health area's data the suggested target reads (DEC-744). */
   health: Record<string, FakeHealth>;
   nextId: number;
@@ -226,7 +229,8 @@ export function fakeDiaryMethods(
       if (!recipe) throw new FoodsError('recipe-not-found');
       const quantity = item.quantity ?? 1;
       if (!(quantity > 0)) throw new FoodsError('invalid-quantity');
-      return { entryId: id(), ...base, kind: 'recipe', name: recipe.name, sourceId: recipe.recipeId, quantity, measureName: 'serving', values: scale(recipe.perServing, quantity), nutrients: {}, recordedAt: recordedAt() };
+      const entry: StoredEntry = { entryId: id(), ...base, kind: 'recipe', name: recipe.name, sourceId: recipe.recipeId, quantity, measureName: 'serving', values: scale(recipe.perServing, quantity), nutrients: {}, recordedAt: recordedAt() };
+      return withIngredients(entry, undefined, item.ingredientAmounts);
     }
     const food = deps.foods().find((f) => f.foodId === item.foodId);
     if (!food) throw new FoodsError('food-not-found');
@@ -237,7 +241,7 @@ export function fakeDiaryMethods(
     const quantity = item.quantity ?? (item.measureId || own[0] ? 1 : 100);
     if (!(quantity > 0) || quantity > 9999) throw new FoodsError('invalid-quantity');
     const amount = measure.baseAmount * quantity;
-    return {
+    const entry: StoredEntry = {
       entryId: id(),
       ...base,
       kind: 'food',
@@ -252,6 +256,7 @@ export function fakeDiaryMethods(
       nutrients: Object.fromEntries(Object.entries(food.nutrientsPer100).map(([k, v]) => [k, round2((v * amount) / 100)])),
       recordedAt: recordedAt(),
     };
+    return withIngredients(entry, food, item.ingredientAmounts);
   };
 
   return {
@@ -347,7 +352,7 @@ export function fakeDiaryMethods(
       if (!plan) throw new FoodsError('planned-meal-not-found');
       // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
       if (input.replacement) {
-        const swapped = foodEntry(input.replacement, { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId });
+        const swapped = foodEntry({ ...input.replacement, ...(input.ingredientAmounts ? { ingredientAmounts: input.ingredientAmounts } : {}) }, { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId });
         const entry: StoredEntry = { ...swapped, kind: swapped.kind === 'recipe' ? 'planned' : swapped.kind, fromMenu: true };
         state.entries = [...state.entries, entry];
         return { entryIds: [entry.entryId] };
@@ -356,7 +361,7 @@ export function fakeDiaryMethods(
       // A food of the menu is logged as a food, in its measure (DEC-1185).
       if (plan.serving) {
         const planned = foodEntry(
-          { kind: 'food', foodId: plan.recipeId, measureId: plan.serving.measureId, quantity: round2(quantity * plan.serving.quantity) },
+          { kind: 'food', foodId: plan.recipeId, measureId: plan.serving.measureId, quantity: round2(quantity * plan.serving.quantity), ...(input.ingredientAmounts ? { ingredientAmounts: input.ingredientAmounts } : {}) },
           { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId },
         );
         state.entries = [...state.entries, { ...planned, fromMenu: true }];
@@ -364,7 +369,8 @@ export function fakeDiaryMethods(
       }
       const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === plan.recipeId);
       const per = recipe?.perServing ?? { kcal: plan.kcal / plan.portion, proteinG: 0, carbsG: 0, fatG: 0 };
-      const entry: StoredEntry = {
+      const planned = plan.ingredients ? { portion: plan.portion, ingredients: plan.ingredients } : undefined;
+      const logged: StoredEntry = {
         entryId: id(),
         memberId: input.memberId,
         date: input.date,
@@ -380,6 +386,7 @@ export function fakeDiaryMethods(
         recordedAt: recordedAt(),
         fromMenu: true,
       };
+      const entry = withIngredients(logged, undefined, input.ingredientAmounts, planned);
       state.entries = [...state.entries, entry];
       return { entryIds: [entry.entryId] };
     },
@@ -395,13 +402,14 @@ export function fakeDiaryMethods(
         if (food && (changes.measureId || e.measureId)) {
           const measureId = changes.measureId ?? e.measureId;
           const rebuilt = foodEntry({ kind: 'food', foodId: food.foodId, ...(measureId ? { measureId } : {}), quantity }, e);
-          next = { ...rebuilt, entryId: e.entryId, meal: next.meal, recordedAt: e.recordedAt };
+          next = rescaled({ ...rebuilt, entryId: e.entryId, meal: next.meal, recordedAt: e.recordedAt, ...(e.fromMenu ? { fromMenu: true } : {}) }, e);
         } else {
           // Frozen basis: the values scale with the quantity (RN-ALI-DIARIO-001).
           const k = quantity / (e.quantity ?? 1);
-          next = { ...next, quantity, values: scale(e.values, k), ...(e.baseAmount !== undefined ? { baseAmount: round2(e.baseAmount * k) } : {}), nutrients: Object.fromEntries(Object.entries(e.nutrients ?? {}).map(([n, v]) => [n, round2(v * k)])) };
+          next = rescaled({ ...next, quantity, values: scale(e.values, k), ...(e.baseAmount !== undefined ? { baseAmount: round2(e.baseAmount * k) } : {}), nutrients: Object.fromEntries(Object.entries(e.nutrients ?? {}).map(([n, v]) => [n, round2(v * k)])) }, e);
         }
       }
+      if (changes.ingredientAmounts) next = changeIngredients(next, changes.ingredientAmounts);
       state.entries = state.entries.map((x) => (x.entryId === entryId ? next : x));
     },
     async deleteDiaryEntry(_familyId, entryId) {
@@ -554,7 +562,7 @@ export function fakeDiaryMethods(
       await wait();
       const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === recipeId);
       if (!recipe) throw new FoodsError('recipe-not-found');
-      return { ...recipe };
+      return { ...recipe, ...recipeIngredients(recipeId, recipe.servings, state.flexibleRecipes) };
     },
     async getDietaryRestrictions(_familyId, memberId) {
       await wait();

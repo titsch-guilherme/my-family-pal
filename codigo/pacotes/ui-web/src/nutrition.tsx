@@ -3,6 +3,7 @@
 // 11-especificacoes/00-design-system/<Name>/web-app.md). Texts always come from the caller (catalog).
 
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { useState } from 'react';
 import { Avatar, type AvatarTone, type Macro } from './display.tsx';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
@@ -344,6 +345,18 @@ export interface MealLogItem {
   readonly onOpen?: () => void;
   /** Accessible name of the item button (defaults to the visible text). */
   readonly label?: string;
+  /** What the dish is made of, under it. */
+  readonly ingredients?: MealLogIngredients;
+}
+
+export interface MealLogIngredients {
+  /** Accessible name of the list: "Ingredientes". */
+  readonly label: string;
+  readonly items: ReadonlyArray<{ readonly id: string; readonly name: string; readonly amount: string; readonly kcal: string }>;
+  /** How many show before "Mais N ingredientes"; all of them when there are no more. */
+  readonly shown: number;
+  readonly more: string;
+  readonly less: string;
 }
 
 export interface MealLogProps {
@@ -418,9 +431,32 @@ export function MealLogItems({ items, style }: { readonly items: ReadonlyArray<M
             ) : (
               <div className="mfp-meal-log__item">{content}</div>
             )}
+            {item.ingredients ? <Ingredients of={item.name} {...item.ingredients} /> : null}
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+function Ingredients({ of, label, items, shown, more, less }: MealLogIngredients & { readonly of: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <ul className="mfp-meal-log__ingredients" aria-label={label}>
+      {(open ? items : items.slice(0, shown)).map((i, n) => (
+        <li key={`${i.id}-${n}`} className="mfp-meal-log__ingredient">
+          <span className="mfp-meal-log__ingredient-name">{i.name}</span>
+          <span>{i.amount}</span>
+          <span className="mfp-meal-log__ingredient-kcal">{i.kcal}</span>
+        </li>
+      ))}
+      {items.length > shown ? (
+        <li>
+          <button type="button" className="mfp-meal-log__more" aria-expanded={open} aria-label={`${of}: ${open ? less : more}`} onClick={() => setOpen(!open)}>
+            {open ? less : more}
+          </button>
+        </li>
+      ) : null}
     </ul>
   );
 }

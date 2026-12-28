@@ -11,7 +11,6 @@ import {
   Chip,
   Dialog,
   EmptyState,
-  EnergySummaryCompact,
   Field,
   FoodBadge,
   FoodItem,
@@ -29,7 +28,8 @@ import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { MEALS, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
+import { MEALS, type FoodDiary, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
+import { changedAmounts, dishAt, dishOfFood, dishOfRecipe, dishValues, withAmounts, type Dish, type IngredientAmount } from '../../../../domain/dish.ts';
 import { calorieSplit, hasSplit, type FoodDetail, type FoodSummary, type Macros } from '../../../../domain/food.ts';
 import { FactsPanel, isBranded, restrictionOf, sourceLine } from '../food-view.tsx';
 import { commandErrorText } from '../error-text.ts';
@@ -40,8 +40,9 @@ import { barcodeLink } from '../BarcodePage.tsx';
 import { BarcodeIcon, BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
-import { baseAmountText, kcal, macroLines, macroPercent, mealName, measureLabel, quantityText, summaryNumbers } from './diary-format.ts';
+import { baseAmountText, kcal, mealName, measureLabel, quantityText } from './diary-format.ts';
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
+import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, useRestrictions } from './use-diary.ts';
 
@@ -62,6 +63,8 @@ export interface Chosen {
   readonly allergens?: readonly string[];
   /** Servings a recipe yields, for its line in "Quanto?". */
   readonly servings?: number;
+  /** The ingredients changed or taken out in "Quanto?", for this quantity (RN-ALI-DIARIO-022). */
+  readonly ingredientAmounts?: readonly IngredientAmount[];
   /** For the line in "Escolhidos", as in the other tabs: verified seal, weight and fiber of one unit. */
   readonly verified?: boolean;
   readonly unitBase?: { readonly amount: number; readonly unit: 'g' | 'mL' };
@@ -138,8 +141,10 @@ export const chosenFromFood = (food: FoodDetail): Chosen => {
   return { ...base, unitValues: scale(food.per100, 1 / 100), quantity: 100, measureId: universal, measureName: universal };
 };
 
-const toLogItem = (c: Chosen): LogItem =>
-  c.kind === 'food' ? { kind: 'food', foodId: c.id, quantity: c.quantity, ...(c.measureId ? { measureId: c.measureId } : {}) } : { kind: 'recipe', recipeId: c.id, quantity: c.quantity };
+const toLogItem = (c: Chosen): LogItem => ({
+  ...(c.kind === 'food' ? { kind: 'food', foodId: c.id, quantity: c.quantity, ...(c.measureId ? { measureId: c.measureId } : {}) } : { kind: 'recipe', recipeId: c.id, quantity: c.quantity }),
+  ...(c.ingredientAmounts ? { ingredientAmounts: c.ingredientAmounts } : {}),
+});
 
 const quickMeta = (item: QuickItem) => {
   const q = item.lastQuantity ?? 1;
@@ -273,22 +278,7 @@ export function AddFoodPage() {
   };
 
   /* ------------------------------------------------------------------------------------- summary */
-  const n = summaryNumbers(diary.data);
-  const lines = macroLines(diary.data.targets, diary.data.totals);
-  const summary =
-    n.target === null ? (
-      <EnergySummaryCompact label={t.diary.daySummary} progress={0} main={<>{t.diary.consumed} <strong>{kcal(n.consumed)}</strong> kcal</>} />
-    ) : (
-      <EnergySummaryCompact
-        label={t.diary.daySummary}
-        progress={n.consumed / n.target}
-        over={n.over}
-        ringLabel={t.diary.consumedOf(kcal(n.consumed), kcal(n.target))}
-        main={n.over ? <>{t.diary.above} <strong>+{kcal(-n.remaining!)}</strong> kcal</> : <>{t.diary.remaining} <strong>{kcal(n.remaining!)}</strong> kcal</>}
-        sub={t.diary.kcalOf(kcal(n.consumed), kcal(n.target))}
-        macros={lines.map((m) => ({ kind: m.kind, label: m.label, short: m.short, text: '', percent: macroPercent(m), ariaLabel: t.diary.macroOf(m.label, kcal(m.consumed), kcal(m.target)) }))}
-      />
-    );
+  const summary = <DaySummaryCompact diary={diary.data} />;
 
   /* --------------------------------------------------------------------------------------- lists */
   const chooseButton = (c: Chosen) => {
@@ -495,6 +485,7 @@ export function AddFoodPage() {
         key={detail.key}
         item={detail}
         meal={meal}
+        diary={diary.data}
         memberName={memberName}
         excluded={restrictions.data?.excludedAllergens ?? []}
         restrictions={restrictions.data?.restrictions ?? []}
@@ -578,6 +569,7 @@ export function AddFoodPage() {
 function HowMuchScreen(props: {
   readonly item: Chosen;
   readonly meal: Meal;
+  readonly diary: FoodDiary;
   readonly memberName: string;
   readonly excluded: readonly string[];
   readonly restrictions: readonly string[];
@@ -592,6 +584,8 @@ function HowMuchScreen(props: {
   const { item, excluded, memberName } = props;
   const context = useDiaryParams().context;
   const food = useFood(item.kind === 'food' ? context : null, item.kind === 'food' ? item.id : '');
+  // The search brings a recipe without its ingredients.
+  const recipe = useRecipeHit(item.kind === 'recipe' ? context : null, item.kind === 'recipe' ? item.id : '');
   const measures = food.data ? recordableMeasures(food.data) : [];
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
   const initialMeasure = item.measureId ?? measures.find((m) => m.name === item.measureName || m.kind === item.measureName)?.measureId ?? food.data?.defaultMeasureId ?? measures[0]?.measureId ?? '';
@@ -610,8 +604,22 @@ function HowMuchScreen(props: {
   const typed = parseQuantity(quantity);
   // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
   const q = typed === null ? null : quantity === initialText && !measureId ? item.quantity : storedQuantity(typed, chosenMeasureId || item.measureId || item.measureName);
-  const unitValues = food.data && measure ? scale(food.data.per100, measure.baseAmount / 100) : item.unitValues;
-  const values = scale(unitValues, q ?? 0);
+  // A recipe chosen before may carry the values of its changed ingredients: without the change, it is worth the recipe again.
+  const unitValues = food.data && measure ? scale(food.data.per100, measure.baseAmount / 100) : (recipe.data?.perServing ?? item.unitValues);
+  // The ingredients follow the quantity, with what the person changed (RN-ALI-DIARIO-022).
+  const start = recipe.data ? dishOfRecipe(recipe.data) : food.data ? dishOfFood(food.data) : null;
+  const [changed, setChanged] = useState<Dish | null>(null);
+  const portionAt = (quantity: number) => quantity * (item.kind === 'food' ? (measure?.baseAmount ?? 1) : 1);
+  const asChosen = () => {
+    if (!start || !item.ingredientAmounts) return start;
+    const own = measures.find((m) => m.measureId === item.measureId)?.baseAmount ?? 1;
+    return withAmounts(dishAt(start, item.quantity * (item.kind === 'food' ? own : 1)), item.ingredientAmounts);
+  };
+  const kept = changed ?? asChosen();
+  const dish = kept && q !== null ? dishAt(kept, portionAt(q)) : kept;
+  const ingredientAmounts = dish && start ? changedAmounts(dish, start) : [];
+  const adjusted = ingredientAmounts.length > 0;
+  const values = dish && q !== null && adjusted ? dishValues(dish) : scale(unitValues, q ?? 0);
   const conflicts = (food.data?.allergens ?? item.allergens ?? []).filter((a) => excluded.includes(a));
   // One warning per allergen, with the member's restriction (DEC-740, DIV-302): the banner and the confirmation title.
   const warnings = conflicts.map((a) => {
@@ -619,10 +627,12 @@ function HowMuchScreen(props: {
     const name = lower(allergenName(a));
     return { allergen: a, text: t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, memberName) };
   });
+  const { ingredientAmounts: _before, ...plainItem } = item;
   const next = (): Chosen => ({
-    ...item,
-    unitValues,
+    ...plainItem,
+    unitValues: adjusted ? per(values, q ?? 1) : unitValues,
     quantity: q ?? item.quantity,
+    ...(adjusted ? { ingredientAmounts } : {}),
     ...(measure ? { measureId: measure.measureId, measureName: measure.name ?? measure.kind } : {}),
   });
   const plain = plainMeasureBase(measure?.measureId);
@@ -631,7 +641,7 @@ function HowMuchScreen(props: {
     : measure
       ? t.foods.measureWithAmount(t.foods.measureLine(num(q ?? 0, 2), measureLabel(measure.name ?? measure.kind, q ?? 0)), amount(measure.baseAmount * (q ?? 0), unit))
       : t.foods.measureLine(num(q ?? item.quantity, 2), measureLabel(item.measureName, q ?? item.quantity));
-  const split = food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
+  const split = !adjusted && food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
   // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.
   const recipeConflict = item.kind === 'recipe' && item.servings && conflicts.length > 0 ? conflicts[0]! : null;
   const recipeRestriction = recipeConflict ? restrictionOf(recipeConflict, props.restrictions) : undefined;
@@ -705,6 +715,7 @@ function HowMuchScreen(props: {
       }
     >
       <div className="mfp-nutri-stack">
+        {dish ? <DaySummaryCompact diary={dayWith(props.diary, values)} /> : null}
         <div className="mfp-nutri-row">
           <div>
             <p className="mfp-nutri-note mfp-nutri-note--inline">
@@ -737,6 +748,7 @@ function HowMuchScreen(props: {
             <SelectField label={t.nutrition.measure} value="one" onChange={() => undefined} options={[{ value: 'one', label: measureLabel(item.measureName, 1) }]} />
           )}
         </div>
+        {dish ? <DishIngredients dish={dish} onChange={setChanged} /> : null}
         <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
           <div className="mfp-nutri-row">
             <p className="mfp-nutri-big" aria-live="polite">

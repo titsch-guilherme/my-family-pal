@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-DIARIO-006-servico-alimentacao
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-006
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 59a53171790605bc
-atualizado: 2026-12-25
+base: aadd1fb7d7414e0c
+atualizado: 2026-12-27
 ---
 
 # RF-ALI-DIARIO-006 · servico-alimentacao — Registrar a refeição planejada no cardápio ("Comi o planejado")
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r35 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-DIARIO-007` | **"Comi o planejado":** disponível em uma refeição do diário quando o cardápio da semana (rascunho ou aprovado) tem aquela refeição no dia. Abre a folha "Registrar <refeição>" com **cada item** da refeição planejada, marcado, com a **porção do membro** calculada no cardápio (`RN-ALI-CARDAPIO-004`), ou 1 porção para quem não tem meta. O membro desmarca o que não comeu, muda a quantidade ou troca um item (`RN-ALI-DIARIO-020`) e toca em **"Registrar tudo"**: o diário ganha **um registro por item** marcado, cada um com a ligação com a refeição do cardápio ("do cardápio"), editável e removível como qualquer registro. Aprovar ou mudar o cardápio depois não altera o diário. (folha e um registro por item decididos em 2026-12-16, DEC-526) |
+| `RN-ALI-DIARIO-007` | **"Comi o planejado":** disponível em uma refeição do diário quando o cardápio da semana (rascunho ou aprovado) tem aquela refeição no dia **e a refeição ainda não tem nenhum registro** (decidido em 2026-12-27, DEC-2363). Com qualquer registro na refeição, do cardápio ou não, a linha "No cardápio" e o botão somem; ao remover o último, voltam. Abre a folha "Registrar <refeição>" com **cada item** da refeição planejada, marcado, com a **porção do membro** e as quantidades dos flexíveis dele calculadas no cardápio (`RN-ALI-CARDAPIO-004`, `-018`), ou 1 porção para quem não tem meta. O membro desmarca o que não comeu, muda a quantidade ou troca um item (`RN-ALI-DIARIO-020`) e toca em **"Registrar tudo"**: o diário ganha **um registro por item** marcado, cada um com a ligação com a refeição do cardápio ("do cardápio"), editável e removível como qualquer registro. Aprovar ou mudar o cardápio depois não altera o diário. (folha e um registro por item decididos em 2026-12-16, DEC-526) |
 | `RN-ALI-DIARIO-020` | **Trocar um item:** ao trocar um item da refeição planejada por outro alimento ou receita, o app **sugere a quantidade que mantém as calorias** do item trocado (calorias do item ÷ calorias por unidade da medida padrão do novo item), arredondada ao passo da medida (0,25 porção numa receita; 5 g ou 5 ml, ou 0,25 unidade, num alimento). O membro pode mudar a quantidade antes de registrar. Sem calorias no item trocado, o novo item vem com a medida padrão. (decidido em 2026-12-16, DEC-526) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/regras-de-negocio/README.md).
@@ -68,6 +68,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Sem cardápio para a refeição | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-006.test.ts` |
 | C04 Membro sem meta | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-006.test.ts` |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-006.test.ts` |
+| C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-006.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-DIARIO-006] <título do cenário>`, para `grep -r RF-ALI-DIARIO-006 codigo/` achar todos.
 
@@ -87,9 +88,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Comi diferente` | `839cd5463b7b5ff3` |
 | Cenário | `Comi o planejado` | `95cebf0ef33ce05c` |
 | Cenário | `Membro sem meta` | `3716532504d8e7ef` |
+| Cenário | `Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)` | `1bea44393f68e357` |
 | Cenário | `Sem cardápio para a refeição` | `22323fb03c688db0` |
 | Cenário | `Trocar um item (decidido em 2026-12-16, DEC-526)` | `662e0289d7234d69` |
-| RN | `RN-ALI-DIARIO-007` | `1ca0c1e93e8055a6` |
+| RN | `RN-ALI-DIARIO-007` | `12460e70a1a1e91f` |
 | RN | `RN-ALI-DIARIO-020` | `51fafcee1133268c` |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` |
 | Contrato | `codigo/contratos/nutrition/events/DiaryEntriesLogged.v1.json` | `8438bf70eb8ab719` |
@@ -110,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada; status em implementação → a atualizar | Cenário `Comi diferente` (c6a0cf0c→839cd546); Cenário `Comi o planejado` (1a2bb64b→95cebf0e); Cenário `Membro sem meta` (24a70cd9→37165325); Cenário `Trocar um item (decidido em 2026-12-16, DEC-526)` (novo); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (1e5d8a30→9112ddfd); RF `RF-ALI-DIARIO-006` (5b5e6914→dcb40a31); RN `RN-ALI-DIARIO-007` (222a23a6→1ca0c1e9); RN `RN-ALI-DIARIO-020` (novo) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (9112ddfd→48ccb430) |
 | 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-27 | base alterada; status implementada → a atualizar | Cenário `Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)` (novo); RN `RN-ALI-DIARIO-007` (1ca0c1e9→12460e70) |

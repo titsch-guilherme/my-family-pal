@@ -31,8 +31,30 @@ export interface AssistantAction {
   readonly target?: { readonly displayName: string };
   /** Who asked, when not the person. */
   readonly requestedBy?: string;
+  /** The AI app that asked, over MCP (RF-IA-MCP-006). */
+  readonly client?: { readonly name: string };
   readonly undone?: boolean;
 }
+
+/** An AI app connected to the account of the person over MCP. */
+export interface McpClient {
+  readonly connectionId: string;
+  readonly name: string;
+  readonly connectedAt: string;
+  /** Missing until its first call. */
+  readonly lastUsedAt?: string;
+}
+
+/** What the person may do with other AI apps (RF-IA-MCP-002, -003, -007). Whoever was not granted learns nothing else. */
+export type McpAccess =
+  | { readonly access: 'not_granted' }
+  | {
+      readonly access: 'granted';
+      readonly serverUrl: string;
+      /** To be accepted when `acceptedVersion` is missing or behind `currentVersion`. */
+      readonly notice: { readonly currentVersion: number; readonly acceptedVersion?: number; readonly acceptedAt?: string };
+      readonly clients: readonly McpClient[];
+    };
 
 export interface AssistantRequest {
   readonly conversationId?: string;
@@ -101,4 +123,11 @@ export interface AssistantGateway {
   stop(conversationId: string, messageId: string): Promise<void>;
   /** The invite as it is now, from the family service. Fails when it is no longer open. Never kept: the link lets someone in. */
   invite(inviteId: string): Promise<SharedInvite>;
+  /** From the family service, like the three commands below. After one of them, waits until the answer has the change. */
+  mcpAccess(options?: { readonly signal?: AbortSignal }): Promise<McpAccess>;
+  /** The version of the text that was on the screen. */
+  acceptMcpNotice(noticeVersion: number): Promise<void>;
+  /** Also disconnects every AI app of the person. */
+  withdrawMcpNotice(): Promise<void>;
+  disconnectMcpClient(connectionId: string): Promise<void>;
 }

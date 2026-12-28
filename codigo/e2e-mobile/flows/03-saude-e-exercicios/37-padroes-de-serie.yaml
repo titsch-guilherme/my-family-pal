@@ -333,6 +333,15 @@ onFlowComplete:
     element: ".*1 exercício.*"
     direction: DOWN
     timeout: 30000
+# No iPhone o treino pode parar debaixo da barra de navegação, que recebe o toque no lugar dele: leva ao meio da tela antes.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: ".*1 exercício.*"
+          direction: DOWN
+          centerElement: true
 # O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
 - waitForAnimationToEnd
 - repeat:
