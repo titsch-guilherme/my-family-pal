@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACESSO-006
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [servico-backoffice, web-admin-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-ACESSO-006 — Gerir operadores
