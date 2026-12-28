@@ -127,6 +127,7 @@ test('[RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020] 29 limpar o dia e descartar o c
     const today = await days(page).evaluateAll((radios) => radios.findIndex((radio) => radio.checked || radio.getAttribute('aria-checked') === 'true'));
     other = today === 0 ? 1 : 0;
     await days(page).nth(other).click();
+    await expect(main(page).getByRole('article')).toHaveCount(4);
     const dishes = await main(page).getByRole('article').getByRole('heading', { level: 3 }).allInnerTexts();
     await days(page).nth(today).click();
     const confirm = await more(page, /^Limpar .*, \d+/);
@@ -139,7 +140,7 @@ test('[RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020] 29 limpar o dia e descartar o c
     for (const name of MEALS) await expect(choose(page, name)).toBeVisible();
     await expect(main(page)).toContainText('· aprovado');
     await days(page).nth(other).click();
-    expect(await main(page).getByRole('article').getByRole('heading', { level: 3 }).allInnerTexts()).toEqual(dishes);
+    await expect(main(page).getByRole('article').getByRole('heading', { level: 3 })).toHaveText(dishes);
     await days(page).nth(today).click();
   });
 
@@ -156,7 +157,7 @@ test('[RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020] 29 limpar o dia e descartar o c
     await settles(page, async () => {
       await expect(inDiary(page, 'Café da manhã').getByRole('button', { name: new RegExp(`^${BREAKFAST}, `) })).toBeVisible({ timeout: 5_000 });
       await expect(inDiary(page, 'Jantar').getByRole('button', { name: 'Comi o planejado' })).toBeVisible({ timeout: 5_000 });
-      await expect(inDiary(page, 'Almoço').getByRole('button', { name: 'Comi o planejado' })).toHaveCount(0);
+      await expect(inDiary(page, 'Almoço').getByRole('button', { name: 'Comi o planejado' })).toHaveCount(0, { timeout: 5_000 });
     });
   });
 
@@ -180,7 +181,7 @@ test('[RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020] 29 limpar o dia e descartar o c
     await openDiary(page);
     await settles(page, async () => {
       await expect(inDiary(page, 'Café da manhã').getByRole('button', { name: new RegExp(`^${BREAKFAST}, `) })).toBeVisible({ timeout: 5_000 });
-      await expect(main(page).getByRole('button', { name: 'Comi o planejado' })).toHaveCount(0);
+      await expect(main(page).getByRole('button', { name: 'Comi o planejado' })).toHaveCount(0, { timeout: 5_000 });
     });
     await openList(page);
     await settles(page, async () => {
