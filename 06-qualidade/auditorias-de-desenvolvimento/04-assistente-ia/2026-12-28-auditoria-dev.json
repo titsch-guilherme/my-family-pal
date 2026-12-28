@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
   "titulo": "04-assistente-ia",
-  "gerado_em": "2026-12-28T05:25:52",
-  "sha": "832ede99a",
+  "gerado_em": "2026-12-28T05:34:31",
+  "sha": "cb45296c2",
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -105,6 +105,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E7",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -119,82 +127,82 @@
             "nome": "[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP-009] 01 conectar e perder o acesso",
             "classe": "04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "52.601",
+            "tempo": "58.141",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C01 Nasce desligado: no tool reads or changes anything",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.573106128",
+            "tempo": "0.52376415",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C02 Liberar um membro não libera a família",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.030559885",
+            "tempo": "0.030854221",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C04 Acesso retirado: the next call is refused, with the same login",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.013085406",
+            "tempo": "0.012962376",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C06 the access does not go to another family",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.014201148",
+            "tempo": "0.015478399",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C05 Dependente não entra, even if the access were on record",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.011250603",
+            "tempo": "0.01204362",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C07 Assistente pausado: nothing is read, and the same client goes on after the pause",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.014210393",
+            "tempo": "0.015045455",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ],
@@ -352,7 +360,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E6",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -400,7 +408,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E6",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -511,7 +519,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E6",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -564,7 +572,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E6",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -603,7 +611,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E6",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -1088,6 +1096,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E6",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -1102,178 +1118,178 @@
             "nome": "[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP-009] 01 conectar e perder o acesso",
             "classe": "04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "52.601",
+            "tempo": "58.141",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-002] C09 Conta de e-mail e senha: with the Google of another e-mail, the client hears that there is no access",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.019208032",
+            "tempo": "0.019709596",
             "criterios": [
               "C09"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C01 Conectar: publishes where to sign in, and then acts as the person",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.366817496",
+            "tempo": "0.392118806",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C04 Sem login: 401 with the address of the metadata",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.012763194",
+            "tempo": "0.009835055",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C05 Cliente fora da lista",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.022576442",
+            "tempo": "0.033274952",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one of the operators’ pool",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006640182",
+            "tempo": "0.012080824",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one of the app, without an audience",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006930318",
+            "tempo": "0.007761461",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one issued to another server",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006679241",
+            "tempo": "0.007161573",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one without the scope",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006904009",
+            "tempo": "0.007759798",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one with a longer scope that only looks like it",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006877429",
+            "tempo": "0.006843917",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one expired",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006514675",
+            "tempo": "0.006734395",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one of identity",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006307317",
+            "tempo": "0.007025135",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one that nobody could disconnect",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006968015",
+            "tempo": "0.007347325",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one without the time of the login",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.009496827",
+            "tempo": "0.010555941",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one with a forged signature",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.007573636",
+            "tempo": "0.007126681",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ],
@@ -1453,7 +1469,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -1631,7 +1647,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -1688,7 +1704,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -1745,7 +1761,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -1784,7 +1800,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -1823,7 +1839,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -2395,6 +2411,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E6",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -2409,34 +2433,34 @@
             "nome": "[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP-009] 01 conectar e perder o acesso",
             "classe": "04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "52.601",
+            "tempo": "58.141",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-003] C02 Sem aceite não funciona: says where the notice is in the app",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.014522759",
+            "tempo": "0.012216286",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-003] C04 Voltar atrás: an ended connection has to sign in again",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.031793376",
+            "tempo": "0.022058034",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ],
@@ -2689,7 +2713,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -2818,7 +2842,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E5",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -3343,6 +3367,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E5",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -3357,168 +3389,168 @@
             "nome": "[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consultar e alterar",
             "classe": "04-assistente-ia/02-consultar-e-alterar.spec.mjs",
             "status": "passou",
-            "tempo": "48.213",
+            "tempo": "52.426",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "tools of the assistant > [RF-IA-MCP-004] C03 Lista conforme o papel",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.051617472",
+            "tempo": "0.040870544",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "tools of the assistant > [RF-IA-MCP-004] C06 Ferramentas de proposta ficam de fora, and nothing speaks of them",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.027276744",
+            "tempo": "0.024826934",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C02 Alterar: what is logged is in the diary",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.728034367",
+            "tempo": "0.798916941",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C04 O serviço dá a palavra final",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.176460096",
+            "tempo": "0.198611718",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C05 Outra família",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.205187316",
+            "tempo": "0.166203585",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C07 Ação que depende do aparelho",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.072414913",
+            "tempo": "0.081190821",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (legacy protocol) > [RF-IA-MCP-004] C01 Consultar",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.399131832",
+            "tempo": "0.388444694",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (legacy protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.03246916",
+            "tempo": "0.023032883",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (modern protocol) > [RF-IA-MCP-004] C01 Consultar",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.034482732",
+            "tempo": "0.033395802",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (modern protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.014712157",
+            "tempo": "0.014070956",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "the service has the last word > [RF-IA-MCP-004] C04 O serviço dá a palavra final: a tool of another role is refused, and nothing changes",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.023832962",
+            "tempo": "0.020391678",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "the service has the last word > [RF-IA-MCP-004] C05 Outra família: does not say whether the person exists",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.022307915",
+            "tempo": "0.022606471",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what depends on the device > [RF-IA-MCP-004] C07 Ação que depende do aparelho: the invite is created, and its link stays in the app",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.020405882",
+            "tempo": "0.017461754",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ],
@@ -3571,7 +3603,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E4",
+              "execucao": "E5",
               "resultado": "passou"
             },
             {
@@ -3607,7 +3639,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E4",
+              "execucao": "E5",
               "resultado": "passou"
             },
             {
@@ -3652,7 +3684,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E4",
+              "execucao": "E5",
               "resultado": "passou"
             },
             {
@@ -3688,7 +3720,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E4",
+              "execucao": "E5",
               "resultado": "passou"
             },
             {
@@ -3724,7 +3756,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E4",
+              "execucao": "E5",
               "resultado": "passou"
             },
             {
@@ -3760,7 +3792,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E4",
+              "execucao": "E5",
               "resultado": "passou"
             },
             {
@@ -3805,7 +3837,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E4",
+              "execucao": "E5",
               "resultado": "passou"
             },
             {
@@ -4085,6 +4117,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -4099,192 +4139,192 @@
             "nome": "[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consultar e alterar",
             "classe": "04-assistente-ia/02-consultar-e-alterar.spec.mjs",
             "status": "passou",
-            "tempo": "48.213",
+            "tempo": "52.426",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C01 Prévia primeiro: what goes away, in the words of the app, and nothing changes",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.359334053",
+            "tempo": "0.369026989",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C02 Confirmar: made once",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.032694273",
+            "tempo": "0.034142667",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C03 Confirmação que não vale: late, of another client, person or data",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.054133374",
+            "tempo": "0.044942574",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C03 asks again when what is there is no longer what the person saw",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.018128281",
+            "tempo": "0.01947593",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C04 Só no app: says where, and reads only who the person is",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.02135132",
+            "tempo": "0.021905918",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C06 Exigência a mais da equipe: only ever raises the level",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.03434059",
+            "tempo": "0.027329155",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C07 Muitas alterações seguidas: the 6th in 5 minutes has a preview, over all the clients",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.053364558",
+            "tempo": "0.067917151",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C01 no tool of simple or reinforced confirmation sends a command on its first call (RNF-MCPMEM-SEG-004)",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.103090922",
+            "tempo": "0.1134683",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in DynamoDB > [RF-IA-MCP-005] C07 gives 5 free changes in 5 minutes, also to calls at the same time",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.00177278",
+            "tempo": "0.0018671",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in DynamoDB > [RF-IA-MCP-005] C03 uses a confirmation once, in time, and only as it was given",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.000727975",
+            "tempo": "0.000638784",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in memory > [RF-IA-MCP-005] C07 gives 5 free changes in 5 minutes, also to calls at the same time",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.00034786",
+            "tempo": "0.000296541",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in memory > [RF-IA-MCP-005] C03 uses a confirmation once, in time, and only as it was given",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.000240912",
+            "tempo": "0.000195934",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-005] C02 Confirmar: a recipe created here is deleted once",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.236620641",
+            "tempo": "0.261299958",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (legacy protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.03246916",
+            "tempo": "0.023032883",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (modern protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.014712157",
+            "tempo": "0.014070956",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ]
@@ -4320,7 +4360,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -4356,7 +4396,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -4392,7 +4432,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -4428,7 +4468,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -4455,7 +4495,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -4518,7 +4558,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -4829,6 +4869,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -4903,58 +4951,58 @@
             "nome": "[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consultar e alterar",
             "classe": "04-assistente-ia/02-consultar-e-alterar.spec.mjs",
             "status": "passou",
-            "tempo": "48.213",
+            "tempo": "52.426",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "what goes on record > [RF-IA-MCP-006] C01 Ação com o nome do cliente: before it goes out, and with what came of it",
             "classe": "tests/records.test.ts",
             "status": "passou",
-            "tempo": "0.368164068",
+            "tempo": "0.392409485",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what goes on record > [RF-IA-MCP-006] C03 Sem valores de saúde: the client gets the value, and the record does not",
             "classe": "tests/records.test.ts",
             "status": "passou",
-            "tempo": "0.02926047",
+            "tempo": "0.031878573",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what goes on record > [RF-IA-MCP-006] C04 Tentativa recusada: by the service, before or after the preview",
             "classe": "tests/records.test.ts",
             "status": "passou",
-            "tempo": "0.021010761",
+            "tempo": "0.021443697",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what goes on record > [RF-IA-MCP-006] C04 Tentativa recusada: also what this channel did not let through",
             "classe": "tests/records.test.ts",
             "status": "passou",
-            "tempo": "0.031467783",
+            "tempo": "0.032937919",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ],
@@ -5066,7 +5114,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -5188,7 +5236,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -5256,7 +5304,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -5669,6 +5717,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E7",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -5683,22 +5739,22 @@
             "nome": "[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP-009] 01 conectar e perder o acesso",
             "classe": "04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "52.601",
+            "tempo": "58.141",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-007] C02 Desconectar: an ended connection has to sign in again",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.021315253",
+            "tempo": "0.025800303",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ],
@@ -5953,7 +6009,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E6",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -6529,6 +6585,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -6543,106 +6607,106 @@
             "nome": "[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consultar e alterar",
             "classe": "04-assistente-ia/02-consultar-e-alterar.spec.mjs",
             "status": "passou",
-            "tempo": "48.213",
+            "tempo": "52.426",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "what the server keeps, in DynamoDB > [RF-IA-MCP-008] C02 counts the calls of the minute and of the day",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.036068503",
+            "tempo": "0.035589383",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in memory > [RF-IA-MCP-008] C02 counts the calls of the minute and of the day",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.00599154",
+            "tempo": "0.006976303",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "the service has the last word > [RF-IA-MCP-008] C01 Regra do app: the code and the message of the service",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.020421127",
+            "tempo": "0.017501058",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C03 Texto dos dados não é instrução",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.017605755",
+            "tempo": "0.016230133",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C04 Resposta longa: pages of 100, to the last item",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.020191096",
+            "tempo": "0.020960297",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C04 leaves the pages of a contract that has them to the service, which gives 100 at most",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.011091746",
+            "tempo": "0.0119036",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C02 Limite de chamadas: 60 in a minute, over all the clients of the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.189820319",
+            "tempo": "0.183196601",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C05 Não gasta o teto do assistente: nothing goes to the assistant nor to a model",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.015832866",
+            "tempo": "0.017218886",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ]
@@ -6678,7 +6742,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -6714,7 +6778,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -6750,7 +6814,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -6786,7 +6850,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -7032,6 +7096,14 @@
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-28",
+          "sha": "82b6515bc",
+          "onde": "dev (cliente MCP de teste)",
+          "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
+          "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
         }
       ],
       "a_revalidar": null,
@@ -7046,34 +7118,34 @@
             "nome": "[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP-009] 01 conectar e perder o acesso",
             "classe": "04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "52.601",
+            "tempo": "58.141",
             "criterios": [],
             "suite": "e2e",
-            "sha": "1e03f83c8",
-            "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+            "sha": "82b6515bc",
+            "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
           },
           {
             "nome": "test client (RF-IA-MCP-009) > [RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: the check of the access is told that only a test account may",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.029369767",
+            "tempo": "0.033742882",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           },
           {
             "nome": "test client (RF-IA-MCP-009) > [RF-IA-MCP-009] C04 Prod não tem a entrada de teste",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.000683131",
+            "tempo": "0.000356345",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "1e03f83c8",
+            "sha": "82b6515bc",
             "sha_publicado": ""
           }
         ],
@@ -7229,7 +7301,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
@@ -7265,7 +7337,7 @@
               "nivel": "E2E",
               "teste": "`codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs`",
               "onde": "dev (cliente MCP de teste)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
@@ -45911,12 +45983,12 @@
       "falhou": 0,
       "pulou": 0,
       "total": 2,
-      "sha": "1e03f83c8",
-      "data": "2026-12-28T05:22:12",
+      "sha": "82b6515bc",
+      "data": "2026-12-28T05:33:45",
       "comando": "MFP_E2E_OUTPUT_DIR=\"/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/mcp-membros__e2e\" MFP_E2E_JUNIT=\"/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/mcp-membros__e2e.xml\" node_modules/.bin/playwright test --trace off journeys/04-assistente-ia/",
       "codigo_saida": 0,
       "maquina": "Linux",
-      "sha_publicado": "b1b5da2bc8c6356f191302ff8b56638dfd60d564"
+      "sha_publicado": "9bd1bbddadb92c6f999e8c0bcd5fd0923a7bbe93"
     },
     {
       "componente": "mcp-membros",
@@ -45926,8 +45998,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 108,
-      "sha": "1e03f83c8",
-      "data": "2026-12-28T05:20:27",
+      "sha": "82b6515bc",
+      "data": "2026-12-28T05:31:49",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/mcp-membros__mcp-membros.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
