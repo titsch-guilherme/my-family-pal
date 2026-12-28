@@ -206,6 +206,13 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let danger: Bool
     let leading: Leading
     let trailing: Trailing
+    private var seal: String?
+    private var notice: String?
+
+    /// A success seal over the title ("Melhor para o dia").
+    public func seal(_ text: String?) -> Self { var c = self; c.seal = text; return c }
+    /// What to know before choosing the item, under its meta, in the warning color.
+    public func notice(_ text: String?) -> Self { var c = self; c.notice = text; return c }
 
     /// `showsTrailing: false`: linha sem nada à direita, sem o vão de 12 pt (no CSS o elemento não existe).
     public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = false,
@@ -220,6 +227,7 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
         let row = HStack(spacing: MfpSpace.s3) {
             leading
             VStack(alignment: .leading, spacing: 2) {
+                if let seal { MfpBadge(seal, tone: .success).padding(.bottom, 2) }
                 if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
                 // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
                 Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(1)
@@ -227,6 +235,13 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                 if let meta {
                     Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
                         .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                }
+                if let notice {
+                    HStack(alignment: .top, spacing: 6) {
+                        MfpStrokeIcon("M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z", size: 16)
+                        Text(notice).font(MfpFont.sans(13, .footnote, .medium)).mfpLineHeight(1.35, size: 13).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .foregroundStyle(MfpColor.warningFg).padding(.top, 2)
                 }
             }
             // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
@@ -314,13 +329,17 @@ public struct MfpProgressBar: View {
     let showLabel: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = -0.4
+    private var thin = false
+
+    /// 6 pt, beside other bars ("Cobertura do dia").
+    public func thinner() -> Self { var c = self; c.thin = true; return c }
 
     public init(_ label: String, value: Double? = nil, large: Bool = false, module: MfpModule? = nil, showLabel: Bool = true) {
         self.label = label; self.value = value; self.large = large; self.module = module; self.showLabel = showLabel
     }
 
     public var body: some View {
-        let height: CGFloat = large ? 12 : 8
+        let height: CGFloat = large ? 12 : thin ? 6 : 8
         let fill = module?.foreground ?? MfpColor.progressFill
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
             GeometryReader { geo in

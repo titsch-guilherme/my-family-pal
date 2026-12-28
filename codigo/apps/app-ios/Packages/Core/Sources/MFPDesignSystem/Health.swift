@@ -124,34 +124,6 @@ public struct MfpMiniAvatar: View {
 
 // MARK: - Sheet contained e busca
 
-/// Item de ação de uma folha: ícone de 24, título 16/500, meta 14 (56 pt; 64 com meta).
-public struct MfpSheetRow: View {
-    let glyph: String
-    let title: String
-    let meta: String?
-    let danger: Bool
-    let action: () -> Void
-    public init(glyph: String, title: String, meta: String? = nil, danger: Bool = false, action: @escaping () -> Void) {
-        self.glyph = glyph; self.title = title; self.meta = meta; self.danger = danger; self.action = action
-    }
-    public var body: some View {
-        Button(action: action) {
-            HStack(spacing: MfpSpace.s4) {
-                MfpStrokeIcon(glyph).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textSecondary)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
-                    if let meta { Text(meta).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary) }
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, MfpSpace.s6)
-            .frame(minHeight: meta == nil ? 56 : 64)
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 /// `mfp-field--leading` com o rótulo só para leitores de tela (busca).
 public struct MfpSearchField: View {
     let label: String
