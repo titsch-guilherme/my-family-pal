@@ -124,7 +124,10 @@ test('[RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020] 29 limpar o dia e descartar o c
   let other;
   await test.step('limpar o dia: cancelar mantém as quatro refeições; confirmar tira só as de hoje, e o cardápio continua aprovado (CARDAPIO-019 C01 e C02)', async () => {
     await openMenu(page);
+    await expect(days(page)).toHaveCount(7);
+    await expect(main(page).getByRole('article')).toHaveCount(4);
     const today = await days(page).evaluateAll((radios) => radios.findIndex((radio) => radio.checked || radio.getAttribute('aria-checked') === 'true'));
+    expect(today).toBeGreaterThanOrEqual(0);
     other = today === 0 ? 1 : 0;
     await days(page).nth(other).click();
     await expect(main(page).getByRole('article')).toHaveCount(4);
