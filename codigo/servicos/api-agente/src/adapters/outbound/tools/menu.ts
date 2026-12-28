@@ -200,3 +200,22 @@ export const approveWeeklyMenu = card(async (read, { menuId, weekStart }, contex
   if (menu.status === 'approved') return invalid('This menu is already approved.');
   return { title: 'menu.approveTitle', params: { range: rangeOf(menu.weekStart, context) }, details: [['effect', { text: 'menu.approveBody' }]], confirm: 'menu.approve' };
 });
+
+export const clearMenuDay = card(async (read, { menuId, date }, context) => {
+  const menu = await menuWith(read, menuId, date);
+  if (isRefusal(menu)) return menu;
+  const count = menu.meals.filter((each) => each.date === date).length;
+  if (count === 0) return invalid('This day already has no meals in the menu.');
+  return {
+    title: 'menu.clearDayTitle',
+    params: { day: dayLabel(String(date), context) },
+    details: [['effect', count === 1 ? { text: 'menu.clearDayBodyOne' } : { text: 'menu.clearDayBody', params: { count: String(count) } }]],
+    confirm: 'menu.clearDay',
+  };
+});
+
+export const discardWeeklyMenu = card(async (read, { menuId, weekStart }, context) => {
+  const menu = await menuWith(read, menuId, weekStart);
+  if (isRefusal(menu)) return menu;
+  return { title: 'menu.discardTitle', params: { range: rangeOf(menu.weekStart, context) }, details: [['effect', { text: 'menu.discardBody' }]], confirm: 'menu.discard', irreversible: true };
+});

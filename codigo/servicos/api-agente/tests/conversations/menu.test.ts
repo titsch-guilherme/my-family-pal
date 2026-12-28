@@ -121,6 +121,26 @@ describe('the menu of a week, with the real services', () => {
     expect(await refused(world, 'approve_weekly_menu', { menuId, weekStart: WEEK })).toContain('already approved');
   });
 
+  it('[RF-ALI-CARDAPIO-019] a day is cleared after a touch, and the card says how many meals leave', async () => {
+    const { world, menuId } = await setup();
+    const card = await ask(world, 'clear_menu_day', { menuId, date: '2026-12-12' }, false);
+    expect(card).toMatchObject({ titleKey: 'menu.clearDayTitle', titleParams: { day: '12 de dezembro' }, details: [{ value: 'As 4 refeições desse dia saem do cardápio da família. O que já está no diário continua lá.' }], confirmLabelKey: 'menu.clearDay' });
+    expect(await dishAt(world, '2026-12-12', 'dinner')).toBeDefined();
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await menuOf(world))?.meals).toHaveLength(24);
+    expect(await refused(world, 'clear_menu_day', { menuId, date: '2026-12-12' })).toContain('already has no meals');
+  });
+
+  it('[RF-ALI-CARDAPIO-020] is discarded after a touch, with the warning that there is no undo', async () => {
+    const { world, menuId } = await setup();
+    const card = await ask(world, 'discard_weekly_menu', { menuId, weekStart: WEEK }, false);
+    expect(card).toMatchObject({ titleKey: 'menu.discardTitle', titleParams: { range: '7 a 13 de dezembro' }, consequenceKey: 'assistant.confirm.irreversible', confirmLabelKey: 'menu.discard' });
+    expect((await menuOf(world))?.meals).toHaveLength(28);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await menuOf(world))?.status).toBe('discarded');
+    expect(await refused(world, 'discard_weekly_menu', { menuId, weekStart: WEEK })).toContain('no such menu');
+  });
+
   it('is repeated right away in an empty week, and only after a touch where there is one', async () => {
     const { world, menuId } = await setup();
     const repeat = { sourceWeekStart: WEEK, targetWeekStart: NEXT_WEEK };

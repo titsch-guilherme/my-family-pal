@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/ClearMenuDay.v1.json",
+  "title": "ClearMenuDay",
+  "description": "Tira do cardápio todas as refeições de um dia; os outros dias não mudam e o aprovado continua aprovado, com a alteração registrada.",
+  "x-contract": {
+    "id": "CMD-ClearMenuDay",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/ClearMenuDay",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-WeeklyMenuUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-019"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "clear_menu_day",
+    "confirmation": "simple",
+    "description": "Tira do cardápio todas as refeições de um dia; os outros dias não mudam e o aprovado continua aprovado, com a alteração registrada."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "menuId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    }
+  },
+  "required": [
+    "familyId",
+    "menuId",
+    "date"
+  ]
+}

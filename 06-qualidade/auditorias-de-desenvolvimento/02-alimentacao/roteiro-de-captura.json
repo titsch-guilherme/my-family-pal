@@ -2623,10 +2623,13 @@
    "rfs": [
     "RF-ALI-CARDAPIO-001",
     "RF-ALI-CARDAPIO-002",
-    "RF-ALI-CARDAPIO-012"
+    "RF-ALI-CARDAPIO-012",
+    "RF-ALI-CARDAPIO-016"
    ],
    "criterios": [
-    "RF-ALI-CARDAPIO-001:C02"
+    "RF-ALI-CARDAPIO-001:C02",
+    "RF-ALI-CARDAPIO-016:C01",
+    "RF-ALI-CARDAPIO-016:C02"
    ],
    "descricao": "Semana sem cardápio",
    "plataformas": [
@@ -2791,8 +2794,41 @@
    ],
    "descricao": "Gerando há mais de 15 segundos",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
+   "web": {
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "sessao": {
+       "mfp.dev-fake.slow": "generateMenu"
+      }
+     },
+     {
+      "ir": "menu?week=2026-12-14"
+     },
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 16500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
    "como_chegar": "Cardapio, estado `gerandoDemorado` do protótipo: Gerando há mais de 15 segundos"
   },
   {
@@ -2805,11 +2841,37 @@
    "criterios": [
     "C06"
    ],
-   "descricao": "Gerando com o movimento reduzido: a cena parada",
+   "descricao": "Gerando com movimento reduzido: cena parada",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `gerandoMovimentoReduzido` do protótipo: Gerando com o movimento reduzido: a cena parada"
+   "web": {
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Gerando o cardápio"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ],
+    "movimento_reduzido": true
+   },
+   "como_chegar": "Cardapio, estado `gerandoMovimentoReduzido` do protótipo: Gerando com movimento reduzido: cena parada"
   },
   {
    "id": "cardapio-rascunho",
@@ -3090,12 +3152,14 @@
    "estado": "refeicao",
    "rfs": [
     "RF-ALI-CARDAPIO-004",
-    "RF-ALI-RESTRICAO-004"
+    "RF-ALI-RESTRICAO-004",
+    "RF-ALI-CARDAPIO-015"
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-004:C01",
     "RF-ALI-CARDAPIO-004:C02",
-    "RF-ALI-RESTRICAO-004:C04"
+    "RF-ALI-RESTRICAO-004:C04",
+    "RF-ALI-CARDAPIO-015:C03"
    ],
    "descricao": "Ajustar uma refeição, restrição de quem come",
    "plataformas": [
@@ -3119,10 +3183,12 @@
    "tela": "Cardapio",
    "estado": "refeicaoFlexivel",
    "rfs": [
-    "RF-ALI-CARDAPIO-014"
+    "RF-ALI-CARDAPIO-014",
+    "RF-ALI-CARDAPIO-015"
    ],
    "criterios": [
-    "C08"
+    "RF-ALI-CARDAPIO-014:C08",
+    "RF-ALI-CARDAPIO-015:C01"
    ],
    "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
    "plataformas": [
@@ -3151,11 +3217,39 @@
    "criterios": [
     "C01"
    ],
-   "descricao": "Ajustar refeição com o arroz mudado: o dia de antes e o de agora",
+   "descricao": "Ajustar o arroz: o dia da pessoa muda antes de salvar",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `refeicaoFlexivelAjustada` do protótipo: Ajustar refeição com o arroz mudado: o dia de antes e o de agora"
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Arroz branco cru, em gramas",
+       "valor": "100"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelAjustada` do protótipo: Ajustar o arroz: o dia da pessoa muda antes de salvar"
   },
   {
    "id": "cardapio-refeicao-flexivel-marina",
@@ -3167,11 +3261,45 @@
    "criterios": [
     "C02"
    ],
-   "descricao": "Ajustar refeição de outra pessoa, com o dia dela",
+   "descricao": "Ajustar para Marina: o impacto é no dia dela",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `refeicaoFlexivelMarina` do protótipo: Ajustar refeição de outra pessoa, com o dia dela"
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "passos": [
+     {
+      "clicar": "Marina"
+     },
+     {
+      "pausa": 400
+     },
+     {
+      "preencher": {
+       "campo": "Arroz branco cru, em gramas",
+       "valor": "50"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelMarina` do protótipo: Ajustar para Marina: o impacto é no dia dela"
   },
   {
    "id": "cardapio-refeicao-flexivel-lia",
@@ -3183,27 +3311,79 @@
    "criterios": [
     "C05"
    ],
-   "descricao": "Ajustar refeição de quem não tem meta: só o total do dia",
+   "descricao": "Ajustar para Lia, sem meta: só o total do dia",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `refeicaoFlexivelLia` do protótipo: Ajustar refeição de quem não tem meta: só o total do dia"
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "passos": [
+     {
+      "clicar": "Lia"
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelLia` do protótipo: Ajustar para Lia, sem meta: só o total do dia"
   },
   {
    "id": "cardapio-trocar-receita",
    "tela": "Cardapio",
    "estado": "trocarReceita",
    "rfs": [
+    "RF-ALI-CARDAPIO-004",
     "RF-ALI-CARDAPIO-015"
    ],
    "criterios": [
-    "C03"
+    "RF-ALI-CARDAPIO-004:C01",
+    "RF-ALI-CARDAPIO-015:C03"
    ],
-   "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+   "descricao": "Trocar a receita: porções que mantêm as calorias",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `trocarReceita` do protótipo: Ajustar refeição com outra receita: a porção sugerida e a barra dela"
+   "web": {
+    "rota": "menu/meal?date=2026-12-08&meal=lunch",
+    "passos": [
+     {
+      "clicar": "Trocar a receita"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Salada de grão-de-bico"
+     },
+     {
+      "pausa": 1200
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `trocarReceita` do protótipo: Trocar a receita: porções que mantêm as calorias"
   },
   {
    "id": "cardapio-montar-continuar",
@@ -3217,8 +3397,48 @@
    ],
    "descricao": "Montagem parada no meio: continuar ou descartar",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Voltar"
+     },
+     {
+      "pausa": 400
+     },
+     {
+      "clicar": "Voltar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
    "como_chegar": "Cardapio, estado `montarContinuar` do protótipo: Montagem parada no meio: continuar ou descartar"
   },
   {
@@ -3231,11 +3451,30 @@
    "criterios": [
     "C01"
    ],
-   "descricao": "Passo a passo: semana e refeições para planejar",
+   "descricao": "Semana e refeições para planejar",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarInicio` do protótipo: Passo a passo: semana e refeições para planejar"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "pausa": 400
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarInicio` do protótipo: Semana e refeições para planejar"
   },
   {
    "id": "cardapio-montar-dia",
@@ -3248,11 +3487,39 @@
     "C03",
     "C05"
    ],
-   "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+   "descricao": "Escolher as refeições do dia, com sugestões e a cobertura",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarDia` do protótipo: Passo a passo: escolher as refeições do dia, com sugestões e a cobertura"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarDia` do protótipo: Escolher as refeições do dia, com sugestões e a cobertura"
   },
   {
    "id": "cardapio-montar-todas",
@@ -3264,27 +3531,107 @@
    "criterios": [
     "C05"
    ],
-   "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+   "descricao": "Todas as receitas, com aviso de restrição",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarTodas` do protótipo: Passo a passo: todas as receitas, com aviso de restrição"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Ver todas"
+     },
+     {
+      "pausa": 600
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarTodas` do protótipo: Todas as receitas, com aviso de restrição"
   },
   {
    "id": "cardapio-montar-dia-pronto",
    "tela": "Cardapio",
    "estado": "montarDiaPronto",
    "rfs": [
-    "RF-ALI-CARDAPIO-016"
+    "RF-ALI-CARDAPIO-016",
+    "RF-ALI-CARDAPIO-017"
    ],
    "criterios": [
-    "C04"
+    "RF-ALI-CARDAPIO-016:C03",
+    "RF-ALI-CARDAPIO-016:C04",
+    "RF-ALI-CARDAPIO-017:C01"
    ],
-   "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+   "descricao": "Dia pronto, com a quantidade de cada um",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarDiaPronto` do protótipo: Passo a passo: dia pronto, com a quantidade de cada um"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Tofu xadrez"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Vitamina de morango"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Omelete de legumes"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarDiaPronto` do protótipo: Dia pronto, com a quantidade de cada um"
   },
   {
    "id": "cardapio-montar-repetir",
@@ -3296,11 +3643,78 @@
    "criterios": [
     "C06"
    ],
-   "descricao": "Passo a passo: repetir uma refeição em outros dias",
+   "descricao": "Repetir uma refeição em outros dias",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarRepetir` do protótipo: Passo a passo: repetir uma refeição em outros dias"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Tofu xadrez"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Vitamina de morango"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Omelete de legumes"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": "Repetir café da manhã em outros dias"
+     },
+     {
+      "pausa": 400
+     },
+     {
+      "marcar": "Terça, 15"
+     },
+     {
+      "marcar": "Quarta, 16"
+     },
+     {
+      "marcar": "Quinta, 17"
+     },
+     {
+      "pausa": 300
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarRepetir` do protótipo: Repetir uma refeição em outros dias"
   },
   {
    "id": "cardapio-montar-copiar",
@@ -3310,13 +3724,75 @@
     "RF-ALI-CARDAPIO-016"
    ],
    "criterios": [
-    "C14"
+    "C14",
+    "C16"
    ],
-   "descricao": "Passo a passo: copiar do dia anterior",
+   "descricao": "Copiar do dia anterior",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarCopiar` do protótipo: Passo a passo: copiar do dia anterior"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Tofu xadrez"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Vitamina de morango"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Omelete de legumes"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Próximo dia"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Mingau de aveia"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Copiar de segunda"
+     },
+     {
+      "pausa": 500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarCopiar` do protótipo: Copiar do dia anterior"
   },
   {
    "id": "cardapio-montar-copiar-primeiro",
@@ -3328,11 +3804,42 @@
    "criterios": [
     "C15"
    ],
-   "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+   "descricao": "No primeiro dia, copiar do cardápio da semana anterior",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarCopiarPrimeiro` do protótipo: Passo a passo: no primeiro dia, copiar do cardápio da semana anterior"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Copiar de domingo, 13"
+     },
+     {
+      "pausa": 500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarCopiarPrimeiro` do protótipo: No primeiro dia, copiar do cardápio da semana anterior"
   },
   {
    "id": "cardapio-montar-copiado",
@@ -3344,11 +3851,84 @@
    "criterios": [
     "C14"
    ],
-   "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+   "descricao": "O jantar de segunda copiado no almoço de terça",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarCopiado` do protótipo: Passo a passo: o jantar de segunda copiado no almoço de terça"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Pão com ovos mexidos"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Tofu xadrez"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Vitamina de morango"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Omelete de legumes"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Próximo dia"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Mingau de aveia"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Copiar de segunda"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": {
+       "texto": "Omelete de legumes",
+       "ultimo": true
+      }
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarCopiado` do protótipo: O jantar de segunda copiado no almoço de terça"
   },
   {
    "id": "cardapio-montar-completando",
@@ -3360,11 +3940,36 @@
    "criterios": [
     "C08"
    ],
-   "descricao": "Passo a passo: completando com o app, com a mesma cena",
+   "descricao": "Completando com o app, com a mesma cena",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarCompletando` do protótipo: Passo a passo: completando com o app, com a mesma cena"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Completar com o app"
+     },
+     {
+      "esperar": "Abrindo o caderno de receitas"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarCompletando` do protótipo: Completando com o app, com a mesma cena"
   },
   {
    "id": "cardapio-montar-resumo",
@@ -3376,11 +3981,39 @@
    "criterios": [
     "C08"
    ],
-   "descricao": "Passo a passo: resumo da semana",
+   "descricao": "Resumo da semana",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarResumo` do protótipo: Passo a passo: resumo da semana"
+   "web": {
+    "rota": "menu/plan?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Completar com o app"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarResumo` do protótipo: Resumo da semana"
   },
   {
    "id": "cardapio-montar-substituir",
@@ -3392,11 +4025,75 @@
    "criterios": [
     "C09"
    ],
-   "descricao": "Passo a passo: a semana já tem cardápio",
+   "descricao": "A semana já tem cardápio: confirmação",
    "plataformas": [
-    "and"
+    "web",
+    "and",
+    "ios"
    ],
-   "como_chegar": "Cardapio, estado `montarSubstituir` do protótipo: Passo a passo: a semana já tem cardápio"
+   "web": {
+    "rota": "menu?week=2026-12-14&persona=montar",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "pausa": 4500
+     },
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "pausa": 400
+     },
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "pausa": 400
+     },
+     {
+      "clicar": "Montar passo a passo"
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": "Começar"
+     },
+     {
+      "pausa": 900
+     },
+     {
+      "clicar": "Completar com o app"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "clicar": "Criar cardápio"
+     },
+     {
+      "pausa": 500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `montarSubstituir` do protótipo: A semana já tem cardápio: confirmação"
   },
   {
    "id": "cardapio-duplicar-refeicao",
@@ -3607,6 +4304,240 @@
     ]
    },
    "como_chegar": "Cardapio, estado `hojeFlexivel` do protótipo: Hoje com ingredientes ajustados à meta de quem vê"
+  },
+  {
+   "id": "cardapio-mais-acoes",
+   "tela": "Cardapio",
+   "estado": "maisAcoes",
+   "rfs": [
+    "RF-ALI-CARDAPIO-019",
+    "RF-ALI-CARDAPIO-020"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-019:C01",
+    "RF-ALI-CARDAPIO-020:C01"
+   ],
+   "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "pausa": 500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `maisAcoes` do protótipo: Mais ações: gerar, repetir, limpar o dia e descartar"
+  },
+  {
+   "id": "cardapio-limpar-dia",
+   "tela": "Cardapio",
+   "estado": "limparDia",
+   "rfs": [
+    "RF-ALI-CARDAPIO-019"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Confirmação de limpar o dia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Limpar sábado, 12"
+     },
+     {
+      "pausa": 500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `limparDia` do protótipo: Confirmação de limpar o dia"
+  },
+  {
+   "id": "cardapio-dia-limpo",
+   "tela": "Cardapio",
+   "estado": "diaLimpo",
+   "rfs": [
+    "RF-ALI-CARDAPIO-019"
+   ],
+   "criterios": [
+    "C01",
+    "C03"
+   ],
+   "descricao": "Dia limpo, com o aviso",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Limpar sábado, 12"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": {
+       "texto": "Limpar o dia",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "ficou sem refeições"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `diaLimpo` do protótipo: Dia limpo, com o aviso"
+  },
+  {
+   "id": "cardapio-descartar",
+   "tela": "Cardapio",
+   "estado": "descartar",
+   "rfs": [
+    "RF-ALI-CARDAPIO-020"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Confirmação de descartar o cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Descartar o cardápio"
+     },
+     {
+      "pausa": 500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `descartar` do protótipo: Confirmação de descartar o cardápio"
+  },
+  {
+   "id": "cardapio-descartado",
+   "tela": "Cardapio",
+   "estado": "descartado",
+   "rfs": [
+    "RF-ALI-CARDAPIO-020"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Descartar o cardápio"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": {
+       "texto": "Descartar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "descartado."
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `descartado` do protótipo: Cardápio descartado: a semana volta a ficar sem cardápio"
   },
   {
    "id": "compras-lista",

@@ -72,6 +72,8 @@ export const routes = {
   menu: {
     root: () => '/menu',
     week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
+    /** Making the menu step by step (RF-ALI-CARDAPIO-016): the start, one of its days or `summary`. */
+    plan: (weekStart: string, step?: string) => `/menu/plan?week=${seg(weekStart)}${step ? `&step=${seg(step)}` : ''}`,
     /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
     today: () => '/menu/today',
     /** The family's shopping list (RF-ALI-COMPRAS-001). */

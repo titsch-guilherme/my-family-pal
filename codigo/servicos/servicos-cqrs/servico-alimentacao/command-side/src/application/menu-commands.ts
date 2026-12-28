@@ -1,5 +1,5 @@
 // Commands of the family's weekly menu (capability cardapio-semanal; contracts CMD-GenerateWeeklyMenu,
-// -UpdateMenuMeal, -ApproveWeeklyMenu, -DuplicateMeal, -DuplicateWeeklyMenu). Adults plan; dependents only view
+// -UpdateMenuMeal, -ApproveWeeklyMenu, -DuplicateMeal, -DuplicateWeeklyMenu, -ClearMenuDay, -DiscardWeeklyMenu). Adults plan; dependents only view
 // (RN-ALI-CARDAPIO-013). One record per family and week, id `<weekStart>` (RN-ALI-CARDAPIO-001).
 
 import type { CommandOutput } from '@mfp/service-kit';
@@ -14,7 +14,9 @@ import {
   approve,
   assertNotPast,
   checkWeekStart,
+  clearDay,
   copyOfWeek,
+  discard,
   dishOfFood,
   foodIdsOf,
   duplicateMeal,
@@ -35,6 +37,7 @@ import { chosenDishes, plansLateSnack, type MealChoice } from '../domain/menu-pl
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
+import { listMenus, weekOf } from './menu-records.ts';
 import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
 import { familyFoods, foodLoader, shoppingList } from './shopping-commands.ts';
 
@@ -89,6 +92,10 @@ export interface DuplicateWeeklyMenuBody {
   readonly sourceWeekStart: string;
   readonly targetWeekStart: string;
   readonly replaceExisting?: boolean;
+}
+
+export interface ClearMenuDayBody extends MenuRef {
+  readonly date: string;
 }
 
 export const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
@@ -181,15 +188,15 @@ export function menuCommands(deps: MenuDeps) {
   const shopping = shoppingList(deps);
 
   const findMenu = async (ref: MenuRef): Promise<StoredRecord<WeeklyMenu>> => {
-    const found = (await deps.store.list<WeeklyMenu>(ref.familyId, 'menu')).find((r) => r.data.menuId === ref.menuId);
+    const found = (await listMenus(deps.store, ref.familyId)).find((r) => r.data.menuId === ref.menuId);
     if (!found) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
     return found;
   };
 
   /** RN-ALI-CARDAPIO-001/-002: one menu per week; replacing needs the flag the client sends after the confirmation. */
   const existingFor = async (familyId: string, weekStart: string, replace: boolean | undefined) => {
-    const current = await deps.store.get<WeeklyMenu>(familyId, 'menu', weekStart);
-    if (current && !replace) throw new ConflictError('The week already has a menu; confirm to replace it.', 'menu-exists');
+    const current = await weekOf(deps.store, familyId, weekStart);
+    if (current.menu && !replace) throw new ConflictError('The week already has a menu; confirm to replace it.', 'menu-exists');
     return current;
   };
 
@@ -237,17 +244,17 @@ export function menuCommands(deps: MenuDeps) {
           weekStart,
           recipes: dishes,
           members,
-          includeLateSnack: plansLateSnack(body.options?.includeLateSnack, choices, current?.data.includeLateSnack),
+          includeLateSnack: plansLateSnack(body.options?.includeLateSnack, choices, current.menu?.includeLateSnack),
           constraints,
           categoryOf: (foodId) => categories.get(foodId) ?? null,
-          ...(body.plan ? { plan: { chosen: chosenDishes(choices, dishes, weekStart), missing: body.plan.missing, ...(current ? { past: { before: today(env), meals: current.data.meals } } : {}) } } : {}),
+          ...(body.plan ? { plan: { chosen: chosenDishes(choices, dishes, weekStart), missing: body.plan.missing, past: { before: today(env), meals: current.menu?.meals ?? [] } } } : {}),
           createdBy: member.memberId,
           now: now(),
-          previousVersion: current?.version ?? 0,
+          previousVersion: current.version,
         });
         return {
-          puts: [putMenu(menu, current?.version ?? 0)],
-          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current), mealCount: menu.meals.length } })],
+          puts: [putMenu(menu, current.version)],
+          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current.menu), mealCount: menu.meals.length } })],
           aggregateId: menu.menuId,
           result: { menuId: menu.menuId, coverageOk: coverageOk(menu), warnings: menu.warnings },
         };
@@ -271,6 +278,28 @@ export function menuCommands(deps: MenuDeps) {
     /** CMD-DuplicateMeal (RF-ALI-CARDAPIO-010). */
     duplicateMeal: (env: CommandEnvelope, body: DuplicateMealBody): Promise<CommandOutput> =>
       changeMenu(env, body, async (menu, members, by, at) => ({ menu: duplicateMeal(menu, body.from, body.to, members, by, at), changed: body.to })),
+
+    /** CMD-ClearMenuDay (RF-ALI-CARDAPIO-019). */
+    clearMenuDay: (env: CommandEnvelope, body: ClearMenuDayBody): Promise<CommandOutput> =>
+      changeMenu(env, body, async (current, members, by, at) => {
+        const { menu, cleared } = clearDay(current, body.date, members, by, at);
+        return { menu, changed: cleared };
+      }),
+
+    /** CMD-DiscardWeeklyMenu (RF-ALI-CARDAPIO-020): there is no undo, so the client asks first. */
+    discardWeeklyMenu: (env: CommandEnvelope, body: MenuRef): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const { data: menu, version } = await findMenu(body);
+        assertNotPast(menu.weekStart, today(env));
+        const left = discard(menu, member.memberId, now());
+        const list = await shopping.withoutMenu(env, menu);
+        return {
+          puts: [{ record: { familyId: menu.familyId, kind: 'menu', id: menu.weekStart, version: left.version, data: left }, expectedVersion: version }, ...(list ? [list] : [])],
+          events: [menuEvent('WeeklyMenuDiscarded', { eventId: nextId(), menu, now: now(), data: {} })],
+          aggregateId: menu.menuId,
+        };
+      }),
 
     /**
      * CMD-DismissMenuSetupGuide (RF-ALI-CARDAPIO-013 C06, RN-ALI-CARDAPIO-014): hides the menu's first-use guide only
@@ -345,21 +374,21 @@ export function menuCommands(deps: MenuDeps) {
         const targetWeek = checkWeekStart(body.targetWeekStart);
         assertNotPast(targetWeek, today(env));
         if (sourceWeek === targetWeek) throw new DomainError('same-week', 'Choose another week as the destination.');
-        const source = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', sourceWeek);
+        const { menu: source } = await weekOf(deps.store, body.familyId, sourceWeek);
         if (!source) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
         const current = await existingFor(body.familyId, targetWeek, body.replaceExisting);
-        const menu = copyOfWeek(source.data, {
+        const menu = copyOfWeek(source, {
           familyId: body.familyId,
           menuId: nextId(),
           weekStart: targetWeek,
           members: await loadMembers(deps, body.familyId),
           createdBy: member.memberId,
           now: now(),
-          previousVersion: current?.version ?? 0,
+          previousVersion: current.version,
         });
         return {
-          puts: [putMenu(menu, current?.version ?? 0)],
-          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current), mealCount: menu.meals.length } })],
+          puts: [putMenu(menu, current.version)],
+          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current.menu), mealCount: menu.meals.length } })],
           aggregateId: menu.menuId,
           };
       }),

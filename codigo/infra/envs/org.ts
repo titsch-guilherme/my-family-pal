@@ -2,6 +2,7 @@
 // Names of OUs, accounts, permission sets and budgets match the live ones so `cdk import` adopts them instead of
 // creating copies (07-devops/infra-como-codigo §4.1).
 import type { OrgConfig, PermissionSetConfig } from './_org-schema.ts';
+import { GITHUB } from './_github.ts';
 import { envVar, PLACEHOLDER_ACCOUNTS as P } from './_vars.ts';
 
 const awsManaged = (name: string) => `arn:aws:iam::aws:policy/${name}`;
@@ -62,7 +63,7 @@ export const org: OrgConfig = {
   },
   // OIDC subjects name the repository: it was renamed from `myfamilypal` (GitHub keeps redirecting the old name).
   // Public numeric ids (GitHub API), for the immutable OIDC subject this repository uses.
-  github: { owner: 'titsch-guilherme', repo: 'my-family-pal', ownerId: '24875973', repoId: '1486175084' },
+  github: GITHUB,
   ous: {
     security: { name: 'Security' },
     infrastructure: { name: 'Infrastructure' },

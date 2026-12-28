@@ -66,8 +66,8 @@ describe('[RNF-CQRS-CONS-001] ADR-0078 nas leituras do módulo menu no web', () 
     const { http, queriesOf } = service();
     const gateway = createHttpMenuGateway(http);
     await gateway.generateMenu('f-1', '2026-12-21', { replaceExisting: false, includeLateSnack: false });
-    await gateway.listRecipes('f-1');
-    expect(queriesOf('SearchRecipes')).toEqual([undefined]);
+    await gateway.getRestrictions('f-1', 'm-1');
+    expect(queriesOf('GetDietaryRestrictions')).toEqual([undefined]);
   });
 
   it('[RNF-CQRS-CONS-001] ler a lista de compras depois de aprovar espera só a lista, e a semana ainda espera a versão dela', async () => {
