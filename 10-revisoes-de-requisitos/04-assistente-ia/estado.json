@@ -1640,14 +1640,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b76d5f5b6a5f45da"
+        },
+        {
+          "rodada": "2026-12-28-r25",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1ae3a4df24663d8f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r24",
+      "rodada": "2026-12-28-r25",
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b76d5f5b6a5f45da"
+      "hash": "1ae3a4df24663d8f"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -5207,7 +5215,15 @@
       "rodada": "2026-12-28-r25",
       "gerada_em": "2026-12-28T12:03:16",
       "itens": 225,
-      "registrada_em": null
+      "registrada_em": "2026-12-28T12:05:29",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-28T12:05:29",
+        "confirmado_por": "Guilherme, cartão na thread 'Implementar o MCP para membros', 2026-12-28 12:05 UTC"
+      }
     }
   ],
   "auditorias": [
