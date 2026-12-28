@@ -129,6 +129,27 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
                 world.withFlexible()
                 meal(FAKE_MENU_TODAY, Meal.Lunch)
             },
+            interna("RF-ALI-CARDAPIO-015", "cardapio-refeicao-ajustada") {
+                world.withFlexible()
+                meal(FAKE_MENU_TODAY, Meal.Lunch)
+                type("Arroz branco cru, em gramas", "100")
+                leaveField()
+            },
+            interna("RF-ALI-CARDAPIO-015", "cardapio-refeicao-marina") {
+                world.withFlexible()
+                meal(FAKE_MENU_TODAY, Meal.Lunch)
+                click("Marina")
+            },
+            interna("RF-ALI-CARDAPIO-015", "cardapio-refeicao-sem-meta") {
+                world.withFlexible()
+                meal(FAKE_MENU_TODAY, Meal.Lunch)
+                click("Lia")
+            },
+            interna("RF-ALI-CARDAPIO-015", "cardapio-trocar-receita") {
+                meal(dia8, Meal.Lunch)
+                click("Trocar a receita")
+                clickInPlace("Salada de grão-de-bico")
+            },
             interna("RF-ALI-CARDAPIO-014", "cardapio-hoje-flexivel") {
                 world.withFlexible()
                 today()

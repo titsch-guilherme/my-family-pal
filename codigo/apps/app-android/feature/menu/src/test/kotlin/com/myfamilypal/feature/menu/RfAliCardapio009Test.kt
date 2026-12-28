@@ -6,6 +6,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuFormat
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MealChange
 import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.ServingChange
@@ -164,7 +165,7 @@ class RfAliCardapio009Test : MenuScreenTest() {
         s.tap("Fechar aviso")
         s.absent(PROTEIN)
         runBlocking {
-            w.gateway.updateMeal("familia-exemplo", w.menu(NEXT_WEEK)!!.menuId, Slot(LocalDate.of(2026, 12, 16), Meal.Dinner), servings = listOf(ServingChange("marina", 1.5)))
+            w.gateway.updateMeal("familia-exemplo", w.menu(NEXT_WEEK)!!.menuId, MealChange(Slot(LocalDate.of(2026, 12, 16), Meal.Dinner), servings = listOf(ServingChange("marina", 1.5))))
         }
         s.week(NEXT_WEEK)
         s.exists(PROTEIN)
