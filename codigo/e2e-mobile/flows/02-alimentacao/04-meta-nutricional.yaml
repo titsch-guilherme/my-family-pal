@@ -137,6 +137,17 @@ onFlowComplete:
     env:
       CAMPO: "Carboidrato, %"
       VALOR: "50"
+# No iPhone o teclado pode voltar sozinho e levar o toque num campo ao "Salvar": a gordura muda antes da proteína, para a soma só
+# fechar 100% no último campo, e um toque perdido não salva a meta pela metade.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Gordura, %"
+            VALOR: "30"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
@@ -213,6 +224,16 @@ onFlowComplete:
     env:
       CAMPO: "Carboidrato, %"
       VALOR: "40"
+# De novo no iPhone, a soma só fecha 100% no último campo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Gordura, %"
+            VALOR: "25"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
