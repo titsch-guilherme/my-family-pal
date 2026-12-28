@@ -14,6 +14,34 @@ export const memberMcpUrl = (config: EnvConfig): string => `${config.domain.orig
 /** Public routes of the server: the origin of the environment sends both to the API. */
 export const MEMBER_MCP_PATHS = ['/mcp', '/.well-known/oauth-protected-resource/mcp'] as const;
 export const memberMcpScope = (config: EnvConfig): string => `${memberMcpUrl(config)}/${SCOPE_NAME}`;
+/** Folder of the documents this environment publishes for the clients that have none (DEC-2458). */
+const DOCUMENTS = 'mcp-clients';
+
+/** The documents, by their path in the site. The id of a client is the address of its own (CIMD). */
+export const memberMcpDocuments = (config: EnvConfig): Readonly<Record<string, object>> =>
+  Object.fromEntries(
+    Object.entries(config.auth.memberMcp?.hostedClients ?? {}).map(([file, { name, callbacks }]) => {
+      const path = `${DOCUMENTS}/${file}.json`;
+      return [
+        path,
+        {
+          client_id: `${config.domain.origin}/${path}`,
+          client_name: name,
+          redirect_uris: callbacks,
+          grant_types: ['authorization_code', 'refresh_token'],
+          response_types: ['code'],
+          token_endpoint_auth_method: 'none',
+        },
+      ];
+    }),
+  );
+
+/** Every accepted client: the address of its document and the name the person reads. */
+export const memberMcpClients = (config: EnvConfig): Readonly<Record<string, string>> => ({
+  ...config.auth.memberMcp?.clients,
+  ...Object.fromEntries(Object.entries(config.auth.memberMcp?.hostedClients ?? {}).map(([file, { name }]) => [`${config.domain.origin}/${DOCUMENTS}/${file}.json`, name])),
+});
+
 /** Holds the id of the app client of the E2E; read by the pre token trigger and by the server. */
 export const memberMcpTestClientParameter = (config: EnvConfig): string => `/mfp/${config.name}/auth/mcp-test-client-id`;
 
@@ -58,7 +86,7 @@ export class MemberMcpLogin extends Construct {
     // No L1 construct in this version of the CDK.
     new CfnResource(this, 'AcceptedClients', {
       type: 'AWS::Cognito::CIMDPolicy',
-      properties: { UserPoolId: userPool.userPoolId, ClientId: members.userPoolClientId, PolicyName: 'mcp-members', URLPatterns: Object.keys(memberMcp.clients) },
+      properties: { UserPoolId: userPool.userPoolId, ClientId: members.userPoolClientId, PolicyName: 'mcp-members', URLPatterns: Object.keys(memberMcpClients(config)) },
     });
 
     // RF-IA-MCP-009: a client apart, with the password of a test account. `validate` keeps it out of prod; this is the second lock.

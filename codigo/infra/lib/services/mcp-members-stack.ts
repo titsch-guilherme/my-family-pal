@@ -16,7 +16,7 @@ import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { E2eReader } from '../e2e-reader.ts';
-import { MEMBER_MCP_PATHS, memberMcpTestClientParameter, memberMcpUrl } from '../member-mcp-login.ts';
+import { MEMBER_MCP_PATHS, memberMcpClients, memberMcpTestClientParameter, memberMcpUrl } from '../member-mcp-login.ts';
 import { mcpMembersDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { MEMBER_MCP_SOURCE } from './agente-stack.ts';
@@ -72,7 +72,7 @@ export class McpMembersStack extends Stack {
         RESOURCE_URL: memberMcpUrl(config),
         API_BASE_URL: servicesApi.apiEndpoint,
         USER_POOL_ID: props.userPool.userPoolId,
-        MCP_CLIENTS: JSON.stringify(props.memberMcp.clients),
+        MCP_CLIENTS: JSON.stringify(memberMcpClients(config)),
         ...(props.memberMcp.testClientCallbacks ? { TEST_CLIENT_ID: ssm.StringParameter.valueForStringParameter(this, memberMcpTestClientParameter(config)) } : {}),
         TABLE_NAME: table.tableName,
         EVENT_BUS_NAME: props.bus.eventBusName,
