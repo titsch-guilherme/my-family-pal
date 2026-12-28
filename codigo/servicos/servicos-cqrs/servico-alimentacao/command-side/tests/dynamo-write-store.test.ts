@@ -41,3 +41,42 @@ describe('DynamoWriteStore (tabela -write, uma TransactWriteItems)', () => {
     expect(sent[0]!.input.TransactItems.map((i) => i.Put?.Item.PK)).toEqual(['FAMILY#F1']);
   });
 });
+
+describe('events published by the command itself (ADR-0019, evolution of 2026-12-28)', () => {
+  const event = { type: 'FoodUpdated', major: 1, eventId: 'E1', kind: 'food', aggregateId: 'A1', familyId: 'F1', occurredAt: '2026-12-28T12:00:00.000Z', data: { foodId: 'A1' } };
+  const withEvent = { ...commit, events: [event] } as unknown as Commit;
+
+  const storeWith = (send: () => Promise<unknown>) => {
+    const steps: string[] = [];
+    const items: Array<{ entity?: string; detail?: unknown }> = [];
+    const published: unknown[] = [];
+    const client = {
+      send: (command: unknown) => {
+        steps.push('transaction');
+        items.push(...(command as { input: { TransactItems: Array<{ Put: { Item: object } }> } }).input.TransactItems.map((i) => i.Put.Item));
+        return send();
+      },
+    };
+    const relay = {
+      publish: async (events: ReadonlyArray<unknown>) => {
+        steps.push('publish');
+        published.push(...events);
+      },
+    };
+    return { store: new DynamoWriteStore(client, 't', undefined, relay), steps, items, published };
+  };
+
+  it('go out after the transaction, the same ones the outbox keeps', async () => {
+    const { store, steps, items, published } = storeWith(() => Promise.resolve({}));
+    await store.commit(withEvent);
+    expect(steps).toEqual(['transaction', 'publish']);
+    expect(published).toEqual(items.flatMap((i) => (i.entity === 'Event' ? [i.detail] : [])));
+    expect(published).toHaveLength(1);
+  });
+
+  it('do not go out when the transaction fails', async () => {
+    const { store, steps } = storeWith(() => Promise.reject(canceled(['ConditionalCheckFailed', 'None', 'None'])));
+    await expect(store.commit(withEvent)).rejects.toBeInstanceOf(ConcurrentUpdateError);
+    expect(steps).toEqual(['transaction']);
+  });
+});
