@@ -416,6 +416,9 @@ onFlowComplete:
     visible: "Ainda não há cardápio para esta semana"
     timeout: 20000
 - assertNotVisible: "Prepare o primeiro cardápio"
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
