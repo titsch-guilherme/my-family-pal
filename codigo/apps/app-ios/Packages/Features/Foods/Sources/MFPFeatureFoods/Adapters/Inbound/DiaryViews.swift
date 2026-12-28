@@ -448,7 +448,7 @@ struct EntryEdit {
             return kept?.at(portion: portion)
         } ?? kept
         dish = made
-        ingredientAmounts = made.flatMap { made in start.map { made.changes(from: $0) } } ?? []
+        ingredientAmounts = made.flatMap { made in start.map { made.settled.changes(from: $0) } } ?? []
         if entry.kind == .quick || q == nil {
             values = entry.values
         } else if let made {

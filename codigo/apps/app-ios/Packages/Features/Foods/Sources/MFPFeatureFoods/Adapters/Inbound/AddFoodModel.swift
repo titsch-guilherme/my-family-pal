@@ -104,12 +104,17 @@ public struct HowMuch: Sendable {
         dish = made
         let eaten = q == nil || amounts.isEmpty ? nil : made?.values
         values = eaten ?? unitValues * (q ?? 0)
-        conflicts = (food?.allergens ?? item.allergens).filter { excluded.contains($0) }
+        // What is logged has the zero of a field not left yet; the screen only shows it when the field is left.
+        let saved = made?.settled
+        let savedAmounts = saved.flatMap { saved in start.map { saved.changes(from: $0) } } ?? []
+        let savedValues = q == nil || savedAmounts.isEmpty ? nil : saved?.values
+        // "Recentes" and "Favoritos" do not bring the allergens: they come from the details.
+        conflicts = (food?.allergens ?? recipe?.allergens ?? item.allergens).filter { excluded.contains($0) }
         var c = item
         // While the ingredients are still being read, what was changed before stays.
         if start != nil {
-            c.unitValues = eaten.flatMap { v in q.map { v * (1 / $0) } } ?? unitValues
-            c.ingredientAmounts = amounts
+            c.unitValues = savedValues.flatMap { v in q.map { v * (1 / $0) } } ?? unitValues
+            c.ingredientAmounts = savedAmounts
         } else {
             c.unitValues = unitValues
         }
@@ -222,6 +227,13 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     /// Waits between lookups of a code just registered (eventual consistency; tests set 0).
     public var lookupRetryDelay: Duration = .milliseconds(700)
     private var searchTask: Task<Void, Never>?
+    /// "Registrar" is waiting for what tells whether to ask about a restriction.
+    public private(set) var checking = false
+    /// Counts what "Quanto?" opened and closed: details asked for another item are late.
+    private var opened = 0
+    private var detailReading: Task<Error?, Never>?
+    private var restrictionsReading: Task<Error?, Never>?
+    private var restrictionsKnown = false
     private let memberId: String?
     private let date: DiaryDay?
     private let meal: Meal?
@@ -265,9 +277,11 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             let day = date ?? changes.date ?? useCases.today()
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
+            let restrictions = readRestrictions(context, member)
             await refreshQuick()
-            if let r = try? await useCases.restrictions(context, member: member) { update { $0.excluded = r.excludedAllergens; $0.restrictions = r.restrictions } }
+            _ = await restrictions.value
             if let recipeId, !recipeId.isEmpty, let recipe = try? await useCases.recipe(context, recipeId) {
+                opened += 1
                 detailRecipe = recipe
                 opening = .of(recipe)
             }
@@ -340,11 +354,73 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     }
 
     public func openDetail(_ c: Chosen) async {
+        opened += 1
         detailFood = nil
         detailRecipe = nil
         clearError()
         guard let s = current else { return }
-        if c.kind == .food { detailFood = try? await useCases.food(s.context, c.itemId) } else { detailRecipe = try? await useCases.recipe(s.context, c.itemId) }
+        _ = await readDetail(s.context, c).value
+    }
+
+    public func closeDetail() { opened += 1; clearError() }
+
+    /// The details, unless "Quanto?" already shows another item: an answer that comes late must not take the place of its own.
+    /// It answers with the failure, if any.
+    private func readDetail(_ context: FoodsContext, _ c: Chosen) -> Task<Error?, Never> {
+        let asked = opened
+        let reading = Task { () -> Error? in
+            do {
+                if c.kind == .food {
+                    let food = try await useCases.food(context, c.itemId)
+                    if asked == opened { detailFood = food }
+                } else {
+                    let recipe = try await useCases.recipe(context, c.itemId)
+                    if asked == opened { detailRecipe = recipe }
+                }
+                return nil
+            } catch {
+                return error
+            }
+        }
+        detailReading = reading
+        return reading
+    }
+
+    private func readRestrictions(_ context: FoodsContext, _ member: String) -> Task<Error?, Never> {
+        let reading = Task { () -> Error? in
+            do {
+                let r = try await useCases.restrictions(context, member: member)
+                restrictionsKnown = true
+                update { $0.excluded = r.excludedAllergens; $0.restrictions = r.restrictions }
+                return nil
+            } catch {
+                return error
+            }
+        }
+        restrictionsReading = reading
+        return reading
+    }
+
+    /// Before "Registrar" decides whether to ask about a restriction (RF-ALI-RESTRICAO-005): waits for what is still being read and
+    /// reads once more what failed, because restrictions that are not known are not the same as none. False: nothing is to be
+    /// logged, because it failed again (`error` says so) or because "Quanto?" was left meanwhile.
+    public func readyToLog(_ c: Chosen) async -> Bool {
+        guard !checking, let s = current else { return false }
+        checking = true
+        defer { checking = false }
+        clearError()
+        let asked = opened
+        _ = await restrictionsReading?.value
+        var failure = restrictionsKnown ? nil : await readRestrictions(s.context, s.memberId).value
+        // The details only tell what conflicts: without restrictions there is nothing to wait for.
+        if failure == nil, current?.excluded.isEmpty == false {
+            _ = await detailReading?.value
+            guard asked == opened else { return false }
+            if c.itemId != (c.kind == .food ? detailFood?.foodId : detailRecipe?.recipeId) { failure = await readDetail(s.context, c).value }
+        }
+        guard asked == opened else { return false }
+        if let failure { error = ActionError(failure) }
+        return failure == nil
     }
 
     /// RF-ALI-DIARIO-009 C01: the heart of "Quanto?".
@@ -425,6 +501,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             result = answer
         }, handled: { _ in step != asked }), step == asked, let r = result else { return }
         if let food {
+            opened += 1
             detailFood = food
             update { $0.scan = nil; $0.found = (food.foodId, code) }
             opening = .per100(food)

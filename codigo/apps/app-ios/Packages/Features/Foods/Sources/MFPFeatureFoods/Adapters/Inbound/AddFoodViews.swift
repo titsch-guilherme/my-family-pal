@@ -45,7 +45,7 @@ struct AddFoodView: View {
             // "Quanto?" of one item is a screen of its own (prototype AdicionarAlimento: detalhe, liquido, receita).
             if let item = detail, let s, s.scan == nil {
                 HowMuchPage(model: model, s: s, item: s.current(item), confirm: confirmFirst, snackbar: snackbar,
-                            close: { detail = nil; model.clearError() })
+                            close: { detail = nil; model.closeDetail() })
             } else if quickOpen, let s, s.scan == nil {
                 // "Calorias rápidas" is a page too (prototype AdicionarAlimento `caloriasRapidas`).
                 QuickCaloriesPage(model: model, meal: s.meal, form: quickForm, snackbar: snackbar, close: { quickOpen = false; model.clearError() })
@@ -316,10 +316,24 @@ private struct HowMuchPage: View {
         _confirm = State(initialValue: confirm)
     }
 
+    private var food: FoodDetail? { model.detailFood.flatMap { item.kind == .food && $0.foodId == item.itemId ? $0 : nil } }
+    private var recipe: RecipeHit? { model.detailRecipe.flatMap { item.kind == .recipe && $0.recipeId == item.itemId ? $0 : nil } }
+    /// With what the model has now, which may be more than when the screen was drawn.
+    private var howMuch: HowMuch {
+        HowMuch(item, food: food, recipe: recipe, measureId: measureId, quantity: quantity, excluded: (model.current ?? s).excluded, changed: changed)
+    }
+
+    /// "Registrar": a dish with a restriction of the member asks first (RF-ALI-DIARIO-003 C06).
+    private func log() async {
+        guard await model.readyToLog(item) else { return }
+        let h = howMuch
+        guard h.quantity != nil else { return }
+        if h.conflicts.isEmpty { await model.log([h.chosen]) } else { confirm = true }
+    }
+
     var body: some View {
-        let food = model.detailFood.flatMap { item.kind == .food && $0.foodId == item.itemId ? $0 : nil }
-        let recipe = model.detailRecipe.flatMap { item.kind == .recipe && $0.recipeId == item.itemId ? $0 : nil }
-        let h = HowMuch(item, food: food, recipe: recipe, measureId: measureId, quantity: quantity, excluded: s.excluded, changed: changed)
+        let food = food
+        let h = howMuch
         let measures = h.measures, chosenMeasureId = h.measureId, q = h.quantity, values = h.values, conflicts = h.conflicts
         let conflictNames = Fmt.lower(Fmt.joinNames(conflicts.map(Fmt.allergenName)))
         let favorite = s.isFavorite(item.id)
@@ -404,9 +418,7 @@ private struct HowMuchPage: View {
                 HStack(spacing: 10) {
                     MfpButton(T.addFoodChooseOne, variant: .outline, large: true, fullWidth: false) { model.choose(next()); close() }
                         .disabled(q == nil)
-                    MfpButton(T.nutritionLog, busy: model.busy, large: true) {
-                        if conflicts.isEmpty { Task { await model.log([next()]) } } else { confirm = true }
-                    }
+                    MfpButton(T.nutritionLog, busy: model.busy || model.checking, large: true) { Task { await log() } }
                     .disabled(q == nil)
                     .frame(minWidth: sizeClass == .regular ? 280 : nil)
                 }
