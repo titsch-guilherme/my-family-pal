@@ -3,7 +3,7 @@
 
 import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { DayPreview, MacroTargets, Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
@@ -71,7 +71,7 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
 
   return {
     async getContext(call) {
-      const me = await get<MyContext>('family', 'GetMyContext', {}, call);
+      const me = await readMyContext<MyContext>(client, call?.signal);
       if (!me.family) return null;
       const { familyId, memberId, kind, role } = me.family;
       let members: Member[] = [];
