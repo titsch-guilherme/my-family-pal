@@ -605,7 +605,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "8b02883edf1ac6c8",
+    "ROTEIRO": "d17f1e1a83f179cc",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "2d3181208cde3a98",
@@ -10127,6 +10127,15 @@
       "sha": "1f0c08541f",
       "de": "5631d632902ad795",
       "para": "a7bf13bcc5bfeaeb"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2351",
+      "em": "2026-12-28T06:56:18",
+      "sha": "a42f89ba95",
+      "de": "8b02883edf1ac6c8",
+      "para": "d17f1e1a83f179cc"
     }
   ]
 }
