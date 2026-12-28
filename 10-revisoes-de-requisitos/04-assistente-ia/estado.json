@@ -5224,6 +5224,12 @@
         "em": "2026-12-28T12:05:29",
         "confirmado_por": "Guilherme, cartão na thread 'Implementar o MCP para membros', 2026-12-28 12:05 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-28-r26",
+      "gerada_em": "2026-12-28T16:16:31",
+      "itens": 228,
+      "registrada_em": null
     }
   ],
   "auditorias": [

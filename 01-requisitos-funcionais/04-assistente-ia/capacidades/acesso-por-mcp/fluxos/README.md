@@ -11,7 +11,7 @@ atualizado: 2026-12-22
 ### FL-IA-MCP-01 — Da liberação à primeira conexão
 
 - Ator principal: membro adulto. Apoio: operador.
-- Requisitos: RF-BKO-MCPMEM-001, RF-IA-MCP-001 a -003.
+- Requisitos: RF-BKO-MCPMEM-001, RF-IA-MCP-001 a -003, RF-IA-MCP-010.
 
 **Caminho feliz**
 1. O operador libera o membro no backoffice, com motivo.
@@ -20,11 +20,13 @@ atualizado: 2026-12-22
 4. Ele copia o endereço e o adiciona ao cliente de IA.
 5. O cliente abre o login do My Family Pal no navegador, e o membro entra com a conta do app.
 6. O cliente fica conectado e lista as ferramentas do papel do membro.
+7. Na primeira vez desse cliente, o Início avisa do pedido. O membro confere o nome e o site e toca em "Permitir".
 
 **Alternativos**
 - A1. O membro conecta antes de aceitar o aviso: as chamadas recebem `consent_required` com o caminho da tela.
-- A2. O cliente não está na lista aceita: a autorização é recusada no passo 5.
+- A2. O membro não reconhece o pedido e toca em "Recusar" no passo 7: a conexão é encerrada.
 - A3. O membro que entrou não foi liberado: as chamadas recebem `access_not_granted`.
+- A4. O membro não responde em 15 minutos: as chamadas recebem `client_approval_required` com o caminho da tela, até ele permitir.
 
 ### FL-IA-MCP-02 — Pedido que muda dados
 

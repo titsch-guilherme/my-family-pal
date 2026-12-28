@@ -5400,6 +5400,35 @@
      }
     },
     {
+     "caso": "pedido",
+     "result": {
+      "access": "granted",
+      "serverUrl": "https://my-family-pal.com/mcp",
+      "notice": {
+       "currentVersion": 1,
+       "acceptedVersion": 1,
+       "acceptedAt": "2026-12-05T14:00:00Z"
+      },
+      "requests": [
+       {
+        "connectionId": "mcpc-2",
+        "name": "Muse",
+        "site": "agent.meta.ai",
+        "requestedAt": "2026-12-08T12:38:00Z",
+        "worksUntil": "2026-12-08T12:53:00Z"
+       }
+      ],
+      "clients": [
+       {
+        "connectionId": "mcpc-1",
+        "name": "Claude",
+        "connectedAt": "2026-12-05T14:06:00Z",
+        "lastUsedAt": "2026-12-08T12:40:00Z"
+       }
+      ]
+     }
+    },
+    {
      "caso": "sem-cliente",
      "result": {
       "access": "granted",
