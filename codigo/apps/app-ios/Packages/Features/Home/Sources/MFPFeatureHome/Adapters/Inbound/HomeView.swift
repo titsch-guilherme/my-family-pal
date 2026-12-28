@@ -255,7 +255,7 @@ private struct CardError: View {
 }
 
 /// RF-INI-ATALHO-001: two per row on a phone, four from 600 pt.
-private struct Shortcuts: View {
+struct Shortcuts: View {
     let shortcuts: [ShortcutOption]
     let wide: Bool
     let navigate: (Route) -> Void

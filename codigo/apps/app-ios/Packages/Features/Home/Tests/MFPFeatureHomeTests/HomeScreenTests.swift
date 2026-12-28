@@ -311,7 +311,7 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         let area = try v.inspect().find(viewWithAccessibilityIdentifier: HomeTags.shortcuts)
         #expect(area.findAll(ViewType.Button.self).count == 3)
         let drawn = area.findAll(ViewType.Text.self).compactMap { try? $0.string() }
-        #expect(more.map(HomeView.label).allSatisfy(drawn.contains), "atalhos: \(drawn)")
+        #expect(more.map { Shortcuts.label($0) }.allSatisfy(drawn.contains), "atalhos: \(drawn)")
         #expect(!has(await screen(shortcuts: HomeShortcuts.resolve(nil, ordered: Tab.defaultOrder)).0, HomeTags.shortcuts))
     }
 
