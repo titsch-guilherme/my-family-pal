@@ -92,7 +92,8 @@ public struct HowMuch: Sendable {
         let q = picked.isEmpty && text == Self.typedText(item) ? item.quantity
             : DiaryFmt.parseQuantity(text).flatMap { FoodUnits.storedQuantity($0, chosenId) }
         quantity = q
-        let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? item.unitValues
+        // The item may carry the values of its changed ingredients: without the change, a recipe is worth the recipe again.
+        let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? recipe?.perServing ?? item.unitValues
         // The ingredients follow the quantity, with what the member changed (RN-ALI-DIARIO-022).
         let start = recipe.flatMap(Dish.init(recipe:)) ?? food.flatMap(Dish.init(food:))
         func portion(_ q: Double, _ m: Measure?) -> Double { item.kind == .food ? q * (m?.baseAmount ?? 1) : q }

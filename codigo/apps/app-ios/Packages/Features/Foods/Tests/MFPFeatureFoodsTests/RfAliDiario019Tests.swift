@@ -67,6 +67,26 @@ import Testing
         #expect(HowMuch(kept, food: nil, recipe: m.detailRecipe, quantity: "2").dish?.amount(Curry.rice) == 160)
     }
 
+    @Test("[RF-ALI-DIARIO-019] C02 a receita escolhida com ajuste volta a valer a receita quando o ajuste é desfeito") func c02Undone() async throws {
+        let (_, m, item) = try await curry()
+        let start = try #require(HowMuch(item, food: nil, recipe: m.detailRecipe, quantity: "1").dish)
+        let kept = HowMuch(item, food: nil, recipe: m.detailRecipe, quantity: "1", changed: start.with([.init(foodId: Curry.rice, amount: 80)])).chosen
+        let undone = HowMuch(kept, food: nil, recipe: m.detailRecipe, quantity: "1", changed: start)
+        #expect(!undone.adjusted && DiaryFmt.kcal(undone.values.kcal) == "620")
+        #expect(DiaryFmt.kcal(undone.chosen.values.kcal) == "620")
+    }
+
+    @Test("[RF-ALI-DIARIO-019] C02 em Recentes, a receita registrada com ajuste mostra o que registrar por ali grava") func c02Recent() async throws {
+        let (w, m, item) = try await curry()
+        let start = try #require(HowMuch(item, food: nil, recipe: m.detailRecipe, quantity: "1").dish)
+        await m.log([HowMuch(item, food: nil, recipe: m.detailRecipe, quantity: "1", changed: start.with([.init(foodId: Curry.rice, amount: 80)])).chosen])
+        let again = await w.add(meal: .dinner)
+        let recent = Chosen.of(try #require(again.current?.quick.recent.first { $0.itemId == Curry.recipe }))
+        #expect(DiaryFmt.kcal(recent.values.kcal) == "620")
+        await again.log([recent])
+        #expect(await logged(w).last.map { DiaryFmt.kcal($0.values.kcal) } == "620")
+    }
+
     @Test("[RF-ALI-DIARIO-019] C03 Mudar a porção depois do ajuste multiplica todos, e o que foi tirado continua fora") func c03() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         try log.change(Curry.rice, 60)

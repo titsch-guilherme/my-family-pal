@@ -463,7 +463,10 @@ public actor FakeFoodsGateway: FoodsGateway {
             guard !seen.contains(key), recent.count < 20 else { continue }
             seen.insert(key)
             let food = kind == .food ? foods.first { $0.foodId == e.sourceId } : nil
-            recent.append(QuickItem(itemKind: kind, itemId: e.sourceId!, name: e.name, values: e.values, verified: food?.verified == true,
+            // Logging it again takes the item as it is, without the ingredients changed that time (RN-ALI-DIARIO-009).
+            let changed = e.ingredients?.contains(where: \.isChanged) == true
+            let values = changed ? (e.ingredients ?? []).reduce(Macros.zero) { $0 + $1.recipeValues } : e.values
+            recent.append(QuickItem(itemKind: kind, itemId: e.sourceId!, name: e.name, values: values, verified: food?.verified == true,
                                     lastQuantity: e.quantity, lastMeasureId: e.measureId, measureName: e.measureName, baseAmount: e.baseAmount,
                                     liquid: e.liquid, nutrients: e.nutrients))
         }
