@@ -2420,7 +2420,8 @@
       "cenario": "C06",
       "titulo": "Outro objetivo da mesma medida",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",

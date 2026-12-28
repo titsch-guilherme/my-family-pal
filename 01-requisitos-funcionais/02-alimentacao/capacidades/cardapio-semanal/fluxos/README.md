@@ -102,3 +102,25 @@ Removido em 2026-12-12 (revisão r02 do módulo 02): o fluxo dependia do assiste
 
 **Pós-condições**
 - Cardápio da semana em Rascunho; a montagem guardada é apagada.
+
+### FL-ALI-CARDAPIO-06 — Limpar um dia ou descartar o cardápio
+
+- Ator principal: membro adulto.
+- Requisitos: RF-ALI-CARDAPIO-019, -020, -004.
+- Pré-condições: a semana atual ou uma futura tem cardápio, em Rascunho ou Aprovado; com conexão.
+- Gatilho: "Mais ações" no topo do Cardápio.
+
+**Caminho feliz**
+1. Toca em "Limpar <dia>", com o dia aberto na tela.
+2. Lê quantas refeições saem e confirma em "Limpar o dia".
+3. O dia fica sem refeições; em cada uma, "Escolher" abre a escolha de receita ou alimento.
+
+**Caminhos alternativos**
+- A1 — no passo 1, toca em "Descartar o cardápio" e confirma: a semana volta a ficar sem cardápio, com "Montar passo a passo", "Gerar cardápio" e "Repetir uma semana".
+- A2 — na confirmação, "Cancelar" ou fechar: nada muda.
+
+**Erros**
+- E1 — falha de rede: mensagem; o cardápio continua como estava.
+
+**Pós-condições**
+- O dia ou a semana sem refeições planejadas; o diário não muda e a lista de compras é recalculada.

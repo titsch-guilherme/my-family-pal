@@ -264,6 +264,14 @@ Cenário: Trocar um item (decidido em 2026-12-16, DEC-526)
   Quando "Guilherme" toca em "Trocar" na salada e escolhe "Arroz branco cozido" (115 kcal por escumadeira)
   Então o item passa a ser o arroz, com 3 escumadeiras (345 kcal), a quantidade que mais se aproxima das calorias da salada (RN-ALI-DIARIO-020)
   E ele pode mudar a quantidade antes de registrar
+
+Cenário: Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)
+  Dado que o cardápio de hoje tem "Omelete de legumes" no jantar
+  E que "Guilherme" registrou uma sopa no jantar, sem usar o cardápio
+  Então o jantar não mostra "No cardápio" nem "Comi o planejado"
+  E as outras refeições planejadas, ainda sem registro, continuam mostrando
+  Quando ele remove a sopa, o único registro do jantar
+  Então "Comi o planejado" volta a aparecer no jantar
 ```
 
 **Casos de teste**
@@ -275,6 +283,7 @@ Cenário: Trocar um item (decidido em 2026-12-16, DEC-526)
 | C03 Sem cardápio para a refeição | — | — | and, ios, web | and, ios, web |
 | C04 Membro sem meta | ali | — | — | and, ios, web |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | — | and, ios, web | and, ios, web |
+| C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 

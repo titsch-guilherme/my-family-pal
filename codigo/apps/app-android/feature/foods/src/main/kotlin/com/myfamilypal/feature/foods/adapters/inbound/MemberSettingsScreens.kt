@@ -419,6 +419,7 @@ fun TargetsHistoryRoute(memberId: String, viewModel: TargetsViewModel = hiltView
     LaunchedEffect(memberId) { viewModel.load(memberId, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
     val you = stringResource(R.string.diary_you_lower)
     val suggested = stringResource(R.string.targets_suggested_by_goal)
     MemberFrame(stringResource(R.string.targets_history_title), state, snackbar, viewModel::retry) { s ->

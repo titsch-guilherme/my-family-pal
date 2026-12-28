@@ -97,6 +97,9 @@ export interface AuditChange {
   readonly after?: unknown;
 }
 
+/** `operatorId` of a record of something no operator asked for. */
+export const SYSTEM_OPERATOR = 'system';
+
 /** Fields of RN-BKO-AUDIT-002. Never the values of health data. */
 export interface AuditRecord {
   readonly id: string;

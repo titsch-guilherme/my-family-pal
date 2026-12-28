@@ -35,6 +35,7 @@ Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`
 | `FAMILY#<familyId>` | `VIEW` | família com membros, convites (sem token) e `version` |
 | `USER#<userId>` | `VIEW` | conta e família atual |
 | `USER#<userId>` | `ACCESS#<clientId>` | último uso do app em cada cliente, gravado pelo gatilho do Cognito; some com a conta |
+| `USER#<userId>` | `MCPUSE#<connectionId>` | último uso de cada cliente do MCP para membros (`connectionId`, `lastUsedAt`), gravado pelo servidor dele; some com a conta |
 | `PREVIEW#<hash do token>` | `VIEW` | prévia pública do convite, só enquanto aberto |
 
 ## Regras

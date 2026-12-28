@@ -1,14 +1,15 @@
-import type { AccessView, FamilyView, InvitePreviewView, UserView } from '../domain/views.ts';
+import type { AccessView, FamilyView, InvitePreviewView, McpUseView, UserView } from '../domain/views.ts';
 
 /**
  * Every account and family, for the backoffice only (ADR-0061): the family API never gets this port. The adapters
- * leave out what the search does not need (invites, preferences).
+ * leave out what the lists do not need (invites, preferences, the history of the MCP access).
  */
 export interface AccountDirectory {
   listAccounts(): Promise<{
     readonly families: ReadonlyArray<FamilyView>;
     readonly users: ReadonlyArray<UserView>;
     readonly accesses: ReadonlyArray<AccessView>;
+    readonly mcpUses: ReadonlyArray<McpUseView>;
   }>;
   getFamily(familyId: string): Promise<FamilyView | undefined>;
   getUser(userId: string): Promise<UserView | undefined>;

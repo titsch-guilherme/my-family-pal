@@ -100,6 +100,8 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-CARDAPIO-016 Montar passo a passo | Cardapio `vazio`, `guia`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar` |
 | RF-ALI-CARDAPIO-017 Flexíveis no lugar da porção | Cardapio `semanaFlexivel`, `hojeFlexivel` |
 | RF-ALI-CARDAPIO-018 Acompanhar a geração | Cardapio `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `montarCompletando` |
+| RF-ALI-CARDAPIO-019 Limpar o dia | Cardapio `maisAcoes`, `limparDia`, `diaLimpo` |
+| RF-ALI-CARDAPIO-020 Descartar o cardápio | Cardapio `maisAcoes`, `descartar`, `descartado` |
 | RF-ALI-COMPRAS-001 a -007 | ListaDeCompras (todos os estados); Cardapio `semana`, `aprovado` (`-001`, `-002`) |
 | RF-ALI-COMPRAS-008 | Diario, Cardapio, Receitas e Alimentos (estados com o seletor de seção); ListaDeCompras `lista` |
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |
