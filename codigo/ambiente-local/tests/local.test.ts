@@ -31,6 +31,8 @@ describe('edge path map (ADR-0003)', () => {
       api: true,
     });
     expect(main('/api/family/v1/queries/GetFamily?x=1')).toMatchObject({ target: 'http://127.0.0.1:4111', api: true });
+    // A query by POST runs on the command side (ADR-0092).
+    expect(resolveRoute({ site: 'main', url: '/api/family/v1/queries/Preview', method: 'POST' }, services, env)).toMatchObject({ target: 'http://127.0.0.1:4110' });
   });
 
   it('answers 404 for unknown API routes instead of reaching a frontend', () => {
