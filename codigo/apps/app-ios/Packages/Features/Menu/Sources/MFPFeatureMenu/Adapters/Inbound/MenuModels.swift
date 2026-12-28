@@ -517,8 +517,8 @@ public final class MenuMealModel: MenuCommandModel {
         let info = dish.warnings.isEmpty && !restricted ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
         let other = !dish.meals.isEmpty && !dish.serves(mealSlot) ? dish.meals : nil
         let conflicts = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
-        // A known restriction always asks, also when the details did not load (DIV-2136).
-        let notice = conflicts.isEmpty ? MFmt.dishNotice(dish, nil, s.context.members, s.restrictions) : nil
+        // A known restriction always asks, also when the details or someone's restrictions did not load (DIV-2136).
+        let notice = MFmt.dishNotice(MenuRules.unexplained(dish, conflicts), nil, s.context.members, s.restrictions)
         if other == nil, conflicts.isEmpty, notice == nil { return await use(dish) }
         confirm = Confirm(dish: dish, otherMeals: other, conflicts: conflicts, notice: notice)
         return false

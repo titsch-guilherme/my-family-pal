@@ -408,6 +408,18 @@ public enum MenuRules {
         return (n * 100).rounded() / 100
     }
 
+    /// The dish with only the warnings that `conflicts` does not explain: the details or someone's restrictions did not load.
+    public static func unexplained(_ dish: Dish, _ conflicts: [Conflict]) -> Dish {
+        let codes = Set(conflicts.map { c in
+            switch c {
+            case .allergen(let allergen, _, _, _): "allergen:\(allergen)"
+            case .diet(let diet, _): "diet:\(diet)"
+            }
+        })
+        return Dish(recipeId: dish.recipeId, food: dish.food, name: dish.name, meals: dish.meals, perServing: dish.perServing,
+                    warnings: dish.warnings.filter { !codes.contains($0) })
+    }
+
     public static func conflicts(_ recipe: RecipeInfo?, _ restrictions: [MemberRestrictions],
                                  restrictionOf: (_ allergen: String, _ restrictions: [String]) -> String?) -> [Conflict] {
         guard let recipe else { return [] }
