@@ -120,11 +120,8 @@ public final class DestinationBadges {
     public func clearAll() { badges = [:] }
 }
 
-/// Destinos dos apps Dev e Prod (ADR-0051, decisão 6): só o que tem serviço e foi liberado no ambiente. A Alimentação
-/// (02) entrou na main sem o G0 (DEC-330) e aparece só em dev, mesmo parcial, para o responsável validar (DEC-336,
-/// DEC-343); prod a recebe com o G0 do módulo. O Assistente segue fora dos dois.
+/// Destinos dos apps Dev e Prod (ADR-0051, decisão 6): só o que tem serviço e foi liberado. A Alimentação (02) aparece
+/// nos dois antes do G0 do módulo, a pedido do responsável (DEC-343 em dev, DEC-2550 em prod). O Assistente segue fora.
 public enum LiveDestinations {
-    public static func tabs(isDev: Bool) -> [Tab] {
-        isDev ? [.home, .nutrition, .health, .family] : [.home, .health, .family]
-    }
+    public static let tabs: [Tab] = [.home, .nutrition, .health, .family]
 }

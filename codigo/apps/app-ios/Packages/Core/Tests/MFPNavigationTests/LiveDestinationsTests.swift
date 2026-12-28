@@ -2,11 +2,8 @@ import XCTest
 @testable import MFPNavigation
 
 final class LiveDestinationsTests: XCTestCase {
-    func testDevShowsNutrition() {
-        XCTAssertEqual(LiveDestinations.tabs(isDev: true), [.home, .nutrition, .health, .family])
-    }
-
-    func testProdHidesNutritionAndAssistantUntilTheirGate() {
-        XCTAssertEqual(LiveDestinations.tabs(isDev: false), [.home, .health, .family])
+    /// Dev and Prod share the list (DEC-343, DEC-2550).
+    func testDevAndProdShowNutritionAndHideTheAssistant() {
+        XCTAssertEqual(LiveDestinations.tabs, [.home, .nutrition, .health, .family])
     }
 }
