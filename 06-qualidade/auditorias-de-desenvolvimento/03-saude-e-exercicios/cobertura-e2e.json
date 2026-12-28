@@ -1902,22 +1902,6 @@
       "rf": "RF-SAU-EXERCICIO-003",
       "cenario": "C03",
       "titulo": "Sem grupo muscular",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "so-visual",
-      "nota": "O mapa muscular do resumo é um desenho sem texto; a jornada 68 confere que o exercício sem grupo muscular é salvo."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-003",
-      "cenario": "C03",
-      "titulo": "Sem grupo muscular",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-003",
-      "cenario": "C03",
-      "titulo": "Sem grupo muscular",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "05-exercicios-e-treinos"
@@ -2412,6 +2396,27 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "12-outro-adulto-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",

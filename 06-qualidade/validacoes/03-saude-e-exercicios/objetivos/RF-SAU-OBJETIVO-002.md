@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-002
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-27
 ---
 
@@ -88,6 +88,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Alvo igual ao valor atual | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
 | C05 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E19 | passou |
 | C05 Dependente com conta vinculada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C06 Outro objetivo da mesma medida | sau | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C06 Outro objetivo da mesma medida | and | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C06 Outro objetivo da mesma medida | ios | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C06 Outro objetivo da mesma medida | web | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
 
 ## 2. Execuções
 

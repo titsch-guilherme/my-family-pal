@@ -2,6 +2,7 @@ package com.myfamilypal.feature.recipes
 
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesFormat
 import com.myfamilypal.feature.recipes.domain.Measure
+import java.util.Locale
 import org.robolectric.RuntimeEnvironment
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -34,6 +35,26 @@ class RfAliReceita008Test : RecipesScreenTest() {
         s.click("Medida")
         s.exists("onça (28,35 g)")
         s.absent("colher de sopa", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-008) DIV-2034 a medida do ingrediente vai para o plural do idioma`() {
+        val res = RuntimeEnvironment.getApplication().resources
+        val saved = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("pt-BR"))
+            assertEquals(
+                listOf("xícaras", "colheres de sopa", "onças fluidas"),
+                listOf("cup", "tablespoon", "fluid-ounce").map { RecipesFormat.measureLabel(res, it, 2.0) },
+            )
+            assertEquals("colher de sopa", RecipesFormat.measureLabel(res, "tablespoon", 1.5))
+            assertEquals(listOf("escumadeiras", "un", "pote da vó", "colheres de chá"), listOf("escumadeira", "un", "pote da vó", "colher de chá").map { RecipesFormat.measureLabel(res, it, 2.0) })
+            Locale.setDefault(Locale.US)
+            assertEquals(listOf("tablespoons", "fluid ounces", "medium"), listOf("tablespoon", "fluid-ounce", "medium").map { RecipesFormat.measureLabel(res, it, 2.0) })
+            assertEquals("tablespoons", RecipesFormat.measureLabel(res, "tablespoon", 1.5))
+        } finally {
+            Locale.setDefault(saved)
+        }
     }
 
     @Test

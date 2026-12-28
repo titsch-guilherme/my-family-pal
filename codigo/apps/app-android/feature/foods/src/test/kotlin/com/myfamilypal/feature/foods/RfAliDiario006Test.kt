@@ -88,7 +88,7 @@ class RfAliDiario006Test : FoodsScreenTest() {
         assertEquals("4,5", s.valueOf("Quantidade"))
         s.type("Quantidade", "3")
         s.click("Registrar tudo")
-        s.exists("Jantar registrado: Arroz branco cozido, 3 escumadeira", substring = true)
+        s.exists("Jantar registrado: Arroz branco cozido, 3 escumadeiras", substring = true)
         val entry = s.world.state.diary.entries.last().entry
         assertEquals("alimento-arroz-branco-cozido", entry.sourceId)
         assertEquals(3.0, entry.quantity)

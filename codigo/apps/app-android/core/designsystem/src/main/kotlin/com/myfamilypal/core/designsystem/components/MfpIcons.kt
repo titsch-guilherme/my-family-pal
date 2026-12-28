@@ -100,6 +100,8 @@ object MfpGlyphs {
     val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "$CIRCLE M12 7v5l3 2") }
     /** Padlock (account blocked, restricted environment). */
     val Lock: ImageVector by lazy { mfpStrokeIcon("Lock", "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3") }
+    /** Envelope (a new code is on its way). */
+    val Mail: ImageVector by lazy { mfpStrokeIcon("Mail", "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6") }
     /** Eye of a password field: shows what was typed. */
     val Eye: ImageVector by lazy { mfpStrokeIcon("Eye", EYE) }
     /** The eye struck out: hides it again. */

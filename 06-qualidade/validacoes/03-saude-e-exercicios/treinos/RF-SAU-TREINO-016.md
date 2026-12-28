@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-016
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-SAU-TREINO-016 Copiar treino ou plano para outro membro da família
@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Copiar para um dependente` | `c67d32af645c109e` | E2 |
 | Cenário | `Cópia independente` | `99a14272c37515a0` | E2 |
 | Cenário | `Sem permissão` | `6707f4101e2130e4` | E2 |
-| RN | `RN-SAU-TREINO-016` | `2a217c463f02017e` | E2 |
+| RN | `RN-SAU-TREINO-016` | `56507409191f6de4` | E18 |
 | Contrato | `codigo/contratos/health/commands/CopyWorkout.v1.json` | `9b1baae762ffc6e7` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E2 |
@@ -126,6 +126,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-26 | só web: Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04 | — | E12 |
 | V8 | 2026-12-26 | só and: Tela `saude-e-exercicios/TreinosPlano` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios | C01, C02, C03, C04 | — | E13 |
 | V9 | 2026-12-26 | só ios: Tela `saude-e-exercicios/TreinosPlano` falta em ios; Componente `ActionDock` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03, C04 | — | E14 |
+| V10 | 2026-12-27 | RN `RN-SAU-TREINO-016` 2a217c46→56507409 | — | C01: a RN só escreve que o autor é quem fez a cópia, o que o serviço já grava (DEC-2294), sem mudar a cópia; C02: a RN só escreve que o autor é quem fez a cópia, o que o serviço já grava (DEC-2294), sem mudar a cópia; C03: a RN só escreve que o autor é quem fez a cópia, o que o serviço já grava (DEC-2294), sem mudar a cópia; C04: a RN só escreve que o autor é quem fez a cópia, o que o serviço já grava (DEC-2294), sem mudar a cópia | E18 |
 
 ## 5. Critérios retirados
 
