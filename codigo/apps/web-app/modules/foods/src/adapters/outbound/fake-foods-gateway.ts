@@ -6,6 +6,7 @@ import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
 import { ABOVE_TARGET_ENTRIES, PLANNED_LUNCH, STALE_WEIGHTS } from './fake-diary-data.ts';
+import { compositeCoffee } from './fake-dishes.ts';
 import { DIARY_FOODS } from './fake-diary-foods.ts';
 import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
 
@@ -98,7 +99,7 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
   if (persona === 'emptyDay') diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12'));
   // Only the breakfast is logged, and the menu has a lunch with flexible ingredients (RF-ALI-DIARIO-019 C01).
   if (persona === 'beforeLunch') {
-    diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12' && e.meal !== 'breakfast'));
+    diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12' && e.meal !== 'breakfast')).map((e) => (e.entryId === 'registro-003' ? compositeCoffee(e) : e));
     diary.planned['guilherme']!['2026-12-12'] = [structuredClone(PLANNED_LUNCH), ...diary.planned['guilherme']!['2026-12-12']!];
   }
   return diary;

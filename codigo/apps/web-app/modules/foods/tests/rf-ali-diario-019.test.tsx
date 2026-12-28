@@ -49,11 +49,11 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     expect(bar(sheet, 'Peito de frango').getAttribute('aria-valuetext')).toBe('125 g, na receita: 125 g');
     expect(within(sheet).getAllByText(/^No cardápio para você/).map((e) => e.textContent)).toEqual(['No cardápio para você: 80 g']);
     expect(sheet.textContent).toContain('Do cardápio · 743 kcal');
-    // 2.200 of target, 462 of the breakfast.
-    expect(day(sheet)).toContain('Restam 995 kcal');
+    // 2.200 of target, 445 of the breakfast.
+    expect(day(sheet)).toContain('Restam 1.012 kcal');
     set(bar(sheet, 'Arroz branco cru'), '60');
     expect(sheet.textContent).toContain('Do cardápio · 671 kcal');
-    expect(day(sheet)).toContain('Restam 1.067 kcal');
+    expect(day(sheet)).toContain('Restam 1.085 kcal');
     log(sheet);
     await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), { memberId: 'guilherme', date: '2026-12-12', meal: 'lunch', ingredientAmounts: [{ foodId: RICE, amount: 60 }] }));
     await waitFor(async () => expect((await meal('Almoço')).textContent).toContain('Arroz branco cru60 g'));
@@ -130,6 +130,15 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     expect(day(document.body)).not.toBe(before);
     log(document.body, 'Salvar');
     await waitFor(() => expect(h.calls.updateDiaryEntry).toHaveBeenCalledWith(expect.any(String), 'registro-005', { ingredientAmounts: [{ foodId: RICE, amount: 60 }] }));
+  });
+
+  it('[RF-ALI-DIARIO-019] C06 ao alterar o que veio do cardápio, a barra ainda diz a quantidade planejada', async () => {
+    const { sheet } = await openLunch();
+    log(sheet);
+    fireEvent.click(await within(await meal('Almoço')).findByRole('button', { name: /^Frango ao curry com arroz, / }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Alterar/ }));
+    await screen.findByRole('heading', { name: 'Ingredientes flexíveis' });
+    expect(screen.getAllByText(/^No cardápio para você/).map((e) => e.textContent)).toEqual(['No cardápio para você: 80 g']);
   });
 
   it('[RF-ALI-DIARIO-019] C08 Registro rápido: sem mexer nas barras, vai só a refeição', async () => {

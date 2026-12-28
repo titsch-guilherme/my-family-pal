@@ -70,10 +70,10 @@ export function EditEntryPage() {
   const time = timeOf(entry.recordedAt);
   const where = entry.fromMenu ? `${mealName(entry.meal)} · ${t.diary.fromMenu}` : mealName(entry.meal);
   const meta = author ? t.diary.entryLoggedBy(where, author, time) : `${where} · ${time}`;
-  return <EditEntryForm key={entry.entryId} entry={entry} diary={diary.data} familyId={context.familyId} topBar={topBar} meta={meta} back={diaryLink} />;
+  return <EditEntryForm key={entry.entryId} entry={entry} diary={diary.data} familyId={context.familyId} topBar={topBar} meta={meta} back={diaryLink} memberName={params.self ? null : (params.member?.displayName ?? null)} />;
 }
 
-function EditEntryForm({ entry, diary, familyId, topBar, meta, back }: { readonly entry: DiaryEntry; readonly diary: FoodDiary; readonly familyId: string; readonly topBar: React.ReactNode; readonly meta: string; readonly back: string }) {
+function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName }: { readonly entry: DiaryEntry; readonly diary: FoodDiary; readonly familyId: string; readonly topBar: React.ReactNode; readonly meta: string; readonly back: string; readonly memberName: string | null }) {
   const gateway = useFoodsGateway();
   const navigate = useNavigate();
   const context = useFoodsContext();
@@ -114,6 +114,10 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back }: { readonl
   const dish = kept && start && q !== null ? dishAt(kept, portionAt(q, start)) : kept;
   if (dish && q !== null) values = dishValues(dish);
 
+  // The note "No cardápio para você" stays while the entry is still the meal of the menu.
+  const inMenu = entry.fromMenu ? diary.plannedMeals?.find((p) => p.meal === entry.meal && p.recipeId === entry.sourceId) : undefined;
+  const planned = inMenu?.ingredients ? { dish: { portion: isFood ? (inMenu.serving?.baseAmount ?? 1) * inMenu.portion : inMenu.portion, ingredients: inMenu.ingredients }, memberName } : null;
+
   const save = async () => {
     // RN-ALI-DIARIO-019: without connection the entry stays as it is.
     if (!online) return snackbar({ text: t.data.offlineAction });
@@ -141,7 +145,7 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back }: { readonl
   return (
     <Screen
       centered
-      gap={4}
+      gap={dish ? 3 : 4}
       topBar={topBar}
       dock={
         <ActionDock className="mfp-nutri-action-dock">
@@ -178,7 +182,7 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back }: { readonl
           {t.foods.carbsShort(grams(values.carbsG))} · {t.foods.proteinShort(grams(values.proteinG))} · {t.foods.fatShort(grams(values.fatG))}
         </p>
       </section>
-      {dish ? <DishIngredients dish={dish} onChange={setChanged} /> : null}
+      {dish ? <DishIngredients dish={dish} onChange={setChanged} {...(planned ? { planned } : {})} /> : null}
     </Screen>
   );
 }

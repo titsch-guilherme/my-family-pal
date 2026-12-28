@@ -66,6 +66,18 @@ export function plannedIngredients(recipeId: string, portion: number, adjusted: 
   return listed(withAmounts(recipeDish(recipeId, portion)!, adjusted)!);
 }
 
+/** One cup of the composite food "Café com leite" (RF-ALI-DIARIO-018 C03; prototype Diario, state `ingredientes`). */
+const COFFEE_WITH_MILK: readonly FakeIngredient[] = [
+  plain('alimento-acucar', 'Açúcar', 10, [38.7, 0, 10, 0]),
+  plain('alimento-leite-integral', 'Leite integral', 50, [31, 1.6, 2.4, 1.7], { unit: 'mL' }),
+  plain('alimento-cafe-coado', 'Café coado', 150, [3, 0.2, 0.5, 0], { unit: 'mL' }),
+];
+export const compositeCoffee = (entry: StoredEntry): StoredEntry =>
+  changeIngredients(
+    { ...entry, sourceId: 'alimento-cafe-com-leite', baseAmount: 210, baseUnit: 'g', ingredients: COFFEE_WITH_MILK.map((i): DishIngredient => ({ foodId: i.foodId, name: i.name, unit: i.baseUnit, flexible: false, recipeAmount: i.baseAmount, amount: i.baseAmount, recipeValues: i.values })) },
+    [],
+  );
+
 /** RN-ALI-DIARIO-022: the entry with these amounts; at least one ingredient stays in the dish. */
 export function changeIngredients(entry: StoredEntry, changes: readonly IngredientAmount[]): StoredEntry {
   if (!entry.ingredients) {
