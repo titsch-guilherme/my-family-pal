@@ -11,6 +11,7 @@ import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CompletableDeferred
 
 /** RF-ALI-RESTRICAO-004: restrictions in the menu (C01 is the service's: the generator leaves the recipe out). */
 class RfAliRestricao004Test : MenuScreenTest() {
@@ -90,6 +91,46 @@ class RfAliRestricao004Test : MenuScreenTest() {
         set = true
         s.click("Trocar a receita")
         s.clickLast("Frango ao curry com arroz")
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 sem as restrições de uma pessoa, a pergunta traz também o conflito que só a lista de receitas diz`() {
+        val world = MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
+                    if (memberId == "marina") real.getRestrictions(familyId, memberId) else MfpResult.Failure(MfpError.Network())
+            }
+        }
+        val s = screens(world.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        s.exists("Não combina com a dieta vegetariana de Marina", substring = true)
+        s.exists("Leite.", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 a receita escolhida enquanto a refeição ainda carrega espera as restrições antes de trocar`() {
+        val targets = CompletableDeferred<Unit>()
+        val restrictions = CompletableDeferred<Unit>()
+        val world = MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun listDishes(familyId: String, date: LocalDate) =
+                    (real.listDishes(familyId, date) as MfpResult.Success).let { r -> MfpResult.Success(r.value.map { it.copy(warnings = emptyList()) }) }
+                override suspend fun getTargets(familyId: String, memberId: String) = targets.await().let { real.getTargets(familyId, memberId) }
+                override suspend fun getRestrictions(familyId: String, memberId: String) = restrictions.await().let { real.getRestrictions(familyId, memberId) }
+            }
+        }
+        val s = screens(world.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        targets.complete(Unit)
+        s.exists("Omelete de legumes")
+        restrictions.complete(Unit)
         s.exists("Usar “Frango ao curry com arroz” no jantar?")
         s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
