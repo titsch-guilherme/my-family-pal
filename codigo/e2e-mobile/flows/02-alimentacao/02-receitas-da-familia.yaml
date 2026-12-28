@@ -19,7 +19,7 @@ onFlowComplete:
 #   RF-ALI-RECEITA-004 · C01
 #   RF-ALI-RECEITA-005 · C01
 #   RF-ALI-RECEITA-008 · C02
-#   RF-ALI-RECEITA-009 · C02
+#   RF-ALI-RECEITA-009 · C01 e C02
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre Receitas vazia.
 - runScript:

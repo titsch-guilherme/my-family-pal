@@ -10,6 +10,15 @@ name: "definir a primeira meta em gramas"
     element: "Diário"
     direction: UP
 - tapOn: "Diário"
+# No Android o Diário pode voltar rolado, com o título fixo no topo e o cartão da meta acima da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Definir meta"
+          direction: UP
+          timeout: 30000
 - extendedWaitUntil:
     visible: "Definir meta"
     timeout: 30000

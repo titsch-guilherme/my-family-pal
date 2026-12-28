@@ -2,6 +2,7 @@ package com.myfamilypal.feature.menu
 
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.menu.domain.MenuChoice
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
@@ -20,7 +21,7 @@ class RfAliCardapio002Test : MenuScreenTest() {
         s.week(NEXT_WEEK)
         s.click("Gerar cardápio")
         s.exists("Gerar cardápio · 14 a 20 dez")
-        s.click("Gerar")
+        s.generate()
         s.exists("14 a 20 de dezembro · rascunho")
         val menu = s.world.menu(NEXT_WEEK)!!
         assertEquals(MenuStatus.Draft, menu.status)
@@ -36,8 +37,9 @@ class RfAliCardapio002Test : MenuScreenTest() {
         s.week(NEXT_WEEK)
         s.click("Gerar cardápio")
         s.click("Gerar")
-        s.absent("14 a 20 de dezembro · rascunho")
+        s.absent("Ver agora")
         s.idle(ms = 1_500)
+        s.click("Ver agora")
         s.exists("14 a 20 de dezembro · rascunho")
     }
 
@@ -68,8 +70,8 @@ class RfAliCardapio002Test : MenuScreenTest() {
 private class LateReads(private val real: MenuGateway) : MenuGateway by real {
     private var late = false
 
-    override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
-        real.generateMenu(familyId, weekStart, replaceExisting, includeLateSnack).also { late = true }
+    override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean, choices: List<MenuChoice>?) =
+        real.generateMenu(familyId, weekStart, replaceExisting, includeLateSnack, choices).also { late = true }
 
     override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate): MfpResult<WeeklyMenu?> =
         if (late) MfpResult.Success(null).also { late = false } else real.getWeeklyMenu(familyId, weekStart)

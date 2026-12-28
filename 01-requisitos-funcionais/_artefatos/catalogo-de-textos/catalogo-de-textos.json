@@ -1236,6 +1236,7 @@
       "en-US": "Recipes",
       "pt-BR": "Receitas",
       "destinos": [
+        "android:menu",
         "android:home",
         "android:recipes",
         "ios:app",
@@ -7483,6 +7484,7 @@
       "en-US": "Swap",
       "pt-BR": "Trocar",
       "destinos": [
+        "android:menu",
         "android:foods",
         "ios:foods",
         "web:foods",
@@ -7536,6 +7538,7 @@
       "en-US": "Next day",
       "pt-BR": "Próximo dia",
       "destinos": [
+        "android:menu",
         "android:foods",
         "ios:foods",
         "web:foods",
@@ -9256,7 +9259,6 @@
         "restrictions"
       ],
       "destinos": [
-        "android:menu",
         "ios:menu"
       ]
     },
@@ -9299,7 +9301,6 @@
       "en-US": "Generating",
       "pt-BR": "Gerando",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ]
     },
@@ -9405,6 +9406,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9415,6 +9417,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9422,6 +9425,7 @@
       "en-US": "Takes out the meal of the day",
       "pt-BR": "Tira a refeição do dia",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9432,6 +9436,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9439,6 +9444,7 @@
       "en-US": "Discard the menu",
       "pt-BR": "Descartar o cardápio",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9449,6 +9455,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9459,6 +9466,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9466,6 +9474,7 @@
       "en-US": "No meal",
       "pt-BR": "Sem refeição",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9473,6 +9482,7 @@
       "en-US": "Choose",
       "pt-BR": "Escolher",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9483,6 +9493,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9493,6 +9504,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -9504,6 +9516,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9511,6 +9524,7 @@
       "en-US": "The meal of this day leaves the family's menu. What is already in the diary stays there.",
       "pt-BR": "A refeição desse dia sai do cardápio da família. O que já está no diário continua lá.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9518,6 +9532,7 @@
       "en-US": "Clear the day",
       "pt-BR": "Limpar o dia",
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -9529,6 +9544,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -9537,6 +9553,7 @@
       "en-US": "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.",
       "pt-BR": "Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9544,6 +9561,7 @@
       "en-US": "Discard",
       "pt-BR": "Descartar",
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -10683,6 +10701,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10695,6 +10714,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10703,6 +10723,7 @@
       "en-US": "Other ingredients",
       "pt-BR": "Outros ingredientes",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10711,6 +10732,7 @@
       "en-US": "Missing one? Take it out or change the amount.",
       "pt-BR": "Faltou algum? Tire ou mude a quantidade.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10722,6 +10744,7 @@
         "names"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10733,6 +10756,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10744,6 +10768,7 @@
         "names"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10752,6 +10777,7 @@
       "en-US": "Not used",
       "pt-BR": "Não usei",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10763,6 +10789,7 @@
         "food"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10771,6 +10798,7 @@
       "en-US": "Changes only this entry. The menu and the recipe stay as they are.",
       "pt-BR": "Muda só este registro. O cardápio e a receita ficam como estão.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10779,6 +10807,7 @@
       "en-US": "Back to the recipe",
       "pt-BR": "Voltar à receita",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10787,6 +10816,7 @@
       "en-US": "At least one ingredient stays in the dish.",
       "pt-BR": "Fica pelo menos um ingrediente no prato.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10795,6 +10825,7 @@
       "en-US": "At least one ingredient stays. To not log the dish, uncheck it.",
       "pt-BR": "Fica pelo menos um ingrediente. Para não registrar o prato, desmarque o prato.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10803,6 +10834,7 @@
       "en-US": "1 more ingredient",
       "pt-BR": "Mais 1 ingrediente",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10814,6 +10846,7 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -15981,6 +16014,7 @@
       "en-US": "Show less",
       "pt-BR": "Mostrar menos",
       "destinos": [
+        "android:foods",
         "android:menu",
         "ios:menu",
         "web:menu",
@@ -16020,6 +16054,7 @@
       "en-US": "Flexible ingredients",
       "pt-BR": "Ingredientes flexíveis",
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:menu"
       ],
@@ -16200,6 +16235,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:menu",
         "web:foods"
@@ -16213,6 +16249,7 @@
         "reference"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:menu",
         "web:foods"
@@ -16226,6 +16263,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:menu",
         "web:foods"
@@ -16235,6 +16273,7 @@
       "en-US": "Left out",
       "pt-BR": "Não entra",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:menu",
         "web:foods"
@@ -16247,6 +16286,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:menu",
         "web:foods"
@@ -16308,6 +16348,7 @@
       "en-US": "Empty meal",
       "pt-BR": "Refeição vazia",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16319,6 +16360,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16326,6 +16368,7 @@
       "en-US": "Empty meals",
       "pt-BR": "Refeições vazias",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16338,6 +16381,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16345,6 +16389,7 @@
       "en-US": "Opening the recipe book",
       "pt-BR": "Abrindo o caderno de receitas",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16352,6 +16397,7 @@
       "en-US": "Talking the broccoli into joining in",
       "pt-BR": "Convencendo o brócolis a participar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16359,6 +16405,7 @@
       "en-US": "Weighing the rice, almost grain by grain",
       "pt-BR": "Pesando o arroz, quase grão por grão",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16366,6 +16413,7 @@
       "en-US": "Asking who will want seconds",
       "pt-BR": "Perguntando quem vai querer repetir",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16373,6 +16421,7 @@
       "en-US": "Giving the pot a stir",
       "pt-BR": "Dando uma mexida na panela",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16380,6 +16429,7 @@
       "en-US": "Hiding the dessert until Sunday",
       "pt-BR": "Escondendo a sobremesa até domingo",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16387,6 +16437,7 @@
       "en-US": "Negotiating the last piece of bread",
       "pt-BR": "Negociando o último pedaço de pão",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16394,6 +16445,7 @@
       "en-US": "Doing the protein math",
       "pt-BR": "Fazendo a conta das proteínas",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16401,6 +16453,7 @@
       "en-US": "Looking for something different for Wednesday",
       "pt-BR": "Procurando algo diferente para a quarta",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16408,6 +16461,7 @@
       "en-US": "Tasting the seasoning, just to be sure",
       "pt-BR": "Provando o tempero, só para garantir",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16415,6 +16469,7 @@
       "en-US": "Packing everyone's lunchbox",
       "pt-BR": "Separando a marmita de cada um",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16422,6 +16477,7 @@
       "en-US": "Setting the table for the week",
       "pt-BR": "Arrumando a mesa da semana",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16429,6 +16485,7 @@
       "en-US": "It is taking longer than usual. We are still putting it together.",
       "pt-BR": "Está demorando mais que o normal. Ainda estamos montando.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16436,6 +16493,7 @@
       "en-US": "See it now",
       "pt-BR": "Ver agora",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16443,6 +16501,7 @@
       "en-US": "Menu ready",
       "pt-BR": "Cardápio pronto",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16450,6 +16509,7 @@
       "en-US": "Plan step by step",
       "pt-BR": "Montar passo a passo",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16457,6 +16517,7 @@
       "en-US": "Choose the meals day by day and the app works out each person's amounts. In a hurry, it generates the whole week by itself.",
       "pt-BR": "Escolha as refeições dia a dia e o app calcula as quantidades de cada um. Com pressa, ele gera a semana inteira sozinho.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16468,6 +16529,7 @@
         "total"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16475,6 +16537,7 @@
       "en-US": "Continue",
       "pt-BR": "Continuar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16482,6 +16545,7 @@
       "en-US": "Plan the menu",
       "pt-BR": "Montar cardápio",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16489,6 +16553,7 @@
       "en-US": "Start",
       "pt-BR": "Começar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16496,6 +16561,7 @@
       "en-US": "You choose the meals of each day. The app suggests, works out each person's amount and shows whether the day meets the target.",
       "pt-BR": "Você escolhe as refeições de cada dia. O app sugere, calcula a quantidade de cada pessoa e mostra se o dia fecha a meta.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16503,6 +16569,7 @@
       "en-US": "Meals to plan",
       "pt-BR": "Refeições para planejar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16510,6 +16577,7 @@
       "en-US": "What the app already takes into account",
       "pt-BR": "O que o app já considera",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16520,6 +16588,7 @@
         "names"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16527,6 +16596,7 @@
       "en-US": "Days of the week",
       "pt-BR": "Dias da semana",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16538,6 +16608,7 @@
         "total"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16548,6 +16619,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16558,6 +16630,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16565,6 +16638,7 @@
       "en-US": "Week summary",
       "pt-BR": "Resumo da semana",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16572,6 +16646,7 @@
       "en-US": "Complete with the app",
       "pt-BR": "Completar com o app",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16579,6 +16654,7 @@
       "en-US": "Coverage of the day",
       "pt-BR": "Cobertura do dia",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16586,6 +16662,7 @@
       "en-US": "The amounts adjust as you choose the rest of the day.",
       "pt-BR": "As quantidades se ajustam conforme você escolhe o resto do dia.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16593,6 +16670,7 @@
       "en-US": "Suggestions for everyone's targets and restrictions.",
       "pt-BR": "Sugestões para a meta e as restrições de todos.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16600,6 +16678,7 @@
       "en-US": "No recipe for this meal suits everyone.",
       "pt-BR": "Nenhuma receita desta refeição serve para todos.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16607,6 +16686,7 @@
       "en-US": "Best for the day",
       "pt-BR": "Melhor para o dia",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16620,6 +16700,7 @@
         "fat"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16627,6 +16708,7 @@
       "en-US": "See all",
       "pt-BR": "Ver todas",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16634,6 +16716,7 @@
       "en-US": "Don't plan",
       "pt-BR": "Não planejar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16641,6 +16724,7 @@
       "en-US": "Not planned",
       "pt-BR": "Sem planejar",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16648,6 +16732,7 @@
       "en-US": "To choose",
       "pt-BR": "A escolher",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16658,6 +16743,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16668,6 +16754,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16678,6 +16765,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16685,6 +16773,7 @@
       "en-US": "See the summary",
       "pt-BR": "Ver o resumo",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16695,6 +16784,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16705,6 +16795,7 @@
         "names"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16716,6 +16807,7 @@
         "names"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16726,6 +16818,7 @@
         "meals"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16733,6 +16826,7 @@
       "en-US": "From last week's menu",
       "pt-BR": "Do cardápio da semana anterior",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16740,6 +16834,7 @@
       "en-US": "From this week's menu",
       "pt-BR": "Do cardápio desta semana",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16751,6 +16846,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16758,6 +16854,7 @@
       "en-US": "Copy the whole day",
       "pt-BR": "Copiar o dia inteiro",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16765,6 +16862,7 @@
       "en-US": "The whole day only fills in the meals you have not chosen yet.",
       "pt-BR": "O dia inteiro só preenche as refeições que você ainda não escolheu.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16776,6 +16874,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16786,6 +16885,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16793,6 +16893,7 @@
       "en-US": "Change what was already chosen?",
       "pt-BR": "Trocar o que já foi escolhido?",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16804,6 +16905,7 @@
         "days"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16811,6 +16913,7 @@
       "en-US": "Keep",
       "pt-BR": "Manter",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16818,6 +16921,7 @@
       "en-US": "Your week",
       "pt-BR": "Sua semana",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16828,6 +16932,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16835,6 +16940,7 @@
       "en-US": "1 meal not chosen.",
       "pt-BR": "1 refeição sem escolha.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16845,6 +16951,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16852,6 +16959,7 @@
       "en-US": "Not chosen",
       "pt-BR": "Sem escolha",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16862,6 +16970,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16869,6 +16978,7 @@
       "en-US": "Percentage of the calorie target. The ✓ marks the day with calories and macros within range.",
       "pt-BR": "Porcentagem da meta de calorias. O ✓ marca o dia com calorias e macros na faixa.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16876,6 +16986,7 @@
       "en-US": "Create menu",
       "pt-BR": "Criar cardápio",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16883,6 +16994,7 @@
       "en-US": "Replace this week's menu?",
       "pt-BR": "Substituir o cardápio desta semana?",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16893,6 +17005,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16903,6 +17016,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16910,6 +17024,7 @@
       "en-US": "No connection to work out the day. Your choices are still kept on this device.",
       "pt-BR": "Sem conexão para calcular o dia. Suas escolhas continuam guardadas neste aparelho.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },

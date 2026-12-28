@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: "ir para o próximo dia do passo a passo"
+---
+# env: NUMERO (o do dia que abre, na semana de 7).
+- tapOn: "Próximo dia"
+- extendedWaitUntil:
+    visible: "Dia ${NUMERO} de 7"
+    timeout: 20000
+- waitForAnimationToEnd
