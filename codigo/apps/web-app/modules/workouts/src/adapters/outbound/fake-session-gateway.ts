@@ -577,7 +577,8 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
           });
       }
       state.sessions.delete(session.memberId);
-      return { next, offline: false };
+      const workoutEdited = (options.updateWorkout || options.useTodayLoadsAsTargets) && state.changedLater.has(session.sessionId);
+      return { next, offline: false, ...(workoutEdited ? { workoutEdited } : {}) };
     },
     async discardSession(session) {
       await sleep(latencyMs);

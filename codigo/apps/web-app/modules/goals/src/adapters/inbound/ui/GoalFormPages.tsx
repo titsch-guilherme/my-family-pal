@@ -323,6 +323,7 @@ export function GoalEditPage() {
       snackbar({ text: t.workouts.saveFailed, tone: 'error' });
       return;
     }
+    snackbar({ text: t.goals.updated });
     forgetDraft();
     navigate(back);
   };
