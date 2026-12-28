@@ -71,6 +71,15 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Café com leite"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/conferir-texto-no-iphone.yaml
+          env:
+            CAMPO: "Nome"
+            TEXTO: "Café com leite"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - tapOn: "Por porção do rótulo"
 - runFlow:
@@ -83,6 +92,15 @@ onFlowComplete:
     env:
       CAMPO: "Nome da porção.*"
 - inputText: "xícara"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/conferir-texto-no-iphone.yaml
+          env:
+            CAMPO: "Nome da porção.*"
+            TEXTO: "xícara"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
