@@ -6,7 +6,7 @@ import ViewInspector
 
 // RF-SAU-EXECUCAO-002, mocked layer (DEC-261, DEC-291): the check of the set row, read and tapped with ViewInspector.
 @MainActor @Suite(.serialized) struct RfSauExecucao002ScreenTests {
-    @Test("[RF-SAU-EXECUCAO-002] C01 O \"✓\" da série recebe o toque nos 44 pt, e não só no ícone e no contorno",
+    @Test("[RF-SAU-EXECUCAO-002] C05 O \"✓\" da série recebe o toque nos 44 pt, e não só no ícone e no contorno",
           arguments: [MfpSetRow.State.current, .pending, .done])
     func theWholeCheckAnswers(_ state: MfpSetRow.State) throws {
         var taps = 0

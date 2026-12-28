@@ -140,6 +140,8 @@ import Testing
         // The app opens again and reads the service before its read model has the change.
         let after = store(storage)
         await after.configure(backend, member: "u-1").value
+        // The late read keeps the copy on the device; without it, only this run of the app would still know the choice.
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] != nil)
         #expect(after.preferences.restSound?.value == .low)
         // Once the read shows it, the device forgets it.
         await backend.setRemote(MemberPreferences(restSound: Timed(.low, at: "2026-12-08T12:00:00.000Z")))
