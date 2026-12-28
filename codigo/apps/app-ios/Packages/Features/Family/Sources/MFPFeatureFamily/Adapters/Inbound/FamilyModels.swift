@@ -220,6 +220,18 @@ public final class FamilyDataEnvironment {
         await rememberFamily(!data.context.termsPending)
         return at
     }
+
+    /// The service refused the profile: opened again while the service is busy, it would come back (DIV-2490).
+    func forget(profile memberId: String) async {
+        guard var kept = await read(), kept.profiles.removeValue(forKey: memberId) != nil, let json = try? JSONEncoder().encode(kept) else { return }
+        await cache.set(json, forKey: Self.key)
+    }
+
+    /// The person is no longer in the family: neither it nor its profiles open from the device.
+    func forgetFamily() async {
+        await cache.set(Data(), forKey: Self.key)
+        await rememberFamily(false)
+    }
 }
 
 /// "14:32" no formato do aparelho.
@@ -272,6 +284,19 @@ public class FamilyActionModel {
     public var refreshedAnnouncement: String { refreshFailed ? T.dataRefreshFailedShowing(dataTime(savedAt)) : T.dataRefreshed }
 
     func refresh() async {}
+
+    /// After a read that failed with `familyId` on screen: the refusal of the family itself, which then leaves the device.
+    /// The account can fail while the service already refuses the person who was removed, and the 403 of one list alone
+    /// (the invites, for who is no longer an admin) does not say that they left. `nil`: what is on screen stays.
+    func refusal(of familyId: String?) async -> FamilyError? {
+        guard let familyId, isOnline else { return nil }
+        do { _ = try await useCases.gateway.getFamily(familyId); return nil } catch {
+            let e = asFamilyError(error)
+            guard e.memberIsGone else { return nil }
+            await env?.forgetFamily()
+            return e
+        }
+    }
 
     /// Puxar para atualizar (RF-APP-DADOS-002): uma de cada vez; sem conexão, avisa com a hora dos dados.
     public func userRefresh() async {
@@ -446,7 +471,9 @@ public final class FamilyListModel: FamilyActionModel {
                 }
             } else { noFamily = true }
         } catch {
-            if state.value == nil { state = .failed(asFamilyError(error)) } else { refreshFailed = true }
+            if state.value == nil { state = .failed(asFamilyError(error)) }
+            else if let refused = await refusal(of: state.value?.viewer.familyId) { state = .failed(refused) }
+            else { refreshFailed = true }
         }
     }
 
@@ -508,7 +535,14 @@ public final class MemberModel: FamilyActionModel {
     override public func refresh() async {
         do {
             guard let data = try await loadFamilyOnceProjected() else { noFamily = true; return }
-            let read = try await profileOnceProjected(data.viewer.familyId)
+            let read: MemberProfile
+            do { read = try await profileOnceProjected(data.viewer.familyId) } catch {
+                let e = asFamilyError(error)
+                guard e.memberIsGone else { throw error }
+                await env?.forget(profile: memberId)
+                state = .failed(e)
+                return
+            }
             // A read that still lacks a change made on this device does not undo it on screen.
             let content = Content(data: flash.withChanges(data), profile: flash.withChanges(read))
             if state != .ready(content) { readChanges += 1 }
@@ -517,8 +551,9 @@ public final class MemberModel: FamilyActionModel {
             if let env { savedAt = await env.write(content.data, profile: content.profile) }
         } catch {
             // A failure that passes keeps the profile on screen, with the notice (RF-APP-DADOS-003, APP-P-10).
-            let e = asFamilyError(error)
-            if state.value == nil || e.memberIsGone { state = .failed(e) } else { refreshFailed = true }
+            if state.value == nil { state = .failed(asFamilyError(error)) }
+            else if let refused = await refusal(of: state.value?.data.viewer.familyId) { state = .failed(refused) }
+            else { refreshFailed = true }
         }
     }
 
