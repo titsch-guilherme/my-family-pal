@@ -502,17 +502,18 @@ fun MfpEnergySummaryCompact(
     macros: List<MfpEnergyMacro> = emptyList(),
     /** 28 dp on the Home panel, among the widgets. */
     corner: Dp = 16.dp,
+    /** False inside a card of the screen, which has the surface, the border and the padding ("Ajustar refeição"). */
+    surface: Boolean = true,
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(corner)
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
-            .background(c.bgSurface, shape)
-            .border(1.dp, c.borderDefault, shape)
+            .then(if (surface) Modifier.background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape) else Modifier)
             .semantics { contentDescription = label }
             // padding 10/12 + the 1 dp border, which a Compose border does not reserve.
-            .padding(horizontal = 13.dp, vertical = 11.dp),
+            .then(if (surface) Modifier.padding(horizontal = 13.dp, vertical = 11.dp) else Modifier),
     ) {
     val barsWidth = maxOf(88.dp, maxWidth * 0.34f)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {

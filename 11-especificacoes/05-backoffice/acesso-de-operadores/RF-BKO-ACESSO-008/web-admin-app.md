@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-008-web-admin-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-008
@@ -254,3 +254,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` (324fa473→d53fa7e3); Contrato `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` (6b0314d9→b94a64a4) |
 | 2026-12-25 | status a atualizar → implementada |  |
 | 2026-12-28 | base alterada; status implementada → a atualizar | Tela `backoffice/Entrar` (537eeb11→14855a16) |
+| 2026-12-28 | status a atualizar → implementada |  |

@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "mudar uma quantidade em Ajustar refeição"
+---
+# As barras têm ao lado um campo com o valor: a jornada digita nele, porque o arrasto não para num valor certo.
+# env: PESSOA (o nome no seletor, ou "Você"), CAMPO ("Porção, em porções" ou "<alimento>, em gramas", em regex) e VALOR.
+- runFlow:
+    file: escolher-pessoa-da-refeicao.yaml
+    env:
+      PESSOA: ${PESSOA}
+# No iPhone o campo pode estar atrás do "Salvar", fixo no pé da tela.
+- runFlow:
+    file: centralizar-no-iphone.yaml
+    env:
+      ALVO: ${CAMPO}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: ${CAMPO}
+      VALOR: ${VALOR}

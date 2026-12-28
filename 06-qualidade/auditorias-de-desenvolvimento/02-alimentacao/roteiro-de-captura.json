@@ -2564,11 +2564,13 @@
    "tela": "Cardapio",
    "estado": "semanaFlexivel",
    "rfs": [
-    "RF-ALI-CARDAPIO-014"
+    "RF-ALI-CARDAPIO-014",
+    "RF-ALI-CARDAPIO-017"
    ],
    "criterios": [
-    "C01",
-    "C07"
+    "RF-ALI-CARDAPIO-014:C01",
+    "RF-ALI-CARDAPIO-014:C07",
+    "RF-ALI-CARDAPIO-017:C01"
    ],
    "descricao": "Semana com ingredientes ajustados à meta de quem vê",
    "plataformas": [
@@ -3113,6 +3115,184 @@
    "como_chegar": "Cardapio, estado `refeicaoFlexivel` do protótipo: Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar"
   },
   {
+   "id": "cardapio-refeicao-flexivel-ajustada",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivelAjustada",
+   "rfs": [
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ajustar o arroz: o dia da pessoa muda antes de salvar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Arroz branco cru, em gramas",
+       "valor": "100"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelAjustada` do protótipo: Ajustar o arroz: o dia da pessoa muda antes de salvar"
+  },
+  {
+   "id": "cardapio-refeicao-flexivel-marina",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivelMarina",
+   "rfs": [
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Ajustar para Marina: o impacto é no dia dela",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "passos": [
+     {
+      "clicar": "Marina"
+     },
+     {
+      "pausa": 400
+     },
+     {
+      "preencher": {
+       "campo": "Arroz branco cru, em gramas",
+       "valor": "50"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelMarina` do protótipo: Ajustar para Marina: o impacto é no dia dela"
+  },
+  {
+   "id": "cardapio-refeicao-flexivel-lia",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivelLia",
+   "rfs": [
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Ajustar para Lia, sem meta: só o total do dia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "passos": [
+     {
+      "clicar": "Lia"
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelLia` do protótipo: Ajustar para Lia, sem meta: só o total do dia"
+  },
+  {
+   "id": "cardapio-trocar-receita",
+   "tela": "Cardapio",
+   "estado": "trocarReceita",
+   "rfs": [
+    "RF-ALI-CARDAPIO-004",
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-004:C01",
+    "RF-ALI-CARDAPIO-015:C03"
+   ],
+   "descricao": "Trocar a receita: porções que mantêm as calorias",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-08&meal=lunch",
+    "passos": [
+     {
+      "clicar": "Trocar a receita"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Salada de grão-de-bico"
+     },
+     {
+      "pausa": 1200
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `trocarReceita` do protótipo: Trocar a receita: porções que mantêm as calorias"
+  },
+  {
    "id": "cardapio-duplicar-refeicao",
    "tela": "Cardapio",
    "estado": "duplicarRefeicao",
@@ -3321,182 +3501,6 @@
     ]
    },
    "como_chegar": "Cardapio, estado `hojeFlexivel` do protótipo: Hoje com ingredientes ajustados à meta de quem vê"
-  },
-  {
-   "id": "cardapio-refeicao-flexivel-ajustada",
-   "tela": "Cardapio",
-   "estado": "refeicaoFlexivelAjustada",
-   "rfs": [
-    "RF-ALI-CARDAPIO-015"
-   ],
-   "criterios": [
-    "C01"
-   ],
-   "descricao": "Ajustar o arroz: o dia da pessoa muda antes de salvar",
-   "plataformas": [
-    "web",
-    "and",
-    "ios"
-   ],
-   "web": {
-    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
-    "passos": [
-     {
-      "preencher": {
-       "campo": "Arroz branco cru, em gramas",
-       "valor": "100"
-      }
-     },
-     {
-      "desfocar": true
-     },
-     {
-      "pausa": 700
-     },
-     {
-      "topo": true
-     }
-    ],
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
-   "como_chegar": "Cardapio, estado `refeicaoFlexivelAjustada` do protótipo: Ajustar o arroz: o dia da pessoa muda antes de salvar"
-  },
-  {
-   "id": "cardapio-refeicao-flexivel-marina",
-   "tela": "Cardapio",
-   "estado": "refeicaoFlexivelMarina",
-   "rfs": [
-    "RF-ALI-CARDAPIO-015"
-   ],
-   "criterios": [
-    "C02"
-   ],
-   "descricao": "Ajustar para Marina: o impacto é no dia dela",
-   "plataformas": [
-    "web",
-    "and",
-    "ios"
-   ],
-   "web": {
-    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
-    "passos": [
-     {
-      "clicar": "Marina"
-     },
-     {
-      "pausa": 400
-     },
-     {
-      "preencher": {
-       "campo": "Arroz branco cru, em gramas",
-       "valor": "50"
-      }
-     },
-     {
-      "desfocar": true
-     },
-     {
-      "pausa": 700
-     },
-     {
-      "topo": true
-     }
-    ],
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
-   "como_chegar": "Cardapio, estado `refeicaoFlexivelMarina` do protótipo: Ajustar para Marina: o impacto é no dia dela"
-  },
-  {
-   "id": "cardapio-refeicao-flexivel-lia",
-   "tela": "Cardapio",
-   "estado": "refeicaoFlexivelLia",
-   "rfs": [
-    "RF-ALI-CARDAPIO-015"
-   ],
-   "criterios": [
-    "C05"
-   ],
-   "descricao": "Ajustar para Lia, sem meta: só o total do dia",
-   "plataformas": [
-    "web",
-    "and",
-    "ios"
-   ],
-   "web": {
-    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
-    "passos": [
-     {
-      "clicar": "Lia"
-     },
-     {
-      "pausa": 700
-     },
-     {
-      "topo": true
-     }
-    ],
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
-   "como_chegar": "Cardapio, estado `refeicaoFlexivelLia` do protótipo: Ajustar para Lia, sem meta: só o total do dia"
-  },
-  {
-   "id": "cardapio-trocar-receita",
-   "tela": "Cardapio",
-   "estado": "trocarReceita",
-   "rfs": [
-    "RF-ALI-CARDAPIO-004"
-   ],
-   "criterios": [
-    "C01"
-   ],
-   "descricao": "Trocar a receita: porções que mantêm as calorias",
-   "plataformas": [
-    "web",
-    "and",
-    "ios"
-   ],
-   "web": {
-    "rota": "menu/meal?date=2026-12-08&meal=lunch",
-    "passos": [
-     {
-      "clicar": "Trocar a receita"
-     },
-     {
-      "pausa": 500
-     },
-     {
-      "clicar": "Salada de grão-de-bico"
-     },
-     {
-      "pausa": 1200
-     },
-     {
-      "topo": true
-     }
-    ],
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
-   "como_chegar": "Cardapio, estado `trocarReceita` do protótipo: Trocar a receita: porções que mantêm as calorias"
   },
   {
    "id": "cardapio-mais-acoes",
@@ -4022,7 +4026,6 @@
    "descricao": "Dia pronto, com a quantidade de cada um",
    "plataformas": [
     "web",
-    "and",
     "ios"
    ],
    "web": {

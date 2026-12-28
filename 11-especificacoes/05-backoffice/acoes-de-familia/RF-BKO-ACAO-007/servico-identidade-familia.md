@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACAO-007-servico-identidade-familia
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude (nuvem)
 rf: RF-BKO-ACAO-007
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → implementada | Claude (nuvem) |
 | 2026-12-28 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` (e8dc587e→6da6b7d2) |
+| 2026-12-28 | status a atualizar → implementada |  |

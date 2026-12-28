@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-003-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-003
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: b855dab20546f0a4
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-TREINO-003 · servico-saude — Criar treino
@@ -126,3 +126,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (041a970c→9394534f) |
 | 2026-12-24 | base alterada; status implementada → a atualizar | RN `RN-SAU-TREINO-003` (10c61064→46570656) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (9394534f→719619f9) |
+| 2026-12-28 | status a atualizar → implementada |  |

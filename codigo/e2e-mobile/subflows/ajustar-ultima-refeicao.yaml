@@ -16,5 +16,5 @@ name: "abrir o ajuste da última refeição do dia no cardápio"
     visible: "Ajustar refeição"
     timeout: 15000
 - extendedWaitUntil:
-    visible: ".* · Jantar"
+    visible: ".* · Jantar · .* kcal por porção"
     timeout: 15000
