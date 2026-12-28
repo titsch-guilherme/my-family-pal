@@ -33,12 +33,12 @@ import Testing
         let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
         await m.choose("Frango ao curry com arroz")
         let c = try #require(m.confirm)
-        let texts = confirmTexts(c, try #require(m.content))
+        let texts = confirmTexts(c, m.mealSlot, try #require(m.content).context)
         #expect(texts.title == "Usar “Frango ao curry com arroz” no jantar?")
         #expect(texts.body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme"))
         #expect(texts.body.contains("Não combina com a dieta vegetariana de Marina"))
-        #expect(m.content?.shown.recipeName == "Omelete de legumes")
-        await m.confirmPick()
-        #expect(m.content?.shown.recipeName == "Frango ao curry com arroz")
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+        #expect(await !m.confirmPick())
+        #expect(m.content?.shown?.recipeName == "Frango ao curry com arroz")
     }
 }

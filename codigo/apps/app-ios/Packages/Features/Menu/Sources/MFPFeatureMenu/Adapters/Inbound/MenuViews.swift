@@ -1,8 +1,8 @@
 import MFPDesignSystem
 import SwiftUI
 
-// The family's weekly menu (prototype Cardapio, states semana, vazio, gerar, gerando, rascunho, avisos, aprovar, aprovado,
-// duplicarSemana and semanaPassada) and today's menu (state hoje), as the Android `MenuScreens` and the web's WeekPage
+// The family's weekly menu (prototype Cardapio, states semana, vazio, gerar, gerando, rascunho, avisos,
+// aprovar, aprovado, duplicarSemana, limparDia, descartar and semanaPassada) and today's menu (state hoje), as the Android `MenuScreens` and the web's WeekPage
 // and TodayPage.
 
 /// Where the menu leads out of Cardápio: the recipes, a new recipe, a member's targets.
@@ -14,15 +14,18 @@ public enum MenuLink: Equatable, Sendable {
     case targets(memberId: String)
 }
 
-/// "Gerando o cardápio": the counts the generator works with (prototype Cardapio, `gerando`).
-func generatingBody(_ s: MenuWeekModel.State, menu: WeeklyMenu?, extras: MenuWeekModel.Extras?) -> String {
-    T.menuGeneratingBody(String(extras?.recipes ?? 0), String(s.context.members.count), "7", String(MenuRules.plannedMeals(menu).count),
-                         tableRestrictionsText(s.context.members, extras?.restrictions ?? []))
+/// RN-ALI-RESTRICAO-004: the generate sheet's note names the restrictions the generator respects, per member; nil without any.
+func generateNote(_ context: MenuContext, _ restrictions: [MemberRestrictions]?) -> String? {
+    guard let restrictions, restrictions.contains(where: { $0.diet != nil || !$0.excludedAllergens.isEmpty }) else { return nil }
+    return T.menuGenerateBody(tableRestrictionsText(context.members, restrictions))
 }
 
-/// RN-ALI-RESTRICAO-004: the generate sheet's note names the restrictions the generator respects, per member.
-func generateNote(_ s: MenuWeekModel.State, _ extras: MenuWeekModel.Extras?) -> String {
-    T.menuGenerateBody(tableRestrictionsText(s.context.members, extras?.restrictions ?? []))
+/// "Limpar sábado, 12?" or "Descartar o cardápio de 14 a 20 dez?" and what goes away (RF-ALI-CARDAPIO-019, -020).
+func removalTexts(_ removal: MenuWeekModel.Removal, _ s: MenuWeekModel.State, meals: Int) -> (title: String, body: String, action: String) {
+    switch removal {
+    case .day: (T.menuClearDayTitle(MFmt.dayInText(s.day)), meals == 1 ? T.menuClearDayBodyOne : T.menuClearDayBody(String(meals)), T.menuClearDay)
+    case .week: (T.menuDiscardTitle(MFmt.weekRangeShort(s.weekStart)), T.menuDiscardBody, T.menuDiscard)
+    }
 }
 
 /// "aprovado · 28 refeições" (a week in "Repetir qual semana?").
@@ -74,7 +77,7 @@ struct MenuWeekView: View {
     @Bindable var model: MenuWeekModel
     let sectionNav: AnyView?
     let snackbar: MfpSnackbarCenter
-    let onAdjust: (MenuMeal) -> Void
+    let onAdjust: (Slot) -> Void
     let onLink: ((MenuLink) -> Void)?
     var onList: () -> Void = {}
 
@@ -91,6 +94,7 @@ struct MenuWeekView: View {
         // The sheets go over the whole window, tab bar and rail included, like the dialogs (Sheet README, item 1).
         .mfpSheet(item: model.sheet) { kind in if let s = model.state.value { sheet(kind, s, model.menu) } }
         .mfpDialog(isPresented: $model.approveOpen) { approveDialog }
+        .mfpDialog(isPresented: Binding(get: { model.removing != nil }, set: { if !$0 { model.removing = nil } })) { removalDialog }
         .mfpDialog(isPresented: Binding(get: { model.replace != nil }, set: { if !$0 { model.cancelReplace() } })) { replaceDialog }
         .task { await model.load() }
     }
@@ -108,7 +112,12 @@ struct MenuWeekView: View {
                     if let onLink { MfpButton(T.menuNewRecipe, variant: .text, fullWidth: false) { onLink(.recipeCreate) } }
                 }
             } else if model.replace == nil {
-                MfpBanner(commandErrorText(e), tone: .danger)
+                MfpBanner(commandErrorText(e), tone: .danger, onDismiss: nil) {
+                    // What was asked for is kept: trying again does not go through the sheet.
+                    if s.generation?.phase == .failed, s.generation?.weekStart == s.weekStart {
+                        MfpButton(T.commonRetry, variant: .text, fullWidth: false) { Task { show(await model.generateAgain()) } }
+                    }
+                }
             }
         }
         if s.past, menu != nil {
@@ -134,11 +143,7 @@ struct MenuWeekView: View {
             }
         }
         if s.generating {
-            Panel {
-                PanelHeading(T.menuGeneratingTitle)
-                MfpProgressBar(T.menuGenerating, showLabel: false)  // indeterminate, without the label (as Android)
-                Note(generatingBody(s, menu: menu, extras: model.extras))
-            }
+            GeneratingPanel(ready: s.generation?.phase == .ready) { show(model.finishGeneration()) }
         } else {
             Group {
             switch s.menu {
@@ -147,7 +152,7 @@ struct MenuWeekView: View {
             case .ready(nil) where s.canEdit && s.guide?.visible == true:
                 if let guide = s.guide { setupGuide(s, guide) }
             case .ready(nil):
-                MfpEmptyState(s.past ? T.menuEmpty : T.menuEmptyTitle, message: s.past ? nil : T.menuEmptyBody, systemImage: "calendar", module: .alimentacao) {
+                MfpEmptyState(s.past ? T.menuEmpty : T.menuEmptyTitle, message: s.canEdit ? T.menuEmptyBody : nil, systemImage: "calendar", module: .alimentacao) {
                     if s.canEdit {
                         MfpButton(T.menuGenerate) { model.clearError(); model.sheet = .generate }
                         MfpButton(T.menuRepeatWeek, variant: .outline) { Task { await model.openRepeatWeek() } }
@@ -227,8 +232,17 @@ struct MenuWeekView: View {
         let coverage = CoveragePanel(rows: coverageRows(s.context, menu.coverage, date: s.day), title: s.day == s.today ? T.menuCoverageToday : dayLabel(s))
         let dayMeals = VStack(alignment: .leading, spacing: MfpSpace.s3) {
             GroupHeading(dayGroupHeading(s))
-            if meals.isEmpty { Note(T.menuNoMealsDay) }
-            ForEach(meals, id: \.meal) { m in FamilyMealCard(meal: m, context: s.context, onAdjust: s.canEdit ? { onAdjust(m) } : nil) }
+            if meals.isEmpty, !s.canEdit { Note(T.menuNoMealsDay) }
+            ForEach(meals, id: \.meal) { m in FamilyMealCard(meal: m, context: s.context, onAdjust: s.canEdit ? { onAdjust(Slot(m.date, m.meal)) } : nil) }
+            if s.canEdit {
+                // RN-ALI-CARDAPIO-024: a meal without a dish can be chosen again, whatever emptied it.
+                ForEach(MenuRules.emptyMeals(menu, s.day), id: \.self) { m in
+                    MfpListItem(MFmt.mealName(m), meta: T.menuNoMeal, trailing: {
+                        MfpButton(T.menuChooseMeal, variant: .text, fullWidth: false) { onAdjust(Slot(s.day, m)) }
+                            .accessibilityLabel(T.menuChooseMealNamed(MFmt.mealInText(m)))
+                    })
+                }
+            }
         }
         if viewport >= menuSplitWidth {
             HStack(alignment: .top, spacing: MfpSpace.s4) {
@@ -247,7 +261,7 @@ struct MenuWeekView: View {
 
     @ViewBuilder private func sheet(_ kind: MenuWeekModel.Sheet, _ s: MenuWeekModel.State, _ menu: WeeklyMenu?) -> some View {
         switch kind {
-        case .generate: GenerateSheet(model: model, state: s, menu: menu, snackbar: snackbar)
+        case .generate: GenerateSheet(model: model, state: s, menu: menu, onNotice: show)
         case .repeatWeek:
             MfpContainedSheet(T.menuRepeatWhichWeek, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
                 // mfp-list, 8 apart: the four weeks before the one on screen, the current week included, so next week
@@ -274,8 +288,32 @@ struct MenuWeekView: View {
                 VStack(spacing: 0) {
                     SheetAction(glyph: MenuGlyph.swap, title: T.menuGenerate) { model.clearError(); model.sheet = .generate }
                     SheetAction(glyph: MenuGlyph.copy, title: T.menuRepeatWeek) { Task { await model.openRepeatWeek() } }
+                    let meals = MenuRules.mealsOf(menu, s.day).count
+                    if meals > 0 {
+                        SheetAction(glyph: MenuGlyph.clear, title: T.menuClearNamedDay(MFmt.dayInText(s.day)),
+                                    meta: meals == 1 ? T.menuClearDayHintOne : T.menuClearDayHint(String(meals))) { remove(.day) }
+                    }
+                    SheetAction(glyph: MenuGlyph.remove, title: T.menuDiscardMenu, meta: T.menuDiscardMenuHint(MFmt.weekRangeShort(s.weekStart)), danger: true) { remove(.week) }
                 }
                 .padding(.bottom, MfpSpace.s4)
+            }
+        }
+    }
+
+    private func remove(_ what: MenuWeekModel.Removal) {
+        model.clearError()
+        model.sheet = nil
+        model.removing = what
+    }
+
+    @ViewBuilder private var removalDialog: some View {
+        if let what = model.removing, let s = model.state.value {
+            let texts = removalTexts(what, s, meals: MenuRules.mealsOf(model.menu, s.day).count)
+            MfpDialog(texts.title, actions: [
+                MfpDialogAction(T.commonCancel) { model.removing = nil },
+                MfpDialogAction(texts.action, variant: .danger, busy: model.busy) { Task { show(what == .day ? await model.clearDay() : await model.discard()) } },
+            ], onDismiss: { model.removing = nil }) {
+                MfpDialogBody(texts.body)
             }
         }
     }
@@ -309,13 +347,13 @@ struct GenerateSheet: View {
     let model: MenuWeekModel
     let state: MenuWeekModel.State
     let menu: WeeklyMenu?
-    let snackbar: MfpSnackbarCenter
+    let onNotice: (MenuNotice?) -> Void
     @State private var lateSnack: Bool
     // Approved prototype r11 (DEC-337): "Substituir" starts checked; the warning plus Gerar is the simple confirmation.
     @State private var replaceIt = true
 
-    init(model: MenuWeekModel, state: MenuWeekModel.State, menu: WeeklyMenu?, snackbar: MfpSnackbarCenter) {
-        self.model = model; self.state = state; self.menu = menu; self.snackbar = snackbar
+    init(model: MenuWeekModel, state: MenuWeekModel.State, menu: WeeklyMenu?, onNotice: @escaping (MenuNotice?) -> Void) {
+        self.model = model; self.state = state; self.menu = menu; self.onNotice = onNotice
         _lateSnack = State(initialValue: menu?.includeLateSnack ?? false)
     }
 
@@ -323,7 +361,9 @@ struct GenerateSheet: View {
         MfpContainedSheet("\(T.menuGenerate) · \(MFmt.weekRangeShort(state.weekStart))", closeLabel: T.commonClose, busy: model.busy, onDismiss: { model.sheet = nil }) {
             // mfp-sheet: 20 at the sides; the options block adds its own 16 (prototype Cardapio, `gerar`).
             // mfp-sheet: 16 between header, note and options (the header keeps 8 of them).
-            Note(generateNote(state, model.extras)).padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
+            if let note = generateNote(state.context, model.restrictions) {
+                Note(note).padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
+            }
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 MfpCheckbox(T.menuIncludeLateSnack, isOn: $lateSnack)
                 if let menu {
@@ -333,9 +373,7 @@ struct GenerateSheet: View {
                 }
                 MfpButton(T.menuGenerateAction) {
                     let replace = menu != nil && replaceIt, late = lateSnack
-                    Task {
-                        if let n = await model.generate(replaceExisting: replace, includeLateSnack: late) { snackbar.show(MfpSnackbarMessage(noticeText(n))) }
-                    }
+                    Task { onNotice(await model.generate(replaceExisting: replace, includeLateSnack: late)) }
                 }
                 .disabled(menu != nil && !replaceIt)
             }
@@ -344,7 +382,7 @@ struct GenerateSheet: View {
         }
         .mfpSheetChoice("lateSnack", lateSnack)
         .mfpSheetChoice("replace", replaceIt)
-        .task { await model.loadExtras() }
+        .task { await model.loadRestrictions() }
     }
 }
 

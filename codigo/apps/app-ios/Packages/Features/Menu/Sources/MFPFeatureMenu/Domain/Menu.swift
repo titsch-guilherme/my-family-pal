@@ -58,12 +58,36 @@ public struct Macros: Equatable, Sendable {
     public init(_ kcal: Double, _ proteinG: Double, _ carbsG: Double, _ fatG: Double) {
         self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG
     }
+
+    public static let zero = Macros(0, 0, 0, 0)
+    func adding(_ other: Macros, times factor: Double = 1) -> Macros {
+        Macros(kcal + other.kcal * factor, proteinG + other.proteinG * factor, carbsG + other.carbsG * factor, fatG + other.fatG * factor)
+    }
 }
 
 /// A member's serving in a meal; `manual` when set by hand (RF-ALI-CARDAPIO-004 C02).
 public struct MenuServing: Equatable, Sendable {
     public var memberId: String, servings: Double, manual: Bool
     public init(_ memberId: String, _ servings: Double, manual: Bool = false) { self.memberId = memberId; self.servings = servings; self.manual = manual }
+}
+
+/// A food's own measure used in the recipe ("fatia"): the amount moves in quarters of it (RN-ALI-CARDAPIO-017).
+public struct IngredientMeasure: Equatable, Sendable {
+    public let measureId: String, measureName: String
+    /// In g or mL.
+    public let baseAmount: Double
+    public init(measureId: String, measureName: String, baseAmount: Double) {
+        self.measureId = measureId; self.measureName = measureName; self.baseAmount = baseAmount
+    }
+}
+
+/// An ingredient of the dish, with what the amount of one serving is worth (RN-ALI-CARDAPIO-020).
+public struct MenuIngredient: Equatable, Sendable {
+    public let foodId: String, name: String, liquid: Bool, measure: IngredientMeasure?, flexible: Bool, amountPerServing: Double, values: Macros
+    public init(foodId: String, name: String, liquid: Bool = false, measure: IngredientMeasure? = nil, flexible: Bool, amountPerServing: Double, values: Macros) {
+        self.foodId = foodId; self.name = name; self.liquid = liquid; self.measure = measure; self.flexible = flexible
+        self.amountPerServing = amountPerServing; self.values = values
+    }
 }
 
 /// A flexible ingredient of the recipe in this meal: what each member eats of it, in g or mL (RN-ALI-CARDAPIO-017, -018).
@@ -79,8 +103,9 @@ public struct FlexibleIngredient: Equatable, Sendable {
         }
     }
 
-    public var foodId: String, name: String, liquid: Bool, amountPerServing: Double, members: [Share]
-    public init(foodId: String, name: String, liquid: Bool = false, amountPerServing: Double, members: [Share]) {
+    public var foodId: String, name: String, liquid: Bool, measure: IngredientMeasure?, amountPerServing: Double, members: [Share]
+    public init(foodId: String, name: String, liquid: Bool = false, measure: IngredientMeasure? = nil, amountPerServing: Double, members: [Share]) {
+        self.measure = measure
         self.foodId = foodId; self.name = name; self.liquid = liquid; self.amountPerServing = amountPerServing; self.members = members
     }
 }
@@ -100,11 +125,13 @@ public struct FoodServing: Equatable, Sendable {
 public struct MenuMeal: Equatable, Sendable {
     public var date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros
     public var flexible: [FlexibleIngredient]
+    /// Everything in the dish; empty for a simple food and in the menus made before the list existed.
+    public var ingredients: [MenuIngredient]
     /// Only in a food (RF-ALI-ALIMENTO-019), whose id is in `recipeId`: what one serving is.
     public var serving: FoodServing?
     public init(date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros,
-                flexible: [FlexibleIngredient] = [], serving: FoodServing? = nil) {
-        self.flexible = flexible; self.serving = serving
+                flexible: [FlexibleIngredient] = [], ingredients: [MenuIngredient] = [], serving: FoodServing? = nil) {
+        self.flexible = flexible; self.ingredients = ingredients; self.serving = serving
         self.date = date; self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.servings = servings; self.perServing = perServing
     }
 }
@@ -119,6 +146,23 @@ public struct Coverage: Equatable, Sendable {
     /// Whether the target has calories: with only some of the macros there are none to cover (RN-ALI-MACRO-002) and the
     /// service sends 0, which is not "0% da meta" (DIV-1309).
     public var hasKcalTarget: Bool { kcal > 0 || [0, 3].contains([protein, carbs, fat].compactMap { $0 }.count) }
+
+    /// The calories and every macro of the target are met (DEC-1954); a target without calories has none to meet.
+    public var isTargetMet: Bool { [hasKcalTarget ? kcal : nil, protein, carbs, fat].compactMap { $0 }.allSatisfy(MenuRules.isMet) }
+}
+
+/// What a member eats in a day, the daily foods included (RN-ALI-CARDAPIO-016).
+public struct DayTotal: Equatable, Sendable {
+    public let memberId: String, date: MenuDay, values: Macros
+    public init(_ memberId: String, _ date: MenuDay, _ values: Macros) { self.memberId = memberId; self.date = date; self.values = values }
+}
+
+/// The target of a member; a macro without target is nil.
+public struct MacroTargets: Equatable, Sendable {
+    public let kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?
+    public init(kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?) {
+        self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG
+    }
 }
 
 public enum MenuStatus: String, Sendable { case draft, approved }
@@ -126,8 +170,11 @@ public enum MenuStatus: String, Sendable { case draft, approved }
 public struct WeeklyMenu: Equatable, Sendable {
     public var menuId: String, weekStart: MenuDay, status: MenuStatus, includeLateSnack: Bool
     public var meals: [MenuMeal], coverage: [Coverage], warnings: [String]
+    /// Empty in a menu read from an older version of the service.
+    public var dayTotals: [DayTotal]
     public init(menuId: String, weekStart: MenuDay, status: MenuStatus, includeLateSnack: Bool = false, meals: [MenuMeal] = [],
-                coverage: [Coverage] = [], warnings: [String] = []) {
+                coverage: [Coverage] = [], warnings: [String] = [], dayTotals: [DayTotal] = []) {
+        self.dayTotals = dayTotals
         self.menuId = menuId; self.weekStart = weekStart; self.status = status; self.includeLateSnack = includeLateSnack
         self.meals = meals; self.coverage = coverage; self.warnings = warnings
     }
@@ -147,10 +194,70 @@ public struct MenuContext: Equatable, Sendable {
     public func name(_ memberId: String) -> String { members.first { $0.memberId == memberId }?.displayName ?? memberId }
 }
 
-/// A family recipe in the swap list.
-public struct RecipeOption: Equatable, Sendable {
-    public let recipeId: String, name: String, meals: [Meal], kcal: Double
-    public init(recipeId: String, name: String, meals: [Meal], kcal: Double) { self.recipeId = recipeId; self.name = name; self.meals = meals; self.kcal = kcal }
+/// What the family can put in a meal: a recipe or a food marked for the menu.
+public struct Dish: Equatable, Sendable {
+    public let recipeId: String, food: Bool, name: String, meals: [Meal], perServing: Macros
+    /// Restrictions of who eats: `allergen:<x>` or `diet:<y>` (RN-ALI-RESTRICAO-004).
+    public let warnings: [String]
+    public init(recipeId: String, food: Bool = false, name: String, meals: [Meal], perServing: Macros, warnings: [String] = []) {
+        self.recipeId = recipeId; self.food = food; self.name = name; self.meals = meals; self.perServing = perServing; self.warnings = warnings
+    }
+
+    /// Whether the dish is for the meal; a snack also serves the late one (RN-ALI-CARDAPIO-006).
+    public func serves(_ meal: Meal) -> Bool { meals.contains(meal) || (meal == .lateSnack && meals.contains(.afternoonSnack)) }
+}
+
+/// What was decided for a meal: a dish, or nil for "Não planejar".
+public struct MealChoice: Equatable, Hashable, Sendable {
+    public let date: MenuDay, meal: Meal, recipeId: String?
+    public init(_ date: MenuDay, _ meal: Meal, _ recipeId: String?) { self.date = date; self.meal = meal; self.recipeId = recipeId }
+    var slot: Slot { Slot(date, meal) }
+}
+
+/// QRY-PreviewMenuDay: what to calculate; nothing is saved.
+public struct PreviewInput: Equatable, Hashable, Sendable {
+    /// A change to a meal of the menu that exists.
+    public struct Adjust: Equatable, Hashable, Sendable {
+        public let meal: Meal, recipeId: String?, recalculate: [String]
+        public init(_ meal: Meal, recipeId: String? = nil, recalculate: [String] = []) { self.meal = meal; self.recipeId = recipeId; self.recalculate = recalculate }
+    }
+    public var date: MenuDay
+    /// Everything chosen in the week, so the suggestions do not repeat it.
+    public var choices: [MealChoice]
+    public var includeLateSnack: Bool?
+    public var suggestFor: Meal?
+    /// Also everything the family can choose ("Ver todas").
+    public var listDishes: Bool
+    /// Also the choices of the week from `date` on, with what was missing.
+    public var complete: Bool
+    public var adjust: Adjust?
+    public init(date: MenuDay, choices: [MealChoice] = [], includeLateSnack: Bool? = nil, suggestFor: Meal? = nil, listDishes: Bool = false,
+                complete: Bool = false, adjust: Adjust? = nil) {
+        self.date = date; self.choices = choices; self.includeLateSnack = includeLateSnack; self.suggestFor = suggestFor
+        self.listDishes = listDishes; self.complete = complete; self.adjust = adjust
+    }
+}
+
+public struct Suggestion: Equatable, Sendable {
+    public let recipeId: String, name: String, perServing: Macros
+    public init(recipeId: String, name: String, perServing: Macros) { self.recipeId = recipeId; self.name = name; self.perServing = perServing }
+}
+
+/// A day of the menu being made or adjusted, before anything is saved.
+public struct DayPreview: Equatable, Sendable {
+    public struct Adjusted: Equatable, Sendable {
+        public let meal: MenuMeal, dayTotals: [DayTotal]
+        public init(meal: MenuMeal, dayTotals: [DayTotal]) { self.meal = meal; self.dayTotals = dayTotals }
+    }
+    public var date: MenuDay, meals: [MenuMeal], coverage: [Coverage], suggestions: [Suggestion]
+    public var dishes: [Dish], completed: [MealChoice], adjusted: Adjusted?
+    /// Choices whose dish left the family's catalog: they are open again.
+    public var unavailable: [Slot]
+    public init(date: MenuDay, meals: [MenuMeal] = [], coverage: [Coverage] = [], suggestions: [Suggestion] = [], dishes: [Dish] = [],
+                completed: [MealChoice] = [], adjusted: Adjusted? = nil, unavailable: [Slot] = []) {
+        self.date = date; self.meals = meals; self.coverage = coverage; self.suggestions = suggestions; self.dishes = dishes
+        self.completed = completed; self.adjusted = adjusted; self.unavailable = unavailable
+    }
 }
 
 /// What the adjust screen needs of the recipe in the meal (RN-ALI-RESTRICAO-006).
@@ -171,7 +278,7 @@ public struct MemberRestrictions: Equatable, Sendable {
     }
 }
 
-public struct Slot: Equatable, Sendable {
+public struct Slot: Equatable, Hashable, Sendable {
     public let date: MenuDay, meal: Meal
     public init(_ date: MenuDay, _ meal: Meal) { self.date = date; self.meal = meal }
 }
@@ -179,6 +286,16 @@ public struct Slot: Equatable, Sendable {
 public struct ServingChange: Equatable, Sendable {
     public let memberId: String, servings: Double
     public init(_ memberId: String, _ servings: Double) { self.memberId = memberId; self.servings = servings }
+}
+
+/// CMD-UpdateMenuMeal: only what changed. Without a recipe, servings, amounts and members to recalculate the meal becomes empty.
+public struct MealChange: Equatable, Sendable {
+    public var slot: Slot, recipeId: String?, servings: [ServingChange], amounts: [IngredientAmount]
+    /// Members back to the calculated amounts (RN-ALI-CARDAPIO-020).
+    public var recalculate: [String]
+    public init(_ slot: Slot, recipeId: String? = nil, servings: [ServingChange] = [], amounts: [IngredientAmount] = [], recalculate: [String] = []) {
+        self.slot = slot; self.recipeId = recipeId; self.servings = servings; self.amounts = amounts; self.recalculate = recalculate
+    }
 }
 
 /// Where a week stands from today: past weeks are read-only (RN-ALI-CARDAPIO-011).
@@ -189,6 +306,7 @@ public enum MenuWarning: Equatable, Sendable {
     case noTargets
     case targetsChanged(memberId: String)
     case noRecipes(Meal)
+    case emptyMeal(MenuDay, Meal)
     case repeatedRecipes
     case restrictions([String])
     case low(memberId: String, date: MenuDay, macro: String, percent: Double)
@@ -236,6 +354,12 @@ public enum MenuRules {
         (menu?.meals ?? []).filter { $0.date == date }.sorted { $0.meal < $1.meal }
     }
 
+    /// The meals of the day plan without a dish (RN-ALI-CARDAPIO-024).
+    public static func emptyMeals(_ menu: WeeklyMenu?, _ date: MenuDay) -> [Meal] {
+        let there = mealsOf(menu, date).map(\.meal)
+        return plannedMeals(menu).filter { !there.contains($0) }
+    }
+
     public static func servingOf(_ meal: MenuMeal, _ memberId: String) -> Double { meal.servings.first { $0.memberId == memberId }?.servings ?? 1 }
 
     public static func parseWarning(_ code: String) -> MenuWarning? {
@@ -246,6 +370,11 @@ public enum MenuRules {
             return memberId.isEmpty ? nil : .targetsChanged(memberId: memberId)
         }
         if code.hasPrefix("no-recipes:") { return Meal(rawValue: String(code.dropFirst("no-recipes:".count))).map { .noRecipes($0) } }
+        if code.hasPrefix("empty-meal:") {
+            let parts = code.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
+            guard parts.count == 3, let date = MenuDay(iso: parts[1]), let meal = Meal(rawValue: parts[2]) else { return nil }
+            return .emptyMeal(date, meal)
+        }
         if code.hasPrefix("restrictions:") {
             return .restrictions(code.dropFirst("restrictions:".count).split(separator: ",").map(String.init).filter { !$0.isEmpty })
         }

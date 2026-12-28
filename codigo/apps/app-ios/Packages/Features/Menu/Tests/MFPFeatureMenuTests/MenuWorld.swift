@@ -22,7 +22,7 @@ final class MenuWorld {
 
     /// The next week generated as a draft (the web's `stateWithDraft`).
     func withDraft() async -> MenuWorld {
-        _ = try? await gateway.generateMenu(familyId: "familia-exemplo", weekStart: nextWeek, replaceExisting: false, includeLateSnack: false)
+        _ = try? await gateway.generateMenu(familyId: "familia-exemplo", weekStart: nextWeek, replaceExisting: false, includeLateSnack: false, choices: nil)
         return self
     }
 
@@ -63,10 +63,34 @@ extension MenuWeekModel {
 }
 
 extension MenuMealModel {
-    /// Pick a recipe by name in "Trocar a receita".
-    func choose(_ name: String) async {
+    /// Pick a dish by name in "Escolher a receita". True: it was saved, and the screen is over.
+    @discardableResult
+    func choose(_ name: String) async -> Bool {
         await openSwap()
-        guard let o = recipeOptions.first(where: { $0.name == name }) else { return }
-        await pick(o)
+        guard let d = dishOptions(dishes.value ?? [], for: mealSlot, search: "").first(where: { $0.name == name }) else { return false }
+        return await pick(d)
+    }
+
+    /// The bar of the serving, for a member.
+    func setServing(_ memberId: String, _ servings: Double) {
+        select(memberId)
+        if let p = content?.adjustment?.portion(memberId) { set(p.with(servings: servings)) }
+    }
+
+    /// The bar of a flexible ingredient, for a member.
+    func setAmount(_ memberId: String, _ foodId: String, _ amount: Double) {
+        select(memberId)
+        if let p = content?.adjustment?.portion(memberId) { set(p.with(foodId, amount)) }
+    }
+
+    func amount(_ memberId: String, _ foodId: String) -> Double? { content?.adjustment?.portion(memberId).amounts[foodId] }
+
+    /// The day of who is being adjusted, as the panel says it.
+    var impact: DayImpactTexts? { content.flatMap { s in s.adjustment.map { DayImpactTexts(s, $0, date: date) } } }
+
+    /// The bar of a flexible ingredient of who is being adjusted.
+    func bar(_ foodId: String) -> AmountBarTexts? {
+        guard let s = content, let a = s.adjustment, let i = a.shown.flexible.first(where: { $0.foodId == foodId }) else { return nil }
+        return AmountBarTexts(i, s.context, a.shown, a.portion(s.memberId), portionFor: a.portion)
     }
 }
