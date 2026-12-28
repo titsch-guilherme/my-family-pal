@@ -20,7 +20,6 @@ import com.myfamilypal.core.contracts.GenerateWeeklyMenuResult
 import com.myfamilypal.core.contracts.IngredientAmountDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MenuSlotDto
-import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.FoodDetailDto
 import com.myfamilypal.core.contracts.RecipeDetailDto
@@ -39,6 +38,7 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
+import com.myfamilypal.core.networking.myContext
 import com.myfamilypal.feature.menu.domain.AmountChange
 import com.myfamilypal.feature.menu.domain.Coverage
 import com.myfamilypal.feature.menu.domain.FlexibleAmount
@@ -82,7 +82,7 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     private val nutrition = NutritionApi(api, versions)
 
     override suspend fun getContext(): MfpResult<MenuContext?> {
-        val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
+        val me = when (val r = api.myContext(versions)) {
             is MfpResult.Success -> r.value
             is MfpResult.Failure -> return if (r.error is MfpError.NotFound) MfpResult.Success(null) else r
         }
