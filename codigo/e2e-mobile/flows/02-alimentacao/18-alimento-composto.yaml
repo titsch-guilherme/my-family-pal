@@ -323,6 +323,15 @@ onFlowComplete:
     file: ../../subflows/ir-para-secao.yaml
     env:
       SECAO: "Cardápio"
+# No Android "Montar passo a passo" vem antes, e o botão pode ficar abaixo da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          timeout: 20000
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000

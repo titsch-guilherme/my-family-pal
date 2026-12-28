@@ -128,7 +128,7 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Gerar"
 - extendedWaitUntil:
-    visible: "Gerando o cardápio|Cardápio pronto"
+    visible: "Gerando o cardápio|Cardápio pronto|\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
     timeout: 10000
 - extendedWaitUntil:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
@@ -483,7 +483,7 @@ onFlowComplete:
     direction: UP
 - tapOn: "Completar com o app"
 - extendedWaitUntil:
-    visible: "Gerando o cardápio|Cardápio pronto|Ver agora"
+    visible: "Gerando o cardápio|Cardápio pronto|Ver agora|Sua semana"
     timeout: 10000
 - extendedWaitUntil:
     visible: "Ver agora|Sua semana"

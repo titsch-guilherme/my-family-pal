@@ -19,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -441,7 +442,7 @@ private fun HowMuchScreen(
     onChoose: (Chosen) -> Unit,
     /** The item whose restriction waits for the person's answer. */
     asking: Chosen?,
-    onRegister: (Chosen) -> Unit,
+    onRegister: (Chosen, latest: () -> Chosen?) -> Unit,
     onLog: (Chosen) -> Unit,
     onCancel: () -> Unit,
     onClose: () -> Unit,
@@ -490,6 +491,8 @@ private fun HowMuchScreen(
             measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
         )
     }
+    val latest by rememberUpdatedState { if (q == null) null else next() }
+    val register = { onRegister(next()) { latest() } }
     // Why each allergen is avoided: "Contém leite: atenção à intolerância à lactose de Guilherme" (as the food detail).
     fun restrictionOf(a: String) = restrictions.firstOrNull { id -> NutritionNames.restrictions.firstOrNull { it.id == id }?.allergens?.contains(a) == true }
         ?.let { id -> FoodsFormat.lower(NutritionNames.restrictions.first { it.id == id }.name()) }
@@ -531,12 +534,12 @@ private fun HowMuchScreen(
                 if (mfpCompactWindow()) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         choose()
-                        MfpButton(stringResource(R.string.nutrition_log), { onRegister(next()) }, Modifier.weight(1f), large = true, enabled = q != null, busy = busy)
+                        MfpButton(stringResource(R.string.nutrition_log), register, Modifier.weight(1f), large = true, enabled = q != null, busy = busy)
                     }
                 } else {
                     // Wider, as the prototype at expanded: Escolher at its own width, Registrar 280 dp on the right.
                     choose()
-                    MfpButton(stringResource(R.string.nutrition_log), { onRegister(next()) }, large = true, enabled = q != null, busy = busy)
+                    MfpButton(stringResource(R.string.nutrition_log), register, large = true, enabled = q != null, busy = busy)
                 }
             }
         },

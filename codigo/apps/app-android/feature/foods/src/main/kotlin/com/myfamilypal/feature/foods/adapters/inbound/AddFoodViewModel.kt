@@ -111,7 +111,7 @@ interface BarcodeScanner {
     fun closeScanner()
 }
 
-/** How "Registrar" of "Quanto?" ends: logged, asking about a restriction, or given up because the person left. */
+/** How "Registrar" of "Quanto?" ends: logged, asking about a restriction, or given up: the person left or cleared the quantity. */
 private enum class Registering { Logged, Asking, Left }
 
 sealed interface Scan {
@@ -448,12 +448,14 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /**
      * "Registrar" of "Quanto?": asks first when the item has something the member avoids. What was not read yet is read
      * now, and without an answer nothing is logged: the person sees the error and tries again (DIV-2471). Leaving "Quanto?"
-     * before the answer gives up.
+     * before the answer gives up. The quantity may change while it waits: what counts is what [latest] says at the end, and
+     * null, a quantity that cannot be read, logs nothing.
      */
-    fun register(c: Chosen) {
+    fun register(c: Chosen, latest: () -> Chosen? = { c }) {
         val s = current() ?: return
         val asked = opened
         var logging = false
+        var item = c
         run({
             val excluded = s.excluded ?: when (val r = readExcluded(s.context.familyId, s.memberId)) {
                 is MfpResult.Failure -> return@run r
@@ -466,18 +468,20 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                     is MfpResult.Success -> r.value
                 }
             }
+            val now = latest()
             when {
-                asked != opened -> MfpResult.Success(Registering.Left)
-                allergens.any { it in excluded } -> MfpResult.Success(Registering.Asking)
+                asked != opened || now == null -> MfpResult.Success(Registering.Left)
+                allergens.any { it in excluded } -> MfpResult.Success(Registering.Asking).also { item = now }
                 else -> {
                     logging = true
-                    diary.log(s.context, s.memberId, s.date, s.meal, listOf(c.toLogItem())).map { Registering.Logged }
+                    item = now
+                    diary.log(s.context, s.memberId, s.date, s.meal, listOf(now.toLogItem())).map { Registering.Logged }
                 }
             }
         }, handled = { asked != opened && !logging }) { r ->
             when (r) {
-                Registering.Logged -> done(s, 1, c.name, listOf(c))
-                Registering.Asking -> _asking.value = c
+                Registering.Logged -> done(s, 1, item.name, listOf(item))
+                Registering.Asking -> _asking.value = item
                 Registering.Left -> Unit
             }
         }

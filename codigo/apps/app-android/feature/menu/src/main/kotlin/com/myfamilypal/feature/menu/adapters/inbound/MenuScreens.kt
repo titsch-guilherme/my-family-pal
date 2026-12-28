@@ -150,7 +150,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
                     stringResource(R.string.menu_past_week_banner),
                     tone = MfpTone.Info,
                     icon = MenuIcons.Clock,
-                    actions = if (ctx.canEdit) ({ MfpButton(stringResource(R.string.menu_repeat_this_week), { vm.repeatWeek(s.weekStart, s.repeatTarget, false) }, style = MfpButtonStyle.Text) }) else null,
+                    actions = if (ctx.canEdit) ({ MfpButton(stringResource(R.string.menu_repeat_this_week), { vm.repeatWeek(s.weekStart, s.repeatTarget, false) }, style = MfpButtonStyle.Text, busy = busy) }) else null,
                 )
             }
             if (menu?.status == MenuStatus.Draft && !generating) {
