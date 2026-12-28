@@ -22,6 +22,10 @@ O login é o Google da conta do app. Quem usa e-mail e senha entra com o Google 
 1. Em `codigo/infra/envs/<ambiente>.ts`, acrescente em `auth.memberMcp.clients` o endereço exato do documento do cliente e o nome que a pessoa lê. São cinco no máximo, sem curinga.
 2. O deploy muda a lista no Cognito e no servidor. Para retirar um cliente, apague a linha: os tokens dele param no deploy.
 
+## Entrada de teste, só em `dev`
+
+O E2E entra pelo app client `mcp-e2e`, com a senha de uma conta de teste, e volta para `http://localhost:4180/callback`. O id dele está no parâmetro `/mfp/dev/auth/mcp-test-client-id`. Conta que não é de teste é recusada no login e no servidor. A liberação é o `CMD-SetTestAccountMcpAccess`, com a chave de teste, e o aviso continua a ser aceito pela API da pessoa. Em `prod`, ligar isso faz o `synth` falhar.
+
 ## Retirar o acesso de um membro
 
 No backoffice, na ficha da pessoa. Vale na chamada seguinte. O token já entregue para os serviços vale por mais 2 minutos no máximo.
