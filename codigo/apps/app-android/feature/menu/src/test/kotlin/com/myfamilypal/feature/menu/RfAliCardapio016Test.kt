@@ -21,6 +21,7 @@ import com.myfamilypal.feature.menu.domain.PreviewDay
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
 import java.time.LocalDate
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -33,6 +34,9 @@ class RfAliCardapio016Test : MenuScreenTest() {
     private val generated = mutableListOf<Pair<Boolean, List<MenuChoice>?>>()
     private val asked = mutableListOf<PreviewDay>()
     private var offline = false
+
+    /** While it is there, the service only answers once it completes. */
+    private var answer: CompletableDeferred<Unit>? = null
 
     /** The member whose calories and macros the service puts in the range of the day; everyone else gets too much fat. */
     private var inRange: String? = null
@@ -101,11 +105,27 @@ class RfAliCardapio016Test : MenuScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-CARDAPIO-016) C04 Meta atendida também com o dia incompleto - vale a parte da meta das refeições escolhidas`() {
+    fun `(RF-ALI-CARDAPIO-016) C04 Meta atendida só com o dia inteiro escolhido (RN-ALI-CARDAPIO-005)`() {
         inRange = "marina"
-        val s = open(planOf(dayOf(NEXT_WEEK).take(2)), day = 0)
-        assertEquals(1, s.count("Meta atendida"))
+        val s = open(planOf(dayOf(NEXT_WEEK).take(3)), day = 0)
+        s.absent("Meta atendida")
         s.absent("Prot.", substring = true)
+        s.click("Omelete de legumes", substring = true)
+        assertEquals(1, s.count("Meta atendida"))
+        s.exists("Prot. 96%", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-016) C04 a cada escolha, a cobertura de antes fica na tela até o serviço responder, sem o selo do dia inteiro`() {
+        inRange = "marina"
+        val s = open(planOf(dayOf(NEXT_WEEK).take(3)), day = 0)
+        answer = CompletableDeferred()
+        s.click("Omelete de legumes", substring = true)
+        assertEquals(2, s.count("96% da meta"))
+        s.absent("Meta atendida")
+        answer?.complete(Unit)
+        s.idle()
+        assertEquals(1, s.count("Meta atendida"))
     }
 
     @Test
@@ -166,6 +186,12 @@ class RfAliCardapio016Test : MenuScreenTest() {
         s.exists("14 a 20 de dezembro · rascunho")
         s.exists("Cardápio de 14 a 20 dez criado em rascunho.")
         s.exists("Refeições vazias")
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-016) C08 só com pratos de refeições que saíram do plano, não cria a semana vazia`() {
+        val s = open(planOf(dayOf(NEXT_WEEK).take(1)).copy(meals = listOf(Meal.Lunch)), day = 7)
+        assertTrue(s.isTextDisabled("Criar cardápio"))
     }
 
     @Test
@@ -354,8 +380,10 @@ class RfAliCardapio016Test : MenuScreenTest() {
         override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean, choices: List<MenuChoice>?) =
             real.generateMenu(familyId, weekStart, replaceExisting, includeLateSnack, choices).also { generated += replaceExisting to choices }
 
-        override suspend fun previewDay(familyId: String, input: PreviewDay) =
-            if (offline) MfpResult.Failure(MfpError.Network()) else real.previewDay(familyId, input).map(::ranged).also { asked += input }
+        override suspend fun previewDay(familyId: String, input: PreviewDay): MfpResult<DayPreview> {
+            answer?.await()
+            return if (offline) MfpResult.Failure(MfpError.Network()) else real.previewDay(familyId, input).map(::ranged).also { asked += input }
+        }
 
         private fun ranged(day: DayPreview) =
             if (inRange == null) day else day.copy(coverage = day.coverage.map { Coverage(it.memberId, it.date, 96.0, 96.0, 93.0, if (it.memberId == inRange) 104.0 else 130.0) })

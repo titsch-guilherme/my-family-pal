@@ -90,7 +90,7 @@ internal fun PlanDay(s: MenuPlanViewModel.State, plan: MenuPlan, vm: MenuPlanVie
 
     val coverage: @Composable () -> Unit = {
         Stack {
-            if (day != null && day.coverage.isNotEmpty()) DayCoverage(s.context, day.coverage, complete = ready)
+            if (day != null && day.coverage.isNotEmpty()) DayCoverage(s.context, day.coverage, complete = ready && s.isWholeDay(date))
             if (!ready) Note(stringResource(R.string.menu_plan_partial))
         }
     }
@@ -161,7 +161,7 @@ internal fun PlanDay(s: MenuPlanViewModel.State, plan: MenuPlan, vm: MenuPlanVie
 @Composable
 private fun dayInText(date: LocalDate) = stringResource(R.string.menu_day_group, MenuFormat.weekdayInText(date), date.dayOfMonth.toString())
 
-/** How much of each target the day covers; the macros only when the day is complete. */
+/** How much of each target the day covers; the macros and "Meta atendida" only when the calculation is of the whole day. */
 @Composable
 private fun DayCoverage(context: MenuContext, coverage: List<Coverage>, complete: Boolean) {
     val res = LocalContext.current.resources
@@ -173,7 +173,7 @@ private fun DayCoverage(context: MenuContext, coverage: List<Coverage>, complete
             Column {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(name, Modifier.weight(1f), color = MfpTheme.colors.textPrimary, fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold)
-                    if (MenuRules.isTargetMet(c)) MfpBadge(stringResource(R.string.menu_target_met), Modifier.padding(bottom = 2.dp), tone = MfpTone.Success, dense = true)
+                    if (complete && MenuRules.isTargetMet(c)) MfpBadge(stringResource(R.string.menu_target_met), Modifier.padding(bottom = 2.dp), tone = MfpTone.Success, dense = true)
                     if (c.hasKcalTarget) Text(stringResource(R.string.menu_coverage_percent, percent), Modifier.padding(bottom = 2.dp), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
                 }
                 if (c.hasKcalTarget) MfpProgressBar(stringResource(R.string.menu_member_coverage, name, percent), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false, height = 6.dp)

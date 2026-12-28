@@ -200,6 +200,7 @@ private fun conflictTexts(conflicts: List<MenuRules.Conflict>, context: MenuCont
             val name = context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
             stringResource(R.string.diary_diet_warning, MenuFormat.dietName(c.diet), name)
         }
+        is MenuRules.Conflict.Unnamed -> "${MenuFormat.restrictionCodeName(c.code)}.".replaceFirstChar { it.uppercase() }
     }
 }
 
