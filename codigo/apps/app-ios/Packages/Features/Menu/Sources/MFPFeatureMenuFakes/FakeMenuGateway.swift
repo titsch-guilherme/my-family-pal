@@ -175,6 +175,8 @@ public struct FakeMenuState: Sendable {
     public var failDetailsWith: MenuError?
     /// Members whose restrictions fail to load.
     public var failRestrictionsOf: Set<String> = []
+    /// While on, the restrictions are still loading.
+    public var holdRestrictions = false
     /// The list of dishes is from before the restrictions were set: it warns of nothing.
     public var staleDishes = false
 
@@ -331,6 +333,7 @@ public actor FakeMenuGateway: MenuGateway {
 
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions? {
         try check()
+        while state.holdRestrictions { try await Task.sleep(for: .milliseconds(1)) }
         if state.failRestrictionsOf.contains(memberId) { throw MenuError(.network) }
         return fakeMenuRestrictions[memberId]
     }

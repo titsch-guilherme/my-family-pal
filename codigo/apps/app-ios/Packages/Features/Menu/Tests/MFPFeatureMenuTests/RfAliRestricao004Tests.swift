@@ -105,4 +105,26 @@ import Testing
         #expect(c.notice?.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))") == true)
         #expect(m.content?.shown?.recipeName == "Omelete de legumes")
     }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - escolher com as restrições ainda carregando espera por elas e pergunta")
+    func rfAliRestricao004C04WhileLoading() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.staleDishes = true; $0.holdRestrictions = true }
+        let m = MenuMealModel(date: MenuDay(2026, 12, 16), meal: .dinner, useCases: w.useCases, changes: w.changes)
+        let loading = Task { await m.load() }
+        while m.content == nil { await Task.yield() }
+        let opening = Task { await m.openSwap() }
+        while m.dishes.value == nil { await Task.yield() }
+        let dish = try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })
+        let picking = Task { await m.pick(dish) }
+        while m.sheet != nil { await Task.yield() }
+        #expect(m.confirm == nil)
+        await w.edit { $0.holdRestrictions = false }
+        #expect(await !picking.value)
+        let c = try #require(m.confirm)
+        #expect(confirmTexts(c, m.mealSlot, try #require(m.content).context).body.contains("Não combina com a dieta vegetariana de Marina"))
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+        await loading.value
+        await opening.value
+    }
 }

@@ -416,6 +416,7 @@ public final class MenuMealModel: MenuCommandModel {
     /// `.ready(nil)`: the week has no menu, is past or the user cannot edit.
     public private(set) var state: Load<State?> = .loading
     public private(set) var dishes: Load<[Dish]> = .loading
+    @ObservationIgnored private var restrictionsReading: Task<Void, Never>?
     /// The service is calculating how the meal would be; nothing is saved yet.
     public private(set) var previewing = false
     public var confirm: Confirm?
@@ -457,8 +458,7 @@ public final class MenuMealModel: MenuCommandModel {
                                  memberId: ctx.memberId))
             // An empty meal opens the list at once; the dishes come after the restrictions, which a choice is checked against.
             if meal == nil { sheet = .swap }
-            let restrictions = await useCases.restrictions(ctx)
-            update { $0.restrictions = restrictions }
+            await readRestrictions(ctx).value
             if meal == nil { await loadDishes() }
             await loadInfo()
             let targets = await useCases.targets(ctx)
@@ -508,11 +508,19 @@ public final class MenuMealModel: MenuCommandModel {
     public func openSwap() async {
         guard let s = current else { return }
         sheet = .swap
-        async let list: Void = loadDishes()
-        let fresh = await useCases.restrictions(s.context)
-        // Who could not be read keeps what was known.
-        update { s in s.restrictions = fresh + s.restrictions.filter { old in !fresh.contains { $0.memberId == old.memberId } } }
-        await list
+        let restrictions = readRestrictions(s.context)
+        await loadDishes()
+        await restrictions.value
+    }
+
+    /// The restrictions of the table; a choice made meanwhile waits for them. Who could not be read keeps what was known.
+    private func readRestrictions(_ context: MenuContext) -> Task<Void, Never> {
+        let reading = Task {
+            let fresh = await useCases.restrictions(context)
+            update { s in s.restrictions = fresh + s.restrictions.filter { old in !fresh.contains { $0.memberId == old.memberId } } }
+        }
+        restrictionsReading = reading
+        return reading
     }
 
     public func loadDishes() async {
@@ -523,8 +531,9 @@ public final class MenuMealModel: MenuCommandModel {
 
     /// A dish of other meals or with a restriction of someone at the table asks first. True: it was saved, and the screen is over.
     public func pick(_ dish: Dish) async -> Bool {
-        guard let s = current else { return false }
         sheet = nil
+        await restrictionsReading?.value
+        guard let s = current else { return false }
         // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a restriction
         // that was just set: only a family without any skips them.
         let restricted = s.restrictions.contains { $0.diet != nil || !$0.excludedAllergens.isEmpty }
