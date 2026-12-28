@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
   "titulo": "04-assistente-ia",
-  "gerado_em": "2026-12-28T05:24:02",
-  "sha": "154845876",
+  "gerado_em": "2026-12-28T05:25:52",
+  "sha": "832ede99a",
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -101,7 +101,7 @@
         {
           "id": "E6",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -1084,7 +1084,7 @@
         {
           "id": "E5",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -2391,7 +2391,7 @@
         {
           "id": "E5",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -3339,7 +3339,7 @@
         {
           "id": "E4",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -4081,7 +4081,7 @@
         {
           "id": "E3",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -4825,7 +4825,7 @@
         {
           "id": "E3",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -5665,7 +5665,7 @@
         {
           "id": "E6",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -6525,7 +6525,7 @@
         {
           "id": "E3",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
@@ -7028,7 +7028,7 @@
         {
           "id": "E2",
           "data": "2026-12-28",
-          "sha": "1e03f83c8",
+          "sha": "f33399f6e",
           "onde": "dev (cliente MCP de teste)",
           "resultado": "1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`)",
           "evidencia": "[PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992)"
