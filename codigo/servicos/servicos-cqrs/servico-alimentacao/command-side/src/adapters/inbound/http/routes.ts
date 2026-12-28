@@ -35,7 +35,8 @@ import SetShoppingItemsChecked from '@mfp/contracts/nutrition/commands/SetShoppi
 import RemoveShoppingItem from '@mfp/contracts/nutrition/commands/RemoveShoppingItem.v1.json' with { type: 'json' };
 import ClearCheckedShoppingItems from '@mfp/contracts/nutrition/commands/ClearCheckedShoppingItems.v1.json' with { type: 'json' };
 import RestoreShoppingItems from '@mfp/contracts/nutrition/commands/RestoreShoppingItems.v1.json' with { type: 'json' };
-import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
+import PreviewMenuDay from '@mfp/contracts/nutrition/queries/PreviewMenuDay.v1.json' with { type: 'json' };
+import { registerCommand, registerPostQuery, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type {
   AddFoodMeasureBody,
   AddFoodToFamilyCatalogBody,
@@ -61,12 +62,13 @@ import type {
   ShoppingListRef,
   UpdateShoppingItemBody,
 } from '../../../application/shopping-commands.ts';
+import type { MenuPreview, PreviewMenuDayQuery } from '../../../application/menu-preview.ts';
 import type { CommandEnvelope } from '../../../application/run.ts';
 import { timeZoneOf } from '../../../domain/local-date.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { routeSchema } from './contract-schema.ts';
 
-export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands & ShoppingCommands;
+export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands & MenuPreview & ShoppingCommands;
 
 const envelope = ({ actor, ctx, idempotency, request }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
@@ -125,4 +127,13 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<RemoveShoppingItemBody>('RemoveShoppingItem', RemoveShoppingItem, handlers.removeShoppingItem);
   command<ShoppingListRef>('ClearCheckedShoppingItems', ClearCheckedShoppingItems, handlers.clearCheckedShoppingItems);
   command<RestoreShoppingItemsBody>('RestoreShoppingItems', RestoreShoppingItems, handlers.restoreShoppingItems);
+
+  // The only query of this side: it runs the calculation that generates the menu (ADR-0092).
+  registerPostQuery<Omit<PreviewMenuDayQuery, 'actor'>, unknown>(app, {
+    slug: SERVICE_SLUG,
+    major: API_MAJOR,
+    name: 'PreviewMenuDay',
+    bodySchema: PreviewMenuDay.properties.params,
+    handler: ({ actor, query }) => handlers.previewMenuDay({ actor, ...query }),
+  });
 };

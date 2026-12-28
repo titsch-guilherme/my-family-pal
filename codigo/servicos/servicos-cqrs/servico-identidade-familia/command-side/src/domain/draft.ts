@@ -109,7 +109,7 @@ export class Draft {
     if (!userId) return;
     const user = this.user(userId);
     if (!user) return;
-    const { familyId: _family, memberId: _member, ...rest } = user;
+    const { familyId: _family, memberId: _member, mcpAccess: _access, mcpAccessHistory: _history, ...rest } = user;
     this.putUser(removedFrom === undefined ? rest : { ...rest, removedFromFamilyName: removedFrom });
   }
 
@@ -124,11 +124,16 @@ export class Draft {
     this.#push(type, data, family.familyId, `family/${family.familyId}`, family.familyId);
   }
 
+  /** About a member of a family the command may not have read. `actor`: when it is not who sent the command. */
+  emitMember<N extends EventName>(type: N, data: EventDataMap[N] & { readonly familyId: string }, actor?: 'system'): void {
+    this.#push(type, data, data.familyId, `family/${data.familyId}`, data.familyId, actor);
+  }
+
   emitUser<N extends EventName>(type: N, data: EventDataMap[N], userId: string): void {
     this.#push(type, data, userId, `user/${userId}`, NO_FAMILY);
   }
 
-  #push<N extends EventName>(type: N, data: EventDataMap[N], aggregateId: string, subject: string, familyId: string): void {
+  #push<N extends EventName>(type: N, data: EventDataMap[N], aggregateId: string, subject: string, familyId: string, actor?: 'system'): void {
     this.#events.push({
       type,
       major: 1,
@@ -138,6 +143,7 @@ export class Draft {
       familyId,
       occurredAt: this.now,
       data,
+      ...(actor ? { actor } : {}),
     } as AnyDomainEvent);
   }
 

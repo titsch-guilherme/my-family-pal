@@ -51,7 +51,11 @@ def _recuo(linha: str) -> int:
 
 
 def linhas_da_plataforma(texto: str, plat: str) -> list[str]:
-    """As linhas do fluxo que valem na plataforma: sai o bloco `runFlow` cujo `when` pede a outra."""
+    """As linhas do fluxo que valem na plataforma: sai o bloco `runFlow` cujo `when` pede a outra.
+
+    O bloco que só pede a própria plataforma executa os seus `commands` como se estivessem fora dele: valem só eles, no recuo
+    de quem os chama. Assim, separar um trecho por plataforma não conta como mudança na que continua igual.
+    """
     linhas = [l for l in texto.splitlines() if l.strip() and not l.lstrip().startswith("#")]
     out, i = [], 0
     while i < len(linhas):
@@ -69,6 +73,13 @@ def linhas_da_plataforma(texto: str, plat: str) -> list[str]:
                     pede = m[1].lower()
             if pede and pede != SISTEMA[plat]:
                 i = fim
+                continue
+            chaves = [l.strip() for l in bloco if _recuo(l) == filho]
+            condicoes = bloco[1:next((n for n, l in enumerate(bloco) if l.strip() == "commands:"), 1)]
+            if pede and chaves == ["when:", "commands:"] and len(condicoes) == 1 and len(bloco) > 3:
+                passos = bloco[3:]
+                sobra = _recuo(passos[0]) - _recuo(linhas[i])
+                linhas[i:fim] = [l[sobra:] for l in passos]
                 continue
         out.append(linhas[i])
         i += 1

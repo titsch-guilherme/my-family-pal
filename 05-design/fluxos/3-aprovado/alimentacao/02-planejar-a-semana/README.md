@@ -14,8 +14,8 @@ aprovado_em: 2026-12-12
 | | |
 |---|---|
 | Módulo | Alimentação (cardápio e receitas) |
-| Telas | [Cardapio](../../../../telas/3-aprovado/alimentacao/Cardapio/README.md) (`semana`, `vazio`, `montarInicio`, `montarDia`, `montarTodas`, `montarCopiar`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`), [Receitas](../../../../telas/3-aprovado/alimentacao/Receitas/README.md) (`lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida`) |
-| Requisitos | FL-ALI-CARDAPIO-01 a FL-ALI-CARDAPIO-05, FL-ALI-RECEITA-01 a FL-ALI-RECEITA-03; RF-ALI-CARDAPIO-001 a -018; RF-ALI-RECEITA-001 a -009; RF-ALI-RESTRICAO-004, -005; RF-ALI-MACRO-007 |
+| Telas | [Cardapio](../../../../telas/3-aprovado/alimentacao/Cardapio/README.md) (`semana`, `vazio`, `montarInicio`, `montarDia`, `montarTodas`, `montarCopiar`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`, `maisAcoes`, `limparDia`, `diaLimpo`, `descartar`, `descartado`), [Receitas](../../../../telas/3-aprovado/alimentacao/Receitas/README.md) (`lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida`) |
+| Requisitos | FL-ALI-CARDAPIO-01 a FL-ALI-CARDAPIO-06, FL-ALI-RECEITA-01 a FL-ALI-RECEITA-03; RF-ALI-CARDAPIO-001 a -020; RF-ALI-RECEITA-001 a -009; RF-ALI-RESTRICAO-004, -005; RF-ALI-MACRO-007 |
 
 ```
 Alimentação > Cardápio (abre aqui)   ‹ semana ›
@@ -23,6 +23,9 @@ Alimentação > Cardápio (abre aqui)   ‹ semana ›
    │        ├─ "…" na refeição ──▶ [`refeicao`] uma pessoa por vez: barra da porção e dos flexíveis, impacto no dia dela, aviso de restrição
    │        │        ├─ Trocar a receita ──▶ [Receitas `lista`] ──▶ escolhe ──▶ volta
    │        │        └─ Repetir em outros dias ──▶ [`duplicarRefeicao`]
+   │        ├─ Mais ações ──▶ [`maisAcoes`]
+   │        │        ├─ Limpar o dia ──▶ [`limparDia`] confirma ──▶ [`diaLimpo`] ──▶ "Escolher" em cada refeição
+   │        │        └─ Descartar o cardápio ──▶ [`descartar`] confirma ──▶ [`descartado`] semana sem cardápio
    │        └─ ‹ ──▶ [`semanaPassada`] só consulta ──▶ "Repetir esta semana"
    └─ semana vazia ──▶ [`vazio`] "Montar passo a passo" | "Gerar cardápio" (atalho) | "Repetir uma semana" [`duplicarSemana`]
             │                 └─ montagem parada ──▶ [`montarContinuar`] Continuar | Descartar
@@ -46,7 +49,8 @@ Receitas
 ## Desvios e erros
 
 - Poucas receitas ou metas incompatíveis: o rascunho é gerado mesmo assim, com o Banner de avisos (`RF-ALI-CARDAPIO-009`).
-- Mudar um cardápio aprovado o devolve a rascunho (RN-ALI-CARDAPIO).
+- Mudar um cardápio aprovado o mantém aprovado, com a alteração registrada (`RN-ALI-CARDAPIO-002`).
+- Limpar o dia ou descartar o cardápio não muda o diário; a lista de compras é recalculada (`RN-ALI-CARDAPIO-024`, `-025`).
 - Excluir uma receita usada no cardápio deixa a refeição vazia; os registros do diário não mudam.
 
 ## Telas grandes

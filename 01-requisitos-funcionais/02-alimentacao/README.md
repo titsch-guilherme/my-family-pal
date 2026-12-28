@@ -97,7 +97,7 @@ Decidido em 2026-12-07 (PQ-147, PQ-001): o app é multi-idioma desde o início (
 | [catalogo-de-alimentos](capacidades/catalogo-de-alimentos/README.md) | Catálogo base, busca por nome e código de barras, alimentos próprios, medidas, nutrientes, categoria, verificado | `RF-ALI-ALIMENTO-001` a `-020` |
 | [catalogo-de-receitas](capacidades/catalogo-de-receitas/README.md) | Receitas da família, refeições em que se aplicam, ingredientes, macros calculados, valores por ingrediente | `RF-ALI-RECEITA-001` a `-012` |
 | [macros-por-membro](capacidades/macros-por-membro/README.md) | Meta diária de macros por membro (gramas, ou calorias e %); meta sugerida para adultos; dependente pelo responsável | `RF-ALI-MACRO-001` a `-012` |
-| [cardapio-semanal](capacidades/cardapio-semanal/README.md) | Cardápio único semanal gerado pelo app, ajustes, cobertura das metas, aprovação | `RF-ALI-CARDAPIO-001` a `-014` |
+| [cardapio-semanal](capacidades/cardapio-semanal/README.md) | Cardápio único semanal gerado pelo app, ajustes, cobertura das metas, aprovação | `RF-ALI-CARDAPIO-001` a `-020` |
 | [lista-de-compras](capacidades/lista-de-compras/README.md) | Lista única da família, preenchida pelo cardápio aprovado; escrever, marcar, reordenar e limpar | `RF-ALI-COMPRAS-001` a `-007` (novo, 2026-12-24) |
 | [diario-alimentar](capacidades/diario-alimentar/README.md) | O que cada membro comeu, por dia e refeição, contra a meta; "Comi o planejado"; favoritos; faixa por refeição | `RF-ALI-DIARIO-001` a `-017` (novo, 2026-12-12) |
 | [preferencias-e-restricoes](capacidades/preferencias-e-restricoes/README.md) | Dieta e alergias por membro; cardápio e avisos as respeitam | `RF-ALI-RESTRICAO-001` a `-006` (novo, 2026-12-12) |

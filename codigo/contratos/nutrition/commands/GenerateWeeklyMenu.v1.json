@@ -16,7 +16,8 @@
       "RF-ALI-CARDAPIO-006",
       "RF-ALI-CARDAPIO-009",
       "RF-ALI-RESTRICAO-004",
-      "RF-ALI-ALIMENTO-019"
+      "RF-ALI-ALIMENTO-019",
+      "RF-ALI-CARDAPIO-016"
     ]
   },
   "x-assistant": {
@@ -227,6 +228,67 @@
         "en-US"
       ],
       "description": "Idioma do app que gera (DEC-1565, ADR-0075 opção D): o alimento do catálogo base marcado para uma refeição entra no cardápio com o nome nesse idioma (pt-BR quando o item tem tradução; senão o nome do USDA). Ausente: o nome do USDA. Alimentos da família têm um nome só."
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "O que a família escolheu no passo a passo (RN-ALI-CARDAPIO-021, -022). Ausente: o app escolhe tudo (RF-ALI-CARDAPIO-002).",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 35,
+          "description": "Uma escolha por dia e refeição. Vale mesmo com restrição ou para outra refeição: o app avisou antes.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Data local (AAAA-MM-DD)."
+              },
+              "meal": {
+                "type": "string",
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "afternoon_snack",
+                  "dinner",
+                  "late_snack"
+                ],
+                "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+              },
+              "recipeId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Receita da família ou alimento marcado para o cardápio (o id que o cardápio usa). `null` é \"Não planejar\"."
+              }
+            },
+            "required": [
+              "date",
+              "meal",
+              "recipeId"
+            ]
+          }
+        },
+        "missing": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "empty"
+          ],
+          "description": "O que fazer com a refeição sem escolha: o app escolhe (`complete`) ou ela fica vazia, com o aviso `empty-meal:<data>:<refeição>` (`empty`). Dia que já passou, sem escolha, fica como está no cardápio substituído."
+        }
+      },
+      "required": [
+        "choices",
+        "missing"
+      ]
     }
   },
   "required": [

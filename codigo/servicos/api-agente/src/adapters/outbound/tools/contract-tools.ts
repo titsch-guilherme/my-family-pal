@@ -83,6 +83,7 @@ const query =
     const { caller, conversationId, locale } = context;
     const { service, operation } = definition;
     const ask = async () => outcomeOf(await services.ask(caller, service, operation, { params, conversationId, locale }));
+    if (context.withoutCards) return await ask();
     const onDevice = DEVICE_QUERIES[operation];
     if (onDevice) return await onDevice(context, args, ask);
     if (operation === 'GetShoppingList') return await shoppingAnswer(services, context, ask);

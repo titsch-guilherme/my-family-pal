@@ -76,7 +76,8 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
   "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
   conta como completo nem como parcial. Em `casos`, `criterios`, `base`, `design` e `visual`, `"componentes":
   ["app-ios"]` (opcional) limita o adiamento a esses componentes (em `design` e `visual`, às plataformas deles e às
-  `telas`), e em `casos` e `criterios` `"casos": ["C05"]` o limita a esses casos; o resto continua cobrado. Só o
+  `telas`), e em `casos` e `criterios` `"casos": ["C05"]` o limita a esses casos; em `casos`, `"camadas": ["e2e"]` o
+  limita a essas camadas (`unitário`, `mockado`, `screenshot`, `e2e`); o resto continua cobrado. Só o
   adiamento limitado deixa de bloquear o `gate` naquilo que cobre (vira aviso); `componentes` numa verificação do RF
   inteiro (`requisito`, `specs`, `registro`, `status_teste`, `execucao`) é erro de config.
 - `sem_estado_visual`: `[{"rf", "decisao": "DEC-NNN", "motivo"}]`: o protótipo aprovado diz que o RF não tem estado
@@ -117,7 +118,7 @@ TIPOS_IMAGENS = ("midia", "design")  # capturas e vídeos; protótipos e mapas d
 PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "web-admin-app": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
-               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente", "mcp-backoffice": "MCP"}
+               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente", "mcp-membros": "MCP", "mcp-backoffice": "MCP"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
 DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
@@ -248,7 +249,7 @@ def cmd_testes(a) -> None:
         sys.exit("`--jornadas` pede `--executar`.")
     if a.executar:
         so = set(a.componentes.split(",")) if a.componentes else None
-        rodou = False
+        rodou, retomar = False, []
         for s in cfg["suites"]:
             if so and s["componente"] not in so and f"{s['componente']}/{s['nome']}" not in so:   # componente ou componente/suíte
                 continue
@@ -297,6 +298,8 @@ def cmd_testes(a) -> None:
                         print(f"  falha guardada em {onde}")
                 except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
                     print(f"  AVISO: tentativas não registradas ({e})")
+                if s["componente"] == "app-ios" and (faltam := jornadas_a_retomar(saida, r.stdout + r.stderr, {j: titulos[j] for j in pedidas or titulos})):
+                    retomar.append((f"{s['componente']}/{s['nome']}", faltam))
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)
@@ -314,6 +317,14 @@ def cmd_testes(a) -> None:
                 n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
                                            cap.get("dados", "app com adaptadores simulados"))
                 print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+        for suite, faltam in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
+            if getattr(a, "retomada", False):
+                print(f"  AVISO: o Maestro perdeu o simulador de novo; faltam: {', '.join(faltam)}")
+            elif reiniciar_simulador(os.environ.get("MFP_IOS_DEVICE", "")):
+                print(f"↻ {suite}: o Maestro perdeu o simulador; reiniciado, roda uma vez o que faltou: {', '.join(faltam)}")
+                cmd_testes(argparse.Namespace(**{**vars(a), "componentes": suite, "jornadas": ",".join(faltam), "retomada": True}))
+            else:
+                print(f"  AVISO: o Maestro perdeu o simulador, que não foi reiniciado (MFP_IOS_DEVICE com o UDID?); faltam: {', '.join(faltam)}")
         if pedidas and not rodou:
             sys.exit(f"Nenhuma suíte de jornadas de {mod}, nos componentes pedidos, tem todas estas: {', '.join(pedidas)}. "
                      "Jornada que só roda numa plataforma pede `--componentes`.")
@@ -322,6 +333,58 @@ def cmd_testes(a) -> None:
     for x in xs:
         t = resumo_junit([x])
         print(f"  {os.path.basename(x)}: {t['passou']} passou / {t['falhou']} falhou / {t['pulou']} pulou")
+
+
+APARELHO_PERDIDO = re.compile(r"DeviceUnreachable|Device (?:became )?unreachable", re.I)   # o Maestro, e não a jornada
+
+
+def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[str]:
+    """As jornadas que o Maestro não terminou porque perdeu o simulador: a que caiu e as que nem começaram (DEC-2384).
+
+    `saida`: o que o comando escreveu; `titulos`: {jornada: título} das que a rodada pediu. Sem perda do aparelho, nada:
+    jornada que falhou por outro motivo nunca é repetida sozinha. As que vêm depois da queda param em segundos com
+    "Unknown error" (03/57 e 03/61, 2026-12-27): só nesse lugar, isso também é a perda. Jornada que passou depois da queda
+    mostra que o simulador voltou, e o "Unknown error" seguinte já é dela. Quando o Maestro sai sem escrever o JUnit, a que o
+    texto dele dá como `[Failed]` por outro motivo também não é repetida: fica sem resultado, e o portão cobra.
+    """
+    try:
+        casos = {tc.get("name", ""): tc for tc in ET.parse(xml).getroot().iter("testcase")}
+    except (ET.ParseError, FileNotFoundError):
+        casos = {}
+
+    caidas, sem_aparelho = set(), False
+    for n, tc in sorted(casos.items(), key=lambda c: c[1].get("timestamp") or ""):
+        motivo = " ".join(f"{f.get('message') or ''} {f.text or ''}" for f in (*tc.findall("failure"), *tc.findall("error")))
+        if APARELHO_PERDIDO.search(motivo) or (sem_aparelho and "Unknown error" in motivo):
+            caidas.add(n)
+            sem_aparelho = True
+        elif not motivo:
+            sem_aparelho = False
+    if not caidas and (casos or not APARELHO_PERDIDO.search(saida)):
+        return []
+    falhas = [l for l in saida.splitlines() if "[Failed]" in l and not APARELHO_PERDIDO.search(l) and "Unknown error" not in l]
+    return [j for j, t in titulos.items() if t in caidas or (t not in casos and not any(t in l for l in falhas))]
+
+
+def reiniciar_simulador(udid: str) -> bool:
+    """Desliga e liga o simulador `udid`, e só ele; False se não há UDID ou se ele não voltou em 3 minutos.
+
+    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28), e sem o teclado as jornadas
+    que digitam falham: ela é desligada de novo aqui.
+    """
+    if not udid:
+        return False
+    try:
+        subprocess.run(["xcrun", "simctl", "shutdown", udid], capture_output=True, timeout=60)   # já desligado sai com erro, e serve
+        if subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True, timeout=180).returncode != 0:
+            return False
+        for dominio in ("com.apple.keyboard.preferences", "com.apple.Preferences"):
+            if subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", dominio, "AutomaticMinimizationEnabled", "-bool", "false"],
+                              capture_output=True, timeout=30).returncode != 0:
+                print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
+        return True
+    except (OSError, subprocess.TimeoutExpired):
+        return False
 
 
 def disponivel(req: str, pasta: str) -> bool:
@@ -377,17 +440,25 @@ def resumo_junit(arqs: list[str]) -> dict:
     return t
 
 
-def nomes_swift() -> dict[str, str]:
-    """Nome da função -> nome de exibição do @Test("...") nos testes do app iOS.
+def nomes_swift() -> dict[tuple[str, str], str]:
+    """("alvo.suíte", nome da função) -> nome de exibição do @Test("...") nos testes do app iOS.
 
-    O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto.
+    O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto. Duas suítes repetem nomes
+    de função (`dependent`, `free`), e dois pacotes repetem o nome da suíte (`Adr0078FamilyTests`), por isso a chave é o
+    `classname` do XML (`MFPFeatureHomeTests.Adr0078FamilyTests`): o alvo é a pasta logo abaixo de `Tests/`.
     """
-    out: dict[str, str] = {}
-    pat = re.compile(r'@Test\(\s*"((?:[^"\\]|\\.)*)"[^)]*\)\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:(?:private|internal|public|static|mutating|nonisolated|async|throws)\s+)*func\s+(\w+)', re.S)
+    out: dict[tuple[str, str], str] = {}
+    pat = re.compile(r'^(?:@\w+(?:\([^\n]*\))?\s+)*(?:(?:public|final|private|fileprivate|internal)\s+)*(?:struct|class|actor|enum|extension)\s+(\w+)'
+                     r'|@Test\(\s*"((?:[^"\\]|\\.)*)".*?\bfunc\s+(\w+)', re.S | re.M)
     for arq in glob.glob(os.path.join(R, "codigo/apps/app-ios/**/Tests/**/*.swift"), recursive=True):
+        suite = ""
+        alvo = arq.replace(os.sep, "/").rsplit("/Tests/", 1)[1].split("/")[0]
         with open(arq, encoding="utf-8") as f:
             for m in pat.finditer(f.read()):
-                out.setdefault(m.group(2), m.group(1))
+                if m.group(1):
+                    suite = m.group(1)
+                else:
+                    out.setdefault((f"{alvo}.{suite}", m.group(3)), m.group(2))
     return out
 
 
@@ -407,8 +478,9 @@ def carregar_testes(mod: str) -> dict:
             mapa = nomes_swift()
             for c in casos:
                 func = re.sub(r"\(.*$", "", c["nome"]).split(".")[-1].split("/")[-1]
-                if not RF_ID.search(c["nome"]) and func in mapa:
-                    c["nome"] = f"{mapa[func]} ({func})"
+                titulo = mapa.get((c["classe"], func))
+                if not RF_ID.search(c["nome"]) and titulo:
+                    c["nome"] = f"{titulo} ({func})"
         tot = resumo_junit([x])
         suites.append({"componente": comp, "nome": nome or comp, "arquivo": os.path.relpath(x, R), **tot, **meta})
         if comp in ("app-android", "app-ios") and nome in ("e2e", "maestro"):
@@ -744,6 +816,13 @@ def regras_de_cobranca(mod: str) -> dict:
                              + (f"`componentes` só limita {', '.join(POR_COMPONENTE)}; {', '.join(fora)} é do RF inteiro" if fora
                                 else f"componente desconhecido: {', '.join(nomes)}"))
                 continue
+        if a.get("camadas"):
+            # A camada só existe em `casos`: em outra verificação, o limite seria ignorado em silêncio.
+            fora = sorted(set(a["camadas"]) - set(rr.ROTULO_CAMADA))
+            if fora or a["verificacoes"] != ["casos"]:
+                erros.append(f"config.json `adiamentos` ({a['rf']}, {a['decisao']}): "
+                             + (f"camada desconhecida: {', '.join(fora)}" if fora else "`camadas` só limita `casos`"))
+                continue
         adiamentos.setdefault(a["rf"], []).append(a)
     sem_visual = {e["rf"]: e for e in cfg.get("sem_estado_visual", []) if valida(e, "sem_estado_visual", ("rf", "decisao", "motivo"))}
     return {"telas": telas, "adiamentos": adiamentos, "sem_visual": sem_visual, "erros": erros}
@@ -907,11 +986,12 @@ DO_RF_INTEIRO = ("requisito", "specs", "registro", "status_teste", "execucao")  
 
 
 def adiamento_limitado(a: dict, chave: str = "casos") -> bool:
-    """O adiamento da verificação diz quais componentes (ou, em `casos` e `criterios`, quais casos) cobre, em vez do
-    RF inteiro?"""
+    """O adiamento da verificação diz quais componentes (ou, em `casos` e `criterios`, quais casos; em `casos`, quais
+    camadas) cobre, em vez do RF inteiro?"""
     if chave not in a["verificacoes"]:
         return False
-    return bool(a.get("componentes") or (chave in ("casos", "criterios") and a.get("casos")))
+    return bool(a.get("componentes") or (chave in ("casos", "criterios") and a.get("casos"))
+                or (chave == "casos" and a.get("camadas")))
 
 
 def criterio_adiado(adiamentos: list[dict], componente: str, cenario: str) -> dict | None:
@@ -989,7 +1069,8 @@ def adiar_casos(check: dict, faltas: list[dict], adiamentos: list[dict]) -> list
         if not adiamento_limitado(a):
             continue
         cobre = [f for f in faltas if f["caso"] in (a.get("casos") or [f["caso"]])
-                 and f["componente"] in (a.get("componentes") or [f["componente"]])]
+                 and f["componente"] in (a.get("componentes") or [f["componente"]])
+                 and (not a.get("camadas") or f["camada"] in a["camadas"])]
         if not cobre:
             continue
         faltas = [f for f in faltas if f not in cobre]

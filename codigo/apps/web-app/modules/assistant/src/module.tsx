@@ -6,6 +6,7 @@ import { Outlet } from 'react-router';
 import { ActionsPage } from './adapters/inbound/ui/ActionsPage.tsx';
 import { AssistantPage } from './adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from './adapters/inbound/ui/ConversationsPage.tsx';
+import { McpPage } from './adapters/inbound/ui/McpPage.tsx';
 import { AssistantDependenciesProvider } from './di/assistant-dependencies.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 
@@ -26,6 +27,7 @@ const assistantModule: FeatureModule<'assistant'> = {
         { index: true, element: <AssistantPage /> },
         { path: 'conversations', element: <ConversationsPage /> },
         { path: 'actions', element: <ActionsPage /> },
+        { path: 'mcp', element: <McpPage /> },
       ],
     },
   ],

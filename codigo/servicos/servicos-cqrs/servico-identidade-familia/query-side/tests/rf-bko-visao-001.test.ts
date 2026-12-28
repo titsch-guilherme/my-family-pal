@@ -72,7 +72,7 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
 
   it('C02 pages by 20, most recent first, and the cursor never carries the term', async () => {
     const users = Array.from({ length: 45 }, (_, n) => person(n));
-    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users, accesses: [] }) });
+    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users, accesses: [], mcpUses: [] }) });
     const seen: string[] = [];
     let cursor: string | undefined;
     do {
@@ -94,7 +94,7 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
 
   it('filters by status', async () => {
     const blocked = person(1, { block: { since: '2026-12-01T00:00:00.000Z', by: 'OP-1', reasonCategory: 'abuse' } });
-    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users: [blocked, person(2)], accesses: [] }) });
+    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users: [blocked, person(2)], accesses: [], mcpUses: [] }) });
     expect((await search({ term: 'ana', status: 'blocked' })).items).toMatchObject([{ id: 'U-001', status: 'blocked' }]);
     expect((await search({ term: 'ana', status: 'active' })).items).toMatchObject([{ id: 'U-002' }]);
   });

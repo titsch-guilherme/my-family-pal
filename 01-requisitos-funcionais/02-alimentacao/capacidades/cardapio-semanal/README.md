@@ -37,6 +37,8 @@ Administrador e membro adulto (geram, ajustam, aprovam (decidido em 2026-12-12, 
 | RF-ALI-CARDAPIO-016 | Montar o cardápio passo a passo | pedido do responsável em 2026-12-27 | aprovado |
 | RF-ALI-CARDAPIO-017 | Mudar os ingredientes flexíveis no lugar da porção | pedido do responsável em 2026-12-27 | aprovado |
 | RF-ALI-CARDAPIO-018 | Acompanhar a geração do cardápio | revisão r33, 2026-12-27 | aprovado |
+| RF-ALI-CARDAPIO-019 | Limpar o planejamento de um dia | pedido do responsável em 2026-12-27 | aprovado |
+| RF-ALI-CARDAPIO-020 | Descartar o cardápio da semana | pedido do responsável em 2026-12-27 | aprovado |
 
 ## Backlog
 
