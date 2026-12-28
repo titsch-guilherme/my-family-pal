@@ -112,7 +112,14 @@ function Plan({ context, weekStart, today, step }: { readonly context: MenuConte
     const options = { replaceExisting, includeLateSnack: plan.meals.includes('late_snack'), choices: choicesToSend(plan, days) };
     const done = await creating.run(() => gateway.generateMenu(context.familyId, weekStart, options));
     setReplacing(!done.ok && done.code === 'menu-exists');
-    if (!done.ok) return;
+    if (!done.ok) {
+      // A dish that somebody else deleted meanwhile: its meals are to choose again, and the summary says how many.
+      if (done.code !== 'menu-exists' && done.code !== 'network') {
+        const seen = await gateway.previewDay(context.familyId, { date: days[0]!, choices: options.choices, includeLateSnack: options.includeLateSnack }).catch(() => undefined);
+        if (seen?.unavailable.length) save(reopen(plan, seen.unavailable));
+      }
+      return;
+    }
     planStore.remove(context.familyId, context.memberId, weekStart);
     snackbar({ text: t.menu.plan.created(weekRangeShort(weekStart)) });
     void navigate(routes.menu.week(weekStart), { replace: true });
