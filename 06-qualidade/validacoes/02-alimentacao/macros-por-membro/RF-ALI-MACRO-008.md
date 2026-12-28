@@ -53,6 +53,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Histórico | ios | unidade (quem saiu da família) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/WhoLeftTheFamilyTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C01 Histórico | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Histórico | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/WhoLeftTheFamilyTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Histórico | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E5 | passou |
 
 ## 2. Execuções
 
@@ -64,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 | E4 | 2026-12-26 | `166246efa` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem saiu da família não aparece pelo id no iPhone (DIV-2121); Foods 204 testes |
+| E5 | 2026-12-27 | `7a033a2c4` | Local (JVM, Gradle) | passou | PR do conserto da DEC-2420; suíte Android do 02: 3831 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

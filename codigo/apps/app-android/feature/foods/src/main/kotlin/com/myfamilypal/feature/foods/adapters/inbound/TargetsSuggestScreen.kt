@@ -58,6 +58,8 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
     val error by viewModel.error.collectAsStateWithLifecycle()
     val notice by viewModel.notice.collectAsStateWithLifecycle()
     val navigator = LocalMfpNavigator.current
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
     // Saved here or in "Ajustar": back to the target, which says it was saved.
     LaunchedEffect(notice) { if (notice == FoodsNotice.TargetsSaved) navigator.back() }
 
@@ -69,7 +71,7 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
     MemberFrame(
         stringResource(R.string.targets_calculate_title),
         state,
-        remember { SnackbarHostState() },
+        snackbar,
         viewModel::retry,
         dock = if (choices == null) null else ({ _ ->
             MfpActionDock(nutri = true) {
