@@ -35,4 +35,13 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     fireEvent.click(within(confirm).getByRole('button', { name: 'Usar mesmo assim' }));
     await waitFor(() => expect(dishName()).toBe('Frango ao curry com arroz'));
   });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem os detalhes da receita, a restrição que a lista já conhece ainda pede confirmação', async () => {
+    const h = await renderMenu(`/menu/meal?week=${NEXT_WEEK}&date=2026-12-16&meal=dinner`, { state: await stateWithDraft(), gateway: { getRecipe: () => Promise.reject(new Error('unavailable')) } });
+    await click('Trocar a receita');
+    fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Frango ao curry com arroz/ }));
+    const confirm = await screen.findByRole('alertdialog', { name: 'Usar “Frango ao curry com arroz” no jantar?' });
+    expect(confirm.textContent).toContain('Não combina com a dieta de Marina');
+    expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
+  });
 });

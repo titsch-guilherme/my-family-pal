@@ -184,21 +184,37 @@ export function useDishes(context: MenuContext | null | undefined, enabled = tru
   });
 }
 
-/** Days of the plan as the service would make them (RN-ALI-CARDAPIO-021); while one is calculated again, it stays as it was. */
-export function usePlanPreview(context: MenuContext, plan: PlanDraft, days: ReadonlyArray<string>, asked: ReadonlyArray<{ readonly date: string; readonly suggestFor?: Meal }>) {
+interface AskedDay {
+  readonly date: string;
+  readonly suggestFor?: Meal;
+}
+
+/** How a day of the plan is asked to the service, with everything chosen in the week. */
+function usePreviewOptions({ familyId }: MenuContext, plan: PlanDraft, days: ReadonlyArray<string>) {
   const gateway = useMenuGateway();
-  const { familyId } = context;
   const choices = choicesToSend(plan, days);
   const includeLateSnack = plan.meals.includes('late_snack');
-  const results = useQueries({
-    queries: asked.map((input) => ({
-      queryKey: menuKeys.preview(familyId, JSON.stringify({ ...input, choices, includeLateSnack })),
-      queryFn: async ({ signal }: { signal: AbortSignal }) => ({ ...(await gateway.previewDay(familyId, { ...input, choices, includeLateSnack }, { signal })), suggestedFor: input.suggestFor }),
-      placeholderData: keepPreviousData,
-      staleTime: 60_000,
-    })),
+  return (input: AskedDay) => ({
+    queryKey: menuKeys.preview(familyId, JSON.stringify({ ...input, choices, includeLateSnack })),
+    queryFn: async ({ signal }: { signal: AbortSignal }) => ({ ...(await gateway.previewDay(familyId, { ...input, choices, includeLateSnack }, { signal })), suggestedFor: input.suggestFor }),
+    staleTime: 60_000,
   });
-  return results.map((r) => ({ ...r, code: r.error ? (errorCode(r.error) ?? 'network') : undefined }));
+}
+
+/** Days of the plan as the service would make them (RN-ALI-CARDAPIO-021). */
+export function usePlanPreviews(context: MenuContext, plan: PlanDraft, days: ReadonlyArray<string>) {
+  const optionsOf = usePreviewOptions(context, plan, days);
+  return useQueries({ queries: days.map((date) => optionsOf({ date })) });
+}
+
+/**
+ * One day of the plan; while it is calculated again, it stays as it was. Not with `useQueries`: it makes a new observer
+ * for each new key, and `keepPreviousData` then has nothing to keep.
+ */
+export function useDayPreview(context: MenuContext, plan: PlanDraft, days: ReadonlyArray<string>, input: AskedDay) {
+  const optionsOf = usePreviewOptions(context, plan, days);
+  const result = useQuery({ ...optionsOf(input), placeholderData: keepPreviousData });
+  return { ...result, code: result.error ? (errorCode(result.error) ?? 'network') : undefined };
 }
 
 /** The target of the member, to tell how much of the day is left; null without one. */
