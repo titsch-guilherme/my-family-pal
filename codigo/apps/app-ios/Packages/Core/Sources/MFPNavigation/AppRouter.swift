@@ -159,10 +159,11 @@ public final class AppRouter: Navigator {
             sections[.nutrition] = route
             // A seção pedida de novo, com uma tela de entrada aberta, volta à raiz dela.
             if nutritionEntry != nil { nutritionEntry = nil; nutritionEntries += 1 }
-        case .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets, .memberDiary, .menuToday:
+        case .diaryLogRecipe, .foodCreate, .ingredientBarcode, .recipeCreate, .recipesOfGroup, .memberTargets, .memberDiary,
+             .menuToday:
             selectedTab = .nutrition
             sections[.nutrition] = switch route {
-            case .foodCreate: .foods
+            case .foodCreate, .ingredientBarcode: .foods
             case .recipeCreate, .recipesOfGroup: .recipes
             case .menuToday: .menu
             default: .diary

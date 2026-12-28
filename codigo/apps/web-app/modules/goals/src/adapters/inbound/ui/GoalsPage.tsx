@@ -8,6 +8,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
 import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { DependentNotice, needsDependentNotice } from './dependent-notice.tsx';
 import { useFormsOver } from './form-draft.ts';
 import { formatNumber, lowerFirst, shownSymbol, subjectName, useUnitsChoice } from './format.ts';
 import { useDeleteGoal, useGoals, useHousehold, useUpdateGoal } from './state.ts';
@@ -127,7 +128,7 @@ export function GoalsPage() {
     setOverlay(null);
     setUnderstood(false);
   };
-  const newGoal = () => (dependent && !ownDependent ? setOverlay({ kind: 'dependent' }) : navigate(`${routes.goals.root()}/new${forMember}`));
+  const newGoal = () => (needsDependentNotice(hh, member) ? setOverlay({ kind: 'dependent' }) : navigate(`${routes.goals.root()}/new${forMember}`));
   const empty = all.data && goals.length === 0;
   const dockLabel = empty ? t.goals.createFirst : dependent && !ownDependent ? t.goals.newFor(member.displayName) : t.goals.new;
 
@@ -218,23 +219,7 @@ export function GoalsPage() {
           await remove.mutateAsync([goal.goalId]).catch(notSaved);
         }}
       />
-      <Dialog
-        open={overlay?.kind === 'dependent'}
-        alert={false}
-        title={t.goals.dependentWarningTitle(member.displayName)}
-        body={t.goals.dependentWarningBody}
-        onClose={close}
-        actions={
-          <>
-            <button type="button" className="mfp-button mfp-button--text" onClick={close}>
-              {t.common.cancel}
-            </button>
-            <button type="button" className="mfp-button mfp-button--primary" onClick={() => navigate(`${routes.goals.root()}/new${forMember}`)}>
-              {t.common.gotIt}
-            </button>
-          </>
-        }
-      />
+      <DependentNotice household={hh} member={member} open={overlay?.kind === 'dependent'} onCancel={close} onAccept={() => navigate(`${routes.goals.root()}/new${forMember}`)} />
     </Screen>
   );
 }

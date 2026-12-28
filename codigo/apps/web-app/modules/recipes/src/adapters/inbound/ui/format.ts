@@ -47,6 +47,8 @@ export function measureLabel(measureName: string | undefined, quantity: number):
   const universal = UNIVERSAL_MEASURES.find((m) => m.id === measureName);
   const plain = plainMeasureBase(universal?.id);
   if (plain) return foodUnitLabel(plain);
+  // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+  if (measureName === 'serving') return many ? t.nutrition.servings : t.nutrition.serving;
   const kind = MEASURE_KINDS.find((k) => k.id === measureName);
   const name = universal ? lower(universal[lang()]) : kind ? lower(kind[lang()]) : measureName;
   const known = [...UNIVERSAL_MEASURES, ...MEASURE_KINDS].some((m) => lower(m[lang()]) === lower(name));
@@ -71,7 +73,7 @@ export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
   const universal = UNIVERSAL_MEASURES.find((u) => u.id === m.measureId);
   const plain = plainMeasureBase(m.measureId);
   if (plain) return plainMeasureName(plain, lower(universal![lang()]));
-  const name = universal ? lower(universal[lang()]) : (m.name ?? lower(MEASURE_KINDS.find((k) => k.id === m.kind)?.[lang()] ?? m.kind));
+  const name = universal ? lower(universal[lang()]) : (m.name ?? measureLabel(m.kind, 1));
   return `${name} (${foodAmount(m.baseAmount, unit, 2)})`;
 }
 

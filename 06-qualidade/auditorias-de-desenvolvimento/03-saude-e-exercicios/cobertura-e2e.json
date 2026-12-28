@@ -1902,22 +1902,6 @@
       "rf": "RF-SAU-EXERCICIO-003",
       "cenario": "C03",
       "titulo": "Sem grupo muscular",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "so-visual",
-      "nota": "O mapa muscular do resumo é um desenho sem texto; a jornada 68 confere que o exercício sem grupo muscular é salvo."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-003",
-      "cenario": "C03",
-      "titulo": "Sem grupo muscular",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-003",
-      "cenario": "C03",
-      "titulo": "Sem grupo muscular",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "05-exercicios-e-treinos"
@@ -2379,7 +2363,8 @@
       "cenario": "C04",
       "titulo": "Alvo igual ao valor atual",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -2413,6 +2398,27 @@
       "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-SAU-OBJETIVO-003",
       "cenario": "C01",
       "titulo": "Andamento",
@@ -2449,7 +2455,8 @@
       "cenario": "C02",
       "titulo": "Alvo ultrapassado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -2496,7 +2503,8 @@
       "cenario": "C01",
       "titulo": "Alterar alvo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-004",
@@ -2519,7 +2527,8 @@
       "cenario": "C02",
       "titulo": "Tipo e unidade",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-004",
@@ -2566,7 +2575,8 @@
       "cenario": "C02",
       "titulo": "Arquivar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -2613,7 +2623,8 @@
       "cenario": "C01",
       "titulo": "Objetivo sem registros além do inicial",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-006",
@@ -2636,7 +2647,8 @@
       "cenario": "C02",
       "titulo": "Objetivo com histórico",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-006",
@@ -2801,7 +2813,8 @@
       "cenario": "C04",
       "titulo": "Registro em data anterior",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2824,7 +2837,8 @@
       "cenario": "C05",
       "titulo": "Alvo atingido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2917,7 +2931,8 @@
       "cenario": "C01",
       "titulo": "Correção",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-003",
@@ -2963,7 +2978,8 @@
       "cenario": "C01",
       "titulo": "Exclusão confirmada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-004",
@@ -2986,7 +3002,8 @@
       "cenario": "C02",
       "titulo": "Registro inicial",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-004",
@@ -3009,7 +3026,8 @@
       "cenario": "C01",
       "titulo": "Registro só no histórico",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -3032,7 +3050,8 @@
       "cenario": "C02",
       "titulo": "Objetivo criado depois",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -3242,7 +3261,8 @@
       "cenario": "C04",
       "titulo": "Protocolo incompleto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -3385,7 +3405,8 @@
       "cenario": "C04",
       "titulo": "Dependente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",

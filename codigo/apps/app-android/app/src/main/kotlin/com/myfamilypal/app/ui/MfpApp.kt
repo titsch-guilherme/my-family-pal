@@ -116,7 +116,7 @@ fun MfpApp(
     // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
     // Conta bloqueada: a tela dela, inclusive por cima do convite.
     LaunchedEffect(signedIn, blocked) {
-        MfpLaunch.afterSessionChange(signedIn, nav.top, blocked)?.let(nav::reset)
+        MfpLaunch.afterSessionChange(signedIn, nav.backStack, blocked)?.let(nav::reset)
         navigationOrderStore?.onSessionChange(signedIn)
         if (!signedIn) MfpDestinationMember.select(null)
     }

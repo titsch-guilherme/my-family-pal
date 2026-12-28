@@ -29,6 +29,21 @@ object AppModule {
         buildNumber = BuildConfig.VERSION_CODE.toString(),
     )
 
+    /** How the own account confirms who it is before "Excluir conta" (RN-IDF-SENHA-014). */
+    @Provides
+    fun provideReauthentication(
+        session: com.myfamilypal.core.auth.SessionProvider,
+        passwords: com.myfamilypal.core.auth.PasswordLogin,
+    ): com.myfamilypal.core.auth.Reauthentication = com.myfamilypal.core.auth.Reauthentication(session, passwords)
+
+    /** One for the whole app: "Trocar senha" tells the own profile that the password changed (RF-IDF-SENHA-007). */
+    @Provides
+    @Singleton
+    fun providePasswordChange(
+        session: com.myfamilypal.core.auth.SessionProvider,
+        passwords: com.myfamilypal.core.auth.PasswordLogin,
+    ): com.myfamilypal.core.auth.PasswordChange = com.myfamilypal.core.auth.PasswordChange(session, passwords)
+
     /** Flags de produto (ADR-0013). Nenhuma flag escolhe adaptador: quem escolhe é a variante. */
     @Provides
     @Singleton

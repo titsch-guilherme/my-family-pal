@@ -225,6 +225,18 @@ import Testing
         #expect(r.nutritionEntry == nil)
     }
 
+    @Test("[RF-ALI-RECEITA-013] C01 Código de barras: a receita abre Alimentos no leitor e volta a Receitas")
+    func ingredientBarcodeOpensFoods() {
+        let r = router()
+        r.go(to: .recipes)
+        r.go(to: .ingredientBarcode)
+        #expect(r.section(of: .nutrition) == .foods)
+        #expect(r.nutritionEntry == .ingredientBarcode)
+        r.go(to: .recipes)
+        #expect(r.section(of: .nutrition) == .recipes)
+        #expect(r.nutritionEntry == nil)
+    }
+
     @Test("[RF-ALI-CARDAPIO-002] C03 Nova receita: o cardápio sem receitas abre Receitas no cadastro")
     func newRecipeOpensRecipes() {
         let r = router()

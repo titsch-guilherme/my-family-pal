@@ -91,29 +91,27 @@ internal object RecipesFormat {
         return if (m == 0) res.getString(R.string.recipes_hours, h.toString()) else res.getString(R.string.recipes_hours_minutes, h.toString(), m.toString())
     }
 
-    private fun plural(name: String): String = when {
-        !pt() -> if (name.endsWith("s")) name else "${name}s"
-        Regex("[aeiouáéíóú]$", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "${name}s"
-        Regex("[rsz]$", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "${name}es"
-        else -> name
-    }
-
     /** Name of a measure in a line: "xícara", "colheres de sopa"; universal ones by their catalog name. */
-    fun measureLabel(measureName: String?, quantity: Double): String {
+    fun measureLabel(res: Resources, measureName: String?, quantity: Double): String {
         if (measureName.isNullOrEmpty()) return ""
+        // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+        if (measureName == "serving") {
+            val one = if (pt()) quantity < 2 else quantity == 1.0
+            return res.getString(if (one) R.string.nutrition_serving else R.string.nutrition_servings)
+        }
         val universal = NutritionNames.universalMeasures.firstOrNull { it.id == measureName }
         val kind = NutritionNames.measureKinds.firstOrNull { it.id == measureName }
         val name = universal?.let { lower(it.name(locale())) } ?: kind?.let { lower(it.name(locale())) } ?: measureName
-        if (quantity < 2) return name
-        // "colher de sopa" -> "colheres de sopa": the first word takes the plural.
-        val words = name.split(' ')
-        return (listOf(plural(words.first())) + words.drop(1)).joinToString(" ")
+        // The language decides where the plural starts: 2 in pt-BR, anything but 1 in en-US (DIV-215).
+        val one = if (pt()) quantity < 2 else quantity == 1.0
+        val known = NutritionNames.universalMeasures.any { lower(it.name(locale())) == lower(name) } || NutritionNames.measureKinds.any { lower(it.name(locale())) == lower(name) }
+        return if (one || !(known || MeasurePlural.applies(name, pt()))) name else MeasurePlural.of(name, pt())
     }
 
     /** "500 g", "1 xícara · 185 g"; "17,6 oz" in the US units. */
     fun ingredientMeta(res: Resources, i: RecipeIngredient): String {
         if (FoodUnits.plain(i.measureName)) return amount(res, i.quantity, i.measureName == "milliliter", 2)
-        val main = "${num(i.quantity, 2)} ${measureLabel(i.measureName, i.quantity)}".trim()
+        val main = "${num(i.quantity, 2)} ${measureLabel(res, i.measureName, i.quantity)}".trim()
         return if (i.baseAmount == null) main else "$main · ${amount(res, i.baseAmount, i.liquid)}"
     }
 
@@ -123,7 +121,7 @@ internal object RecipesFormat {
         if (FoodUnits.plain(m.measureId)) {
             return if (FoodUnits.us) res.getString(if (liquid) R.string.nutrition_fluid_ounces else R.string.nutrition_ounces) else lower(universal!!.name(locale()))
         }
-        val name = universal?.let { lower(it.name(locale())) } ?: m.name ?: lower(NutritionNames.measureKinds.nameOf(m.kind, locale()))
+        val name = universal?.let { lower(it.name(locale())) } ?: m.name ?: measureLabel(res, m.kind, 1.0)
         return "$name (${amount(res, m.baseAmount, liquid, 2)})"
     }
 

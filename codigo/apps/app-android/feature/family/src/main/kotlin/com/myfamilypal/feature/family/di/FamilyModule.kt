@@ -70,7 +70,7 @@ object FamilyModule {
         scope.entry<MfpRoute.FamilyCreate> { CreateFamilyRoute() }
         scope.entry<MfpRoute.FamilyAdd> { AddMemberRoute() }
         scope.entry<MfpRoute.FamilyMember> { MemberRoute(it.memberId) }
-        scope.entry<MfpRoute.Invite> { InviteRoute(it.token) }
+        scope.entry<MfpRoute.Invite> { InviteRoute(it.token, it.accepts) }
         scope.entry<MfpRoute.FamilyAbout> { AboutRoute() }
         scope.entry<MfpRoute.FamilyPreferences> { PreferencesRoute() }
         scope.entry<MfpRoute.FamilyAboutFaq> { AboutFaqRoute() }

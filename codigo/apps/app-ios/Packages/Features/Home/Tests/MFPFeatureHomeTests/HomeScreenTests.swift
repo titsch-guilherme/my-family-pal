@@ -29,6 +29,20 @@ private struct Unreachable: HomeGateway {
     func ownConversations() async throws -> Int? { throw Down() }
 }
 
+/// Ana's invite failed until it is sent again.
+private actor Invites: HomeGateway {
+    private let inner = FakeHomeGateway()
+    private var resent = false
+    func resend() { resent = true }
+    func myContext() async throws -> HomeContext { try await inner.myContext() }
+    func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? { try await inner.weekMenu(familyId: familyId, weekStart: weekStart) }
+    func failedInvites(familyId: String) async throws -> [FailedInvite] { resent ? [] : try await inner.failedInvites(familyId: familyId) }
+    func members(familyId: String) async throws -> [PanelMember] { try await inner.members(familyId: familyId) }
+    func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary { try await inner.nutritionSummary(familyId: familyId, period: period) }
+    func healthSummary(familyId: String, period: SummaryPeriod) async throws -> HomeHealthSummary { try await inner.healthSummary(familyId: familyId, period: period) }
+    func ownConversations() async throws -> Int? { try await inner.ownConversations() }
+}
+
 private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: LocalDate(2026, 12, 8), hour: h, minute: m) }
 
 @MainActor @Suite(.serialized) struct HomeScreenTests {
@@ -126,6 +140,20 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         let (v, _) = await screen()
         try tap(v, T.homeNoticeFailedInviteAction)
         #expect(nav.routes == [.familyMember(id: "m-ana3")])
+    }
+
+    @Test("[RF-INI-RESUMO-002] C04 o convite reenviado sai da pilha na volta ao Início (DIV-2053)")
+    func resentInvite() async throws {
+        let service = Invites()
+        let (v, m) = await screen(gateway: service)
+        try tap(v, T.homeNoticeFailedInviteAction)
+        #expect(nav.routes == [.familyMember(id: "m-ana3")])
+        await service.resend()
+        await m.start(HomeLaunched())
+        let all = try texts(v)
+        #expect(all.contains(T.homeNoticeDraftMenu))
+        #expect(!all.contains("O convite para Ana não foi entregue"))
+        #expect(!all.contains { $0.uppercased().contains("1 DE 2") })
     }
 
     @Test("[RF-INI-RESUMO-002] C05 aviso dispensado não volta ao atualizar enquanto o item for o mesmo")

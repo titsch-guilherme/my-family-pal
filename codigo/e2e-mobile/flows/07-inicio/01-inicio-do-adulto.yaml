@@ -294,16 +294,18 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
-- tapOn: "Novo treino"
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - runFlow:
     file: ../../subflows/escolher-exercicio.yaml
     env:
       BUSCA: "barra fixa"
       EXERCICIO: "Barra fixa"
 - tapOn: "Adicionar 1.*"
+# Sem plano, a tela não tem as abas "Visão geral" e do dia: o treino novo aparece na lista.
 - extendedWaitUntil:
-    visible: "Visão geral"
+    visible: ".*1 exercício.*"
     timeout: 30000
+- assertNotVisible: "Nenhum treino ainda"
 
 # O cardápio da semana, em rascunho.
 - tapOn:

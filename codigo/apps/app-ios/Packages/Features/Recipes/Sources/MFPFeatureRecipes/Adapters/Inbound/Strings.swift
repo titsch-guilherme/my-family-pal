@@ -60,6 +60,7 @@ enum T {
     static var nutritionToday: String { pick("Hoje", "Today") }
     static var nutritionYesterday: String { pick("Ontem", "Yesterday") }
     static var nutritionTomorrow: String { pick("Amanhã", "Tomorrow") }
+    static var addFoodBarcode: String { pick("Código de barras", "Barcode") }
     static var addFoodNewRecipe: String { pick("Nova receita", "New recipe") }
     static func addFoodNothingFound(_ text: String) -> String { pick("Nada encontrado para “\(text)”", "Nothing found for “\(text)”") }
     static var addFoodNothingFoundBody: String { pick("Cadastre o alimento ou crie a receita para a família usar sempre.", "Create the food or the recipe so the family can always use it.") }

@@ -7,6 +7,7 @@ import SwiftUI
 enum HealthGlyph {
     static let back = "M15 6l-6 6 6 6"
     static let filters = "M4 6h16M7 12h10M10 18h4"
+    static let done = "M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"
     static let info = "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
     static let clock = "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
@@ -44,6 +45,7 @@ enum HealthGlyph {
     static let skipChip = "M5 5l9 7-9 7zM19 5v14"
     static let bell = "M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"
     static let wifiOff = "M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"
+    static let external = "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
     static let cable = "M6 3v18M6 5h10M16 5v6M14 11h4v3h-4z"
 }
 

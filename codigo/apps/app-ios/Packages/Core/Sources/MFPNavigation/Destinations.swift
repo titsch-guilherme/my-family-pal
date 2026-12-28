@@ -39,8 +39,8 @@ extension Tab {
     public static func of(_ route: Route) -> Tab? {
         switch route {
         case .home: .home
-        case .menu, .diary, .recipes, .foods, .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets,
-             .memberDiary, .menuToday: .nutrition
+        case .menu, .diary, .recipes, .foods, .diaryLogRecipe, .foodCreate, .ingredientBarcode, .recipeCreate, .recipesOfGroup,
+             .memberTargets, .memberDiary, .menuToday: .nutrition
         case .workouts, .workoutInProgress, .savedWorkoutSummary, .goals, .goalCreate, .measurements: .health
         case .assistant: .assistant
         case .family, .familyAdd, .familyMember, .account, .navigationSettings,

@@ -47,11 +47,13 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.font.FontWeight
@@ -258,6 +260,19 @@ fun MfpEntryNote(text: String, modifier: Modifier = Modifier) {
     )
 }
 
+/** Link on its own line (mfp-link): the body text, in underlined `text-link`. */
+@Composable
+fun MfpLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Text(
+        buildAnnotatedString {
+            withLink(LinkAnnotation.Clickable(text, TextLinkStyles(SpanStyle(color = c.textLink, textDecoration = TextDecoration.Underline))) { onClick() }) { append(text) }
+        },
+        modifier,
+        style = MaterialTheme.typography.bodyLarge,
+    )
+}
+
 /**
  * Caption with inline links (mfp-text-caption + mfp-link): `text` is shown as is and every `links` key found in it becomes
  * an underlined `text-link` link that runs its action. Centered, 12/1.5 `text-secondary`, as the legal notes of the
@@ -265,8 +280,19 @@ fun MfpEntryNote(text: String, modifier: Modifier = Modifier) {
  */
 @Composable
 fun MfpLinkedCaption(text: String, links: List<Pair<String, () -> Unit>>, modifier: Modifier = Modifier) {
+    Text(
+        mfpLinkedText(text, links),
+        modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
+        color = MfpTheme.colors.textSecondary,
+    )
+}
+
+/** `text` with every `links` key found in it as an underlined `text-link` link that runs its action. */
+@Composable
+fun mfpLinkedText(text: String, links: List<Pair<String, () -> Unit>>): AnnotatedString {
     val c = MfpTheme.colors
-    val annotated = buildAnnotatedString {
+    return buildAnnotatedString {
         append(text)
         links.forEach { (label, action) ->
             val start = text.indexOf(label)
@@ -279,10 +305,4 @@ fun MfpLinkedCaption(text: String, links: List<Pair<String, () -> Unit>>, modifi
             }
         }
     }
-    Text(
-        annotated,
-        modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
-        color = c.textSecondary,
-    )
 }
