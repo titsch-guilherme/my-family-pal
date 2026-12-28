@@ -98,4 +98,18 @@ class RfAppTela001Test {
         load().box()
         compose.onNodeWithText("Registrar série").box()
     }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w844dp-h390dp-land-xhdpi")
+    fun `(RF-APP-TELA-001) C07 Celular deitado, a serie fica visivel e a acao se alcanca rolando`() {
+        resting()
+        load().performScrollTo().performClick()
+        keyboard(400)
+        val top = compose.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().size.height - 400
+        assertTrue(load().box().bottom <= top, "a serie acima do teclado")
+        compose.onNodeWithText("Registrar série").performScrollTo().performClick()
+        compose.waitForIdle()
+        val s = assertNotNull(runBlocking { world.drafts.byId("session-1") })
+        assertEquals(2, s.exercises[pullover].doneSets)
+    }
 }
