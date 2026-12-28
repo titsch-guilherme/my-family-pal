@@ -41,10 +41,13 @@ import UIKit
         let center = MfpSnackbarCenter()
         if let snackbar { center.show(MfpSnackbarMessage(snackbar)) }
         // As the prototype draws it: in the app the card comes from Treinos, which this package does not see.
-        let cartao = estado == "treinoEmAndamento"
-            ? MfpSessionBar(title: "Puxar 1", time: "12:04", meta: "Exercício 3 de 7", actionTitle: "Continuar", label: "Treino em andamento") {} : nil
-        try await Captura.gravar(id, familiaBadge: [nil, "semConexao"].contains(estado), tamanhos: tamanhos, rolar: rolar, cartao: cartao,
-                                 pronto: estado == "feito" ? { model.panel?.celebrating == true } : nil) {
+        var cartao: MfpSessionBar?
+        if estado == "treinoEmAndamento" {
+            cartao = MfpSessionBar(title: "Puxar 1", time: "12:04", meta: "Exercício 3 de 7", actionTitle: "Continuar", label: "Treino em andamento", action: {})
+        }
+        var pronto: (@MainActor () -> Bool)?
+        if estado == "feito" { pronto = { @MainActor in model.panel?.celebrating == true } }
+        try await Captura.gravar(id, familiaBadge: [nil, "semConexao"].contains(estado), tamanhos: tamanhos, rolar: rolar, cartao: cartao, pronto: pronto) {
             HomeView(model: model, navigator: SemNavegacao(), shortcuts: atalhos, launched: HomeLaunched(), snackbar: center)
                 .environment(\.homeGuideModule, aba)
                 .environment(\.mfpSkeletonPinned, carregando)
@@ -211,6 +214,14 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
         view as? UIScrollView ?? view.subviews.lazy.compactMap(rolagem).first
     }
 
+    /// The content column: the screen and, below it, the card of the workout in progress.
+    private static func coluna<V: View>(_ tela: V, cartao: MfpSessionBar?) -> some View {
+        VStack(spacing: 0) {
+            NavigationStack { tela }
+            if let cartao { cartao }
+        }
+    }
+
     /// A tela na moldura do app: TabBar em `compact`, rail nos demais (gaveta em `large`), como o RootView; `cartao` fica
     /// abaixo do conteúdo. `pronto`: what the opening made by the picture itself must have shown before the last one.
     static func gravar<V: View>(_ id: String, familiaBadge: Bool, tamanhos: [Tamanho], rolar: Bool, cartao: MfpSessionBar? = nil,
@@ -228,10 +239,7 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
                     t.displayScale = 2
                     t.preferredContentSizeCategory = .large
                 }
-                let pilha = VStack(spacing: 0) {
-                    NavigationStack { tela() }
-                    if let cartao { cartao }
-                }
+                let pilha = coluna(tela(), cartao: cartao)
                 let raiz = Group {
                     if tamanho == .compact {
                         VStack(spacing: 0) {
@@ -257,8 +265,14 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
                     if vez == 1, let pronto {
                         // The view opens the Home when it appears, after it is drawn.
                         try await Task.sleep(for: .milliseconds(50))
-                        for _ in 0..<100 where !pronto() { try await Task.sleep(for: .milliseconds(10)) }
-                        #expect(pronto())
+                        var visto = pronto()
+                        for _ in 0..<100 {
+                            if visto { break }
+                            try await Task.sleep(for: .milliseconds(10))
+                            visto = pronto()
+                        }
+                        // A plain value: the macro's own closure is not on the main actor.
+                        #expect(visto)
                     }
                     if vez == 1, rolar, let lista = rolagem(vc.view) {
                         lista.setContentOffset(CGPoint(x: 0, y: max(0, lista.contentSize.height - lista.bounds.height)), animated: false)
