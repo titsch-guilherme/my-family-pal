@@ -147,7 +147,7 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         let (v, m) = await screen()
         let all = try texts(v)
         #expect(all.contains("O convite para Ana não foi entregue"))
-        #expect(all.contains { $0.uppercased().contains("1 DE 2") })
+        #expect(all.contains(T.homeNoticePosition(1, 2).uppercased()))
         try tap(v, T.homeDismiss)
         #expect(m.notices.value?.map(\.key) == ["draft-menu:MENU-2026-12-07"])
         #expect(try texts(v).contains(T.homeNoticeDraftMenu))
@@ -171,7 +171,7 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         let all = try texts(v)
         #expect(all.contains(T.homeNoticeDraftMenu))
         #expect(!all.contains("O convite para Ana não foi entregue"))
-        #expect(!all.contains { $0.uppercased().contains("1 DE 2") })
+        #expect(!all.contains(T.homeNoticePosition(1, 2).uppercased()))
     }
 
     @Test("[RF-INI-RESUMO-002] C05 aviso dispensado não volta ao atualizar enquanto o item for o mesmo")
