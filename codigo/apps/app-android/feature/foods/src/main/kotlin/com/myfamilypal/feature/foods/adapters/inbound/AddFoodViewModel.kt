@@ -12,6 +12,7 @@ import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.Macros
@@ -52,11 +53,13 @@ data class Chosen(
     val unitBase: Double? = null,
     val liquid: Boolean = false,
     val unitFiber: Double? = null,
+    /** The ingredients changed or taken out in "Quanto?", for this quantity (RN-ALI-DIARIO-022). */
+    val ingredientAmounts: List<IngredientAmount> = emptyList(),
 ) {
     val key get() = "${kind.wire}#$id"
     val values get() = scale(unitValues, quantity)
 
-    fun toLogItem(): LogItem = if (kind == ItemKind.Food) LogItem.Food(id, measureId, quantity) else LogItem.Recipe(id, quantity)
+    fun toLogItem(): LogItem = if (kind == ItemKind.Food) LogItem.Food(id, measureId, quantity, ingredientAmounts) else LogItem.Recipe(id, quantity, ingredientAmounts)
 
     companion object {
         fun scale(m: Macros, k: Double) = Macros(m.kcal * k, m.proteinG * k, m.carbsG * k, m.fatG * k)
@@ -158,6 +161,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     /** The food of "Quanto?", for its measures and allergens. */
     val detailFood: StateFlow<FoodDetail?> = _detailFood.asStateFlow()
+    private val _detailRecipe = MutableStateFlow<RecipeHit?>(null)
+
+    /** The recipe of "Quanto?", with the ingredients, which the search does not bring (RF-ALI-DIARIO-019 C02). */
+    val detailRecipe: StateFlow<RecipeHit?> = _detailRecipe.asStateFlow()
     private val _logs = MutableStateFlow(0)
 
     /** Counts the registrations, so "Quanto?" and "Calorias rápidas" close after one. */
@@ -174,7 +181,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         recipeAsked = recipeId
         viewModelScope.launch {
             val ctx = (useCases.context() as? MfpResult.Success)?.value ?: return@launch
-            (diary.gateway.getRecipe(ctx.familyId, recipeId) as? MfpResult.Success)?.value?.let { _opening.value = Chosen.of(it) }
+            (diary.gateway.getRecipe(ctx.familyId, recipeId) as? MfpResult.Success)?.value?.let {
+                _detailRecipe.value = it
+                _opening.value = Chosen.of(it)
+            }
         }
     }
 
@@ -383,8 +393,13 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         _detailFood.value = null
         clearError()
         val s = current() ?: return
-        if (c.kind != ItemKind.Food) return
-        viewModelScope.launch { (useCases.food(s.context, c.id) as? MfpResult.Success)?.value?.let { _detailFood.value = it } }
+        viewModelScope.launch {
+            if (c.kind == ItemKind.Food) {
+                (useCases.food(s.context, c.id) as? MfpResult.Success)?.value?.let { _detailFood.value = it }
+            } else {
+                (diary.gateway.getRecipe(s.context.familyId, c.id) as? MfpResult.Success)?.value?.let { _detailRecipe.value = it }
+            }
+        }
     }
 
     /** RF-ALI-DIARIO-009 C01: the heart of "Quanto?". */

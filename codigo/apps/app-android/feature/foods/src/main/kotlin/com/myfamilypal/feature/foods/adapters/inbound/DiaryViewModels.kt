@@ -11,6 +11,7 @@ import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodsContext
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.RecipeHit
@@ -235,7 +236,7 @@ class DiaryViewModel @Inject constructor(
     private suspend fun logAll(day: Day, meal: Meal, records: List<PlannedRecord>): MfpResult<List<String>> {
         val ids = mutableListOf<String>()
         for (r in records) {
-            when (val done = diary.logPlanned(day.context, day.memberId, day.date, meal, r.servings, r.replacement)) {
+            when (val done = diary.logPlanned(day.context, day.memberId, day.date, meal, r.servings, r.replacement, r.ingredientAmounts)) {
                 is MfpResult.Failure -> return done
                 is MfpResult.Success -> ids += done.value.entryIds
             }
@@ -272,6 +273,12 @@ class DiaryViewModel @Inject constructor(
         run({ useCases.food(day.context, foodId) }) { onFood(it) }
     }
 
+    /** The recipe picked in "Trocar", with its ingredients, which the search does not bring (RN-ALI-DIARIO-022). */
+    fun swapRecipe(recipeId: String, onRecipe: (RecipeHit) -> Unit) {
+        val day = current() ?: return
+        run({ diary.gateway.getRecipe(day.context.familyId, recipeId) }) { onRecipe(it) }
+    }
+
     /** RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source. */
     fun remove(entry: DiaryEntry) {
         val day = current() ?: return
@@ -284,7 +291,7 @@ class DiaryViewModel @Inject constructor(
                     FoodsEffect.Snackbar(FoodsNotice.ItemRemoved)
                 } else {
                     FoodsEffect.Undoable(FoodsNotice.ItemRemoved) {
-                        run({ diary.log(day.context, day.memberId, day.date, entry.meal, listOf(again)) }) {
+                        run({ diary.relog(day.context, day.memberId, day.date, entry.meal, again) }) {
                             changed()
                             emit(FoodsEffect.Snackbar(FoodsNotice.EntryRestored))
                         }
@@ -313,15 +320,15 @@ class DiaryViewModel @Inject constructor(
         }
     }
 
-    /** RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. */
-    fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, onDone: () -> Unit) {
+    /** RF-ALI-DIARIO-008 C01, C02 and RF-ALI-DIARIO-019 C06: quantity, measure, meal and ingredients; nothing changed closes without a command. */
+    fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, onDone: () -> Unit) {
         val day = current() ?: return
         if (!canChange()) return
         val newMeal = meal.takeIf { it != entry.meal }
         val newQuantity = quantity?.takeIf { entry.kind != EntryKind.Quick && it != entry.quantity }
         val newMeasure = measureId?.takeIf { it.isNotEmpty() && it != entry.measureId }
-        if (newMeal == null && newQuantity == null && newMeasure == null) return onDone()
-        run({ diary.update(day.context, entry.entryId, newMeal, newMeasure, newQuantity) }) {
+        if (newMeal == null && newQuantity == null && newMeasure == null && ingredientAmounts.isEmpty()) return onDone()
+        run({ diary.update(day.context, entry.entryId, newMeal, newMeasure, newQuantity, ingredientAmounts) }) {
             changed()
             onDone()
         }

@@ -8,12 +8,15 @@ import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.DishIngredient
+import com.myfamilypal.feature.foods.domain.FoodDiary
+import com.myfamilypal.feature.foods.domain.FoodInput
+import com.myfamilypal.feature.foods.domain.IngredientAmount
+import com.myfamilypal.feature.foods.domain.IngredientMeasure
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
-import com.myfamilypal.feature.foods.domain.Meal
-import java.time.LocalDate
-import com.myfamilypal.feature.foods.domain.FoodInput
 import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -21,6 +24,7 @@ import io.ktor.client.engine.mock.toByteArray
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import java.time.LocalDate
 import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -29,6 +33,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -70,6 +75,38 @@ class HttpFoodsGatewayTest {
         val body = Json.parseToJsonElement(sent).jsonObject
         assertEquals(setOf("familyId", "memberId", "date", "meal", "replacement", "locale"), body.keys)
         assertEquals("""{"kind":"food","foodId":"FOOD-1","measureId":"skimmer","quantity":3.0}""", body.getValue("replacement").toString())
+    }
+
+    /** QRY-GetFoodDiary: the ingredients of an entry and of the planned meal (RN-ALI-DIARIO-021, -022). */
+    @Test
+    fun `(RF-ALI-DIARIO-018) C01 os ingredientes do registro e do planejado chegam com a medida e a quantidade`() = runTest {
+        val rice = """{"foodId":"F-1","name":"Arroz","unit":"g","flexible":true,"recipeAmount":46,"amount":80,"recipeValues":{"kcal":166.6,"proteinG":3.2,"carbsG":36.8,"fatG":0.2},"values":{"kcal":290,"proteinG":5.6,"carbsG":64,"fatG":0.3}}"""
+        val egg = """{"foodId":"F-2","name":"Ovo","unit":"g","measure":{"measureId":"M-1","measureName":"un","baseAmount":50},"flexible":false,"recipeAmount":100,"amount":100,"recipeValues":{"kcal":155,"proteinG":12,"carbsG":1,"fatG":10},"values":{"kcal":155,"proteinG":12,"carbsG":1,"fatG":10}}"""
+        val day = assertIs<MfpResult.Success<FoodDiary>>(
+            gateway(
+                """{"date":"2026-12-12","entries":[{"entryId":"E-1","meal":"lunch","kind":"recipe","name":"Omelete","values":{"kcal":155,"proteinG":12,"carbsG":1,"fatG":10},"ingredients":[$egg]}],"totals":{"kcal":155,"proteinG":12,"carbsG":1,"fatG":10},"targets":null,"remainingKcal":null,"meals":[],"plannedMeals":[{"meal":"dinner","recipeId":"R-1","recipeName":"Arroz","portion":1,"kcal":290,"ingredients":[$rice]}]}""",
+            ).getFoodDiary("FAM-1", "M-1", LocalDate.parse("2026-12-12")),
+        ).value
+
+        assertEquals(listOf(DishIngredient("F-2", "Ovo", measure = IngredientMeasure("M-1", "un", 50.0), recipeAmount = 100.0, amount = 100.0, recipeValues = Macros(155.0, 12.0, 1.0, 10.0))), day.entries.single().ingredients)
+        assertEquals(listOf(DishIngredient("F-1", "Arroz", flexible = true, recipeAmount = 46.0, amount = 80.0, recipeValues = Macros(166.6, 3.2, 36.8, 0.2))), day.plannedMeals.single().ingredients)
+    }
+
+    /** CMD-LogPlannedMeal, CMD-LogFood and CMD-UpdateDiaryEntry take only the ingredients that changed (RN-ALI-DIARIO-022). */
+    @Test
+    fun `(RF-ALI-DIARIO-019) C01 só o ingrediente mudado vai no pedido, em gramas`() = runTest {
+        val changed = listOf(IngredientAmount("F-1", 60.0))
+        val expected = """[{"foodId":"F-1","amount":60.0}]"""
+        val ids = """{"result":{"entryIds":["E-1"]},"version":1}"""
+        fun amounts() = Json.parseToJsonElement(sent).jsonObject["ingredientAmounts"]?.toString()
+
+        gateway(ids).logPlannedMeal("FAM-1", "M-1", LocalDate.parse("2026-12-12"), Meal.Lunch, ingredientAmounts = changed)
+        assertEquals(expected, amounts())
+        gateway("""{"version":1}""").updateDiaryEntry("FAM-1", "E-1", ingredientAmounts = changed)
+        assertEquals(expected, amounts())
+        gateway(ids).logFood("FAM-1", "M-1", LocalDate.parse("2026-12-12"), Meal.Lunch, listOf(LogItem.Recipe("R-1", 1.0, changed), LogItem.Recipe("R-2", 1.0)))
+        val items = Json.parseToJsonElement(sent).jsonObject.getValue("items").jsonArray.map { it.jsonObject }
+        assertEquals(listOf(expected, null), items.map { it["ingredientAmounts"]?.toString() })
     }
 
     /** CMD-SetMemberMacroTargets requires the mode: a target in grams says so, it is not left out (DIV-1170). */

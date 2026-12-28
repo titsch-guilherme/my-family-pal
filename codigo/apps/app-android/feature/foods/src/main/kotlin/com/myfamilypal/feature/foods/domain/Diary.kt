@@ -59,6 +59,8 @@ data class DiaryEntry(
     val liquid: Boolean = false,
     /** Logged with "Comi o planejado", also when a food took the place of the planned recipe. */
     val fromMenu: Boolean = kind == EntryKind.Planned,
+    /** Of a recipe or composite food (RN-ALI-DIARIO-021); null in the others and in entries from before the list. */
+    val ingredients: List<DishIngredient>? = null,
 )
 
 data class PercentSplit(val carbs: Int, val protein: Int, val fat: Int)
@@ -90,7 +92,16 @@ data class MealSummary(val meal: Meal, val totalKcal: Double, val range: KcalRan
 data class FoodServing(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val liquid: Boolean)
 
 /** [serving] set: the menu planned a food the family marked for the meal, and [recipeId] is its id (RF-ALI-ALIMENTO-019). */
-data class PlannedMeal(val meal: Meal, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double, val serving: FoodServing? = null)
+data class PlannedMeal(
+    val meal: Meal,
+    val recipeId: String,
+    val recipeName: String,
+    val portion: Double,
+    val kcal: Double,
+    val serving: FoodServing? = null,
+    /** What the member has of each ingredient in the menu; null in a simple food and in the older menus. */
+    val ingredients: List<DishIngredient>? = null,
+)
 
 data class FoodDiary(
     val date: LocalDate,
@@ -122,7 +133,15 @@ data class QuickItem(
 )
 
 /** A family recipe in the diary search (QRY-SearchRecipes, QRY-GetRecipe): recorded by servings (RF-ALI-DIARIO-005). */
-data class RecipeHit(val recipeId: String, val name: String, val perServing: Macros, val servings: Int? = null, val allergens: List<String> = emptyList())
+data class RecipeHit(
+    val recipeId: String,
+    val name: String,
+    val perServing: Macros,
+    val servings: Int? = null,
+    val allergens: List<String> = emptyList(),
+    /** Of the whole recipe; only when it is opened (QRY-GetRecipe). */
+    val ingredients: List<FoodIngredient> = emptyList(),
+)
 
 data class RecentAndFavorites(val recent: List<QuickItem>, val favorites: List<QuickItem>)
 
@@ -165,8 +184,9 @@ data class DietaryRestrictions(val diet: String?, val restrictions: List<String>
 
 /** One item of CMD-LogFood. */
 sealed interface LogItem {
-    data class Food(val foodId: String, val measureId: String? = null, val quantity: Double? = null) : LogItem
-    data class Recipe(val recipeId: String, val quantity: Double) : LogItem
+    /** [ingredientAmounts]: the ingredients changed or taken out, for the whole portion; the others follow the recipe (RN-ALI-DIARIO-022). */
+    data class Food(val foodId: String, val measureId: String? = null, val quantity: Double? = null, val ingredientAmounts: List<IngredientAmount> = emptyList()) : LogItem
+    data class Recipe(val recipeId: String, val quantity: Double, val ingredientAmounts: List<IngredientAmount> = emptyList()) : LogItem
     data class Quick(val values: Macros, val name: String? = null) : LogItem
 }
 

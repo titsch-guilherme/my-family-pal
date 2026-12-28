@@ -1,7 +1,6 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -30,28 +28,22 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.core.designsystem.components.MfpActionDock
-import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
-import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
-import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
-import com.myfamilypal.core.designsystem.components.MfpEnergyMacro
-import com.myfamilypal.core.designsystem.components.MfpEnergySummaryCompact
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpFoodBadge
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
 import com.myfamilypal.core.designsystem.components.MfpFoodItem
@@ -64,19 +56,21 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
+import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNutritionFacts
 import com.myfamilypal.core.designsystem.components.MfpScannerFrame
-import com.myfamilypal.core.designsystem.components.MfpTabs
 import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpTabs
 import com.myfamilypal.core.designsystem.components.MfpTone
-import com.myfamilypal.core.designsystem.components.mfpEnergyCompactStrong
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
-import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodRules
 import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.ItemKind
@@ -115,6 +109,7 @@ internal fun AddFoodScreen(
     val res = LocalContext.current.resources
     val s = (state as? Load.Ready)?.value
     var detail by remember { mutableStateOf<Chosen?>(null) }
+    val detailRecipe by vm.detailRecipe.collectAsStateWithLifecycle()
     val opening by vm.opening.collectAsStateWithLifecycle()
     LaunchedEffect(opening, s != null) { if (opening != null && s != null) detail = vm.takeOpening() }
     var createOpen by remember { mutableStateOf(false) }
@@ -156,6 +151,8 @@ internal fun AddFoodScreen(
         BackHandler { closeDetail() }
         HowMuchScreen(
             item = item,
+            diary = s.diary,
+            recipe = detailRecipe?.takeIf { item.kind == ItemKind.Recipe && it.recipeId == item.id },
             food = detailFood?.takeIf { item.kind == ItemKind.Food && it.foodId == item.id },
             mealName = DiaryFormat.mealName(res, s.meal),
             memberName = s.memberName,
@@ -256,7 +253,7 @@ private fun AddFoodContent(
     onCreate: () -> Unit,
 ) {
     val res = LocalContext.current.resources
-    CompactSummary(s)
+    DaySummaryCompact(s.diary)
     PickerField(
         label = stringResource(R.string.nutrition_meal),
         value = s.meal.wire,
@@ -417,42 +414,6 @@ private fun RecipeRow(item: RecipeHit, s: AddFoodViewModel.State, onDetail: (Cho
     )
 }
 
-/** RF-ALI-DIARIO-014 C05: the compact summary at the top. */
-@Composable
-private fun CompactSummary(s: AddFoodViewModel.State) {
-    val res = LocalContext.current.resources
-    val d = s.diary
-    val n = DiaryFormat.summaryNumbers(d.targets, d.totals)
-    val strong = mfpEnergyCompactStrong()
-    val label = stringResource(R.string.diary_day_summary)
-    if (n.target == null) {
-        val consumed = stringResource(R.string.diary_consumed)
-        MfpEnergySummaryCompact(label = label, progress = 0f, main = buildAnnotatedString {
-            append("$consumed ")
-            withStyle(strong) { append(DiaryFormat.kcal(n.consumed)) }
-            append(" kcal")
-        })
-        return
-    }
-    val remaining = n.remaining ?: 0.0
-    val word = stringResource(if (n.over) R.string.diary_above else R.string.diary_remaining)
-    MfpEnergySummaryCompact(
-        label = label,
-        progress = (n.consumed / n.target).toFloat(),
-        over = n.over,
-        ringLabel = stringResource(R.string.diary_consumed_of, DiaryFormat.kcal(n.consumed), DiaryFormat.kcal(n.target)),
-        main = buildAnnotatedString {
-            append("$word ")
-            withStyle(strong) { append(if (n.over) "+${DiaryFormat.kcal(-remaining)}" else DiaryFormat.kcal(remaining)) }
-            append(" kcal")
-        },
-        sub = stringResource(R.string.diary_kcal_of, DiaryFormat.kcal(n.consumed), DiaryFormat.kcal(n.target)),
-        macros = DiaryFormat.macroLines(res, d.targets, d.totals).map { m ->
-            MfpEnergyMacro(m.kind, m.label, "", m.percent, stringResource(R.string.diary_macro_of, m.label, DiaryFormat.kcal(m.consumed), DiaryFormat.kcal(m.target)), m.label.take(1))
-        },
-    )
-}
-
 /**
  * "Quanto?" of one item, a screen of its own as the prototype AdicionarAlimento (detalhe, liquido, receita): the meal above
  * the name, the heart, quantity and measure, the calories with the split and, for a food, its nutrition facts.
@@ -460,6 +421,8 @@ private fun CompactSummary(s: AddFoodViewModel.State) {
 @Composable
 private fun HowMuchScreen(
     item: Chosen,
+    diary: FoodDiary,
+    recipe: RecipeHit?,
     food: FoodDetail?,
     mealName: String,
     memberName: String,
@@ -492,13 +455,26 @@ private fun HowMuchScreen(
     val measure = measures.firstOrNull { it.measureId == chosenMeasureId }
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
     val q = if (quantity == initialText && measureId.isEmpty()) item.quantity else DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, chosenMeasureId.ifEmpty { item.measureId ?: item.measureName }) }
-    val unitValues = if (food != null && measure != null) Chosen.scale(food.per100, measure.baseAmount / 100) else item.unitValues
-    val values = Chosen.scale(unitValues, q ?: 0.0)
+    val unitValues = if (food != null && measure != null) Chosen.scale(food.per100, measure.baseAmount / 100) else recipe?.perServing ?: item.unitValues
+    // The ingredients follow the quantity, with what the person changed (RN-ALI-DIARIO-022).
+    val start = remember(recipe, food) { recipe?.let { Dish.of(it) } ?: Dish.of(food?.composition) }
+    var changed by remember(item.key) { mutableStateOf<Dish?>(null) }
+    fun portion(quantity: Double, measureId: String?) = quantity * (measures.firstOrNull { it.measureId == measureId }?.baseAmount ?: 1.0)
+    val kept = changed ?: start?.let { if (item.ingredientAmounts.isEmpty()) it else it.at(portion(item.quantity, initialMeasure)).withAmounts(item.ingredientAmounts) }
+    val dish = if (q == null) kept else kept?.at(portion(q, chosenMeasureId))
+    val ingredientAmounts = when {
+        dish != null && start != null -> dish.changesFrom(start)
+        // Not read yet, or without connection: what was chosen before follows the quantity.
+        else -> item.ingredientAmounts.map { it.copy(amount = FoodRules.round2(it.amount * (q ?: item.quantity) / item.quantity)) }
+    }
+    val adjusted = ingredientAmounts.isNotEmpty()
+    val values = if (dish != null && q != null && adjusted) dish.values else Chosen.scale(unitValues, q ?: 0.0)
     val conflicts = (food?.allergens ?: item.allergens).filter { it in excluded }
     val conflictNames = FoodsFormat.lower(FoodsFormat.joinNames(conflicts.map(FoodsFormat::allergenName)))
     val liquid = food?.liquid ?: false
     fun next() = item.copy(
-        unitValues = unitValues,
+        unitValues = if (adjusted && q != null) Chosen.scale(values, 1 / q) else unitValues,
+        ingredientAmounts = ingredientAmounts,
         quantity = q ?: item.quantity,
         measureId = measure?.measureId ?: item.measureId,
         measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
@@ -531,7 +507,7 @@ private fun HowMuchScreen(
     } else {
         DiaryFormat.quantityText(res, q ?: item.quantity, item.measureName)
     }
-    val split = food?.split?.takeIf { it.any } ?: FoodRules.calorieSplit(values)
+    val split = food?.split?.takeIf { it.any && !adjusted } ?: FoodRules.calorieSplit(values)
     FoodsFrame(
         title = item.name,
         overline = mealName,
@@ -554,6 +530,7 @@ private fun HowMuchScreen(
             }
         },
     ) {
+        if (dish != null) DaySummaryCompact(diary.with(values))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) {
                 // The line wraps beside the heart (prototype `receita`); the badge follows the text (`detalhe`).
@@ -611,6 +588,7 @@ private fun HowMuchScreen(
                 }
             }
         }
+        if (dish != null) DishIngredients(dish, { changed = it })
         val caloriesLabel = stringResource(R.string.nutrition_calories)
         Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
             Row(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
