@@ -316,8 +316,11 @@ describe('Ficha do usuário', () => {
     now = 29 * 60_000;
     book.share('user', ['family']);
     expect(book.current('family')).toEqual(reason);
+    // Crossing a sign-in does not give it more time.
+    const back = createReasonBook(() => now, book.kept('family'));
+    expect([back.current('user'), back.current('family')]).toEqual([reason, reason]);
     now = 30 * 60_000;
-    expect([book.current('user'), book.current('family')]).toEqual([null, null]);
+    expect([book, back].flatMap((each) => [each.current('user'), each.current('family')])).toEqual([null, null, null, null]);
   });
 
   it('[RF-BKO-VISAO-002] C03 hides the search and the records from who only curates the catalog', async () => {

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-002-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-002
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: c5c395a83c2e604b
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXECUCAO-002 · servico-saude — Registrar série
@@ -121,3 +121,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Carga com duas casas decimais` (novo); Cenário `Carga da série anterior` (novo); Cenário `Fechar o teclado com campo vazio` (novo); Cenário `Registrar ao fechar o teclado` (novo); RN `RN-SAU-EXECUCAO-003` (a882f569→364cfee6); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (f1697900→5de7f3d7) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (5de7f3d7→5af23863) |
+| 2026-12-28 | status a atualizar → implementada |  |

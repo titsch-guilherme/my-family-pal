@@ -41,13 +41,16 @@ function Facts({ member }: { readonly member: McpMemberRecord }) {
 }
 
 /** Grants or revokes with a reason; only granting asks for the passkey (RN-BKO-MCPMEM-002). */
-function Change({ user, member, by }: { readonly user: OpenUser; readonly member: McpMemberRecord; readonly by: string }) {
+function Change({ user, member, by, onLeaving }: { readonly user: OpenUser; readonly member: McpMemberRecord; readonly by: string; readonly onLeaving: () => void }) {
   const panelId = useId();
   const notify = useSnackbar();
   const [asked, setAsked] = useState<McpAccessAction['type'] | null>(null);
   const [text, setText] = useState(user.reason.text);
   const [submitted, setSubmitted] = useState(false);
-  const { confirm, done } = useMcpAccessAction(member, by, ({ type, name }) => notify({ text: type === 'grant' ? t.opsUser.mcpGrantedDone(name) : t.opsUser.mcpRevokedDone(name) }));
+  const { confirm, done } = useMcpAccessAction(member, by, {
+    onDone: ({ type, name }) => notify({ text: type === 'grant' ? t.opsUser.mcpGrantedDone(name) : t.opsUser.mcpRevokedDone(name) }),
+    onLeaving,
+  });
 
   const type = member.granted ? 'revoke' : 'grant';
   // A blocked account can only lose the access (RN-BKO-MCPMEM-003).
@@ -139,7 +142,7 @@ function AdultsOnly() {
 }
 
 /** RF-BKO-MCPMEM-001 and -002, in the record of the person. `by`: the operator who is signed in. */
-export function McpAccessCard({ user, by }: { readonly user: OpenUser; readonly by: string }) {
+export function McpAccessCard({ user, by, onLeaving }: { readonly user: OpenUser; readonly by: string; readonly onLeaving: () => void }) {
   const { canChange } = useAssistantMonitoring();
   const access = useMcpMember({ userId: user.userId });
   if (access.data === undefined) {
@@ -157,7 +160,7 @@ export function McpAccessCard({ user, by }: { readonly user: OpenUser; readonly 
       {member?.granted ? <Facts member={member} /> : <p className="mfp-card__body">{t.opsUser.mcpNotGrantedBody(user.name)}</p>}
       <div className="admin-usage__mcp-actions">
         {canChange && user.dependent ? <AdultsOnly /> : null}
-        {canChange && !user.dependent && member ? <Change user={user} member={member} by={by} /> : null}
+        {canChange && !user.dependent && member ? <Change user={user} member={member} by={by} onLeaving={onLeaving} /> : null}
         {member && member.history.length > 0 ? (
           <Link className="mfp-button mfp-button--text" to={mcpMemberPath(member.memberId)}>
             {t.opsUser.mcpHistory}

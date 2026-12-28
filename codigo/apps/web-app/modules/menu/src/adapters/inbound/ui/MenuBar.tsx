@@ -4,12 +4,12 @@ import { Link } from 'react-router';
 import { BackIcon } from './icons.tsx';
 import { t } from './texts.ts';
 
-/** Large TopBar of the menu screens: overline "Alimentação", optional back link and actions (prototype Cardapio). */
-export function MenuBar(props: { readonly title: ReactNode; readonly back?: string; readonly actions?: ReactNode }) {
+/** Large TopBar of the menu screens: overline "Alimentação", or what the caller says, optional back link and actions (prototype Cardapio). */
+export function MenuBar(props: { readonly title: ReactNode; readonly overline?: string; readonly back?: string; readonly actions?: ReactNode }) {
   return (
     <TopBar
       large
-      overline={t.nav.nutrition}
+      overline={props.overline ?? t.nav.nutrition}
       title={props.title}
       actions={props.actions}
       navigation={

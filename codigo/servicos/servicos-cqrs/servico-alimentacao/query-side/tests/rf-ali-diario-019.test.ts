@@ -1,7 +1,7 @@
 import GetFoodDiary from '@mfp/contracts/nutrition/queries/GetFoodDiary.v1.json' with { type: 'json' };
 import { describe, expect, it } from 'vitest';
 import { expectResult } from './contract.ts';
-import { TODAY } from './diary-helpers.ts';
+import { TODAY, entry, seedEntries } from './diary-helpers.ts';
 import { MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
 import { exampleMenu, seedMenu } from './menu-helpers.ts';
 
@@ -40,5 +40,28 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     expect(dinner).not.toHaveProperty('ingredients');
     const hers = await h.get<Record<string, any>>(PEOPLE.marina, 'GetFoodDiary', { memberId: marina, date: TODAY });
     expect(hers.body.plannedMeals[0].ingredients.map((i: any) => i.amount)).toEqual([46.25, 125]);
+  });
+
+  it('[RN-ALI-DIARIO-022] em "Recentes", o prato vale o da receita: o ajuste é só do registro em que foi feito', async () => {
+    const h = await makeHarness();
+    const part = { unit: 'g' as const, measure: null, flexible: true };
+    await seedEntries(
+      h.views,
+      entry({
+        date: TODAY,
+        kind: 'recipe',
+        sourceId: 'R-CURRY',
+        name: 'Frango ao curry com arroz',
+        values: values(300, 40, 20, 5),
+        nutrients: { sodium: 80, iron: 2 },
+        ingredients: [
+          { ...part, foodId: 'F-RICE', name: 'Arroz branco cru', recipeAmount: 50, amount: 25, values: values(180, 4, 40, 0), nutrients: { sodium: 10 } },
+          { ...part, foodId: 'F-CREAM', name: 'Creme de leite', recipeAmount: 50, amount: 0, values: values(100, 1, 2, 10), nutrients: { sodium: 20 } },
+          { ...part, foodId: 'F-CHICKEN', name: 'Peito de frango', recipeAmount: 125, amount: 125, values: values(210, 38, 0, 5), nutrients: { sodium: 75, iron: 2 } },
+        ],
+      }),
+    );
+    const { recent } = (await h.get<Record<string, any>>(PEOPLE.marina, 'ListRecentAndFavoriteItems', { memberId: marina })).body;
+    expect(recent[0]).toMatchObject({ itemId: 'R-CURRY', values: values(490, 43, 42, 15), nutrients: { sodium: 105, iron: 2 } });
   });
 });
