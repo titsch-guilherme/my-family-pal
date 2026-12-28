@@ -142,7 +142,8 @@
       "cenario": "C01",
       "titulo": "Cobertura do dia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-CARDAPIO-003",
@@ -1561,7 +1562,8 @@
       "cenario": "C01",
       "titulo": "Limpar o dia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1583,7 +1585,8 @@
       "cenario": "C02",
       "titulo": "Cancelar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1605,7 +1608,8 @@
       "cenario": "C03",
       "titulo": "Escolher de novo depois de limpar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1627,7 +1631,8 @@
       "cenario": "C04",
       "titulo": "O diário não muda",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1649,7 +1654,8 @@
       "cenario": "C01",
       "titulo": "Descartar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1671,7 +1677,8 @@
       "cenario": "C02",
       "titulo": "Cancelar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1693,7 +1700,8 @@
       "cenario": "C03",
       "titulo": "O diário não muda",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1715,7 +1723,8 @@
       "cenario": "C04",
       "titulo": "A lista de compras acompanha",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1737,7 +1746,8 @@
       "cenario": "C05",
       "titulo": "Criar outro depois de descartar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -2589,7 +2599,8 @@
       "cenario": "C02",
       "titulo": "Cadastro numa página",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
@@ -2707,7 +2718,8 @@
       "cenario": "C04",
       "titulo": "Entra no cardápio como alimento do dia a dia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -3520,14 +3532,16 @@
       "cenario": "C01",
       "titulo": "Conteúdo por porção",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-009",
       "cenario": "C01",
       "titulo": "Conteúdo por porção",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-009",
@@ -4458,7 +4472,8 @@
       "cenario": "C06",
       "titulo": "Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -5128,7 +5143,8 @@
       "cenario": "C03",
       "titulo": "Exercício",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-015",
@@ -6400,7 +6416,8 @@
       "cenario": "C02",
       "titulo": "Sem meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-MACRO-003",
@@ -7322,7 +7339,8 @@
       "cenario": "C01",
       "titulo": "Marcar depois de cadastrar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "36-cadastro-de-alimento-e-cobertura-do-dia"
     },
     {
       "rf": "RF-ALI-RESTRICAO-006",

@@ -139,6 +139,20 @@ class RfAliDiario006Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-006) C06 Refeição que já tem registro - mesmo fora do cardápio, não oferece Comi o planejado`() {
+        val diary = s.world.state.diary
+        diary.beforeLunch()
+        diary.entries = diary.entries + diary.entries.first().let { it.copy(entry = it.entry.copy(entryId = "registro-do-almoco", meal = Meal.Lunch, fromMenu = false)) }
+        s.diary()
+        // Only the dinner, which has nothing logged, still offers it.
+        assertEquals(1, s.count("Comi o planejado"))
+        // The only entry of the lunch leaves, and it is back.
+        s.clickLast("Pão italiano")
+        s.click("Remover")
+        assertEquals(2, s.count("Comi o planejado"))
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-008) a quantidade no campo não leva separador de milhar`() {
         for (language in listOf("pt-BR", "en-US")) {
             val before = Locale.getDefault()
