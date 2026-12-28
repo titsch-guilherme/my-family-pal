@@ -269,6 +269,83 @@ private func later(_ seconds: Double) -> Date { start.addingTimeInterval(seconds
         #expect(logged(m, plank) == [25, 30, nil])
     }
 
+    @Test("[RF-SAU-EXECUCAO-005] trocar pelo menu muda o exercício em que ele abriu, mesmo que a contagem mude o atual (DIV-2308)")
+    func swapStaysOnItsExercise() async throws {
+        let (w, m) = try await supersetRunning()
+        let other = try #require(m.session).exercises[plank + 1]
+        m.sheet = .menu
+        pass(w, m, 36)
+        #expect(m.session?.currentIndex == plank + 1)
+        await m.openSwap()
+        await m.swap(to: ex("push-up"))
+        let s = try #require(m.session)
+        // The plank has a set done: it stays, and the new exercise comes right after it.
+        #expect(s.exercises.map(\.exercise.id) == ["running", "plank", "push-up", other.exercise.id])
+        #expect(s.current?.exercise.id == "push-up" && s.current?.swappedFrom?.id == "plank")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] adicionar e ligar em superset pelo menu valem para o exercício em que ele abriu (DIV-2308)")
+    func addAndSupersetStayOnTheirExercise() async throws {
+        let (w, m) = try await supersetRunning()
+        m.sheet = .menu
+        pass(w, m, 36)
+        m.openAdd()
+        await m.addAfterCurrent(ex("push-up"))
+        #expect(m.session?.exercises.map(\.exercise.id) == ["running", "plank", "push-up", "side-bridge"])
+
+        let (v, n) = try await supersetRunning()
+        n.sheet = .menu
+        pass(v, n, 36)
+        #expect(n.inSuperset)
+        n.toggleSuperset()
+        #expect(n.sheet == nil && n.session?.exercises.allSatisfy { $0.supersetId == nil } == true)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C07 \"Fazer em superset com o próximo\" liga o exercício em que o menu abriu (DIV-2308)")
+    func linkStaysOnItsExercise() async throws {
+        let (w, m, _) = try await screen(plank)
+        var s = try #require(m.session)
+        for i in s.exercises[plank].sets.indices.dropLast() { s.exercises[plank].sets[i].done = true }
+        m.flow.session = s
+        m.startClock()
+        m.sheet = .menu
+        pass(w, m, 36)
+        // The last set of the plank ended: the screen went on to the last exercise, which has no next one.
+        #expect(m.session?.currentIndex == plank + 1)
+        #expect(!m.inSuperset && m.canSupersetNext)
+        m.toggleSuperset()
+        let now = try #require(m.session)
+        #expect(now.exercises[plank].supersetId != nil && now.exercises[plank].supersetId == now.exercises[plank + 1].supersetId)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-005] o histórico aberto pelo menu é o do exercício em que ele abriu (DIV-2308)")
+    func historyStaysOnItsExercise() async throws {
+        let (w, m) = try await supersetRunning()
+        m.sheet = .menu
+        pass(w, m, 36)
+        m.sheet = .history
+        #expect(m.session?.current?.exercise.id == "side-bridge")
+        #expect(m.sheetExercise?.exercise.id == "plank")
+        // The next sheet opens on the exercise of the screen again.
+        m.sheet = nil
+        m.sheet = .menu
+        #expect(m.sheetExercise?.exercise.id == "side-bridge")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C07 a contagem da última série do treino não perde a correção que está aberta")
+    func correctionIsKeptWhenTheClockEndsTheWorkout() async throws {
+        let (w, m, _) = try await screen(plank)
+        var s = try #require(m.session)
+        for e in s.exercises.indices { for i in s.exercises[e].sets.indices where (e, i) != (plank, 1) { s.exercises[e].sets[i].done = true } }
+        m.flow.session = s
+        m.startClock()
+        m.openSet(0)
+        m.setEdit?.reps = "0:25"
+        pass(w, m, 36)
+        #expect(m.flow.stack.last == .summary && m.sheet == nil && m.setEdit == nil)
+        #expect(m.session?.exercises[plank].sets[0].value.durationSeconds == 25)
+    }
+
     @Test("[RF-SAU-EXECUCAO-006] C01 a contagem da última série do treino não perde a nota que está sendo digitada")
     func noteIsKeptWhenTheClockEndsTheWorkout() async throws {
         let (w, m, _) = try await screen(plank)

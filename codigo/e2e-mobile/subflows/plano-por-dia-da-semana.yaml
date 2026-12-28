@@ -3,6 +3,8 @@ name: "montar um plano por dia da semana com um treino"
 ---
 # De Treinos aberto no membro certo, sem treinos: cria o plano por estrutura com um treino de "Barra fixa" e passa ao
 # plano por dia da semana, com o treino só no dia pedido. Na mudança, o primeiro treino do ciclo cai na segunda.
+# Pendência para o iPhone (nenhuma jornada dele passa por aqui ainda): o texto "Segunda: .*", da volta ao topo da folha,
+# só existe no Android; lá, com DIA diferente de segunda, o passo precisa procurar "Horário de Segunda".
 # env: PLANO (nome), TREINO (nome), DIA (como na folha: "Segunda", "Terça"…) e HORARIO (HH:MM; vazio, sem horário).
 - runFlow:
     file: plano-criar-plano.yaml
