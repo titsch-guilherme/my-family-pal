@@ -277,6 +277,7 @@ public struct WorkoutsUseCases: Sendable {
     /// Salva alterações do treino (RF-SAU-TREINO-004, -011 a -015); sessões registradas não mudam.
     public func updateWorkout(_ w: Workout, member: HealthMember, viewer: Viewer) async throws {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        guard !w.items.isEmpty else { throw WorkoutsError(.validation, Self.noExercises) }
         guard WorkoutRules.validate(name: w.name, items: w.items).isEmpty else { throw WorkoutsError(.validation) }
         try await gateway.saveWorkout(w)
     }
@@ -332,6 +333,8 @@ public struct WorkoutsUseCases: Sendable {
 
     /// Refusals of the service that the screens answer (`codigo/contratos/health`).
     public static let planNeedsAWorkout = "plan-needs-a-workout"
+    /// A workout has at least one exercise (RN-SAU-TREINO-004).
+    public static let noExercises = "noExercises"
     public static let placeRefused: Set<String> = ["plan-placement-invalid", "plan-cycle-full"]
 
     public func removeFromPlan(_ plan: WorkoutPlan, position: Int, member: HealthMember, viewer: Viewer) async throws {

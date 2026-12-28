@@ -11,6 +11,7 @@ import com.myfamilypal.feature.goals.adapters.inbound.AssessmentStep
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
 import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
+import com.myfamilypal.feature.goals.adapters.inbound.HealthEffect
 import com.myfamilypal.feature.goals.adapters.inbound.MeasurementsViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressSheet
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
@@ -32,6 +33,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -207,4 +209,19 @@ class RfSauProgresso007Test {
         assertEquals(39.0, measures.latest(measures.snapshotNow()).first { (it.metric as CatalogMetric).measureId == "circumference-neck" }.value)
     }
 
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) the result keeps what it shows while it closes, after the assessment is deleted`() = runTest(main.dispatcher) {
+        val w = World()
+        val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, java.time.LocalDate.of(1996, 3, 14))).ok()
+        val vm = AssessmentViewModel(w.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.showResult(id)
+        vm.requestDelete()
+        vm.confirmDeleteAssessment()
+        advanceUntilIdle()
+        assertTrue(w.state.entries.none { it.assessmentId == id })
+        assertEquals(HealthEffect.Back, vm.effect.first())
+        assertEquals(id, vm.snapshotNow().assessment(id)?.id)
+    }
 }

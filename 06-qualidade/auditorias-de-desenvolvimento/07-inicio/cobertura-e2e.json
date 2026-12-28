@@ -30,7 +30,8 @@
       "cenario": "C01",
       "titulo": "Atalho abre o destino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-ATALHO-001",
@@ -53,7 +54,8 @@
       "cenario": "C02",
       "titulo": "Atalho para uma seção",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-ATALHO-001",
@@ -76,7 +78,8 @@
       "cenario": "C03",
       "titulo": "Sem atalhos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-ATALHO-001",
@@ -99,7 +102,8 @@
       "cenario": "C01",
       "titulo": "Escolher atalhos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -122,7 +126,8 @@
       "cenario": "C02",
       "titulo": "Limite de atalhos (decidido em 2026-12-10, INI-P-09)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -168,7 +173,8 @@
       "cenario": "C02",
       "titulo": "Cinco destinos ou menos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-ATALHO-003",
@@ -191,7 +197,8 @@
       "cenario": "C03",
       "titulo": "Restaurar padrão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-ATALHO-003",
@@ -214,7 +221,8 @@
       "cenario": "C04",
       "titulo": "Widget leva ao módulo dono",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-001",
@@ -283,7 +291,8 @@
       "cenario": "C01",
       "titulo": "Próxima refeição em destaque",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-003",
@@ -306,7 +315,8 @@
       "cenario": "C03",
       "titulo": "Semana sem cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-003",
@@ -352,7 +362,8 @@
       "cenario": "C03",
       "titulo": "Ninguém tem plano",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-004",
@@ -398,7 +409,8 @@
       "cenario": "C02",
       "titulo": "Tocar abre os treinos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-005",
@@ -490,7 +502,8 @@
       "cenario": "C01",
       "titulo": "Tudo vazio na família nova",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-009",
@@ -605,7 +618,8 @@
       "cenario": "C05",
       "titulo": "Tocar abre o cardápio da semana",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-012",
@@ -790,7 +804,8 @@
       "cenario": "C01",
       "titulo": "Dispensar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PASSOS-003",
@@ -836,7 +851,8 @@
       "cenario": "C01",
       "titulo": "Um guia por módulo na família nova",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PASSOS-004",
@@ -859,7 +875,8 @@
       "cenario": "C04",
       "titulo": "Cada passo leva à tela certa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PASSOS-004",
@@ -882,7 +899,8 @@
       "cenario": "C07",
       "titulo": "Data por extenso no idioma do app",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-001",
@@ -905,7 +923,8 @@
       "cenario": "C08",
       "titulo": "Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-001",
@@ -928,7 +947,8 @@
       "cenario": "C01",
       "titulo": "Cardápio da semana em rascunho",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-002",
@@ -951,7 +971,8 @@
       "cenario": "C06",
       "titulo": "Nada pendente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-002",
@@ -1135,7 +1156,8 @@
       "cenario": "C01",
       "titulo": "Módulos futuros não aparecem",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-006",

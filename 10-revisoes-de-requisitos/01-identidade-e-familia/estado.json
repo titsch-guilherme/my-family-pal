@@ -5815,62 +5815,6 @@
         },
         {
           "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
-          "divergencias": [
-            "DIV-2380"
-          ],
-          "hash": "e8a6c96de02eb721",
-          "hash_anterior": "45f9c199057ac56a",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
-        },
-        {
-          "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
-          "divergencias": [
-            "DIV-2380"
-          ],
-          "hash": "92f332a1a9f2f43c",
-          "hash_anterior": "58f39eb419deba86",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
-        },
-        {
-          "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
-          "divergencias": [
-            "DIV-2380"
-          ],
-          "hash": "5b7eb2874c20018a",
-          "hash_anterior": "7e5968b08e8671a3",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
-        },
-        {
-          "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso",
-          "divergencias": [
-            "DIV-2380"
-          ],
-          "hash": "5b7eb2874c20018a",
-          "hash_anterior": "6db02338eef798af",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso); DIV-2380"
-        },
-        {
-          "rodada": "2026-12-26-r37",
           "data": "2026-12-28",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -6055,6 +5999,118 @@
         },
         {
           "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
+          "divergencias": [
+            "DIV-2380"
+          ],
+          "hash": "e8a6c96de02eb721",
+          "hash_anterior": "45f9c199057ac56a",
+          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
+          "divergencias": [
+            "DIV-2380"
+          ],
+          "hash": "92f332a1a9f2f43c",
+          "hash_anterior": "58f39eb419deba86",
+          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
+          "divergencias": [
+            "DIV-2380"
+          ],
+          "hash": "5b7eb2874c20018a",
+          "hash_anterior": "7e5968b08e8671a3",
+          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso",
+          "divergencias": [
+            "DIV-2380"
+          ],
+          "hash": "5b7eb2874c20018a",
+          "hash_anterior": "6db02338eef798af",
+          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos novos dentro de RF e protótipo aprovados",
+          "divergencias": [
+            "DIV-2366"
+          ],
+          "hash": "6eed3ec6aee68a9b",
+          "hash_anterior": "9954912fbca3b2d7",
+          "feedback": "correção mecânica (DEC-054: textos novos dentro de RF e protótipo aprovados); DIV-2366"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos novos dentro de RF aprovado",
+          "divergencias": [
+            "DIV-2366"
+          ],
+          "hash": "bc4582f6705b61cb",
+          "hash_anterior": "fa13bf0260df373b",
+          "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2366"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos novos dentro de RF aprovado",
+          "divergencias": [
+            "DIV-2366"
+          ],
+          "hash": "4c4864be41234b3f",
+          "hash_anterior": "c60ce73861ecbef8",
+          "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2366"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto já aprovado ganha o destino do iPhone, como no web e no Android",
+          "divergencias": [
+            "DIV-2442"
+          ],
+          "hash": "2f8bbccdb0fe7d58",
+          "hash_anterior": "4c4864be41234b3f",
+          "feedback": "correção mecânica (DEC-054: o texto já aprovado ganha o destino do iPhone, como no web e no Android); DIV-2442"
+        },
+        {
+          "rodada": "2026-12-26-r37",
           "data": "2026-12-28",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -6073,7 +6129,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "816ed2725cf19b1e"
+      "hash": "2f8bbccdb0fe7d58"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

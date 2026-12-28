@@ -244,7 +244,7 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
                                      homeShortcuts: ahead(homeShortcuts, remote.homeShortcuts),
                                      firstStepsDismissed: ahead(firstStepsDismissed, remote.firstStepsDismissed),
                                      language: ahead(language, remote.language), units: ahead(units, remote.units),
-                                     homeBestStreak: record, notices: left)
+                                     homeBestStreak: record, restSound: ahead(restSound, remote.restSound), notices: left)
         return rest == PreferencesUpdate() ? nil : rest
     }
 }

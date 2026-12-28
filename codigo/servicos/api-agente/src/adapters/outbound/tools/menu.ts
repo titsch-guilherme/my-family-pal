@@ -1,7 +1,9 @@
 import type { ToolContext } from '../../../ports/tools.ts';
 import { TO_CONFIRM, card, type Args, type Card } from './confirmation-card.ts';
 import { dateLabel, dayLabel, foodAmountLabel, joined, mealLabel, portionLabel, textOf, type FoodBase, type Meal } from './labels.ts';
+import { dishConflicts } from './menu-conflicts.ts';
 import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
+import type { Conflict } from './restriction-conflicts.ts';
 import type { DescribeDirect, DirectCommand } from './results.ts';
 
 interface Slot {
@@ -12,6 +14,7 @@ interface Slot {
 interface MenuMeal extends Slot {
   readonly recipeId: string;
   readonly recipeName?: string;
+  readonly itemKind?: 'recipe' | 'food';
   /** What each member eats of the ingredients that the menu may change (RN-ALI-CARDAPIO-018). */
   readonly flexibleIngredients?: ReadonlyArray<{
     readonly foodId: string;
@@ -45,6 +48,9 @@ interface Change {
   readonly isApproved: boolean;
   /** Monday of the menu it is in. */
   readonly weekStart: string;
+  /** Why the dish may not suit who eats it: with any of them, it only changes after a touch, also in a draft. */
+  readonly conflicts?: readonly Conflict[];
+  readonly mentions?: Card['mentions'];
 }
 
 export const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
@@ -86,8 +92,9 @@ const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<C
   if (!before && !recipeId) return invalid('There is nothing in this meal: a recipe is needed.');
   const isSame = !recipeId || recipeId === before?.recipeId;
   // A food can only be moved around in the menu it is already in; everything else is a recipe of the family.
-  const known = menu.meals.find((each) => each.recipeId === recipeId)?.recipeName;
-  const name = isSame ? (before?.recipeName ?? '') : (known ?? (await read<{ name: string }>('nutrition', 'GetRecipe', { recipeId })).name);
+  const known = isSame ? before : menu.meals.find((each) => each.recipeId === recipeId);
+  const dish = isSame ? undefined : await dishConflicts(read, { id: recipeId, isFood: known?.itemKind === 'food' }, slot.meal, context);
+  const name = known?.recipeName ?? dish?.name ?? '';
   const members = servings.length || ingredientAmounts.length ? (await read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers')).items : [];
   const nameOf = (id: string): string | undefined => members.find(({ memberId }) => memberId === id)?.displayName;
   if ([...servings, ...ingredientAmounts].some(({ memberId }) => !nameOf(memberId))) return invalid('One of these people is not in the family.');
@@ -101,7 +108,7 @@ const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<C
     portions.push(`${ingredient.name} (${nameOf(memberId)}) ${from && from !== to ? `${from} → ` : ''}${to}`);
   }
   const swap = before?.recipeName && !isSame ? `${before.recipeName} → ${name}` : name;
-  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
+  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, conflicts: dish?.conflicts ?? [], ...(dish ? { mentions: dish.mentions } : {}), lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
 };
 
 const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Change | Refusal> => {
@@ -125,13 +132,13 @@ const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Cha
 
 type ChangeOf = typeof updateOf;
 
-/** In a draft it is made right away; a menu the family already follows only changes after a touch. */
+/** In a draft it is made right away; a menu the family already follows, or a dish that someone may not eat, waits for a touch. */
 const direct =
   (changeOf: ChangeOf): DescribeDirect =>
   async (args, context, read) => {
     const change = await changeOf(read, args, context);
     if (isRefusal(change)) return change;
-    if (change.isApproved) return TO_CONFIRM;
+    if (change.isApproved || change.conflicts?.length) return TO_CONFIRM;
     const lines = change.lines(dateLabel).join('; ');
     return {
       title: change.title,
@@ -145,13 +152,15 @@ const confirmed = (changeOf: ChangeOf) =>
   card(async (read, args, context): Promise<Card | Refusal> => {
     const change = await changeOf(read, args, context);
     if (isRefusal(change)) return change;
+    const { conflicts = [], mentions } = change;
     const status = textOf(change.isApproved ? 'menu.statusApproved' : 'menu.statusDraft', context.locale);
     return {
       level: 'simple',
       title: change.title,
-      details: [['data', joined(textOf('menu.title', context.locale), status)], ...change.lines(dateLabel).map((line) => ['change', line] as const)],
-      note: change.lines(dateLabel).join('; '),
+      details: [['data', joined(textOf('menu.title', context.locale), status)], ...change.lines(dateLabel).map((line) => ['change', line] as const), ...conflicts.map(({ text }) => ['effect', text] as const)],
+      note: [...change.lines(dateLabel), ...conflicts.map(({ short }) => short)].join('; '),
       recorded: { note: change.lines(dayLabel).join('; ') },
+      ...(mentions ? { mentions } : {}),
     };
   });
 
@@ -199,4 +208,23 @@ export const approveWeeklyMenu = card(async (read, { menuId, weekStart }, contex
   if (isRefusal(menu)) return menu;
   if (menu.status === 'approved') return invalid('This menu is already approved.');
   return { title: 'menu.approveTitle', params: { range: rangeOf(menu.weekStart, context) }, details: [['effect', { text: 'menu.approveBody' }]], confirm: 'menu.approve' };
+});
+
+export const clearMenuDay = card(async (read, { menuId, date }, context) => {
+  const menu = await menuWith(read, menuId, date);
+  if (isRefusal(menu)) return menu;
+  const count = menu.meals.filter((each) => each.date === date).length;
+  if (count === 0) return invalid('This day already has no meals in the menu.');
+  return {
+    title: 'menu.clearDayTitle',
+    params: { day: dayLabel(String(date), context) },
+    details: [['effect', count === 1 ? { text: 'menu.clearDayBodyOne' } : { text: 'menu.clearDayBody', params: { count: String(count) } }]],
+    confirm: 'menu.clearDay',
+  };
+});
+
+export const discardWeeklyMenu = card(async (read, { menuId, weekStart }, context) => {
+  const menu = await menuWith(read, menuId, weekStart);
+  if (isRefusal(menu)) return menu;
+  return { title: 'menu.discardTitle', params: { range: rangeOf(menu.weekStart, context) }, details: [['effect', { text: 'menu.discardBody' }]], confirm: 'menu.discard', irreversible: true };
 });

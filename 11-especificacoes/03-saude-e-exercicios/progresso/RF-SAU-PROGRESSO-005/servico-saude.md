@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 53ea6bed3e63963f
-atualizado: 2026-12-18
+base: ed657629aa656f16
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-PROGRESSO-005 · servico-saude — Registrar medida sem objetivo
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-PROGRESSO-008` | **Registro sem objetivo:** permitido, só para manter o histórico da medida; objetivo e registro não precisam existir juntos. Sem objetivo ativo da medida, o app (e o assistente) **sugere** criar um, sem exigir ("Agora não" mantém o registro). Com um ou mais objetivos ativos da medida, o registro conta para todos, sem perguntar. Um objetivo criado depois sugere como valor inicial o registro mais recente da medida e mostra no histórico os registros anteriores. |
+| `RN-SAU-PROGRESSO-008` | **Registro sem objetivo:** permitido, só para manter o histórico da medida; objetivo e registro não precisam existir juntos. Sem objetivo ativo da medida, o app (e o assistente) **sugere** criar um, sem exigir ("Agora não" mantém o registro). Com um ou mais objetivos ativos da medida, o registro conta para todos, sem perguntar. O **valor inicial** de um objetivo novo também é um registro da medida: diferente do último registro, conta para todos os objetivos ativos dela; igual ao último, fica só no objetivo novo, para não repetir o ponto no histórico dos outros (SAU-P-38). Um objetivo criado depois sugere como valor inicial o registro mais recente da medida e mostra no histórico os registros anteriores. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/regras-de-negocio/README.md).
 
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Com objetivo ativo da mesma medida` | `9f100e4796cc24e2` |
 | Cenário | `Objetivo criado depois` | `d2fa6d9b11398846` |
 | Cenário | `Registro só no histórico` | `9d51dde5284e263c` |
-| RN | `RN-SAU-PROGRESSO-008` | `1cb2d52c15cc140a` |
+| RN | `RN-SAU-PROGRESSO-008` | `e19be1cc4af91352` |
 | Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `b950d6865f63c9cb` |
 | Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `568a86a898c9f878` |
 <!-- gerado:fim -->
@@ -107,3 +107,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-18 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (3d9d807a→568a86a8) |
 | 2026-12-18 | status a atualizar → implementada |  |
+| 2026-12-28 | base alterada; status implementada → a atualizar | RN `RN-SAU-PROGRESSO-008` (1cb2d52c→e19be1cc) |
+| 2026-12-28 | status a atualizar → implementada |  |
