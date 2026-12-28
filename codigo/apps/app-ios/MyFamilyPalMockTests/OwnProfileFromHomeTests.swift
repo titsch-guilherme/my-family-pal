@@ -27,8 +27,10 @@ import UIKit
         window.isHidden = false
         defer { window.isHidden = true }
         NavigationSnapshotTests.readable()
+        // The first cold opening can take long on a busy machine: wait for its end, not for a fixed time.
+        for _ in 0..<300 where router.entry != nil { try await Task.sleep(for: .milliseconds(100)) }
+        try #require(router.entry == nil, "the app is past the opening screens")
         try await rest()
-        #expect(router.entry == nil, "the app is past the opening screens")
 
         if familyVisitedBefore {
             router.go(to: .family)
