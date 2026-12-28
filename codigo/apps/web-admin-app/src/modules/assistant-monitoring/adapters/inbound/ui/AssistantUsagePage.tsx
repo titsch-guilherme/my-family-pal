@@ -18,6 +18,7 @@ export function AssistantUsagePage() {
     { path: base, label: t.opsUsage.tabMonth },
     { path: `${base}/limits`, label: t.opsUsage.tabCaps },
     { path: `${base}/exceptions`, label: t.opsUsage.tabFamilies },
+    { path: `${base}/mcp`, label: t.opsUsage.tabMcp },
     { path: `${base}/pauses`, label: t.opsUsage.tabPauses },
   ];
   const current = Math.max(0, tabs.findLastIndex(({ path }) => `${pathname}/`.startsWith(`${path}/`)));

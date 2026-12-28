@@ -8,6 +8,7 @@ import { localDateOf } from '../domain/local-date.ts';
 import {
   ITEMS_MAX,
   assertMeal,
+  computeFromBasis,
   copyEntry,
   dayPrefix,
   entryKey,
@@ -21,12 +22,16 @@ import {
   type Meal,
   type RecipeSnapshot,
 } from '../domain/diary.ts';
+import { changeIngredients, partsOf, partsOfFood, partsOfPlanned, rescaleIngredients, withIngredients, type IngredientChange } from '../domain/entry-ingredients.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
 import { named, type BaseFood, type FamilyFood, type Locale, type Macros } from '../domain/food.ts';
 import { favoriteKey, isMemberFavoriteOf, type MemberRestrictions } from '../domain/member-data.ts';
-import { memberDish, memberServing, mondayOf, type WeeklyMenu } from '../domain/menu.ts';
+import { memberDish, memberServing, mondayOf, type MenuMeal, type WeeklyMenu } from '../domain/menu.ts';
+import type { Recipe } from '../domain/recipe.ts';
 import type { BaseCatalog, Delete, Put, StoredRecord } from '../ports/write-store.ts';
 import { memberAccess, run, type CommandEnvelope, type RunDeps } from './run.ts';
+
+const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
 
 export interface DiaryDeps extends RunDeps {
   readonly baseCatalog: BaseCatalog<BaseFood>;
@@ -38,6 +43,8 @@ export interface LogItem {
   readonly recipeId?: string;
   readonly measureId?: string;
   readonly quantity?: number;
+  /** What changed in the ingredients of the recipe or of the composite food (RN-ALI-DIARIO-022). */
+  readonly ingredientAmounts?: ReadonlyArray<IngredientChange>;
   readonly quickName?: string;
   readonly quick?: Macros;
 }
@@ -58,6 +65,8 @@ export interface UpdateDiaryEntryBody {
   readonly meal?: string;
   readonly measureId?: string;
   readonly quantity?: number;
+  /** In the new quantity, when it changes too (RN-ALI-DIARIO-022). */
+  readonly ingredientAmounts?: ReadonlyArray<IngredientChange>;
 }
 
 export interface LogPlannedMealBody {
@@ -66,6 +75,8 @@ export interface LogPlannedMealBody {
   readonly date: string;
   readonly meal: string;
   readonly servings?: number;
+  /** What changed in the ingredients, of the planned dish or of the one in its place (RN-ALI-DIARIO-022). */
+  readonly ingredientAmounts?: ReadonlyArray<IngredientChange>;
   /** "Trocar" (RN-ALI-DIARIO-020): the food or recipe the member ate in place of the planned one. */
   readonly replacement?: {
     readonly kind: 'food' | 'recipe';
@@ -100,11 +111,6 @@ export interface SetFavoriteItemBody {
   readonly favorite: boolean;
 }
 
-/** Record of a recipe as the recipe commands keep it; the diary reads only the snapshot of one serving. */
-export interface StoredRecipe extends RecipeSnapshot {
-  readonly familyId: string;
-}
-
 const putEntry = (entry: DiaryEntry, expectedVersion: number): Put[] => [
   { record: { familyId: entry.familyId, kind: 'entry', id: entryKey(entry.memberId, entry.date, entry.entryId), version: entry.version, data: entry }, expectedVersion },
   ...(expectedVersion === 0
@@ -123,10 +129,30 @@ export function diaryCommands(deps: DiaryDeps) {
     return base?.active ? base : undefined;
   };
 
-  const loadRecipe = async (familyId: string, recipeId: string): Promise<StoredRecipe> => {
-    const found = await deps.store.get<StoredRecipe>(familyId, 'recipe', recipeId);
+  const loadRecipe = async (familyId: string, recipeId: string): Promise<Recipe> => {
+    const found = await deps.store.get<Recipe>(familyId, 'recipe', recipeId);
     if (!found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
     return found.data;
+  };
+
+  /** The entries of a recipe and of a food with their ingredients (RN-ALI-DIARIO-021). */
+  const recipeWithIngredients = (entry: DiaryEntry, recipe: Recipe, changes?: ReadonlyArray<IngredientChange>) => withIngredients(entry, partsOf(recipe), entry.quantity!, changes);
+  const foodWithIngredients = (entry: DiaryEntry, food: FamilyFood | BaseFood, changes?: ReadonlyArray<IngredientChange>) =>
+    withIngredients(entry, 'composition' in food ? partsOfFood(food, entry.baseAmount!) : [], 1, changes);
+
+  /** "Comi o planejado": the ingredients come from the menu's copy, in the amounts it gave the member, and then his changes. */
+  const plannedWithIngredients = async (familyId: string, planned: MenuMeal, memberId: string, make: (dish: RecipeSnapshot) => DiaryEntry, changes: ReadonlyArray<IngredientChange> = []) => {
+    const { recipe: dish } = planned;
+    const recipe = dish.food ? undefined : (await deps.store.get<Recipe>(familyId, 'recipe', dish.recipeId))?.data;
+    const food = dish.food ? (await deps.store.get<FamilyFood>(familyId, 'food', dish.recipeId))?.data : undefined;
+    const today = recipe ? partsOf(recipe) : food ? partsOfFood(food, computeFromBasis(dish.food!.basis, dish.food!.measureId, dish.food!.quantity).baseAmount!) : [];
+    const parts = partsOfPlanned(dish, today, !!recipe && MACROS.every((m) => recipe.perServing[m] === dish.perServing[m]));
+    if (parts.length === 0) return withIngredients(make(memberDish(planned, memberId)), [], 1, changes);
+    const entry = make(dish);
+    const servings = dish.food ? entry.quantity! / dish.food.quantity : entry.quantity!;
+    const mine = planned.servings.find((s) => s.memberId === memberId);
+    const adjusted = Object.entries(mine?.ingredientAmounts ?? {}).filter(([foodId]) => parts.some((p) => p.foodId === foodId)).map(([foodId, amount]) => ({ foodId, amount: (amount * servings) / mine!.servings }));
+    return withIngredients(entry, parts, servings, [...adjusted, ...changes]);
   };
 
   const restrictionsOf = async (familyId: string, memberId: string) =>
@@ -158,10 +184,11 @@ export function diaryCommands(deps: DiaryDeps) {
           if (item.kind === 'food') {
             const food = item.foodId ? await loadFood(body.familyId, item.foodId) : undefined;
             if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-            entries.push(foodEntry(ctx, named(food, body.locale), item));
+            entries.push(foodWithIngredients(foodEntry(ctx, named(food, body.locale), item), food, item.ingredientAmounts));
           } else if (item.kind === 'recipe') {
             if (!item.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
-            entries.push(recipeEntry(ctx, await loadRecipe(body.familyId, item.recipeId), item.quantity));
+            const recipe = await loadRecipe(body.familyId, item.recipeId);
+            entries.push(recipeWithIngredients(recipeEntry(ctx, recipe, item.quantity), recipe, item.ingredientAmounts));
           } else {
             entries.push(quickEntry(ctx, item));
           }
@@ -181,7 +208,8 @@ export function diaryCommands(deps: DiaryDeps) {
       run(deps, env, async () => {
         const found = await loadEntry(body);
         await memberAccess(deps, env.actor, body.familyId, found.data.memberId);
-        const entry = updateEntry(found.data, body, now());
+        const moved = rescaleIngredients(updateEntry(found.data, body, now()), found.data);
+        const entry = body.ingredientAmounts?.length ? changeIngredients(moved, body.ingredientAmounts) : moved;
         const { memberId, date } = entry;
         return {
           puts: putEntry(entry, found.version),
@@ -253,12 +281,14 @@ export function diaryCommands(deps: DiaryDeps) {
         if (swap?.kind === 'food') {
           const food = swap.foodId ? await loadFood(body.familyId, swap.foodId) : undefined;
           if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-          entry = { ...foodEntry(ctx, named(food, body.locale), swap), menuRef };
+          entry = foodWithIngredients({ ...foodEntry(ctx, named(food, body.locale), swap), menuRef }, food, body.ingredientAmounts);
         } else if (swap?.kind === 'recipe') {
           if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
-          entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);
+          const recipe = await loadRecipe(body.familyId, swap.recipeId);
+          entry = recipeWithIngredients(recipeEntry(ctx, recipe, swap.quantity, menuRef), recipe, body.ingredientAmounts);
         } else {
-          entry = plannedEntry(ctx, memberDish(planned, target.memberId), body.servings ?? memberServing(planned, target.memberId), menuRef);
+          const servings = body.servings ?? memberServing(planned, target.memberId);
+          entry = await plannedWithIngredients(body.familyId, planned, target.memberId, (dish) => plannedEntry(ctx, dish, servings, menuRef), body.ingredientAmounts);
         }
         return {
           puts: putEntry(entry, 0),

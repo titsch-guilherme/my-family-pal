@@ -2882,7 +2882,7 @@
       },
       "prototipo_ocultar": [
         ".bko-head > .bko-row:nth-child(2)",
-        ".bko-col:nth-child(2)"
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
       ]
     },
     {
@@ -3223,12 +3223,49 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=mcpNaoLiberado",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.mcp-access": "not-granted"
+            }
+          },
+          {
+            "ir": "families/users/usr_GU1L"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Acesso ao MCP"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".bko-head > .bko-row:nth-child(2)",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-usuario-liberar-mcp",
@@ -3246,12 +3283,58 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=liberarMcp",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.mcp-access": "not-granted"
+            }
+          },
+          {
+            "ir": "families/users/usr_GU1L"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Acesso ao MCP"
+          },
+          {
+            "clicar": {
+              "texto": "Liberar MCP",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Será pedida a sua passkey"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".bko-head > .bko-row:nth-child(2)",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-usuario-mcp-liberado",
@@ -3268,12 +3351,64 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=mcpLiberado",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.mcp-access": "not-granted"
+            }
+          },
+          {
+            "ir": "families/users/usr_GU1L"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Acesso ao MCP"
+          },
+          {
+            "clicar": {
+              "texto": "Liberar MCP",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Confirmar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "MCP liberado para Guilherme."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".bko-head > .bko-row:nth-child(2)",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-usuario-retirar-mcp",
@@ -3290,12 +3425,50 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=retirarMcp",
+        "rota": "families/users/usr_GU1L",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Acesso ao MCP"
+          },
+          {
+            "clicar": {
+              "texto": "Retirar MCP",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Os clientes de IA conectados param"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".bko-head > .bko-row:nth-child(2)",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-usuario-mcp-retirado",
@@ -3310,12 +3483,56 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=mcpRetirado",
+        "rota": "families/users/usr_GU1L",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Acesso ao MCP"
+          },
+          {
+            "clicar": {
+              "texto": "Retirar MCP",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Confirmar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "MCP retirado de Guilherme."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".bko-head > .bko-row:nth-child(2)",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-usuario-mcp-dependente",
@@ -3332,12 +3549,41 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=mcpDependente",
+        "rota": "families/users/usr_L1A0",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Acesso ao MCP"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".bko-head > .bko-row:nth-child(2)",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-usuario-mcp-suporte",
@@ -3356,12 +3602,49 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=mcpSuporte",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "families/users/usr_GU1L"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Acesso ao MCP"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".bko-head > .bko-row:nth-child(2)",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-lotes-lista",
@@ -4402,7 +4685,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4438,7 +4720,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4493,7 +4774,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4548,7 +4828,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4603,7 +4882,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4666,7 +4944,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4729,7 +5006,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4768,7 +5044,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4798,7 +5073,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4818,12 +5092,21 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/mcp?state=mcp",
+        "rota": "assistant-monitoring/mcp",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "esperar": "Membros com o MCP liberado"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-mcp-historico",
@@ -4840,12 +5123,21 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/mcp?state=mcpHistorico",
+        "rota": "assistant-monitoring/mcp/mbr_usr_GU1L",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "esperar": "Voltar à lista"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-mcp-vazio",
@@ -4862,12 +5154,29 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/mcp?state=mcpVazio",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.mcp-access": "nobody"
+            }
+          },
+          {
+            "ir": "assistant-monitoring/mcp"
+          },
+          {
+            "esperar": "Nenhum membro liberado"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-pausas",
@@ -4895,7 +5204,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -4935,7 +5243,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },

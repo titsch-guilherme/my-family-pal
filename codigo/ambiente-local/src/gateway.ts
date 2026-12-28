@@ -130,7 +130,7 @@ export const createGateway = (options: GatewayOptions = {}) => {
     admin || (req.headers.host ?? '').startsWith('admin.localhost') ? 'admin' : 'main';
 
   const handle = async (req: IncomingMessage, res: ServerResponse, admin: boolean) => {
-    const route: Route = resolveRoute({ site: siteOf(req, admin), url: req.url ?? '/' }, services, env);
+    const route: Route = resolveRoute({ site: siteOf(req, admin), url: req.url ?? '/', method: req.method }, services, env);
     if (route.kind === 'not-found') return problem(res, 404, 'Not found', route.reason);
     if (route.kind === 'config') {
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-cache' });
@@ -174,7 +174,7 @@ export const createGateway = (options: GatewayOptions = {}) => {
 
   /** WebSocket upgrades (HMR of Vite and webpack-dev-server) go to the same target, untouched. */
   const upgrade = (req: IncomingMessage, socket: import('node:stream').Duplex, head: Buffer, admin: boolean) => {
-    const route = resolveRoute({ site: siteOf(req, admin), url: req.url ?? '/' }, services, env);
+    const route = resolveRoute({ site: siteOf(req, admin), url: req.url ?? '/', method: req.method }, services, env);
     if (route.kind !== 'proxy' || route.api) return socket.destroy();
     const target = new URL(route.target);
     const upstream = connect(Number(target.port), target.hostname, () => {

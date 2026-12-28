@@ -3948,6 +3948,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "01ad1d85fefadbb8"
+        },
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem o componente aprovado EnergySummaryCompact e o RF-ALI-DIARIO-008",
+          "divergencias": [
+            "DIV-2365"
+          ],
+          "hash": "216634d5e7230575",
+          "hash_anterior": "01ad1d85fefadbb8",
+          "feedback": "correção mecânica (DEC-054: valem o componente aprovado EnergySummaryCompact e o RF-ALI-DIARIO-008); DIV-2365"
         }
       ],
       "decisao": "aprovado",
@@ -3955,7 +3969,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "01ad1d85fefadbb8",
+      "hash": "216634d5e7230575",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -4427,6 +4441,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ba6f6f1012a76ffd"
+        },
+        {
+          "rodada": "2026-12-27-r35",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem a RN-ALI-CARDAPIO-021, as outras folhas da tela e o componente aprovado EnergySummaryCompact",
+          "divergencias": [
+            "DIV-2364",
+            "DIV-2365"
+          ],
+          "hash": "75abd7f9d9b44667",
+          "hash_anterior": "ba6f6f1012a76ffd",
+          "feedback": "correção mecânica (DEC-054: valem a RN-ALI-CARDAPIO-021, as outras folhas da tela e o componente aprovado EnergySummaryCompact); DIV-2364, DIV-2365"
         }
       ],
       "decisao": "aprovado",
@@ -4434,7 +4463,7 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ba6f6f1012a76ffd",
+      "hash": "75abd7f9d9b44667",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "71cb1c0d8f6a01b3",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -4442,6 +4471,7 @@
         "RF-ALI-CARDAPIO-004": "17ebd93d3e31866d",
         "RF-ALI-CARDAPIO-005": "c41ad4d8ef08dcc8",
         "RF-ALI-CARDAPIO-006": "9e54b9eba1012a77",
+        "RF-ALI-CARDAPIO-007": null,
         "RF-ALI-CARDAPIO-008": "6ce543b584665817",
         "RF-ALI-CARDAPIO-009": "94d28aee1b5b0f59",
         "RF-ALI-CARDAPIO-010": "526086b2feba473b",
@@ -4587,6 +4617,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ee4b1fd8e06a7207"
+        },
+        {
+          "rodada": "2026-12-27-r34",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem o componente aprovado EnergySummaryCompact e o RF-ALI-DIARIO-008",
+          "divergencias": [
+            "DIV-2365"
+          ],
+          "hash": "9decb56a4fdb4ef8",
+          "hash_anterior": "ee4b1fd8e06a7207",
+          "feedback": "correção mecânica (DEC-054: valem o componente aprovado EnergySummaryCompact e o RF-ALI-DIARIO-008); DIV-2365"
         }
       ],
       "decisao": "aprovado",
@@ -4594,12 +4638,12 @@
       "data": "2026-12-27",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ee4b1fd8e06a7207",
+      "hash": "9decb56a4fdb4ef8",
       "rfs_hash": {
         "RF-ALI-COMPRAS-008": "cd6f9cf96b09d227",
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "7a9c0055559205b7",
-        "RF-ALI-DIARIO-006": "e3ae7ec3bd569234",
+        "RF-ALI-DIARIO-006": "0dda01af4bcb022b",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
         "RF-ALI-DIARIO-010": "3aca8777c2475d20",
         "RF-ALI-DIARIO-011": "ba6a39ea256501c8",
