@@ -199,6 +199,15 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     expect(menuOf(h)!.warnings.some((w: string) => w.startsWith(`empty-meal:${WEEK}`))).toBe(false);
   });
 
+  it('[RN-ALI-CARDAPIO-022] na semana atual ainda sem cardápio, os dias que já passaram não viram refeição vazia', async () => {
+    const { h, wholeDay } = await varied();
+    await create(h, wholeDay('2026-12-08'), 'empty', {}, WEEK);
+    expect(menuOf(h)!.meals.map((m: any) => m.date)).toEqual(Array(4).fill('2026-12-08'));
+    const { warnings } = menuOf(h)!;
+    expect(warnings.some((w: string) => w.startsWith(`empty-meal:${WEEK}`))).toBe(false);
+    expect(warnings.some((w: string) => w.startsWith('empty-meal:2026-12-13'))).toBe(true);
+  });
+
   it('[RF-ALI-CARDAPIO-016] C10 Deixar uma refeição sem planejar', async () => {
     const { h, ids, wholeDay } = await varied();
     const friday = wholeDay(day(4)).map((c) => (c.meal === 'dinner' ? { ...c, recipeId: null } : c));

@@ -2,7 +2,7 @@
 // change the serving and the flexible ingredients of one person at a time, seeing the effect on their day, swap the dish,
 // repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -010, -014, -015, -019 and RF-ALI-RESTRICAO-004 C04.
 
-import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, SelectField, Sheet, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, ListItem, Screen, SelectField, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
@@ -13,8 +13,8 @@ import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
 import { DishSheet } from './dish-sheet.tsx';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, foodPortion, kcalText, mealInText, mealName, memberName, restrictionName, weekdayInText } from './format.ts';
-import { SearchIcon, WARNING_PATH } from './icons.tsx';
+import { allergenName, dayLong, dietName, dishNotice, foodPortion, kcalText, mealInText, mealName, memberName, restrictionName, weekdayInText } from './format.ts';
+import { WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { useMemberUnits } from './menu-view.tsx';
 import { t } from './texts.ts';
@@ -77,11 +77,15 @@ function useRecipePick(context: MenuContext, meal: Meal, restrictions: ReadonlyA
   const gateway = useMenuGateway();
   const [confirm, setConfirm] = useState<{ readonly dish: Dish; readonly reasons: string[] } | null>(null);
   const pick = async (r: Dish) => {
-    // Only a dish that conflicts needs its details, for "Contém leite (creme de leite)".
-    const info = r.warnings.length === 0 ? undefined : await (r.itemKind === 'food' ? gateway.getFood : gateway.getRecipe)(context.familyId, r.recipeId).catch(() => undefined);
+    // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a restriction
+    // that was just set: only a family without any skips them.
+    const restricted = restrictions.some((x) => x.diet || x.excludedAllergens.length > 0);
+    const info = r.warnings.length === 0 && !restricted ? undefined : await (r.itemKind === 'food' ? gateway.getFood : gateway.getRecipe)(context.familyId, r.recipeId).catch(() => undefined);
+    // Without the details, the conflict that the list already tells still asks first.
+    const conflicts = info || r.warnings.length === 0 ? restrictionWarnings(info, restrictions, context) : [dishNotice({ ...r, meals: [] }, meal, context.members, restrictions)!];
     const reasons = [
       ...(r.meals.length > 0 && !servesMeal(r, meal) ? [t.menu.incompatibleMeal(r.meals.map(mealInText).join(', '), mealInText(meal))] : []),
-      ...restrictionWarnings(info, restrictions, context),
+      ...conflicts,
     ];
     if (reasons.length > 0) setConfirm({ dish: r, reasons });
     else onPicked(r.recipeId);
