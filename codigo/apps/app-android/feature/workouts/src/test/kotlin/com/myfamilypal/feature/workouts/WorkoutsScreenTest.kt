@@ -318,6 +318,14 @@ class WorkoutsScreenTest {
     // ------------------------------------------------------------------------------------ RF-SAU-TREINO-008
 
     @Test
+    fun `DIV-2441 o dependente com conta nao ve o aviso de quem cuida dele`() {
+        world.signInAs(THEO)
+        x.plan()
+        x.sees("Adicionar treino")
+        x.doesNotSee("Você é responsável por ele")
+    }
+
+    @Test
     fun `(RF-SAU-TREINO-008) C01 Responsavel na tela`() {
         x.plan("Theo")
         x.seesPart("Você é responsável por ele")

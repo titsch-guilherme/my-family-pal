@@ -66,7 +66,8 @@ public final class IntroModel {
         case .success: next = .accountStart
         case .blocked: next = .accountBlocked
         case .cancelled: break
-        case .failed, .restricted: outcome = result
+        // `refused` only comes from a reauthentication.
+        case .failed, .restricted, .refused: outcome = result
         }
     }
 }
@@ -188,6 +189,8 @@ public final class ProfileModel {
     public private(set) var state: State = .loading
     public private(set) var busy = false
     public private(set) var error = false
+    /// The sign-in of "Excluir conta" was refused or of another account (RF-IDF-AUTH-010 C08).
+    public private(set) var reauthRefused = false
     public var needsReauth = false
     public private(set) var next: Route?
     /// E-mail of the Google account (from the ID token), on the card's "E-mail" row.
@@ -231,6 +234,7 @@ public final class ProfileModel {
         guard !busy else { return }
         busy = true
         error = false
+        reauthRefused = false
         defer { busy = false }
         do {
             try await useCases.deleteAccount()
@@ -245,8 +249,11 @@ public final class ProfileModel {
     public func reauthenticate() async {
         needsReauth = false
         error = false
-        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        reauthRefused = false
+        // FL-IDF-AUTH-05 E1: refused, or with another account. Closing the browser changes nothing (A3); without network it
+        // is the connection that failed.
         let outcome = await session.reauthenticate()
-        error = outcome == .failed || outcome == .restricted
+        reauthRefused = outcome == .refused
+        error = outcome == .failed
     }
 }

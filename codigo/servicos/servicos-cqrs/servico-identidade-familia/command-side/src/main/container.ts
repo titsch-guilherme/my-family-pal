@@ -136,6 +136,9 @@ const testAccounts = async (
       await core.handlers.deleteTestAccountData(systemEnvelope('DeleteTestAccount', userId, 'system-test-accounts'), userId);
       return true;
     },
+    setMcpAccess: async (userId, granted) => {
+      await core.handlers.setTestAccountMcpAccess(systemEnvelope('SetTestAccountMcpAccess', userId, 'system-test-accounts'), userId, granted);
+    },
   });
 };
 

@@ -63,7 +63,7 @@ public actor HTTPMenuGateway: MenuGateway {
 
     public func context() async throws -> MenuContext? {
         let me: MyContextDTO
-        do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as MenuError where e.kind == .notFound { return nil }
+        do { me = try await mapped { try await client.myContext() } } catch let e as MenuError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         // Names decorate the servings and the coverage; the menu works without them.
         let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
