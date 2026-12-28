@@ -252,20 +252,27 @@ object MenuRules {
 
     /**
      * What to ask about before a dish goes into a meal (RF-ALI-RESTRICAO-004 C04). The service already says in the list that it
-     * conflicts: without its details, or without someone's restrictions, that alone is enough to ask.
+     * conflicts: what the details and the restrictions read do not explain, because one of them did not load, is asked with that alone.
      */
-    fun conflicts(dish: Dish, recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> =
-        conflicts(recipe, restrictions, restrictionOf).ifEmpty {
-            dish.warnings.flatMap { code ->
-                val id = code.substringAfter(':')
-                val named = if (code.startsWith("diet:")) {
-                    restrictions.filter { it.diet == id }.map { Conflict.Diet(id, it.memberId) }
-                } else {
-                    restrictions.filter { id in it.excludedAllergens }.map { Conflict.Allergen(id, emptyList(), restrictionOf(id, it.restrictions), it.memberId) }
-                }
-                named.ifEmpty { listOf(Conflict.Unnamed(code)) }
+    fun conflicts(dish: Dish, recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
+        val explained = conflicts(recipe, restrictions, restrictionOf)
+        val codes = explained.map {
+            when (it) {
+                is Conflict.Allergen -> "allergen:${it.allergen}"
+                is Conflict.Diet -> "diet:${it.diet}"
+                is Conflict.Unnamed -> it.code
             }
         }
+        return explained + (dish.warnings - codes.toSet()).flatMap { code ->
+            val id = code.substringAfter(':')
+            val named = if (code.startsWith("diet:")) {
+                restrictions.filter { it.diet == id }.map { Conflict.Diet(id, it.memberId) }
+            } else {
+                restrictions.filter { id in it.excludedAllergens }.map { Conflict.Allergen(id, emptyList(), restrictionOf(id, it.restrictions), it.memberId) }
+            }
+            named.ifEmpty { listOf(Conflict.Unnamed(code)) }
+        }
+    }
 
     fun conflicts(recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
         if (recipe == null) return emptyList()
