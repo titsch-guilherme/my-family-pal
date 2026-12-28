@@ -140,7 +140,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
     confirm?.let { c ->
         val reasons = listOfNotNull(
             c.otherMeals?.let { stringResource(R.string.menu_incompatible_meal, it.joinToString(", ") { m -> MenuFormat.mealInText(res, m) }, MenuFormat.mealInText(res, s.meal.meal)) },
-        ) + conflictTexts(c.conflicts, s)
+        ) + conflictTexts(c.conflicts, s).ifEmpty { listOfNotNull(MenuFormat.dishNotice(res, c.dish, null, s.context.members, s.restrictions)) }
         MfpDialog(
             title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, s.meal.meal)),
             body = reasons.joinToString(" "),

@@ -215,7 +215,8 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             val info = if (dish.warnings.isEmpty()) null else (useCases.dish(s.context, dish) as? MfpResult.Success)?.value
             val other = dish.meals.takeIf { it.isNotEmpty() && !dish.serves(s.meal.meal) }
             val conflicts = MenuRules.conflicts(info, s.restrictions, MenuFormat::restrictionFor)
-            if (other != null || conflicts.isNotEmpty()) _confirm.value = Confirm(dish, other, conflicts) else use(dish)
+            // Without the details, or without the restrictions of someone, the list already knows that it conflicts.
+            if (other != null || dish.warnings.isNotEmpty() || conflicts.isNotEmpty()) _confirm.value = Confirm(dish, other, conflicts) else use(dish)
         }
     }
 

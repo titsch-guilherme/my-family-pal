@@ -1,6 +1,9 @@
 package com.myfamilypal.feature.menu
 
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_RECIPES
 import java.time.LocalDate
 import kotlin.test.Test
@@ -44,5 +47,23 @@ class RfAliRestricao004Test : MenuScreenTest() {
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
         s.click("Usar mesmo assim")
         assertEquals(listOf("Frango ao curry com arroz"), s.mealNames())
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 sem os detalhes da receita, a troca também avisa e pede confirmação`() {
+        var offline = false
+        val world = MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun getRecipe(familyId: String, recipeId: String) = if (offline) MfpResult.Failure(MfpError.Network()) else real.getRecipe(familyId, recipeId)
+            }
+        }
+        val s = screens(world.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        offline = true
+        s.clickLast("Frango ao curry com arroz")
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Não combina com a dieta de Marina. Contém leite: Guilherme.", substring = true)
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
     }
 }

@@ -81,6 +81,12 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         /** What the service is asked for a day: with suggestions for the open meal when it is the day on screen. */
         fun asking(day: LocalDate): PreviewDay? = plan?.let { PreviewDay(day, it.choicesToSend(days), it.includeLateSnack, open.takeIf { _ -> day == date }) }
 
+        /** Whether what is on screen was calculated with every meal of the day: just after the last choice, it still is not. */
+        fun isWholeDay(day: LocalDate): Boolean {
+            val asked = previews[day]?.asked?.choices.orEmpty()
+            return plan?.meals.orEmpty().all { meal -> asked.any { it.date == day && it.meal == meal } }
+        }
+
         /** Of the open meal, once they are of what is chosen now. */
         val suggestions: List<Suggestion>? get() = date?.let { d -> previews[d]?.takeIf { it.asked == asking(d) }?.day?.suggestions }
 
