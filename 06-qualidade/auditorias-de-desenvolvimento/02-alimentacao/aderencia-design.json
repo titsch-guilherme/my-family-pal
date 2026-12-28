@@ -54625,8 +54625,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T10:00:03"
+      "sha": "3dffbd038c",
+      "comparado_em": "2026-12-28T10:06:15"
     },
     {
       "arquivo": "web-compras-lista-expanded.png",
@@ -54648,8 +54648,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T10:00:04"
+      "sha": "3dffbd038c",
+      "comparado_em": "2026-12-28T10:06:16"
     },
     {
       "arquivo": "web-compras-lista-large.png",
@@ -54671,8 +54671,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T10:00:05"
+      "sha": "3dffbd038c",
+      "comparado_em": "2026-12-28T10:06:17"
     },
     {
       "arquivo": "web-compras-lista-medium.png",
@@ -54694,8 +54694,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T10:00:07"
+      "sha": "3dffbd038c",
+      "comparado_em": "2026-12-28T10:06:19"
     },
     {
       "arquivo": "web-compras-mover-compact.png",

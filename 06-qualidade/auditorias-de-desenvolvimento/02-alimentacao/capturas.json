@@ -62099,7 +62099,8 @@
         "RF-ALI-COMPRAS-001",
         "RF-ALI-COMPRAS-002",
         "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-005"
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-COMPRAS-002:C01"
@@ -62109,8 +62110,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:14",
+      "sha": "3dffbd038c",
+      "capturado_em": "2026-12-28T10:06:02",
       "origem": "playwright"
     },
     {
@@ -62123,7 +62124,8 @@
         "RF-ALI-COMPRAS-001",
         "RF-ALI-COMPRAS-002",
         "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-005"
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-COMPRAS-002:C01"
@@ -62133,8 +62135,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:21",
+      "sha": "3dffbd038c",
+      "capturado_em": "2026-12-28T10:06:09",
       "origem": "playwright"
     },
     {
@@ -62147,7 +62149,8 @@
         "RF-ALI-COMPRAS-001",
         "RF-ALI-COMPRAS-002",
         "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-005"
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-COMPRAS-002:C01"
@@ -62157,8 +62160,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:24",
+      "sha": "3dffbd038c",
+      "capturado_em": "2026-12-28T10:06:12",
       "origem": "playwright"
     },
     {
@@ -62171,7 +62174,8 @@
         "RF-ALI-COMPRAS-001",
         "RF-ALI-COMPRAS-002",
         "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-005"
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-008"
       ],
       "criterios": [
         "RF-ALI-COMPRAS-002:C01"
@@ -62181,8 +62185,8 @@
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:17",
+      "sha": "3dffbd038c",
+      "capturado_em": "2026-12-28T10:06:05",
       "origem": "playwright"
     },
     {
