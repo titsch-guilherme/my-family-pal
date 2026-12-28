@@ -125,7 +125,7 @@ export interface AssistantGateway {
   invite(inviteId: string): Promise<SharedInvite>;
   /** From the family service, like the three commands below. After one of them, waits until the answer has the change. */
   mcpAccess(options?: { readonly signal?: AbortSignal }): Promise<McpAccess>;
-  /** The version of the text that was on the screen. */
+  /** The version of the text that was on the screen. Goes with the time zone of the device: it is what "today" means over MCP (DEC-2452). */
   acceptMcpNotice(noticeVersion: number): Promise<void>;
   /** Also disconnects every AI app of the person. */
   withdrawMcpNotice(): Promise<void>;

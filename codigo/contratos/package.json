@@ -16,6 +16,7 @@
     "./legal/*": "./legal/*",
     "./notifications/*": "./notifications/*",
     "./nutrition/*": "./nutrition/*",
+    "./mcp/*": "./mcp/*",
     "./planner/*": "./planner/*"
   },
   "scripts": {

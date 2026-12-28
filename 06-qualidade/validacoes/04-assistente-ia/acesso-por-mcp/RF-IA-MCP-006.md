@@ -43,22 +43,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ação com o nome do cliente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Ação com o nome do cliente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Ação com o nome do cliente | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Ação com o nome do cliente | agente | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
-| C01 Ação com o nome do cliente | mcp-mem | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Ação com o nome do cliente | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-mcp-006.test.ts` | CI ci-api-agente | E2 | passou |
+| C01 Ação com o nome do cliente | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/records.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C02 Ação sobre um dependente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Ação sobre um dependente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Ação sobre um dependente | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Ação sobre um dependente | agente | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Ação sobre um dependente | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-mcp-006.test.ts` | CI ci-api-agente | E2 | passou |
+| C02 Ação sobre um dependente | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Sem valores de saúde | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Sem valores de saúde | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Sem valores de saúde | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Sem valores de saúde | agente | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
-| C03 Sem valores de saúde | mcp-mem | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Sem valores de saúde | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-mcp-006.test.ts` | CI ci-api-agente | E2 | passou |
+| C03 Sem valores de saúde | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/records.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C04 Tentativa recusada | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Tentativa recusada | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Tentativa recusada | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Tentativa recusada | agente | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
-| C04 Tentativa recusada | mcp-mem | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Tentativa recusada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-mcp-006.test.ts` | CI ci-api-agente | E2 | passou |
+| C04 Tentativa recusada | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/records.test.ts` | CI ci-mcp-membros | E2 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
+| E2 | 2026-12-28 | 9863d5507 | Local Node 24 | 686 passou / 0 falhou / 0 pulou (assistente); 108 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
 
 ## 3. RNF verificados junto
 
@@ -89,4 +91,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Só o web. As linhas do assistente e do servidor do MCP entram com o PR que grava a origem da ação; Android e iPhone, depois.
+- Android e iPhone vêm depois, no Mac. O teste do web entra com o PR 971.

@@ -56,13 +56,13 @@ describe('two steps', () => {
     expect(world.services.commands()).toEqual([]);
   });
 
-  it('[RF-IA-MCP-005] C04 Só no app: says where, and reads nothing', async () => {
+  it('[RF-IA-MCP-005] C04 Só no app: says where, and reads only who the person is', async () => {
     const world = makeWorld();
     const client = await connect(world);
     for (const { name } of DEFINITIONS.filter(({ confirmation }) => confirmation === 'reinforced')) {
       expect(await call(client, name, { memberId: 'm-marina', confirmation_id: 'x' })).toMatchObject({ code: 'open_in_app', nextStep: 'open-app', openInApp: { url: 'http://localhost:4030/app/family', path: expect.stringContaining('Family >') } });
     }
-    expect(world.services.received).toEqual([]);
+    expect(new Set(world.services.received.map(({ operation }) => operation))).toEqual(new Set(['GetMyContext', 'GetMyPreferences']));
   });
 
   it('[RF-IA-MCP-005] C06 Exigência a mais da equipe: only ever raises the level', async () => {

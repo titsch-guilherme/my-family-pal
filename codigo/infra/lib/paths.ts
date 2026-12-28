@@ -29,7 +29,7 @@ export const serviceDist = (service: string, side: 'command-side' | 'query-side'
 };
 
 /** Lambda bundles of the assistant (`pnpm --filter @mfp/api-agente build`). */
-export const agentDist = (fn: 'lambda' | 'account-erasure' | 'admin-commands' | 'admin-queries' | 'data-export' = 'lambda'): string => {
+export const agentDist = (fn: 'lambda' | 'account-erasure' | 'admin-commands' | 'admin-queries' | 'data-export' | 'mcp-actions' | 'mcp-controls' = 'lambda'): string => {
   const path = join(CODIGO, 'servicos', 'api-agente', 'dist', fn);
   if (!existsSync(join(path, 'index.mjs'))) throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/api-agente build\` first.`);
   return withoutMocks(path);
@@ -39,6 +39,13 @@ export const agentDist = (fn: 'lambda' | 'account-erasure' | 'admin-commands' | 
 export const mcpBackofficeDist = (): string => {
   const path = join(CODIGO, 'servicos', 'mcp-backoffice', 'dist', 'lambda');
   if (!existsSync(join(path, 'index.mjs'))) throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/mcp-backoffice build\` first.`);
+  return withoutMocks(path);
+};
+
+/** Lambda bundle of the MCP server of the members (`pnpm --filter @mfp/mcp-membros build`). */
+export const mcpMembersDist = (): string => {
+  const path = join(CODIGO, 'servicos', 'mcp-membros', 'dist', 'lambda');
+  if (!existsSync(join(path, 'index.mjs'))) throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/mcp-membros build\` first.`);
   return withoutMocks(path);
 };
 

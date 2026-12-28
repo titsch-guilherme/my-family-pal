@@ -14,7 +14,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, type ServiceSides } from './cqrs-service.ts';
 import { managementFunctions, type ManagementAccess } from './management-access.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
@@ -41,6 +41,8 @@ export const SLUG = 'health';
 const SOURCE = eventSource(SERVICE);
 
 export class SaudeStack extends Stack {
+  readonly sides: ServiceSides;
+
   constructor(scope: Construct, id: string, config: EnvConfig, props: SaudeStackProps) {
     super(scope, id, props);
     const prefix = `mfp-${config.name}-${SERVICE}`;
@@ -113,6 +115,7 @@ export class SaudeStack extends Stack {
     }
 
     // Routes (ADR-0018 paths); every health query needs a session.
+    this.sides = { slug: SLUG, command, query };
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     // What a member has in this module, for the operators (RF-BKO-VISAO-004, ADR-0061).
     // And the commands on the workouts, the plan and the goals (RF-BKO-API-009).

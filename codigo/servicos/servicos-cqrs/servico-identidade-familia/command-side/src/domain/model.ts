@@ -152,7 +152,7 @@ export interface UserAccount {
   readonly mcpNotice?: McpNotice | undefined;
   /** What the operators and the system did to the access in the current family, newest last (RF-BKO-MCPMEM-003). */
   readonly mcpAccessHistory?: ReadonlyArray<McpAccessChange> | undefined;
-  /** Connections closed in the last 30 days: the MCP server refuses their tokens, renewed or not. */
+  /** Connections closed in the last 31 days: the MCP server refuses their tokens, renewed or not. */
   readonly mcpClosedConnections?: ReadonlyArray<ClosedMcpConnection> | undefined;
   readonly version: number;
 }
