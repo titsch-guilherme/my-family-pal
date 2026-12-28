@@ -33,7 +33,7 @@ import MFPFeatureFamilyFakes
     }
 
     /// Familia · carregando (RF-IDF-SOBRE-001 C04): the list on screen while a refresh is in progress, "Sobre o app" still there.
-    @Test("[RF-IDF-SOBRE-001] C04 Carregando ou sem conexão: familia-carregando; [RF-APP-DADOS-003] C03 dados-atualizando")
+    @Test("[RF-IDF-SOBRE-001] C04 Carregando ou sem conexão: familia-carregando")
     func familiaCarregando() async throws {
         let w = World()
         let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
@@ -43,7 +43,18 @@ import MFPFeatureFamilyFakes
         defer { refresh.cancel() }
         while !model.refreshing { await Task.yield() }
         try await Captura.gravar("familia-carregando", moldura: .destino, tamanhos: [.compact, .medium]) { FamilyListView(model: model, navigator: navigator()) }
-        // DadosEConexao · atualizando: the same moment, only the indicator at the top and no offline notice.
+    }
+
+    /// DadosEConexao · atualizando: only the indicator at the top while the list is read again, and no offline notice.
+    @Test("[RF-APP-DADOS-003] C03 dados-atualizando")
+    func dadosAtualizando() async throws {
+        let w = World()
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await model.refresh()
+        await w.gateway.setContextHangs(true)
+        let refresh = Task { await model.userRefresh() }
+        defer { refresh.cancel() }
+        while !model.refreshing { await Task.yield() }
         try await Captura.gravar("dados-atualizando", moldura: .destino, tamanhos: [.compact]) { FamilyListView(model: model, navigator: navigator()) }
     }
 
