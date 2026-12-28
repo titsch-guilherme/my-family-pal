@@ -5,7 +5,8 @@ export interface AiClient {
   readonly site?: string;
 }
 
-const MAX_NAME = 80;
+/** As much as the record of the actions takes (`EVT-MemberActionRecorded`). */
+const MAX_NAME = 60;
 const MAX_SITE = 253;
 
 const LOOPBACK: ReadonlySet<string> = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -25,6 +26,6 @@ export const aiClientOf = (clientName: string | undefined, callbacks: ReadonlyAr
   // An address by number says nothing to the person either.
   if (urls.length === 0 || sites.some(isNumber) || site.length > MAX_SITE) return undefined;
   // Without what has no shape on the screen, or turns the text around.
-  const name = [...(clientName ?? '').replace(/[\p{C}\p{Z}\s]+/gu, ' ').trim()].slice(0, MAX_NAME).join('').trim();
-  return { name: name || site || 'MCP', ...(site ? { site } : {}) };
+  const name = (clientName ?? '').replace(/[\p{C}\p{Z}\s]+/gu, ' ').trim() || site || 'MCP';
+  return { name: [...name].slice(0, MAX_NAME).join('').trim(), ...(site ? { site } : {}) };
 };

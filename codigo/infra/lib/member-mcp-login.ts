@@ -1,6 +1,7 @@
 // Login of the member MCP server in the families' pool (ADR-0084, ADR-0093): the server is a resource of the pool, and any AI
-// client registers itself (DCR, RFC 7591), always with PKCE. None of them is in `IdentityStack.clients`: the authorizers of
-// `/api` and `/agent` never accept them, and the trigger of the tokens takes every client that is not an app for one of these.
+// client registers itself (DCR, RFC 7591). Cognito asks for PKCE of a client with no secret, and not of one that registered
+// with a secret. None of them is in `IdentityStack.clients`: the authorizers of `/api` and `/agent` never accept them, and the
+// trigger of the tokens takes every client that is not an app for one of these.
 import { CfnOutput, Duration } from 'aws-cdk-lib';
 import * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as ssm from 'aws-cdk-lib/aws-ssm';

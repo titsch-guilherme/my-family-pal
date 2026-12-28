@@ -1,4 +1,4 @@
-import { CognitoIdentityProviderClient, DescribeUserPoolClientCommand, ResourceNotFoundException } from '@aws-sdk/client-cognito-identity-provider';
+import { CognitoIdentityProviderClient, DescribeUserPoolClientCommand, InvalidParameterException, ResourceNotFoundException } from '@aws-sdk/client-cognito-identity-provider';
 import { DomainError } from '@mfp/service-kit/errors';
 import { aiClientOf, type AiClient } from '../../../domain/ai-client.ts';
 import type { AiClients } from '../../../ports/ai-clients.ts';
@@ -38,7 +38,8 @@ export class CognitoAiClients implements AiClients {
       const { UserPoolClient } = await this.#cognito.send(new DescribeUserPoolClientCommand({ UserPoolId: this.#userPoolId, ClientId: clientId }));
       return aiClientOf(UserPoolClient?.ClientName, UserPoolClient?.CallbackURLs ?? []);
     } catch (error) {
-      if (error instanceof ResourceNotFoundException) return undefined;
+      // The second one is for an id that no client here can have, such as the address that named a client before ADR-0093.
+      if (error instanceof ResourceNotFoundException || error instanceof InvalidParameterException) return undefined;
       // Not a 401, which would make the person sign in again for nothing.
       throw new DomainError('auth-unavailable', 'Could not validate the session now.', 503);
     }

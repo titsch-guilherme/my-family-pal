@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from 'node:crypto';
-import { ResourceNotFoundException } from '@aws-sdk/client-cognito-identity-provider';
+import { InvalidParameterException, ResourceNotFoundException } from '@aws-sdk/client-cognito-identity-provider';
 import { FetchError } from 'aws-jwt-verify/error';
 import { describe, expect, it } from 'vitest';
 import { CognitoMemberAuthenticator, createMemberTokenVerifier } from '../src/adapters/outbound/auth/cognito-member-authenticator.ts';
@@ -172,9 +172,11 @@ describe('what the person reads of a client (RF-IA-MCP-010)', () => {
   });
   it('cleans the name, and shows the site when there is none', () => {
     expect(aiClientOf('  Cla\u202Eude\n\u200B AI ', ['http://localhost/'])?.name).toBe('Cla ude AI');
-    expect(aiClientOf('x'.repeat(200), ['http://localhost/'])?.name).toHaveLength(80);
+    expect(aiClientOf('x'.repeat(200), ['http://localhost/'])?.name).toHaveLength(60);
     expect(aiClientOf('\u200B', ['https://a.example/'])).toEqual({ name: 'a.example', site: 'a.example' });
     expect(aiClientOf(undefined, ['http://localhost/'])).toEqual({ name: 'MCP' });
+    // The contracts take a name of up to 60, and a site of up to 253.
+    expect(aiClientOf('', Array.from({ length: 5 }, (_, at) => `https://a-long-site-name-${at}.example/callback`))?.name).toHaveLength(60);
   });
   it('takes no client that the person could not tell apart: by number, with too many sites or with none', () => {
     for (const callbacks of [[], ['https://203.0.113.9/callback'], ['https://[2001:db8::1]/callback'], Array.from({ length: 20 }, (_, at) => `https://site-number-${at}.example/callback`)]) expect(aiClientOf('X', callbacks)).toBeUndefined();
@@ -190,6 +192,9 @@ describe('what the person reads of a client (RF-IA-MCP-010)', () => {
     now = 11 * 60_000;
     answer = () => Promise.reject(new ResourceNotFoundException({ message: 'gone', $metadata: {} }));
     expect(await found.find(CLAUDE)).toBeUndefined();
+    // A token of before ADR-0093, whose client was an address: signing in again is what helps.
+    answer = () => Promise.reject(new InvalidParameterException({ message: 'clientId', $metadata: {} }));
+    expect(await found.find('https://claude.ai/oauth/mcp-oauth-client-metadata')).toBeUndefined();
     answer = () => Promise.reject(new Error('timeout'));
     await expect(found.find(CLAUDE)).rejects.toMatchObject({ code: 'auth-unavailable', status: 503 });
   });
