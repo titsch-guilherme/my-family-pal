@@ -10,6 +10,13 @@ name: "registrar um valor no objetivo aberto"
 - tapOn: "Peso, kg"
 - inputText: ${VALOR}
 - runFlow: fechar-teclado-da-folha.yaml
+# No iPhone, com o teclado por cima, o toque na data ou no dia do calendário vira um dígito a mais no valor.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: conferir-teclado-fechado.yaml
+      - assertVisible: ${VALOR}
 - runFlow:
     when:
       true: ${DIAS != '0'}
@@ -18,6 +25,14 @@ name: "registrar um valor no objetivo aberto"
           file: objetivo-escolher-data.yaml
           env:
             DIAS: ${DIAS}
+      # A data escolhida entrou: a folha não mostra mais a de hoje.
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - extendedWaitUntil:
+                notVisible: "Hoje.·.*"
+                timeout: 5000
 - waitForAnimationToEnd
 - repeat:
     times: 2
