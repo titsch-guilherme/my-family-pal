@@ -100,6 +100,8 @@ public struct FamilyError: Error, Equatable, Sendable {
 
     public static let invalidName = FamilyError(.validation, "invalid-name")
     public static let reauthenticationRequired = "reauthentication-required"
+    /// The sign-in of "Excluir conta" was refused or of another account (RF-IDF-AUTH-010 C08); made by the app.
+    static let reauthenticationRefused = FamilyError(.unauthorized, "reauthentication-refused")
 }
 
 public let nameMaxLength = 60
