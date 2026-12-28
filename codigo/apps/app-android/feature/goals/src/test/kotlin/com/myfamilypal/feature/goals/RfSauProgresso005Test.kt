@@ -82,4 +82,24 @@ class RfSauProgresso005Test {
         assertEquals(77.4, GoalRules.progress(s.goal("g-weight")!!, s).current)
         assertEquals(77.4, GoalRules.progress(s.goal(second)!!, s).current)
     }
+
+    /**
+     * Another goal started at the latest weight (81,4), so its initial value counts only for it; corrected to 80 later, it
+     * stays out of the first goal, as the service decided when it was recorded (RN-SAU-PROGRESSO-008).
+     */
+    @Test
+    fun `DIV-2336 a partida de outro objetivo que nao conta para este nao muda o Atual dele`() = runTest(main.dispatcher) {
+        val s = World().snapshot()
+        val first = s.goal("g-weight")!!
+        val start = s.history(first).first().copy(id = "e-other", value = 80.0, createdAt = s.now, goalIds = setOf("g-other"))
+        val other = first.copy(id = "g-other", initialValue = 80.0, initialEntryId = start.id, target = 76.0)
+        val after = s.copy(goals = s.goals + other, entries = s.entries.map { it.copy(goalIds = setOf(first.id)) } + start)
+        assertEquals(listOf(81.4, 80.0), listOf(first, other).map { GoalRules.progress(it, after).current })
+        assertEquals(3.4, GoalRules.progress(first, after).remaining)
+        // It counts for both when the service says so, and a service that does not say keeps the newest of the measure.
+        listOf(setOf(first.id, other.id), null).forEach { ids ->
+            val counted = after.copy(entries = after.entries.map { if (it.id == start.id) it.copy(goalIds = ids) else it })
+            assertEquals(80.0, GoalRules.progress(first, counted).current)
+        }
+    }
 }
