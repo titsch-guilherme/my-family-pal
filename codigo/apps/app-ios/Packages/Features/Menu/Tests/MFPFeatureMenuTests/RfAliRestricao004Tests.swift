@@ -33,12 +33,98 @@ import Testing
         let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
         await m.choose("Frango ao curry com arroz")
         let c = try #require(m.confirm)
-        let texts = confirmTexts(c, try #require(m.content))
+        let texts = confirmTexts(c, m.mealSlot, try #require(m.content).context)
         #expect(texts.title == "Usar “Frango ao curry com arroz” no jantar?")
         #expect(texts.body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme"))
         #expect(texts.body.contains("Não combina com a dieta vegetariana de Marina"))
-        #expect(m.content?.shown.recipeName == "Omelete de legumes")
-        await m.confirmPick()
-        #expect(m.content?.shown.recipeName == "Frango ao curry com arroz")
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+        #expect(await !m.confirmPick())
+        #expect(m.content?.shown?.recipeName == "Frango ao curry com arroz")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - pergunta com o que a lista já sabe quando os detalhes do prato não carregam (DIV-2136)")
+    func rfAliRestricao004C04WithoutDetails() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failDetailsWith = MenuError(.network) }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let c = try #require(m.confirm)
+        let body = confirmTexts(c, m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains("Não combina com a dieta de Marina."))
+        #expect(body.contains("Contém leite: Guilherme."))
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+        #expect(await !m.confirmPick())
+        #expect(m.content?.shown?.recipeName == "Frango ao curry com arroz")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - a restrição mudou depois da lista, e os detalhes do prato ainda pedem confirmação")
+    func rfAliRestricao004C04StaleList() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.staleDishes = true }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let c = try #require(m.confirm)
+        #expect(confirmTexts(c, m.mealSlot, try #require(m.content).context).body.contains("Não combina com a dieta vegetariana de Marina"))
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - abrir a lista de novo traz as restrições de agora")
+    func rfAliRestricao004C04ReadsAgain() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.staleDishes = true }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        func warnings() -> [String]? { m.dishes.value?.first { $0.name == "Frango ao curry com arroz" }?.warnings }
+        await m.openSwap()
+        #expect(warnings() == [])
+        await w.edit { $0.staleDishes = false }
+        await m.openSwap()
+        #expect(warnings()?.isEmpty == false)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - as restrições de uma pessoa não carregam, e a pergunta ainda diz o que a lista avisa")
+    func rfAliRestricao004C04WithoutOneMember() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failRestrictionsOf = ["marina"] }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme"))
+        #expect(body.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))."))
+        #expect(!body.contains("Contém leite: Guilherme."))  // already said, with the ingredient
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - sem as restrições de ninguém, o aviso da lista ainda pede confirmação")
+    func rfAliRestricao004C04WithoutRestrictions() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failRestrictionsOf = Set(fakeMenuRestrictions.keys) }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let c = try #require(m.confirm)
+        #expect(c.conflicts.isEmpty)
+        #expect(c.notice?.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))") == true)
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - escolher com as restrições ainda carregando espera por elas e pergunta")
+    func rfAliRestricao004C04WhileLoading() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.staleDishes = true; $0.holdRestrictions = true }
+        let m = MenuMealModel(date: MenuDay(2026, 12, 16), meal: .dinner, useCases: w.useCases, changes: w.changes)
+        let loading = Task { await m.load() }
+        while m.content == nil { await Task.yield() }
+        let opening = Task { await m.openSwap() }
+        while m.dishes.value == nil { await Task.yield() }
+        let dish = try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })
+        let picking = Task { await m.pick(dish) }
+        while m.sheet != nil { await Task.yield() }
+        #expect(m.confirm == nil)
+        await w.edit { $0.holdRestrictions = false }
+        #expect(await !picking.value)
+        let c = try #require(m.confirm)
+        #expect(confirmTexts(c, m.mealSlot, try #require(m.content).context).body.contains("Não combina com a dieta vegetariana de Marina"))
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+        await loading.value
+        await opening.value
     }
 }
