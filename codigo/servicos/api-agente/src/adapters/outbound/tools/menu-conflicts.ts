@@ -2,7 +2,7 @@
 // assistant checks the same (RN-IA-LIMITES-003), with the same words.
 import type { ToolContext } from '../../../ports/tools.ts';
 import { FOOD_TRAITS, RESTRICTIONS, RESTRICTION_ALLERGENS } from './card-lines.generated.ts';
-import { mealLabel, textOf, type Meal } from './labels.ts';
+import { MAX_VALUE, fitted, mealLabel, textOf, type Meal } from './labels.ts';
 import type { Marked } from './portions.ts';
 import type { Member, Read } from './reads.ts';
 
@@ -20,6 +20,12 @@ interface Restrictions {
   readonly excludedAllergens: readonly string[];
 }
 
+export interface Conflict {
+  readonly text: string;
+  /** Without the ingredients it comes from: in a list, one line has the whole change. */
+  readonly short: string;
+}
+
 /** A snack also serves the late one (RN-ALI-CARDAPIO-006). */
 const serves = (meals: readonly Meal[], meal: Meal): boolean => meals.length === 0 || meals.includes(meal) || (meal === 'late_snack' && meals.includes('afternoon_snack'));
 
@@ -29,37 +35,42 @@ export const dishConflicts = async (
   { id, isFood }: { readonly id: string; readonly isFood: boolean },
   meal: Meal,
   { locale }: ToolContext,
-): Promise<{ readonly name: string; readonly conflicts: readonly string[] }> => {
+): Promise<{ readonly name: string; readonly conflicts: readonly Conflict[] }> => {
   const [dish, { items }] = await Promise.all([
     isFood ? read<Dish>('nutrition', 'GetFood', { foodId: id }) : read<Dish>('nutrition', 'GetRecipe', { recipeId: id }),
     read<{ items: readonly Member[] }>('family', 'ListFamilyMembers'),
   ]);
   const inText = (name: string): string => name.toLocaleLowerCase(locale);
   const mealText = (each: Meal): string => inText(mealLabel(each, locale));
-  const allergenText = (allergen: string): string => {
-    const name = inText(FOOD_TRAITS.allergens[allergen]?.[locale] ?? allergen);
-    const sources = (dish.ingredients ?? []).filter(({ allergens = [] }) => allergens.includes(allergen)).map((each) => each.name);
-    return sources.length ? `${name} (${sources.join(', ')})` : name;
-  };
   const restrictionText = (own: Restrictions, allergen: string): string => {
     const restriction = own.restrictions.find((each) => RESTRICTION_ALLERGENS[each]?.includes(allergen));
     return inText((restriction ? RESTRICTIONS[restriction] : FOOD_TRAITS.allergens[allergen])?.[locale] ?? allergen);
   };
+  const allergenConflict = (own: Restrictions, allergen: string, member: string): Conflict => {
+    const name = inText(FOOD_TRAITS.allergens[allergen]?.[locale] ?? allergen);
+    const textWith = (contained: string): string => textOf('nutrition.restrictionWarning', locale, { allergen: contained, restriction: restrictionText(own, allergen), member });
+    const short = textWith(name);
+    const sources = (dish.ingredients ?? []).filter(({ allergens = [] }) => allergens.includes(allergen)).map((each) => each.name);
+    // Long names of ingredients are cut here: at the end of the line is who cannot eat it.
+    return { text: sources.length ? textWith(`${name} (${fitted(sources.join(', '), MAX_VALUE - short.length - ' ()'.length)})`) : short, short };
+  };
+  const always = (text: string): Conflict => ({ text, short: text });
   const ofMembers = await Promise.all(
     items
-      .filter(({ status }) => status !== 'removed')
+      // Who was only invited eats nothing yet, and has no restrictions to read.
+      .filter(({ status }) => status === 'active')
       .map(async ({ memberId, displayName: member }) => {
         const own = await read<Restrictions>('nutrition', 'GetDietaryRestrictions', { memberId });
         const { diet } = own;
         return [
-          ...dish.allergens.filter((each) => own.excludedAllergens.includes(each)).map((each) => textOf('nutrition.restrictionWarning', locale, { allergen: allergenText(each), restriction: restrictionText(own, each), member })),
-          ...(diet && dish.notForDiets?.includes(diet) ? [textOf('diary.dietWarning', locale, { diet: inText(FOOD_TRAITS.diets[diet]?.[locale] ?? diet), member })] : []),
+          ...dish.allergens.filter((each) => own.excludedAllergens.includes(each)).map((each) => allergenConflict(own, each, member)),
+          ...(diet && dish.notForDiets?.includes(diet) ? [always(textOf('diary.dietWarning', locale, { diet: inText(FOOD_TRAITS.diets[diet]?.[locale] ?? diet), member }))] : []),
         ];
       }),
   );
   const meals = dish.meals ?? dish.menuMeals ?? [];
   return {
     name: dish.name,
-    conflicts: [...(serves(meals, meal) ? [] : [textOf('menu.incompatibleMeal', locale, { meals: meals.map(mealText).join(', '), meal: mealText(meal) })]), ...ofMembers.flat()],
+    conflicts: [...(serves(meals, meal) ? [] : [always(textOf('menu.incompatibleMeal', locale, { meals: meals.map(mealText).join(', '), meal: mealText(meal) }))]), ...ofMembers.flat()],
   };
 };

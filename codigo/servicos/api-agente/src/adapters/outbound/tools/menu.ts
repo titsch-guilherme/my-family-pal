@@ -1,7 +1,7 @@
 import type { ToolContext } from '../../../ports/tools.ts';
 import { TO_CONFIRM, card, type Args, type Card } from './confirmation-card.ts';
 import { dateLabel, dayLabel, foodAmountLabel, joined, mealLabel, portionLabel, textOf, type FoodBase, type Meal } from './labels.ts';
-import { dishConflicts } from './menu-conflicts.ts';
+import { dishConflicts, type Conflict } from './menu-conflicts.ts';
 import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import type { DescribeDirect, DirectCommand } from './results.ts';
 
@@ -48,7 +48,7 @@ interface Change {
   /** Monday of the menu it is in. */
   readonly weekStart: string;
   /** Why the dish may not suit who eats it: with any of them, it only changes after a touch, also in a draft. */
-  readonly conflicts?: readonly string[];
+  readonly conflicts?: readonly Conflict[];
 }
 
 export const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
@@ -155,8 +155,8 @@ const confirmed = (changeOf: ChangeOf) =>
     return {
       level: 'simple',
       title: change.title,
-      details: [['data', joined(textOf('menu.title', context.locale), status)], ...change.lines(dateLabel).map((line) => ['change', line] as const), ...conflicts.map((conflict) => ['effect', conflict] as const)],
-      note: [...change.lines(dateLabel), ...conflicts].join('; '),
+      details: [['data', joined(textOf('menu.title', context.locale), status)], ...change.lines(dateLabel).map((line) => ['change', line] as const), ...conflicts.map(({ text }) => ['effect', text] as const)],
+      note: [...change.lines(dateLabel), ...conflicts.map(({ short }) => short)].join('; '),
       recorded: { note: change.lines(dayLabel).join('; ') },
     };
   });

@@ -9,6 +9,7 @@ const TODAY = '2026-12-08';
 const WEEK = '2026-12-07';
 const NEXT_WEEK = '2026-12-14';
 
+type WithDetails = { readonly details: ReadonlyArray<{ readonly value: string }> };
 type World = Awaited<ReturnType<typeof makeWorld>>;
 interface Menu {
   readonly menuId: string;
@@ -91,6 +92,51 @@ describe('a meal of the menu, with the real services', () => {
     expect(await dishAt(world, TODAY, 'dinner')).toBe('Frango com amendoim');
     // The record of actions keeps no health data (RN-IA-LIMITES-015).
     expect(summariesOf(world)).toEqual(['Ajustar refeição: Jantar · 8 de dezembro: Peixe → Frango com amendoim']);
+  });
+
+  /** A dish with peanut, which Lia and Guilherme may not eat. */
+  const withPeanut = async (...foods: readonly string[]) => {
+    const { world, menuId } = await setup();
+    const ingredients = [];
+    for (const name of foods) {
+      const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name, state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 }, allergens: ['peanut'], notForDiets: [] });
+      ingredients.push({ foodId, measureId: 'gram', quantity: 200 });
+    }
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Frango com amendoim', servings: 1, meals: ['lunch', 'dinner'], ingredients });
+    for (const memberId of [world.family.liaId, world.family.guilhermeId]) await world.onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId, diet: null, restrictions: ['allergy-peanut'] });
+    return { world, where: { menuId, date: TODAY, meal: 'dinner' }, recipeId };
+  };
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: with long names of ingredients, and in a list of changes, it still says who', async () => {
+    const { world, where, recipeId } = await withPeanut('Peanut butter, smooth style, with salt, reduced fat', 'Peanuts, all types, dry-roasted, without salt added', 'Peanut flour, defatted, for baking and thickening');
+    const { details } = (await ask(world, 'update_menu_meal', { ...where, recipeId }, false)) as unknown as WithDetails;
+    expect(details.slice(2).map(({ value }) => value)).toEqual(['Guilherme Silva', 'Lia'].map((name) => expect.stringMatching(new RegExp(`^Contém amendoim \\(Peanut butter.*…\\): atenção à alergia a amendoim de ${name}$`))));
+    world.wait(1000);
+    world.model.add({ calls: [['update_menu_meal', { ...where, recipeId }], ['update_menu_meal', { ...where, meal: 'lunch', recipeId }]] });
+    const list = cardOf((await world.send('pedido', guilherme)).events) as unknown as WithDetails;
+    expect(list).toMatchObject({ titleKey: 'assistant.confirm.title.batch' });
+    for (const { value } of list.details) expect(value).toMatch(/de Guilherme Silva; .* de Lia$/);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: what cannot be read is not taken for no restriction, and nothing changes', async () => {
+    const { world, where, recipeId } = await withPeanut('Pasta de amendoim');
+    for (const query of ['GetDietaryRestrictions', 'GetRecipe', 'ListFamilyMembers']) {
+      world.down.add(query);
+      world.wait(1000);
+      world.model.add(call('update_menu_meal', { ...where, recipeId }), say('Não deu.'));
+      const { events } = await world.send('pedido', guilherme);
+      expect(events.some((event) => event.type === 'part.added'), query).toBe(false);
+      expect(await dishAt(world, TODAY, 'dinner'), query).toBe('Peixe');
+      world.down.delete(query);
+    }
+  });
+
+  it('someone who was only invited has no restrictions to read: the dish still changes', async () => {
+    const { world, menuId, soup } = await setup();
+    await world.identity.commands.ok(PEOPLE.guilherme, 'CreateInvite', { familyId: world.family.familyId, invitedName: 'Pedro' });
+    await world.identity.sync();
+    await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'dinner', recipeId: soup }, true);
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Sopa');
   });
 
   it('[RF-ALI-CARDAPIO-004] C03 Receita de categoria incompatível: a draft waits for the touch, and the card says for which meals the recipe is', async () => {
