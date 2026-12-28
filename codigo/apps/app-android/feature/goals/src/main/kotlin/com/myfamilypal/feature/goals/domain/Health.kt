@@ -98,6 +98,8 @@ data class ProgressEntry(
     val editedAt: Instant? = null,
     val assessmentId: String? = null,
     val source: EntrySource = EntrySource.Manual,
+    /** The service says a goal started from it, whichever goal: it can be corrected, never deleted. */
+    val startsGoal: Boolean = false,
 )
 
 /**

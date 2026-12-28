@@ -92,6 +92,9 @@ class SessionWorld(
     /** The open session after the change, as the device keeps it. */
     suspend fun reload(s: WorkoutSession) = drafts.byId(s.id)!!
 
+    /** Someone edits the workout now. */
+    fun editWorkout(id: String = PULL1) { store.workouts[id] = store.workouts.getValue(id).copy(updatedAt = clock.instant()) }
+
     /** Logs every pending set of the exercise with the values shown, skipping the rests. */
     suspend fun logAll(s0: WorkoutSession, exercise: Int): WorkoutSession {
         var s = sessions.goTo(s0, exercise)

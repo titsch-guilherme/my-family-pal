@@ -118,12 +118,12 @@ interface AccountReaction {
   readonly service: string;
 }
 
-/** An event of an account -> SQS (+ DLQ, 5 receives, 14 days) -> `fn`, so a failure is retried and never lost. */
-const accountReaction = (
+/** An event -> SQS (+ DLQ, 5 receives, 14 days) -> `fn`, so a failure is retried and never lost. */
+export const eventReaction = (
   scope: Stack,
   prefix: string,
   fn: lambda.Function,
-  { bus, alarms, service, id, name, rule, events: names }: AccountReaction & { readonly id: string; readonly name: string; readonly rule: string; /** Prefixes of the types of the events. */ readonly events: readonly string[] },
+  { bus, alarms, service, id, name, rule, events: names, source = eventSource(FAMILY_SERVICE) }: AccountReaction & { /** The family service, unless told. */ readonly source?: string; readonly id: string; readonly name: string; readonly rule: string; /** Prefixes of the types of the events. */ readonly events: readonly string[] },
 ): void => {
   const dlq = new sqs.Queue(scope, `${id}Dlq`, {
     queueName: `${prefix}-${name}-dlq`,
@@ -142,7 +142,7 @@ const accountReaction = (
   new events.Rule(scope, rule, {
     ruleName: `${prefix}-${name}`,
     eventBus: bus,
-    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: names.map((prefix) => ({ prefix })) as unknown as string[] },
+    eventPattern: { source: [source], detailType: names.map((prefix) => ({ prefix })) as unknown as string[] },
     targets: [new targets.SqsQueue(queue)],
   });
   dlqAlarm(scope, alarms, `${id}DlqAlarm`, dlq, `${service}-${name}`);
@@ -150,7 +150,7 @@ const accountReaction = (
 
 /** Reaction of a service to a deleted account (RN-IDF-AUTH-010). */
 export const accountErasure = (scope: Stack, prefix: string, erasure: lambda.Function, { alsoOf = [], ...props }: AccountReaction & { /** Prefixes of other events the function also takes. */ readonly alsoOf?: readonly string[] }): void =>
-  accountReaction(scope, prefix, erasure, { ...props, id: 'AccountErasure', name: 'account-erasure', rule: 'AccountDeleted', events: ['mfp.family.UserAccountDeleted.', ...alsoOf] });
+  eventReaction(scope, prefix, erasure, { ...props, id: 'AccountErasure', name: 'account-erasure', rule: 'AccountDeleted', events: ['mfp.family.UserAccountDeleted.', ...alsoOf] });
 
 /** `tables`: ARNs. Part of a service in the copy of the data a person asked for: reads what it keeps and writes it in the bucket of the exports (RF-BKO-ACAO-007). */
 export const dataExport = (
@@ -164,8 +164,15 @@ export const dataExport = (
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [...tables] }));
   key.grantEncryptDecrypt(fn);
   pseudonym.grantRead(fn);
-  accountReaction(scope, prefix, fn, { ...props, id: 'DataExport', name: 'data-export', rule: 'DataExportRequested', events: ['mfp.family.UserDataExportRequested.'] });
+  eventReaction(scope, prefix, fn, { ...props, id: 'DataExport', name: 'data-export', rule: 'DataExportRequested', events: ['mfp.family.UserDataExportRequested.'] });
 };
+
+/** Functions behind the routes of a service, for another API that serves the same routes. */
+export interface ServiceSides {
+  readonly slug: string;
+  readonly command: lambda.IFunction;
+  readonly query: lambda.IFunction;
+}
 
 /** Rule on the environment bus: events of `source` whose type starts with `mfp.<slug>.` go to the queue (ADR-0019). */
 export const subscribe = (

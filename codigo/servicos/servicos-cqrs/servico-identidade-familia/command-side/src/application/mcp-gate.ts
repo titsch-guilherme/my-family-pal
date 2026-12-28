@@ -1,7 +1,8 @@
-import { admitMcpSignIn, connectMcpClient, isMcpClientKnown, type McpAdmission, type McpSignIn } from '../domain/mcp-connections.ts';
+import { connectMcpClient, isMcpClientKnown, type McpAdmission } from '../domain/mcp-connections.ts';
 import type { Clock, IdGenerator, IdentityRepository } from '../ports/identity-repository.ts';
 import type { McpUses } from '../ports/mcp-uses.ts';
 import { run, type CommandEnvelope } from './commands.ts';
+import { admitMcpLogin, type McpLogin } from './mcp-admission.ts';
 
 export interface McpGateDeps {
   readonly repo: IdentityRepository;
@@ -19,10 +20,11 @@ export interface McpGateDeps {
  * taken away is worth on the next call. The first call of a login puts the client in the list of the person.
  */
 export const createMcpGate = ({ repo, clock, ids, uses, noticeVersion, envelope, onUseLost }: McpGateDeps) =>
-  async ({ userId, ...signIn }: McpSignIn & { readonly userId: string }): Promise<McpAdmission> => {
+  async (signIn: McpLogin): Promise<McpAdmission> => {
+    const { userId } = signIn;
     const user = await repo.getUser(userId);
     const family = user?.familyId ? await repo.getFamily(user.familyId) : undefined;
-    let admission = admitMcpSignIn(user, family, signIn, noticeVersion);
+    let admission = admitMcpLogin(user, family, signIn, noticeVersion);
     if (admission.state === 'granted' && !isMcpClientKnown(user, signIn.connectionId)) {
       await run(
         { repo, clock, ids },
@@ -32,7 +34,7 @@ export const createMcpGate = ({ repo, clock, ids, uses, noticeVersion, envelope,
           allowSystem: true,
           // Asked again on the state that is written: the access may have ended, or another call connected the same login.
           apply: (draft) => {
-            admission = admitMcpSignIn(draft.user(userId), draft.family, signIn, noticeVersion);
+            admission = admitMcpLogin(draft.user(userId), draft.family, signIn, noticeVersion);
             if (admission.state === 'granted' && !isMcpClientKnown(draft.user(userId), signIn.connectionId)) connectMcpClient(draft, userId, signIn);
           },
           output: () => ({ aggregateId: userId, result: {} }),
