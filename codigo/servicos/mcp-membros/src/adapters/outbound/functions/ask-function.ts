@@ -1,9 +1,11 @@
-import { InvokeCommand } from '@aws-sdk/client-lambda';
+import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda';
 
 /** What the adapters need from `LambdaClient`. */
 export interface LambdaClientLike {
   send(command: InvokeCommand): Promise<{ readonly FunctionError?: string | undefined; readonly Payload?: Uint8Array | undefined }>;
 }
+
+export const createLambdaClient = (): LambdaClientLike => new LambdaClient({});
 
 /**
  * Asks a function of another service that has no route: only this server may invoke it. What came with a failure may name

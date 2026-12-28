@@ -13,14 +13,16 @@ import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as s3 from 'aws-cdk-lib/aws-s3';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
-import type * as kms from 'aws-cdk-lib/aws-kms';
+import * as kms from 'aws-cdk-lib/aws-kms';
+import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { accountErasure, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { accountErasure, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, type ServiceSides } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
+import { memberMcpUrl } from '../member-mcp-login.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
 import { grantManagement, grantTrailAbout, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 
@@ -58,7 +60,21 @@ const SOURCE = eventSource(SERVICE);
 /** Services whose events the timeline shows, with the slug of their event types. */
 const TIMELINE_SOURCES = { [SERVICE]: SLUG, alimentacao: 'nutrition', saude: 'health' };
 
+/** What this service answers to the MCP server of the members, each in a function with no route (ADR-0084 §3 and §5). */
+export interface MemberMcpFunctions {
+  /** Whether a login of an AI client still comes in. */
+  readonly gate: lambda.IFunction;
+  /** Issuer of the token for the services. */
+  readonly token: lambda.IFunction;
+  /** Who checks that token, in front of the API that takes it. */
+  readonly authorizer: lambda.IFunction;
+}
+
 export class IdentidadeFamiliaStack extends Stack {
+  readonly sides: ServiceSides;
+  /** Only where the MCP server of the members is published. */
+  readonly memberMcp: MemberMcpFunctions | undefined;
+
   constructor(scope: Construct, id: string, config: EnvConfig, props: IdentidadeFamiliaStackProps) {
     super(scope, id, props);
     const prefix = `mfp-${config.name}-${SERVICE}`;
@@ -148,6 +164,7 @@ export class IdentidadeFamiliaStack extends Stack {
       WRITE_TABLE_NAME: props.writeTable.tableName,
       ...pseudonym.variables,
       ...props.flags.variables,
+      ...(config.auth.memberMcp ? { MCP_SERVER_URL: memberMcpUrl(config) } : {}),
     });
     // QRY-GetFeatureFlags evaluates the client flags of the catalog on the server (ADR-0013).
     props.flags.grantRead(query);
@@ -209,10 +226,33 @@ export class IdentidadeFamiliaStack extends Stack {
     serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
     // Routes (ADR-0018 paths). GetInvitePreview is the only query without login (RN-IDF-CONVITE-015).
+    this.sides = { slug: SLUG, command, query };
     const { commands, queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetInvitePreview`, methods: [apigw.HttpMethod.GET], integration: queries });
     // Public as well: the flags marked for clients carry no personal data (ADR-0013, ADR-0066).
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetFeatureFlags`, methods: [apigw.HttpMethod.GET], integration: queries });
+
+    if (config.auth.memberMcp) {
+      const gate = fn('McpGate', serviceDist(SERVICE, 'command-side', 'mcp-gate'), 'index.handler', { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName });
+      // Puts the client in the list of the person, or ends an access that is over, with its event in the same transaction.
+      props.writeTable.grantReadWriteData(gate);
+      gate.addToRolePolicy(
+        new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [props.readTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*'] } } }),
+      );
+      // Private key that never leaves KMS. Its tokens last two minutes, so losing it costs nothing.
+      const tokenKey = new kms.Key(this, 'McpTokenKey', {
+        description: `My Family Pal ${config.name}: signs the tokens of the MCP server of the members for the services`,
+        keySpec: kms.KeySpec.RSA_2048,
+        keyUsage: kms.KeyUsage.SIGN_VERIFY,
+        removalPolicy: RemovalPolicy.DESTROY,
+      });
+      const token = fn('McpToken', serviceDist(SERVICE, 'command-side', 'mcp-token'), 'index.handler', { TABLE_NAME: props.writeTable.tableName, MCP_TOKEN_KEY_ID: tokenKey.keyArn });
+      props.writeTable.grantReadData(token);
+      token.addToRolePolicy(new iam.PolicyStatement({ actions: ['kms:Sign'], resources: [tokenKey.keyArn] }));
+      const authorizer = fn('McpAuthorizer', serviceDist(SERVICE, 'command-side', 'mcp-authorizer'), 'index.handler', { MCP_TOKEN_KEY_ID: tokenKey.keyArn });
+      authorizer.addToRolePolicy(new iam.PolicyStatement({ actions: ['kms:GetPublicKey'], resources: [tokenKey.keyArn] }));
+      this.memberMcp = { gate, token, authorizer };
+    }
 
     if (props.management && props.timelineTable) {
       const { exports } = props.management;

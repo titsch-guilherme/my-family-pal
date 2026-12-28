@@ -1,4 +1,4 @@
-import { PutEventsCommand } from '@aws-sdk/client-eventbridge';
+import { EventBridgeClient, PutEventsCommand } from '@aws-sdk/client-eventbridge';
 import type { CloudEvent } from '@mfp/contracts';
 import type { ActionRecord, ActionRecords } from '../../../ports/action-records.ts';
 
@@ -6,6 +6,8 @@ import type { ActionRecord, ActionRecords } from '../../../ports/action-records.
 export interface EventBridgeClientLike {
   send(command: PutEventsCommand): Promise<{ readonly FailedEntryCount?: number | undefined }>;
 }
+
+export const createEventBridgeClient = (): EventBridgeClientLike => new EventBridgeClient({});
 
 const SOURCE = 'mfp/mcp-membros';
 const TYPE = 'mfp.mcp.MemberActionRecorded.v1';

@@ -41,8 +41,8 @@ export interface EnvConfig {
     readonly loginPages: 'classic' | 'managed';
     /** Login of the member MCP server (ADR-0084). Absent = the environment has no client of it. Needs the `managed` pages. */
     readonly memberMcp?: {
-      /** Metadata documents of the AI clients that may authorize (RN-IA-MCP-003): exact addresses, up to five. */
-      readonly clientDocuments: readonly string[];
+      /** AI clients that may authorize (RN-IA-MCP-003): exact address of the metadata document of each one, up to five, and the name the person reads. */
+      readonly clients: Readonly<Record<string, string>>;
     };
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
@@ -175,9 +175,10 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
   const { memberMcp } = config.auth;
   if (memberMcp && config.auth.loginPages !== 'managed') throw new Error('The member MCP needs the managed login pages (DEC-947).');
-  if (memberMcp && !memberMcp.clientDocuments.every((url) => /^https:\/\/[^*]+$/.test(url))) {
+  if (memberMcp && !Object.keys(memberMcp.clients).every((url) => /^https:\/\/[^*]+$/.test(url))) {
     throw new Error('The member MCP accepts exact https addresses of metadata documents, with no wildcard (RN-IA-MCP-003).');
   }
+  if (memberMcp && !config.assistant) throw new Error('The member MCP needs the assistant: its record and its pause are there (ADR-0084).');
   if (config.name === 'prod' && config.ciRunners) throw new Error('CI runners stay out of prod (DEC-1652).');
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);

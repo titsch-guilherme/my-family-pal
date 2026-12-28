@@ -10,6 +10,8 @@ const SCOPE_NAME = 'use';
 
 /** Address of the server, which is also its identifier in the pool and the audience of its tokens. */
 export const memberMcpUrl = (config: EnvConfig): string => `${config.domain.origin}/mcp`;
+/** Public routes of the server: the origin of the environment sends both to the API. */
+export const MEMBER_MCP_PATHS = ['/mcp', '/.well-known/oauth-protected-resource/mcp'] as const;
 export const memberMcpScope = (config: EnvConfig): string => `${memberMcpUrl(config)}/${SCOPE_NAME}`;
 
 export interface MemberMcpLoginProps {
@@ -52,7 +54,7 @@ export class MemberMcpLogin extends Construct {
     // No L1 construct in this version of the CDK.
     new CfnResource(this, 'AcceptedClients', {
       type: 'AWS::Cognito::CIMDPolicy',
-      properties: { UserPoolId: userPool.userPoolId, ClientId: members.userPoolClientId, PolicyName: 'mcp-members', URLPatterns: [...memberMcp.clientDocuments] },
+      properties: { UserPoolId: userPool.userPoolId, ClientId: members.userPoolClientId, PolicyName: 'mcp-members', URLPatterns: Object.keys(memberMcp.clients) },
     });
   }
 }

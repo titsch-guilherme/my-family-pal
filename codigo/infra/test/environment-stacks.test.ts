@@ -83,8 +83,10 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
-    // The MCP server checks the token itself: its 401 says where to sign in (ADR-0062).
+    // The two MCP servers check the token themselves: their 401 says where to sign in (ADR-0062, ADR-0084).
     'ANY /mcp',
+    'ANY /mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
     'GET /.well-known/oauth-protected-resource/mcp',
     'POST /api/auth/v1/session',
     'POST /api/backoffice/v1/commands/CreateTestOperator',
@@ -100,8 +102,9 @@ const PUBLIC_ROUTES = {
 // BaseFoodRecipes: the families' recipes that use a corrected item (RN-BKO-CATBASE-004).
 // ManagementCommand and CatalogBatch: the operators' commands on the base catalog and their batches, with no access to a family's partition (ADR-0061).
 // BrandedCatalogLoad: the branded products, on their own table (RF-ALI-ALIMENTO-020).
+// McpGate: puts an AI client in the list of the person, or ends an access that is over (ADR-0084 §3).
 // AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions'];
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions', 'McpGate'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -134,16 +137,17 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(wildcard.filter((line) => !WILDCARD_RESOURCE_ACTIONS.includes(line.split(' ')[2] ?? ''))).toEqual([]);
   });
 
-  it('exposes exactly the public routes; every other route uses the JWT authorizer', () => {
+  it('exposes exactly the public routes; every other route has an authorizer, of the user pools but in the API of the MCP server', () => {
     const routes = stacks.flatMap((stack) =>
       ofType(stack, 'AWS::ApiGatewayV2::Route').map(([, r]) => ({
+        stack: stack.name,
         key: r.Properties?.['RouteKey'] as string,
         auth: (r.Properties?.['AuthorizationType'] as string | undefined) ?? 'NONE',
       })),
     );
     const expected = env === 'dev' ? [...PUBLIC_ROUTES.prod, ...PUBLIC_ROUTES.dev] : PUBLIC_ROUTES.prod;
     expect(routes.filter((r) => r.auth === 'NONE').map((r) => r.key).sort()).toEqual([...expected].sort());
-    expect(new Set(routes.filter((r) => r.auth !== 'NONE').map((r) => r.auth))).toEqual(new Set(['JWT']));
+    expect(new Set(routes.filter((r) => r.auth !== 'NONE' && r.stack !== `mfp-${env}-mcp-membros`).map((r) => r.auth))).toEqual(new Set(['JWT']));
     // Not vacuous: the services' command and query routes are there.
     expect(routes.filter((r) => r.auth === 'JWT').length).toBeGreaterThan(5);
   });
@@ -287,7 +291,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
 
   it.runIf(env === 'dev')('svc-agente: a deleted account or family, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
-    const rules = ofType(stack, 'AWS::Events::Rule').filter(([id]) => !id.startsWith('DataExport'));
+    const rules = ofType(stack, 'AWS::Events::Rule').filter(([id]) => !/^(DataExport|McpActionRecorded)/.test(id));
     expect(rules.map(([, rule]) => rule.Properties?.['EventPattern'])).toEqual([{ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] }]);
   });
 
@@ -325,6 +329,67 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(writers.map(({ id }) => id)).toEqual([expect.stringMatching(/^AdminCommand/)]);
     const denied = onTable.filter((s) => s.Effect === 'Deny');
     expect(denied.map((s) => [s.id.startsWith('Chat'), keys(s)])).toEqual([[true, '{"ForAnyValue:StringLike":{"dynamodb:LeadingKeys":["SETTINGS*"]}}']]);
+  });
+
+  it('mcp-membros: only where the login of the AI clients is', () => {
+    expect(stacks.some((s) => s.name === `mfp-${env}-mcp-membros`)).toBe(env === 'dev');
+    expect(JSON.stringify(stacks)).toMatch(env === 'dev' ? /MCP_SERVER_URL/ : /^(?!.*(MCP_SERVER_URL|McpGate|McpToken|McpActions|McpControls))/s);
+  });
+
+  it.runIf(env === 'dev')('[RF-IA-MCP-002] C03 O token do cliente não abre o resto: the services take the token of the server on an API apart', () => {
+    const stack = stacks.find((s) => s.name === 'mfp-dev-mcp-membros')!;
+    const [[authorizerId, authorizer], ...others] = ofType(stack, 'AWS::ApiGatewayV2::Authorizer') as [[string, Resource]];
+    expect(others).toEqual([]);
+    // Kept, the answer about one operation would be given to the others of the same route.
+    expect(authorizer.Properties).toMatchObject({ AuthorizerType: 'REQUEST', AuthorizerResultTtlInSeconds: 0, EnableSimpleResponses: true, IdentitySource: ['$request.header.Authorization'] });
+    expect(JSON.stringify(authorizer.Properties?.['AuthorizerUri'])).toContain('McpAuthorizer');
+    const routes = ofType(stack, 'AWS::ApiGatewayV2::Route').map(([, { Properties: p }]) => ({ key: p?.['RouteKey'], own: JSON.stringify(p?.['ApiId']).includes('ServicesApi'), by: (p?.['AuthorizerId'] as { Ref: string } | undefined)?.Ref }));
+    const services = ['family', 'nutrition', 'health'].flatMap((slug) => [`GET /api/${slug}/v1/queries/{name}`, `POST /api/${slug}/v1/commands/{name}`]);
+    expect(routes.filter(({ own }) => own).sort((a, b) => String(a.key).localeCompare(String(b.key)))).toEqual(services.sort((a, b) => a.localeCompare(b)).map((key) => ({ key, own: true, by: authorizerId })));
+    expect(routes.filter(({ own }) => !own).map(({ key }) => key).sort()).toEqual(['ANY /mcp', 'GET /.well-known/oauth-protected-resource/mcp']);
+  });
+
+  it.runIf(env === 'dev')('mcp-membros: reaches its own table, three functions and the bus, and cannot sign', () => {
+    const stack = stacks.find((s) => s.name === 'mfp-dev-mcp-membros')!;
+    const reach = statements(stack).map((s) => [actions(s), JSON.stringify(s.Resource)] as const);
+    const of = (prefix: string) => reach.filter(([names]) => names.some((name) => name.startsWith(prefix)));
+    expect(of('dynamodb:')).toEqual([[['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem'], expect.stringMatching(/^{"Fn::GetAtt":\["Table/)]]);
+    const [[invoke, functions], ...more] = of('lambda:') as [readonly [string[], string]];
+    expect([invoke, more]).toEqual([['lambda:InvokeFunction'], []]);
+    expect([...functions.matchAll(/FnGetAtt(Mcp[A-Z][a-z]+)/g)].map(([, name]) => name).sort()).toEqual(['McpControls', 'McpGate', 'McpToken']);
+    expect(functions).not.toContain('*');
+    expect(statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map((s) => s.Condition)).toEqual([{ StringEquals: { 'events:source': 'mfp/mcp-membros' } }]);
+    expect(of('kms:').flatMap(([names]) => names)).not.toContain('kms:Sign');
+    expect([...of('cognito-idp:'), ...of('bedrock:'), ...of('s3:')]).toEqual([]);
+  });
+
+  it.runIf(env === 'dev')('DEC-2453: one function signs the token for the services, and another only reads the public key', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-identidade-familia')!;
+    const [[keyId, key], ...others] = ofType(stack, 'AWS::KMS::Key') as [[string, Resource]];
+    expect(others).toEqual([]);
+    expect(key.Properties).toMatchObject({ KeySpec: 'RSA_2048', KeyUsage: 'SIGN_VERIFY' });
+    const uses = statements(stack).filter((s) => JSON.stringify(s.Resource).includes(keyId)).map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s)]);
+    expect(uses.sort()).toEqual([['McpAuthorizer', ['kms:GetPublicKey']], ['McpToken', ['kms:Sign']]]);
+    // Of what this service has, the gate only adds the last use of a client to the read table.
+    const gate = statements(stack).filter((s) => s.id.startsWith('McpGate') && JSON.stringify(s.Resource).includes('ReadTable'));
+    expect(gate.map((s) => [actions(s), s.Condition])).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*'] } }]]);
+  });
+
+  it.runIf(env === 'dev')('[RF-IA-MCP-006] C01 Ação com o nome do cliente: the record comes by a queue, from this server only, to the log of the actions', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const rules = ofType(stack, 'AWS::Events::Rule').filter(([id]) => id.startsWith('McpActionRecorded'));
+    expect(rules.map(([, r]) => r.Properties?.['EventPattern'])).toEqual([{ source: ['mfp/mcp-membros'], 'detail-type': [{ prefix: 'mfp.mcp.MemberActionRecorded.' }] }]);
+    const queue = ofType(stack, 'AWS::SQS::Queue').find(([id]) => id.startsWith('McpActionsQueue'))!;
+    expect(queue[1].Properties).toHaveProperty('RedrivePolicy');
+    const partitions = (id: string) => statements(stack).filter((s) => s.id.startsWith(id) && actions(s).some((a) => a.startsWith('dynamodb:'))).map((s) => [actions(s), s.Condition]);
+    expect(partitions('McpActionsServiceRole')).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*#ACTIONS', 'FAMILY#*#ACTIONS'] } }]]);
+    expect(partitions('McpControlsServiceRole')).toEqual([[['dynamodb:GetItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['SETTINGS*'] } }]]);
+  });
+
+  it('the web origin sends the MCP server and its metadata to the API before any page', () => {
+    const [[, amplify]] = ofType(stacks.find((s) => s.name === `mfp-${env}-preview`)!, 'AWS::Amplify::App') as [[string, Resource]];
+    const sources = (amplify.Properties?.['CustomRules'] as Array<{ Source: string; Status: string }>).map(({ Source, Status }) => `${Source} ${Status}`);
+    expect(sources.slice(0, env === 'dev' ? 4 : 2)).toEqual(['/api/<*> 200', ...(env === 'dev' ? ['/mcp 200', '/.well-known/oauth-protected-resource/mcp 200'] : []), '/invite/<*> 200']);
   });
 
   it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {

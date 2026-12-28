@@ -47,9 +47,9 @@ describe('login of the member MCP server', () => {
       ClientId: { Ref: clientId(identity, 'mcp-members') },
       URLPatterns: ['https://claude.ai/oauth/mcp-oauth-client-metadata', 'https://claude.ai/oauth/claude-code-client-metadata'],
     });
-    const accepting = (clientDocuments: string[]) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clientDocuments } } });
-    expect(accepting(['https://claude.ai/oauth/*'])).toThrow(/no wildcard/);
-    expect(accepting(['http://claude.ai/oauth/x'])).toThrow(/https/);
+    const accepting = (url: string) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clients: { [url]: 'Claude' } } } });
+    expect(accepting('https://claude.ai/oauth/*')).toThrow(/no wildcard/);
+    expect(accepting('http://claude.ai/oauth/x')).toThrow(/https/);
   });
 
   it('[RF-IA-MCP-002] Conta de e-mail e senha: members sign in with Google only, and the token only opens this server', () => {
