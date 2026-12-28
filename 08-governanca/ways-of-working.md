@@ -1,9 +1,9 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696, DEC-2020, DEC-2021, DEC-2250, DEC-2251, DEC-2252, DEC-2380, DEC-2381, DEC-2382, DEC-2384]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696, DEC-2020, DEC-2021, DEC-2250, DEC-2251, DEC-2252, DEC-2380, DEC-2381, DEC-2382, DEC-2384, DEC-2541]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
 ---
 
@@ -73,7 +73,7 @@ Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-
    Isto vale para as jornadas que o PR deve, e quem diz quais são é o `jornadas_do_pr.py` (`DEC-2020`). Subflow ou script mudado pede uma jornada que passe por ele, e não todas: as outras só são conferidas no PR que as dever ou na rodada completa.
 
    Anote no PR o SHA da rodada e o head. O portão precisa achar o SHA da rodada no git (`git fetch origin <branch>`); sem ele, a jornada conta como vencida.
-7. **Rodada por lote (`DEC-2382`).** Até quatro PRs aprovados da mesma área que estejam na fila ao mesmo tempo podem dividir uma rodada; ninguém espera para encher o lote. O coordenador escolhe os PRs, e uma thread do Mac monta a branch só de teste, que nunca vira PR:
+7. **Rodada por lote (`DEC-2382`).** Até quatro PRs aprovados da mesma área que estejam na fila ao mesmo tempo podem dividir uma rodada; ninguém espera para encher o lote. O coordenador escolhe os PRs, e uma thread do Mac monta a branch só de teste, que nunca vira PR. Publicá-la não pede ok, em nenhuma área (`DEC-2541`):
    ```sh
    git checkout -b lote/<area>-<data> origin/main
    git merge --no-ff -m "Lote de jornadas: PR <N>" origin/<branch-do-PR>   # um por PR
