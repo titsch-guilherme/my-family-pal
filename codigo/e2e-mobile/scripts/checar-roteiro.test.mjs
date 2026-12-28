@@ -1,7 +1,10 @@
 // node --test scripts/checar-roteiro.test.mjs
 import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { allJourneys, checkJourneys, commandsOf, labelsOf, warningsOf } from './checar-roteiro.mjs';
+import { allJourneys, checkJourneys, commandsOf, labelsOf, tapsUnderKeyboard, warningsOf } from './checar-roteiro.mjs';
 
 const flow = (body) => `appId: x\n---\n${body}\n`;
 const lines = (text, platform, labels) => warningsOf(flow(text), platform, labels).map((w) => w.line);
@@ -31,6 +34,23 @@ test('a tab of the bar needs something besides its text', () => {
 test('nested commands carry the platform around them, and the next command does not', () => {
   const commands = commandsOf(flow('- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - tapOn: a\n- tapOn: b'));
   assert.deepEqual(commands.map((c) => [c.name, c.value, c.platform]), [['runFlow', '', 'ios'], ['tapOn', 'a', 'ios'], ['tapOn', 'b', undefined]]);
+});
+
+test('on the iPhone, a tap after typing needs a look at the keyboard first, also through the called files', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'roteiro-'));
+  const taps = (body) => {
+    writeFileSync(join(dir, 'a.yaml'), flow(body));
+    return tapsUnderKeyboard(join(dir, 'a.yaml')).map((w) => [w.line, /rola a tela/.test(w.rule)]);
+  };
+  writeFileSync(join(dir, 'digita.yaml'), flow('- inputText: x'));
+  assert.deepEqual(taps('- inputText: x\n- tapOn: b\n- tapOn: c'), [[3, false]]);
+  assert.deepEqual(taps('- inputText: x\n- swipe:\n    start: "50%,46%"\n    end: "50%,30%"\n- tapOn: b'), [[3, true]]);
+  assert.equal(taps('- runFlow: digita.yaml\n- tapOn: b').length, 1);
+  assert.deepEqual(taps('- inputText: x\n- pressKey: Enter\n- tapOn: b'), []);
+  assert.deepEqual(taps('- inputText: x\n- extendedWaitUntil:\n    notVisible: "space|espaço"\n- tapOn: b'), []);
+  // The tap only brings the keyboard back, and the next step sees it.
+  assert.deepEqual(taps('- inputText: x\n- tapOn: campo\n- extendedWaitUntil:\n    visible: "space"\n- tapOn: b'), []);
+  assert.deepEqual(taps('- inputText: x\n- runFlow:\n    when:\n      platform: Android\n    commands:\n      - tapOn: b'), []);
 });
 
 test('reads every journey of the repository', () => {
