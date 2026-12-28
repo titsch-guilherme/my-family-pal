@@ -37,7 +37,7 @@ export const prod: EnvConfig = {
       ios: ['com.myfamilypal.app:/signout'],
     },
   },
-  api: { corsOrigins: [origin] },
+  api: { corsOrigins: [origin], throttle: { rate: 20, burst: 50 } },
   mail: { domain: 'my-family-pal.com', from: 'My Family Pal <no-reply@my-family-pal.com>' },
   // Landing and web-app (my-family-pal.com/app), on the apex, from Amplify while CloudFront is blocked; deployed by
   // deploy-prod with the owner's approval (landing approved 2026-12-13, web-app DEC-166). Any Google account can sign in.
