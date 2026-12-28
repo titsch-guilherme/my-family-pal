@@ -122,6 +122,8 @@ describe('content and size of the answers', () => {
     for (let index = 0; index < 60; index += 1) expect((await call(index % 2 ? phone : laptop, 'get_family')).isError).toBe(false);
     const read = world.services.received.length;
     expect(await call(phone, 'get_family')).toMatchObject({ code: 'rate_limited', nextStep: 'wait', retryAfterSeconds: 60 });
+    // Listing reads the services too, so it counts and is refused as a tool is.
+    await expect(laptop.listTools()).rejects.toThrow();
     expect(world.services.received).toHaveLength(read);
     expect((await call(await connect(world, 'marina'), 'get_family')).isError).toBe(false);
     world.clock.now = new Date(world.clock.now.getTime() + 60_000);

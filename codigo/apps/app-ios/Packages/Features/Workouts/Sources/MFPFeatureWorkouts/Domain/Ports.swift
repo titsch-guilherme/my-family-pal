@@ -109,8 +109,10 @@ public protocol WorkoutsGateway: Sendable {
 public struct SessionFinish: Sendable, Equatable {
     public let nextWorkoutId: String?
     public let createdWorkoutId: String?
-    public init(nextWorkoutId: String? = nil, createdWorkoutId: String? = nil) {
-        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId
+    /// Whether the workout took what was asked with the session; nil when the service did not say.
+    public let workoutUpdated: Bool?
+    public init(nextWorkoutId: String? = nil, createdWorkoutId: String? = nil, workoutUpdated: Bool? = nil) {
+        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId; self.workoutUpdated = workoutUpdated
     }
 }
 
@@ -125,6 +127,11 @@ public protocol SessionStore: Sendable {
     func pendingUploads() async -> [WorkoutSession]
     func enqueueUpload(_ s: WorkoutSession) async
     func removeUpload(id: String) async
+    /// The workout of a session saved without network kept its own version: the person is told in the next visit to Treinos,
+    /// also with the app closed in between (RF-SAU-EXECUCAO-008 C07). One notice per account.
+    func leaveNotUpdatedNotice(user: String?) async
+    /// Whether there was a notice for the account; it is given once.
+    func takeNotUpdatedNotice(user: String?) async -> Bool
 }
 
 /// Avisos fora do app (ADR-0039): Live Activity (iOS) e aviso local do fim do descanso; som dos últimos 3 s.

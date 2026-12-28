@@ -1,0 +1,105 @@
+---
+id: VAL-RF-ALI-CARDAPIO-017
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario]
+afeta: []
+rf: RF-ALI-CARDAPIO-017
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
+---
+
+# Validação — RF-ALI-CARDAPIO-017 Mudar os ingredientes flexíveis no lugar da porção
+
+Requisito: [RF-ALI-CARDAPIO-017](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md#rf-ali-cardapio-017--mudar-os-ingredientes-flexíveis-no-lugar-da-porção) · capacidade `cardapio-semanal` · matriz: [RF-ALI-CARDAPIO-017](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-CARDAPIO-017` | `752c5f8927fa95c4` | E1 |
+| Cenário | `Receita com flexível fica em 1 porção` | `5e57a80a52bf3506` | E1 |
+| Cenário | `Receita sem flexível continua mudando a porção` | `e249d1ec380a3c9b` | E1 |
+| Cenário | `Quando os flexíveis não bastam` | `e638310df419afc1` | E1 |
+| Cenário | `Trocar por uma receita com flexível` | `604ab761282ea0d2` | E1 |
+| Cenário | `Porção mudada à mão` | `87e988addb716d76` | E1 |
+| Cenário | `Cardápio de antes da mudança` | `fb7021df568b00a0` | E1 |
+| RN | `RN-ALI-CARDAPIO-019` | `d9b8a7c5598ff909` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E1 |
+| Tela | `alimentacao/Cardapio` | `ba6f6f1012a76ffd` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-CARDAPIO-017` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Receita com flexível fica em 1 porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Receita sem flexível continua mudando a porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Quando os flexíveis não bastam | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Trocar por uma receita com flexível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Porção mudada à mão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Cardápio de antes da mudança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

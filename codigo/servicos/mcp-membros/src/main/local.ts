@@ -21,12 +21,21 @@ const localFetch: NonNullable<AppParts['fetcher']> = (url, init) => {
   return fetch(url, { ...init, headers });
 };
 
+/** Everyone has the access, in the family they are in. */
+const localAccess = (apiBaseUrl: string): AppParts['access'] => ({
+  check: async ({ personId }) => {
+    const response = await localFetch(`${apiBaseUrl}/api/family/v1/queries/GetMyContext`, { headers: { authorization: `Bearer ${personId}` } });
+    const { family } = (await response.json()) as { readonly family?: { readonly familyId: string } | null };
+    return family ? { state: 'granted', familyId: family.familyId } : { state: 'not_granted' };
+  },
+});
+
 /** Local composition (ADR-0067): `server.ts` and the tests. Everyone has the access, and nothing is paused. */
 export const createLocalParts = (config: Config): AppParts => {
   assertLocalEnv(config.env);
   return {
     authenticator: localAuthenticator(Object.values(config.clients)[0] as string),
-    access: { check: () => Promise.resolve({ state: 'granted', familyId: 'local' }) },
+    access: localAccess(config.apiBaseUrl),
     controls: { read: () => Promise.resolve({ paused: false, levels: {} }) },
     tokens: { issue: ({ personId }) => Promise.resolve(personId) },
     store: new MemoryMemberStore(),

@@ -16,6 +16,8 @@ export interface Request {
 
 /** What is let in, before anything of the family is read. */
 export interface Admitted {
+  /** The family the access was given in. */
+  readonly familyId: string;
   readonly controls: AssistantControls;
   readonly timeZone: string;
 }
@@ -40,7 +42,7 @@ export const createAdmission = ({ access, controls, appOrigin }: AdmissionDeps) 
     if (found.state !== 'granted') throw accessNotGranted();
     const set = await controls.read({ familyId: found.familyId, personId: connection.personId });
     if (set.paused) throw assistantPaused();
-    return { controls: set, timeZone: found.timeZone ?? DEFAULT_TIME_ZONE };
+    return { familyId: found.familyId, controls: set, timeZone: found.timeZone ?? DEFAULT_TIME_ZONE };
   };
 
 export interface OnBehalf {
@@ -50,7 +52,7 @@ export interface OnBehalf {
 
 /** The person for the services, with a token of this call alone. */
 export const createOnBehalf = ({ tokens, toolbox }: AdmissionDeps) =>
-  async ({ connection, correlationId, traceparent }: Request, timeZone: string, writes?: string): Promise<OnBehalf> => {
+  async ({ connection, correlationId, traceparent }: Request, { familyId, timeZone }: Admitted, writes?: string): Promise<OnBehalf> => {
     const token = await tokens.issue(connection, writes ? { writes } : {});
     const caller: Caller = { userId: connection.personId, downstreamToken: () => token, timeZone, platform: 'web', correlationId, traceparent };
     const member = await toolbox.memberOf(caller).catch((error: unknown) => {
@@ -58,7 +60,7 @@ export const createOnBehalf = ({ tokens, toolbox }: AdmissionDeps) =>
       if (error instanceof UnauthorizedError) throw new Error('A service refused the derived token.', { cause: error });
       throw error;
     });
-    // Out of the family, or not an adult anymore: the access ends with it (RN-IA-MCP-002).
-    if (!member || member.role === 'dependent') throw accessNotGranted();
+    // Out of the family, or not an adult anymore: the access ends with it, and does not go to another family (RN-IA-MCP-002).
+    if (!member || member.role === 'dependent' || member.familyId !== familyId) throw accessNotGranted();
     return { caller, member };
   };

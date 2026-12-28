@@ -26,7 +26,7 @@ import {
 import { authorOf } from '../domain/team.ts';
 import { defaultMeasureOf, nameIn, scale, type FamilyFoodView, type FoodValues, type Locale } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
-import { dishKind, eatenOf, mondayOf, type MenuRecord } from './menu-queries.ts';
+import { dishKind, eatenOf, mondayOf, plannedIngredients, type MenuRecord } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
 
 export interface MemberQuery {
@@ -132,9 +132,9 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       const withLateSnack = menu?.includeLateSnack ?? false;
       const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => {
         const serving = m.servings.find((s) => s.memberId === target.memberId) ?? { servings: 1 };
-        return { m, portion: serving.servings, values: eatenOf(m.recipe, serving) };
+        return { m, serving, values: eatenOf(m.recipe, serving) };
       });
-      const plannedMeals = planned.map(({ m, portion, values }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion, kcal: round1(values.kcal) }));
+      const plannedMeals = planned.map(({ m, serving, values }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion: serving.servings, kcal: round1(values.kcal), ...plannedIngredients(m.recipe, serving) }));
       // On a future day the totals are the estimate of following the menu (RN-ALI-DIARIO-005).
       const totals = future
         ? sumMacros(planned)

@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: esperar o teclado voltar depois de digitar
+---
+# No simulador do iPhone o teclado some depois de o Maestro digitar e volta sozinho, em pouco mais de um segundo, por cima
+# da tela (README, "Teclado do simulador iOS"). Um toque nesse meio cai no teclado: o número entra no campo anterior, ou uma
+# sugestão troca a palavra digitada. Aqui passa o tempo da volta, e só então a jornada procura o que vai tocar.
+# Fechar o teclado não serve: na execução do treino, isso registra a série (RF-SAU-EXECUCAO-002 C08).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Pausa: este texto não existe em tela nenhuma.
+      - extendedWaitUntil:
+          visible: "pausa de dois segundos"
+          timeout: 2000
+          optional: true
+      - extendedWaitUntil:
+          visible: "Delete|delete|space|espaço|Espaço"
+          timeout: 5000
+          optional: true
+      - waitForAnimationToEnd

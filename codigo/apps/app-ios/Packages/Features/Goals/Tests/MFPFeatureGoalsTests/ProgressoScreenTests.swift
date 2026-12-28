@@ -144,6 +144,7 @@ private let g = FakeGoalsGateway.self
         m.deleting = last
         try screenButton(view.deleteDialog(last), T.commonDelete).tap()
         await until { m.session.flash == .entryDeleted }
+        #expect(flashText(.entryDeleted) == "Registro excluído.")
         #expect(try await w.goal(g.weightGoal).currentValue == 81.6)
         #expect(m.chartPoints.last?.value == 81.6 && m.history.count == 9)
     }

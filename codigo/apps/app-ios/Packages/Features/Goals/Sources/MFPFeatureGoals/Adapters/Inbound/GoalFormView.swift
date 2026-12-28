@@ -47,7 +47,7 @@ public struct GoalFormView: View {
         }
     }
 
-    private var suggestedTitle: String {
+    var suggestedTitle: String {
         guard let target = model.targetValue else { return model.title }
         let value = GFmt.plain(target, model.unit, model.measure)
         switch model.type {
@@ -56,7 +56,7 @@ public struct GoalFormView: View {
             guard let m = model.measure else { return "" }
             let increase = (model.initialValue ?? target) < target
             return increase ? T.goalsDefaultNameMeasureIncrease(GFmt.measurePhrase(m), value) : T.goalsDefaultNameMeasure(GFmt.measurePhrase(m), value)
-        case .performance: return model.measure.map { T.goalsDefaultNameMeasure(GFmt.measureName($0), value) } ?? ""
+        case .performance: return T.goalsDefaultNameReach(value)
         case nil: return ""
         }
     }

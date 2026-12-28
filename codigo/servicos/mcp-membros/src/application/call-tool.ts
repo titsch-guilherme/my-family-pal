@@ -137,7 +137,8 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
   return async (call) => {
     const { connection, tool } = call;
     const { personId, connectionId } = connection;
-    const { controls, timeZone } = await admit(connection);
+    const admitted = await admit(connection);
+    const { controls, timeZone } = admitted;
     const wait = await store.takeCall(personId, now());
     if (wait !== undefined) throw rateLimited(wait);
 
@@ -155,9 +156,9 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
     ];
     if (problems.length > 0) throw invalidArguments(problems);
 
-    // Until the person confirms, a tool that needs it cannot write even by mistake.
-    const mayWrite = tool.change !== undefined && (tool.change === 'direct' || confirmationId !== undefined);
-    const { caller, member } = await onBehalf(call, timeZone, mayWrite ? tool.service : undefined);
+    // Until the person confirms, a tool that is known to need it cannot write even by mistake.
+    const mayWrite = confirmationId !== undefined || (tool.change === 'direct' && highest('none', required) === 'none');
+    const { caller, member } = await onBehalf(call, admitted, mayWrite ? tool.service : undefined);
     const at = now();
     // Without a conversation, the services do not take it for the assistant.
     const context: ToolContext = { caller, member, locale: member.language ?? 'en-US', conversationId: '', now: at, today: localDate(at, timeZone), withoutCards: true };

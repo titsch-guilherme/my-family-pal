@@ -49,24 +49,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Aviso | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C01 Aviso | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Aviso | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Aviso | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C02 Sem aceite não funciona | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C02 Sem aceite não funciona | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C02 Sem aceite não funciona | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Sem aceite não funciona | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C02 Sem aceite não funciona | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Aceite registrado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C03 Aceite registrado | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Aceite registrado | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Aceite registrado | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Voltar atrás | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C04 Voltar atrás | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Voltar atrás | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C04 Voltar atrás | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Voltar atrás | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C04 Voltar atrás | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C05 Texto novo | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Texto novo | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Texto novo | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
@@ -76,8 +76,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
-| E2 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
+| E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E3 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
 
 ## 3. RNF verificados junto
 
