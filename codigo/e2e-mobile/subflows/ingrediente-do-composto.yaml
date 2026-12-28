@@ -7,6 +7,14 @@ name: "adicionar um ingrediente ao alimento composto"
 - scrollUntilVisible:
     element: "Adicionar ingrediente"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
 - tapOn: "Adicionar ingrediente"
 - extendedWaitUntil:
     visible: "Escolha o ingrediente"

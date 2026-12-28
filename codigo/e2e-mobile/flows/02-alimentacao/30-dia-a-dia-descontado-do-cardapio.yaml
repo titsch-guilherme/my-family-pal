@@ -120,6 +120,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Alimentos do dia a dia.*"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Alimentos do dia a dia.*"
 - tapOn: "Alimentos do dia a dia.*"
 - runFlow:
     file: ../../subflows/marcar-alimento-do-dia-a-dia.yaml
@@ -154,6 +162,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Alimentos do dia a dia.*"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Alimentos do dia a dia.*"
 - tapOn: "Alimentos do dia a dia.*"
 - runFlow:
     file: ../../subflows/tirar-da-lista.yaml

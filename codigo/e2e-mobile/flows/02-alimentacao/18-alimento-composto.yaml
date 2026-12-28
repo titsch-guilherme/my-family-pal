@@ -84,6 +84,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Pelos ingredientes"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Pelos ingredientes"
 - tapOn: "Pelos ingredientes"
 - scrollUntilVisible:
     element: "Salvar"
@@ -131,6 +139,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Lanches"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Lanches"
 - tapOn: "Café da manhã"
 - tapOn: "Lanches"
 - scrollUntilVisible:
@@ -289,9 +305,13 @@ onFlowComplete:
     element: "Gerar cardápio"
     direction: DOWN
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Gerar cardápio"
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"

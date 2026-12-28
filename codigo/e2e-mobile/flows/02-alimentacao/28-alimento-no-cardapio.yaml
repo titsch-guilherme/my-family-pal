@@ -116,6 +116,14 @@ onFlowComplete:
     element: "Usar ao gerar o cardápio(, .*)?"
     direction: DOWN
 - assertVisible: "(.*, )?Não usado"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Usar ao gerar o cardápio(, .*)?"
 - tapOn: "Usar ao gerar o cardápio(, .*)?"
 - extendedWaitUntil:
     visible: "Usar no cardápio"
@@ -177,9 +185,13 @@ onFlowComplete:
     element: "Gerar cardápio"
     direction: DOWN
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Gerar cardápio"
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -307,6 +319,14 @@ onFlowComplete:
     element: "Usar ao gerar o cardápio(, .*)?"
     direction: DOWN
 - assertVisible: "(.*, )?Não usado"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Usar ao gerar o cardápio(, .*)?"
 - tapOn: "Usar ao gerar o cardápio(, .*)?"
 - extendedWaitUntil:
     visible: "Usar no cardápio"
@@ -340,9 +360,13 @@ onFlowComplete:
     element: "Gerar cardápio"
     direction: DOWN
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Gerar cardápio"
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
