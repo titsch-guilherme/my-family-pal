@@ -1840,9 +1840,9 @@
       "tema": "claro",
       "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android e no iPhone ela ainda é a provisória, sem o campo de mensagem: `DIV-1341`)",
       "roteiro": "painel-abrir-assistente",
-      "dados": "app Mock compilado em f9fece1223, no simulador",
+      "dados": "app Mock compilado em f9fece1223, no simulador iPhone 18 Pro: fluxo Maestro até o toque e foto com `simctl io screenshot`",
       "sha": "f9fece1223",
-      "capturado_em": "2026-12-28T05:05:07",
+      "capturado_em": "2026-12-28T05:03:00",
       "origem": "simulador"
     },
     {
