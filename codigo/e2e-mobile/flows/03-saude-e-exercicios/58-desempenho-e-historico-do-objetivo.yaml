@@ -12,7 +12,7 @@ onFlowComplete:
 # peso das últimas semanas e registra o peso da dependente. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-SAU-OBJETIVO-002  · C03 Desempenho; C06 Outro objetivo da mesma medida (só iPhone)
+#   RF-SAU-OBJETIVO-002  · C03 Desempenho; C06 Outro objetivo da mesma medida
 #   RF-SAU-PROGRESSO-001 · C03 Valor inválido
 #   RF-SAU-PROGRESSO-002 · C01 Gráfico; C02 Lista
 #   RF-SAU-PROGRESSO-005 · C03 Com objetivo ativo da mesma medida
@@ -271,9 +271,9 @@ onFlowComplete:
     direction: UP
 - runFlow: ../../subflows/voltar.yaml
 
-# Só iPhone (OBJETIVO-002 C06): mais um objetivo de peso, com partida de 81 kg e 79 kg no último registro. Os dois mostram
+# iPhone (OBJETIVO-002 C06): mais um objetivo de peso, com partida de 81 kg e 79 kg no último registro. Os dois mostram
 # 81 kg, e o primeiro ganha esse registro: são nove. A partida igual ao último registro, que não se repete, é a do "Reta
-# final" (os oito registros acima). No Android fica com a jornada dele.
+# final" (os oito registros acima). O Android faz o mesmo no bloco seguinte.
 - runFlow:
     when:
       platform: iOS
@@ -322,6 +322,77 @@ onFlowComplete:
       - tapOn: "Chegar a 78 kg"
       - extendedWaitUntil:
           visible: "Atual, 81,0 kg"
+          timeout: 20000
+      - takeScreenshot: ${PLAT}-e2e-03-58-partida-de-outro-objetivo
+      - scrollUntilVisible:
+          element: "Ver os 9 registros"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Voltar"
+          direction: UP
+      - runFlow: ../../subflows/voltar.yaml
+      - scrollUntilVisible:
+          element: "Bia"
+          direction: UP
+
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Novo objetivo"
+          timeout: 20000
+      - waitForAnimationToEnd
+      - tapOn: "Novo objetivo"
+      - runFlow:
+          file: ../../subflows/objetivo-escolher-tipo.yaml
+          env:
+            TIPO: "Peso corporal"
+      - extendedWaitUntil:
+          visible: "PASSO 3 DE 3.*"
+          timeout: 5000
+      - waitForAnimationToEnd
+      # O campo já vem com o último registro.
+      - runFlow:
+          file: ../../subflows/trocar-valor-do-objetivo.yaml
+          env:
+            CAMPO: "Valor de partida, kg"
+            VALOR: "81"
+      - tapOn: "Alvo, kg"
+      - inputText: "75"
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+      - scrollUntilVisible:
+          element: "Criar objetivo"
+          direction: DOWN
+      - tapOn: "Criar objetivo"
+      # O formulário também mostra o título sugerido: espera ele fechar.
+      - extendedWaitUntil:
+          notVisible: "Criar objetivo"
+          timeout: 20000
+      - extendedWaitUntil:
+          notVisible: "Objetivo criado.*"
+          timeout: 15000
+      - waitForAnimationToEnd
+      - scrollUntilVisible:
+          element: "Chegar a 75 kg: 0% concluído"
+          direction: DOWN
+      - tapOn: "Chegar a 75 kg"
+      - extendedWaitUntil:
+          visible:
+            text: "81,0 kg"
+            childOf:
+              containsChild: "Atual"
+          timeout: 20000
+      - runFlow: ../../subflows/voltar.yaml
+      - scrollUntilVisible:
+          element: "Chegar a 78 kg: 6[23]% concluído"
+          direction: DOWN
+      - tapOn: "Chegar a 78 kg"
+      - extendedWaitUntil:
+          visible:
+            text: "81,0 kg"
+            childOf:
+              containsChild: "Atual"
           timeout: 20000
       - takeScreenshot: ${PLAT}-e2e-03-58-partida-de-outro-objetivo
       - scrollUntilVisible:
