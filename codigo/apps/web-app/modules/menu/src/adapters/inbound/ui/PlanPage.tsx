@@ -18,7 +18,7 @@ import { Loading, MenuBar } from './MenuBar.tsx';
 import { MemberShare } from './menu-view.tsx';
 import { PlanDay } from './PlanDay.tsx';
 import { t } from './texts.ts';
-import { menuKeys, useDishes, useMenuAction, useMenuContext, usePlanPreviews, useRestrictions, useWeeklyMenu, useWeekParams } from './use-menu.ts';
+import { errorCode, menuKeys, useDishes, useMenuAction, useMenuContext, usePlanPreviews, useRestrictions, useWeeklyMenu, useWeekParams } from './use-menu.ts';
 
 const SUMMARY = 'summary';
 
@@ -110,7 +110,22 @@ function Plan({ context, weekStart, today, step }: { readonly context: MenuConte
   };
   const create = async (replaceExisting: boolean) => {
     const options = { replaceExisting, includeLateSnack: plan.meals.includes('late_snack'), choices: choicesToSend(plan, days) };
-    const done = await creating.run(() => gateway.generateMenu(context.familyId, weekStart, options));
+    const done = await creating.run(async () => {
+      try {
+        return await gateway.generateMenu(context.familyId, weekStart, options);
+      } catch (e) {
+        // A dish that somebody else deleted meanwhile: its meals are to choose again, and the summary says how many.
+        const code = errorCode(e) ?? 'network';
+        if (code !== 'menu-exists' && code !== 'network') {
+          const seen = await gateway.previewDay(context.familyId, { date: days[0]!, choices: options.choices, includeLateSnack: options.includeLateSnack }).catch(() => undefined);
+          // The person may have chosen something else while the answer was on its way: that stays.
+          const latest = planStore.read(context.familyId, context.memberId, weekStart) ?? plan;
+          const gone = (seen?.unavailable ?? []).filter((x) => choiceOf(latest, x.date, x.meal) === choiceOf(plan, x.date, x.meal));
+          if (gone.length > 0) save(reopen(latest, gone));
+        }
+        throw e;
+      }
+    });
     setReplacing(!done.ok && done.code === 'menu-exists');
     if (!done.ok) return;
     planStore.remove(context.familyId, context.memberId, weekStart);

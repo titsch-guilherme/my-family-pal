@@ -29,7 +29,9 @@ const nav = (page) => page.getByRole('navigation', { name: 'Navegação principa
 const main = (page) => page.getByRole('main');
 const save = (page) => page.getByRole('button', { name: 'Salvar', exact: true });
 const meal = (page, name) => main(page).getByRole('article').filter({ has: page.getByText(name, { exact: true }) });
-const flexible = (page) => main(page).getByRole('region', { name: 'Ingredientes flexíveis' });
+/** The bars of "Ajustar refeição": one for each flexible ingredient of the person chosen, and one for the serving. */
+const bars = (page) => main(page).getByRole('region', { name: 'Quantidade' });
+const servingField = (page) => bars(page).getByRole('textbox', { name: 'Porção, em porções' });
 const mark = (page) => page.getByRole('checkbox', { name: 'Quantidade flexível' });
 const coverage = (page) => page.getByRole('region', { name: 'Cobertura das metas hoje' });
 const number = (text) => Number(text.replace('.', '').replace(',', '.'));
@@ -106,13 +108,15 @@ const generate = async (page, first) => {
   const dialog = page.getByRole('dialog', { name: /^Gerar cardápio/ });
   await dialog.getByRole('button', { name: 'Gerar' }).click();
   await expect(dialog).toBeHidden();
+  // The scene stays for a few seconds, also when the menu is already there (RF-ALI-CARDAPIO-018).
+  await expect(main(page).getByRole('region', { name: 'Gerando o cardápio' })).toBeHidden();
   await expect(main(page)).toContainText('· rascunho');
 };
 
 const adjust = async (page, name) => {
   await meal(page, name).getByRole('link', { name: /^Ajustar / }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
-  await expect(main(page).getByRole('region', { name: 'Porções' }).getByRole('textbox', { name: 'Você' })).toHaveValue(/\d/);
+  await expect(servingField(page)).toHaveValue(/\d/);
   // The meal arrives in two reads (cached, then fresh).
   await page.waitForLoadState('networkidle');
 };
@@ -122,10 +126,25 @@ const back = async (page) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
 };
 
-const servingsOf = async (page, member) => number(await main(page).getByRole('region', { name: 'Porções' }).getByRole('textbox', { name: member }).inputValue());
-const amountField = (page, food, member) => flexible(page).getByRole('textbox', { name: `${food} para ${member}, em gramas` });
-const amountOf = async (page, food, member) => number(await amountField(page, food, member).inputValue());
-const totalToPrepare = async (page) => number((await flexible(page).innerText()).match(/Preparar ([\d.,]+) g no total/)[1]);
+const choosePerson = async (page, member) => {
+  const person = main(page).getByRole('group', { name: 'Ajustar para' }).getByRole('button', { name: new RegExp(`${member}$`) });
+  await person.click();
+  await expect(person).toHaveAttribute('aria-pressed', 'true');
+};
+const amountField = (page, food) => bars(page).getByRole('textbox', { name: `${food}, em gramas` });
+const servingsOf = async (page, member) => {
+  await choosePerson(page, member);
+  return number(await servingField(page).inputValue());
+};
+const amountOf = async (page, food, member) => {
+  await choosePerson(page, member);
+  return number(await amountField(page, food).inputValue());
+};
+const setAmount = async (page, food, member, value) => {
+  await choosePerson(page, member);
+  await amountField(page, food).fill(value);
+};
+const totalToPrepare = async (page) => number((await bars(page).innerText()).match(/Preparar ([\d.,]+) g no total/)[1]);
 
 test('[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 18 ingrediente flexível', async ({ page, env, accounts }) => {
   test.setTimeout(420_000);
@@ -179,7 +198,7 @@ test('[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 18 ingrediente flexível', async
     await openMenu(page);
     expect(await main(page).getByRole('article').allInnerTexts()).toEqual(before);
     await adjust(page, 'Almoço');
-    await expect(flexible(page)).toHaveCount(0);
+    await expect(bars(page).getByRole('slider')).toHaveCount(1);
     await back(page);
   });
 
@@ -196,10 +215,12 @@ test('[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 18 ingrediente flexível', async
 
   await test.step('ajustar refeição mostra a quantidade da receita, a de cada um e o total; a Lia, sem meta, fica com a da receita (CARDAPIO-014 C08)', async () => {
     await adjust(page, 'Almoço');
-    await expect(flexible(page)).toContainText(`Na receita: ${RICE_PER_SERVING} g por porção`);
-    await expect(flexible(page)).not.toContainText(CHICKEN);
+    // A dish with a flexible ingredient stays at the serving of the recipe (RN-ALI-CARDAPIO-019).
+    expect(await servingsOf(page, 'Você')).toBe(1);
+    await expect(bars(page)).toContainText(`Na receita: ${RICE_PER_SERVING} g`);
+    await expect(bars(page)).not.toContainText(CHICKEN);
     rice = await amountOf(page, RICE, 'Você');
-    expect(rice).toBeGreaterThan(RICE_PER_SERVING * (await servingsOf(page, 'Você')));
+    expect(rice).toBeGreaterThan(RICE_PER_SERVING);
     const lia = await amountOf(page, RICE, 'Lia');
     expect(lia).toBe(RICE_PER_SERVING * (await servingsOf(page, 'Lia')));
     expect(await totalToPrepare(page)).toBe(rice + lia);
@@ -207,21 +228,21 @@ test('[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 18 ingrediente flexível', async
 
   await test.step('mudar o próprio arroz à mão: fica marcado, o total e a cobertura mudam (CARDAPIO-014 C09)', async () => {
     const lia = await amountOf(page, RICE, 'Lia');
-    await amountField(page, RICE, 'Você').fill('1.500'); // a thousand, not 1,5 g (DEC-2011)
+    await setAmount(page, RICE, 'Você', '1.500'); // a thousand, not 1,5 g (DEC-2011)
     expect(await totalToPrepare(page)).toBe(1500 + lia);
-    await amountField(page, RICE, 'Você').fill(String(rice + 40));
+    await setAmount(page, RICE, 'Você', String(rice + 40));
     expect(await totalToPrepare(page)).toBe(rice + 40 + lia);
     await back(page);
     const covered = await coverage(page).innerText();
     await adjust(page, 'Almoço');
-    await amountField(page, RICE, 'Você').fill(String(rice + 40));
+    await setAmount(page, RICE, 'Você', String(rice + 40));
     await save(page).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
     await expect(meal(page, 'Almoço')).toContainText(`Para você: ${rice + 40} g de arroz da casa`);
     await expect(coverage(page)).not.toHaveText(covered, { useInnerText: true });
     await adjust(page, 'Almoço');
-    await expect(amountField(page, RICE, 'Você')).toHaveValue(String(rice + 40));
-    await expect(flexible(page)).toContainText('ajustada à mão');
+    await expect(amountField(page, RICE)).toHaveValue(String(rice + 40));
+    await expect(bars(page).getByRole('button', { name: 'Voltar ao calculado' })).toBeVisible();
     await back(page);
   });
 
@@ -254,6 +275,6 @@ test('[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 18 ingrediente flexível', async
     await generate(page, false);
     await expect(meal(page, 'Almoço')).not.toContainText('Para você:');
     await adjust(page, 'Almoço');
-    await expect(flexible(page)).toHaveCount(0);
+    await expect(bars(page).getByRole('slider')).toHaveCount(1);
   });
 });
