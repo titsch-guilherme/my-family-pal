@@ -7,7 +7,7 @@ import { actingMember } from '../domain/access.ts';
 import { addDays, isDate } from '../domain/dates.ts';
 import { ingredientView, type Meal, type MemberTargetsRecord } from '../domain/diary-view.ts';
 import type { RecipeRecord } from '../domain/recipe-view.ts';
-import type { ReadModel } from '../ports/read-model.ts';
+import type { ReadModel, RecordMirror } from '../ports/read-model.ts';
 
 export interface WeeklyMenuQuery {
   readonly actor: Actor;
@@ -188,13 +188,25 @@ export const guideRecipeCounts = (recipes: ReadonlyArray<RecipeRecord>) => {
 /** Monday of the week of a date (AAAA-MM-DD). */
 export const mondayOf = (date: string): string => addDays(date, -((new Date(`${date}T00:00:00.000Z`).getUTCDay() + 6) % 7));
 
+/** What is left of a menu the family discarded: the week has none (RN-ALI-CARDAPIO-025), but it had one (`GetMenuSetupGuide`). */
+type DiscardedRecord = { readonly status: 'discarded' };
+
+/** The menu of a week, by its Monday. */
+export const menuOfWeek = async (views: RecordMirror, familyId: string, weekStart: string): Promise<MenuRecord | undefined> => {
+  const record = await views.getRecord<MenuRecord | DiscardedRecord>(familyId, 'menu', weekStart);
+  return record?.status === 'discarded' ? undefined : record;
+};
+
+export const listMenus = async (views: RecordMirror, familyId: string): Promise<MenuRecord[]> =>
+  (await views.listRecords<MenuRecord | DiscardedRecord>(familyId, 'menu', '')).filter((record) => record.status !== 'discarded');
+
 /** The menu a week query asks for; `undefined` when the week has none. */
 export const findMenu = async (views: ReadModel, q: Pick<WeeklyMenuQuery, 'familyId' | 'weekStart' | 'date'>): Promise<MenuRecord | undefined> => {
   const day = q.weekStart ?? q.date;
   if (!day || !isDate(day)) throw new DomainError('invalid-week', 'Inform the week (Monday) or a date.');
   const weekStart = mondayOf(day);
   if (q.weekStart && weekStart !== q.weekStart) throw new DomainError('invalid-week', 'The week starts on a Monday (AAAA-MM-DD).');
-  return views.getRecord<MenuRecord>(q.familyId, 'menu', weekStart);
+  return menuOfWeek(views, q.familyId, weekStart);
 };
 
 /** The menu as the contract answers it; who asks decides which coverage, totals (`only` one member's) and warnings are seen. */
@@ -249,7 +261,7 @@ export function createMenuQueries(views: ReadModel) {
     /**
      * QRY-GetMenuSetupGuide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014): read from the family's data on every call,
      * nothing kept twice. Visible for an adult while the family never generated nor duplicated a menu (any menu record,
-     * live or removed) and the member did not dismiss it.
+     * live or discarded) and the member did not dismiss it.
      */
     getMenuSetupGuide: async (q: { readonly actor: Actor; readonly familyId: string }) => {
       if (q.actor.type !== 'user' && q.actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');

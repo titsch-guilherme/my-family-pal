@@ -15,6 +15,7 @@ import {
   entryView,
   mealSummaries,
   sumMacros,
+  wholeDish,
   type DailyFoodsRecord,
   type DiaryEntryRecord,
   familyFavorites,
@@ -26,7 +27,7 @@ import {
 import { authorOf } from '../domain/team.ts';
 import { defaultMeasureOf, nameIn, scale, type FamilyFoodView, type FoodValues, type Locale } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
-import { dishKind, eatenOf, mondayOf, plannedIngredients, type MenuRecord } from './menu-queries.ts';
+import { dishKind, eatenOf, menuOfWeek, mondayOf, plannedIngredients } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
 
 export interface MemberQuery {
@@ -119,7 +120,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         dayEntries(q.familyId, target.memberId, q.date),
         views.getRecord<MemberTargetsRecord>(q.familyId, 'targets', target.memberId),
         views.getRecord<RestrictionsRecord>(q.familyId, 'restrictions', target.memberId),
-        views.getRecord<MenuRecord>(q.familyId, 'menu', mondayOf(q.date)),
+        menuOfWeek(views, q.familyId, mondayOf(q.date)),
       ]);
       const targets = targetsRecord?.targets ?? null;
       const targetKcal = effectiveKcal(targets);
@@ -168,18 +169,20 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         if (seen.has(key)) continue;
         seen.add(key);
         const current = itemKind === 'food' ? await food(q.familyId, e.sourceId as string) : undefined;
+        // "+" logs the dish as it is in the recipe, so this is what the line is worth.
+        const { values, nutrients } = wholeDish(e);
         recent.push({
           itemKind,
           itemId: e.sourceId as string,
           name: e.name,
           ...(e.quantity !== null ? { lastQuantity: e.quantity } : {}),
           ...(e.measureId !== null ? { lastMeasureId: e.measureId } : {}),
-          values: e.values,
+          values,
           ...(current ? { verified: current.verified } : {}),
           ...(e.measureName !== null ? { measureName: e.measureName } : {}),
           ...(e.baseAmount !== null ? { baseAmount: e.baseAmount } : {}),
           ...(e.baseUnit !== null ? { baseUnit: e.baseUnit } : {}),
-          ...(Object.keys(e.nutrients).length > 0 ? { nutrients: e.nutrients } : {}),
+          ...(Object.keys(nutrients).length > 0 ? { nutrients } : {}),
         });
         if (recent.length === RECENT_MAX) break;
       }

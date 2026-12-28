@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/events/WeeklyMenuUpdated.v1.json",
   "title": "WeeklyMenuUpdated",
-  "description": "Refeição do cardápio trocada, ajustada ou replicada. Schema do campo `data` do envelope.",
+  "description": "Refeição do cardápio trocada, ajustada ou replicada, ou dia limpo. Schema do campo `data` do envelope.",
   "x-contract": {
     "id": "EVT-WeeklyMenuUpdated",
     "service": "nutrition",
@@ -14,7 +14,8 @@
     ],
     "requirements": [
       "RF-ALI-CARDAPIO-004",
-      "RF-ALI-CARDAPIO-010"
+      "RF-ALI-CARDAPIO-010",
+      "RF-ALI-CARDAPIO-019"
     ]
   },
   "type": "object",

@@ -3,13 +3,15 @@
 // weeks and an empty next week. Generating copies the family's pattern into the week, as a draft, with the coverage
 // warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
 
-import { addDays, mondayOf, weekDays, type Coverage, type FlexibleIngredient, type FoodServing, type Meal, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
-import { MenuError, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
+import { addDays, MEALS, mondayOf, weekDays, type Coverage, type DayPreview, type DayTotal, type Dish, type FlexibleIngredient, type FoodServing, type MacroTargets, type Macros, type Meal, type MealChoice, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type WeeklyMenu } from '../../domain/menu.ts';
+import { portionOf, valuesOf } from '../../domain/adjust.ts';
+import { MenuError, type MealChange, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
 import { MAX_TO_BUY, withAdded, withChecked, withMoved, withText, without, type ShoppingItem, type ShoppingList } from '../../domain/shopping.ts';
 
-/** `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). `flexible`: the
+/** `planning`: the recipes of the prototype's step by step and the menu of the week before (RF-ALI-CARDAPIO-016).
+ * `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). `flexible`: the
  * bread, the rice and the chicken are flexible, as in `semanaFlexivel` (RF-ALI-CARDAPIO-014). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet' | 'planning';
 
 export const FAKE_TODAY = '2026-12-12';
 const FAMILY = 'familia-exemplo';
@@ -20,7 +22,11 @@ const MEMBERS = [
 ];
 
 /** A recipe, or with `serving` a food marked for the menu (RF-ALI-ALIMENTO-019). */
-export interface FakeRecipe extends RecipeOption {
+export interface FakeRecipe {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly meals: ReadonlyArray<Meal>;
+  readonly kcal: number;
   readonly serving?: FoodServing;
   readonly protein: number;
   readonly carbs: number;
@@ -50,7 +56,7 @@ export const FAKE_MENU_RECIPES: ReadonlyArray<FakeRecipe> = [
     notForDiets: ['vegetarian', 'vegan'],
     allergenSources: { milk: ['creme de leite'] },
   }),
-  recipe('receita-iogurte-com-granola', 'Iogurte com granola', ['afternoon_snack'], 234, [12, 32, 6], { allergens: ['milk', 'gluten-cereals'], allergenSources: { milk: ['iogurte natural'] } }),
+  recipe('receita-iogurte-com-granola', 'Iogurte com granola', ['afternoon_snack'], 234.3, [12, 32, 6], { allergens: ['milk', 'gluten-cereals'], allergenSources: { milk: ['iogurte natural'] } }),
   recipe('receita-omelete-de-legumes', 'Omelete de legumes', ['breakfast', 'dinner'], 410, [36, 15, 23], { allergens: ['egg'] }),
   recipe('receita-arroz-com-frango-grelhado', 'Arroz com frango grelhado', ['lunch', 'dinner'], 620, [39, 62, 24], { notForDiets: ['vegetarian', 'vegan'] }),
   recipe('receita-sopa-de-legumes-com-frango', 'Sopa de legumes com frango', ['dinner'], 350, [28, 32, 11], { notForDiets: ['vegetarian', 'vegan'] }),
@@ -64,18 +70,47 @@ const RESTRICTIONS: Record<string, MemberRestrictions> = {
   lia: { memberId: 'lia', diet: null, restrictions: ['allergy-peanut'], excludedAllergens: ['peanut'] },
 };
 
-/** Flexible ingredients of the `flexible` persona, by recipe: grams per serving. */
-const FLEXIBLE: Readonly<Record<string, ReadonlyArray<readonly [foodId: string, name: string, amountPerServing: number]>>> = {
-  'receita-pao-com-ovos-mexidos': [['alimento-pao-frances', 'Pão francês', 60]],
-  'receita-frango-ao-curry-com-arroz': [
-    ['alimento-arroz-branco-cru', 'Arroz branco cru', 46.25],
-    ['alimento-peito-de-frango', 'Peito de frango', 125],
-  ],
+/** The dishes of the prototype's step by step (Cardapio, `montarDia` to `montarResumo`). */
+export const FAKE_PLAN_RECIPES: ReadonlyArray<FakeRecipe> = [
+  recipe('receita-pao-com-ovos-mexidos', 'Pão com ovos mexidos', ['breakfast'], 380, [28.5, 42.8, 10.6]),
+  recipe('receita-mingau-de-aveia', 'Mingau de aveia com banana', ['breakfast'], 330, [14, 52, 8]),
+  recipe('receita-panqueca-de-banana', 'Panqueca de banana e aveia', ['breakfast'], 350, [18, 48, 10]),
+  recipe('receita-tofu-xadrez', 'Tofu xadrez com arroz', ['lunch'], 540, [36, 58, 17]),
+  recipe('receita-arroz-feijao-e-ovo', 'Arroz, feijão e ovo', ['lunch'], 560, [27, 78, 15]),
+  recipe('receita-macarrao-com-lentilha', 'Macarrão com lentilha', ['lunch'], 530, [28, 84, 9]),
+  recipe('receita-vitamina-de-morango', 'Vitamina de morango com soja', ['afternoon_snack'], 230, [14, 30, 6]),
+  recipe('receita-fruta-com-castanhas', 'Fruta com castanhas', ['afternoon_snack'], 210, [5, 26, 11]),
+  recipe('receita-sanduiche-de-homus', 'Sanduíche de homus', ['afternoon_snack'], 290, [12, 40, 9]),
+  recipe('receita-omelete-de-legumes', 'Omelete de legumes', ['dinner'], 410, [35.9, 15.4, 22.8]),
+  recipe('receita-sopa-de-lentilha', 'Sopa de lentilha', ['lunch', 'dinner'], 380, [24, 52, 8]),
+  recipe('receita-escondidinho-de-legumes', 'Escondidinho de legumes', ['lunch', 'dinner'], 430, [22, 52, 14]),
+  recipe('receita-salada-de-grao-de-bico', 'Salada de grão-de-bico', ['lunch', 'dinner'], 350, [14, 45, 12]),
+  recipe('receita-frango-ao-curry-com-arroz', 'Frango ao curry com arroz', ['lunch', 'dinner'], 620, [43, 65, 19], { allergens: ['milk'], notForDiets: ['vegetarian', 'vegan'], allergenSources: { milk: ['creme de leite'] } }),
+  recipe('receita-feijoada', 'Feijoada', ['lunch', 'dinner'], 810, [48, 62, 40], { notForDiets: ['vegetarian', 'vegan'] }),
+];
+
+type FakeFlexible = readonly [foodId: string, name: string, amountPerServing: number, perGram: readonly [kcal: number, protein: number, carbs: number, fat: number]];
+const RICE = (amount: number): FakeFlexible => ['alimento-arroz-branco-cru', 'Arroz branco cru', amount, [3.622, 0.07, 0.8, 0.005]];
+/** The rice of the step by step, which the prototype calls only "arroz". */
+const PLAIN_RICE: FakeFlexible = ['alimento-arroz', 'Arroz', 50, RICE(50)[3]];
+const BREAD: FakeFlexible = ['alimento-pao-frances', 'Pão francês', 60, [2.7, 0.09, 0.55, 0.02]];
+/** Flexible ingredients of the personas `flexible` and `planning`, by recipe: g per serving and what each g is worth. */
+const FLEXIBLE: Readonly<Record<string, ReadonlyArray<FakeFlexible>>> = {
+  'receita-pao-com-ovos-mexidos': [BREAD],
+  'receita-frango-ao-curry-com-arroz': [RICE(46.25), ['alimento-peito-de-frango', 'Peito de frango', 125, [1.65, 0.31, 0, 0.036]]],
+  'receita-tofu-xadrez': [PLAIN_RICE],
+  'receita-arroz-feijao-e-ovo': [PLAIN_RICE],
+  'receita-macarrao-com-lentilha': [['alimento-macarrao', 'Macarrão', 80, [3.6, 0.12, 0.74, 0.015]]],
+  'receita-sanduiche-de-homus': [BREAD],
 };
 /** What the menu of Saturday changed to reach the targets (prototype Cardapio, `semanaFlexivel`). */
 const ADJUSTED: Readonly<Record<string, Readonly<Record<string, number>>>> = {
-  'alimento-pao-frances': { guilherme: 150, marina: 75 },
-  'alimento-arroz-branco-cru': { guilherme: 60, marina: 60 },
+  'alimento-pao-frances': { guilherme: 100, marina: 80 },
+  'alimento-arroz-branco-cru': { guilherme: 80, marina: 60 },
+};
+const TARGETS: Readonly<Record<string, MacroTargets>> = {
+  guilherme: { kcal: 2200, proteinG: 138, carbsG: 248, fatG: 73 },
+  marina: { kcal: 1800, proteinG: 110, carbsG: 200, fatG: 62 },
 };
 
 type Amounts = ReadonlyArray<{ readonly memberId: string; readonly foodId: string; readonly amount: number }>;
@@ -83,7 +118,9 @@ type Amounts = ReadonlyArray<{ readonly memberId: string; readonly foodId: strin
 /** The meal with its flexible ingredients: `adjusted` by the menu and `byHand` by an adult, else the recipe's amount. */
 function withFlexible(meal: MenuMeal, adjusted: Amounts, byHand: Amounts = []): MenuMeal {
   const of = (list: Amounts, foodId: string, memberId: string) => list.find((a) => a.foodId === foodId && a.memberId === memberId)?.amount;
-  const flexibleIngredients = (FLEXIBLE[meal.recipeId] ?? []).map(([foodId, name, amountPerServing]): FlexibleIngredient => {
+  const flexible = FLEXIBLE[meal.recipeId] ?? [];
+  if (flexible.length === 0) return meal;
+  const flexibleIngredients = flexible.map(([foodId, name, amountPerServing]): FlexibleIngredient => {
     const members = meal.servings.map(({ memberId, servings }) => {
       const manual = of(byHand, foodId, memberId);
       const amount = manual ?? of(adjusted, foodId, memberId) ?? amountPerServing * servings;
@@ -91,16 +128,98 @@ function withFlexible(meal: MenuMeal, adjusted: Amounts, byHand: Amounts = []): 
     });
     return { foodId, name, unit: 'g', amountPerServing, members, totalAmount: members.reduce((sum, m) => sum + m.amount, 0) };
   });
-  return flexibleIngredients.length > 0 ? { ...meal, flexibleIngredients } : meal;
+  const ingredients = flexible.map(([foodId, name, amount, [kcal, protein, carbs, fat]]) => ({
+    foodId,
+    name,
+    unit: 'g' as const,
+    flexible: true,
+    amountPerServing: amount,
+    values: { kcal: kcal * amount, proteinG: protein * amount, carbsG: carbs * amount, fatG: fat * amount },
+  }));
+  return { ...meal, flexibleIngredients, ingredients };
+}
+
+/** What each member eats in each day with meals, as the service adds it up. */
+export const totalsOf = (meals: ReadonlyArray<MenuMeal>): DayTotal[] =>
+  [...new Set(meals.map((m) => m.date))].flatMap((date) =>
+    MEMBERS.map(({ memberId }) => {
+      const values = meals.filter((m) => m.date === date).reduce<Macros>((sum, m) => {
+        const v = valuesOf(m, portionOf(m, memberId));
+        return { kcal: sum.kcal + v.kcal, proteinG: sum.proteinG + v.proteinG, carbsG: sum.carbsG + v.carbsG, fatG: sum.fatG + v.fatG };
+      }, { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 });
+      return { memberId, date, values };
+    }),
+  );
+const percentOf = (values: Macros, target: MacroTargets, part = 1): Coverage['percent'] => {
+  const of = (value: number, goal: number | null | undefined) => Math.round((value / ((goal ?? 1) * part)) * 100);
+  return { kcal: of(values.kcal, target.kcal), protein: of(values.proteinG, target.proteinG), carbs: of(values.carbsG, target.carbsG), fat: of(values.fatG, target.fatG) };
+};
+
+/** The part of the day's target of each meal (RN-ALI-DIARIO-004, as the prototype's calculation). */
+const SHARE: Readonly<Record<Meal, number>> = { breakfast: 0.22, lunch: 0.35, afternoon_snack: 0.13, dinner: 0.3, late_snack: 0.05 };
+
+/** What "Completar com o app" chooses in the prototype, from Monday on; what is not there follows the usual choice. */
+const PLAN_WEEK: ReadonlyArray<Partial<Record<Meal, string>>> = [
+  ['pao-com-ovos-mexidos', 'tofu-xadrez', 'vitamina-de-morango', 'omelete-de-legumes'],
+  ['mingau-de-aveia', 'arroz-feijao-e-ovo', 'sanduiche-de-homus', 'omelete-de-legumes'],
+  ['panqueca-de-banana', 'macarrao-com-lentilha', 'vitamina-de-morango', 'sopa-de-lentilha'],
+  ['pao-com-ovos-mexidos', 'arroz-feijao-e-ovo', 'fruta-com-castanhas', 'escondidinho-de-legumes'],
+  ['mingau-de-aveia', 'tofu-xadrez', 'vitamina-de-morango', 'escondidinho-de-legumes'],
+  ['panqueca-de-banana', 'salada-de-grao-de-bico', 'sanduiche-de-homus', 'sopa-de-lentilha'],
+  ['pao-com-ovos-mexidos', 'macarrao-com-lentilha', 'fruta-com-castanhas', 'omelete-de-legumes'],
+].map(([breakfast, lunch, snack, dinner]) => ({ breakfast: `receita-${breakfast}`, lunch: `receita-${lunch}`, afternoon_snack: `receita-${snack}`, dinner: `receita-${dinner}` }));
+
+const FIT_SERVINGS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+const FIT_FACTORS = Array.from({ length: 21 }, (_, i) => 0.5 + i * 0.125);
+const inFives = (amount: number) => Math.round(amount / 5) * 5;
+
+/** What brings a member's day closest to the target, by trial as in the prototype: the servings and the factor of the flexible ingredients. */
+function fitMember(meals: ReadonlyArray<MenuMeal>, target: MacroTargets, part: number): { readonly servings: ReadonlyArray<number>; readonly factor: number } {
+  const goals = [target.kcal, target.proteinG, target.carbsG, target.fatG].map((g) => (g ?? 1) * part);
+  const perServing = meals.map(({ perServing: v }) => [v.kcal, v.proteinG, v.carbsG, v.fatG]);
+  const flexible = meals.flatMap((m) => FLEXIBLE[m.recipeId] ?? []);
+  const factors = flexible.length > 0 ? FIT_FACTORS : [1];
+  // What the flexible ingredients add to a day with one serving of each recipe, by factor.
+  const added = factors.map((f) => goals.map((_, n) => flexible.reduce((sum, [, , amount, perGram]) => sum + (inFives(amount * f) - amount) * perGram[n]!, 0)));
+  let best: { readonly cost: number; readonly servings: ReadonlyArray<number>; readonly factor: number } = { cost: Infinity, servings: meals.map(() => 1), factor: 1 };
+  const walk = (i: number, servings: ReadonlyArray<number>) => {
+    if (i < meals.length) {
+      for (const s of FLEXIBLE[meals[i]!.recipeId] ? [1] : FIT_SERVINGS) walk(i + 1, [...servings, s]);
+      return;
+    }
+    const base = goals.map((_, n) => servings.reduce((sum, s, m) => sum + s * perServing[m]![n]!, 0));
+    const away = servings.reduce((sum, s) => sum + Math.abs(s - 1), 0);
+    factors.forEach((factor, f) => {
+      const missed = goals.reduce((sum, goal, n) => sum + (((base[n]! + added[f]![n]!) / goal - 1) * (n === 0 ? 1.6 : 1)) ** 2, 0);
+      const cost = missed + 0.004 * (away + Math.abs(factor - 1));
+      if (cost < best.cost) best = { cost, servings, factor };
+    });
+  };
+  walk(0, []);
+  return best;
+}
+
+/** The amounts of a day, in small: the flexible ingredients cover what is missing, and the servings of the other recipes. */
+function fitDay(meals: ReadonlyArray<MenuMeal>, decided: ReadonlyArray<Meal>): { readonly meals: MenuMeal[]; readonly coverage: Coverage[] } {
+  const part = Math.min(1, decided.reduce((sum, m) => sum + SHARE[m], 0)) || 1;
+  const fits = Object.entries(TARGETS).map(([memberId, target]) => ({ memberId, ...fitMember(meals, target, part) }));
+  const amounts: Amounts = fits.flatMap(({ memberId, factor }) =>
+    meals.flatMap((m) => FLEXIBLE[m.recipeId] ?? []).map(([foodId, , amount]) => ({ memberId, foodId, amount: inFives(amount * factor) })),
+  );
+  const fitted = meals.map((m, i) => withFlexible({ ...m, servings: m.servings.map((s) => ({ ...s, servings: fits.find((f) => f.memberId === s.memberId)?.servings[i] ?? 1 })) }, amounts));
+  const totals = totalsOf(fitted);
+  return { meals: fitted, coverage: Object.entries(TARGETS).flatMap(([memberId, target]) => totals.filter((t) => t.memberId === memberId).map((t) => ({ memberId, date: t.date, percent: percentOf(t.values, target, part) }))) };
 }
 
 const SATURDAY = '2026-12-12';
+const FLEXIBLE_SERVINGS: Partial<Record<Meal, Readonly<Record<string, number>>>> = { afternoon_snack: { guilherme: 1.5 }, dinner: { guilherme: 1.25 } };
 const flexibleWeek = (menu: WeeklyMenu): WeeklyMenu => {
   const adjusted = Object.entries(ADJUSTED).flatMap(([foodId, members]) => Object.entries(members).map(([memberId, amount]) => ({ foodId, memberId, amount })));
-  const covered: Record<string, Coverage['percent']> = { guilherme: { kcal: 104, protein: 91, carbs: 90, fat: 128 }, marina: { kcal: 106, protein: 97, carbs: 92, fat: 128 } };
+  const covered: Record<string, Coverage['percent']> = { guilherme: { kcal: 95, protein: 101, carbs: 91, fat: 94 }, marina: { kcal: 96, protein: 110, carbs: 87, fat: 96 } };
   return {
     ...menu,
-    meals: menu.meals.map((m) => withFlexible(m, m.date === SATURDAY ? adjusted : [])),
+    // A recipe with a flexible ingredient stays at one serving (RF-ALI-CARDAPIO-017).
+    meals: menu.meals.map((m) => (m.date === SATURDAY ? withFlexible({ ...m, servings: m.servings.map((s) => ({ ...s, servings: FLEXIBLE_SERVINGS[m.meal]?.[s.memberId] ?? 1 })) }, adjusted) : withFlexible(m, []))),
     coverage: menu.coverage.map((c) => (c.date === SATURDAY ? { ...c, percent: covered[c.memberId] ?? c.percent } : c)),
   };
 };
@@ -111,7 +230,7 @@ const metWeek = (menu: WeeklyMenu): WeeklyMenu => ({
   coverage: menu.coverage.map((c) => (c.date === SATURDAY && c.memberId === 'marina' ? { ...c, percent: { kcal: 101, protein: 95, carbs: 98, fat: 104 } } : c)),
 });
 
-const byId = (id: string) => FAKE_MENU_RECIPES.find((r) => r.recipeId === id);
+const byId = (id: string) => [...FAKE_MENU_RECIPES, ...FAKE_PLAN_RECIPES].find((r) => r.recipeId === id);
 
 const mealOf = (date: string, meal: Meal, recipeId: string, servings: [number, number, number]): MenuMeal => dishMeal(date, meal, byId(recipeId)!, servings);
 
@@ -148,6 +267,21 @@ const week = (weekStart: string, menuId: string, mealCount = 28): WeeklyMenu => 
   if (weekStart === '2026-12-07') meals = [...days.slice(0, 6).flatMap(usualDay), mealOf(days[6]!, 'lunch', 'receita-arroz-com-frango-grelhado', [1.5, 1, 1])];
   return { menuId, weekStart, status: 'approved', includeLateSnack: false, approvedAt: `${addDays(weekStart, -1)}T20:00:00.000Z`, meals: meals.slice(0, mealCount), coverage: coverageOf(weekStart), warnings: [] };
 };
+
+/** The week before the one being planned: only its Sunday matters (prototype Cardapio, `montarCopiarPrimeiro`). */
+const planningWeek = (menu: WeeklyMenu): WeeklyMenu => {
+  const sunday = addDays(menu.weekStart, 6);
+  const meals: ReadonlyArray<readonly [Meal, string]> = [['breakfast', 'receita-mingau-de-aveia'], ['lunch', 'receita-frango-ao-curry-com-arroz'], ['afternoon_snack', 'receita-fruta-com-castanhas'], ['dinner', 'receita-sopa-de-lentilha']];
+  return { ...menu, meals: [...menu.meals.filter((m) => m.date !== sunday), ...meals.map(([meal, id]) => mealOf(sunday, meal, id, [1, 1, 1]))] };
+};
+
+/** Restrictions of the table the dish does not respect, as the service's codes. */
+const conflictsOf = (r: FakeRecipe): string[] => {
+  const rules = Object.values(RESTRICTIONS);
+  return [...r.allergens.filter((a) => rules.some((x) => x.excludedAllergens.includes(a))).map((a) => `allergen:${a}`), ...r.notForDiets.filter((d) => rules.some((x) => x.diet === d)).map((d) => `diet:${d}`)];
+};
+const macrosOf = (r: FakeRecipe): Macros => ({ kcal: r.kcal, proteinG: r.protein, carbsG: r.carbs, fatG: r.fat });
+const dishOf = (r: FakeRecipe): Dish => ({ recipeId: r.recipeId, itemKind: r.serving ? 'food' : 'recipe', name: r.name, meals: r.meals, perServing: macrosOf(r), warnings: conflictsOf(r) });
 
 /** The service's rule in small (DEC-104 items 2 and 5): per day and meal, the least used recipe compatible with every
  * member's restrictions (at most twice a week while there is another), then the name; none leaves the meal empty. */
@@ -223,6 +357,8 @@ export interface FakeMenuState {
   menus: Record<string, WeeklyMenu>;
   /** Adults with a macro target (the guide's first step). */
   withTargets: ReadonlyArray<string>;
+  /** A menu was discarded: the guide does not come back (RN-ALI-CARDAPIO-025). */
+  hadMenu?: boolean;
   /** Members who dismissed the guide. */
   guideDismissed: ReadonlyArray<string>;
   /** Warnings each member dismissed, by week; any change to the menu forgets them (RN-ALI-CARDAPIO-015). */
@@ -244,7 +380,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
   const firstRecipes = ['receita-pao-com-ovos-mexidos', 'receita-frango-ao-curry-com-arroz', 'receita-arroz-com-frango-grelhado', 'receita-salada-de-grao-de-bico'];
   return {
     persona,
-    recipes: empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
+    recipes: persona === 'planning' ? FAKE_PLAN_RECIPES : empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
     foods: [],
     dismissedWarnings: {},
     withTargets: first ? ['guilherme'] : ['guilherme', 'marina'],
@@ -256,7 +392,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
           '2026-11-16': week('2026-11-16', 'cardapio-2026-11-16', 26),
           '2026-11-23': week('2026-11-23', 'cardapio-2026-11-23'),
           '2026-11-30': week('2026-11-30', 'cardapio-2026-11-30'),
-          '2026-12-07': persona === 'flexible' ? flexibleWeek(week('2026-12-07', 'cardapio-2026-12-07')) : persona === 'targetMet' ? metWeek(week('2026-12-07', 'cardapio-2026-12-07')) : week('2026-12-07', 'cardapio-2026-12-07'),
+          '2026-12-07': persona === 'planning' ? planningWeek(week('2026-12-07', 'cardapio-2026-12-07')) : persona === 'flexible' ? flexibleWeek(week('2026-12-07', 'cardapio-2026-12-07')) : persona === 'targetMet' ? metWeek(week('2026-12-07', 'cardapio-2026-12-07')) : week('2026-12-07', 'cardapio-2026-12-07'),
         },
     shopping: empty || first ? { ready: true, toBuy: [], checked: [] } : FAKE_SHOPPING,
     shoppingBefore: null,
@@ -266,7 +402,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
 
 const wait = (ms: number) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
 
-export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState(), latency = 0): MenuGateway {
+export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState(), latency = 0, generatingMs = latency * 20): MenuGateway {
   const today = FAKE_TODAY;
   const isPast = (weekStart: string) => addDays(weekStart, 6) < today; // the service rule (DEC-333)
   const self = () => (state.persona === 'dependent' ? 'lia' : 'guilherme');
@@ -289,6 +425,55 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
   };
   const order = (m: Meal) => ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'].indexOf(m);
   const same = (a: Slot, b: Slot) => a.date === b.date && a.meal === b.meal;
+  const recoverOrder = (meals: MenuMeal[]) => [...meals].sort((a, b) => order(a.meal) - order(b.meal));
+  const catalog = () => [...state.recipes, ...state.foods];
+  const keepingKcal = (before: MenuMeal, after: MenuMeal): MenuMeal => ({
+    ...after,
+    servings: after.servings.map((s) =>
+      s.manual || !TARGETS[s.memberId] || after.flexibleIngredients
+        ? s
+        : { ...s, servings: Math.min(3, Math.max(0.5, Math.round((valuesOf(before, portionOf(before, s.memberId)).kcal / after.perServing.kcal) * 4) / 4)) },
+    ),
+  });
+  /** The meals of the menu after CMD-UpdateMenuMeal, or as its preview shows them. */
+  const changed = (menu: WeeklyMenu, input: MealChange): MenuMeal[] => {
+    const current = menu.meals.find((m) => same(m, input));
+    const others = menu.meals.filter((m) => m !== current);
+    if (!input.recipeId && !input.servings?.length && !input.ingredientAmounts?.length && !input.recalculate) {
+      if (!current) throw new MenuError('meal-not-found');
+      return others;
+    }
+    const dish = input.recipeId ? catalog().find((r) => r.recipeId === input.recipeId) : undefined;
+    if (input.recipeId && !dish) throw new MenuError('recipe-not-found');
+    const base = dish ? dishMeal(input.date, input.meal, dish, [1, 1, 1]) : current;
+    if (!base) throw new MenuError('recipe-required');
+    const back = (memberId: string) => input.recalculate?.includes(memberId) ?? false;
+    const servings = MEMBERS.map(({ memberId }) => {
+      const manual = input.servings?.find((s) => s.memberId === memberId);
+      if (manual) return { memberId, servings: manual.servings, manual: true };
+      const had = current?.servings.find((s) => s.memberId === memberId);
+      if (had?.manual && !back(memberId)) return had;
+      return (dish || back(memberId) ? undefined : had) ?? { memberId, servings: 1, manual: false };
+    });
+    const kept = (manual: boolean): Amounts =>
+      (input.recipeId ? [] : (current?.flexibleIngredients ?? [])).flatMap((i) => i.members.flatMap((m) => (m.adjusted && m.manual === manual && !back(m.memberId) ? [{ foodId: i.foodId, memberId: m.memberId, amount: m.amount }] : [])));
+    const calculated: Amounts = Object.entries(ADJUSTED).flatMap(([foodId, members]) => Object.entries(members).flatMap(([memberId, amount]) => (back(memberId) ? [{ foodId, memberId, amount }] : [])));
+    const next = { ...base, servings };
+    return [...others, state.persona === 'flexible' || state.persona === 'planning' ? withFlexible(next, [...kept(false), ...calculated], [...(input.ingredientAmounts ?? []), ...kept(true)]) : next];
+  };
+  /** The menu of the step by step: what was chosen, day by day, and a warning for each meal left open. */
+  const planned = (weekStart: string, choices: ReadonlyArray<MealChoice>, lateSnack: boolean) => {
+    const slots = MEALS.filter((m) => m !== 'late_snack' || lateSnack);
+    const days = weekDays(weekStart).filter((d) => d >= today);
+    const chosen = (date: string, meal: Meal) => choices.find((c) => same(c, { date, meal }));
+    return {
+      meals: days.flatMap((date) => fitDay(slots.flatMap((meal) => {
+        const dish = catalog().find((r) => r.recipeId === chosen(date, meal)?.recipeId);
+        return dish ? [dishMeal(date, meal, dish, [1, 1, 1])] : [];
+      }), slots).meals),
+      warnings: days.flatMap((date) => slots.filter((meal) => !chosen(date, meal)).map((meal) => `empty-meal:${date}:${meal}`)),
+    };
+  };
 
   return {
     async getContext() {
@@ -303,18 +488,19 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       if (!menu) return null;
       const dismissed = state.dismissedWarnings[menu.weekStart]?.[self()] ?? [];
       const warnings = (menu.warnings ?? []).filter((w) => !dismissed.includes(w));
-      if (state.persona !== 'dependent') return { ...structuredClone(menu), warnings };
-      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:') && (!w.startsWith('targets-changed:') || w === `targets-changed:${self()}`)) };
+      const dayTotals = totalsOf(menu.meals);
+      if (state.persona !== 'dependent') return { ...structuredClone(menu), dayTotals, warnings };
+      return { ...structuredClone(menu), coverage: [], dayTotals: dayTotals.filter((t) => t.memberId === self()), warnings: warnings.filter((w) => !w.startsWith('coverage:') && (!w.startsWith('targets-changed:') || w === `targets-changed:${self()}`)) };
     },
     async generateMenu(_familyId, weekStart, options) {
       // Generating takes a few seconds in the service (ADR-0050): long enough to see the `gerando` state.
-      await wait(latency * 20);
+      await wait(generatingMs);
       adult();
       if (isPast(weekStart)) throw new MenuError('past-week');
       const dishes = [...state.recipes, ...state.foods];
       if (dishes.length === 0) throw new MenuError('no-recipes');
       if (state.menus[weekStart] && !options.replaceExisting) throw new MenuError('menu-exists');
-      const { meals, warnings } = planWeek(dishes, weekDays(weekStart), options.includeLateSnack);
+      const { meals, warnings } = options.choices ? planned(weekStart, options.choices, options.includeLateSnack) : planWeek(dishes, weekDays(weekStart), options.includeLateSnack);
       const menu: WeeklyMenu = {
         menuId: `cardapio-gerado-${++state.seq}`,
         weekStart,
@@ -323,7 +509,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
         approvedAt: null,
         meals,
         coverage: coverageOf(weekStart),
-        warnings: [...warnings, ...[1, 3, 5].map((d, i) => `coverage:marina:${addDays(weekStart, d)}:protein:${[82, 85, 88][i]}`)],
+        warnings: options.choices ? warnings : [...warnings, ...[1, 3, 5].map((d, i) => `coverage:marina:${addDays(weekStart, d)}:protein:${[82, 85, 88][i]}`)],
       };
       save(recover(menu, menu.meals as MenuMeal[]));
       return { menuId: menu.menuId, warnings: menu.warnings ?? [] };
@@ -332,26 +518,68 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       await wait(latency);
       adult();
       const menu = find(menuId);
-      const current = menu.meals.find((m) => same(m, input));
-      let meals = menu.meals.filter((m) => m !== current);
-      if (input.recipeId || input.servings?.length || input.ingredientAmounts?.length) {
-        const base = input.recipeId ? mealOf(input.date, input.meal, input.recipeId, [1, 1, 1]) : current;
-        if (!base) throw new MenuError('recipe-required');
-        if (input.recipeId && !byId(input.recipeId)) throw new MenuError('recipe-not-found');
-        const servings = MEMBERS.map((m) => {
-          const manual = input.servings?.find((s) => s.memberId === m.memberId);
-          const kept = current?.servings.find((s) => s.memberId === m.memberId && s.manual);
-          const auto = input.recipeId ? base.servings.find((s) => s.memberId === m.memberId)! : (current?.servings.find((s) => s.memberId === m.memberId) ?? { memberId: m.memberId, servings: 1, manual: false });
-          return manual ? { memberId: m.memberId, servings: manual.servings, manual: true } : (kept ?? auto);
-        });
-        const kept = (manual: boolean): Amounts =>
-          (input.recipeId ? [] : (current?.flexibleIngredients ?? [])).flatMap((i) => i.members.flatMap((m) => (m.adjusted && m.manual === manual ? [{ foodId: i.foodId, memberId: m.memberId, amount: m.amount }] : [])));
-        const next = { ...base, servings };
-        meals = [...meals, state.persona === 'flexible' ? withFlexible(next, kept(false), [...(input.ingredientAmounts ?? []), ...kept(true)]) : next];
-      } else if (!current) {
-        throw new MenuError('meal-not-found');
-      }
-      save(recover(menu, meals));
+      save(recover(menu, changed(menu, input)));
+    },
+    async previewDay(_familyId, input) {
+      await wait(latency);
+      adult();
+      const { date, choices, includeLateSnack = choices.some((c) => c.meal === 'late_snack' && c.recipeId) } = input;
+      const known = (id: string) => catalog().find((r) => r.recipeId === id);
+      const slots = MEALS.filter((m) => m !== 'late_snack' || includeLateSnack);
+      const usable = choices.filter((c) => c.recipeId === null || known(c.recipeId));
+      const chosenToday = usable.filter((c) => c.date === date && slots.includes(c.meal));
+      const own = chosenToday.flatMap((c) => (c.recipeId ? [dishMeal(date, c.meal, known(c.recipeId)!, [1, 1, 1])] : []));
+      const day = fitDay(recoverOrder(own), chosenToday.map((c) => c.meal));
+      const used = new Set(usable.flatMap((c) => (c.recipeId ? [c.recipeId] : [])));
+      const fits = (meal: Meal) => catalog().filter((r) => conflictsOf(r).length === 0 && (r.meals.includes(meal) || (meal === 'late_snack' && r.meals.includes('afternoon_snack'))));
+      const { suggestFor } = input;
+      const preview: DayPreview = {
+        date,
+        partial: chosenToday.length < slots.length,
+        meals: day.meals.map(({ meal, recipeId, recipeName, perServing, servings, flexibleIngredients }) => ({ meal, recipeId, recipeName, perServing, servings, flexibleIngredients, warnings: conflictsOf(known(recipeId)!) })),
+        coverage: day.coverage,
+        suggestions: suggestFor
+          ? fits(suggestFor)
+              .sort((a, b) => Number(used.has(a.recipeId)) - Number(used.has(b.recipeId)))
+              .slice(0, 3)
+              .map((r) => ({ recipeId: r.recipeId, name: r.name, perServing: macrosOf(r), flexibleNames: (FLEXIBLE[r.recipeId] ?? []).map(([, name]) => name) }))
+          : [],
+        unavailable: choices.filter((c) => c.recipeId !== null && !known(c.recipeId)).map(({ date: d, meal }) => ({ date: d, meal })),
+      };
+      const completed = () => {
+        const out = [...usable];
+        for (const [weekday, d] of weekDays(mondayOf(date)).entries()) {
+          if (d < date) continue;
+          for (const meal of slots.filter((m) => !out.some((c) => c.date === d && c.meal === m))) {
+            const uses = (r: FakeRecipe) => out.filter((c) => c.recipeId === r.recipeId).length;
+            const planned = state.persona === 'planning' ? PLAN_WEEK[weekday]?.[meal] : undefined;
+            const options = fits(meal);
+            const pick = options.find((r) => r.recipeId === planned) ?? options.sort((a, b) => uses(a) - uses(b))[0];
+            if (pick) out.push({ date: d, meal, recipeId: pick.recipeId });
+          }
+        }
+        return out;
+      };
+      const adjusted = ({ meal, recipeId, recalculate = [] }: NonNullable<typeof input.adjust>) => {
+        const menu = state.menus[mondayOf(date)];
+        if (!menu) throw new MenuError('menu-not-found');
+        const before = menu.meals.find((m) => same(m, { date, meal }));
+        const meals = changed(menu, { date, meal, ...(recipeId ? { recipeId } : {}), recalculate });
+        const after = meals.find((m) => same(m, { date, meal }))!;
+        // RN-ALI-CARDAPIO-009: the new dish keeps the calories each member with a target had.
+        const kept = recipeId && before && before.recipeId !== recipeId ? keepingKcal(before, after) : after;
+        return { meal: kept, dayTotals: totalsOf(meals.map((m) => (m === after ? kept : m)).filter((m) => m.date === date)) };
+      };
+      return structuredClone({
+        ...preview,
+        ...(input.listDishes ? { dishes: catalog().map(dishOf) } : {}),
+        ...(input.complete ? { completed: completed() } : {}),
+        ...(input.adjust ? { adjusted: adjusted(input.adjust) } : {}),
+      });
+    },
+    async getTargets(_familyId, memberId) {
+      await wait(latency);
+      return state.withTargets.includes(memberId) ? (TARGETS[memberId] ?? null) : null;
     },
     async approveMenu(_familyId, menuId) {
       await wait(latency);
@@ -375,6 +603,21 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       const meals = [...menu.meals.filter((m) => !to.some((t) => same(t, m))), ...to.map((t) => ({ ...source, date: t.date, meal: t.meal, servings: source.servings.map((s) => ({ ...s })) }))];
       save(recover(menu, meals));
     },
+    async clearDay(_familyId, menuId, date) {
+      await wait(latency);
+      adult();
+      const menu = find(menuId);
+      const meals = menu.meals.filter((m) => m.date !== date);
+      if (meals.length === menu.meals.length) throw new MenuError('day-already-empty');
+      save({ ...recover(menu, meals), warnings: (menu.warnings ?? []).filter((w) => !w.includes(date)), coverage: menu.coverage.map((c) => (c.date === date ? { ...c, percent: { kcal: 0, protein: 0, carbs: 0, fat: 0 } } : c)) });
+    },
+    async discardMenu(_familyId, menuId) {
+      await wait(latency);
+      adult();
+      const { weekStart } = find(menuId);
+      state.menus = Object.fromEntries(Object.entries(state.menus).filter(([week]) => week !== weekStart));
+      state.hadMenu = true;
+    },
     async duplicateWeek(_familyId, sourceWeekStart, targetWeekStart, replaceExisting) {
       await wait(latency);
       adult();
@@ -393,10 +636,6 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
         coverage: coverageOf(targetWeekStart),
         warnings: [],
       });
-    },
-    async listRecipes() {
-      await wait(latency);
-      return state.recipes.map(({ recipeId, name, meals, kcal }) => ({ recipeId, name, meals, kcal }));
     },
     async getRecipe(_familyId, recipeId) {
       await wait(latency);
@@ -433,7 +672,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
         recipeStep('snack', ['afternoon_snack', 'late_snack'], 2),
       ];
       const guide: MenuGuide = {
-        visible: me !== 'lia' && Object.keys(state.menus).length === 0 && !state.guideDismissed.includes(me),
+        visible: me !== 'lia' && Object.keys(state.menus).length === 0 && !state.hadMenu && !state.guideDismissed.includes(me),
         completedSteps: steps.filter((s) => s.done).length,
         steps,
       };

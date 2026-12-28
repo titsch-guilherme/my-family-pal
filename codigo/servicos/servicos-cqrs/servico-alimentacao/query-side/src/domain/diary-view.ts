@@ -41,6 +41,7 @@ export interface DiaryEntryRecord {
     readonly recipeAmount: number;
     readonly amount: number;
     readonly values: Macros;
+    readonly nutrients?: Readonly<Record<string, number>>;
   }>;
   readonly recordedBy: string;
   readonly recordedAt: string;
@@ -193,6 +194,22 @@ export const ingredientView = ({ foodId, name, unit, measure, flexible, recipeAm
   recipeValues: scaled(values, 1),
   values: scaled(values, recipeAmount > 0 ? amount / recipeAmount : 1),
 });
+
+/** What the dish of an entry is worth without the changes to its ingredients, which are only of that entry (RN-ALI-DIARIO-022). */
+export function wholeDish({ values, nutrients, ingredients }: DiaryEntryRecord): Pick<DiaryEntryRecord, 'values' | 'nutrients'> {
+  const changed = (ingredients ?? []).filter((i) => i.recipeAmount > 0 && i.amount !== i.recipeAmount);
+  if (changed.length === 0) return { values, nutrients };
+  const back = (value: number, of: (i: (typeof changed)[number]) => number) => round1(Math.max(0, changed.reduce((sum, i) => sum + of(i) * (1 - i.amount / i.recipeAmount), value)));
+  return {
+    values: {
+      kcal: back(values.kcal, (i) => i.values.kcal),
+      proteinG: back(values.proteinG, (i) => i.values.proteinG),
+      carbsG: back(values.carbsG, (i) => i.values.carbsG),
+      fatG: back(values.fatG, (i) => i.values.fatG),
+    },
+    nutrients: Object.fromEntries(Object.entries(nutrients).map(([id, value]) => [id, back(value, (i) => i.nutrients?.[id] ?? 0)])),
+  };
+}
 
 /** The entry as GetFoodDiary returns it. */
 export function entryView(entry: DiaryEntryRecord, restrictions: RestrictionsRecord | undefined) {

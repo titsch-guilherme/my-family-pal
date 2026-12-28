@@ -126,7 +126,8 @@ O login por e-mail e senha do produto existe nos dois ambientes e é decidido pe
 | Fluxo `USER_PASSWORD_AUTH` nos clientes do Cognito, autocadastro com código por e-mail, política de senha de 10 caracteres | ligado | ligado (os gatilhos recusam enquanto a flag estiver desligada) |
 | Remetente dos códigos de e-mail do Cognito | padrão do Cognito | SES, `no-reply@my-family-pal.com` (sair do sandbox antes de ligar a flag) |
 | Segredo `mfp/<env>/identity/sign-up-signing-key` (assinatura do autocadastro pelo serviço) | existe | existe |
-| Rotas `CMD-CreateTestAccount` e `CMD-DeleteTestAccount` | existem, com chave | não existem |
+| Rotas `CMD-CreateTestAccount`, `CMD-DeleteTestAccount` e `CMD-SetTestAccountMcpAccess` | existem, com chave | não existem |
+| App client `mcp-e2e` e parâmetro `/mfp/<env>/auth/mcp-test-client-id` (RF-IA-MCP-009) | existem | não existem |
 | Expurgo diário de contas de teste com mais de 24 h | existe | não existe |
 | Flag `auth.password-sign-in.enabled` (AppConfig, perfil `flags` de `mfp-<env>-flags`) | ligada pelo catálogo | desligada pelo catálogo, até o OK do responsável |
 | Parâmetro `auth_password_sign_in_ui_enabled` (Firebase Remote Config) | `true` em `my-family-pal-dev` | `false` em `my-family-pal`, até o OK do responsável |

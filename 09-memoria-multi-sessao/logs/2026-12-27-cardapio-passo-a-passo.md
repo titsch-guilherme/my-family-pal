@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: "Cardápio passo a passo, ajuste por barra com o impacto no dia e ingredientes no diário: r34 do 02 aprovada em 2026-12-27 (DEC-2360, ADR-0092); requisitos no PR da rodada, código ainda por fazer"
+resumo: "Cardápio passo a passo, ajuste por barra com o impacto no dia e ingredientes no diário: r34 do 02 aprovada em 2026-12-27 (DEC-2360, ADR-0092); r35 com limpar e descartar; serviço e web feitos, Android e iPhone em threads próprias"
 ---
 # 2026-12-27: Cardápio passo a passo e ingredientes no diário
 
@@ -21,3 +21,6 @@ resumo: "Cardápio passo a passo, ajuste por barra com o impacto no dia e ingred
 - **Serviço, 2026-12-28:** o gerador muda o ingrediente flexível, do mínimo ao triplo, e mantém 1 porção; `PreviewMenuDay` calcula o dia do passo a passo e o ajuste de uma refeição sem gravar; `GenerateWeeklyMenu` recebe o plano montado; o registro do diário guarda os ingredientes. A ferramenta do assistente para limpar e descartar muda textos do web, por isso os dois comandos vão no PR do cardápio no web. **Exceção (DEC-2366), 01:56 UTC:** Guilherme aceitou o PR do serviço e o do cardápio no web com o `RF-ALI-CARDAPIO-014` a revalidar nos celulares.
 - Para a próxima rodada do 02 (revisão do PR 961): C01, C02 e C05 do `RF-ALI-DIARIO-006` ainda planejam dois itens no mesmo jantar; a DEC-2362 diz um prato por refeição.
 - **Diário no web, 2026-12-28:** ingredientes de cada prato, barras e "Outros ingredientes" ao registrar e ao alterar, e "Comi o planejado" só na refeição sem registro (`RF-ALI-DIARIO-018`, `-019` e C06 do `-006`). Ao alterar, a quantidade do cardápio vem de `plannedMeals`, no `GetFoodDiary`. Junto, correções mecânicas nos protótipos do Diário, de Adicionar alimento e do Cardápio (DIV-2364, achada pelo Android, e DIV-2365).
+- **Cardápio no web, 2026-12-28:** ajustar a refeição por barra com o impacto no dia, montar passo a passo, a cena de geração, limpar o dia e descartar o cardápio, num PR só (DEC-2367, a revisar). `PreviewMenuDay` calcula; o web não refaz conta do gerador. A montagem fica guardada no aparelho até virar cardápio.
+- **Achados da revisão do PR 969 e do 966, no mesmo PR:** "Recentes" mostra o prato inteiro, sem o ajuste daquele registro, porque registrar por ali grava a receita inteira; o limite de avisos do cardápio passou de 20 para 60, porque uma semana montada pode ter até 35 refeições vazias, além dos avisos de cobertura. **Fica como está:** no "Comi o planejado", uma linha sem lista de ingredientes ao lado de outra com barra soma só as calorias; exige dois pratos na mesma refeição, o que a DEC-2362 não permite.
+- **Falta depois do PR:** as jornadas web em dev (C06 do `RF-ALI-DIARIO-006`, `-018` e `-019`; `RF-ALI-CARDAPIO-014` a `-020`) e a resposta do Guilherme aos textos em inglês e aos que as telas não mostram.

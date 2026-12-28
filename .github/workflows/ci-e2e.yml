@@ -38,3 +38,6 @@ jobs:
       - name: Web journeys (Playwright)
         working-directory: codigo/e2e-web
         run: node scripts/check-black-box.mjs
+      - name: Channel journeys (MCP)
+        working-directory: codigo/e2e-channels
+        run: node ../e2e-web/scripts/check-black-box.mjs journeys support
