@@ -92,9 +92,25 @@ onFlowComplete:
     visible: ".*Por dia da semana.*"
     timeout: 10000
 - tapOn: ".*Por dia da semana.*"
-- extendedWaitUntil:
-    visible: "Segunda: Treino A"
-    timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Segunda: Treino A"
+          timeout: 10000
+# No iPhone o dia e o treino dele são dois textos do mesmo campo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Horário de Segunda"
+          timeout: 10000
+      - assertVisible:
+          text: "Treino A"
+          leftOf: "Horário de Segunda"
+          above: "Terça"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN

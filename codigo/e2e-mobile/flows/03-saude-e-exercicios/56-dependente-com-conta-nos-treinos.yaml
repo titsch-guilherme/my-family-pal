@@ -122,6 +122,16 @@ onFlowComplete:
       NOME: "Treino da Lia"
 - tapOn: "Iniciar este treino"
 - runFlow: ../../subflows/plano-fazer-treino.yaml
+# Quem salva a sessão volta ao dia do treino, e "hoje" fica na visão geral. No iPhone o subfluxo já vai para lá.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Visão geral"
+          timeout: 20000
+      - tapOn: "Visão geral"
+      - waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
     env:

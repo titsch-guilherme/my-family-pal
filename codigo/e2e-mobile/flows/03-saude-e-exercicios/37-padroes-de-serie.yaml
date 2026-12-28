@@ -349,7 +349,11 @@ onFlowComplete:
     text: "2 × 12.*"
     below: "Remada curvada com barra"
 - takeScreenshot: ${PLAT}-e2e-03-37-dependente
-- runFlow: ../../subflows/voltar.yaml
+# No iPhone o treino é uma aba da mesma tela: não há de onde voltar.
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/voltar.yaml
 - runFlow:
     file: ../../subflows/abrir-proprio-perfil.yaml
     env:
