@@ -10519,6 +10519,148 @@
       ],
       "nota": "Diário alimentar (módulo 02): resumo compacto e selo de favorito em Adicionar alimento (DEC-102)."
     },
+    "diary.plannedForYou": {
+      "en-US": "In the menu for you: {amount}",
+      "pt-BR": "No cardápio para você: {amount}",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.plannedForMember": {
+      "en-US": "In the menu for {member}: {amount}",
+      "pt-BR": "No cardápio para {member}: {amount}",
+      "parametros": [
+        "member",
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.otherIngredients": {
+      "en-US": "Other ingredients",
+      "pt-BR": "Outros ingredientes",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.ingredientMissing": {
+      "en-US": "Missing one? Take it out or change the amount.",
+      "pt-BR": "Faltou algum? Tire ou mude a quantidade.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.withoutIngredients": {
+      "en-US": "Without {names}",
+      "pt-BR": "Sem {names}",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.ingredientChanged": {
+      "en-US": "{name} in another amount",
+      "pt-BR": "{name} em outra quantidade",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.ingredientsChanged": {
+      "en-US": "{names} in other amounts",
+      "pt-BR": "{names} com outra quantidade",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.notUsed": {
+      "en-US": "Not used",
+      "pt-BR": "Não usei",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.amountOfIngredient": {
+      "en-US": "Amount of {food}",
+      "pt-BR": "Quantidade de {food}",
+      "parametros": [
+        "food"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.onlyThisEntry": {
+      "en-US": "Changes only this entry. The menu and the recipe stay as they are.",
+      "pt-BR": "Muda só este registro. O cardápio e a receita ficam como estão.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.backToRecipe": {
+      "en-US": "Back to the recipe",
+      "pt-BR": "Voltar à receita",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.keepOneIngredient": {
+      "en-US": "At least one ingredient stays in the dish.",
+      "pt-BR": "Fica pelo menos um ingrediente no prato.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.uncheckDishInstead": {
+      "en-US": "At least one ingredient stays. To not log the dish, uncheck it.",
+      "pt-BR": "Fica pelo menos um ingrediente. Para não registrar o prato, desmarque o prato.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.moreIngredient": {
+      "en-US": "1 more ingredient",
+      "pt-BR": "Mais 1 ingrediente",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.moreIngredients": {
+      "en-US": "{count} more ingredients",
+      "pt-BR": "Mais {count} ingredientes",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
     "nutrition.favorite": {
       "en-US": "Favorite",
       "pt-BR": "Favorito",
@@ -15686,7 +15828,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:foods"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
@@ -15723,8 +15866,9 @@
       "pt-BR": "Ingredientes flexíveis",
       "destinos": [
         "android:menu",
-        "web:menu",
-        "ios:menu"
+        "web:foods",
+        "ios:menu",
+        "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15818,6 +15962,55 @@
         "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.inRecipe": {
+      "en-US": "In the recipe: {amount}",
+      "pt-BR": "Na receita: {amount}",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "menu.barValue": {
+      "en-US": "{amount}, in the recipe: {reference}",
+      "pt-BR": "{amount}, na receita: {reference}",
+      "parametros": [
+        "amount",
+        "reference"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "menu.foodInUnit": {
+      "en-US": "{food}, in {unit}",
+      "pt-BR": "{food}, em {unit}",
+      "parametros": [
+        "food",
+        "unit"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "menu.notIncluded": {
+      "en-US": "Left out",
+      "pt-BR": "Não entra",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "menu.kcalAmount": {
+      "en-US": "{kcal} kcal",
+      "pt-BR": "{kcal} kcal",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
     },
     "shopping.title": {
       "en-US": "Shopping list",
@@ -20841,18 +21034,11 @@
         "android:workouts"
       ]
     },
-    "summary.workoutChanged": {
-      "en-US": "The workout changed after this session. Nothing was updated.",
-      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
-      "destinos": [
-        "android:workouts"
-      ],
-      "nota": "Texto de antes da DEC-2293. Sai quando o Android usar `summary.workoutEdited`."
-    },
     "summary.workoutEdited": {
       "en-US": "The workout changed after this session started. Nothing was updated.",
       "pt-BR": "O treino mudou depois que esta sessão começou. Nada foi atualizado.",
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],
@@ -21601,6 +21787,7 @@
       "en-US": "Goal updated.",
       "pt-BR": "Objetivo atualizado.",
       "destinos": [
+        "android:goals",
         "ios:goals",
         "web:goals"
       ]
@@ -22524,6 +22711,7 @@
       "en-US": "Entry deleted.",
       "pt-BR": "Registro excluído.",
       "destinos": [
+        "android:goals",
         "ios:goals",
         "web:goals"
       ]
@@ -26220,86 +26408,6 @@
     "opsLogin.recoverAudited": {
       "en-US": "The change is recorded in the audit trail.",
       "pt-BR": "A troca entra na trilha.",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientTitle": {
-      "en-US": "Connect MCP client",
-      "pt-BR": "Conectar cliente MCP",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientBody": {
-      "en-US": "{client} wants to access the backoffice as {name}",
-      "pt-BR": "{client} quer acessar o backoffice como {name}",
-      "parametros": [
-        "client",
-        "name"
-      ],
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.client": {
-      "en-US": "Client",
-      "pt-BR": "Cliente",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientRegistered": {
-      "en-US": "{client} (registered by the team)",
-      "pt-BR": "{client} (cadastrado pela equipe)",
-      "parametros": [
-        "client"
-      ],
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.access": {
-      "en-US": "Access",
-      "pt-BR": "Acesso",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.accessByRole": {
-      "en-US": "The tools of your role: {role}",
-      "pt-BR": "As ferramentas do seu papel: {role}",
-      "parametros": [
-        "role"
-      ],
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.validity": {
-      "en-US": "Valid for",
-      "pt-BR": "Validade",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.validityBody": {
-      "en-US": "1 hour, renewed while the session lasts (up to 8 hours)",
-      "pt-BR": "1 hora, renovada enquanto a sessão durar (até 8 horas)",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientNote": {
-      "en-US": "Anything that changes data still asks for your confirmation each time, and anything irreversible asks for the passkey. Everything is recorded in the audit trail with the \"mcp\" channel.",
-      "pt-BR": "O que mudar dados ainda pede a sua confirmação a cada vez, e o que for irreversível pede a passkey. Tudo entra na trilha com o canal \"mcp\".",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.allow": {
-      "en-US": "Allow",
-      "pt-BR": "Permitir",
       "destinos": [
         "web:admin-shell"
       ]

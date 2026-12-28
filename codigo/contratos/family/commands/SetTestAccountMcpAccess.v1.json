@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/SetTestAccountMcpAccess.v1.json",
+  "title": "SetTestAccountMcpAccess",
+  "description": "Libera ou retira o acesso ao MCP de uma conta de teste E2E, com as mesmas condições da liberação pelo backoffice: só adulto ativo com família. O histórico do acesso diz que foi o teste. Repetir o mesmo valor não muda nada. O aviso continua sendo aceito pela própria conta. Mesmas condições de CreateTestAccount. Resposta: `{ granted }`.",
+  "x-contract": {
+    "id": "CMD-SetTestAccountMcpAccess",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/SetTestAccountMcpAccess",
+    "authorization": "chave de teste no cabeçalho x-mfp-test-key (sem login, sem Idempotency-Key)",
+    "events": [
+      "EVT-MemberMcpAccessGranted",
+      "EVT-MemberMcpAccessRevoked",
+      "EVT-McpClientDisconnected"
+    ],
+    "requirements": [
+      "RF-IA-MCP-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "email": {
+      "type": "string",
+      "pattern": "^e2e-[a-z0-9]{10,40}@e2e\\.my-family-pal\\.test$",
+      "description": "E-mail devolvido por CreateTestAccount. Só o domínio de teste é aceito."
+    },
+    "granted": {
+      "type": "boolean",
+      "description": "true: libera; false: retira e desconecta todos os clientes."
+    }
+  },
+  "required": [
+    "email",
+    "granted"
+  ]
+}

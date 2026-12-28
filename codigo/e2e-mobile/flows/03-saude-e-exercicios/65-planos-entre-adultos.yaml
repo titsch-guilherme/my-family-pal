@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-016][RF-SAU-TREINO-018][RF-SAU-TREINO-019] 65 planos entre
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 65 — Planos entre dois adultos (módulo 03, Android). Caixa preta contra dev (ADR-0066): duas contas num
+# Jornada 65 — Planos entre dois adultos (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): duas contas num
 # aparelho, uma por vez. O Bruno entra na família da Ana, muda os próprios padrões de série e monta um plano; a Ana monta
 # um treino para ele, copia o plano dela para o perfil dele, vê os planos guardados da família e escolhe o do Bruno.
 # Nada é simulado.
@@ -110,7 +111,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
-    visible: "2 × 12 · 2 × 60 s por tempo · descanso 1:30"
+    visible: "2 × 12.·.2 × 60 s por tempo.·.descanso 1:30"
     timeout: 20000
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
@@ -216,7 +217,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Copiar “Plano da Ana” para…"
     timeout: 10000
-- assertVisible: "Adulto.·.substitui o plano ativo, que fica guardado"
+# No iPhone a linha é lida inteira, com o nome na frente ("Bruno, Adulto · …").
+- assertVisible: ".*Adulto.·.substitui o plano ativo, que fica guardado"
 - waitForAnimationToEnd
 - tapOn: "Copiar"
 - extendedWaitUntil:
@@ -250,10 +252,10 @@ onFlowComplete:
     direction: UP
 - tapOn: "Ações do plano de treino"
 - extendedWaitUntil:
-    visible: "Guardados da família e treinos livres"
+    visible: ".*Guardados da família e treinos livres"
     timeout: 10000
 - waitForAnimationToEnd
-- tapOn: "Guardados da família e treinos livres"
+- tapOn: ".*Guardados da família e treinos livres"
 - extendedWaitUntil:
     visible: "Plano de treino ativo"
     timeout: 30000
@@ -264,21 +266,21 @@ onFlowComplete:
     visible: "Planos guardados da família"
     timeout: 20000
 - scrollUntilVisible:
-    element: "Bruno.*.·.Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.guardado em .*"
+    element: ".*Bruno.*.·.Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.guardado em .*"
     direction: DOWN
 - scrollUntilVisible:
-    element: "Livre da Ana"
+    element: "(.*, )?Livre da Ana(, .*)?"
     direction: DOWN
 - assertVisible:
-    text: "Livre da Ana"
+    text: "(.*, )?Livre da Ana(, .*)?"
     below: "Treinos livres"
 - takeScreenshot: ${PLAT}-e2e-03-65-planos-de-treino
 
 # Ela escolhe o plano guardado do Bruno: recebe uma cópia, que vira o plano ativo dela (TREINO-018 C04).
 - scrollUntilVisible:
-    element: "Plano do Bruno"
+    element: "(.*, )?Plano do Bruno(, .*)?"
     direction: UP
-- tapOn: "Plano do Bruno"
+- tapOn: "(.*, )?Plano do Bruno(, .*)?"
 - extendedWaitUntil:
     visible: "Usar uma cópia"
     timeout: 10000
@@ -301,17 +303,17 @@ onFlowComplete:
     direction: UP
 - tapOn: "Ações do plano de treino"
 - extendedWaitUntil:
-    visible: "Guardados da família e treinos livres"
+    visible: ".*Guardados da família e treinos livres"
     timeout: 10000
 - waitForAnimationToEnd
-- tapOn: "Guardados da família e treinos livres"
+- tapOn: ".*Guardados da família e treinos livres"
 - extendedWaitUntil:
     visible: "Planos guardados da família"
     timeout: 30000
 - scrollUntilVisible:
-    element: "Bruno.*.·.Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.guardado em .*"
+    element: ".*Bruno.*.·.Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.guardado em .*"
     direction: DOWN
 - scrollUntilVisible:
-    element: "Você.·.Por estrutura.·.Ciclo de 2 dias.·.1 treino, 1 folga.·.guardado em .*"
+    element: ".*Você.·.Por estrutura.·.Ciclo de 2 dias.·.1 treino, 1 folga.·.guardado em .*"
     direction: DOWN
 - takeScreenshot: ${PLAT}-e2e-03-65-plano-do-bruno-escolhido

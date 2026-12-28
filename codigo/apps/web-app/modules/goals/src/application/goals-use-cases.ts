@@ -16,10 +16,12 @@ export interface MeasureSummary {
  * The current value of an active goal is the newest entry of its measure (RN-SAU-OBJETIVO-003, RN-SAU-PROGRESSO-003).
  * The goal summary is projected after the entry and can still carry the old value on a read right after a record or a
  * body assessment (DIV-216, journey 03/08 against dev), while the history already has it; so the history decides.
+ * The start of another goal may not count for this one, which the entry says in `goalIds` (DIV-2336).
  */
 export function withLatestEntry(goal: Goal, entries: ReadonlyArray<ProgressEntry>): Goal {
   if (goal.status !== 'active') return goal;
-  const latest = latestOf(entries.filter((e) => entryKey(e) === goalKey(goal) && e.unit === goal.unit && (!e.memberId || e.memberId === goal.memberId)));
+  const counts = (e: ProgressEntry) => entryKey(e) === goalKey(goal) && e.unit === goal.unit && (!e.memberId || e.memberId === goal.memberId) && (!e.goalIds || e.goalIds.includes(goal.goalId));
+  const latest = latestOf(entries.filter(counts));
   if (!latest || latest.value === goal.currentValue) return goal;
   return { ...goal, currentValue: latest.value, ...progressOf(goal.initialValue, latest.value, goal.targetValue) };
 }

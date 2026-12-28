@@ -2,7 +2,7 @@
 // the recommended range, the calorie split and the nutrients summed in catalog order, marked partial when an item
 // lacks the value. Prototype Diario, states `refeicao` and `nutrientes`.
 
-import { Button, EmptyState, MacroSplit, NutritionFacts, ProgressBar, Screen, type NutritionFactsRow } from '@mfp/ui';
+import { Button, EmptyState, MacroSplit, MealLogItems, NutritionFacts, type NutritionFactsRow, ProgressBar, Screen } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
@@ -15,7 +15,7 @@ import { grams, joinNames, lower, nutrientName, nutrientParent, nutrientUnit, nu
 import { t } from '../texts.ts';
 import { CopyIcon, PlusIcon } from '../icons.tsx';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
-import { dayTitle, entryMeta, kcal, mealName } from './diary-format.ts';
+import { dayTitle, entryIngredients, entryMeta, kcal, mealName } from './diary-format.ts';
 import { useDiaryParams, useFoodDiary } from './use-diary.ts';
 
 const CORE = new Set(['energy', 'carbohydrate', 'protein', 'fat']);
@@ -152,17 +152,7 @@ export function MealDetailPage() {
         <div className="mfp-nutri-stack">
           <section className="mfp-nutri-panel" aria-labelledby="meal-items">
             <h2 id="meal-items">{t.diary.items}</h2>
-            <ul className="mfp-meal-log__items mfp-nutri-items">
-              {entries.map((e) => (
-                <li key={e.entryId}>
-                  <div className="mfp-meal-log__item">
-                    <span className="mfp-meal-log__item-name">{e.name}</span>
-                    {entryMeta(e) ? <span className="mfp-meal-log__item-meta">{entryMeta(e)}</span> : null}
-                    <span className="mfp-meal-log__item-kcal">{`${kcal(e.values.kcal)} kcal`}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <MealLogItems style={{ borderTop: 0 }} items={entries.map((e) => ({ id: e.entryId, name: e.name, meta: entryMeta(e) || undefined, kcal: `${kcal(e.values.kcal)} kcal`, ...entryIngredients(e) }))} />
           </section>
           <section className="mfp-nutri-panel" aria-labelledby="meal-nutrients">
             <h2 id="meal-nutrients">{t.diary.mealNutrients}</h2>

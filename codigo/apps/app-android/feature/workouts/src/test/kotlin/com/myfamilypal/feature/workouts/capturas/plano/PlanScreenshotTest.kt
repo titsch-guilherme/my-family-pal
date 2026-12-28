@@ -205,8 +205,8 @@ class PlanScreenshotTest(private val v: PlanVariant) {
         }
 
         private fun videoSheet(link: String, save: Boolean = false): (HealthWorld) -> PlanScreen = { w ->
-            val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
-            PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) }, { vm.editVideo(); vm.typeVideoLink(link); if (save) vm.saveVideo() })
+            val vm = ExerciseDetailViewModel(w.exercises)
+            PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME, adding = true), vm) }, { vm.editVideo(); vm.typeVideoLink(link); if (save) vm.saveVideo() })
         }
 
         private val pickDay3 = MfpRoute.ExerciseLibrary(mode = "pick", workoutId = LEGS1, memberId = GUILHERME)
@@ -282,12 +282,12 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Cadeirinha na parede", workoutId = LEGS1), vm) }, { vm.selectMuscle("glutes"); vm.selectMuscle("quadriceps"); vm.setLogType(LogType.Duration, TimerMode.Countdown) })
             }, scenario = "C05 Exercício por tempo"),
             PlanCase(listOf("RF-SAU-EXERCICIO-002", "RF-SAU-EXERCICIO-004"), "biblioteca-exercicios-detalhe", { w ->
-                val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
-                PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
+                val vm = ExerciseDetailViewModel(w.exercises)
+                PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME, adding = true), vm) })
             }),
             PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-detalhe-video", { w ->
-                val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
-                PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
+                val vm = ExerciseDetailViewModel(w.exercises)
+                PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME, adding = true), vm) })
             }, prepare = { w -> w.store.videos[PULLOVER] = ExerciseVideo("https://youtu.be/abc123XYZ_0", GUILHERME, LocalDate.of(2026, 12, 15)) }, scenario = "C01 Adicionar o vídeo"),
             PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-adicionar-video", videoSheet("https://youtu.be/abc123XYZ_0"), scenario = "C01 Adicionar o vídeo"),
             PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-video-invalido", videoSheet("https://example.com/video", save = true), scenario = "C03 Link que não é do YouTube"),

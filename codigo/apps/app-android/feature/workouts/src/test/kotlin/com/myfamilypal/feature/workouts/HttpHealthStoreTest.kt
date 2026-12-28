@@ -87,6 +87,9 @@ class HttpHealthStoreTest {
     /** The status FinishWorkoutSession answers with (null: accepted). */
     private var finishRefusal: HttpStatusCode? = null
 
+    /** The `result` FinishWorkoutSession answers with. */
+    private var finishResult = "{}"
+
     /** The queue on the device while the service answers FinishWorkoutSession. */
     private var queuedAtFinish: String? = null
 
@@ -121,6 +124,8 @@ class HttpHealthStoreTest {
             name == "ListFamilyMembers" -> respond(members, HttpStatusCode.OK, json)
             request.method == HttpMethod.Post && name == "FinishWorkoutSession" && finishRefusal != null ->
                 respond("""{"title":"Refused","status":${finishRefusal!!.value},"code":"x"}""", finishRefusal!!, headersOf(HttpHeaders.ContentType, "application/problem+json"))
+            request.method == HttpMethod.Post && name == "FinishWorkoutSession" ->
+                respond("""{"commandId":"c-1","status":"accepted","aggregateId":"agg-1","result":$finishResult}""", HttpStatusCode.OK, json)
             request.method == HttpMethod.Post && name == "CopyWorkout" ->
                 respond("""{"commandId":"c-1","status":"accepted","aggregateId":"w-9","result":{"workoutIds":["w-9"],"planId":null}}""", HttpStatusCode.OK, json)
             request.method == HttpMethod.Post -> respond("""{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""", HttpStatusCode.OK, json)
@@ -410,6 +415,17 @@ class HttpHealthStoreTest {
         r.savePlan(active.copy(cycle = listOf("w-1", null, null))).ok()
         assertValid("SetWorkoutPlan")
         assertEquals(JsonPrimitive("p-1"), command("SetWorkoutPlan").body!!.jsonObject["planId"])
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - quando o treino mudou e o que o servico respondeu`() = runTest {
+        assertEquals(Instant.parse("2026-12-01T10:00:00Z"), store.workoutRepository.get("w-1").ok().updatedAt)
+        val archive = HttpSessionArchive(store, cache) { user }
+        assertEquals(null, archive.save(fixtureSession).ok().workoutUpdated, "a service that does not say it yet")
+        finishResult = """{"workoutUpdated":false}"""
+        assertEquals(false, archive.save(fixtureSession).ok().workoutUpdated)
+        finishResult = """{"workoutUpdated":true}"""
+        assertEquals(true, archive.save(fixtureSession).ok().workoutUpdated)
     }
 
     @Test

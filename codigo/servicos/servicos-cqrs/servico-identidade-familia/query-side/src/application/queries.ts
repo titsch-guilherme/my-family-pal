@@ -107,7 +107,16 @@ export interface ShareLinks {
   readonly opener: InviteTokenOpener;
 }
 
-export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks, currentTermsVersion: string) => ({
+/** Address of the MCP server of the members, where the environment has one, and the notice in force (ADR-0084). */
+export interface McpOffer {
+  readonly serverUrl: string | undefined;
+  readonly noticeVersion: number;
+}
+
+/** A login renews for 30 days: after them the client is not connected anymore, also when nobody ended it. */
+const MCP_SIGN_IN_MS = 30 * 24 * 60 * 60_000;
+
+export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks, currentTermsVersion: string, mcp: McpOffer) => ({
   /**
    * QRY-GetMyContext (RF-IDF-AUTH-005): account, family, role and the dependents under the user's care. The client
    * routes from it: family -> Início; none -> "Criar sua família"; 404 -> first access (terms, RF-IDF-AUTH-011).
@@ -151,6 +160,30 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
     if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
     assertNotBlocked(user, user.familyId ? await views.getFamily(user.familyId) : undefined);
     return myPreferences(user.preferences);
+  },
+
+  /** QRY-GetMyMcpAccess (ADR-0084): who was not granted hears only that, without why (RF-IA-MCP-002 C03). */
+  getMyMcpAccess: async (actor: Actor, params: { minVersion?: number | undefined } = {}) => {
+    const user = await views.getUser(actor.userId);
+    reached(user, params.minVersion);
+    if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
+    assertNotBlocked(user, user.familyId ? await views.getFamily(user.familyId) : undefined);
+    const { mcpAccess, mcpNotice } = user;
+    if (!mcpAccess || !mcp.serverUrl) return { access: 'not_granted' as const };
+    const uses = new Map((await views.listMcpUses(user.userId)).map(({ connectionId, lastUsedAt }) => [connectionId, lastUsedAt]));
+    const over = new Date(clock.now().getTime() - MCP_SIGN_IN_MS).toISOString();
+    return {
+      access: 'granted' as const,
+      serverUrl: mcp.serverUrl,
+      notice: { currentVersion: mcp.noticeVersion, ...(mcpNotice ? { acceptedVersion: mcpNotice.version, acceptedAt: mcpNotice.acceptedAt } : {}) },
+      clients: mcpAccess.clients
+        .filter(({ connectedAt }) => connectedAt > over)
+        .toSorted((a, b) => (a.connectedAt < b.connectedAt ? 1 : -1))
+        .map(({ connectionId, name, connectedAt }) => {
+          const lastUsedAt = uses.get(connectionId);
+          return { connectionId, name, connectedAt, ...(lastUsedAt ? { lastUsedAt } : {}) };
+        }),
+    };
   },
 
   /** QRY-GetFamily (RF-IDF-FAMILIA-002). */

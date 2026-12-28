@@ -3,10 +3,11 @@ name: "[RF-SAU-EXECUCAO-016][RF-SAU-EXERCICIO-002] 43 tempo digitado e um lado d
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 43 — Tempo digitado e um lado de cada vez (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 43 — Tempo digitado e um lado de cada vez (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia digita o tempo de uma série da "Prancha" e faz uma série da "Prancha lateral" pela contagem, um lado e
 # depois o outro. O relógio é o de verdade: a segunda parte dura os dois minutos dos dois lados.
 #
@@ -52,7 +53,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "pranch"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Prancha"
     direction: DOWN
@@ -70,7 +71,7 @@ onFlowComplete:
 - tapOn: "pranch"
 - eraseText: 20
 - inputText: "corrid"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Corrida"
     direction: DOWN
@@ -94,7 +95,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "prancha"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Prancha"
     direction: DOWN
@@ -105,7 +106,7 @@ onFlowComplete:
     index: 0
 - eraseText: 30
 - inputText: "prancha lateral"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Prancha lateral"
     direction: DOWN
@@ -136,7 +137,7 @@ onFlowComplete:
 - tapOn: "Tempo da série 1"
 - eraseText: 8
 - inputText: "0:45"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - waitForAnimationToEnd
 # Fechar o teclado já registra a série; se ela ainda estiver aberta, o check a registra.
 - runFlow:

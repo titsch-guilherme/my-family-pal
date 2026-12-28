@@ -483,6 +483,8 @@ class SessionScreenTest {
         assertEquals(MfpRoute.ExerciseDetail(x.current.exercises[pullover].item.exerciseId, GUILHERME), x.navigated.single())
         assertNotNull(x.current.rest, "the clocks go on")
         assertEquals(1, x.current.exercises[pullover].pendingSet, "\"voltar\" falls on the same set")
+        x.followToDetail()
+        x.doesNotSee("Adicionar ao treino")
     }
 
     @Test

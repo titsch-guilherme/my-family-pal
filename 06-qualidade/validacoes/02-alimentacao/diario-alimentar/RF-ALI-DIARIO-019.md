@@ -37,8 +37,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `6464318303d48be8` | E1 |
-| Tela | `alimentacao/AdicionarAlimento` | `01ad1d85fefadbb8` | E1 |
-| Tela | `alimentacao/Diario` | `ee4b1fd8e06a7207` | E1 |
+| Tela | `alimentacao/AdicionarAlimento` | `216634d5e7230575` | E2 |
+| Tela | `alimentacao/Diario` | `9decb56a4fdb4ef8` | E2 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -75,18 +75,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Comi o planejado, com ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Comi o planejado, com ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Registrar uma receita com flexíveis | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Registrar uma receita com flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Mudar a porção depois do ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Mudar a porção depois do ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Não comeu o ingrediente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Não comeu o ingrediente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Receita sem flexíveis | ali | N/A | N/A — quais barras aparecem é da tela | — | — | — |
+| C05 Receita sem flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Alterar depois de registrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Alterar depois de registrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 O ajuste é só meu | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C07 O ajuste é só meu | web | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
 | C08 Registro rápido | ali | N/A | N/A — o registro rápido envia o mesmo comando, sem quantidades | — | — | — |
+| C08 Registro rápido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C09 Tirar um ingrediente que não usei | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C09 Tirar um ingrediente que não usei | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C10 Mudar a quantidade de um ingrediente não flexível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C11 Tirar um ingrediente do alimento composto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C11 Tirar um ingrediente do alimento composto | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C12 Pôr de volta ao alterar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C12 Pôr de volta ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C13 Tirar todos os ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E1 | passou |
+| C13 Tirar todos os ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -95,6 +108,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `9709dda5ba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#969; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -108,6 +122,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E1 |
+| V2 | 2026-12-28 | só web: Tela `alimentacao/AdicionarAlimento` 01ad1d85→216634d5; Tela `alimentacao/Diario` ee4b1fd8→9decb56a | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E2 |
 
 ## 5. Critérios retirados
 

@@ -94,7 +94,7 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
 
     fun open(route: MfpRoute) = when (route) {
         is MfpRoute.ExerciseLibrary -> ExerciseLibraryViewModel(world.exercises, workouts).let { vm -> show { ExerciseLibraryRoute(route, vm) } }
-        is MfpRoute.ExerciseDetail -> ExerciseDetailViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseDetailRoute(route, vm) } }
+        is MfpRoute.ExerciseDetail -> ExerciseDetailViewModel(world.exercises).let { vm -> show { ExerciseDetailRoute(route, vm) } }
         is MfpRoute.ExerciseHistory -> ExerciseHistoryViewModel(world.exercises).let { vm -> show { ExerciseHistoryRoute(route, vm) } }
         is MfpRoute.ExerciseCreate -> ExerciseCreateViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseCreateRoute(route, vm) } }
         is MfpRoute.WorkoutEdit -> WorkoutEditViewModel(world.workouts).let { vm -> show { WorkoutEditRoute(route, vm) } }
