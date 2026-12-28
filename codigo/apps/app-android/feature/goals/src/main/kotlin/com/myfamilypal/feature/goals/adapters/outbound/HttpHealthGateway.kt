@@ -5,6 +5,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.RandomUuidGenerator
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.FamilyMemberDto
@@ -63,6 +64,9 @@ import javax.inject.Inject
  * looking and the family. Every health call carries `X-Time-Zone` (added by the networking plugin, DEC-120); "today" is
  * the device clock. Command bodies are JSON objects so a required `null` (`protocolId` of a free assessment, a cleared
  * profile field) is sent as `null`.
+ *
+ * Read your own write by document version (ADR-0078, DEC-900): the versions a command answers go in the next queries that
+ * read those documents ([GoalReadScopes]), which wait for the projection. The value just saved then shows at once (DIV-2410).
  */
 class HttpHealthGateway(
     private val api: ApiClient,
@@ -142,12 +146,20 @@ class HttpHealthGateway(
 
     // ------------------------------------------------------------------------------------------- transport
 
-    private suspend inline fun <reified T> query(name: String, params: Map<String, String>): MfpResult<T> =
-        api.query<T>(ApiPaths.query(ServiceSlug.Health, 1, name), params).mapError()
+    private suspend inline fun <reified T> query(name: String, params: Map<String, String>): MfpResult<T> {
+        val kinds = GoalReadScopes.kinds.getValue(name)
+        return versions.readMany({ id -> kinds.any { id.startsWith("$it/") } }) { pending ->
+            val written = if (pending.isEmpty()) emptyMap() else mapOf("versions" to ReadYourWrites.versionsParam(pending))
+            api.query<T>(ApiPaths.query(ServiceSlug.Health, 1, name), params + written)
+        }.mapError()
+    }
 
     private suspend fun send(name: String, body: JsonObject, key: String? = null): MfpResult<CommandAcceptedDto> =
         api.command<JsonObject, CommandAcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key).mapError().also {
-            if (it is MfpResult.Success) kept.creations.answered(name)
+            if (it is MfpResult.Success) {
+                versions.record(it.value.versions)
+                kept.creations.answered(name)
+            }
         }
 
     /** A command that creates something: sent again after a lost answer, it does not create twice. */
@@ -472,7 +484,12 @@ private fun JsonObjectBuilder.put(key: String, value: BigDecimal) = put(key, Jso
 
 /** CommandAccepted: `aggregateId` is the id a creating command made (DEC-050); `result` is the command's `x-result`. */
 @Serializable
-internal data class CommandAcceptedDto(val commandId: String? = null, val aggregateId: String? = null, val result: JsonObject? = null) {
+internal data class CommandAcceptedDto(
+    val commandId: String? = null,
+    val aggregateId: String? = null,
+    val versions: List<AggregateVersion> = emptyList(),
+    val result: JsonObject? = null,
+) {
     fun resultString(key: String): String = (result?.get(key) as? JsonPrimitive)?.content.orEmpty()
 }
 
