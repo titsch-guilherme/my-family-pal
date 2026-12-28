@@ -226,14 +226,16 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     private suspend fun fetch(weekStart: LocalDate) {
         val s = current() ?: return
+        // Kept on this device: it is there even when the week does not load (RF-ALI-CARDAPIO-016 C11).
+        val plan = if (s.context.canEdit) useCases.plan(s.context, weekStart) else null
+        current()?.let { if (it.weekStart == weekStart) _state.value = Load.Ready(it.copy(plan = plan)) }
         val r = useCases.week(s.context, weekStart)
         // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
         val guide = if (r is MfpResult.Success && r.value == null && s.context.canEdit) (useCases.guide(s.context) as? MfpResult.Success)?.value else null
-        val plan = if (s.context.canEdit) useCases.plan(s.context, weekStart) else null
         val now = current() ?: return
         if (now.weekStart != weekStart) return
         if (r is MfpResult.Failure && now.menu is Load.Ready) return // a failed second read keeps the week on screen
-        _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }, guide = guide, plan = plan))
+        _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }, guide = guide))
     }
 
     private fun reloadWeek() {
