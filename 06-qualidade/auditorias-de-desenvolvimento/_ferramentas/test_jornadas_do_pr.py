@@ -82,6 +82,15 @@ class ChoiceTest(unittest.TestCase):
         self.assertEqual(self.choose("subflows/only-ios.yaml")[0], [])
         self.assertEqual(self.choose("subflows/only-ios.yaml", plat="ios")[0], ["02-short"])
 
+    def test_a_step_split_by_platform_stays_the_same_where_it_did_not_change(self):
+        old = "- back\n- runFlow:\n    file: a.yaml\n    env:\n      A: b\n- tapOn: \"X\"\n"
+        split = ("- back\n- runFlow:\n    when:\n      platform: Android\n    commands:\n      - tapOn: \"Y\"\n"
+                 "- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - runFlow:\n          file: a.yaml\n          env:\n            A: b\n- tapOn: \"X\"\n")
+        self.assertEqual(jp.linhas_da_plataforma(split, "ios"), old.splitlines())
+        self.assertNotEqual(jp.linhas_da_plataforma(split, "and"), old.splitlines())
+        with_condition = split.replace("      platform: iOS\n", "      platform: iOS\n      visible: \"X\"\n")
+        self.assertNotEqual(jp.linhas_da_plataforma(with_condition, "ios"), old.splitlines())
+
     def test_scripts_the_runner_and_documents(self):
         self.assertEqual(self.choose("scripts/pre-voo.js")[0], ["02-short"])
         self.assertEqual(self.choose("scripts/rodar.sh")[0], ["02-short"])
