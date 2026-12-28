@@ -62,7 +62,7 @@ const devHeader = (request: FastifyRequest): Record<string, unknown> | undefined
 
 /**
  * Identity from the `x-dev-actor` header (`{"userId","memberships":{"<familyId>":"admin"},"type"}` plus the profile
- * claims `email`, `name`, `picture`, `authTime`).
+ * claims `email`, `name`, `picture`, `authTime`, and `mcpClient`: the AI client, when it is as the MCP server of the members).
  */
 export const devHeaderIdentity: LocalIdentity = {
   actor(request, requestedFamilyId): Actor | undefined {
@@ -75,7 +75,8 @@ export const devHeaderIdentity: LocalIdentity = {
       }
     }
     const type = typeof parsed.type === 'string' && ACTOR_TYPES.has(parsed.type) ? (parsed.type as ActorType) : 'user';
-    return buildActor(parsed.userId, memberships, requestedFamilyId, type);
+    const actor = buildActor(parsed.userId, memberships, requestedFamilyId, type);
+    return typeof parsed.mcpClient === 'string' ? { ...actor, origin: { via: 'mcp', client: parsed.mcpClient } } : actor;
   },
   profileClaims: (request) => devHeader(request),
 };
