@@ -51,7 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | 3688ab525 | Local Node 24 | 297 passou / 0 falhou / 0 pulou (escrita da identidade); 192 passou / 0 falhou / 0 pulou (leitura da identidade); 108 passou / 0 falhou / 0 pulou (servidor do MCP); 254 passou / 0 falhou / 19 pulou (infra) | PR da publicação em dev, a abrir |
+| E1 | 2026-12-28 | 9863d5507 | Local Node 24 | 297 passou / 0 falhou / 0 pulou (escrita da identidade); 192 passou / 0 falhou / 0 pulou (leitura da identidade); 108 passou / 0 falhou / 0 pulou (servidor do MCP); 254 passou / 0 falhou / 19 pulou (infra) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
 
 ## 3. RNF verificados junto
 

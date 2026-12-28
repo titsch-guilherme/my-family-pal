@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-28T03:39:46",
-  "sha": "3688ab525",
+  "gerado_em": "2026-12-28T03:58:17",
+  "sha": "63b26d8ec",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -3836,82 +3836,82 @@
             "nome": "[RF-BKO-MCPMEM-001] grant the MCP to a member > [RF-BKO-MCPMEM-001] C01 Liberar: says what it opens before, and keeps when and who granted it",
             "classe": "tests/rf-bko-mcpmem-001.test.ts",
             "status": "passou",
-            "tempo": "0.254392905",
+            "tempo": "0.260657813",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant the MCP to a member > [RF-BKO-MCPMEM-001] C01 asks for a passkey used just now, and the preview alone changes nothing",
             "classe": "tests/rf-bko-mcpmem-001.test.ts",
             "status": "passou",
-            "tempo": "0.110321192",
+            "tempo": "0.113786078",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant the MCP to a member > [RF-BKO-MCPMEM-001] C02 Só aquele membro: nobody else in the family gets it",
             "classe": "tests/rf-bko-mcpmem-001.test.ts",
             "status": "passou",
-            "tempo": "0.070863909",
+            "tempo": "0.087129632",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant the MCP to a member > [RF-BKO-MCPMEM-001] C04 Dependente: refuses who is not an active adult with an account",
             "classe": "tests/rf-bko-mcpmem-001.test.ts",
             "status": "passou",
-            "tempo": "0.116637716",
+            "tempo": "0.085384308",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant the MCP to a member > [RF-BKO-MCPMEM-001] C05 Suporte não libera: neither support nor a curator",
             "classe": "tests/rf-bko-mcpmem-001.test.ts",
             "status": "passou",
-            "tempo": "0.06775572",
+            "tempo": "0.091725039",
             "criterios": [
               "C05"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant the MCP to a member > [RF-BKO-MCPMEM-001] C06 Trilha: the member, the reason, the operator, the channel and the time",
             "classe": "tests/rf-bko-mcpmem-001.test.ts",
             "status": "passou",
-            "tempo": "0.076703246",
+            "tempo": "0.096237762",
             "criterios": [
               "C06"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant the MCP to a member > [RF-BKO-MCPMEM-001] granting twice is refused, and does not reset the first",
             "classe": "tests/rf-bko-mcpmem-001.test.ts",
             "status": "passou",
-            "tempo": "0.067638832",
+            "tempo": "0.119692178",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -4488,96 +4488,96 @@
             "nome": "[RF-BKO-MCPMEM-002] revoke the MCP of a member > [RF-BKO-MCPMEM-002] C01 Retirar: disconnects every client in the same write",
             "classe": "tests/rf-bko-mcpmem-002.test.ts",
             "status": "passou",
-            "tempo": "0.292396909",
+            "tempo": "0.269291992",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-002] revoke the MCP of a member > [RF-BKO-MCPMEM-002] C01 does not ask for the passkey, and is only for the platform administrator",
             "classe": "tests/rf-bko-mcpmem-002.test.ts",
             "status": "passou",
-            "tempo": "0.12069462",
+            "tempo": "0.111554208",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-002] revoke the MCP of a member > [RF-BKO-MCPMEM-002] C02 Liberar de novo: starts with no client, and the old sign-ins stay closed for 31 days",
             "classe": "tests/rf-bko-mcpmem-002.test.ts",
             "status": "passou",
-            "tempo": "0.080492506",
+            "tempo": "0.0942673",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-002] revoke the MCP of a member > [RF-BKO-MCPMEM-002] C03 Fim automático: leaving, being removed or blocked ends it, as done by the system",
             "classe": "tests/rf-bko-mcpmem-002.test.ts",
             "status": "passou",
-            "tempo": "0.253454607",
+            "tempo": "0.237516838",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-002] revoke the MCP of a member > [RF-BKO-MCPMEM-002] C03 the end of the account and of the family ends it too",
             "classe": "tests/rf-bko-mcpmem-002.test.ts",
             "status": "passou",
-            "tempo": "0.074772569",
+            "tempo": "0.070412078",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-002] revoke the MCP of a member > [RF-BKO-MCPMEM-002] C03 blocking again after unblocking does not bring the access back",
             "classe": "tests/rf-bko-mcpmem-002.test.ts",
             "status": "passou",
-            "tempo": "0.071956456",
+            "tempo": "0.071282079",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-002] the end by itself in the trail > [RF-BKO-MCPMEM-002] C03 Fim automático: recorded as done by the system, and shown so in the timeline",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.107559838",
+            "tempo": "0.113958371",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-002] the end by itself in the trail > [RF-BKO-MCPMEM-002] C03 leaves to the command what an operator did, and records a redelivery once",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.084750031",
+            "tempo": "0.09367458",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -4916,80 +4916,80 @@
             "nome": "[RF-BKO-MCPMEM-003] who has access to the MCP > [RF-BKO-MCPMEM-003] C01 Lista: each member, the family, who granted it, when and the last use",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.24811327",
+            "tempo": "0.225940108",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-003] who has access to the MCP > [RF-BKO-MCPMEM-003] C01 a curator does not see it",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.084887872",
+            "tempo": "0.08220359",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-003] who has access to the MCP > [RF-BKO-MCPMEM-003] C02 Sem conteúdo: only counts the clients, with no name nor e-mail",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.100604145",
+            "tempo": "0.114747956",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-003] who has access to the MCP > [RF-BKO-MCPMEM-003] C03 Histórico de um membro: what was granted and revoked, newest first, with the reasons",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.156339231",
+            "tempo": "0.152137526",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-003] who has access to the MCP > [RF-BKO-MCPMEM-003] C04 nobody has it: the list is empty",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.061661769",
+            "tempo": "0.062100879",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-003] who has access to the MCP > [RF-BKO-MCPMEM-003] pages without losing or repeating one, also with equal times",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.002788089",
+            "tempo": "0.003463912",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-003] who has access to the MCP > reads the uses apart from the accounts, and deletes them with the account",
             "classe": "tests/rf-bko-mcpmem-003.test.ts",
             "status": "passou",
-            "tempo": "0.001206424",
+            "tempo": "0.003164745",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -5412,34 +5412,34 @@
             "nome": "[RF-BKO-ACAO-001] the assistant refuses who the team blocked > [RF-BKO-ACAO-001] C02 while the token is still good, neither the chat nor the history answers, and nothing is erased",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.352834752",
+            "tempo": "0.392702635",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] the assistant refuses who the team blocked > [RF-BKO-ACAO-001] C02 any other refusal keeps the general code",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.034481216",
+            "tempo": "0.031720667",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] the assistant refuses who the team blocked > who has no account or family yet still reaches the own history",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.024950916",
+            "tempo": "0.029294925",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ],
@@ -5448,102 +5448,102 @@
             "nome": "[RF-BKO-ACAO-001] block and unblock an account > [RF-BKO-ACAO-001] C01 Bloquear com um clique: records who, when and why, and ends the sessions",
             "classe": "tests/rf-bko-acao-001.test.ts",
             "status": "passou",
-            "tempo": "0.297509143",
+            "tempo": "0.279486586",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] block and unblock an account > [RF-BKO-ACAO-001] C02 O que a usuária vê: every command is refused at once, with a code of its own",
             "classe": "tests/rf-bko-acao-001.test.ts",
             "status": "passou",
-            "tempo": "0.10566581",
+            "tempo": "0.118552091",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] block and unblock an account > [RF-BKO-ACAO-001] C03 Desbloquear: the account works again",
             "classe": "tests/rf-bko-acao-001.test.ts",
             "status": "passou",
-            "tempo": "0.081239125",
+            "tempo": "0.082201229",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] block and unblock an account > [RF-BKO-ACAO-001] C04 Dados preservados: blocking changes nothing else of the account nor of the family",
             "classe": "tests/rf-bko-acao-001.test.ts",
             "status": "passou",
-            "tempo": "0.09070163",
+            "tempo": "0.106005834",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] block and unblock an account > [RF-BKO-ACAO-001] refuses what is already so, who does not exist, a missing reason and who only curates the catalog",
             "classe": "tests/rf-bko-acao-001.test.ts",
             "status": "passou",
-            "tempo": "0.073097503",
+            "tempo": "0.078924502",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] block and unblock an account > [RF-BKO-ACAO-001] changes nothing when the user pool fails, and a repeated request blocks once",
             "classe": "tests/rf-bko-acao-001.test.ts",
             "status": "passou",
-            "tempo": "0.074839803",
+            "tempo": "0.074257547",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-001] block and unblock an account > [RF-BKO-ACAO-001] nobody of the families reaches the command",
             "classe": "tests/rf-bko-acao-001.test.ts",
             "status": "passou",
-            "tempo": "0.037623304",
+            "tempo": "0.030645034",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "after an action of the backoffice > [RF-BKO-ACAO-001] C02 O que a usuária vê: a blocked account reads nothing and gets no token",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.29539106",
+            "tempo": "0.292421535",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "after an action of the backoffice > [RF-BKO-ACAO-001] C03 Desbloquear: the account reads and signs in again",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.15112272",
+            "tempo": "0.142726608",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -6082,80 +6082,80 @@
             "nome": "[RF-BKO-ACAO-002] block and unblock a family > [RF-BKO-ACAO-002] C01 Bloquear a família: every account of it loses the access, and no invite can be accepted",
             "classe": "tests/rf-bko-acao-002.test.ts",
             "status": "passou",
-            "tempo": "0.260548795",
+            "tempo": "0.293560924",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-002] block and unblock a family > [RF-BKO-ACAO-002] C02 Desbloquear a família: the members come back, except who is blocked individually, and so do the valid invites",
             "classe": "tests/rf-bko-acao-002.test.ts",
             "status": "passou",
-            "tempo": "0.118302558",
+            "tempo": "0.11907452",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-002] block and unblock a family > [RF-BKO-ACAO-002] C02 an invite that expired during the block does not come back",
             "classe": "tests/rf-bko-acao-002.test.ts",
             "status": "passou",
-            "tempo": "0.078276008",
+            "tempo": "0.066741426",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-002] block and unblock a family > [RF-BKO-ACAO-002] refuses what is already so and a family that does not exist",
             "classe": "tests/rf-bko-acao-002.test.ts",
             "status": "passou",
-            "tempo": "0.091301236",
+            "tempo": "0.09134026",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-002] block and unblock a family > [RF-BKO-ACAO-002] a member who changes the family at the same moment does not undo the block",
             "classe": "tests/rf-bko-acao-002.test.ts",
             "status": "passou",
-            "tempo": "0.060443104",
+            "tempo": "0.065048778",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "after an action of the backoffice > [RF-BKO-ACAO-002] C01 Bloquear a família: no member reads or signs in, and the invite page is unavailable",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.12077221",
+            "tempo": "0.115384988",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "after an action of the backoffice > [RF-BKO-ACAO-002] C02 Desbloquear a família: all but who is blocked individually, and the invite, come back",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.113720414",
+            "tempo": "0.127107844",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -6540,56 +6540,56 @@
             "nome": "[RF-BKO-ACAO-003] end the sessions of an account > [RF-BKO-ACAO-003] C01 Encerrar sessões: signs every device out and tells how many there were",
             "classe": "tests/rf-bko-acao-003.test.ts",
             "status": "passou",
-            "tempo": "0.261025177",
+            "tempo": "0.257504881",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-003] end the sessions of an account > [RF-BKO-ACAO-003] C02 Sem desfazer: the preview says so and does not ask for the passkey",
             "classe": "tests/rf-bko-acao-003.test.ts",
             "status": "passou",
-            "tempo": "0.111215937",
+            "tempo": "0.1225523",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-003] end the sessions of an account > [RF-BKO-ACAO-003] the user pool signs out every user of the account, and one that is gone is no error",
             "classe": "tests/rf-bko-acao-003.test.ts",
             "status": "passou",
-            "tempo": "0.002328371",
+            "tempo": "0.002305505",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-003] end the sessions of an account > [RF-BKO-ACAO-003] counts only the devices of the apps",
             "classe": "tests/rf-bko-acao-003.test.ts",
             "status": "passou",
-            "tempo": "0.00052554",
+            "tempo": "0.000499355",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "after an action of the backoffice > [RF-BKO-ACAO-003] C01 Encerrar sessões: the list of the record is empty until the next sign-in",
             "classe": "tests/rf-bko-acao.test.ts",
             "status": "passou",
-            "tempo": "0.082880578",
+            "tempo": "0.084722578",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -6898,34 +6898,34 @@
             "nome": "[RF-BKO-ACAO-004] cancel a pending invite > [RF-BKO-ACAO-004] C01 Cancelar: the invited person leaves the pending ones and the link no longer works",
             "classe": "tests/rf-bko-acao-004.test.ts",
             "status": "passou",
-            "tempo": "0.262434915",
+            "tempo": "0.274113606",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-004] cancel a pending invite > [RF-BKO-ACAO-004] C02 Convite já aceito: is refused with a code of its own, and who accepted stays",
             "classe": "tests/rf-bko-acao-004.test.ts",
             "status": "passou",
-            "tempo": "0.096725778",
+            "tempo": "0.12585095",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-004] cancel a pending invite > [RF-BKO-ACAO-004] refuses an invite cancelled before and one that does not exist",
             "classe": "tests/rf-bko-acao-004.test.ts",
             "status": "passou",
-            "tempo": "0.07794285",
+            "tempo": "0.085170972",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -7237,56 +7237,56 @@
             "nome": "[RF-BKO-ACAO-005] promote an adult to admin of the family > [RF-BKO-ACAO-005] C01 Promover: frees a family whose only admin is blocked",
             "classe": "tests/rf-bko-acao-005.test.ts",
             "status": "passou",
-            "tempo": "0.262954827",
+            "tempo": "0.263275092",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-005] promote an adult to admin of the family > [RF-BKO-ACAO-005] C02 Dependente não pode ser promovido",
             "classe": "tests/rf-bko-acao-005.test.ts",
             "status": "passou",
-            "tempo": "0.121023332",
+            "tempo": "0.121641766",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-005] promote an adult to admin of the family > [RF-BKO-ACAO-005] C03 Desfazer: goes back to member",
             "classe": "tests/rf-bko-acao-005.test.ts",
             "status": "passou",
-            "tempo": "0.083608326",
+            "tempo": "0.084922191",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-005] promote an adult to admin of the family > [RF-BKO-ACAO-005] never leaves the family without an admin who can sign in",
             "classe": "tests/rf-bko-acao-005.test.ts",
             "status": "passou",
-            "tempo": "0.093556851",
+            "tempo": "0.083783752",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-005] promote an adult to admin of the family > [RF-BKO-ACAO-005] refuses who already has the role and who is not in the family",
             "classe": "tests/rf-bko-acao-005.test.ts",
             "status": "passou",
-            "tempo": "0.057962341",
+            "tempo": "0.066137424",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -7672,36 +7672,36 @@
             "nome": "[RF-BKO-ACAO-006] remove a member of the family > [RF-BKO-ACAO-006] C01 Remover adulto: leaves the family as in the app, and the account goes on",
             "classe": "tests/rf-bko-acao-006.test.ts",
             "status": "passou",
-            "tempo": "0.246735069",
+            "tempo": "0.28950393",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-006] remove a member of the family > [RF-BKO-ACAO-006] C02 Remover dependente: the preview says that the data is deleted",
             "classe": "tests/rf-bko-acao-006.test.ts",
             "status": "passou",
-            "tempo": "0.114232507",
+            "tempo": "0.110031812",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-006] remove a member of the family > [RF-BKO-ACAO-006] C03 Último administrador: is only removed after another adult is promoted",
             "classe": "tests/rf-bko-acao-006.test.ts",
             "status": "passou",
-            "tempo": "0.074244357",
+            "tempo": "0.094192619",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -8087,12 +8087,12 @@
             "nome": "[RF-BKO-ACAO-007] what the assistant keeps about a person > [RF-BKO-ACAO-007] C01 copies every conversation and action of the person, and nothing of anyone else",
             "classe": "tests/personal-data.test.ts",
             "status": "passou",
-            "tempo": "0.004953111",
+            "tempo": "0.004129903",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ],
@@ -8101,108 +8101,108 @@
             "nome": "[RF-BKO-ACAO-007] export the data of an account at the request of its holder > [RF-BKO-ACAO-007] C01 Gerar exportação: writes the part of this service and asks the others for theirs",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.252456812",
+            "tempo": "0.282005517",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] export the data of an account at the request of its holder > [RF-BKO-ACAO-007] C01 the same confirmation again makes no other export, and the preview makes none",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.105556207",
+            "tempo": "0.104007792",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] export the data of an account at the request of its holder > [RF-BKO-ACAO-007] C01 an account without a family has a copy too",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.085800293",
+            "tempo": "0.068937336",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] export the data of an account at the request of its holder > [RF-BKO-ACAO-007] C02 Prazo do pedido: the account keeps the request while there is a file",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.094078711",
+            "tempo": "0.087697816",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] export the data of an account at the request of its holder > [RF-BKO-ACAO-007] C03 Suporte não exporta: only the platform admin, with the number of the request",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.066252387",
+            "tempo": "0.06140458",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] the file with the data of an account > [RF-BKO-ACAO-007] C01 is ready when every service has written its part, for 7 days",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.347531939",
+            "tempo": "0.317473748",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] the file with the data of an account > [RF-BKO-ACAO-007] C01 only who made it reaches it",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.090958719",
+            "tempo": "0.098395394",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] the file with the data of an account > [RF-BKO-ACAO-007] C01 says so when a part does not come, and still takes it later",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.102259074",
+            "tempo": "0.105607318",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-007] the file with the data of an account > [RF-BKO-ACAO-007] C02 the record shows the request and its deadline while there is a file",
             "classe": "tests/rf-bko-acao-007.test.ts",
             "status": "passou",
-            "tempo": "0.111833242",
+            "tempo": "0.133588665",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -8615,58 +8615,58 @@
             "nome": "[RF-BKO-ACAO-008] delete an account at the request of its holder > [RF-BKO-ACAO-008] C01 Excluir conta: the same effects as in the app, with the request in the trail",
             "classe": "tests/rf-bko-acao-008.test.ts",
             "status": "passou",
-            "tempo": "0.262370137",
+            "tempo": "0.27283465",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-008] delete an account at the request of its holder > [RF-BKO-ACAO-008] C01 a blocked account can be deleted too",
             "classe": "tests/rf-bko-acao-008.test.ts",
             "status": "passou",
-            "tempo": "0.104858493",
+            "tempo": "0.110143602",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-008] delete an account at the request of its holder > [RF-BKO-ACAO-008] C02 Único administrador com outros adultos: another adult is promoted first",
             "classe": "tests/rf-bko-acao-008.test.ts",
             "status": "passou",
-            "tempo": "0.065337167",
+            "tempo": "0.076388888",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-008] delete an account at the request of its holder > [RF-BKO-ACAO-008] C03 Sem desfazer: the preview says so, and says when the family goes too",
             "classe": "tests/rf-bko-acao-008.test.ts",
             "status": "passou",
-            "tempo": "0.084596704",
+            "tempo": "0.097384465",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-ACAO-008] delete an account at the request of its holder > [RF-BKO-ACAO-008] only the platform admin does it, with a recent passkey and the number of the request",
             "classe": "tests/rf-bko-acao-008.test.ts",
             "status": "passou",
-            "tempo": "0.077127834",
+            "tempo": "0.066324672",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -9815,36 +9815,36 @@
             "nome": "policy of the management queries > [RF-BKO-API-002] C02 asks the reason of each record, in the header and never in the URL",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.003269561",
+            "tempo": "0.006946379",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "management queries > [RF-BKO-API-002] C01 answers the record of a family, and records it with the reason",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.103447181",
+            "tempo": "0.090613811",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "management queries > [RF-BKO-API-002] C02 refuses a record without a reason",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.069321654",
+            "tempo": "0.050607688",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -11442,24 +11442,24 @@
             "nome": "[RF-BKO-API-006] the family actions through the API > [RF-BKO-API-006] C01 Bloquear pela API: a call with the reason has the effect of the button",
             "classe": "tests/rf-bko-api-006.test.ts",
             "status": "passou",
-            "tempo": "0.262501591",
+            "tempo": "0.262101922",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-API-006] the family actions through the API > [RF-BKO-API-006] C02 Irreversível pela API: answers 401 reauth_required until a recent passkey",
             "classe": "tests/rf-bko-api-006.test.ts",
             "status": "passou",
-            "tempo": "0.108239466",
+            "tempo": "0.096491605",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -12015,48 +12015,48 @@
             "nome": "management commands of the identity service > [RF-BKO-API-008] C01 Repetição com a mesma chave: answers the first result, and reveals nothing twice",
             "classe": "tests/rf-bko-api-008.test.ts",
             "status": "passou",
-            "tempo": "0.273136936",
+            "tempo": "0.250400004",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "management commands of the identity service > [RF-BKO-API-008] C02 Limite de chamadas: the 21st call of the second is refused, and only that operator waits",
             "classe": "tests/rf-bko-api-008.test.ts",
             "status": "passou",
-            "tempo": "0.119519668",
+            "tempo": "0.121258536",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "management commands of the identity service > [RF-BKO-API-008] C03 Formato de erro: the use case refuses with a stable code and status",
             "classe": "tests/rf-bko-api-008.test.ts",
             "status": "passou",
-            "tempo": "0.051593638",
+            "tempo": "0.051410534",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "management commands of the identity service > [RF-BKO-API-008] C03 Formato de erro: every refusal is a problem, with the code and the correlation id",
             "classe": "tests/rf-bko-api-008.test.ts",
             "status": "passou",
-            "tempo": "0.092710789",
+            "tempo": "0.095529192",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -12449,7 +12449,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Contrato `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` 09005a99→fd0ad7ac; Contrato `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` aaede4bb→89385fb5 → critérios C01, C02, C03"
+        "a revalidar: Contrato `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` 09005a99→48cb99eb; Contrato `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` aaede4bb→89385fb5 → critérios C01, C02, C03"
       ],
       "testes": {},
       "capturas": [],
@@ -12626,7 +12626,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` 09005a99→fd0ad7ac; Contrato `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` aaede4bb→89385fb5 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` 09005a99→48cb99eb; Contrato `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` aaede4bb→89385fb5 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -12644,7 +12644,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` 09005a99→fd0ad7ac; Contrato `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` aaede4bb→89385fb5"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/health/admin/queries/AdminGetProgressHistory.v1.json` 09005a99→48cb99eb; Contrato `codigo/contratos/health/admin/queries/AdminGetWorkoutPlan.v1.json` aaede4bb→89385fb5"
         },
         {
           "chave": "execucao",
@@ -17429,24 +17429,24 @@
             "nome": "[RF-BKO-MCP-006] C03 AdminGetAssistantUsageSettings gives at most 100 items of exceptions and a cursor to the others",
             "classe": "tests/admin/pages.test.ts",
             "status": "passou",
-            "tempo": "0.084786531",
+            "tempo": "0.082628909",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCP-006] C03 AdminListAssistantControls gives at most 100 items of pauses and a cursor to the others",
             "classe": "tests/admin/pages.test.ts",
             "status": "passou",
-            "tempo": "0.037235817",
+            "tempo": "0.035453673",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -18276,72 +18276,72 @@
             "nome": "[RF-BKO-AUDIT-001] records of the actions > [RF-BKO-AUDIT-001] C01 Ação pelo frontend: keeps who, the channel, the action, the target with its family, why, when and the result",
             "classe": "tests/rf-bko-audit-001.test.ts",
             "status": "passou",
-            "tempo": "0.255292059",
+            "tempo": "0.256671993",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-AUDIT-001] records of the actions > [RF-BKO-AUDIT-001] C01 Ação pelo frontend: the use case gives the name of an adult and only the id of a dependent",
             "classe": "tests/rf-bko-audit-001.test.ts",
             "status": "passou",
-            "tempo": "0.061272227",
+            "tempo": "0.048387609",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-AUDIT-001] records of the actions > [RF-BKO-AUDIT-001] C04 Falha também é registrada: refused by the role and by a rule of the domain, with the code",
             "classe": "tests/rf-bko-audit-001.test.ts",
             "status": "passou",
-            "tempo": "0.071934317",
+            "tempo": "0.087815552",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-AUDIT-001] records of the actions > [RF-BKO-AUDIT-001] C04 Falha também é registrada: the use case refuses with a code for the trail",
             "classe": "tests/rf-bko-audit-001.test.ts",
             "status": "passou",
-            "tempo": "0.042366537",
+            "tempo": "0.048589546",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "trail of a reveal > [RF-BKO-AUDIT-001] C03 Revelação: keeps which groups were revealed and that they are of a dependent, without the values",
             "classe": "tests/rf-bko-visao-005.test.ts",
             "status": "passou",
-            "tempo": "0.063111384",
+            "tempo": "0.08225773",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "management queries > [RF-BKO-AUDIT-001] C02 Leitura pelo MCP: keeps the channel, the client and the reason of the reading",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.071584101",
+            "tempo": "0.073515599",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -19268,24 +19268,24 @@
             "nome": "[RF-BKO-AUDIT-003] the trail cannot be changed and expires > C01 has no operation on the trail, and only adds records to it",
             "classe": "tests/rf-bko-audit-003.test.ts",
             "status": "passou",
-            "tempo": "0.264858443",
+            "tempo": "0.262050792",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-AUDIT-003] the trail cannot be changed and expires > C02 marks each record to be deleted after 2 years",
             "classe": "tests/rf-bko-audit-003.test.ts",
             "status": "passou",
-            "tempo": "0.107260563",
+            "tempo": "0.111682941",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -19594,24 +19594,24 @@
             "nome": "RF-BKO-USOIA-001 Ver os parâmetros de uso do assistente em vigor > [RF-BKO-USOIA-001] C01 Tela de parâmetros",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.137974597",
+            "tempo": "0.151618997",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-001 Ver os parâmetros de uso do assistente em vigor > [RF-BKO-USOIA-001] C02 Leitura não pode alterar",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.049992739",
+            "tempo": "0.041795055",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -19955,68 +19955,68 @@
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C01 Aumentar o teto",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.026317772",
+            "tempo": "0.027958913",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C02 Reduzir o teto",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.02821121",
+            "tempo": "0.039114879",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C03 Fora da faixa",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.022731552",
+            "tempo": "0.040197352",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > [RF-BKO-USOIA-002] C04 A família não vê valor em dinheiro",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.243662263",
+            "tempo": "0.280499753",
             "criterios": [
               "C04"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > asks for a sign-in of the last minutes and for the preview, and changes nothing without them",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.033776622",
+            "tempo": "0.022359507",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-002 Alterar o teto mensal padrão por família > a command sent again answers the same and changes once",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.03202035",
+            "tempo": "0.032366327",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -20462,90 +20462,90 @@
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > [RF-BKO-USOIA-003] C01 Exceção com prazo",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.344544472",
+            "tempo": "0.344735284",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > [RF-BKO-USOIA-003] C02 Fim da exceção",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.065005262",
+            "tempo": "0.057677232",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > [RF-BKO-USOIA-003] C03 Remover antes do prazo",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.044636188",
+            "tempo": "0.049476439",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > [RF-BKO-USOIA-006] C01 Histórico: the exceptions are in it too, set and removed (RN-BKO-USOIA-005)",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.05197319",
+            "tempo": "0.035323341",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > an exception that is over is not the previous value of the next one, in the history nor in the trail",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.040976901",
+            "tempo": "0.03640981",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > [RF-BKO-USOIA-003] C04 Suporte não define exceção",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.022907131",
+            "tempo": "0.022435969",
             "criterios": [
               "C04"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > a new default says nothing about a family with an exception (RN-BKO-USOIA-006)",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.037955822",
+            "tempo": "0.026264783",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > refuses a date that is over",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.028967707",
+            "tempo": "0.028006488",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -21017,76 +21017,76 @@
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > [RF-BKO-USOIA-004] C01 Ajustar um limite",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.095078493",
+            "tempo": "0.070881357",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > [RF-BKO-USOIA-004] C02 Faixa permitida",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.024822121",
+            "tempo": "0.030397087",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > [RF-BKO-USOIA-004] C03 Erro de permissão continua sem repetição",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.04896861",
+            "tempo": "0.071089123",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > the model that does not answer is tried as many times as the team set",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.052832571",
+            "tempo": "0.055762966",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > a proposal that does not pass goes back to the model as many times as the team set: 0",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.046731351",
+            "tempo": "0.043788214",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > a proposal that does not pass goes back to the model as many times as the team set: 1",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.040715828",
+            "tempo": "0.071612582",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-004 Alterar os limites por pedido do agente > a proposal that does not pass goes back to the model as many times as the team set: 3",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.040788597",
+            "tempo": "0.036160321",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -21505,56 +21505,56 @@
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > [RF-BKO-USOIA-005] C01 Na ficha da família",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.015583706",
+            "tempo": "0.015181546",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > [RF-BKO-USOIA-005] C02 Famílias perto do teto",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.012951429",
+            "tempo": "0.013231822",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > gives the ranking in pages, with the totals of the whole month",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.012731461",
+            "tempo": "0.012350893",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > [RF-BKO-USOIA-005] C03 Sem conteúdo de conversa",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.042900089",
+            "tempo": "0.054708122",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-005 Ver o consumo do assistente por família > counts the requests refused over the cap, and those each limit stopped",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.04861284",
+            "tempo": "0.045383059",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -21974,36 +21974,36 @@
             "nome": "RF-BKO-USOIA-003 Definir uma exceção de teto para uma família > [RF-BKO-USOIA-006] C01 Histórico: the exceptions are in it too, set and removed (RN-BKO-USOIA-005)",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.05197319",
+            "tempo": "0.035323341",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-006 Histórico das mudanças de parâmetro e volta ao valor anterior > [RF-BKO-USOIA-006] C01 Histórico",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.055007171",
+            "tempo": "0.027052984",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-006 Histórico das mudanças de parâmetro e volta ao valor anterior > [RF-BKO-USOIA-006] C02 Voltar ao valor anterior",
             "classe": "tests/admin/rf-bko-usoia.test.ts",
             "status": "passou",
-            "tempo": "0.06032875",
+            "tempo": "0.046775917",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -22289,92 +22289,92 @@
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > [RF-BKO-USOIA-007] C05 Vindo de um alerta",
             "classe": "tests/admin/alerts.test.ts",
             "status": "passou",
-            "tempo": "0.351745651",
+            "tempo": "0.361920045",
             "criterios": [
               "C05"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > a family that runs out of its month before day 10 raises one too",
             "classe": "tests/admin/alerts.test.ts",
             "status": "passou",
-            "tempo": "0.074966909",
+            "tempo": "0.083751203",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > [RF-BKO-USOIA-007] C01 Pausar uma família com prazo",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.061932434",
+            "tempo": "0.051186074",
             "criterios": [
               "C01"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > [RF-BKO-USOIA-007] C02 Pausar só uma pessoa",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.052581285",
+            "tempo": "0.058328844",
             "criterios": [
               "C02"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > [RF-BKO-USOIA-007] C03 Retomar antes do prazo",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.04963842",
+            "tempo": "0.034719498",
             "criterios": [
               "C03"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > [RF-BKO-USOIA-007] C04 Fim do prazo",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.037898348",
+            "tempo": "0.038219745",
             "criterios": [
               "C04"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > with the family and the person paused, shows the pause that ends last",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.048856181",
+            "tempo": "0.044926067",
             "criterios": [],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família > [RF-BKO-USOIA-007] C06 Suporte não pausa",
             "classe": "tests/admin/rf-bko-usoia-controls.test.ts",
             "status": "passou",
-            "tempo": "0.024060198",
+            "tempo": "0.017930927",
             "criterios": [
               "C06"
             ],
             "suite": "api-agente",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -23344,116 +23344,116 @@
             "nome": "management queries > [RF-BKO-VISAO-001] C05 records each search with the term, which never reaches the logs",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.217881539",
+            "tempo": "0.231251774",
             "criterios": [
               "C05"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C01 finds a person by the whole e-mail, with the family and the role",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.173742227",
+            "tempo": "0.170662902",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C04 finds nothing for an unknown or partial e-mail",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.079733444",
+            "tempo": "0.071276356",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C02 finds people and families by part of the name, ignoring case and accents",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.063379158",
+            "tempo": "0.053563262",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C03 finds by user, family and member id",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.052622854",
+            "tempo": "0.045573862",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > refuses a term shorter than three characters and an invalid cursor",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.051471147",
+            "tempo": "0.054820114",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C02 pages by 20, most recent first, and the cursor never carries the term",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.001176725",
+            "tempo": "0.001221134",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C02 does not take the date of joining the family for the creation of an account projected before it existed",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.050007446",
+            "tempo": "0.055200698",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > filters by status",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.000500085",
+            "tempo": "0.000971451",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-001] search of accounts > C01 answers in the shape of the contract",
             "classe": "tests/rf-bko-visao-001.test.ts",
             "status": "passou",
-            "tempo": "0.117084967",
+            "tempo": "0.10147647",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -24080,48 +24080,48 @@
             "nome": "management queries > [RF-BKO-VISAO-002] C03 refuses who only curates the catalog",
             "classe": "tests/rf-bko-api-002.test.ts",
             "status": "passou",
-            "tempo": "0.065064909",
+            "tempo": "0.04758919",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "user record > [RF-BKO-VISAO-002] C01 shows the account, the family, the last access and the sessions still open",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.207072022",
+            "tempo": "0.234500796",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "user record > [RF-BKO-VISAO-002] C01 shows a blocked account without a family",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.117579737",
+            "tempo": "0.096388775",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "last access > [RF-BKO-VISAO-002] C01 tells how the person signs in: Google, e-mail and password, or both once linked",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.08015669",
+            "tempo": "0.046680359",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -24583,36 +24583,36 @@
             "nome": "family record > [RF-BKO-VISAO-003] C01 shows the members, the guardians and the pending invites without the link",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.082033831",
+            "tempo": "0.07575189",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "family record > [RF-BKO-VISAO-003] C02 says only the name, the kind and the guardians of a dependent",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.044348467",
+            "tempo": "0.0525717",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "family record > [RF-BKO-VISAO-003] C03 tells when the only admin is blocked",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.052410098",
+            "tempo": "0.079568864",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -25134,12 +25134,12 @@
             "nome": "family record > [RF-BKO-VISAO-004] C02 leaves the health data to the services that keep it",
             "classe": "tests/rf-bko-visao-002-003.test.ts",
             "status": "passou",
-            "tempo": "0.05138616",
+            "tempo": "0.056259741",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -25797,44 +25797,44 @@
             "nome": "[RF-BKO-VISAO-005] reveal of the sensitive data of a member > C01 opens them to that operator for 30 minutes, and the trail says what was revealed and why",
             "classe": "tests/rf-bko-visao-005.test.ts",
             "status": "passou",
-            "tempo": "0.269146882",
+            "tempo": "0.278195384",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-005] reveal of the sensitive data of a member > C02 asks for the reason and marks the data of a dependent in the trail",
             "classe": "tests/rf-bko-visao-005.test.ts",
             "status": "passou",
-            "tempo": "0.104634878",
+            "tempo": "0.121104387",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-005] reveal of the sensitive data of a member > reveals nothing without the confirmation, nor for a member who is not in the family",
             "classe": "tests/rf-bko-visao-005.test.ts",
             "status": "passou",
-            "tempo": "0.086164701",
+            "tempo": "0.079016752",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-005] reveal of the sensitive data of a member > refuses who only curates the catalog",
             "classe": "tests/rf-bko-visao-005.test.ts",
             "status": "passou",
-            "tempo": "0.087593646",
+            "tempo": "0.096437639",
             "criterios": [],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -26453,152 +26453,152 @@
             "nome": "[RF-BKO-VISAO-006] events of the family service for the timeline > C01 say which person did it",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.204953452",
+            "tempo": "0.181616593",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] events of the family service for the timeline > C02 never say which operator it was: that is for the audit trail",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.123478056",
+            "tempo": "0.134422368",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-command-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > C01 shows what happened to the family, newest first, with when and who did it",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.253929566",
+            "tempo": "0.234730097",
             "criterios": [
               "C01"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > C02 shows the actions of the team as one, with the reason, and leaves out what it only looked at",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.084191754",
+            "tempo": "0.09272882",
             "criterios": [
               "C02"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > C03 filters by type; account and access has sign-ins, invites and what the team did to the access",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.070737934",
+            "tempo": "0.060477401",
             "criterios": [
               "C03"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > C04 says what happened and never the value",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.076956516",
+            "tempo": "0.070762564",
             "criterios": [
               "C04"
             ],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > shows one account: what it did, what happened to its member and its sign-ins",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.086751145",
+            "tempo": "0.089205062",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > pages by 50 without repeating or skipping, also when many events share the time",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.098836215",
+            "tempo": "0.08602468",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > goes back 12 months and drops the entries of a deleted account or family",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.083017223",
+            "tempo": "0.068117794",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > keeps nothing of a deleted account or family when an older event or a sign-in comes after the deletion",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.059945323",
+            "tempo": "0.056795081",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > counts what the team only looked at in the most it reads for a page, and stops at 12 months",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.093062974",
+            "tempo": "0.086634353",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > decides on every event of the three contracts: shown, or left out on purpose",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.047796474",
+            "tempo": "0.04735626",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > is stored by family or account, in the order it is read, and expires",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.001799674",
+            "tempo": "0.005173138",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-VISAO-006] timeline of the account and of the family > leaves out an entry that the mark refuses, and fails on anything else",
             "classe": "tests/rf-bko-visao-006.test.ts",
             "status": "passou",
-            "tempo": "0.001978329",
+            "tempo": "0.002171625",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "3688ab525",
+            "sha": "63b26d8ec",
             "sha_publicado": ""
           }
         ]
@@ -27249,8 +27249,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 686,
-      "sha": "3688ab525",
-      "data": "2026-12-28T03:39:18",
+      "sha": "63b26d8ec",
+      "data": "2026-12-28T03:57:32",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/api-agente__api-agente.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -27263,8 +27263,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 297,
-      "sha": "3688ab525",
-      "data": "2026-12-28T03:38:36",
+      "sha": "63b26d8ec",
+      "data": "2026-12-28T03:56:52",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/servico-identidade-familia__identidade-familia-command-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -27277,8 +27277,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 192,
-      "sha": "3688ab525",
-      "data": "2026-12-28T03:38:44",
+      "sha": "63b26d8ec",
+      "data": "2026-12-28T03:56:59",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/servico-identidade-familia__identidade-familia-query-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
