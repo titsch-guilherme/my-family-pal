@@ -68,7 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
-| E2 | 2026-12-28 | 287f80dcc | Local Node 24 | 686 passou / 0 falhou / 0 pulou (assistente); 108 passou / 0 falhou / 0 pulou (servidor do MCP) | PR da publicação, a abrir |
+| E2 | 2026-12-28 | 3688ab525 | Local Node 24 | 686 passou / 0 falhou / 0 pulou (assistente); 108 passou / 0 falhou / 0 pulou (servidor do MCP) | PR da publicação em dev, a abrir |
 
 ## 3. RNF verificados junto
 
