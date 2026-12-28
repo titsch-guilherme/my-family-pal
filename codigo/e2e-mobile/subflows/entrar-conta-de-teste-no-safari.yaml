@@ -87,8 +87,7 @@ name: entrar no web-app pelo Safari com a conta de teste
 # Com o teclado na tela, o toque no botão cai numa tecla (README): só segue com ele fechado.
 - assertNotVisible: "OK"
 # Com o teclado fechado, a página volta ao topo, a barra do Safari cobre metade do botão e o toque no meio dele cai em
-# "Endereço" (2026-12-28). Rola até o fim da página. `scrollUntilVisible` com `centerElement` não serve: para baixo, o
-# Maestro dá por centralizado o que está em qualquer ponto da metade de baixo da tela, e não rola.
+# "Endereço" (2026-12-28). Rola a página até o fim, onde o botão fica acima da barra.
 - scroll
 - waitForAnimationToEnd
 - tapOn:
