@@ -53,7 +53,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Desconectar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
-| C02 Desconectar | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Desconectar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E3 | passou |
 | C03 Nenhum cliente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 | E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E3 | 2026-12-28 | a78c8d11b | Local Node 24 | 467 passou / 0 falhou / 0 pulou (serviço de identidade e família) | PR da conferência do acesso, a abrir |
 
 ## 3. RNF verificados junto
 
@@ -93,5 +94,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Só o servidor. A conferência do acesso, a pausa, as exigências da equipe e o registro das ações são simulados nos testes: os adaptadores de verdade vêm nos próximos PRs, e o servidor não é publicado antes deles.
+- O servidor e o serviço de identidade e família. A pausa, as exigências da equipe e o registro das ações ainda são simulados nos testes do servidor, que não é publicado antes de ter os adaptadores de verdade.
 - O E2E em `dev` do `mcp-mem` ainda não existe: depende do cliente de teste do `RF-IA-MCP-009`.
