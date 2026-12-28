@@ -45,7 +45,11 @@ public struct IngredientAmount: Equatable, Sendable {
 public struct Dish: Equatable, Sendable {
     public let portion: Double
     public let ingredients: [DishIngredient]
-    public init(portion: Double, ingredients: [DishIngredient]) { self.portion = portion; self.ingredients = ingredients }
+    /// The ingredient whose field says zero while it is still being typed: it may be the start of "0,5", so it only leaves
+    /// the dish when the field is left or the dish is saved (`settled`).
+    public private(set) var leaving: String?
+    public init(portion: Double, ingredients: [DishIngredient]) { self.init(portion: portion, ingredients: ingredients, leaving: nil) }
+    private init(portion: Double, ingredients: [DishIngredient], leaving: String?) { self.portion = portion; self.ingredients = ingredients; self.leaving = leaving }
 
     /// One serving of a recipe; nil without its ingredients (the search does not bring them).
     public init?(recipe: RecipeHit) {
@@ -82,7 +86,7 @@ public struct Dish: Equatable, Sendable {
             var i = i
             i.recipeAmount *= k; i.amount *= k; i.recipeValues = i.recipeValues * k
             return i
-        })
+        }, leaving: leaving)
     }
 
     public var values: Macros { ingredients.reduce(.zero) { $0 + $1.values } }
@@ -95,7 +99,17 @@ public struct Dish: Equatable, Sendable {
             if let a = amounts.first(where: { $0.foodId == i.foodId }) { i.amount = a.amount }
             return i
         }
-        return next.contains(where: \.isEaten) ? Dish(portion: portion, ingredients: next) : nil
+        let still = amounts.contains { $0.foodId == leaving } ? nil : leaving
+        return next.contains(where: \.isEaten) ? Dish(portion: portion, ingredients: next, leaving: still) : nil
+    }
+
+    /// The same dish, with the field of this ingredient saying zero, or of none.
+    public func leaving(_ foodId: String?) -> Dish { Dish(portion: portion, ingredients: ingredients, leaving: foodId) }
+
+    /// What is saved: a button does not take the focus from the field, so the zero in it counts here. The last ingredient stays.
+    public var settled: Dish {
+        guard let leaving else { return self }
+        return with([IngredientAmount(foodId: leaving, amount: 0)]) ?? self.leaving(nil)
     }
 
     /// "Voltar à receita": the ingredients that are not flexible, each back to the recipe's amount.

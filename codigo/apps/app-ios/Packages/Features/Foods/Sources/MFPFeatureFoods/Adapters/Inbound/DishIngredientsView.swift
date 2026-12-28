@@ -87,6 +87,8 @@ struct IngredientBarTexts: Equatable {
 struct DishEditing: Equatable {
     enum Part { case bars, others }
     private(set) var refused: Part?
+    /// Counts "Voltar à receita": the fields start over, or one left with a zero would take its ingredient out again.
+    private(set) var resets = 0
 
     /// The dish with this amount; nil, with the explanation on, when nothing would be left in it.
     mutating func change(_ dish: Dish, _ part: Part, _ foodId: String, _ amount: Double) -> Dish? {
@@ -95,7 +97,7 @@ struct DishEditing: Equatable {
         return next
     }
 
-    mutating func reset() { refused = nil }
+    mutating func reset() { refused = nil; resets += 1 }
 
     static func refusal(inSheet: Bool) -> String { inSheet ? T.diaryUncheckDishInstead : T.diaryKeepOneIngredient }
 
@@ -139,8 +141,15 @@ struct DishIngredients: View {
     }
 
     private func change(_ part: DishEditing.Part, _ foodId: String, _ amount: Double) {
-        if let next = editing.change(dish, part, foodId, amount) { onChange(next) } else { AccessibilityNotification.Announcement(refusal).post() }
+        if let next = editing.change(dish, part, foodId, amount) {
+            onChange(next)
+        } else {
+            leaving(nil)
+            AccessibilityNotification.Announcement(refusal).post()
+        }
     }
+
+    private func leaving(_ foodId: String?) { if dish.leaving != foodId { onChange(dish.leaving(foodId)) } }
 
     private var refusal: String { DishEditing.refusal(inSheet: inSheet) }
 
@@ -184,7 +193,9 @@ struct DishIngredients: View {
             MfpCheckbox(i.name, isOn: Binding(get: { i.isEaten }, set: { change(.others, i.foodId, $0 ? i.recipeAmount : 0) }),
                         description: i.isEaten ? T.menuKcalAmount(DiaryFmt.kcal(i.values.kcal)) : T.diaryNotUsed)
                 .disabled(i.recipeAmount == 0)
-            if i.isEaten, i.recipeAmount > 0 { AmountField(ingredient: i) { change(.others, i.foodId, $0) } }
+            if i.isEaten, i.recipeAmount > 0 {
+                AmountField(ingredient: i, onAmount: { change(.others, i.foodId, $0) }, onZero: { leaving($0 ? i.foodId : nil) }).id(editing.resets)
+            }
         }
         .frame(minHeight: 52)
         .padding(.top, 1)
@@ -217,10 +228,12 @@ private struct OthersStyle: DisclosureGroupStyle {
     }
 }
 
-/// Zero takes the ingredient out only when the field loses the focus: it may be the start of "0,5".
+/// Zero takes the ingredient out only when the field loses the focus or the dish is saved: it may be the start of "0,5".
 private struct AmountField: View {
     let ingredient: DishIngredient
     let onAmount: (Double) -> Void
+    /// Whether the field now says zero, not left yet.
+    let onZero: (Bool) -> Void
     @State private var draft: String?
     @State private var selection: TextSelection?
     @FocusState private var typing: Bool
@@ -247,7 +260,7 @@ private struct AmountField: View {
             // The field also writes back what it was given: only a change counts.
             guard typed != draft ?? DiaryFmt.ingredientNumber(ingredient.amount, ingredient) else { return }
             draft = typed
-            if let amount = DishEditing.typed(typed, ingredient, leaving: false) { onAmount(amount) }
+            if let amount = DishEditing.typed(typed, ingredient, leaving: false) { onAmount(amount) } else { onZero(DishEditing.typed(typed, ingredient, leaving: true) != nil) }
         }
     }
 }

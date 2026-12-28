@@ -168,7 +168,7 @@ public final class PlannedLog {
             }
             return DiaryModel.PlannedPick(servings: replacement == nil && q != l.plan.portion ? q : nil, replacement: replacement,
                                           name: l.name, amount: amount(l, q),
-                                          ingredientAmounts: dish(l).flatMap { dish in l.start.map { dish.changes(from: $0) } } ?? [])
+                                          ingredientAmounts: dish(l).flatMap { dish in l.start.map { dish.settled.changes(from: $0) } } ?? [])
         }
         return await diary.logPlanned(meal, picks)
     }
@@ -241,7 +241,7 @@ struct PlannedMealSheet: View {
                             // Another item in the line starts closed, with nothing refused.
                             .id(l.swap?.id ?? l.plan.recipeId)
                     }
-                    MfpButton(T.diarySwap, variant: .text, size: .small, glyph: FoodGlyph.swap, fullWidth: false) { log.swapping = l.id }
+                    MfpButton(T.diarySwap, variant: .text, size: .small, glyph: FoodGlyph.swap, fullWidth: false) { log.diary.clearError(); log.swapping = l.id }
                         .accessibilityLabel(T.diarySwapFor(l.name))
                         .frame(maxWidth: .infinity)
                 }
@@ -253,6 +253,7 @@ struct PlannedMealSheet: View {
         MfpContainedSheet(T.diarySwapFor(log.lines[i].name), closeLabel: T.commonBack, nested: true, onDismiss: { log.swapping = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 MfpSearchField(T.addFoodSearchPlaceholder, text: Binding(get: { log.text }, set: { log.setText($0) }), placeholder: T.addFoodSearchPlaceholder)
+                if let e = log.diary.error { MfpBanner(commandErrorText(e), tone: .danger) }
                 ForEach(log.recipes) { r in
                     TapRow(title: r.name, meta: "\(DiaryFmt.plannedPortion(1)) · \(DiaryFmt.kcal(r.perServing.kcal)) kcal") { Task { await log.pickRecipe(i, r) } }
                 }
