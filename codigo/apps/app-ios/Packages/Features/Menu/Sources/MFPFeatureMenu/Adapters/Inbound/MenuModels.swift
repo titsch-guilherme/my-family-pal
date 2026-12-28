@@ -490,23 +490,31 @@ public final class MenuMealModel: MenuCommandModel {
         }
     }
 
+    /// Read on every open: a diet or an allergy set in another screen changes the warnings of each dish.
     public func openSwap() async {
+        guard let s = current else { return }
         sheet = .swap
-        await loadDishes()
+        async let list: Void = loadDishes()
+        let fresh = await useCases.restrictions(s.context)
+        // Who could not be read keeps what was known.
+        update { s in s.restrictions = fresh + s.restrictions.filter { old in !fresh.contains { $0.memberId == old.memberId } } }
+        await list
     }
 
     public func loadDishes() async {
-        guard let s = current, dishes.value == nil else { return }
-        dishes = .loading
-        do { dishes = .ready(try await useCases.dishes(s.context)) } catch { dishes = .failed(asMenuError(error)) }
+        guard let s = current else { return }
+        if dishes.value == nil { dishes = .loading }
+        do { dishes = .ready(try await useCases.dishes(s.context)) } catch { if dishes.value == nil { dishes = .failed(asMenuError(error)) } }
     }
 
     /// A dish of other meals or with a restriction of someone at the table asks first. True: it was saved, and the screen is over.
     public func pick(_ dish: Dish) async -> Bool {
         guard let s = current else { return false }
         sheet = nil
-        // Only a dish that conflicts needs its details, for "Contém leite (creme de leite)".
-        let info = dish.warnings.isEmpty ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
+        // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a restriction
+        // that was just set: only a family without any skips them.
+        let restricted = s.restrictions.contains { $0.diet != nil || !$0.excludedAllergens.isEmpty }
+        let info = dish.warnings.isEmpty && !restricted ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
         let other = !dish.meals.isEmpty && !dish.serves(mealSlot) ? dish.meals : nil
         let conflicts = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
         // A known restriction always asks, also when the details did not load (DIV-2136).

@@ -173,6 +173,8 @@ public struct FakeMenuState: Sendable {
     public var failPreviewWith: MenuError?
     /// When set, only the details of a dish fail (its allergens by ingredient).
     public var failDetailsWith: MenuError?
+    /// The list of dishes is from before the restrictions were set: it warns of nothing.
+    public var staleDishes = false
 
     public init(_ persona: FakeMenuPersona = .adult) {
         self.persona = persona

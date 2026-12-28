@@ -105,7 +105,7 @@ extension FakeMenuGateway {
     }
 
     private func dish(_ r: FakeMenuRecipe) -> Dish {
-        Dish(recipeId: r.recipeId, food: r.serving != nil, name: r.name, meals: r.meals, perServing: r.macros, warnings: conflictsOf(r))
+        Dish(recipeId: r.recipeId, food: r.serving != nil, name: r.name, meals: r.meals, perServing: r.macros, warnings: state.staleDishes ? [] : conflictsOf(r))
     }
 
     private func adjusted(_ date: MenuDay, _ adjust: PreviewInput.Adjust) throws -> DayPreview.Adjusted {
