@@ -350,7 +350,7 @@ class Component extends DCLogic {
       overline: state === 'historico' ? 'Histórico · você' : state === 'historicoMembro' ? 'Histórico · Marina' : (state === 'trocar' ? 'Remada curvada com barra · Puxar 1' : (en ? 'Health · Workouts' : 'Saúde · Treinos')),
       title: titles[state],
       query: state === 'vazio' ? 'subida no caixote com mochila' : (state === 'lista' ? 'remada' : (en ? 'row' : '')),
-      rowsSearch: state === 'lista', rowsEnglish: en, rowsFilter: state === 'filtro', rowsSwap: state === 'trocar',
+      rowsSearch: state === 'lista', rowsEnglish: en, rowsFilter: state === 'filtro' || state === 'filtros', rowsSwap: state === 'trocar',
       isList: list, isSwap: state === 'trocar', isRecent: picking, hasResults: list && state !== 'vazio', isEmpty: state === 'vazio',
       isDetail: state === 'detalhe' || state === 'detalheVideo' || video, isHistory: state === 'historico', isMemberHistory: state === 'historicoMembro', isCreate: state === 'criar' || state === 'criarTempo', createTimed: state === 'criarTempo', createReps: state !== 'criarTempo', createName: state === 'criarTempo' ? 'Cadeirinha na parede' : 'Subida no caixote com mochila',
       dockLabel: d[0], dockHref: d[1],

@@ -141,6 +141,18 @@ describe('RF-SAU-PROGRESSO (leitura)', () => {
     expect(items[1]).toMatchObject({ value: 84, date: '2026-12-01', note: 'em jejum', createdBy: 'marina', editedBy: null, isGoalInitial: false });
   });
 
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida: o valor inicial conta para os dois e só inicia o seu', async () => {
+    const h = await makeHarness();
+    await weightGoal(h);
+    await h.save(goal('G2', 'guilherme', { initialValue: 81, targetValue: 75 }), entry('G2-E0', 'guilherme', 81, '2026-12-08', { source: 'goal_initial', goalIds: ['G2', 'G1'] }));
+    const flags = async (query: object) =>
+      (await history(h, query as Record<string, string>)).items.map((i) => [i.entryId, i.isGoalInitial, 'isOtherGoalInitial' in i]);
+    expect((await getGoal(h)).currentValue).toBe(81);
+    expect(await flags({ goalId: 'G1' })).toEqual([['G1-E0', true, false], ['G2-E0', false, true]]);
+    expect((await flags({ goalId: 'G2' })).at(-1)).toEqual(['G2-E0', true, false]);
+    expect(await flags({ measureId: 'body-weight' })).toEqual([['G1-E0', true, false], ['G2-E0', true, false]]);
+  });
+
   it('[RF-SAU-PROGRESSO-002] C03 Poucos dados', async () => {
     const h = await makeHarness();
     await weightGoal(h);

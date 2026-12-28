@@ -22,8 +22,17 @@ public struct MyContext: Equatable, Sendable, Codable {
     public let termsAcceptedVersion: String?, termsAcceptedAt: String?
     /// Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01).
     public let removedFromFamilyName: String?
+    /// The terms in force, when the service says them (RN-IDF-AUTH-011).
+    public let currentTermsVersion: String?
+    /// New terms still to accept (RF-IDF-AUTH-011 C03).
+    public var termsPending: Bool {
+        guard let accepted = termsAcceptedVersion else { return false }
+        let served = currentTermsVersion ?? ""
+        return accepted != (served.isEmpty ? MFPFeatureFamily.currentTermsVersion : served)
+    }
     public init(userId: String, displayName: String, family: ContextFamily?, termsAcceptedVersion: String? = nil, termsAcceptedAt: String? = nil,
-                removedFromFamilyName: String? = nil) {
+                removedFromFamilyName: String? = nil, currentTermsVersion: String? = nil) {
+        self.currentTermsVersion = currentTermsVersion
         self.userId = userId; self.displayName = displayName; self.family = family; self.removedFromFamilyName = removedFromFamilyName
         self.termsAcceptedVersion = termsAcceptedVersion; self.termsAcceptedAt = termsAcceptedAt
     }

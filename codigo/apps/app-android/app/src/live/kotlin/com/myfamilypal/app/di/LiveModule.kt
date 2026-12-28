@@ -3,6 +3,7 @@ package com.myfamilypal.app.di
 import android.app.Application
 import android.util.Log
 import com.myfamilypal.app.BuildConfig
+import com.myfamilypal.app.session.ForgettingFamilyGateway
 import com.myfamilypal.core.auth.CognitoConfig
 import com.myfamilypal.core.auth.CognitoSessionProvider
 import com.myfamilypal.core.auth.CustomTabBrowserLauncher
@@ -26,6 +27,7 @@ import java.time.LocalDateTime
 import com.myfamilypal.feature.menu.adapters.outbound.HttpMenuGateway
 import com.myfamilypal.feature.menu.domain.MenuClock
 import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.domain.ShoppingSnapshots
 import com.myfamilypal.feature.recipes.adapters.outbound.HttpRecipesGateway
 import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
@@ -92,7 +94,7 @@ object LiveModule {
 
     @Provides
     @Singleton
-    fun provideFamilyGateway(http: HttpFamilyGateway): FamilyGateway = http
+    fun provideFamilyGateway(http: HttpFamilyGateway, shopping: ShoppingSnapshots): FamilyGateway = ForgettingFamilyGateway(http, shopping)
 
     // Health (module 03, B1 of the PR 68 review): every port talks to the health service over HTTP.
     @Provides

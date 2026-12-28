@@ -65,7 +65,7 @@ class PlanChangeNotDoneTest {
     fun `DIV-2173 mover, superset e trocar sem conexao avisam`() = runTest(main.dispatcher) {
         val vm = day()
         fails(vm) { vm.openActions(before[1].id); vm.move(before[1].id, up = true) }
-        fails(vm) { vm.undoSuperset(before.firstNotNullOf { it.supersetGroup }) }
+        fails(vm) { vm.undoSuperset(before.first { it.supersetGroup != null }.id) }
         fails(vm) { vm.openActions(before[0].id); vm.superset(before[0].id) }
         vm.openSwap(before[0].id)
         advanceUntilIdle()

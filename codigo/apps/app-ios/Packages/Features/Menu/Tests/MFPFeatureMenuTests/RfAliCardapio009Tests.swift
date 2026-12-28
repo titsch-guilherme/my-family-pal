@@ -1,5 +1,8 @@
 import Foundation
+import MFPDesignSystem
+import SwiftUI
 import Testing
+import ViewInspector
 @testable import MFPFeatureMenu
 @testable import MFPFeatureMenuFakes
 
@@ -64,6 +67,21 @@ import Testing
         #expect(!reopened.warnings.contains { $0.id == v.id })
         // Only for this member: the menu itself keeps the warning.
         #expect(await w.menu(nextWeek)?.warnings.filter { $0.hasPrefix("coverage:marina") }.count == 3)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-009] C05 Dispensar um aviso - Fechar aviso recebe o toque nos 44 pt e tira o aviso da tela")
+    func rfAliCardapio009C05Button() async throws {
+        let m = await MenuWorld().withDraft().week(nextWeek)
+        m.warningsOpen = true
+        let first = try #require(m.warnings.first)
+        let screen = MenuWeekView(model: m, sectionNav: nil, snackbar: MfpSnackbarCenter(), onAdjust: { _ in }, onLink: nil)
+        let close = try screen.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == T.menuCloseWarning })
+        // The size is the label's: outside the button it would take the space, but not the touch.
+        let size = try close.labelView().find(ViewType.Image.self).fixedFrame()
+        #expect(size.width == 44 && size.height == 44)
+        try close.tap()
+        for _ in 0..<100 where m.warnings.contains(where: { $0.id == first.id }) { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(!m.warnings.contains { $0.id == first.id })
     }
 
     @Test("[RF-ALI-CARDAPIO-009] C06 O aviso dispensado volta quando o cardápio muda")

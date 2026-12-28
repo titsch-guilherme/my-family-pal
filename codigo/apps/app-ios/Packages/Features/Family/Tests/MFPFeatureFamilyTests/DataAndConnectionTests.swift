@@ -1,4 +1,5 @@
 import Foundation
+import MFPFeatureFamilyFakes
 import MFPNetworking
 import MFPStorage
 import Testing
@@ -8,7 +9,7 @@ import Testing
 /// compartilhado/DadosEConexao): stored state, pull to refresh, offline and unavailable actions.
 @MainActor
 struct DataWorld {
-    let w = World()
+    var w = World()
     let connectivity = FixedConnectivity(online: true)
     let cache = InMemoryCacheStore()
     var env: FamilyDataEnvironment { FamilyDataEnvironment(connectivity: connectivity, cache: cache, now: { World.now }) }
@@ -147,6 +148,84 @@ struct DataWorld {
         await again.load()
         #expect(again.state.value?.member.displayName.hasPrefix("Lia") == true)
         #expect(again.offlineText(hasData: true) != nil)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 o próprio perfil só abre pela conta quando ele está guardado, e nada fica depois de sair da família ou da conta (DIV-2166)")
+    func ownProfileKept() async {
+        let d = DataWorld(w: World("u-marina"))
+        let module = FamilyModule(gateway: d.w.gateway, session: d.w.session, environment: .dev, data: d.env)
+        #expect(await module.savedOwnMember() == nil)
+        #expect(!(await module.hasSavedFamily()))
+        // Entering the app reads the account for the badge: enough to open later, without Família nor a profile.
+        module.publishBadge = { _ in }
+        await module.refreshBadge()
+        #expect(await module.hasSavedFamily())
+        #expect(await module.savedOwnMember() == nil)
+        // New terms still to accept: the badge does not let the app open past them (RF-IDF-AUTH-011 C03).
+        let accepted = await d.w.gateway.acceptedTerms
+        await d.w.gateway.setAcceptedTerms("terms-0.0+privacy-0.0", at: accepted.at)
+        await module.refreshBadge()
+        #expect(!(await module.hasSavedFamily()))
+        await d.w.gateway.setAcceptedTerms(accepted.version, at: accepted.at)
+        await module.refreshBadge()
+        #expect(await module.hasSavedFamily())
+        // The list keeps who the person is, but not their profile yet.
+        await d.list().load()
+        #expect(await module.hasSavedFamily())
+        #expect(await module.savedOwnMember() == nil)
+        let own = d.member("m-marina1")
+        await own.load()
+        #expect(await module.savedOwnMember() == "m-marina1")
+        #expect(await own.leave())
+        #expect(await module.savedOwnMember() == nil)
+        #expect(!(await module.hasSavedFamily()))
+
+        let other = DataWorld(), next = FamilyModule(gateway: other.w.gateway, session: other.w.session, environment: .dev, data: other.env)
+        await other.member("m-guilherme").load()
+        #expect(await next.savedOwnMember() == "m-guilherme")
+        await other.cache.removeAll()  // what the app does on sign-out
+        #expect(await next.savedOwnMember() == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 quem acaba de criar a família, ou a abriu, volta a abrir o app sem conexão (DIV-2210)")
+    func createdOrOpened() async {
+        let created = DataWorld(w: World("u-casey"))
+        let model = CreateFamilyModel(useCases: created.w.useCases, flash: created.w.flash, session: created.w.session, env: created.env)
+        await model.refresh()
+        model.name = "Família nova"
+        #expect(!(await created.env.hasFamily()))
+        await model.create()
+        #expect(model.next == .home)
+        #expect(await created.env.hasFamily())
+
+        let opened = DataWorld()
+        await opened.list().load()
+        #expect(await opened.env.hasFamily())
+        // Opened with new terms still to accept: the mark leaves.
+        await opened.w.gateway.setAcceptedTerms("terms-0.0+privacy-0.0", at: "2026-12-08T14:00:00Z")
+        await opened.list().refresh()
+        #expect(!(await opened.env.hasFamily()))
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 com termos novos por aceitar, criar ou trocar de família não deixa o app abrir sem conexão", arguments: [true, false])
+    func enteredWithNewTerms(pending: Bool) async throws {
+        let created = DataWorld(w: World("u-casey"))
+        if pending { await created.w.gateway.setAcceptedTerms("terms-0.0+privacy-0.0", at: "2026-12-08T14:00:00Z") }
+        let create = CreateFamilyModel(useCases: created.w.useCases, flash: created.w.flash, session: created.w.session, env: created.env)
+        await create.refresh()
+        create.name = "Família nova"
+        await create.create()
+        #expect(create.next == .home)
+        #expect(await created.env.hasFamily() == !pending)
+
+        // The mark of the family before this one does not stay either.
+        await created.env.rememberFamily(true)
+        let invite = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: created.w.useCases, flash: created.w.flash,
+                                 session: created.w.session, cache: created.cache)
+        await invite.refresh()
+        await invite.switchAndAccept()
+        #expect(invite.accepted)
+        #expect(await created.env.hasFamily() == !pending)
     }
 
     // MARK: RF-APP-DADOS-004

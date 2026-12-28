@@ -126,7 +126,8 @@ export function HealthHeader(props: {
   return (
     <>
       <DestinationSectionNav className="mfp-goals-sections" />
-      {props.showMembers === false ? null : (
+      {/* With one person there is nothing to choose, as in Treinos (RN-SAU-OBJETIVO-008). */}
+      {props.showMembers === false || visible.length < 2 ? null : (
         <div className="mfp-goals-members" role="group" aria-label={t.health.whoseData}>
           {visible.map((m) => (
             <Link key={m.memberId} to={props.to(m.memberId)} className="mfp-chip" aria-pressed={m.memberId === member.memberId}>
