@@ -12,13 +12,16 @@ interface MenuGateway {
     suspend fun getContext(): MfpResult<MenuContext?>
     suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate): MfpResult<WeeklyMenu?>
 
-    /** Returns the warnings of the new menu. */
-    suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean): MfpResult<List<String>>
+    /** Returns the warnings of the new menu. With [choices], the ones of the step by step, a meal without a choice stays empty (RN-ALI-CARDAPIO-022). */
+    suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean, choices: List<MenuChoice>? = null): MfpResult<List<String>>
 
     suspend fun updateMeal(familyId: String, menuId: String, change: MealChange): MfpResult<Unit>
 
     /** QRY-PreviewMenuDay: how a meal of the menu, and the day of each member, would be with [adjust]; nothing is saved (ADR-0092). */
     suspend fun previewMeal(familyId: String, date: LocalDate, adjust: MealAdjust): MfpResult<AdjustedMeal>
+
+    /** QRY-PreviewMenuDay: a day of the step by step, with what was chosen (RN-ALI-CARDAPIO-021). */
+    suspend fun previewDay(familyId: String, input: PreviewDay): MfpResult<DayPreview>
 
     /** QRY-PreviewMenuDay: everything the family can put in a meal, by name. */
     suspend fun listDishes(familyId: String, date: LocalDate): MfpResult<List<Dish>>

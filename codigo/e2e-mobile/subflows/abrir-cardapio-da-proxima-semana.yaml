@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "abrir o Cardápio na próxima semana"
+---
+# De qualquer seção de Alimentação, ou de Cardápio em qualquer semana. O app pode lembrar a semana que estava aberta.
+- runFlow:
+    file: ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- extendedWaitUntil:
+    visible: "Semana anterior"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- runFlow:
+    when:
+      visible: "Esta semana"
+    commands:
+      - tapOn: "Próxima semana"
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- waitForAnimationToEnd

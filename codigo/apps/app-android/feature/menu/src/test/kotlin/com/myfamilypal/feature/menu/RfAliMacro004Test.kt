@@ -22,7 +22,7 @@ class RfAliMacro004Test : MenuScreenTest() {
         s.exists(title)
         s.exists("As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.")
         s.click("Gerar cardápio")
-        s.click("Gerar")
+        s.generate()
         s.absent(title)
         assertFalse(s.world.menu(NEXT_WEEK)!!.warnings.any { it.startsWith("targets-changed:") })
     }

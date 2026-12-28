@@ -127,9 +127,12 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
     }
 
     when (sheet) {
-        MealSheet.Swap -> SwapSheet(s.meal.meal, vm, onClose = { sheet = null }) { dish ->
-            sheet = null
-            vm.pick(dish)
+        MealSheet.Swap -> {
+            val dishes by vm.dishes.collectAsStateWithLifecycle()
+            DishSheet(stringResource(R.string.menu_choose_recipe), s.meal.meal, dishes, onClose = { sheet = null }) { dish ->
+                sheet = null
+                vm.pick(dish)
+            }
         }
         MealSheet.Repeat -> RepeatMealSheet(s, busy, onClose = { sheet = null }) { dates, meal -> vm.repeat(dates, meal) { sheet = null } }
         null -> Unit
@@ -164,43 +167,6 @@ private fun conflictTexts(conflicts: List<MenuRules.Conflict>, s: MenuMealViewMo
             stringResource(R.string.diary_diet_warning, MenuFormat.dietName(c.diet), name)
         }
         is MenuRules.Conflict.Unnamed -> "${MenuFormat.restrictionCodeName(c.code)}.".replaceFirstChar { it.uppercase() }
-    }
-}
-
-private fun norm(s: String) = Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase()
-
-/** "Trocar a receita": any recipe of the family or food marked for the menu, the meal's own first (DEC-104 item 5). */
-@Composable
-private fun SwapSheet(meal: Meal, vm: MenuMealViewModel, onClose: () -> Unit, onPick: (Dish) -> Unit) {
-    val res = LocalContext.current.resources
-    val dishes by vm.dishes.collectAsStateWithLifecycle()
-    var text by rememberSaveable { mutableStateOf("") }
-    MfpSheet(onDismiss = onClose, title = stringResource(R.string.menu_choose_recipe), closeLabel = stringResource(R.string.common_close)) {
-        MfpField(
-            label = stringResource(R.string.menu_search_recipes),
-            value = text,
-            onValueChange = { text = it },
-            modifier = Modifier.padding(horizontal = 16.dp),
-            placeholder = stringResource(R.string.menu_search_recipes),
-            leadingIcon = MenuIcons.Search,
-            kind = MfpFieldKind.Search,
-        )
-        when (val r = dishes) {
-            Load.Loading -> MenuLoading(MenuShape.List, stringResource(R.string.menu_choose_recipe), Modifier.padding(horizontal = 16.dp))
-            is Load.Failed -> Note(stringResource(R.string.common_load_error), Modifier.padding(horizontal = 16.dp))
-            is Load.Ready -> {
-                val q = norm(text.trim())
-                r.value.filter { q.length < 2 || norm(it.name).contains(q) }
-                    .sortedWith(compareByDescending<Dish> { it.serves(meal) }.thenBy { it.name })
-                    .forEach { o ->
-                        MfpListItem(
-                            title = o.name,
-                            meta = listOf(o.meals.joinToString(", ") { MenuFormat.mealName(res, it) }, stringResource(R.string.nutrition_kcal_per_serving, MenuFormat.kcal(o.perServing.kcal))).filter { it.isNotEmpty() }.joinToString(" · "),
-                            onClick = { onPick(o) },
-                        )
-                    }
-            }
-        }
     }
 }
 

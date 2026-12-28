@@ -61,6 +61,7 @@ import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGuide
 import com.myfamilypal.feature.menu.domain.MenuGuideStep
+import com.myfamilypal.feature.menu.domain.MenuPlan
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.WeekPosition
@@ -101,7 +102,8 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
     val replace by vm.replace.collectAsStateWithLifecycle()
     var sheet by rememberSaveable { mutableStateOf<WeekSheet?>(null) }
     var approveOpen by rememberSaveable { mutableStateOf(false) }
-    val menu = (s?.menu as? Load.Ready)?.value
+    // While the scene of the wait is on, the week shows neither the menu before nor the one that arrived.
+    val menu = (s?.menu as? Load.Ready)?.value?.takeIf { !s.generating }
     val actions = @Composable {
         ShoppingListButton()
         if (s != null && s.context.canEdit && menu != null && !s.past) MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More })
@@ -123,7 +125,22 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
                     title = stringResource(R.string.menu_no_recipes_title),
                     actions = { MfpButton(stringResource(R.string.menu_new_recipe), { vm.navigate(MfpRoute.RecipeCreate) }, style = MfpButtonStyle.Text) },
                 )
-                error != null && !generating -> MfpBanner(commandErrorText(error!!), tone = MfpTone.Danger)
+                error != null && !generating -> MfpBanner(
+                    commandErrorText(error!!),
+                    tone = MfpTone.Danger,
+                    actions = if (s.failedGeneration?.weekStart == s.weekStart) ({ MfpButton(stringResource(R.string.common_retry), vm::retryGeneration, style = MfpButtonStyle.Text) }) else null,
+                )
+            }
+            s.plan?.takeIf { s.canEdit && !generating && it.choices.isNotEmpty() }?.let { plan ->
+                val days = MenuPlan.days(s.weekStart, s.today)
+                MfpBanner(
+                    stringResource(R.string.menu_plan_stopped, days.count(plan::isDayReady).toString(), days.size.toString()),
+                    tone = MfpTone.Info,
+                    actions = {
+                        MfpButton(stringResource(R.string.menu_plan_continue), { vm.planWeek(resume = true) }, style = MfpButtonStyle.Secondary)
+                        MfpButton(stringResource(R.string.menu_discard), vm::discardPlan, style = MfpButtonStyle.Text)
+                    },
+                )
             }
             if (s.past && menu != null) {
                 MfpBanner(
@@ -157,18 +174,19 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
                 }
             }
             when {
-                generating -> GeneratingPanel(s, menu, vm)
+                generating -> GeneratingPanel(ready = s.generated != null, onDone = vm::showGenerated)
                 s.menu is Load.Loading -> Unit
                 s.menu is Load.Failed -> MenuLoadError(vm::retryWeek)
-                menu == null && s.canEdit && s.guide?.visible == true -> MenuSetupGuide(s, s.guide, busy, vm::dismissGuide, vm::navigate) { sheet = WeekSheet.Generate }
+                menu == null && s.canEdit && s.guide?.visible == true -> MenuSetupGuide(s, s.guide, busy, vm::dismissGuide, vm::navigate, onPlan = { vm.planWeek() }) { sheet = WeekSheet.Generate }
                 menu == null -> MfpEmptyState(
                     title = stringResource(if (s.past) R.string.menu_empty else R.string.menu_empty_title),
-                    body = if (s.past) null else stringResource(R.string.menu_empty_body),
+                    body = if (s.canEdit) stringResource(R.string.menu_plan_empty_body) else null,
                     icon = MenuIcons.Calendar,
                     module = MfpModule.Alimentacao,
                     actions = if (s.canEdit) ({
-                        MfpButton(stringResource(R.string.menu_generate), { sheet = WeekSheet.Generate }, Modifier.fillMaxWidth())
-                        MfpButton(stringResource(R.string.menu_repeat_week), { vm.loadPastWeeks(); sheet = WeekSheet.Repeat }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                        MfpButton(stringResource(R.string.menu_plan_start), { vm.planWeek() }, Modifier.fillMaxWidth())
+                        MfpButton(stringResource(R.string.menu_generate), { sheet = WeekSheet.Generate }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                        MfpButton(stringResource(R.string.menu_repeat_week), { vm.loadPastWeeks(); sheet = WeekSheet.Repeat }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
                     }) else null,
                 )
                 else -> WeekBody(s, menu, vm)
@@ -179,7 +197,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
     if (s == null) return
 
     when (sheet) {
-        WeekSheet.Generate -> GenerateSheet(s, menu, vm, onClose = { sheet = null }) { replaceIt, lateSnack ->
+        WeekSheet.Generate -> GenerateSheet(s, menu, vm, onClose = { sheet = null }, onPlan = { sheet = null; vm.planWeek() }) { replaceIt, lateSnack ->
             sheet = null
             vm.generate(replaceIt, lateSnack)
         }
@@ -233,7 +251,7 @@ private fun WarningActions(v: MenuFormat.WarningView, ctx: MenuContext, onNaviga
     }
 }
 
-private fun weekTitle(res: android.content.res.Resources, weekStart: LocalDate, today: LocalDate) = when (MenuRules.weekPosition(weekStart, today)) {
+internal fun weekTitle(res: android.content.res.Resources, weekStart: LocalDate, today: LocalDate) = when (MenuRules.weekPosition(weekStart, today)) {
     WeekPosition.Current -> res.getString(R.string.menu_this_week)
     WeekPosition.Next -> res.getString(R.string.menu_next_week)
     WeekPosition.Past -> res.getString(R.string.menu_past_week)
@@ -303,21 +321,8 @@ private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekV
     }
 }
 
-/** "Gerando o cardápio": the counts the generator works with (prototype Cardapio, `gerando`). */
 @Composable
-private fun GeneratingPanel(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel) {
-    val extras by vm.extras.collectAsStateWithLifecycle()
-    val res = LocalContext.current.resources
-    val table = MenuFormat.tableRestrictionsText(res, s.context.members, extras?.restrictions.orEmpty())
-    Panel {
-        PanelHeading(stringResource(R.string.menu_generating_title))
-        MfpProgressBar(stringResource(R.string.menu_generating))
-        Note(stringResource(R.string.menu_generating_body, (extras?.recipes ?: 0).toString(), s.context.members.size.toString(), "7", MenuRules.plannedMeals(menu).size.toString(), table))
-    }
-}
-
-@Composable
-private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel, onClose: () -> Unit, onGenerate: (Boolean, Boolean) -> Unit) {
+private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel, onClose: () -> Unit, onPlan: () -> Unit, onGenerate: (Boolean, Boolean) -> Unit) {
     val res = LocalContext.current.resources
     val extras by vm.extras.collectAsStateWithLifecycle()
     var lateSnack by rememberSaveable { mutableStateOf(menu?.includeLateSnack ?: false) }
@@ -341,6 +346,7 @@ private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: Men
                 )
             }
             MfpButton(stringResource(R.string.menu_generate_action), { onGenerate(exists && replaceIt, lateSnack) }, Modifier.fillMaxWidth(), enabled = !exists || replaceIt)
+            MfpButton(stringResource(R.string.menu_plan_start), onPlan, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
         }
     }
 }
@@ -421,6 +427,7 @@ private fun MenuSetupGuide(
     busy: Boolean,
     onDismiss: () -> Unit,
     onNavigate: (MfpRoute) -> Unit,
+    onPlan: () -> Unit,
     onGenerate: () -> Unit,
 ) {
     val res = LocalContext.current.resources
@@ -463,6 +470,9 @@ private fun MenuSetupGuide(
         doneText = stringResource(R.string.menu_guide_done_step),
         dismissText = stringResource(R.string.menu_guide_dismiss),
         onDismiss = { if (!busy) onDismiss() },
-        footer = { MfpButton(stringResource(R.string.menu_generate), { onGenerate() }, Modifier.fillMaxWidth(), enabled = !busy) },
+        footer = {
+            MfpButton(stringResource(R.string.menu_plan_start), onPlan, Modifier.fillMaxWidth())
+            MfpButton(stringResource(R.string.menu_generate), { onGenerate() }, Modifier.fillMaxWidth(), enabled = !busy, style = MfpButtonStyle.Outline)
+        },
     )
 }
