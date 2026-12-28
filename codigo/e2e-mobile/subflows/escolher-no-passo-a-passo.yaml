@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "escolher a receita da refeição aberta no passo a passo"
+---
+# Na refeição aberta do dia: toca numa das sugestões e espera o cartão da refeição escolhida.
+# env: RECEITA e REFEICAO (o nome dela em minúsculas, como em "Trocar almoço").
+- extendedWaitUntil:
+    visible: "Sugestões para a meta e as restrições de todos\\."
+    timeout: 20000
+    optional: true
+- scrollUntilVisible:
+    element: "Sugestões para a meta e as restrições de todos\\."
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "(.*, )?${RECEITA}(, .*)?"
+      below: "Sugestões para a meta e as restrições de todos\\."
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    text: "(.*, )?${RECEITA}(, .*)?"
+    below: "Sugestões para a meta e as restrições de todos\\."
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Trocar ${REFEICAO}"
+    direction: UP

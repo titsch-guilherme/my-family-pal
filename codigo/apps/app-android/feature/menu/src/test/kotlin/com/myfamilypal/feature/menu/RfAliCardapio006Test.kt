@@ -20,7 +20,7 @@ class RfAliCardapio006Test : MenuScreenTest() {
         s.exists("O cardápio de agora é descartado e o novo nasce em rascunho.")
         // Approved prototype r11 (DEC-337): "Substituir" starts checked, so the warning plus Gerar is the confirmation.
         assertEquals(MenuStatus.Approved, s.world.menu(WEEK)!!.status)
-        s.click("Gerar")
+        s.generate()
         s.exists("7 a 13 de dezembro · rascunho")
         assertEquals(MenuStatus.Draft, s.world.menu(WEEK)!!.status)
     }

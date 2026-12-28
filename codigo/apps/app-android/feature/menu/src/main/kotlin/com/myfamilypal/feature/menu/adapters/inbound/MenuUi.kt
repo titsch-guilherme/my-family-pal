@@ -119,6 +119,7 @@ internal object MenuIcons {
     val Cart: ImageVector by lazy { mfpStrokeIcon("MenuCart", "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01") }
     val Grip: ImageVector by lazy { mfpStrokeIcon("MenuGrip", "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01") }
     val Remove: ImageVector by lazy { mfpStrokeIcon("MenuRemove", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5") }
+    val Check: ImageVector by lazy { mfpStrokeIcon("MenuCheck", "M5 12.5l4.5 4.5L19 7.5", 3f) }
     val Plus: ImageVector by lazy { mfpStrokeIcon("MenuPlus", "M12 5v14M5 12h14") }
     val MoveUp: ImageVector by lazy { mfpStrokeIcon("MenuMoveUp", "M12 19V5M6 11l6-6 6 6") }
     val MoveDown: ImageVector by lazy { mfpStrokeIcon("MenuMoveDown", "M12 5v14M6 13l6 6 6-6") }
@@ -143,6 +144,9 @@ internal fun MenuFrame(
     /** How far the snackbar is from the bottom, in every window: 24 on the prototypes with `proto-snackbar--no-tabbar`. */
     snackbarBottom: Dp? = null,
     refresh: MenuRefresh? = null,
+    overline: String = stringResource(R.string.nav_nutrition),
+    /** What "Voltar" does when it is not leaving the screen. */
+    onBack: (() -> Unit)? = null,
     /** For what stays in sight while the page scrolls ([stayInSight]). */
     scroll: ScrollState = rememberDestinationScrollState(),
     content: @Composable ColumnScope.() -> Unit,
@@ -157,9 +161,9 @@ internal fun MenuFrame(
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                     MfpTopBar(
                         title = title,
-                        overline = stringResource(R.string.nav_nutrition),
+                        overline = overline,
                         large = true,
-                        onBack = if (back) navigator::back else null,
+                        onBack = if (back) onBack ?: navigator::back else null,
                         backLabel = stringResource(R.string.common_back),
                         actions = actions,
                         modifier = Modifier.widthIn(max = 720.dp + barMargin * 2),
@@ -340,11 +344,7 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
                 }
             } else {
                 val pct = MenuFormat.pct(c.kcal)
-                val macros = listOfNotNull(
-                    c.protein?.let { stringResource(R.string.menu_protein_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
-                    c.carbs?.let { stringResource(R.string.menu_carbs_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
-                    c.fat?.let { stringResource(R.string.menu_fat_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
-                )
+                val macros = coveredMacros(c)
                 val met = MenuRules.isTargetMet(c)
                 Column(Modifier.testTag("coverage-${m.memberId}${if (met) "-met" else ""}").padding(top = 1.dp)) {
                     CoverageRow(name, if (c.hasKcalTarget) stringResource(R.string.menu_coverage_percent, pct) else "", met)
@@ -355,6 +355,14 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
         }
     }
 }
+
+/** "Prot. 101%", with whether the macro is met. */
+@Composable
+internal fun coveredMacros(c: Coverage): List<Pair<String, Boolean>> = listOfNotNull(
+    c.protein?.let { stringResource(R.string.menu_protein_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+    c.carbs?.let { stringResource(R.string.menu_carbs_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+    c.fat?.let { stringResource(R.string.menu_fat_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+)
 
 @Composable
 private fun CoverageRow(name: String, value: String, met: Boolean = false) {
@@ -449,6 +457,15 @@ internal fun CollectEffects(effects: Flow<MenuEffect>, snackbar: SnackbarHostSta
     }
 }
 
+/** The line of a dish with what to know before choosing it (`mfp-menu-notice`). */
+@Composable
+internal fun DishNotice(text: String) {
+    Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(MenuIcons.Warning, contentDescription = null, tint = MfpTheme.colors.warningFg, modifier = Modifier.size(16.dp))
+        Text(text, color = MfpTheme.colors.warningFg, fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Medium)
+    }
+}
+
 /** Shows the message another screen left ("Refeição salva." after saving). */
 @Composable
 internal fun ShowNotice(take: () -> MenuNotice?, snackbar: SnackbarHostState) {
@@ -460,6 +477,7 @@ internal fun noticeText(res: android.content.res.Resources, notice: MenuNotice):
     is MenuNotice.Generated -> res.getString(R.string.menu_generated, MenuFormat.weekRangeShort(res, notice.weekStart))
     is MenuNotice.Approved -> res.getString(R.string.menu_approved, MenuFormat.weekRangeShort(res, notice.weekStart))
     is MenuNotice.WeekRepeated -> res.getString(R.string.menu_week_repeated, MenuFormat.weekRangeShort(res, notice.weekStart))
+    is MenuNotice.Planned -> res.getString(R.string.menu_plan_created, MenuFormat.weekRangeShort(res, notice.weekStart))
     MenuNotice.MealSaved -> res.getString(R.string.menu_meal_saved)
     MenuNotice.MealCleared -> res.getString(R.string.menu_meal_cleared)
     is MenuNotice.MealRepeated -> res.getString(if (notice.days == 1) R.string.menu_meal_repeated else R.string.menu_meal_repeated_plural, notice.days.toString())

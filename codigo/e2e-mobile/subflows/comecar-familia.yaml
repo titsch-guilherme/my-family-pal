@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+name: "entrar, criar a família e definir a meta"
+---
+# Conta de teste vazia: entra, aceita os termos, cria a família, acrescenta a dependente Lia, que fica sem meta, e define a
+# própria meta. Termina no Diário.
+# env: EMAIL, SENHA, CARBOIDRATO, PROTEINA e GORDURA (em gramas).
+- runFlow: abrir-app.yaml
+- runFlow:
+    file: entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${EMAIL}
+      SENHA: ${SENHA}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- runFlow: abrir-familia.yaml
+- runFlow:
+    file: adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- runFlow: voltar-para-familia.yaml
+- runFlow:
+    file: definir-meta-em-gramas.yaml
+    env:
+      CARBOIDRATO: ${CARBOIDRATO}
+      PROTEINA: ${PROTEINA}
+      GORDURA: ${GORDURA}

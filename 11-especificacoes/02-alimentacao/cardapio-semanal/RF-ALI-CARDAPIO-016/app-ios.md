@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-016
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 1f4cdfb701a2a914
-atualizado: 2026-12-27
+base: a186e4acbc8c578f
+atualizado: 2026-12-28
 ---
 
 # RF-ALI-CARDAPIO-016 · app-ios — Montar o cardápio passo a passo
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) | `semana`, `semanaAtendida`, `semanaFlexivel`, `guia`, `vazio`, `montarContinuar`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarCompletando`, `montarResumo`, `montarSubstituir`, `gerar`, `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`, `hojeFlexivel` | compact, medium, expanded, large | [Cardapio.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html) | 3-aprovado |
+| [Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) | `semana`, `semanaAtendida`, `semanaFlexivel`, `guia`, `vazio`, `montarContinuar`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarCompletando`, `montarResumo`, `montarSubstituir`, `gerar`, `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `maisAcoes`, `limparDia`, `diaLimpo`, `descartar`, `descartado`, `semanaPassada`, `hoje`, `hojeFlexivel` | compact, medium, expanded, large | [Cardapio.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -107,7 +107,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | Cardapio | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Cardapio | `mfp-banner-stack` | `collapsed`, `expanded` | `MfpBannerStack` | ✓ |
-| Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Cardapio | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | Cardapio | `mfp-card` | — | `MfpCard` | ✓ |
 | Cardapio | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Cardapio | `mfp-chip` | — | `MfpChip` | ✓ |
@@ -225,6 +225,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-2230** (2026-12-26): **O ícone da lista de compras fica nas quatro seções da Alimentação (rodada r32 do 02).** Diário, Cardápio, Receitas e Alimentos mostram o ícone no topo, antes de "Mais ações", em todos os estados e tamanhos de tela. As telas internas não o mostram. "Voltar" na lista leva à seção de origem; por link direto, ao Cardá…
 - **DEC-2240** (2026-12-26): **O PR do iPhone que junta e substitui os PRs 805 e 806 pode entrar sem os casos C05 a C08 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Dona: a thread do login por senha nos apps, que os entrega no terceiro PR do iPhone, logo d…
 - **DEC-2360** (2026-12-27): **O cardápio se monta passo a passo, e o diário mostra os ingredientes (rodadas r33 e r34 do 02).** A pessoa monta o cardápio dia a dia, com sugestões do app, a cobertura do dia à vista e "Copiar do dia anterior"; "Gerar cardápio" vira o atalho. O ingrediente flexível muda no lugar da porção, de metade ao triplo da…
+- **DEC-2364** (2026-12-27): **O Cardápio ganha "Limpar o dia" e "Descartar o cardápio" (rodada r35 do 02).** As duas ficam em "Mais ações", só para membro adulto, na semana atual e nas futuras, com confirmação. Limpar tira as refeições do dia aberto e deixa "Escolher" em cada uma; o aprovado continua aprovado. Descartar apaga o cardápio da sem…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -232,7 +233,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-CARDAPIO-021` | **Montar passo a passo:** o caminho principal para criar o cardápio. (1) **Preparar:** a semana (atual ou futura, `RN-ALI-CARDAPIO-011`) e quais refeições planejar (`RN-ALI-CARDAPIO-003`). (2) **Um passo por dia**, de segunda a domingo; na semana atual, a partir de hoje. Em cada refeição o app mostra **3 sugestões** e "Ver todas". A pessoa escolhe uma ou mais receitas ou alimentos, ou marca "Não planejar". (3) **Resumo** da semana, com a cobertura de cada membro por dia e o que ficou sem escolher. **Sugestões:** só itens que servem para a refeição (`RN-ALI-CARDAPIO-006`) e sem conflito com as restrições de quem come (`RN-ALI-RESTRICAO-004`); em primeiro, os que deixam o dia mais perto da meta de todos e os que ainda não estão na semana. "Ver todas" traz o catálogo inteiro da família, com o aviso de restrição ou de refeição diferente, sem bloquear. **Proporções:** a cada escolha o app calcula sozinho as porções e os flexíveis de cada membro para o dia (`RN-ALI-CARDAPIO-004`, `-017`, `-019`) e mostra a cobertura; as quantidades das refeições já escolhidas no dia podem mudar. Com o dia incompleto, a conta usa a parte da meta que cabe às refeições escolhidas (`RN-ALI-DIARIO-004`), para ninguém receber no café da manhã as calorias do dia inteiro. **Repetir em outros dias** copia a escolha para os dias marcados, sem trocar o que já foi escolhido neles sem perguntar. **Copiar do dia anterior:** em cada refeição aberta, "Copiar de <dia>" mostra as refeições do dia anterior, e a pessoa escolhe qual trazer, inclusive de **outra refeição** (o jantar de ontem no almoço de hoje), da mais recente para a mais antiga: o jantar vem primeiro. "Copiar o dia inteiro" leva cada refeição para a mesma refeição e só preenche as que estão sem escolha. No **primeiro dia** da montagem, a origem é o cardápio da semana anterior, no último dia que tem refeição; na semana atual, é o dia anterior do cardápio que já existe. Sem dia anterior com refeição, a ação não aparece. Copia o que foi escolhido, não as quantidades, que são calculadas para o novo dia; receita excluída não aparece, e a que tem conflito de restrição aparece com o aviso. Copiar conta como escolha. **Completar com o app:** em qualquer passo, o app escolhe o que falta e mantém tudo o que a pessoa escolheu. |
+| `RN-ALI-CARDAPIO-021` | **Montar passo a passo:** o caminho principal para criar o cardápio. (1) **Preparar:** a semana (atual ou futura, `RN-ALI-CARDAPIO-011`) e quais refeições planejar (`RN-ALI-CARDAPIO-003`). (2) **Um passo por dia**, de segunda a domingo; na semana atual, a partir de hoje. Em cada refeição o app mostra **3 sugestões** e "Ver todas". A pessoa escolhe uma receita ou um alimento, ou marca "Não planejar". (3) **Resumo** da semana, com a cobertura de cada membro por dia e o que ficou sem escolher. **Sugestões:** só itens que servem para a refeição (`RN-ALI-CARDAPIO-006`) e sem conflito com as restrições de quem come (`RN-ALI-RESTRICAO-004`); em primeiro, os que deixam o dia mais perto da meta de todos e os que ainda não estão na semana. "Ver todas" traz o catálogo inteiro da família, com o aviso de restrição ou de refeição diferente, sem bloquear. **Proporções:** a cada escolha o app calcula sozinho as porções e os flexíveis de cada membro para o dia (`RN-ALI-CARDAPIO-004`, `-017`, `-019`) e mostra a cobertura; as quantidades das refeições já escolhidas no dia podem mudar. Com o dia incompleto, a conta usa a parte da meta que cabe às refeições escolhidas (`RN-ALI-DIARIO-004`), para ninguém receber no café da manhã as calorias do dia inteiro. **Repetir em outros dias** copia a escolha para os dias marcados, sem trocar o que já foi escolhido neles sem perguntar. **Copiar do dia anterior:** em cada refeição aberta, "Copiar de <dia>" mostra as refeições do dia anterior, e a pessoa escolhe qual trazer, inclusive de **outra refeição** (o jantar de ontem no almoço de hoje), da mais recente para a mais antiga: o jantar vem primeiro. "Copiar o dia inteiro" leva cada refeição para a mesma refeição e só preenche as que estão sem escolha. No **primeiro dia** da montagem, a origem é o cardápio da semana anterior, no último dia que tem refeição; na semana atual, é o dia anterior do cardápio que já existe. Sem dia anterior com refeição, a ação não aparece. Copia o que foi escolhido, não as quantidades, que são calculadas para o novo dia; receita excluída não aparece, e a que tem conflito de restrição aparece com o aviso. Copiar conta como escolha. **Completar com o app:** em qualquer passo, o app escolhe o que falta e mantém tudo o que a pessoa escolheu. |
 | `RN-ALI-CARDAPIO-022` | **Fim e interrupção da montagem:** só "Criar cardápio", no resumo, grava o cardápio, em **Rascunho** (`RN-ALI-CARDAPIO-002`); até lá, o cardápio que existir na semana não muda. Se a semana já tem cardápio, criar pede a confirmação de `RF-ALI-CARDAPIO-006`. Refeição deixada sem escolha fica vazia, com o aviso (`RN-ALI-CARDAPIO-015`). Sair no meio **guarda a montagem neste aparelho**, para quem começou, por até 7 dias ou até a semana passar; o Cardápio oferece "Continuar" e "Descartar". Ao continuar, a receita excluída ou que ficou com conflito de restrição aparece para escolher de novo, e as proporções são recalculadas com as metas de agora. Sem conexão, dá para ver o que já foi escolhido, mas não para seguir (`RN-ALI-DIARIO-019`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
@@ -269,7 +270,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-016.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-016 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-CARDAPIO-016.md](../../../../06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-016.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-016 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -296,11 +297,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem permissão` | `bbb64bbf85cad0df` |
 | Cenário | `Semana que já tem cardápio` | `5f53f9ca03473607` |
 | Cenário | `Sugestões respeitam as restrições` | `22259e24cd751092` |
-| RN | `RN-ALI-CARDAPIO-021` | `1cc9673d83dfad54` |
+| RN | `RN-ALI-CARDAPIO-021` | `e89c753af509e982` |
 | RN | `RN-ALI-CARDAPIO-022` | `a0fa2e6190218a10` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `d973f4eabe4f64a3` |
-| Tela | `alimentacao/Cardapio` | `083b905ab3095e98` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` |
+| Tela | `alimentacao/Cardapio` | `75abd7f9d9b44667` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -327,7 +328,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `3555754e46f46837` |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -341,3 +342,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-27 | criada | gerada a partir do RF aprovado |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3a8813e2→9fdac01a); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (d973f4ea→e57a82df); Fluxo `alimentacao/02-planejar-a-semana` (3555754e→aada71a3); RN `RN-ALI-CARDAPIO-021` (1cc9673d→e89c753a); Tela `alimentacao/Cardapio` (083b905a→75abd7f9) |
