@@ -2933,8 +2933,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1716)",
-      "sha": "d2b2e75d24",
-      "capturado_em": "2026-12-28T06:12:53",
+      "sha": "07ebd7a64e",
+      "capturado_em": "2026-12-28T06:18:50",
       "origem": "playwright"
     },
     {
