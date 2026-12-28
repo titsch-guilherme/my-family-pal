@@ -45,10 +45,24 @@ onFlowComplete:
 
 - tapOn: "Criar plano de treino"
 - runFlow:
+    when:
+      platform: Android
     file: ../../subflows/preencher.yaml
     env:
       CAMPO: "Nome"
       TEXTO: "Plano da semana"
+# No iPhone o toque no rótulo não abre o teclado neste diálogo, e o texto se perderia: o toque é no campo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - runFlow:
+          file: ../../subflows/tocar-campo.yaml
+          env:
+            CAMPO: "Nome"
+      - eraseText: 80
+      - inputText: "Plano da semana"
 - runFlow:
     file: ../../subflows/salvar-dialogo.yaml
     env:

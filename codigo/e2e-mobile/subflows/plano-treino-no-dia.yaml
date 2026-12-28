@@ -4,7 +4,8 @@ name: "escolher o treino de um dia da semana"
 # Na folha "Por dia da semana": abre a lista do DIA e escolhe TREINO (ou "Folga").
 # O mesmo texto aparece nos outros dias e na tela de trás, e a lista não tem rótulo próprio: tenta um de cada vez. Um
 # toque fora da lista só a fecha, e o laço para quando o dia mostra a escolha.
-# No iPhone o dia abre o menu do sistema; o rótulo e o campo têm o mesmo texto, e o campo é o segundo.
+# No iPhone o dia abre o menu do sistema. O rótulo não aparece para o leitor de tela: só o campo tem o texto do dia. O
+# domingo fica atrás de "Salvar" enquanto a folha não rola até o fim.
 # env: DIA ("Quarta") e TREINO.
 - runFlow:
     when:
@@ -13,10 +14,16 @@ name: "escolher o treino de um dia da semana"
       - scrollUntilVisible:
           element: "Horário de ${DIA}"
           direction: DOWN
+      - runFlow:
+          when:
+            true: ${DIA == 'Domingo'}
+          commands:
+            - swipe:
+                start: "40%, 70%"
+                end: "40%, 40%"
       - waitForAnimationToEnd
       - tapOn:
           text: ${DIA}
-          index: 1
       - waitForAnimationToEnd
       - tapOn: ${TREINO}
       - waitForAnimationToEnd

@@ -302,6 +302,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Theo"
     timeout: 30000
+# No iPhone a tela volta rolada, com o seletor meio escondido atrás do título: rolar até o topo antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%, 35%"
+          end: "50%, 70%"
+      - waitForAnimationToEnd
 - tapOn: "Theo"
 - extendedWaitUntil:
     visible: "Treinos do Theo.*"

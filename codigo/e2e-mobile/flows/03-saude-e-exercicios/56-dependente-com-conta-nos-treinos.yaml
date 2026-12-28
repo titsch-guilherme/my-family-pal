@@ -142,12 +142,27 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Copiar “Treino da Lia” para…"
     timeout: 10000
-- assertVisible: "Dependente.·.as cargas vão em branco"
-- assertNotVisible:
-    text: "Dependente.·.as cargas vão em branco"
-    index: 1
-- assertNotVisible: "Adulto.·..*"
-- assertNotVisible: "Theo"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: "Dependente.·.as cargas vão em branco"
+      - assertNotVisible:
+          text: "Dependente.·.as cargas vão em branco"
+          index: 1
+      - assertNotVisible: "Adulto.·..*"
+      - assertNotVisible: "Theo"
+# No iPhone cada pessoa é um elemento só, com o nome e o papel.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Lia, Dependente.·.as cargas vão em branco"
+      - assertNotVisible:
+          text: ".*Dependente.·.as cargas vão em branco"
+          index: 1
+      - assertNotVisible: ".*Adulto.·..*"
+      - assertNotVisible: "Theo.*"
 - takeScreenshot: ${PLAT}-e2e-03-56-copiar-so-para-si
 - waitForAnimationToEnd
 - tapOn: "Copiar"
