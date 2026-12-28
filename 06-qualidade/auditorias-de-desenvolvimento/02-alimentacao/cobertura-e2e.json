@@ -1332,7 +1332,8 @@
       "cenario": "C13",
       "titulo": "Sem permissão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1463,7 +1464,8 @@
       "cenario": "C02",
       "titulo": "O cardápio fica pronto",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-018",
@@ -1484,7 +1486,8 @@
       "cenario": "C03",
       "titulo": "Pronto antes da terceira frase",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-018",

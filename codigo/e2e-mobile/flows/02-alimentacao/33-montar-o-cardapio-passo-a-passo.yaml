@@ -12,7 +12,7 @@ onFlowComplete:
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-ALI-CARDAPIO-016 · C01 a C12 e C14 a C16 (o C13, do dependente com conta, está na jornada 10)
-#   RF-ALI-CARDAPIO-018 · C08
+#   RF-ALI-CARDAPIO-018 · C02, C03 ("Ver agora" na espera de completar, que é a mesma cena) e C08
 
 # Pré-voo: conta de teste vazia; entra, cria a família com a dependente Lia, sem meta, e define a própria meta.
 - runScript:
@@ -98,7 +98,7 @@ onFlowComplete:
       GRAMAS: "300"
 
 # Semana sem cardápio: "Montar passo a passo" é a ação principal, e "Gerar cardápio" vem logo abaixo e gera a semana
-# inteira (CARDAPIO-016 C01 e C02).
+# inteira (CARDAPIO-016 C01 e C02). Sem tocar em nada, o cardápio abre em rascunho ao fim da cena (CARDAPIO-018 C02).
 - runFlow:
     file: ../../subflows/ir-para-secao.yaml
     env:
@@ -126,7 +126,12 @@ onFlowComplete:
     visible: "Gerar"
     timeout: 15000
 - tapOn: "Gerar"
-- runFlow: ../../subflows/esperar-o-cardapio.yaml
+- extendedWaitUntil:
+    visible: "Gerando o cardápio|Cardápio pronto"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 60000
 
 # O jantar de domingo desta semana é o que o primeiro dia da próxima pode copiar.
 - runFlow:
