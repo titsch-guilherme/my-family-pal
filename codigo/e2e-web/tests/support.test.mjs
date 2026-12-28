@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { check, parseArgs } from '../scripts/check-black-box.mjs';
 import { loadAdminEnv, loadEnv, loadSiteEnv, parseDotenv } from '../support/env.mjs';
 import { stays, watchVersions } from '../support/journey.mjs';
+import { typeSecret } from '../support/secret.mjs';
 import { createTestAccount, deleteTestAccount, randomPassword } from '../support/test-accounts.mjs';
 import { createTestOperator, deleteTestOperator } from '../support/test-operators.mjs';
 import { authenticator, totp } from '../support/totp.mjs';
@@ -149,4 +150,9 @@ test('what was saved must hold for the whole window', async () => {
   await stays(page, async () => { asked += 1; }, 300);
   assert.ok(asked >= 2);
   await assert.rejects(stays(page, async () => { throw new Error('went back'); }, 300), /went back/);
+});
+
+test('a field that does not take the password fails without telling it', async () => {
+  const field = { fill: async (value) => Promise.reject(new Error(`locator.fill: Timeout. fill("${value}")`)) };
+  await assert.rejects(typeSecret(field, 'the-password-of-the-run'), (error) => !/the-password-of-the-run/.test(`${error.stack}${error.cause ?? ''}`));
 });

@@ -2,6 +2,7 @@
 // the end, pass or fail (estratégia de testes §2.7, rules 3 and 5).
 import { test as base, expect } from '@playwright/test';
 import { loadEnv } from './env.mjs';
+import { typeSecret } from './secret.mjs';
 import { createTestAccount, deleteTestAccount } from './test-accounts.mjs';
 
 export const test = base.extend({
@@ -69,7 +70,7 @@ export const signInWithPassword = async (page, account, password = account.passw
   if (!keepTour) await skipModuleTour(page);
   await declineRestNotice(page);
   await page.getByLabel('E-mail', { exact: true }).fill(account.email);
-  await page.getByLabel('Senha', { exact: true }).fill(password);
+  await typeSecret(page.getByLabel('Senha', { exact: true }), password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
 };
 
