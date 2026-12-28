@@ -85,6 +85,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 A receita muda depois | ios | N/A | N/A — o registro guarda a própria cópia dos ingredientes no serviço; a tela só mostra o que ele devolve | — | — | — |
 | C06 Registro de antes da mudança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C07 Copiar e remover o prato | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Receita registrada mostra os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Abrir a lista inteira | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C04 Alimento simples | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 A receita muda depois | and | N/A | N/A — o registro guarda a própria cópia dos ingredientes no serviço; a tela só mostra o que ele devolve | — | — | — |
+| C06 Registro de antes da mudança | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C07 Copiar e remover o prato | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
 
 ## 2. Execuções
 
@@ -95,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-28 | `9709dda5ba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#969; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E4 | 2026-12-28 | `15b6d21da89d8fd10e48986ee04966867b99dd76` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1010: suíte do módulo 02 no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

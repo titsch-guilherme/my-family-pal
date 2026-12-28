@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "mostrar uma refeição do diário que tem um prato com ingredientes"
+---
+# Com o prato registrado, o cartão fica alto: descer até os botões dele, como em ir-para-refeicao-do-diario, esconde o
+# título atrás do cabeçalho da tela. Aqui o título fica na parte de cima da tela, com o prato logo abaixo.
+# env: REFEICAO (o nome, como na tela).
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element: ${REFEICAO}
+    direction: DOWN
+    centerElement: true
+- swipe:
+    start: 50%,60%
+    end: 50%,40%
+    duration: 800
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible: ${REFEICAO}
+    commands:
+      - swipe:
+          start: 50%,45%
+          end: 50%,65%
+          duration: 800
+      - waitForAnimationToEnd
+- assertVisible: ${REFEICAO}
