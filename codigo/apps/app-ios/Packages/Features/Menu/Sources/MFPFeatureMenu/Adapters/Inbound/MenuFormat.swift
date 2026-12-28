@@ -55,6 +55,12 @@ enum MFmt {
     /// "Sábado, 12" (day group, the adjust note and the repeat list).
     static func dayLong(_ day: MenuDay) -> String { T.menuDayGroup(capital(weekday(day, long: true)), String(day.day)) }
 
+    /// "sábado, 12" (day inside a sentence): lower case in Portuguese, as written in English.
+    static func dayInText(_ day: MenuDay) -> String { T.menuDayGroup(weekday(day, long: true), String(day.day)) }
+
+    /// "Sábado".
+    static func weekdayName(_ day: MenuDay) -> String { capital(weekday(day, long: true)) }
+
     /// "terça" (inside a sentence).
     static func weekdayInText(_ day: MenuDay) -> String { lower(weekday(day, long: true)) }
 
@@ -113,9 +119,78 @@ enum MFmt {
     static func ownAmounts(_ ingredients: [FlexibleIngredient], _ memberId: String) -> String? {
         let own = ingredients.compactMap { i -> String? in
             guard let mine = i.members.first(where: { $0.memberId == memberId }), mine.adjusted else { return nil }
-            return T.menuAmountOfFood(ingredientAmount(mine.amount, liquid: i.liquid), i.name.prefix(1).lowercased(with: locale) + i.name.dropFirst())
+            return amountOfFood(mine.amount, i)
         }
         return own.isEmpty ? nil : T.menuOwnAmounts(listText(own))
+    }
+
+    // The amount of a flexible ingredient: in g or mL, or in the food's own measure when the recipe uses it (RN-ALI-CARDAPIO-017).
+
+    private static func inMeasure(_ value: Double, _ m: IngredientMeasure) -> Double { (value / m.baseAmount * 100).rounded() / 100 }
+
+    /// "80 g", "1,6 oz", or "1,5 fatia".
+    static func amountText(_ value: Double, _ i: FlexibleIngredient) -> String { "\(amountNumber(value, i)) \(amountUnit(value, i))" }
+
+    /// The same, only the number: "80", "1,5". Without the thousands separator, as its field reads it back.
+    static func amountNumber(_ value: Double, _ i: FlexibleIngredient) -> String {
+        guard let m = i.measure else { return ingredientQuantity(value, liquid: i.liquid) }
+        return inMeasure(value, m).formatted(.number.precision(.fractionLength(0...2)).grouping(.never).locale(locale))
+    }
+
+    /// The same, only the unit: "g", "fatia".
+    static func amountUnit(_ value: Double, _ i: FlexibleIngredient) -> String {
+        if let m = i.measure { return MeasureText.label(m.measureName, quantity: inMeasure(value, m), pt: pt) }
+        return UnitsInUse.shared.units.food == .us ? (i.liquid ? T.nutritionUnitFlOz : T.nutritionUnitOz) : (i.liquid ? "mL" : "g")
+    }
+
+    /// Spoken with the field: "gramas", "fatias".
+    static func amountUnitName(_ i: FlexibleIngredient) -> String {
+        i.measure.map { MeasureText.label($0.measureName, quantity: 2, pt: pt) } ?? ingredientUnitName(liquid: i.liquid)
+    }
+
+    /// What was typed, in g or mL; nil when it cannot be read or is over what the service stores.
+    static func typedAmount(_ text: String, _ i: FlexibleIngredient) -> Double? {
+        guard let typed = MenuRules.parseAmount(text, portuguese: pt) else { return nil }
+        let stored = i.measure.map { typed * $0.baseAmount } ?? storedIngredient(typed, liquid: i.liquid)
+        return stored <= MenuRules.amountMax ? (stored * 100).rounded() / 100 : nil
+    }
+
+    /// "80 g de arroz branco cru".
+    private static func amountOfFood(_ value: Double, _ i: FlexibleIngredient) -> String {
+        T.menuAmountOfFood(amountText(value, i), i.name.prefix(1).lowercased(with: locale) + i.name.dropFirst())
+    }
+
+    /// What a member eats of a dish being planned: "80 g de arroz", or "1,25 porção" without flexible ingredients.
+    static func plannedAmount(_ meal: MenuMeal, _ memberId: String) -> String {
+        let servings = MenuRules.servingOf(meal, memberId)
+        guard !meal.flexible.isEmpty else { return portionText(servings) }
+        return listText(meal.flexible.map { i in amountOfFood(i.members.first { $0.memberId == memberId }?.amount ?? i.amountPerServing, i) })
+    }
+
+    /// "+72", "−120", with the sign always.
+    static func signed(_ value: Double) -> String { "\(value > 0 ? "+" : "−")\(kcal(abs(value)))" }
+
+    /// "380 kcal · P 29 g · C 43 g · G 11 g".
+    static func macrosLine(_ m: Macros) -> String { T.menuPlanMacrosLine(kcal(m.kcal), kcal(m.proteinG), kcal(m.carbsG), kcal(m.fatG)) }
+
+    /// "1,25 porção".
+    static func portionText(_ servings: Double) -> String { "\(servingText(servings)) \(servingUnit(servings))" }
+
+    /// What to know before choosing a dish: "Não combina com a dieta de Marina. Contém leite: Guilherme.", and the meals it
+    /// is for when it is not for this one (RN-ALI-CARDAPIO-021). `meal` nil: only the restrictions. Nil without anything to say.
+    static func dishNotice(_ dish: Dish, _ meal: Meal?, _ members: [Member], _ restrictions: [MemberRestrictions]) -> String? {
+        let codes = dish.warnings.filter { $0.hasPrefix("diet:") } + dish.warnings.filter { !$0.hasPrefix("diet:") }
+        var notices = codes.map { code -> String in
+            let parts = code.split(separator: ":", maxSplits: 1).map(String.init)
+            let id = parts.count == 2 ? parts[1] : "", diet = parts.first == "diet"
+            let who = members.filter { m in restrictions.contains { $0.memberId == m.memberId && (diet ? $0.diet == id : $0.excludedAllergens.contains(id)) } }
+            // The restrictions may still be loading: the code alone already says what the dish has.
+            guard !who.isEmpty else { return "\(restrictionCodeName(code))." }
+            let names = listText(who.map(\.displayName))
+            return diet ? T.menuPlanDietOf(names) : T.menuPlanContainsFor(allergenName(id), names)
+        }
+        if let meal, !dish.meals.isEmpty, !dish.serves(meal) { notices.append(T.menuPlanOtherMeal(listText(dish.meals.map(mealInText)))) }
+        return notices.isEmpty ? nil : notices.joined(separator: " ")
     }
 
     static func servingText(_ servings: Double) -> String { num(servings) }
@@ -212,7 +287,7 @@ struct WarningView: Equatable, Identifiable {
     var codes: [String] = []
 }
 
-/// The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
+/// The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal, target not met (by day and member),
 /// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out, and so are
 /// the ones about someone who left the family, whose name is no longer known (DIV-2121). A target changed after
 /// the draft was generated asks for a new one; a dependent sees only the notice of their own target (RN-ALI-MACRO-009).
@@ -230,6 +305,15 @@ func warningViews(_ codes: [String], context: MenuContext) -> [WarningView] {
             out.append(WarningView(id: "targets-changed:\(memberId)", title: T.menuTargetChangedTitle(context.name(memberId)), body: T.menuTargetChangedBody,
                                    generate: context.canEdit, codes: [w.code]))
         }
+    }
+    let empty = warnings.compactMap { w -> (code: String, date: MenuDay, meal: Meal)? in
+        if case let .emptyMeal(date, meal) = w.warning { (w.code, date, meal) } else { nil }
+    }.sorted { $0.date != $1.date ? $0.date < $1.date : $0.meal < $1.meal }
+    if let first = empty.first {
+        let meal = MFmt.mealInText(first.meal), day = MFmt.weekdayInText(first.date)
+        out.append(WarningView(id: "empty-meals", title: empty.count == 1 ? T.menuEmptyMealTitle : T.menuEmptyMealsTitle,
+                               body: empty.count == 1 ? T.menuEmptyMealBody(day, meal) : T.menuEmptyMealsBody(String(empty.count), meal, day),
+                               codes: empty.map(\.code)))
     }
     for w in warnings {
         if case .noRecipes(let meal) = w.warning {
