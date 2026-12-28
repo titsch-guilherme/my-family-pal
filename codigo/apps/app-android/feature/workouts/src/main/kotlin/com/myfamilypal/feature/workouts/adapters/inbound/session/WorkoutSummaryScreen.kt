@@ -108,7 +108,7 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
                     val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d.toString(), it) } ?: res.getString(R.string.workouts_day_n, d.toString()) }
                     val saved = next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain)
                     // The session was saved, the workout was not updated: the person has to know both.
-                    snackbar.showSnackbar(if (e.outcome.workoutChanged) "${res.getString(R.string.summary_saved_plain)} ${res.getString(R.string.summary_workout_changed)}" else saved)
+                    snackbar.showSnackbar(if (e.outcome.workoutChanged) "${res.getString(R.string.summary_saved_plain)} ${res.getString(R.string.summary_workout_edited)}" else saved)
                     if (leaveAfterSave) navigator.back()
                 }
             }

@@ -436,7 +436,7 @@
     <string name="summary_update_action">Atualizar treino</string>
     <string name="summary_save_new_action">Salvar treino novo</string>
     <string name="summary_workout_updated">Treino atualizado.</string>
-    <string name="summary_workout_changed">O treino mudou depois que esta sessão começou. Nada foi atualizado.</string>
+    <string name="summary_workout_edited">O treino mudou depois que esta sessão começou. Nada foi atualizado.</string>
     <string name="summary_saved_plain">Treino salvo.</string>
     <string name="summary_save_as_new">Salvar como treino novo</string>
     <string name="summary_save_as_new_help">Entra na sua lista de treinos com os exercícios e as séries de hoje</string>

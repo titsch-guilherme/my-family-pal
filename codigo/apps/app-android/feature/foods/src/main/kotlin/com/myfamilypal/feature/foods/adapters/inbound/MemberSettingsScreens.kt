@@ -150,6 +150,8 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
     var removeOpen by remember { mutableStateOf(false) }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
+    // Who left the family with the dialog open gave place to the user: it would remove the wrong target (DIV-2148).
+    LaunchedEffect((state as? Load.Ready)?.value?.memberId) { removeOpen = false }
     val you = stringResource(R.string.diary_you_lower)
     val edit = { id: String -> navigator.navigate(MfpRoute.MacroTargetsEdit(id)) }
     val suggest = { id: String -> navigator.navigate(MfpRoute.MacroTargetsSuggest(id)) }
@@ -199,7 +201,9 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
             targets.origin == TargetsOrigin.Suggested && goalKg != null ->
                 stringResource(R.string.targets_defined_by_percent_suggested, FoodsFormat.shortDate(last.changedAt), stringResource(R.string.goals_default_name_reach, WeightFormat.withUnit(goalKg)))
             // The prototype does not say who changed another adult's target (DIV-1722).
-            s.self || s.dependent -> stringResource(R.string.targets_last_change, FoodsFormat.shortDate(last.changedAt), s.who(last.changedBy, you))
+            s.self || s.dependent ->
+                // Only the date when who changed it left the family (DIV-2121).
+                stringResource(R.string.targets_last_change, FoodsFormat.shortDate(last.changedAt), s.who(last.changedBy, you).orEmpty()).removeSuffix(" · ")
             else -> null
         }
         if (s.self) {
@@ -267,7 +271,7 @@ private fun text(v: Double?) = v?.let { if (it == Math.floor(it)) it.toLong().to
 /** RF-ALI-MACRO-001, -002, -004 (grams), -009 (calories and %), -011 (restore the goal's split). */
 @Composable
 fun TargetsEditRoute(memberId: String, suggested: SuggestedTarget? = null, viewModel: TargetsViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId) { viewModel.load(memberId) }
+    LaunchedEffect(memberId) { viewModel.load(memberId, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
@@ -412,7 +416,7 @@ private fun MacroFields(unit: String, carbs: String, onCarbs: (String) -> Unit, 
 /** RF-ALI-MACRO-008. */
 @Composable
 fun TargetsHistoryRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId) { viewModel.load(memberId) }
+    LaunchedEffect(memberId) { viewModel.load(memberId, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val you = stringResource(R.string.diary_you_lower)
@@ -498,7 +502,7 @@ private fun RestrictionsEdit(
     onSave: (DietaryRestrictions) -> Unit,
     content: @Composable (MemberData<DietaryRestrictions>) -> Unit,
 ) {
-    LaunchedEffect(memberId) { viewModel.load(memberId) }
+    LaunchedEffect(memberId) { viewModel.load(memberId, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()

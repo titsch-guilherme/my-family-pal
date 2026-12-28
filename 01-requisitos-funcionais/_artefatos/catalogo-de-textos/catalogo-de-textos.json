@@ -20830,13 +20830,20 @@
       ]
     },
     "summary.workoutChanged": {
+      "en-US": "The workout changed after this session. Nothing was updated.",
+      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
+      "destinos": [
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.workoutEdited": {
       "en-US": "The workout changed after this session started. Nothing was updated.",
       "pt-BR": "O treino mudou depois que esta sessão começou. Nada foi atualizado.",
       "destinos": [
-        "ios:workouts",
-        "web:workouts",
         "android:workouts"
-      ]
+      ],
+      "nota": "DEC-2293. Substitui `summary.workoutChanged` em cada app, no PR da r41 dele."
     },
     "summary.savedPlain": {
       "en-US": "Workout saved.",
@@ -21576,9 +21583,7 @@
       "en-US": "Goal updated.",
       "pt-BR": "Objetivo atualizado.",
       "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
+        "android:goals"
       ]
     },
     "goals.editTitle": {
@@ -22500,9 +22505,7 @@
       "en-US": "Entry deleted.",
       "pt-BR": "Registro excluído.",
       "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
+        "android:goals"
       ]
     },
     "progress.goalOverline": {
