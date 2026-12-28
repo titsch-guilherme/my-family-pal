@@ -197,4 +197,37 @@ describe('HTTP gateway of the assistant', () => {
     expect(await gateway.decide('p1', 'confirm')).toBe('confirmed');
     expect(requests).toMatchObject([{ path: '/agent/v1/commands/ResolvePendingAction', body: { pendingActionId: 'p1', decision: 'confirm' } }]);
   });
+
+  it('reads and changes the MCP access in the family service, and waits for the version the change wrote', async () => {
+    const requests: HttpRequest[] = [];
+    const granted = { access: 'granted', serverUrl: 'https://my-family-pal.com/mcp', notice: { currentVersion: 1 }, clients: [] };
+    const gateway = gatewayOver({
+      request: (request: HttpRequest) => {
+        requests.push(request);
+        return Promise.resolve({ status: 200, data: request.method === 'GET' ? granted : { commandId: 'k', status: 'completed', versions: [{ aggregateId: 'u1', version: 7 }] } });
+      },
+    } as unknown as StreamingHttpClient);
+    expect(await gateway.mcpAccess()).toEqual(granted);
+    await gateway.acceptMcpNotice(1);
+    await gateway.mcpAccess();
+    await gateway.disconnectMcpClient('m1');
+    await gateway.withdrawMcpNotice();
+    expect(requests).toMatchObject([
+      { method: 'GET', path: '/api/family/v1/queries/GetMyMcpAccess', query: {} },
+      { method: 'POST', path: '/api/family/v1/commands/AcceptMcpNotice', body: { noticeVersion: 1 } },
+      { method: 'GET', path: '/api/family/v1/queries/GetMyMcpAccess', query: { minVersion: 7 } },
+      { method: 'POST', path: '/api/family/v1/commands/DisconnectMcpClient', body: { connectionId: 'm1' } },
+      { method: 'POST', path: '/api/family/v1/commands/WithdrawMcpNotice', body: {} },
+    ]);
+    expect(requests.filter(({ method }) => method === 'POST').every(({ idempotencyKey }) => idempotencyKey)).toBe(true);
+  });
+
+  it('takes an app that is already disconnected as disconnected, and nothing else', async () => {
+    const refused = (status: number, code: string) =>
+      gatewayOver({
+        request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status, problem: { type: 'about:blank', title: 'No', status, code } })),
+      } as unknown as StreamingHttpClient);
+    await expect(refused(404, 'mcp-client-not-found').disconnectMcpClient('m1')).resolves.toBeUndefined();
+    await expect(refused(409, 'mcp-access-not-granted').disconnectMcpClient('m1')).rejects.toBeInstanceOf(HttpError);
+  });
 });

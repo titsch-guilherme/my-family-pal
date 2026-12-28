@@ -5,4 +5,5 @@ export {
   AssistantFamilyCard,
   assistantMonitoringModule,
   assistantMonitoringNavEntry,
+  MemberMcpAccessCard,
 } from './module.tsx';

@@ -17,39 +17,39 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-004` | `0d4b199371096f8a` | E2 | — |
-| Cenário | `Descanso automático` | `5c091002548e7adf` | E2 | — |
-| Cenário | `Ajustar e pular` | `8cfe6ac8f9f67c64` | E2 | — |
-| Cenário | `Fim do descanso com o app em segundo plano` | `e8c1ae93e9f63df0` | E2 | — |
-| Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` | E2 | — |
-| Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` | E2 | — |
-| Cenário | `Superset` | `4281e618b46e6849` | E2 | — |
-| Cenário | `Som nos últimos 3 segundos` | `37b608fc1ca09a5e` | E23 | — |
-| Cenário | `Movimento reduzido` | `e46f7749ccfcb04d` | E2 | — |
-| Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` | E18 | — |
-| Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` | E18 | — |
-| Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` | E18 | — |
-| Cenário | `Som desligado` | `1c21b6e60f452903` | E18 | — |
-| RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E18 | — |
-| RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` | E23 | — |
-| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E18 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E30 | ios |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 | — |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E18 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E18 | — |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E23 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E18 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E18 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E18 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-004` | `0d4b199371096f8a` | E2 |
+| Cenário | `Descanso automático` | `5c091002548e7adf` | E2 |
+| Cenário | `Ajustar e pular` | `8cfe6ac8f9f67c64` | E2 |
+| Cenário | `Fim do descanso com o app em segundo plano` | `e8c1ae93e9f63df0` | E2 |
+| Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` | E2 |
+| Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` | E2 |
+| Cenário | `Superset` | `4281e618b46e6849` | E2 |
+| Cenário | `Som nos últimos 3 segundos` | `37b608fc1ca09a5e` | E23 |
+| Cenário | `Movimento reduzido` | `e46f7749ccfcb04d` | E2 |
+| Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` | E18 |
+| Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` | E18 |
+| Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` | E18 |
+| Cenário | `Som desligado` | `1c21b6e60f452903` | E18 |
+| RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E18 |
+| RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` | E23 |
+| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E18 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E31 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E18 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E18 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E23 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E18 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E18 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E18 |
 
 ## 1. Critérios de aceite → testes
 
@@ -85,38 +85,38 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Fim do descanso com o app em segundo plano | sau | — | N/A — aviso em segundo plano é local do aparelho, sem command nem contrato no serviço (ADR-0039; spec servico-saude §3) | — | — | — |
 | C07 Som nos últimos 3 segundos | sau | — | N/A — som do fim do descanso é tocado no aparelho, sem command nem contrato no serviço (RN-SAU-EXECUCAO-013; spec servico-saude §3) | — | — | — |
 | C08 Movimento reduzido | sau | — | N/A — movimento reduzido é preferência de interface do aparelho, sem efeito no serviço (spec servico-saude §3) | — | — | — |
-| C01 Descanso automático | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C01 Descanso automático | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C02 Ajustar e pular | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C02 Ajustar e pular | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C03 Fim do descanso com o app em segundo plano | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C03 Fim do descanso com o app em segundo plano | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C04 Treino visível fora do app (apps mobile) | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C04 Treino visível fora do app (apps mobile) | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C05 Web sem segundo plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C06 Superset | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C06 Superset | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C07 Som nos últimos 3 segundos | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C07 Som nos últimos 3 segundos | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C07 Som nos últimos 3 segundos | ios | mockado (sessão de áudio do sistema, no simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E27 | passou |
-| C08 Movimento reduzido | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C08 Movimento reduzido | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
+| C01 Descanso automático | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C01 Descanso automático | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C02 Ajustar e pular | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C02 Ajustar e pular | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C03 Fim do descanso com o app em segundo plano | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C03 Fim do descanso com o app em segundo plano | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C04 Treino visível fora do app (apps mobile) | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C04 Treino visível fora do app (apps mobile) | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C05 Web sem segundo plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C06 Superset | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C06 Superset | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C07 Som nos últimos 3 segundos | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C07 Som nos últimos 3 segundos | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C07 Som nos últimos 3 segundos | ios | mockado (sessão de áudio do sistema, no simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E31 | passou |
+| C08 Movimento reduzido | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C08 Movimento reduzido | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
 | C01 Descanso automático | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E29 | passou |
 | C06 Superset | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E29 | passou |
 | C09 Pausar o descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C09 Pausar o descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E30 | passou |
-| C09 Pausar o descanso | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C09 Pausar o descanso | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C09 Pausar o descanso | ios | mockado (tela real no simulador, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador de iPhone, macOS) | E26 | passou |
+| C09 Pausar o descanso | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C09 Pausar o descanso | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C09 Pausar o descanso | ios | mockado (tela real no simulador, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador de iPhone, macOS) | E31 | passou |
 | C10 Guardar o novo descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C10 Guardar o novo descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E30 | passou |
-| C10 Guardar o novo descanso | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C10 Guardar o novo descanso | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
-| C10 Guardar o novo descanso | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionScreenSheetsTests.swift` | Local (swift test, macOS) | E28 | passou |
+| C10 Guardar o novo descanso | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C10 Guardar o novo descanso | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
+| C10 Guardar o novo descanso | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionScreenSheetsTests.swift` | Local (swift test, macOS) | E31 | passou |
 | C11 Som com o aparelho no silencioso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C11 Som com o aparelho no silencioso | ios | mockado (sessão de áudio do sistema, no simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E27 | passou |
+| C11 Som com o aparelho no silencioso | ios | mockado (sessão de áudio do sistema, no simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E31 | passou |
 | C12 Som desligado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C12 Som desligado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E27 | passou |
+| C12 Som desligado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E31 | passou |
 | C09 Pausar o descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E30 | passou |
 | C10 Guardar o novo descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E30 | passou |
 | C11 Som com o aparelho no silencioso | web | — | N/A — só nos apps, como na tabela de casos de teste; no web a opção de desligar o som é provada no C07 | — | — | — |
@@ -176,6 +176,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E28 | 2026-12-27 | `130cc6617` | Local (swift test, macOS) | passou | app-ios: Workouts 487 (Core 158 e Goals 191 em `8d6dc2324`, sem mudança depois), no PR titsch-guilherme/my-family-pal#933; os testes de tela do iPhone das DIV-2305 e DIV-2306 |
 | E29 | 2026-12-28 | `cc986b4cc5` | CI ci-app-android (JVM, na `main`) | passou | [run 52204035401](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52204035401); o PR 933 não muda o Android. Local, em `86df9ba54b` (PR 960, com a main e o 933): 03 unit-jvm 1195/0 e 136 capturas de ExecucaoTreino e TreinosPlano contra os protótipos atuais, mínimo de 95,1% |
 | E30 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957; web e serviço depois da r41 (DIV-2117, DIV-2187): workouts 505, goals 176, ui-web 135, command-side 329, query-side 184 |
+| E31 | 2026-12-28 | `ffd3225ee2` | Local (swift test, macOS e simulador) | passou | PR titsch-guilherme/my-family-pal#933, com a r41 do PR 955: Core 176, Workouts 608 e Goals 201; no simulador, 138 testes de tela do 03 e 35 do Core. Nenhuma falha |
 
 ## 3. RNF verificados junto
 
@@ -204,6 +205,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V14 | 2026-12-26 | só ios: Cenário `Som nos últimos 3 segundos` falta em ios; RN `RN-SAU-EXECUCAO-013` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `SetTimer` falta em ios | — | C01: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C02: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C03: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C04: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C05: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C06: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C07: os três pulsos seguem provados, e o sinal final da r29 está pendente até o PR 618; C08: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C09: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C10: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C11: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016; C12: o cenário não mudou, nem o código deste app, o sinal final do C07 está pendente até o PR 618, e a tela só muda o ícone e a linha do exercício por tempo, com o relógio da série no RF-SAU-EXECUCAO-016 | E23 |
 | V15 | 2026-12-27 | só and: Tela `saude-e-exercicios/ExecucaoTreino` bf699a3a→25a27224 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E29 |
 | V16 | 2026-12-27 | só sau, web: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E30 |
+| V17 | 2026-12-27 | só ios: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E31 |
 
 ## 5. Critérios retirados
 

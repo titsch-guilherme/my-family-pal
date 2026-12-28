@@ -14,21 +14,27 @@ const day = (date: string, month: 'long' | '2-digit'): string =>
     .format(new Date(`${date.slice(0, 10)}T00:00:00Z`))
     .replace(/^1 de /, '1º de ');
 /** "Hoje, 13:01", "Ontem, 09:01", "5 dez": in the time of the device. */
-export function moment(instant: string, now = new Date()): string {
+export const moment = (instant: string, now = new Date()): string => momentWith(relativeDay, instant, now);
+/** The same in the middle of a sentence: "hoje, 13:01", "yesterday, 9:01 AM", "5 dez". */
+export const momentInline = (instant: string, now = new Date()): string => momentWith(relativeWord, instant, now);
+function momentWith(relative: (daysAgo: number) => string, instant: string, now: Date): string {
   const at = new Date(instant);
   const midnight = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
   const daysAgo = Math.round((midnight(now) - midnight(at)) / 86_400_000);
   if (daysAgo > 1) return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(at).replace(' de ', ' ').replace(/\.$/, '');
-  const day = relativeDay(Math.max(daysAgo, 0));
+  const day = relative(Math.max(daysAgo, 0));
   const time = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' }).format(at);
   return `${day}, ${time}`;
 }
+const relativeWord = (daysAgo: number): string => new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(-daysAgo, 'day');
 function relativeDay(daysAgo: number): string {
-  const day = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(-daysAgo, 'day');
+  const day = relativeWord(daysAgo);
   return `${day.charAt(0).toUpperCase()}${day.slice(1)}`;
 }
 /** "Hoje" / "Today". */
 export const today = (): string => relativeDay(0);
+/** "05/12/2026" / "12/05/2026": the day of an instant, in the time of the device. */
+export const fullDate = (instant: string): string => new Intl.DateTimeFormat(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(instant));
 /** "20/12" / "12/20". */
 export const shortDay = (date: string): string => day(date, '2-digit');
 

@@ -31,9 +31,11 @@ export const registerAdminQueries = (admin: AdminApi, { search, records, dataExp
     target: { type: 'family', id: familyId, ...(family ? { label: family.name } : {}) },
     familyId,
   }));
-  admin.query(AdminListMemberMcpAccess, mcpAccess, ({ memberId }, found) => {
+  admin.query(AdminListMemberMcpAccess, mcpAccess, ({ memberId, userId }, found) => {
     const [member] = found?.items ?? [];
-    return memberId ? { target: { type: 'member', id: memberId, ...(member ? { label: member.memberName } : {}) }, familyId: member?.familyId } : {};
+    if (!memberId && !userId) return {};
+    const target = member ? { type: 'member' as const, id: member.memberId, label: member.memberName } : memberId ? { type: 'member' as const, id: memberId } : { type: 'user' as const, id: userId as string };
+    return { target, familyId: member?.familyId };
   });
   admin.query(AdminGetFamilyTimeline, timeline, ({ familyId, userId }) => ({
     ...(familyId ? { target: { type: 'family', id: familyId }, familyId } : userId ? { target: { type: 'user', id: userId } } : {}),

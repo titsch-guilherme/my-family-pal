@@ -46,10 +46,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Lista | admin |  |  |  |  |  |
-| C02 Sem conteúdo | admin |  |  |  |  |  |
-| C03 Histórico de um membro | admin |  |  |  |  |  |
-| C04 Ninguém liberado | admin |  |  |  |  |  |
+| C01 Lista | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Lista | admin | screenshot (Chromium, captura `bko-uso-do-assistente-mcp`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Sem conteúdo | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Histórico de um membro | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Histórico de um membro | admin | screenshot (Chromium, captura `bko-uso-do-assistente-mcp-historico`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C04 Ninguém liberado | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Ninguém liberado | admin | screenshot (Chromium, captura `bko-uso-do-assistente-mcp-vazio`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C01 Lista | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-mcpmem-003.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Sem conteúdo | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-mcpmem-003.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Histórico de um membro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-mcpmem-003.test.ts` | Local (Vitest) | E1 | passou |
@@ -63,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `268b1910` | Local (Vitest) | passou | PR do serviço da liberação do MCP; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-28 | `a591de51a` | Local (Vitest e capturas do painel) | passou | PR do painel da liberação do MCP; capturas e anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -85,4 +89,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- O painel (cartão na ficha do usuário e aba "Acesso ao MCP") entra no PR seguinte; as linhas `admin` ficam vazias até lá.
+- As jornadas E2E do painel (C01) rodam contra `dev` depois do deploy do painel, na thread do MCP do backoffice.
