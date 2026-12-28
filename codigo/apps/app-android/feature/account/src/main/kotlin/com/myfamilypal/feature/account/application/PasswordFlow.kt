@@ -41,21 +41,24 @@ class PasswordFlow(val now: () -> Long = System::currentTimeMillis) {
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
-    private var accountToRegister = false
+    private var accountToRegister: String? = null
 
-    /** A new account that has just signed in: its terms were accepted at sign-up and still have to be registered. */
-    val registersAccount: Boolean get() = accountToRegister
+    /**
+     * Whether `userId` is the new account that has just signed in: its terms were accepted at sign-up and still have to be
+     * registered. An invite registers it without passing here, so the word may stay: it is never of another account.
+     */
+    fun registersAccount(userId: String?): Boolean = userId != null && userId == accountToRegister
 
     fun update(change: (State) -> State) = _state.update(change)
 
-    fun signedIn() {
-        accountToRegister = _state.value.termsAccepted
+    fun signedIn(userId: String?) {
+        accountToRegister = userId.takeIf { _state.value.termsAccepted }
         _state.value = State()
     }
 
     /** Signed in some other way, or the account is registered. */
     fun clear() {
-        accountToRegister = false
+        accountToRegister = null
         _state.value = State()
     }
 }
