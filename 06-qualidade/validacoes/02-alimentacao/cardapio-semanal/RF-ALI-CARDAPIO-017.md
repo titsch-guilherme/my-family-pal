@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E1 |
-| Tela | `alimentacao/Cardapio` | `ba6f6f1012a76ffd` | E1 |
+| Tela | `alimentacao/Cardapio` | `75abd7f9d9b44667` | E3 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -75,8 +75,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Porção mudada à mão | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C06 Cardápio de antes da mudança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Cardápio de antes da mudança | and | N/A | N/A — regra do serviço, provada em `ali`; a tela mostra o cardápio como foi guardado | — | — | — |
-| C01 Receita com flexível fica em 1 porção | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C04 Trocar por uma receita com flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Receita com flexível fica em 1 porção | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Trocar por uma receita com flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-28 | `92789087ff` | Local (JVM, Gradle) | passou | PR do Ajustar refeição no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-28 | `5e4a661713` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#976: suíte do módulo 02 inteira no Android, com as barras do dia na ordem do protótipo (carboidrato, proteína e gordura); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -99,6 +100,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
+| V2 | 2026-12-28 | só and: Tela `alimentacao/Cardapio` ba6f6f10→75abd7f9 | C01, C02, C03, C04, C05, C06 | — | E3 |
 
 ## 5. Critérios retirados
 
