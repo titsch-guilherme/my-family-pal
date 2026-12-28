@@ -395,10 +395,10 @@ private struct MealBlock: View {
             ? planned.map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion, $0.serving)) }
             : entries.map { e in
                 let meta = DiaryFmt.dayMeta(day, e)
-                return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta) { onOpen(e) }
+                return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta,
+                                      ingredients: DiaryFmt.entryIngredients(e)) { onOpen(e) }
             }
-        // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-        let plan = !day.future && day.canLog && !entries.contains(where: \.fromMenu) ? planned.first : nil
+        let plan = DiaryFmt.offered(day, diary, meal)
         MfpMealLog(name: DiaryFmt.mealName(meal), total: DiaryFmt.kcal(summary?.totalKcal ?? 0), unit: "kcal", items: items, range: range, status: status,
                    onHead: day.future ? nil : { onNavigate(.meal(meal)) }, planned: plan.map(plannedText), hasActions: day.canLog) {
             if let plan {
@@ -425,7 +425,42 @@ private struct MealBlock: View {
 
 // MARK: - Sheets
 
-/// "Alterar registro": quantity, measure and meal, with the calories recomputed while typing (RF-ALI-DIARIO-008).
+/// What "Alterar registro" shows and saves for what is typed: the quantity as kept (nil when it cannot be read), the values
+/// and, in a dish, its ingredients in that quantity (RF-ALI-DIARIO-008, RF-ALI-DIARIO-019 C06).
+struct EntryEdit {
+    let measures: [Measure], quantity: Double?, values: Macros, dish: Dish?
+    /// Only what differs from what the entry has.
+    let ingredientAmounts: [IngredientAmount]
+
+    init(_ entry: DiaryEntry, food: FoodDetail?, measureId: String, quantity text: String, changed: Dish? = nil) {
+        measures = food.map(DiaryFmt.recordableMeasures) ?? []
+        let measure = measures.first { $0.measureId == measureId }
+        let logged = entry.quantity ?? 1
+        // Typed in oz or fl oz for the plain measures in US (RN-ALI-ALIMENTO-011); untouched, as logged.
+        let untouched = text == Fmt.typed(FoodUnits.typedQuantity(logged, entry.measureId)) && measureId == (entry.measureId ?? "")
+        let q = untouched ? logged : DiaryFmt.parseQuantity(text).flatMap { FoodUnits.storedQuantity($0, measureId) }
+        quantity = q
+        let start = entry.ingredients.map { Dish(portion: entry.baseAmount ?? logged, ingredients: $0) }
+        let kept = changed ?? start
+        let made = q.flatMap { q -> Dish? in
+            guard let start else { return nil }
+            let portion = untouched ? start.portion : measure.map { $0.baseAmount * q } ?? start.portion * q / logged
+            return kept?.at(portion: portion)
+        } ?? kept
+        dish = made
+        ingredientAmounts = made.flatMap { made in start.map { made.settled.changes(from: $0) } } ?? []
+        if entry.kind == .quick || q == nil {
+            values = entry.values
+        } else if let made {
+            values = made.values
+        } else if let food, let measure {
+            values = FoodRules.scale(food.per100, measure.baseAmount * q!)
+        } else {
+            values = entry.values * (q! / logged)
+        }
+    }
+}
+
 /// "Alterar registro" (RF-ALI-DIARIO-008; prototype Diario `editar`): the entry in a panel, with how much, the measure and
 /// the meal, and the calories it will have; "Salvar" in the dock.
 struct EditEntryPage: View {
@@ -437,6 +472,8 @@ struct EditEntryPage: View {
     @State private var measureId: String
     @State private var meal: Meal
     @State private var picking: Picking?
+    /// The ingredients as the member changed them; nil until then (RF-ALI-DIARIO-019 C06).
+    @State private var changed: Dish?
     private enum Picking: Hashable { case measure, meal }
 
     init(model: DiaryModel, entry: DiaryEntry, who: String?, close: @escaping () -> Void) {
@@ -448,50 +485,55 @@ struct EditEntryPage: View {
 
     var body: some View {
         let hasQuantity = entry.kind != .quick
-        // Typed in oz or fl oz for the plain measures in US (RN-ALI-ALIMENTO-011); untouched, as logged.
-        let untouched = quantity == Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)) && measureId == (entry.measureId ?? "")
-        let q = untouched ? (entry.quantity ?? 1) : DiaryFmt.parseQuantity(quantity).flatMap { FoodUnits.storedQuantity($0, measureId) }
         let food = model.editFood.flatMap { entry.kind == .food && $0.foodId == entry.sourceId ? $0 : nil }
-        let measures = food.map(DiaryFmt.recordableMeasures) ?? []
-        let measure = measures.first { $0.measureId == measureId }
-        let values: Macros = {
-            guard hasQuantity, let q else { return entry.values }
-            if let food, let measure { return FoodRules.scale(food.per100, measure.baseAmount * q) }
-            return entry.values * (q / (entry.quantity ?? 1))
-        }()
+        let edit = EntryEdit(entry, food: food, measureId: measureId, quantity: quantity, changed: changed)
+        let measures = edit.measures, q = edit.quantity, values = edit.values
         let measureOptions = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
+        let total = BigCalories(value: DiaryFmt.kcal(values.kcal))
         FoodsPage(title: T.diaryEditEntry, large: true, onBack: close, top: 7) {
+            if edit.dish != nil, let diary = model.day?.diary.value {
+                DaySummaryCompact(targets: diary.targets, totals: diary.totals.with(values, without: entry.values))
+            }
             Panel {
                 // The prototype's `h2` and `.sx-note` keep 12 pt between them (`margin-block-end` of the heading).
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     PanelHeading(entry.name)
                     Note(DiaryFmt.entryLine(entry, who: who))
                 }
+                // Above the quantity in a dish, whose bars come next (prototype `editarFlexivel`).
+                if edit.dish != nil { total }
                 if hasQuantity {
                     // 120 pt for how much and the measure beside it (prototype `.sx-qty`).
                     HStack(alignment: .top, spacing: MfpSpace.s3) {
                         MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
-                            .frame(width: measures.isEmpty ? nil : 120)
+                            .frame(width: measures.isEmpty && edit.dish == nil ? nil : 120)
                         if !measures.isEmpty {
                             PickerField(label: T.nutritionMeasure, value: measureId, options: measureOptions, chevron: false) { picking = .measure }
+                        } else if edit.dish != nil {
+                            PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(entry.measureName, 1))], chevron: false) {}
                         }
                     }
                 }
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    BigCalories(value: DiaryFmt.kcal(values.kcal))
+                    if edit.dish == nil { total }
                     Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
                           T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
                 }
                 .accessibilityElement(children: .combine)
+            }
+            if let dish = edit.dish {
+                let member = model.day.flatMap { $0.isSelf ? nil : $0.memberName }
+                DishIngredients(dish: dish, planned: PlannedDish(entry, in: model.day?.diary.value, memberName: member)) { changed = $0 }
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: {
             FoodsDock(title: T.commonSave, busy: model.busy) {
                 guard !hasQuantity || q != nil else { return }
                 Task {
-                    if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil) { close() }
+                    if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil,
+                                            ingredientAmounts: edit.ingredientAmounts) { close() }
                 }
             }
         }
@@ -733,21 +775,11 @@ struct MealDetailView: View {
                     // The items as in the day's meal: name and measure, the calories on the right.
                     Panel {
                         PanelHeading(T.diaryItems)
-                        VStack(spacing: 0) {
-                            ForEach(entries) { e in
-                                HStack(spacing: MfpSpace.s3) {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        Text(e.name).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
-                                        let meta = DiaryFmt.entryMeta(e)
-                                        if !meta.isEmpty { Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
-                                    }
-                                    Spacer(minLength: MfpSpace.s2)
-                                    Text("\(DiaryFmt.kcal(e.values.kcal)) kcal").font(MfpFont.sans(15, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                                }
-                                .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
-                                .accessibilityElement(children: .combine)
-                            }
-                        }
+                        MfpMealLogItems(entries.map { e in
+                            let meta = DiaryFmt.entryMeta(e)
+                            return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta,
+                                                  ingredients: DiaryFmt.entryIngredients(e))
+                        })
                     }
                     Panel {
                         PanelHeading(T.diaryMealNutrients)
