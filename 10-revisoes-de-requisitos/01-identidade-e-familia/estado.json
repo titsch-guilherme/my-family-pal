@@ -5925,6 +5925,77 @@
           "hash": "fa13bf0260df373b",
           "hash_anterior": "8ba1636d3340d2c1",
           "feedback": "correção mecânica (DEC-1472: o cliente MCP conecta direto, sem tela de confirmação; saem os 10 textos que ela usava); DIV-1471"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "divergencias": [
+            "DIV-2194"
+          ],
+          "hash": "978f04dbd3d808d7",
+          "hash_anterior": "7e5968b08e8671a3",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-2194"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem os RFs e a r41 do 03 já aprovados (DEC-2293, DEC-2296)",
+          "divergencias": [
+            "DIV-2194",
+            "DIV-2187"
+          ],
+          "hash": "e06ac55ab39ffb4c",
+          "hash_anterior": "978f04dbd3d808d7",
+          "feedback": "correção mecânica (DEC-054: valem os RFs e a r41 do 03 já aprovados (DEC-2293, DEC-2296)); DIV-2194, DIV-2187"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "divergencias": [
+            "DIV-2194"
+          ],
+          "hash": "6e0cf25b30d24ea2",
+          "hash_anterior": "5fcb0ebc97b518d6",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-2194"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "divergencias": [
+            "DIV-2194"
+          ],
+          "hash": "81ac0629f272ce92",
+          "hash_anterior": "9954912fbca3b2d7",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-2194"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "divergencias": [
+            "DIV-2194"
+          ],
+          "hash": "c60ce73861ecbef8",
+          "hash_anterior": "fa13bf0260df373b",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-2194"
         }
       ],
       "decisao": "aprovado",
@@ -5932,7 +6003,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fa13bf0260df373b"
+      "hash": "c60ce73861ecbef8"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
