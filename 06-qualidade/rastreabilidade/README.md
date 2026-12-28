@@ -228,6 +228,7 @@ Contratos do membro (aceite, clientes conectados) a definir depois da aprovaçã
 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess, CMD-DisconnectMcpClient | RNF-MCPMEM-SEG-001, RNF-MCPMEM-QUAL-001 | ADR-0084, ADR-0085 | R1 ConexaoMcp |
 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | mcp-mem | — | RNF-MCPMEM-SEG-005, RNF-MCPMEM-CUSTO-001, RNF-MCPMEM-QUAL-001 | ADR-0084, ADR-0085 | — |
 | RF-IA-MCP-009 | Entrada de teste do MCP, só em dev | mcp-mem, id-fam, infra | — | RNF-MCPMEM-QUAL-001, RNF-SEG-019 | ADR-0085, ADR-0066 | — |
+| RF-IA-MCP-010 | Permitir cada cliente de IA na primeira conexão | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess, CMD-AllowMcpClient, CMD-RefuseMcpClient | RNF-MCPMEM-SEG-002, RNF-MCPMEM-QUAL-001 | ADR-0093, ADR-0084 | R1 ConexaoMcp |
 
 #### Acompanhamento de treino (`acompanhamento-de-treino`)
 

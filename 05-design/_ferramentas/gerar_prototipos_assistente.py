@@ -1027,7 +1027,7 @@ ESTILO_MCP = """.sx-steps { margin: 0; padding-left: 22px; display: flex; flex-d
 
 
 def tela_mcp() -> str:
-    """Conectar outra IA (RF-IA-MCP-002, -003 e -007): só quem foi liberado vê a entrada."""
+    """Conectar outra IA (RF-IA-MCP-002, -003, -007 e -010): só quem foi liberado vê a entrada."""
     casos = ler(DADOS)["respostas_de_outros_servicos"]["family"]["GetMyMcpAccess"]
     dados = next(c["result"] for c in casos if c["caso"] == "conectado")
     suporte = "support@my-family-pal.com"
@@ -1040,7 +1040,7 @@ def tela_mcp() -> str:
              f'<p class="mfp-card__body">{t("assistant.mcp.noticeIntro")}</p><ul class="sx-steps">{pontos}</ul></section>')
     mudou = faixa("warning", "warn", t("assistant.mcp.updatedTitle"), t("assistant.mcp.updatedBody"))
     aceitar = f'<div class="mfp-action-dock proto-center"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{L("ConexaoMcp", "conectar")}">{t("assistant.mcp.accept")}</a></div>'
-    passos_ = "".join(f"<li>{t('assistant.mcp.step' + str(n))}</li>" for n in (1, 2, 3))
+    passos_ = "".join(f"<li>{t('assistant.mcp.step' + str(n))}</li>" for n in (1, 2, 3, 4))
     como = (f'<section class="mfp-card sx-section" aria-labelledby="cm"><h2 class="mfp-card__title" id="cm">{t("assistant.mcp.howTitle")}</h2>'
             f'<div class="sx-address"><div class="mfp-field"><label class="mfp-field__label" for="ad">{t("assistant.mcp.address")}</label>'
             f'<input class="mfp-field__input" id="ad" readonly value="{e(dados["serverUrl"])}"></div>'
@@ -1063,6 +1063,14 @@ def tela_mcp() -> str:
     sem_acesso = (f'<section class="mfp-empty-state" aria-labelledby="sa"><div class="mfp-empty-state__illustration mfp-empty-state__illustration--assistente">{svg(I["link"])}</div>'
                   f'<h2 class="mfp-empty-state__title" id="sa">{t("assistant.mcp.noAccessTitle")}</h2><p class="mfp-empty-state__body">{t("assistant.mcp.noAccessBody", email=suporte)}</p>'
                   f'<div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--primary" href="mailto:{suporte}">{t("assistant.mcp.contact")}</a></div></section>')
+    pedido = next(c["result"] for c in casos if c["caso"] == "pedido")["requests"][0]
+    def pedindo(situacao: str) -> str:
+        return (f'<section class="mfp-card sx-section" aria-labelledby="pd"><h2 class="mfp-card__title" id="pd">{t("assistant.mcp.requestTitle", client=pedido["name"])}</h2>'
+               f'<p class="sx-note">{t("assistant.mcp.requestMeta", site=pedido["site"], date=quando(pedido["requestedAt"]).lower())}</p>'
+               f'<p class="mfp-card__body">{t("assistant.mcp.requestBody")}</p><p class="mfp-card__body"><strong>{situacao}</strong></p><div class="sx-card-actions">'
+               f'<a class="mfp-button mfp-button--primary" href="{L("ConexaoMcp", "permitido")}">{t("assistant.mcp.allow")}</a>'
+               f'<a class="mfp-button mfp-button--text" href="{L("ConexaoMcp", "recusado")}">{t("assistant.mcp.refuse")}</a></div></section>')
+    novo = {"name": pedido["name"], "connectedAt": pedido["requestedAt"], "lastUsedAt": pedido["requestedAt"]}
     vazio, cheio = como + apps([]) + retirar, apps(dados["clients"]) + como + retirar
     nome = dados["clients"][0]["name"]
     volta = {"back": ["HistoricoConversas", "comMcp"], "tabs": False}
@@ -1072,13 +1080,19 @@ def tela_mcp() -> str:
         {"id": "conectar", "label": "Como conectar, nenhum app ainda (RF-IA-MCP-002, -007)", **volta},
         {"id": "copiado", "label": "Endereço copiado (RF-IA-MCP-002)", **volta, "snack": TEXTOS["assistant.mcp.copied"]["pt-BR"]},
         {"id": "conectado", "label": "Um app conectado (RF-IA-MCP-007)", **volta},
+        {"id": "pedido", "label": "Um app novo pede permissão (RF-IA-MCP-010)", **volta},
+        {"id": "pedidoParado", "label": "Passadas 24 horas sem resposta (RF-IA-MCP-010)", **volta},
+        {"id": "permitido", "label": "Pedido permitido (RF-IA-MCP-010)", **volta, "snack": TEXTOS["assistant.mcp.allowed"]["pt-BR"].replace("{client}", pedido["name"])},
+        {"id": "recusado", "label": "Pedido recusado (RF-IA-MCP-010)", **volta, "snack": TEXTOS["assistant.mcp.refused"]["pt-BR"]},
         {"id": "desconectar", "label": "Desconectar: confirmação (RF-IA-MCP-007)", **volta, "overlay": "desconectar"},
         {"id": "desconectado", "label": "App desconectado (RF-IA-MCP-007)", **volta, "snack": TEXTOS["assistant.mcp.disconnected"]["pt-BR"].replace("{client}", nome)},
         {"id": "retirarAceite", "label": "Retirar o aceite: confirmação (RF-IA-MCP-003)", **volta, "overlay": "retirar"},
         {"id": "aceiteRetirado", "label": "Aceite retirado (RF-IA-MCP-003)", **volta, "snack": TEXTOS["assistant.mcp.withdrawn"]["pt-BR"]},
         {"id": "semAcesso", "label": "Acesso retirado pela equipe (RF-IA-MCP-007)", "back": ["HistoricoConversas", "lista"], "tabs": False},
     ]
-    blocos = {"aviso": aviso, "avisoNovo": mudou + aviso, "conectar": vazio, "copiado": vazio, "conectado": cheio, "desconectar": cheio,
+    blocos = {"aviso": aviso, "avisoNovo": mudou + aviso, "conectar": vazio, "copiado": vazio, "conectado": cheio,
+              "pedido": pedindo(t("assistant.mcp.requestGrace", time="amanhã, " + pedido["worksUntil"][11:16])) + cheio, "pedidoParado": pedindo(t("assistant.mcp.requestPaused")) + cheio,
+              "permitido": apps(dados["clients"] + [novo]) + como + retirar, "recusado": cheio, "desconectar": cheio,
               "desconectado": vazio, "retirarAceite": cheio, "aceiteRetirado": aviso, "semAcesso": sem_acesso}
     rodapes = {"aviso": aceitar, "avisoNovo": aceitar, "aceiteRetirado": aceitar}
 

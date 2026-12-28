@@ -26,17 +26,7 @@ export const prod: EnvConfig = {
     // The pages the AI clients sign in on need it (DEC-947). The apps go straight to Google and do not show these pages.
     loginPages: 'managed',
     // No `testClientCallbacks`: `validate` refuses the test client in prod (RF-IA-MCP-009).
-    memberMcp: {
-      clients: {
-        // claude.ai, Desktop and mobile.
-        'https://claude.ai/oauth/mcp-oauth-client-metadata': 'Claude',
-        'https://claude.ai/oauth/claude-code-client-metadata': 'Claude Code',
-      },
-      hostedClients: {
-        // Meta shows the same callback to everyone who connects a server.
-        muse: { name: 'Muse', callbacks: ['https://agent.meta.ai/api/hatch/oauth/callback'] },
-      },
-    },
+    memberMcp: {},
     // Never in prod: `validate` fails the synth if this is turned on (ADR-0066).
     testAccounts: false,
     callbacks: {
