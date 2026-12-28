@@ -9,7 +9,7 @@ import { createProjector as plannerProjector } from '../../../servico-tarefas-e-
 import { PEOPLE, makeHarness } from './helpers.ts';
 
 // The command publishes its events on the bus itself and the Pipe delivers them again, later and in the order of the
-// commits (ADR-0019 §2). Whatever the first path loses, delays or swaps, what the consumers keep is what the Pipe alone
+// commits (ADR-0093). Whatever the first path loses, delays or swaps, what the consumers keep is what the Pipe alone
 // would leave.
 
 type Deliver = (event: CloudEvent) => Promise<unknown>;
@@ -72,7 +72,7 @@ const history = async () => {
 
 const RUNS = 200;
 
-describe('two deliveries of the family events (ADR-0019 §2)', () => {
+describe('two deliveries of the family events (ADR-0093)', () => {
   it.each(Object.entries(DIRECTORIES))('the members kept by %s end up as the Pipe alone leaves them', async (_name, make) => {
     const { familyId, deletedFamilyId, events } = await history();
     expect(events.map(({ type }) => type)).toEqual(
