@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/commands/UpdateDiaryEntry.v1.json",
   "title": "UpdateDiaryEntry",
-  "description": "Muda quantidade, medida ou refeição de um registro do diário.",
+  "description": "Muda quantidade, medida, refeição ou ingredientes de um registro do diário.",
   "x-contract": {
     "id": "CMD-UpdateDiaryEntry",
     "service": "nutrition",
@@ -12,14 +12,15 @@
       "EVT-DiaryEntryUpdated"
     ],
     "requirements": [
-      "RF-ALI-DIARIO-008"
+      "RF-ALI-DIARIO-008",
+      "RF-ALI-DIARIO-019"
     ]
   },
   "x-assistant": {
     "exposed": true,
     "tool": "update_diary_entry",
     "confirmation": "none",
-    "description": "Muda quantidade, medida ou refeição de um registro do diário."
+    "description": "Muda quantidade, medida, refeição ou ingredientes de um registro do diário."
   },
   "type": "object",
   "additionalProperties": false,
@@ -59,6 +60,35 @@
       "multipleOf": 0.01,
       "exclusiveMinimum": 0,
       "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+    },
+    "ingredientAmounts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "description": "Ingredientes a mudar, tirar ou pôr de volta (RN-ALI-DIARIO-022). Só os que mudaram; os outros ficam como estão no registro. Com `quantity`, vale para a porção nova, depois de multiplicar todos.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "foodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Alimento do ingrediente."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50000,
+            "multipleOf": 0.01,
+            "description": "Quanto a pessoa comeu, em g ou mL, na porção inteira do registro; 0 tira o ingrediente."
+          }
+        },
+        "required": [
+          "foodId",
+          "amount"
+        ]
+      }
     }
   },
   "required": [

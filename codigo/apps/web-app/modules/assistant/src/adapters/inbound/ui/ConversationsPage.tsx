@@ -6,17 +6,19 @@ import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
-import { Glyph, HISTORY, LIST, PLUS, TRASH } from './Glyph.tsx';
+import { Glyph, HISTORY, LINK, LIST, PLUS, TRASH } from './Glyph.tsx';
 import { BackTo, NotLoaded } from './inner-screen.tsx';
 import { moment } from './labels.ts';
 import { t } from './texts.ts';
 import { FROM_CONVERSATIONS } from './AssistantPage.tsx';
-import { useConversations, useDeleteConversations } from './use-talk.ts';
+import { useConversations, useDeleteConversations, useMcpAccess } from './use-talk.ts';
 import './assistant.css';
 
 export function ConversationsPage() {
   const { talk } = useAssistantDependencies();
   const { data: list, isLoadingError, refetch } = useConversations();
+  // Only who was granted sees the way in. A read that failed says nothing of it, so nothing shows (RF-IA-MCP-002).
+  const connects = useMcpAccess().data?.access === 'granted';
   const { mutate, isPending: deleting } = useDeleteConversations();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
@@ -46,7 +48,7 @@ export function ConversationsPage() {
 
   const retention = <p className="ast-note">{t.assistant.history.retention}</p>;
   const actions = (
-    <ul className="mfp-list ast-list">
+    <ul className={`mfp-list ast-list${connects ? ' mfp-list--divided' : ''}`}>
       <li>
         <Link className={listItemClass()} to={routes.assistant.actions()}>
           <ListItemContent
@@ -60,6 +62,21 @@ export function ConversationsPage() {
           />
         </Link>
       </li>
+      {connects ? (
+        <li>
+          <Link className={listItemClass()} to={routes.assistant.mcp()}>
+            <ListItemContent
+              leading={
+                <ListItemIcon module="assistente">
+                  <Glyph d={LINK} />
+                </ListItemIcon>
+              }
+              title={t.assistant.mcp.title}
+              chevron
+            />
+          </Link>
+        </li>
+      ) : null}
     </ul>
   );
   const one = asking?.conversationId !== undefined;

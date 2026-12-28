@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-DIARIO-006-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread "Levar o visual da alimentação a 95% no Android"
 rf: RF-ALI-DIARIO-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 4f743e9073822b75
-atualizado: 2026-12-25
+base: c5409413c18c3818
+atualizado: 2026-12-27
 ---
 
 # RF-ALI-DIARIO-006 · app-android — Registrar a refeição planejada no cardápio ("Comi o planejado")
@@ -24,10 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r35 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Diario |
-| Componentes do design system em `3-aprovado` | ✅ | 21 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 24 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-registrar-no-diario |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Diario](../../../../05-design/telas/3-aprovado/alimentacao/Diario/README.md) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `registrarPlanejado`, `trocarItem`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `liaPropria`, `semConexao`, `maisAcoes`, `vazio` | compact, medium, expanded, large | [Diario.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html) | 3-aprovado |
+| [Diario](../../../../05-design/telas/3-aprovado/alimentacao/Diario/README.md) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `registrarPlanejado`, `trocarItem`, `comiPlanejado`, `registrarFlexivel`, `registrarOutros`, `registrarSemIngrediente`, `ingredientes`, `ingredientesSemUm`, `ingredientesAbertos`, `editarFlexivel`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `liaPropria`, `semConexao`, `maisAcoes`, `vazio` | compact, medium, expanded, large | [Diario.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -63,6 +63,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
 | Diario | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
 
+- Diario: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -72,8 +74,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
 | Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
 | Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-android.md](../../../00-design-system/Checkbox/app-android.md) | 3-aprovado |
 | Chip | [Chip/app-android.md](../../../00-design-system/Chip/app-android.md) | 3-aprovado |
 | EnergySummary | [EnergySummary/app-android.md](../../../00-design-system/EnergySummary/app-android.md) | 3-aprovado |
+| EnergySummaryCompact | [EnergySummaryCompact/app-android.md](../../../00-design-system/EnergySummaryCompact/app-android.md) | 3-aprovado |
 | Fab | [Fab/app-android.md](../../../00-design-system/Fab/app-android.md) | 3-aprovado |
 | Field | [Field/app-android.md](../../../00-design-system/Field/app-android.md) | 3-aprovado |
 | IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
@@ -85,6 +89,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ProgressBar | [ProgressBar/app-android.md](../../../00-design-system/ProgressBar/app-android.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
+| Slider | [Slider/app-android.md](../../../00-design-system/Slider/app-android.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
@@ -101,6 +106,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Diario | `mfp-chip` | — | `MfpChip` | ✓ |
 | Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | ✓ |
+| Diario | `mfp-energy-summary-compact` | `over` | `MfpEnergySummaryCompact` | ✓ |
 | Diario | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Diario | `mfp-field` | — | `MfpField` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
@@ -112,6 +118,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-progress` | — | `MfpProgressBar` | ✓ |
 | Diario | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Diario | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
+| Diario | `mfp-slider` | — | `MfpSlider` | falta |
 | Diario | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Diario | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | Diario | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
@@ -145,6 +152,16 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Diario: `.sx-qty`: gap 12px
 - Diario: `.sx-row`: gap 12px
 - Diario: `.sx-fab-space`: height 72px
+- Diario: `.sx-logsheet`: gap 12px · padding 0 16px 16px
+- Diario: `.sx-logsheet .mfp-energy-summary-compact`: padding 8px 12px
+- Diario: `.sx-bars`: gap 16px
+- Diario: `.sx-oth`: gap 8px
+- Diario: `.sx-oth__head`: gap 12px · min-height 48px · padding 4px 0 · border 0 · font 400 15px/1.35 "DM Sans"
+- Diario: `.sx-oth__head > span`: gap 2px
+- Diario: `.sx-oth__head svg`: width 20px · height 20px
+- Diario: `.sx-oth__head:focus-visible`: border-radius 8px
+- Diario: `.sx-oth__list`: margin 0 · padding 0
+- Diario: `.sx-oth__list li`: gap 12px · min-height 52px
 
 **Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
 
@@ -175,16 +192,22 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-740** (2026-12-18): (Faixa DEC-740 a DEC-759 da thread de alimentação.) **Protótipos do 02 ajustados no lugar da exceção do portão (r16).** Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do alimento (Alimentos e Adicionar alimento) mostra o aviso de restrição com o texto `n…
-- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
-- **DEC-1160** (2026-12-23): (Faixa DEC-1160 a DEC-1179 para a thread do passivo de E2E.) **O PR 467 entra na `main` com o visual do Android da Alimentação abaixo de 95%**, como exceção ao portão G0 só para este PR. Os bloqueios do `gate` são todos de aderência ao protótipo; os de teste, caso, captura e pacote continuam valendo. Nenhuma captura…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
-- **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, di… _(vigente; as escolhas da thread estão a revisar)_
+- **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, co…
 - **DEC-1940** (2026-12-25): **O aviso "A meta de … mudou" (`RF-ALI-MACRO-004` C02) fica logo depois de "Ninguém da família tem meta" e antes de refeição vazia na pilha de avisos do cardápio.** Gerar o cardápio de novo com a meta nova pode resolver os avisos que vêm depois. A rodada r27 aprovou o aviso e não disse a posição. A `RN-ALI-CARDAPIO-…
 - **DEC-1955** (2026-12-25): **"Porção inválida" fala da medida do alimento da família (rodada r29 do 02).** O caso `RF-ALI-ALIMENTO-004` C03 pedia editar a porção padrão para zero, e nenhum app tem esse campo. Passa a ser: adicionar uma medida com quantidade zero ou negativa é recusado, com o pedido de um valor maior que 0. A camada E2E contin…
 - **DEC-2011** (2026-12-25): **Nos campos de número da alimentação, o separador de milhar do idioma do app, seguido de exatamente três algarismos, é lido como milhar:** em português o ponto ("1.500" é 1500, "1.500,5" é 1500,5) e em inglês a vírgula ("1,500" é 1500). Antes "1.500" era lido como 1,5, sem aviso. Os outros pontos e vírgulas continu…
-- **DEC-2012** (2026-12-25): **Exceção do portão de código só para o PR 776 e só para a captura `biblioteca-exercicios-detalhe` do Android** (clara 71,1%, escura 74,5%). Falta nela o cartão "Vídeo da família" (`RF-SAU-EXERCICIO-007`), que o app Android ainda não tem. A nota já era essa na `main` (71,2% e 75,1%), e o PR não mexe nesse desenho. A…
-- **DEC-2013** (2026-12-25): **O PR 792 entra sem o resultado das suítes inteiras de aparelho do `03-saude-e-exercicios`**, como exceção ao portão G0 só para este PR, no molde da DEC-1991. Suítes cobertas: `app-android/maestro` e `app-android/e2e` (resultado velho) e `app-ios/maestro` e `app-ios/e2e` (sem resultado). O PR só acrescenta a jornad…
+- **DEC-2042** (2026-12-26): **As jornadas E2E do RF-SAU-EXECUCAO-017 no Android ficam adiadas até a conversa do assistente chegar ao Android.** Valem para C01, C02, C03 e C08. A única entrada da tela é "Abrir resumo", do assistente, e o app Android ainda não tem a conversa do módulo 04. A tela e os testes de tela saem no fechamento da Saúde
+- **DEC-2230** (2026-12-26): **O ícone da lista de compras fica nas quatro seções da Alimentação (rodada r32 do 02).** Diário, Cardápio, Receitas e Alimentos mostram o ícone no topo, antes de "Mais ações", em todos os estados e tamanhos de tela. As telas internas não o mostram. "Voltar" na lista leva à seção de origem; por link direto, ao Cardá…
+- **DEC-2252** (2026-12-26): **A evidência de jornada em aparelho continua valendo para um PR quando o código do app é igual ao do SHA em que a jornada rodou, mesmo que a `main` tenha mudado.** Substitui e generaliza a `DEC-2046`. (1) Código do app é o `src/main` do app e `codigo/e2e-mobile`; o resto do repositório pode ter mudado. (2) Vale par…
+- **DEC-2253** (2026-12-26): **Os 12 PRs da rodada única da Saúde no Android entram na `main` como um PR só**, de `claude/rodada-saude-android`, com merge commit: 809, 810, 811, 680, 816, 817, 819, 540, 829, 836, 848 e 852. É uma exceção à `DEC-732`: são cerca de 4.250 linhas de `src/main`, contra as 1.500 dela. (1) O código de cada um já foi a…
+- **DEC-2291** (2026-12-27): **O PR 886 entra com as suítes de aparelho do Android que o portão marca como "resultado velho" só porque os roteiros das jornadas 03/33 e 03/43 mudaram.** As duas falharam por causa do roteiro. Na 33, fechar o teclado com ele ainda subindo virava "voltar" e saía da folha. Na 43, uma checagem gastava os 5 s da prepa…
+- **DEC-2309** (2026-12-27): **O PR 908 entra sem repetir 7 jornadas do Android no app que o PR 886 trouxe à `main` (exceção à `DEC-2252`).** São a 02-biblioteca, a 02-objetivos, a 03-objetivos, a 06, a 08, a 09 e a 13 do módulo 03: passaram com os roteiros do PR 908, mas no app Android de antes do PR 886. O PR 908 não muda o app Android. O PR…
+- **DEC-2350** (2026-12-27): **As jornadas E2E do Android para a nota geral salva (RF-SAU-EXECUCAO-006 C02) e para o nome antigo do exercício na sessão salva (RF-SAU-EXERCICIO-004 C01) esperam a conversa do assistente chegar ao Android.** Os dois só aparecem no resumo do treino já salvo, que no Android só abre por "Abrir resumo", do assistente.…
+- **DEC-2351** (2026-12-27): **"Sem grupo muscular não aparece no mapa" (RF-SAU-EXERCICIO-003 C03) se prova por teste de tela e captura no Android e no iPhone, sem jornada E2E nos dois apps.** O mapa é um desenho sem texto, e a jornada no aparelho não lê o que está pintado. A jornada 68 segue conferindo que o exercício é salvo sem grupo, e o we…
+- **DEC-2353** (2026-12-27): **O PR 873 leva a rodada completa das 43 jornadas Android do módulo 03, no commit dele, em vez de só o que o portão cobra.** Uma rodada feita antes venceria quando ele entrasse. Depois dela, um PR só de documentos marca as specs provadas. Na mesma decisão, a ordem dos PRs de aparelho: no Android, o 897 antes do 914;…
+- **DEC-2360** (2026-12-27): **O cardápio se monta passo a passo, e o diário mostra os ingredientes (rodadas r33 e r34 do 02).** A pessoa monta o cardápio dia a dia, com sugestões do app, a cobertura do dia à vista e "Copiar do dia anterior"; "Gerar cardápio" vira o atalho. O ingrediente flexível muda no lugar da porção, de metade ao triplo da…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -192,7 +215,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-DIARIO-007` | **"Comi o planejado":** disponível em uma refeição do diário quando o cardápio da semana (rascunho ou aprovado) tem aquela refeição no dia. Abre a folha "Registrar <refeição>" com **cada item** da refeição planejada, marcado, com a **porção do membro** calculada no cardápio (`RN-ALI-CARDAPIO-004`), ou 1 porção para quem não tem meta. O membro desmarca o que não comeu, muda a quantidade ou troca um item (`RN-ALI-DIARIO-020`) e toca em **"Registrar tudo"**: o diário ganha **um registro por item** marcado, cada um com a ligação com a refeição do cardápio ("do cardápio"), editável e removível como qualquer registro. Aprovar ou mudar o cardápio depois não altera o diário. (folha e um registro por item decididos em 2026-12-16, DEC-526) |
+| `RN-ALI-DIARIO-007` | **"Comi o planejado":** disponível em uma refeição do diário quando o cardápio da semana (rascunho ou aprovado) tem aquela refeição no dia **e a refeição ainda não tem nenhum registro** (decidido em 2026-12-27, DEC-2363). Com qualquer registro na refeição, do cardápio ou não, a linha "No cardápio" e o botão somem; ao remover o último, voltam. Abre a folha "Registrar <refeição>" com **cada item** da refeição planejada, marcado, com a **porção do membro** e as quantidades dos flexíveis dele calculadas no cardápio (`RN-ALI-CARDAPIO-004`, `-018`), ou 1 porção para quem não tem meta. O membro desmarca o que não comeu, muda a quantidade ou troca um item (`RN-ALI-DIARIO-020`) e toca em **"Registrar tudo"**: o diário ganha **um registro por item** marcado, cada um com a ligação com a refeição do cardápio ("do cardápio"), editável e removível como qualquer registro. Aprovar ou mudar o cardápio depois não altera o diário. (folha e um registro por item decididos em 2026-12-16, DEC-526) |
 | `RN-ALI-DIARIO-020` | **Trocar um item:** ao trocar um item da refeição planejada por outro alimento ou receita, o app **sugere a quantidade que mantém as calorias** do item trocado (calorias do item ÷ calorias por unidade da medida padrão do novo item), arredondada ao passo da medida (0,25 porção numa receita; 5 g ou 5 ml, ou 0,25 unidade, num alimento). O membro pode mudar a quantidade antes de registrar. Sem calorias no item trocado, o novo item vem com a medida padrão. (decidido em 2026-12-16, DEC-526) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/regras-de-negocio/README.md).
@@ -211,6 +234,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Sem cardápio para a refeição | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
 | C04 Membro sem meta | cobre | E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
+| C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | cobre | Unitário, E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-DIARIO-006] <título do cenário>`, para `grep -r RF-ALI-DIARIO-006 codigo/` achar todos.
 
@@ -230,35 +254,39 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Comi diferente` | `839cd5463b7b5ff3` |
 | Cenário | `Comi o planejado` | `95cebf0ef33ce05c` |
 | Cenário | `Membro sem meta` | `3716532504d8e7ef` |
+| Cenário | `Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)` | `1bea44393f68e357` |
 | Cenário | `Sem cardápio para a refeição` | `22323fb03c688db0` |
 | Cenário | `Trocar um item (decidido em 2026-12-16, DEC-526)` | `662e0289d7234d69` |
-| RN | `RN-ALI-DIARIO-007` | `1ca0c1e93e8055a6` |
+| RN | `RN-ALI-DIARIO-007` | `12460e70a1a1e91f` |
 | RN | `RN-ALI-DIARIO-020` | `51fafcee1133268c` |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` |
 | Contrato | `codigo/contratos/nutrition/events/DiaryEntriesLogged.v1.json` | `8438bf70eb8ab719` |
-| Tela | `alimentacao/Diario` | `430e9b6386d6096d` |
+| Tela | `alimentacao/Diario` | `ee4b1fd8e06a7207` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EnergySummary` | `78a26a322201cfa5` |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
 | Componente | `Fab` | `721c3d9673ee8979` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `MealLog` | `576660c6f405db86` |
+| Componente | `MealLog` | `79c4e265749b3e59` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
+| Componente | `Slider` | `6680928fe2752492` |
 | Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `124c8cb5f13e2c85` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -285,3 +313,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (9112ddfd→48ccb430) |
 | 2026-12-25 | status a atualizar → implementada | Thread "Levar o visual da alimentação a 95% no Android" |
+| 2026-12-27 | base alterada; status implementada → a atualizar | Cenário `Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)` (novo); Componente `Checkbox` (novo); Componente `EnergySummaryCompact` (novo); Componente `MealLog` (576660c6→79c4e265); Componente `Slider` (novo); Fluxo `alimentacao/01-registrar-no-diario` (c4a3e8c3→124c8cb5); RN `RN-ALI-DIARIO-007` (1ca0c1e9→12460e70); Tela `alimentacao/Diario` (430e9b63→ee4b1fd8) |

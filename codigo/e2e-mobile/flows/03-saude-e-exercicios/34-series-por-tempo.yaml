@@ -208,6 +208,11 @@ onFlowComplete:
 - tapOn: "Pular descanso"
 
 # Digitar o tempo, sem o relógio (C09): um tempo que não existe não registra.
+# Espera o descanso sair da tela: antes disso o campo ainda muda de lugar.
+- extendedWaitUntil:
+    notVisible: "DESCANSO"
+    timeout: 10000
+- waitForAnimationToEnd
 - tapOn: "Tempo da série 3"
 - eraseText: 6
 - inputText: "1:75"

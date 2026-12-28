@@ -29,7 +29,7 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
         let goal = try #require(data.goal(g.weightGoal))
         let history = data.history(of: goal)
         #expect(history.count == 10)
-        let listed = ProgressRules.listed(history)
+        let listed = ProgressRules.listed(history, start: ProgressRules.start(of: goal, in: history))
         #expect(listed.map(\.value) == [81.4, 81.6, 82.1, 82.9, 86.0])
         #expect(listed[1].createdBy == g.marina)
         #expect(listed[3].note == "depois do feriado")

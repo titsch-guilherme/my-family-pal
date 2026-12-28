@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-010] 61 responsável conduz o treino do dependente"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---

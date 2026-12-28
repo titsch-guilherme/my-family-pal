@@ -53,6 +53,14 @@ describe('calls to the services (ADR-0017)', () => {
     expect(await back.members.read(caller)).not.toHaveProperty('units');
   });
 
+  it('has the language that was chosen in the app, for a channel that does not send one', async () => {
+    const chosen = services([200, context(family)], [200, context(family)]);
+    chosen.preferences.answer = [200, { language: { value: 'en-US', updatedAt: '2026-12-08T12:00:00.000Z' } }];
+    expect((await chosen.members.read(caller))?.language).toBe('en-US');
+    chosen.preferences.answer = [200, { language: { value: null, updatedAt: '2026-12-08T12:00:00.000Z' } }];
+    expect(await chosen.members.read(caller)).not.toHaveProperty('language');
+  });
+
   it('no family and no account yet are both "no family"', async () => {
     expect(await services([200, context(null)]).members.read(caller)).toBeUndefined();
     expect(await services([404]).members.read(caller)).toBeUndefined();
@@ -83,6 +91,29 @@ describe('calls to the services (ADR-0017)', () => {
     const { calls, members } = services([status]);
     await expect(members.read(caller)).rejects.toMatchObject({ status });
     expect(calls).toHaveLength(1);
+  });
+});
+
+describe('what a service said when it refused', () => {
+  const observed = async (...answers: Response[]) => {
+    const refusals: unknown[] = [];
+    const client = new ServiceClient(
+      'https://api.example.com',
+      () => Promise.resolve(answers.shift() as Response),
+      () => Promise.resolve(1),
+      (who, refusal) => refusals.push([who, refusal]),
+    );
+    return { outcome: await client.ask(caller, 'health', 'GetGoals'), refusals };
+  };
+
+  it('goes to who observes it, with the caller, and the outcome is the same', async () => {
+    const problem = { status: 422, errors: [{ path: '/quantity', message: 'must be > 0' }] };
+    expect(await observed(Response.json(problem, { status: 422 }))).toEqual({ outcome: { state: 'refused', status: 422 }, refusals: [[caller, { status: 422, problem }]] });
+    expect(await observed(new Response('not json', { status: 404 }))).toEqual({ outcome: { state: 'refused', status: 404 }, refusals: [[caller, { status: 404, problem: undefined }]] });
+  });
+
+  it('is not a temporary error', async () => {
+    expect(await observed(new Response(null, { status: 429 }), new Response(null, { status: 503 }))).toEqual({ outcome: { state: 'failed' }, refusals: [] });
   });
 });
 

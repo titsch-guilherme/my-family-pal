@@ -20847,17 +20847,20 @@
       "en-US": "The workout changed after this session. Nothing was updated.",
       "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
       "destinos": [
-        "ios:workouts",
         "android:workouts"
       ],
-      "nota": "Texto de antes da DEC-2293. Sai quando o Android e o iPhone usarem `summary.workoutEdited`."
+      "nota": "Texto de antes da DEC-2293. Sai quando o Android usar `summary.workoutEdited`."
     },
     "summary.workoutEdited": {
       "en-US": "The workout changed after this session started. Nothing was updated.",
       "pt-BR": "O treino mudou depois que esta sessão começou. Nada foi atualizado.",
       "destinos": [
+        "ios:workouts",
         "web:workouts"
       ],
+      "chaves": {
+        "ios:workouts": "summaryWorkoutChanged"
+      },
       "nota": "DEC-2293. Substitui `summary.workoutChanged` em cada app, no PR da r41 dele."
     },
     "summary.savedPlain": {
@@ -20865,6 +20868,7 @@
       "pt-BR": "Treino salvo.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Sem plano ativo para dizer o próximo dia."
@@ -21599,6 +21603,7 @@
       "en-US": "Goal updated.",
       "pt-BR": "Objetivo atualizado.",
       "destinos": [
+        "ios:goals",
         "web:goals"
       ]
     },
@@ -22521,6 +22526,7 @@
       "en-US": "Entry deleted.",
       "pt-BR": "Registro excluído.",
       "destinos": [
+        "ios:goals",
         "web:goals"
       ]
     },
@@ -27032,14 +27038,14 @@
       "en-US": "MCP access",
       "pt-BR": "Acesso ao MCP",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpNotGranted": {
       "en-US": "MCP not granted",
       "pt-BR": "MCP não liberado",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpNotGrantedBody": {
@@ -27049,21 +27055,21 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpGrant": {
       "en-US": "Grant MCP",
       "pt-BR": "Liberar MCP",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpHistory": {
       "en-US": "View history",
       "pt-BR": "Ver histórico",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpGrantTitle": {
@@ -27073,7 +27079,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpGrantBody": {
@@ -27083,49 +27089,49 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpGranted": {
       "en-US": "MCP granted",
       "pt-BR": "MCP liberado",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpGrantedOn": {
       "en-US": "Granted on",
       "pt-BR": "Liberado em",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpNeverUsed": {
       "en-US": "not used yet",
       "pt-BR": "ainda não usou",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpClients": {
       "en-US": "Connected clients",
       "pt-BR": "Clientes conectados",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpNoClients": {
       "en-US": "none",
       "pt-BR": "nenhum",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpRevoke": {
       "en-US": "Revoke MCP",
       "pt-BR": "Retirar MCP",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpGrantedDone": {
@@ -27135,7 +27141,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpRevokeTitle": {
@@ -27145,14 +27151,14 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpRevokeBody": {
       "en-US": "Connected AI clients stop on the next call. To use it again, it has to be granted and connected again.",
       "pt-BR": "Os clientes de IA conectados param na próxima chamada. Para usar de novo, é preciso liberar e conectar outra vez.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpRevokedDone": {
@@ -27162,14 +27168,14 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsUser.mcpAdultsOnly": {
       "en-US": "Only adults can use the MCP",
       "pt-BR": "Só adultos podem usar o MCP",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.overline": {
@@ -28480,14 +28486,16 @@
       "en-US": "Member removed",
       "pt-BR": "Membro removido",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-users-families",
+        "web:admin-assistant"
       ]
     },
     "opsTimeline.eventMemberLeft": {
       "en-US": "Member left",
       "pt-BR": "Membro saiu",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-users-families",
+        "web:admin-assistant"
       ]
     },
     "opsTimeline.eventDiaryEntriesLogged": {
@@ -28774,7 +28782,8 @@
       "en-US": "Account blocked",
       "pt-BR": "Conta bloqueada",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-users-families",
+        "web:admin-assistant"
       ]
     },
     "opsTimeline.eventAdminUnblockUser": {
@@ -28844,7 +28853,8 @@
       "en-US": "Account deleted",
       "pt-BR": "Conta excluída",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-users-families",
+        "web:admin-assistant"
       ]
     },
     "opsTimeline.eventAdminRevealSensitiveData": {

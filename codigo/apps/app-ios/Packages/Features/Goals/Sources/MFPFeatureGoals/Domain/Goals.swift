@@ -184,16 +184,19 @@ public struct Goal: Equatable, Sendable, Identifiable {
     /// Registros do objetivo (o de partida e os posteriores).
     public var entryCount: Int
     public let createdOn: Day
+    /// The instant it was created: its start entry is created with it. Nil when the service did not say.
+    public let createdAt: Date?
     /// Quando concluiu ou arquivou ("concluído em 20 nov").
     public var statusChangedOn: Day?
     public var id: String { goalId }
 
     public init(goalId: String, memberId: String, type: GoalType, measure: MeasureKey, unit: String, title: String,
                 initialValue: Double, targetValue: Double, currentValue: Double, deadline: Day?, status: GoalStatus,
-                entryCount: Int, createdOn: Day, statusChangedOn: Day? = nil) {
+                entryCount: Int, createdOn: Day, createdAt: Date? = nil, statusChangedOn: Day? = nil) {
         self.goalId = goalId; self.memberId = memberId; self.type = type; self.measure = measure; self.unit = unit
         self.title = title; self.initialValue = initialValue; self.targetValue = targetValue; self.currentValue = currentValue
         self.deadline = deadline; self.status = status; self.entryCount = entryCount; self.createdOn = createdOn
+        self.createdAt = createdAt
         self.statusChangedOn = statusChangedOn
     }
 
@@ -450,19 +453,30 @@ public enum ProgressRules {
     public static func current(_ entries: [ProgressEntry]) -> ProgressEntry? { newestFirst(entries).first }
 
     /// Registros do objetivo: todos os da medida do membro, inclusive os anteriores a ele (RN-SAU-PROGRESSO-008), do
-    /// mais recente ao mais antigo.
+    /// mais recente ao mais antigo. The start of another goal that repeats the entry before it stays only in that goal.
     public static func history(of goal: Goal, in entries: [ProgressEntry]) -> [ProgressEntry] {
-        newestFirst(entries.filter { $0.memberId == goal.memberId && $0.measure.same(as: goal.measure) })
+        let all = newestFirst(entries.filter { $0.memberId == goal.memberId && $0.measure.same(as: goal.measure) })
+        let own = start(of: goal, in: all)?.entryId
+        return all.enumerated().filter { i, e in
+            !e.isGoalInitial || e.entryId == own || !all.indices.contains(i + 1) || all[i + 1].value != e.value
+        }.map(\.element)
+    }
+
+    /// The entry the goal started from, among the starts of all goals of the measure: created with the goal, in the same
+    /// instant. The value may be corrected later, so it does not count.
+    public static func start(of goal: Goal, in history: [ProgressEntry]) -> ProgressEntry? {
+        let starts = history.filter(\.isGoalInitial)
+        if let known = starts.first(where: { $0.initialOfGoalId == goal.goalId }) { return known }
+        guard let created = goal.createdAt else { return starts.first { $0.date == goal.createdOn } ?? starts.last }
+        return starts.min { abs($0.createdAt.timeIntervalSince(created)) < abs($1.createdAt.timeIntervalSince(created)) }
     }
 
     /// O registro de partida não se exclui sozinho (RN-SAU-PROGRESSO-007).
     public static func canDelete(_ entry: ProgressEntry) -> Bool { !entry.isGoalInitial }
 
     /// Lista do objetivo: os `recent` mais recentes (sem o de partida) e o de partida no fim.
-    public static func listed(_ history: [ProgressEntry], recent: Int = recentInList) -> [ProgressEntry] {
-        let initial = history.first { $0.isGoalInitial }
-        let others = history.filter { !$0.isGoalInitial }
-        return Array(others.prefix(recent)) + (initial.map { [$0] } ?? [])
+    public static func listed(_ history: [ProgressEntry], start: ProgressEntry?, recent: Int = recentInList) -> [ProgressEntry] {
+        Array(history.filter { $0.entryId != start?.entryId }.prefix(recent)) + (start.map { [$0] } ?? [])
     }
 
     /// Gráfico (RN-SAU-PROGRESSO-005): os registros do período em ordem de data (o de partida fica de fora quando

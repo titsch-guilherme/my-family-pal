@@ -4,7 +4,7 @@
 // edited, and creates and deletes a waist goal that only has its start. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-SAU-OBJETIVO-002  · C02 Medida corporal
+//   RF-SAU-OBJETIVO-002  · C02 Medida corporal; C06 Outro objetivo da mesma medida
 //   RF-SAU-OBJETIVO-003  · C02 Alvo ultrapassado; C03 Prazo
 //   RF-SAU-OBJETIVO-004  · C02 Tipo e unidade
 //   RF-SAU-OBJETIVO-006  · C01 Objetivo sem registros além do inicial
@@ -50,6 +50,7 @@ test('[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJ
   test.setTimeout(300_000);
   page.setDefaultTimeout(30_000);
   const account = await accounts.create('Bruno Teste');
+  let firstGoal = '';
 
   await test.step('pré-voo: conta vazia com a família criada', async () => {
     await openSignIn(page, env);
@@ -85,6 +86,7 @@ test('[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJ
     await expect(goal(page, /^Chegar a 78 kg/)).toContainText(`Peso · prazo ${deadline.replace(/ \d{4}$/, '')}`, SETTLED);
     await goal(page, /^Chegar a 78 kg/).click();
     await expect(title(page, 'Chegar a 78 kg')).toBeVisible();
+    firstGoal = page.url();
     const due = main(page).locator('dl').getByText('Prazo', { exact: true }).locator('xpath=following-sibling::dd');
     await expect(due.first()).toHaveText(deadline.replace(/ \d{4}$/, ''));
     await expect(due.nth(1)).toHaveText(`faltam ${days} dias`);
@@ -171,5 +173,33 @@ test('[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJ
     await expect(title(page, 'Medidas')).toBeVisible();
     await expect(main(page).getByRole('link', { name: /^Peso / })).toBeVisible(SETTLED);
     await expect(main(page).getByRole('link', { name: /^Cintura / })).toHaveCount(0);
+  });
+
+  await test.step('outro objetivo de peso com 77 kg: os dois mostram 77 kg; mais um com o mesmo valor não repete o registro no primeiro (OBJETIVO-002 C06)', async () => {
+    const another = async (target) => {
+      await main(page).getByRole('button', { name: 'Novo objetivo' }).click();
+      await tick(main(page).getByRole('radio', { name: /^Peso/ }));
+      await main(page).getByRole('button', { name: 'Continuar' }).click();
+      await page.getByRole('textbox', { name: 'Valor de partida' }).fill('77');
+      await page.getByRole('textbox', { name: 'Alvo' }).fill(target);
+      await main(page).getByRole('button', { name: 'Criar objetivo' }).click();
+      await expect(goal(page, new RegExp(`^Chegar a ${target} kg`))).toBeVisible(SETTLED);
+    };
+    const first = async () => {
+      // Its card offers to complete the goal, which is past the target: the address opens the goal itself.
+      await page.goto(firstGoal);
+      await expect(stat(page, 'Atual')).toHaveText('77,0 kg', SETTLED);
+      // 86, 85, 84 and 77.5 from the steps above, and the 77 of the second goal.
+      await expect(entries(page)).toHaveCount(5);
+      await sections(page).getByRole('link', { name: 'Objetivos' }).click();
+    };
+    await sections(page).getByRole('link', { name: 'Objetivos' }).click();
+    await another('72');
+    await goal(page, /^Chegar a 72 kg/).click();
+    await expect(stat(page, 'Atual')).toHaveText('77,0 kg', SETTLED);
+    await sections(page).getByRole('link', { name: 'Objetivos' }).click();
+    await first();
+    await another('70');
+    await first();
   });
 });

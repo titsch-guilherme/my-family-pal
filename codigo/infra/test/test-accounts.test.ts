@@ -58,6 +58,9 @@ const variablesOf = (template: Template, functionName: string): Record<string, u
   expect(found, functionName).toHaveLength(1);
   return (found[0] as { Properties: { Environment: { Variables: Record<string, unknown> } } }).Properties.Environment.Variables;
 };
+/** App clients of the three apps; the ones of the member MCP are in member-mcp-login.test.ts. */
+const appClients = <T>(template: Template): T[] =>
+  Object.values(template.findResources('AWS::Cognito::UserPoolClient', { Properties: { ClientName: Match.not(Match.stringLikeRegexp('^mcp-')) } })) as T[];
 const routeKeys = (template: Template): string[] =>
   Object.values(template.findResources('AWS::ApiGatewayV2::Route')).map((route) => (route as { Properties: { RouteKey: string } }).Properties.RouteKey);
 
@@ -98,7 +101,7 @@ describe('E2E test accounts in dev (RF-IDF-TESTE-001 to 004)', () => {
   const { api, identity, service } = synth('dev');
 
   it('allows the password flow on the app clients and tells the triggers that test accounts exist', () => {
-    const clients = Object.values(identity.findResources('AWS::Cognito::UserPoolClient')) as { Properties: { ExplicitAuthFlows?: string[]; SupportedIdentityProviders: unknown[] } }[];
+    const clients = appClients<{ Properties: { ExplicitAuthFlows?: string[]; SupportedIdentityProviders: unknown[] } }>(identity);
     expect(clients).toHaveLength(3);
     for (const client of clients) {
       expect(client.Properties.ExplicitAuthFlows).toContain('ALLOW_USER_PASSWORD_AUTH');
@@ -208,7 +211,7 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
 
   it('(RF-IDF-SENHA-003) C01 every app client has the password flow of the API, with no SRP and managed login on Google only', () => {
     for (const identity of Object.values(pools)) {
-      const clients = Object.values(identity.findResources('AWS::Cognito::UserPoolClient')) as { Properties: { ExplicitAuthFlows?: string[]; SupportedIdentityProviders: unknown[]; PreventUserExistenceErrors: string } }[];
+      const clients = appClients<{ Properties: { ExplicitAuthFlows?: string[]; SupportedIdentityProviders: unknown[]; PreventUserExistenceErrors: string } }>(identity);
       expect(clients).toHaveLength(3);
       for (const client of clients) {
         expect(client.Properties.ExplicitAuthFlows).toEqual(expect.arrayContaining(['ALLOW_USER_PASSWORD_AUTH', 'ALLOW_REFRESH_TOKEN_AUTH']));

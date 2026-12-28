@@ -202,9 +202,9 @@ op(kind="C", svc="family", name="AdminDeleteUserAccount", desc="Pedido do titula
 # Member MCP access (ADR-0084): one member per call, never a family or a list (RN-BKO-MCPMEM-001).
 MCP_CHANGE = obj({"at": DT, "change": enum("granted", "revoked"), "cause": enum("operator", "member-left", "member-removed", "account-deleted", "user-blocked"),
                   "by": nullable(s(120)), "reason": nullable(d("reason")), "channel": nullable(d("channel"))})
-op(kind="Q", svc="family", name="AdminListMemberMcpAccess", desc="Membros com o MCP liberado: família, quem liberou, quando e o último uso, sem o que cada um pediu. Com `memberId`, só aquele membro, liberado ou não, com o histórico de liberações e retiradas.",
+op(kind="Q", svc="family", name="AdminListMemberMcpAccess", desc="Membros com o MCP liberado: família, quem liberou, quando e o último uso, sem o que cada um pediu. Com `memberId` ou `userId`, só aquele membro, liberado ou não, com o histórico de liberações e retiradas.",
    roles=R_SAL, reason=False, cls="read", tool="list_member_mcp_access",
-   params=obj({"memberId": ID, "cursor": d("cursor")}, []),
+   params=obj({"memberId": ID, "userId": ID, "cursor": d("cursor")}, []),
    result=obj({"items": arr(obj({"familyId": ID, "familyName": s(120), "memberId": ID, "userId": ID, "memberName": s(120), "status": enum("granted", "not_granted"), "grantedBy": nullable(s(120)), "grantedAt": nullable(DT), "lastUsedAt": nullable(DT), "connectedClients": INT0,
                                 "history": arr(MCP_CHANGE, 100)}, ["familyId", "familyName", "memberId", "userId", "memberName", "status", "grantedBy", "grantedAt", "lastUsedAt", "connectedClients"])), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-MCPMEM-001", "RF-BKO-MCPMEM-003"])

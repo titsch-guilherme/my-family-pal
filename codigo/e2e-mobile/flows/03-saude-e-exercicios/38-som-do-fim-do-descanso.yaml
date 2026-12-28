@@ -3,10 +3,11 @@ name: "[RF-SAU-EXECUCAO-014] 38 som do fim do descanso"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 38 — Som do fim do descanso (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia vê
+# Jornada 38 — Som do fim do descanso (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste vazia vê
 # o som padrão, escolhe o Grave e entra de novo com o app apagado, como num aparelho novo. A escolha vem da conta.
 #
 # Cobre (requisito · caso):
@@ -56,9 +57,20 @@ onFlowComplete:
     timeout: 10000
 # A folha sobe animada: o toque no meio da subida cai fora da opção.
 - waitForAnimationToEnd
-- tapOn: "Grave"
+# No iPhone a opção é lida com a descrição ("Grave, Os mesmos toques…").
+- tapOn: "Grave(, .*)?"
 - takeScreenshot: ${PLAT}-e2e-38-som-do-descanso
-- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"
+      - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Grave"
     timeout: 10000

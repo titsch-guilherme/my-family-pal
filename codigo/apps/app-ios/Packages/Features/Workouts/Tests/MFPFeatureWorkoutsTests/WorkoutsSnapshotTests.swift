@@ -913,6 +913,27 @@ import UIKit
         try await gravarResumo("resumo-treino-livre", m)
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C03 resumo-treino-sem-grupo")
+    func resumoSemGrupo() async throws {
+        // Só a corrida criada pela família, sem grupo muscular: está na lista de exercícios, e o mapa fica sem cor.
+        let w = await World()
+        let corrida = try await w.uc.createCustomExercise(name: "Corrida na areia", primary: [], equipment: .other, logType: .duration,
+                                                          stopwatch: true, createdBy: World.g)
+        w.clock.advance(-24 * 60)
+        var s = try await w.start(nil)
+        w.clock.advance(24 * 60)
+        SessionRules.addExercise(&s, corrida, id: "x1", history: [])
+        _ = SessionRules.logSet(&s, exercise: 0, set: 0, value: LoggedSet(durationSeconds: 1_200), at: w.clock.now)
+        s.rest = nil
+        s.endedAt = w.clock.now
+        let f = flow(w)
+        f.session = s
+        f.stack = [.session, .summary]
+        let m = SummaryModel(useCases: w.uc, flow: f)
+        await m.load()
+        try await gravarResumo("resumo-treino-sem-grupo", m)
+    }
+
     private func sessaoLivre(_ w: World) async throws -> WorkoutSession {
         // Treino livre de 24 min: supino inclinado com halteres (20 kg × 10, 10, 8) e crucifixo no cabo (15 kg × 12).
         w.clock.advance(-24 * 60)
