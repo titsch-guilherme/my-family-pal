@@ -829,8 +829,7 @@
       "cenario": "C01",
       "titulo": "Ajuste distribuído no dia",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -853,8 +852,7 @@
       "cenario": "C07",
       "titulo": "Ver as próprias quantidades",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -877,8 +875,7 @@
       "cenario": "C08",
       "titulo": "Ver as quantidades de todos e o total a preparar",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -901,8 +898,7 @@
       "cenario": "C09",
       "titulo": "Mudar uma quantidade à mão",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -925,8 +921,7 @@
       "cenario": "C10",
       "titulo": "Registrar o que estava no cardápio",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -3577,8 +3572,7 @@
       "cenario": "C01",
       "titulo": "Marcar como flexível",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -3601,8 +3595,7 @@
       "cenario": "C02",
       "titulo": "Ingrediente novo vem fixo",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -3625,8 +3618,7 @@
       "cenario": "C03",
       "titulo": "Desmarcar",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -3649,8 +3641,7 @@
       "cenario": "C04",
       "titulo": "Ingrediente sem calorias",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -3673,8 +3664,7 @@
       "cenario": "C05",
       "titulo": "Cardápio que já existe",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "19-ingrediente-flexivel"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-012",

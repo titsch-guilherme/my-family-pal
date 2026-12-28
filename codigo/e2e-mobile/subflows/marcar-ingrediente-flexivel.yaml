@@ -2,6 +2,8 @@ appId: ${APP_ID}
 name: "marcar ou desmarcar um ingrediente como flexível"
 ---
 # Do detalhe de uma receita: abre a edição, toca em "Quantidade flexível" no ingrediente, salva e volta ao detalhe.
+# No Android a caixa é o nó que contém o rótulo. O Maestro não acha a caixa desmarcada por "checked: false" com
+# containsChild: desmarcada é o rótulo na tela sem nenhuma caixa marcada que o contenha.
 # env: INGREDIENTE (o nome, em regex), ANTES e DEPOIS ("true" ou "false": como a caixa está e como deve ficar).
 - extendedWaitUntil:
     visible: "Mais ações"
@@ -14,39 +16,44 @@ name: "marcar ou desmarcar um ingrediente como flexível"
 - scrollUntilVisible:
     element: ${INGREDIENTE}
     direction: DOWN
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - runFlow:
-          file: centralizar-no-iphone.yaml
-          env:
-            ALVO: ${INGREDIENTE}
 - tapOn: ${INGREDIENTE}
 - extendedWaitUntil:
     visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - scrollUntilVisible:
-    element: "Quantidade flexível(, .*)?"
+    element: "Quantidade flexível"
     direction: DOWN
 - runFlow:
-    file: conferir-quantidade-flexivel.yaml
-    env:
-      MARCADA: ${ANTES}
+    when:
+      true: ${ANTES == "true"}
+    commands:
+      - assertVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
 - runFlow:
     when:
-      platform: iOS
+      true: ${ANTES == "false"}
     commands:
-      - runFlow:
-          file: centralizar-no-iphone.yaml
-          env:
-            ALVO: "Quantidade flexível(, .*)?"
-- tapOn: "Quantidade flexível(, .*)?"
-- waitForAnimationToEnd
+      - assertVisible: "Quantidade flexível"
+      - assertNotVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
+- tapOn: "Quantidade flexível"
 - runFlow:
-    file: conferir-quantidade-flexivel.yaml
-    env:
-      MARCADA: ${DEPOIS}
+    when:
+      true: ${DEPOIS == "true"}
+    commands:
+      - assertVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
+- runFlow:
+    when:
+      true: ${DEPOIS == "false"}
+    commands:
+      - assertVisible: "Quantidade flexível"
+      - assertNotVisible:
+          checked: true
+          containsChild: "Quantidade flexível"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Editar receita"
