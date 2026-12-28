@@ -22,4 +22,5 @@ resumo: "MCP para membros (RF-IA-MCP-001 a 009): começa pelo login dos clientes
 - **`McpGate` (pendência do `pr-980.md`):** só lê pela chave e grava na tabela de escrita; não apaga, não varre a tabela nem lê o stream.
 - **Jornada web `04-assistente-ia/03-conectar-outra-ia`:** passou em `dev` e cobre RF-IA-MCP-002 C03, 003 C03 e C04 e 007 C03. Prova também que o aceite leva o fuso do aparelho (DEC-2452).
 - **Restrição ao registrar comida (DIV-2450, DEC-2456):** com conflito, `log_food` mostra a prévia com o motivo e espera a confirmação; sem conflito, registra direto. A leitura das restrições que falha recusa o registro. `log_planned_meal`, `copy_diary_meal` e `update_diary_entry` seguem sem aviso, como nas telas.
+- **Prévia sobre outra pessoa (DIV-2451):** entra no registro de ações como consulta, uma por pessoa citada, sem a restrição; se o registro falha, a prévia não é entregue.
 - **Próximos:** login com Google em `dev`, com o Guilherme, antes de liberar alguém. Android e iPhone depois: `ConexaoMcp`, a entrada em `HistoricoConversas` e "pelo Claude" em `AcoesDoAssistente`.
