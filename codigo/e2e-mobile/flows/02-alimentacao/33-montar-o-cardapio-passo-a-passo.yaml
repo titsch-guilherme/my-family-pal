@@ -11,7 +11,8 @@ onFlowComplete:
 # é sempre a da próxima semana, que tem os 7 dias pela frente em qualquer dia da rodada.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-ALI-CARDAPIO-016 · C01 a C12 e C14 a C16 (o C13, do dependente com conta, está na jornada 10)
+#   RF-ALI-CARDAPIO-016 · C01 a C12 e C14 a C16 (o C13, do dependente com conta, é conferido na jornada 10; ela só cita o RF no nome quando o iPhone
+#                          tiver a tela, para não vencer a rodada dele)
 #   RF-ALI-CARDAPIO-018 · C02, C03 ("Ver agora" na espera de completar, que é a mesma cena) e C08
 
 # Pré-voo: conta de teste vazia; entra, cria a família com a dependente Lia, sem meta, e define a própria meta.
