@@ -1,36 +1,19 @@
 # mcp-membros checks (ADR-0036, ADR-0084, 07-devops/ci-cd §3.3). Linux runner, no secret: typecheck, parity with the tools of
-# the assistant, the official MCP client over the real services in memory, the tokens it refuses and architecture tests. A
-# change to the assistant, to any contract or to any service runs it: the tools and the answers come from them.
+# the assistant, the official MCP client over the real services in memory, the tokens it refuses, architecture tests and
+# the Lambda bundle (which refuses local-only code, ADR-0067). A change to the assistant, to any contract or to any service runs it: the tools and the answers come from them.
 name: ci-mcp-membros
 
 on:
   pull_request:
-  # Not published yet, so deploy-dev does not call it.
-  push:
-    branches: [main]
-    # The list of the `Paths` step, which decides on pull requests: change both together.
-    paths:
-      - codigo/servicos/mcp-membros/**
-      - codigo/servicos/api-agente/**
-      - codigo/servicos/servicos-cqrs/**
-      - codigo/pacotes/service-kit/**
-      - codigo/contratos/**
-      - 01-requisitos-funcionais/_artefatos/**
-      - codigo/package.json
-      - codigo/pnpm-workspace.yaml
-      - codigo/pnpm-lock.yaml
-      - codigo/tsconfig.base.json
-      - codigo/.nvmrc
-      - codigo/.npmrc
-      - .github/workflows/ci-mcp-membros.yml
-      - .github/actions/node-setup/**
+  # No push trigger: on main, deploy-dev calls this suite on the SHA it deploys (DEC-1650).
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  # A pull request keeps only its latest run. On main one run goes on and one waits (DEC-1693).
-  group: ci-mcp-membros-${{ github.ref }}
+  # github.workflow is the caller's name under workflow_call, so a run started by deploy-dev never cancels this one.
+  group: ${{ github.workflow }}-ci-mcp-membros-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -65,3 +48,7 @@ jobs:
         if: ${{ !cancelled() && steps.filter.outputs.mcp == 'true' }}
         working-directory: codigo/servicos/mcp-membros
         run: pnpm run test
+      - name: Bundle
+        if: ${{ !cancelled() && steps.filter.outputs.mcp == 'true' }}
+        working-directory: codigo/servicos/mcp-membros
+        run: pnpm run build

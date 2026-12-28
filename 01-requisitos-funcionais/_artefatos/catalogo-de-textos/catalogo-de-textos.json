@@ -21035,18 +21035,11 @@
         "android:workouts"
       ]
     },
-    "summary.workoutChanged": {
-      "en-US": "The workout changed after this session. Nothing was updated.",
-      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
-      "destinos": [
-        "android:workouts"
-      ],
-      "nota": "Texto de antes da DEC-2293. Sai quando o Android usar `summary.workoutEdited`."
-    },
     "summary.workoutEdited": {
       "en-US": "The workout changed after this session started. Nothing was updated.",
       "pt-BR": "O treino mudou depois que esta sessão começou. Nada foi atualizado.",
       "destinos": [
+        "android:workouts",
         "ios:workouts",
         "web:workouts"
       ],
@@ -21795,6 +21788,7 @@
       "en-US": "Goal updated.",
       "pt-BR": "Objetivo atualizado.",
       "destinos": [
+        "android:goals",
         "ios:goals",
         "web:goals"
       ]
@@ -22718,6 +22712,7 @@
       "en-US": "Entry deleted.",
       "pt-BR": "Registro excluído.",
       "destinos": [
+        "android:goals",
         "ios:goals",
         "web:goals"
       ]
@@ -26414,86 +26409,6 @@
     "opsLogin.recoverAudited": {
       "en-US": "The change is recorded in the audit trail.",
       "pt-BR": "A troca entra na trilha.",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientTitle": {
-      "en-US": "Connect MCP client",
-      "pt-BR": "Conectar cliente MCP",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientBody": {
-      "en-US": "{client} wants to access the backoffice as {name}",
-      "pt-BR": "{client} quer acessar o backoffice como {name}",
-      "parametros": [
-        "client",
-        "name"
-      ],
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.client": {
-      "en-US": "Client",
-      "pt-BR": "Cliente",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientRegistered": {
-      "en-US": "{client} (registered by the team)",
-      "pt-BR": "{client} (cadastrado pela equipe)",
-      "parametros": [
-        "client"
-      ],
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.access": {
-      "en-US": "Access",
-      "pt-BR": "Acesso",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.accessByRole": {
-      "en-US": "The tools of your role: {role}",
-      "pt-BR": "As ferramentas do seu papel: {role}",
-      "parametros": [
-        "role"
-      ],
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.validity": {
-      "en-US": "Valid for",
-      "pt-BR": "Validade",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.validityBody": {
-      "en-US": "1 hour, renewed while the session lasts (up to 8 hours)",
-      "pt-BR": "1 hora, renovada enquanto a sessão durar (até 8 horas)",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.clientNote": {
-      "en-US": "Anything that changes data still asks for your confirmation each time, and anything irreversible asks for the passkey. Everything is recorded in the audit trail with the \"mcp\" channel.",
-      "pt-BR": "O que mudar dados ainda pede a sua confirmação a cada vez, e o que for irreversível pede a passkey. Tudo entra na trilha com o canal \"mcp\".",
-      "destinos": [
-        "web:admin-shell"
-      ]
-    },
-    "opsLogin.allow": {
-      "en-US": "Allow",
-      "pt-BR": "Permitir",
       "destinos": [
         "web:admin-shell"
       ]

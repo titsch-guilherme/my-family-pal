@@ -15,6 +15,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import { publishSite, siteBucket } from './amplify-site.ts';
 import type { ApexZoneRef } from './apex-zone.ts';
+import { MEMBER_MCP_PATHS } from './member-mcp-login.ts';
 import { infraFunction, webDist } from './paths.ts';
 import { retainInProd } from './removal.ts';
 import { amplifyCustomHeaders, NO_INDEX_ROBOTS, noIndex } from './web-headers.ts';
@@ -57,9 +58,10 @@ export class PreviewStack extends Stack {
       platform: 'WEB',
       // Same headers as the edge, CSP included (TRV-015); outside prod, X-Robots-Tag noindex (LND-014).
       customHeaders: amplifyCustomHeaders(config, { agentOrigin: props.agentOrigin?.(this), photoOrigin: props.photoOrigin, microphone: true }),
-      // First match wins: API proxy, invite fallback, web-app SPA routes (when served), then the landing 404 page.
+      // First match wins: API proxy, MCP server of the members with the document that says where to sign in, invite fallback, web-app SPA routes (when served), then the landing 404 page.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },
+        ...(config.auth.memberMcp ? MEMBER_MCP_PATHS.map((path) => ({ source: path, target: `https://${apiDomain}${path}`, status: '200' })) : []),
         { source: '/invite/<*>', target: '/invite/index.html', status: '200' },
         ...(props.webApp ? [{ source: '</^\\/app(\\/[^.]*)?$/>', target: '/app/index.html', status: '200' }] : []),
         // A missing page under /pt-br/ gets the pt-BR 404 page, so the client hydrates the page it renders (LND-012).

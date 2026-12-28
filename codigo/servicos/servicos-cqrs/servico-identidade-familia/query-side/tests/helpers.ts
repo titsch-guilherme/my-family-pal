@@ -26,6 +26,7 @@ export const testConfig: Config = {
   tokenCipher: 'local',
   inviteTokenKmsKeyId: undefined,
   inviteTokenLocalKey: undefined,
+  mcp: { serverUrl: 'https://dev.my-family-pal.com/mcp', noticeVersion: 1 },
 };
 
 export const queryUrl = (name: string, params: Record<string, string | number> = {}) => {
