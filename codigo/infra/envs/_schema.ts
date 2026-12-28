@@ -65,7 +65,15 @@ export interface EnvConfig {
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
-  readonly api: { readonly corsOrigins: readonly string[] };
+  readonly api: {
+    readonly corsOrigins: readonly string[];
+    /**
+     * Requests per second and burst the public API takes, everybody together (RNF-ESCAL-005). Above it the gateway answers
+     * 429 before any function runs. A burst reaches the functions at once: keep it well under the Lambda concurrency of the
+     * account (400).
+     */
+    readonly throttle: { readonly rate: number; readonly burst: number };
+  };
   /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */
   readonly mail: {
     /** Verified SES domain: `dev.my-family-pal.com` (dev zone) or `my-family-pal.com` (apex zone of mfp-shared). */

@@ -58,7 +58,11 @@ export const dev: EnvConfig = {
     // No `auditArchiveAccount` yet: it comes with the bucket of dev in mfp-security (07-devops/operacao §3.6).
     firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
   },
-  api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
+  api: {
+    corsOrigins: [origin, preview, 'http://localhost:4000'],
+    // Seven devices running E2E journeys next to the web journeys, each opening screens with up to ~30 requests in a second (DEC-2439).
+    throttle: { rate: 100, burst: 200 },
+  },
   // SES sandbox in dev: only verified recipients receive the confirmation email.
   mail: { domain: 'dev.my-family-pal.com', from: 'My Family Pal (dev) <no-reply@dev.my-family-pal.com>' },
   // Landing and web-app, deployed by deploy-dev on every merge in main (2026-12-13).
