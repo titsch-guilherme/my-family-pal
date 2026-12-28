@@ -17,38 +17,38 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-002` | `9c1e1d2447131193` | E19 | — |
-| Cenário | `Valores sugeridos` | `2b687e52fc98e342` | E2 | — |
-| Cenário | `Registrar com um toque` | `b3dd4b6fba07f934` | E2 | — |
-| Cenário | `Ajustar antes de registrar` | `a9316ee0dd76bb5f` | E2 | — |
-| Cenário | `Registrar pela tecla de envio do teclado` | `01115bf4150e86b6` | E2 | — |
-| Cenário | `Registrar pelo check da linha` | `5e07f2dd2d71514f` | E2 | — |
-| Cenário | `Peso corporal` | `1e7a27a2650c1b36` | E2 | — |
-| Cenário | `Corrigir série já registrada` | `bb20b93a9a925e69` | E2 | — |
-| Cenário | `Registrar ao fechar o teclado` | `f642159246a90d5b` | E21 | — |
-| Cenário | `Fechar o teclado com campo vazio` | `20fa708927761f63` | E21 | — |
-| Cenário | `Carga da série anterior` | `3da4c765606b5f30` | E21 | — |
-| Cenário | `Carga com duas casas decimais` | `8dfebf89d3a7a98b` | E21 | — |
-| RN | `RN-SAU-EXECUCAO-003` | `364cfee62a382190` | E21 | — |
-| RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E21 | — |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E32 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E41 | ios |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E21 | — |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E21 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E21 | — |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E34 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E21 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E21 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E21 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-002` | `9c1e1d2447131193` | E19 |
+| Cenário | `Valores sugeridos` | `2b687e52fc98e342` | E2 |
+| Cenário | `Registrar com um toque` | `b3dd4b6fba07f934` | E2 |
+| Cenário | `Ajustar antes de registrar` | `a9316ee0dd76bb5f` | E2 |
+| Cenário | `Registrar pela tecla de envio do teclado` | `01115bf4150e86b6` | E2 |
+| Cenário | `Registrar pelo check da linha` | `5e07f2dd2d71514f` | E2 |
+| Cenário | `Peso corporal` | `1e7a27a2650c1b36` | E2 |
+| Cenário | `Corrigir série já registrada` | `bb20b93a9a925e69` | E2 |
+| Cenário | `Registrar ao fechar o teclado` | `f642159246a90d5b` | E21 |
+| Cenário | `Fechar o teclado com campo vazio` | `20fa708927761f63` | E21 |
+| Cenário | `Carga da série anterior` | `3da4c765606b5f30` | E21 |
+| Cenário | `Carga com duas casas decimais` | `8dfebf89d3a7a98b` | E21 |
+| RN | `RN-SAU-EXECUCAO-003` | `364cfee62a382190` | E21 |
+| RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E21 |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E32 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E42 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E21 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E21 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E21 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E34 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E21 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E21 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E21 |
 
 ## 1. Critérios de aceite → testes
 
@@ -89,38 +89,38 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C10 Carga da série anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E41 | passou |
 | C10 Carga da série anterior | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E41 | passou |
 | C01 Valores sugeridos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C01 Valores sugeridos | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C01 Valores sugeridos | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C01 Valores sugeridos | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C01 Valores sugeridos | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C02 Registrar com um toque | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C02 Registrar com um toque | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C02 Registrar com um toque | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C02 Registrar com um toque | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C02 Registrar com um toque | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C03 Ajustar antes de registrar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
 | C03 Ajustar antes de registrar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C03 Ajustar antes de registrar | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C03 Ajustar antes de registrar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C03 Ajustar antes de registrar | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C03 Ajustar antes de registrar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C04 Registrar pela tecla de envio do teclado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C04 Registrar pela tecla de envio do teclado | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C04 Registrar pela tecla de envio do teclado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C04 Registrar pela tecla de envio do teclado | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C04 Registrar pela tecla de envio do teclado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C05 Registrar pelo check da linha | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C05 Registrar pelo check da linha | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C05 Registrar pelo check da linha | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C05 Registrar pelo check da linha | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C05 Registrar pelo check da linha | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C06 Peso corporal | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C06 Peso corporal | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C06 Peso corporal | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C06 Peso corporal | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C06 Peso corporal | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C07 Corrigir série já registrada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C07 Corrigir série já registrada | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C07 Corrigir série já registrada | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C07 Corrigir série já registrada | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionScreenSheetsTests.swift` | Local (swift test, macOS) | E37 | passou |
+| C07 Corrigir série já registrada | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C07 Corrigir série já registrada | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C07 Corrigir série já registrada | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionScreenSheetsTests.swift` | Local (swift test, macOS) | E42 | passou |
 | C08 Registrar ao fechar o teclado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C08 Registrar ao fechar o teclado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C08 Registrar ao fechar o teclado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C09 Fechar o teclado com campo vazio | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C09 Fechar o teclado com campo vazio | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C09 Fechar o teclado com campo vazio | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C10 Carga da série anterior | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E40 | passou |
 | C10 Carga da série anterior | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C10 Carga da série anterior | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
-| C10 Carga da série anterior | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C10 Carga da série anterior | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
+| C10 Carga da série anterior | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 | C11 Carga com duas casas decimais | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E40 | passou |
-| C11 Carga com duas casas decimais | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E37 | passou |
+| C11 Carga com duas casas decimais | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E42 | passou |
 
 ## 2. Execuções
 
@@ -169,6 +169,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E39 | 2026-12-27 | `4d9dcd81d` | CI ci-app-android (JVM, na `main`) | passou | [run 52109504796](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52109504796); o PR 933 não muda o Android |
 | E40 | 2026-12-28 | `cc986b4cc5` | CI ci-app-android (JVM, na `main`) | passou | [run 52204035401](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52204035401); o PR 933 não muda o Android. Local, em `86df9ba54b` (PR 960, com a main e o 933): 03 unit-jvm 1195/0 e 136 capturas de ExecucaoTreino e TreinosPlano contra os protótipos atuais, mínimo de 95,1% |
 | E41 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957; web e serviço depois da r41 (DIV-2117, DIV-2187): workouts 505, goals 176, ui-web 135, command-side 329, query-side 184 |
+| E42 | 2026-12-28 | `ffd3225ee2` | Local (swift test, macOS e simulador) | passou | PR titsch-guilherme/my-family-pal#933, com a r41 do PR 955: Core 176, Workouts 608 e Goals 201; no simulador, 138 testes de tela do 03 e 35 do Core. Nenhuma falha |
 
 ## 3. RNF verificados junto
 
@@ -213,6 +214,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V30 | 2026-12-27 | só and: Tela `saude-e-exercicios/ExecucaoTreino` falta em and | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E39 |
 | V31 | 2026-12-27 | só and: Tela `saude-e-exercicios/ExecucaoTreino` bf699a3a→25a27224 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E40 |
 | V32 | 2026-12-27 | só sau, web: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E41 |
+| V33 | 2026-12-27 | só ios: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E42 |
 
 ## 5. Critérios retirados
 
