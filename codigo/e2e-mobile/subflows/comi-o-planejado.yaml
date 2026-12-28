@@ -25,8 +25,12 @@ name: "registrar uma refeição como planejada"
           text: "Comi o planejado"
           below: ${REFEICAO}
       - waitForAnimationToEnd
+# Com as barras dos ingredientes, a folha é mais alta que a tela, e o botão fica abaixo.
 - runFlow:
     when:
-      visible: "Registrar tudo"
+      visible: ${"Registrar " + REFEICAO.toLowerCase()}
     commands:
+      - scrollUntilVisible:
+          element: "Registrar tudo"
+          direction: DOWN
       - tapOn: "Registrar tudo"

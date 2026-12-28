@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "ler uma quantidade em Ajustar refeição"
+---
+# Em "Ajustar refeição", com a pessoa certa escolhida. env: CAMPO, como em mudar-quantidade-da-refeicao.
+# Saída: output.quantidade, um número.
+- scrollUntilVisible:
+    element: ${CAMPO}
+    direction: DOWN
+- copyTextFrom: ${CAMPO}
+- evalScript: ${output.quantidade = Number(maestro.copiedText.replace(/\./g, '').replace(',', '.'))}
+- assertTrue: ${output.quantidade > 0}

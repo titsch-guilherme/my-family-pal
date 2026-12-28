@@ -223,15 +223,12 @@ onFlowComplete:
     file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
     env:
       REFEICAO: "Almoço"
-- scrollUntilVisible:
-    element: "Você"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/trocar-quantidade.yaml
+    file: ../../subflows/mudar-quantidade-da-refeicao.yaml
     env:
-      CAMPO: "Você"
+      PESSOA: "Você"
+      CAMPO: "Porção, em porções"
       VALOR: "2"
-      ESQUERDA: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -341,11 +338,11 @@ onFlowComplete:
     file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
     env:
       REFEICAO: "Almoço"
-- scrollUntilVisible:
-    element: "Marina Teste, .* porç(ão|ões)"
-    direction: DOWN
-- copyTextFrom: "Marina Teste, .* porç(ão|ões)"
-- evalScript: ${output.porcao = maestro.copiedText}
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Porção, em porções"
+- evalScript: ${output.porcao = output.quantidade}
 
 # Repetir o almoço de sábado no jantar de domingo: a mesma receita, a mesma porção, e a cobertura do domingo muda
 # (CARDAPIO-010 C01).
@@ -411,9 +408,11 @@ onFlowComplete:
 - assertTrue: ${maestro.copiedText != output.cobertura}
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "Frango grelhado"
-- scrollUntilVisible:
-    element: "${output.porcao}"
-    direction: DOWN
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Porção, em porções"
+- assertTrue: ${output.quantidade == output.porcao}
 - runFlow: ../../subflows/voltar.yaml
 - waitForAnimationToEnd
 
@@ -449,6 +448,8 @@ onFlowComplete:
       DIA: "6"
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "Frango grelhado"
-- scrollUntilVisible:
-    element: "${output.porcao}"
-    direction: DOWN
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Porção, em porções"
+- assertTrue: ${output.quantidade == output.porcao}

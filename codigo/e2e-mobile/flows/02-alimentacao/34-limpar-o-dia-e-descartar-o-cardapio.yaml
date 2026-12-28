@@ -1,0 +1,497 @@
+appId: ${APP_ID}
+name: "[RF-ALI-CARDAPIO-018][RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020][RF-ALI-DIARIO-006] 34 limpar um dia e descartar o cardápio"
+tags:
+  - 02-alimentacao
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 34 — Limpar um dia e descartar o cardápio da semana, sem mexer no diário (módulo 02, Android e iPhone). Caixa
+# preta contra dev (ADR-0066): uma conta de teste vazia. Nada é simulado. O dia limpo é o de hoje, que é o que o diário
+# mostra.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-CARDAPIO-018 · C02 e C03
+#   RF-ALI-CARDAPIO-019 · C01, C02, C03 e C04
+#   RF-ALI-CARDAPIO-020 · C01, C02, C03, C04 e C05
+#   RF-ALI-DIARIO-006 · C06
+
+# Pré-voo: conta de teste vazia; entra, cria a família com a dependente Lia, sem meta, e define a própria meta.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow:
+    file: ../../subflows/comecar-familia.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+      CARBOIDRATO: "240"
+      PROTEINA: "100"
+      GORDURA: "60"
+
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Banana amassada"
+      CATEGORIA: "Café da manhã"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "240"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Arroz branco"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "arroz branco cozido"
+      ALIMENTO: "Arroz, branco, grão longo, comum, enriquecido, cozido"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Iogurte com aveia"
+      CATEGORIA: "Lanches"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
+      GRAMAS: "300"
+
+# A próxima semana e esta, geradas uma depois da outra: a cena de espera termina no cardápio em rascunho, e "Ver agora"
+# abre na hora quando ele chega antes da terceira frase (CARDAPIO-018 C02 e C03).
+- evalScript: ${output.verAgora = false}
+- evalScript: ${output.dias = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]}
+- evalScript: ${output.hoje = (new Date().getDay() + 6) % 7}
+- evalScript: ${output.outro = [1, 2, 3, 4, 5, 6, 5][output.hoje]}
+- runFlow: ../../subflows/abrir-cardapio-da-proxima-semana.yaml
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "Gerando o cardápio|Cardápio pronto|Ver agora"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-02-34-espera
+- runFlow: ../../subflows/esperar-o-cardapio.yaml
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Semana anterior"
+- extendedWaitUntil:
+    visible: "Esta semana"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- runFlow: ../../subflows/esperar-o-cardapio.yaml
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+
+# Uma refeição com registro de fora do cardápio não oferece "Comi o planejado"; as outras continuam. Sem o registro, a
+# oferta volta (DIARIO-006 C06).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "Comi o planejado"
+    below: "Almoço"
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Sopa da casa"
+      KCAL: "300"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "Sopa da casa(, .*)?"
+    below: "Almoço"
+- scrollUntilVisible:
+    element: "Lanche da tarde"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Copiar de outro dia"
+      below: "Almoço"
+    direction: UP
+- assertNotVisible:
+    text: "No cardápio:.*"
+    below: "Almoço"
+    above: "Lanche da tarde"
+- assertNotVisible:
+    text: "Comi o planejado"
+    below: "Almoço"
+    above: "Lanche da tarde"
+- takeScreenshot: ${PLAT}-e2e-02-34-almoco-com-registro
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "No cardápio:.*"
+    below: "Jantar"
+- assertVisible:
+    text: "Comi o planejado"
+    below: "Jantar"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Sopa da casa(, .*)?"
+- extendedWaitUntil:
+    visible: "Remover"
+    timeout: 10000
+- tapOn: "Remover"
+- extendedWaitUntil:
+    notVisible: "Sopa da casa(, .*)?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "No cardápio:.*"
+    below: "Almoço"
+- runFlow:
+    file: ../../subflows/comi-o-planejado.yaml
+    env:
+      REFEICAO: "Almoço"
+- extendedWaitUntil:
+    visible: "Almoço registrado: .*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "(.*, )?.* · do cardápio(, .*)?"
+    below: "Almoço"
+
+# A lista de compras traz os ingredientes do cardápio; o iogurte é comprado e "Papel toalha" é escrito à mão.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/atualizar-lista-de-compras.yaml
+    env:
+      ESPERA: "Mover Iogurte, natural, desnatado"
+- tapOn: "Adicionar item"
+- extendedWaitUntil:
+    visible: "Escreva um item"
+    timeout: 10000
+- inputText: "Papel toalha"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover Papel toalha"
+    timeout: 15000
+- pressKey: Enter
+- extendedWaitUntil:
+    notVisible: "Escreva um item"
+    timeout: 10000
+- tapOn: "Iogurte, natural, desnatado"
+- extendedWaitUntil:
+    notVisible: "Mover Iogurte, natural, desnatado"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "1 comprado"
+    timeout: 10000
+- assertVisible: "Mover (Frango, peito, .*|Arroz, branco, .*|Bananas, cruas)"
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+
+# Limpar o dia: cancelar não muda nada; confirmar tira as refeições de hoje, o cardápio continua aprovado e os outros
+# dias ficam como estavam (CARDAPIO-019 C01 e C02).
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "${output.hoje}"
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Descartar o cardápio(, .*)?"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-02-34-mais-acoes
+- tapOn: "Limpar .+, \\d+(, .*)?"
+- extendedWaitUntil:
+    visible: "Limpar .+, \\d+\\?"
+    timeout: 15000
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    notVisible: "Limpar .+, \\d+\\?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Ajustar Banana amassada"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Descartar o cardápio(, .*)?"
+    timeout: 15000
+- tapOn: "Limpar .+, \\d+(, .*)?"
+- extendedWaitUntil:
+    visible: "Limpar .+, \\d+\\?"
+    timeout: 15000
+- tapOn: "Limpar o dia"
+- extendedWaitUntil:
+    visible: ".+, \\d+ ficou sem refeições\\."
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- assertVisible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
+- scrollUntilVisible:
+    element: "Escolher café da manhã"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Escolher almoço"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Escolher lanche da tarde"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Escolher jantar"
+    direction: DOWN
+- assertVisible: "(.*, )?Sem refeição(, .*)?"
+- assertNotVisible: "Ajustar .*"
+- takeScreenshot: ${PLAT}-e2e-02-34-dia-limpo
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "${output.outro}"
+- scrollUntilVisible:
+    element: "Ajustar Banana amassada"
+    direction: DOWN
+
+# O almoço registrado continua no diário, e o jantar de hoje deixa de oferecer o planejado (CARDAPIO-019 C04).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "(.*, )?.* · do cardápio(, .*)?"
+    below: "Almoço"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertNotVisible: "No cardápio:.*"
+- assertNotVisible: "Comi o planejado"
+
+# Escolher de novo só o jantar, com a quantidade calculada para cada pessoa; as outras refeições seguem vazias
+# (CARDAPIO-019 C03).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "${output.hoje}"
+- scrollUntilVisible:
+    element: "Escolher jantar"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Escolher jantar"
+- extendedWaitUntil:
+    visible: "Escolher a receita"
+    timeout: 15000
+- tapOn:
+    text: "(.*, )?Arroz branco(, .*)?"
+    below: "Escolher a receita"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "Arroz branco"
+      below: "Jantar"
+    direction: DOWN
+- assertVisible: "(.*, )?Marina Teste, .* porç(ão|ões)(, .*)?"
+- scrollUntilVisible:
+    element: "Escolher almoço"
+    direction: DOWN
+- assertVisible: "Escolher café da manhã"
+- assertVisible: "Escolher lanche da tarde"
+
+# Descartar: cancelar mantém o cardápio; confirmar deixa a semana sem ele, com as três formas de começar (CARDAPIO-020
+# C01 e C02).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Descartar o cardápio(, .*)?"
+    timeout: 15000
+- tapOn: "Descartar o cardápio(, .*)?"
+- extendedWaitUntil:
+    visible: "Descartar o cardápio de .*\\?"
+    timeout: 15000
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    notVisible: "Descartar o cardápio de .*\\?"
+    timeout: 15000
+- assertVisible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Descartar o cardápio(, .*)?"
+    timeout: 15000
+- tapOn: "Descartar o cardápio(, .*)?"
+- extendedWaitUntil:
+    visible: "Descartar o cardápio de .*\\?"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-02-34-descartar
+- tapOn: "Descartar"
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para esta semana"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Repetir uma semana"
+    direction: DOWN
+- assertVisible: "Montar passo a passo"
+- assertVisible: "Gerar cardápio"
+- takeScreenshot: ${PLAT}-e2e-02-34-descartado
+
+# A próxima semana continua com o cardápio dela (CARDAPIO-020 C01).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Próxima semana"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 20000
+- tapOn: "Semana anterior"
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para esta semana"
+    timeout: 20000
+
+# O diário mantém o almoço e não oferece mais o planejado (CARDAPIO-020 C03).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "(.*, )?.* · do cardápio(, .*)?"
+    below: "Almoço"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertNotVisible: "Comi o planejado"
+
+# A lista perde o que só o cardápio pedia e mantém o comprado e o escrito à mão (CARDAPIO-020 C04).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Adicionar item"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Mover Papel toalha"
+    timeout: 20000
+# A lista acompanha o cardápio alguns segundos depois: abrir de novo até os ingredientes saírem.
+- repeat:
+    times: 6
+    while:
+      visible: "Mover (Frango, peito, .*|Arroz, branco, .*|Bananas, cruas)"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - waitForAnimationToEnd
+      - tapOn: "Lista de compras"
+      - extendedWaitUntil:
+          visible: "Mover Papel toalha"
+          timeout: 20000
+      - waitForAnimationToEnd
+- assertNotVisible: "Mover (Frango, peito, .*|Arroz, branco, .*|Bananas, cruas)"
+- assertVisible: "Mover Papel toalha"
+- assertVisible: "1 comprado"
+- takeScreenshot: ${PLAT}-e2e-02-34-lista
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+
+# Gerar outro nasce em rascunho, sem pedir para substituir e sem o guia de primeiro uso (CARDAPIO-020 C05).
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 20000
+- assertNotVisible: "Prepare o primeiro cardápio"
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- assertNotVisible: "Substituir o .*"
+- tapOn: "Gerar"
+- runFlow: ../../subflows/esperar-o-cardapio.yaml
+# Em três gerações, o cardápio chegou antes da terceira frase pelo menos uma vez (CARDAPIO-018 C03).
+- assertTrue: ${output.verAgora}

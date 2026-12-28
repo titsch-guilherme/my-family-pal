@@ -108,10 +108,7 @@ onFlowComplete:
     env:
       SECAO: "Cardápio"
 - runFlow: ../../subflows/gerar-o-cardapio.yaml
-- runFlow:
-    file: ../../subflows/ler-porcao-do-almoco.yaml
-    env:
-      MEMBRO: "Guilherme Teste"
+- runFlow: ../../subflows/ler-porcao-do-almoco.yaml
 - evalScript: ${output.inteira = output.porcao}
 
 # Com 200 g de whey por dia, a semana gerada de novo tem um almoço menor, e o whey não entra como refeição
@@ -140,10 +137,7 @@ onFlowComplete:
       SECAO: "Cardápio"
 - runFlow: ../../subflows/gerar-de-novo.yaml
 - assertNotVisible: "Whey protein.*"
-- runFlow:
-    file: ../../subflows/ler-porcao-do-almoco.yaml
-    env:
-      MEMBRO: "Guilherme Teste"
+- runFlow: ../../subflows/ler-porcao-do-almoco.yaml
 - evalScript: ${output.descontada = output.porcao}
 - assertTrue: ${output.descontada < output.inteira}
 - takeScreenshot: ${PLAT}-e2e-02-30-almoco-com-desconto
@@ -171,15 +165,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
     timeout: 20000
-- runFlow:
-    file: ../../subflows/ler-porcao-do-almoco.yaml
-    env:
-      MEMBRO: "Guilherme Teste"
+- runFlow: ../../subflows/ler-porcao-do-almoco.yaml
 - assertTrue: ${output.porcao == output.descontada}
 - runFlow: ../../subflows/gerar-de-novo.yaml
-- runFlow:
-    file: ../../subflows/ler-porcao-do-almoco.yaml
-    env:
-      MEMBRO: "Guilherme Teste"
+- runFlow: ../../subflows/ler-porcao-do-almoco.yaml
 - assertTrue: ${output.porcao > output.descontada}
 - takeScreenshot: ${PLAT}-e2e-02-30-almoco-sem-o-whey
