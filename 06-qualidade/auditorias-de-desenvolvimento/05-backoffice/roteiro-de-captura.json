@@ -659,30 +659,6 @@
       }
     },
     {
-      "id": "bko-entrar-autorizar-cliente",
-      "tela": "Entrar",
-      "estado": "autorizarCliente",
-      "rfs": [
-        "RF-BKO-ACESSO-003",
-        "RF-BKO-MCP-001"
-      ],
-      "criterios": [
-        "RF-BKO-ACESSO-003:C01",
-        "RF-BKO-MCP-001:C01"
-      ],
-      "descricao": "Conectar cliente MCP (autorização)",
-      "plataformas": [
-        "web"
-      ],
-      "web": {
-        "rota": "sign-in?state=autorizarCliente",
-        "tamanhos": [
-          "expanded",
-          "large"
-        ]
-      }
-    },
-    {
       "id": "bko-entrar-aprovar-acao",
       "tela": "Entrar",
       "estado": "aprovarAcao",

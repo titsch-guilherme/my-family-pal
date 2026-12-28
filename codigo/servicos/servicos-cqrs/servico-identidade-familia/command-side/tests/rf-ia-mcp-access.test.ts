@@ -62,6 +62,14 @@ describe('who comes in by the MCP', () => {
     expect(await gate(signIn('J2', PEOPLE.marina.userId))).toEqual({ state: 'not_granted' });
   });
 
+  it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: the access of a member is not worth there', async () => {
+    const { gate, signIn, ready, account } = await setup();
+    await ready();
+    expect(await gate({ ...signIn(), testAccountsOnly: true })).toEqual({ state: 'not_granted' });
+    expect(account()?.mcpAccess?.clients).toEqual([]);
+    expect(await gate(signIn())).toMatchObject({ state: 'granted' });
+  });
+
   it('[RF-IA-MCP-001] C03 O administrador da família não libera: no command of the app grants it', async () => {
     const { h, ids, account } = await setup();
     for (const name of ['AdminGrantMemberMcpAccess', 'GrantMemberMcpAccess']) expect((await h.send(PEOPLE.guilherme, name, { familyId: ids.familyId, memberId: ids.marinaId })).status, name).toBeGreaterThanOrEqual(400);
@@ -83,6 +91,13 @@ describe('who comes in by the MCP', () => {
     // It signed in before the grant and had not called: no list has it, and its time tells.
     expect(await gate(silent)).toEqual({ state: 'ended' });
     expect((await gate(signIn('J2'))).state).toBe('granted');
+  });
+
+  it('[RF-IA-MCP-001] C04 a login that does not say when it was made is refused', async () => {
+    const { gate, signIn, ready } = await setup();
+    await ready();
+    const { signedInAt: _missing, ...login } = signIn();
+    for (const odd of [login, { ...login, signedInAt: Number.NaN }]) expect(await gate(odd as ReturnType<typeof signIn>)).toEqual({ state: 'ended' });
   });
 
   it('[RF-IA-MCP-001] C04 a new grant asks for the notice again', async () => {
@@ -251,6 +266,19 @@ describe('AI clients of the person', () => {
     expect(account()?.mcpNotice).toBeDefined();
     later(MINUTE);
     expect((await gate(signIn('J3'))).state).toBe('granted');
+  });
+
+  it('[RF-IA-MCP-007] C02 Desconectar: it stays out while a token of its last renewal may be alive', async () => {
+    const { h, gate, signIn, later, ready } = await setup();
+    await ready();
+    const phone = signIn('J1');
+    await gate(phone);
+    await h.ok(PEOPLE.guilherme, 'DisconnectMcpClient', { connectionId: 'J1' });
+    // The refresh token lasts 30 days, and the access token it gives at the end, 1 hour more.
+    later(days(30) + 30 * MINUTE);
+    await gate(signIn('J2'));
+    await h.ok(PEOPLE.guilherme, 'DisconnectMcpClient', { connectionId: 'J2' });
+    expect(await gate(phone)).toEqual({ state: 'ended' });
   });
 
   it('[RF-IA-MCP-007] C02 only the person, and only a client of theirs', async () => {
