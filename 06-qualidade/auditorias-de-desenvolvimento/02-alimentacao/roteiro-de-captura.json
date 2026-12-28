@@ -4088,7 +4088,6 @@
    "descricao": "Dia pronto, com a quantidade de cada um",
    "plataformas": [
     "web",
-    "and",
     "ios"
    ],
    "web": {
