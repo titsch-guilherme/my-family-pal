@@ -1,5 +1,5 @@
-// Login of the member MCP server (ADR-0084, DEC-947, RF-IA-MCP-002, RF-IA-MCP-009): which AI clients may authorize, what they
-// can ask for, and what prod never has.
+// Login of the member MCP server (ADR-0084, DEC-947, RF-IA-MCP-002): which AI clients may authorize and what they
+// can ask for.
 import { App } from 'aws-cdk-lib';
 import { HttpUrlIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import { Match, Template } from 'aws-cdk-lib/assertions';
@@ -47,7 +47,7 @@ describe('login of the member MCP server', () => {
       ClientId: { Ref: clientId(identity, 'mcp-members') },
       URLPatterns: ['https://claude.ai/oauth/mcp-oauth-client-metadata', 'https://claude.ai/oauth/claude-code-client-metadata'],
     });
-    const accepting = (clientDocuments: string[]) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { ...memberMcp, clientDocuments } } });
+    const accepting = (clientDocuments: string[]) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clientDocuments } } });
     expect(accepting(['https://claude.ai/oauth/*'])).toThrow(/no wildcard/);
     expect(accepting(['http://claude.ai/oauth/x'])).toThrow(/https/);
   });
@@ -72,26 +72,18 @@ describe('login of the member MCP server', () => {
     expect(JSON.stringify(authorizer)).not.toMatch(/mcp/i);
   });
 
-  it('[RF-IA-MCP-009] Pessoa de verdade não entra pelo cliente de teste: a client apart, known by the trigger', () => {
+  it('tells the trigger which scope is of an AI client, so that its token has no personal data', () => {
     const { identity } = synth(devConfig);
-    identity.hasResourceProperties('AWS::Cognito::UserPoolClient', { ClientName: 'mcp-e2e', SupportedIdentityProviders: ['COGNITO'], CallbackURLs: ['http://localhost:4180/callback'] });
-    identity.hasResourceProperties('AWS::SSM::Parameter', { Name: '/mfp/dev/auth/mcp-test-client-id', Value: { Ref: clientId(identity, 'mcp-e2e') } });
     identity.hasResourceProperties('AWS::Lambda::Function', {
       FunctionName: 'mfp-dev-identidade-familia-pretoken',
-      Environment: { Variables: Match.objectLike({ MCP_SCOPE: `${MCP}/use`, MCP_TEST_CLIENT_PARAMETER: '/mfp/dev/auth/mcp-test-client-id' }) },
+      Environment: { Variables: Match.objectLike({ MCP_SCOPE: `${MCP}/use` }) },
     });
   });
 
-  it('[RF-IA-MCP-009] Prod não tem a entrada de teste: the synth fails if someone turns it on', () => {
+  it('prod has none of it until the owner approves the managed pages (DEC-947)', () => {
     const { identity } = synth(prodConfig);
     identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
     identity.resourceCountIs('AWS::Cognito::UserPoolClient', 3);
-    const managed = { ...prodConfig.auth, loginPages: 'managed' as const };
-    expect(() => validate({ ...prodConfig, auth: { ...managed, memberMcp } })).toThrow(/never has the test client/);
-    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: { clientDocuments: memberMcp.clientDocuments } } })).toThrow(/managed login/);
-    // Members only, once the owner approves the managed pages (DEC-947): still no test client.
-    const released = synth(validate({ ...prodConfig, auth: { ...managed, memberMcp: { clientDocuments: memberMcp.clientDocuments } } })).identity;
-    released.resourceCountIs('AWS::Cognito::UserPoolClient', 4);
-    released.resourceCountIs('AWS::SSM::Parameter', 0);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp } })).toThrow(/managed login/);
   });
 });

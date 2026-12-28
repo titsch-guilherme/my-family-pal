@@ -43,8 +43,6 @@ export interface EnvConfig {
     readonly memberMcp?: {
       /** Metadata documents of the AI clients that may authorize (RN-IA-MCP-003): exact addresses, up to five. */
       readonly clientDocuments: readonly string[];
-      /** Callbacks of the client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
-      readonly testClientCallbacks?: readonly string[];
     };
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
@@ -177,8 +175,6 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
   const { memberMcp } = config.auth;
   if (memberMcp && config.auth.loginPages !== 'managed') throw new Error('The member MCP needs the managed login pages (DEC-947).');
-  if (config.name === 'prod' && memberMcp?.testClientCallbacks) throw new Error('prod never has the test client of the member MCP (RF-IA-MCP-009).');
-  if (memberMcp?.testClientCallbacks && !config.auth.testAccounts) throw new Error('The test client of the member MCP only takes test accounts, which are off.');
   if (memberMcp && !memberMcp.clientDocuments.every((url) => /^https:\/\/[^*]+$/.test(url))) {
     throw new Error('The member MCP accepts exact https addresses of metadata documents, with no wildcard (RN-IA-MCP-003).');
   }
