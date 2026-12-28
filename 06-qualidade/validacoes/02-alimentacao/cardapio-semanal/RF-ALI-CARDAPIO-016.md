@@ -93,6 +93,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C15 Copiar no primeiro dia | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C16 Copiar o dia inteiro | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C17 Sem dia anterior | ali | N/A | N/A — a oferta de copiar é da tela | — | — | — |
+| C01 Começar pelo passo a passo | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Gerar direto, sem o passo a passo | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Escolher as refeições de um dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Proporções calculadas a cada escolha | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Sugestões respeitam as restrições | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C06 Repetir em outros dias | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C07 Completar com o app | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C08 Criar o rascunho | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C09 Semana que já tem cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C10 Deixar uma refeição sem planejar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C11 Parar e continuar depois | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C12 Receita excluída enquanto a montagem estava parada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C13 Sem permissão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C14 Copiar o jantar de ontem no almoço | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C15 Copiar no primeiro dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C16 Copiar o dia inteiro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C17 Sem dia anterior | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E2 | passou |
 
 ## 2. Execuções
 
@@ -101,6 +118,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `SHAAQUI` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRAQUI: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

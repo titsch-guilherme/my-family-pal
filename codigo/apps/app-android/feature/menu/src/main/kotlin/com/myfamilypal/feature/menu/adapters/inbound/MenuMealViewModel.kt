@@ -25,6 +25,7 @@ import com.myfamilypal.feature.menu.domain.Slot
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -121,6 +122,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     val empty: StateFlow<Empty?> = _empty.asStateFlow()
     private val _dishes = MutableStateFlow<Load<List<Dish>>>(Load.Loading)
     val dishes: StateFlow<Load<List<Dish>>> = _dishes.asStateFlow()
+    private var restrictionsRead: Job? = null
     private val _confirm = MutableStateFlow<Confirm?>(null)
     val confirm: StateFlow<Confirm?> = _confirm.asStateFlow()
     private val _previewing = MutableStateFlow(false)
@@ -169,16 +171,22 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 _empty.value = Empty(ctx, menu.menuId, Slot(day, slot))
                 _state.value = Load.Ready(null)
                 loadDishes()
-                val restrictions = useCases.restrictions(ctx)
-                _empty.update { it?.copy(restrictions = restrictions) }
                 return@launch
             }
             _state.value = Load.Ready(State(ctx, today, menu.menuId, meal, menu.dayTotals, ctx.memberId))
             setTargets(ctx.memberId, mine.await())
             launch { ctx.members.filter { it.memberId != ctx.memberId }.forEach { setTargets(it.memberId, useCases.targets(ctx, it.memberId)) } }
             setInfo(useCases.dish(ctx, meal))
+            readRestrictions(ctx)
+        }
+    }
+
+    private fun readRestrictions(ctx: MenuContext) {
+        restrictionsRead?.cancel()
+        restrictionsRead = viewModelScope.launch {
             val restrictions = useCases.restrictions(ctx)
             change { it.copy(restrictions = restrictions) }
+            _empty.update { it?.copy(restrictions = restrictions) }
         }
     }
 
@@ -212,10 +220,11 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         }
     }
 
+    /** Read on every open: a diet or an allergy set in another screen changes what conflicts (RF-ALI-RESTRICAO-004 C04). */
     fun loadDishes() {
         val ctx = current()?.context ?: _empty.value?.context ?: return
-        if (_dishes.value is Load.Ready) return
         _dishes.value = Load.Loading
+        readRestrictions(ctx)
         viewModelScope.launch {
             _dishes.value = when (val r = useCases.dishes(ctx)) {
                 is MfpResult.Success -> Load.Ready(r.value)
@@ -226,14 +235,17 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     /** A dish of other meals or with a restriction of someone at the table asks first. */
     fun pick(dish: Dish) {
-        val s = current()
-        val empty = _empty.value
-        val ctx = s?.context ?: empty?.context ?: return
-        val meal = s?.meal?.meal ?: empty?.slot?.meal ?: return
-        val restrictions = s?.restrictions ?: empty?.restrictions.orEmpty()
         viewModelScope.launch {
-            // Only a dish that conflicts needs its details, for "Contém leite (creme de leite)".
-            val info = if (dish.warnings.isEmpty()) null else (useCases.dish(ctx, dish) as? MfpResult.Success)?.value
+            restrictionsRead?.join()
+            val s = current()
+            val empty = _empty.value
+            val ctx = s?.context ?: empty?.context ?: return@launch
+            val meal = s?.meal?.meal ?: empty?.slot?.meal ?: return@launch
+            val restrictions = s?.restrictions ?: empty?.restrictions.orEmpty()
+            // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a
+            // restriction that was just set: only a family without any skips them.
+            val restricted = restrictions.any { it.diet != null || it.excludedAllergens.isNotEmpty() }
+            val info = if (dish.warnings.isEmpty() && !restricted) null else (useCases.dish(ctx, dish) as? MfpResult.Success)?.value
             val other = dish.meals.takeIf { it.isNotEmpty() && !dish.serves(meal) }
             val conflicts = MenuRules.conflicts(dish, info, restrictions, MenuFormat::restrictionFor)
             if (other != null || conflicts.isNotEmpty()) _confirm.value = Confirm(dish, other, conflicts) else use(dish)

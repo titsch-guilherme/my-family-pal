@@ -141,6 +141,27 @@ class RfAliCardapio016Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-016) C05 Ver todas avisa da restrição cadastrada depois de a montagem abrir`() {
+        var set = false
+        val world = MenuWorld(FakeMenuPersona.Planning) { real ->
+            object : MenuGateway by real {
+                override suspend fun listDishes(familyId: String, date: LocalDate) =
+                    real.listDishes(familyId, date).map { all -> if (set) all else all.map { it.copy(warnings = emptyList()) } }
+                override suspend fun getRestrictions(familyId: String, memberId: String) =
+                    if (set) real.getRestrictions(familyId, memberId) else MfpResult.Success(null)
+            }
+        }
+        val plan = planOf(dayOf(NEXT_WEEK).take(1))
+        val s = open(plan, world = world.also { it.withPlan(plan) })
+        s.click("Ver todas")
+        s.absent("Não combina com a dieta de Marina", substring = true)
+        s.tap("Fechar")
+        set = true
+        s.click("Ver todas")
+        s.exists("Não combina com a dieta de Marina. Contém leite: Guilherme.")
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-016) C06 Repetir em outros dias - pergunta antes de trocar o que já foi escolhido`() {
         val s = open(planOf(dayOf(NEXT_WEEK) + MenuChoice(WED, Meal.Breakfast, PORRIDGE)), day = 0)
         fun repeat() {

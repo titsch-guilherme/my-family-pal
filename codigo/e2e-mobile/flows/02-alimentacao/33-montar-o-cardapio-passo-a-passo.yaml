@@ -281,9 +281,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Repetir café da manhã de segunda em"
     timeout: 15000
-- tapOn: "Terça, \\d+"
-- tapOn: "Quarta, \\d+"
-- tapOn: "Quinta, \\d+"
+- tapOn:
+    text: "Terça, \\d+"
+    below: "Repetir café da manhã de segunda em"
+- tapOn:
+    text: "Quarta, \\d+"
+    below: "Repetir café da manhã de segunda em"
+- tapOn:
+    text: "Quinta, \\d+"
+    below: "Repetir café da manhã de segunda em"
 - scrollUntilVisible:
     element: "Repetir em 3 dias"
     direction: DOWN
@@ -514,9 +520,22 @@ onFlowComplete:
     file: ../../subflows/abrir-dia-do-cardapio.yaml
     env:
       DIA: "2"
-- scrollUntilVisible:
-    element: "Escolher almoço"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Lanche da tarde"
+          direction: DOWN
+          centerElement: true
+      - assertNotVisible: "Almoço"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Escolher almoço"
+          direction: DOWN
 
 # Montar de novo uma semana que já tem cardápio pede confirmação, e até lá nada muda (CARDAPIO-016 C09).
 - scrollUntilVisible:
@@ -581,9 +600,22 @@ onFlowComplete:
     file: ../../subflows/abrir-dia-do-cardapio.yaml
     env:
       DIA: "2"
-- scrollUntilVisible:
-    element: "Escolher almoço"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Lanche da tarde"
+          direction: DOWN
+          centerElement: true
+      - assertNotVisible: "Almoço"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Escolher almoço"
+          direction: DOWN
 - scrollUntilVisible:
     element: "Continuar"
     direction: UP

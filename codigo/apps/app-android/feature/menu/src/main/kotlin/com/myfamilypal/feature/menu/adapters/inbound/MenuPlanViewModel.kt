@@ -106,6 +106,7 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private var opened: Pair<String, Boolean>? = null
     private var weekJob: Job? = null
     private var previewJob: Job? = null
+    private var refreshJob: Job? = null
     private var completeJob: Job? = null
 
     /** One write after the other: the last choice is the one that stays. */
@@ -116,9 +117,9 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         current()?.let { _state.value = Load.Ready(it.change()) }
     }
 
-    /** Opens the week that starts on [week] (ISO); the same one again keeps the step on screen. */
+    /** Opens the week that starts on [week] (ISO); the same one again keeps the step on screen, with the family's restrictions of now. */
     fun load(week: String, resume: Boolean) {
-        if (opened == week to resume && _state.value !is Load.Failed) return
+        if (opened == week to resume && _state.value !is Load.Failed) return refresh()
         opened = week to resume
         load()
     }
@@ -142,8 +143,7 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             _state.value = Load.Ready(if (plan != null && resume) s.copy(step = plan.nextDay(s.days)?.let(s.days::indexOf) ?: s.days.size) else s)
             preview()
             readWeek()
-            launch { readDishes() }
-            launch { useCases.restrictions(ctx).let { r -> update { copy(restrictions = r) } } }
+            refresh()
             launch {
                 val targets = ctx.members.map { m -> async { m.takeIf { (useCases.targets(ctx, m.memberId) as? MfpResult.Success)?.value != null } } }.mapNotNull { it.await() }
                 update { copy(withTarget = targets) }
@@ -170,10 +170,21 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         }
     }
 
+    /** A diet or an allergy set in another screen changes what conflicts: read again on coming back and on every list opened. */
+    fun refresh() {
+        val ctx = current()?.context ?: return
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            launch { readDishes() }
+            launch { useCases.restrictions(ctx).let { r -> update { copy(restrictions = r) } } }
+        }
+    }
+
     private suspend fun readDishes() {
         val ctx = current()?.context ?: return
         val r = useCases.dishes(ctx)
-        update { copy(dishes = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }) }
+        // Reading again keeps the list on screen when it fails.
+        update { copy(dishes = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> dishes as? Load.Ready ?: Load.Failed(r.error) }) }
         checkPlan()
     }
 
