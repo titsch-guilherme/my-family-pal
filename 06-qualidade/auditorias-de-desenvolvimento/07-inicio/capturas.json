@@ -165,8 +165,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -228,8 +228,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -291,8 +291,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -354,8 +354,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -417,8 +417,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -480,8 +480,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -543,8 +543,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -564,8 +564,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -585,8 +585,8 @@
       "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-nao-volta",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -606,8 +606,8 @@
       "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-nao-volta",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:27",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -804,8 +804,8 @@
       "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-convite-resolvido",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:28",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -826,8 +826,8 @@
       "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-convite-resolvido",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:28",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -1359,8 +1359,8 @@
       "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:28",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
@@ -1382,8 +1382,8 @@
       "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b7e2359007",
-      "capturado_em": "2026-12-27T20:53:28",
+      "sha": "398aeff228",
+      "capturado_em": "2026-12-28T00:47:34",
       "origem": "roborazzi"
     },
     {
