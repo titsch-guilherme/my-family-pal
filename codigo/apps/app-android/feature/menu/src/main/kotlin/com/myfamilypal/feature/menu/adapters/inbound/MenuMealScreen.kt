@@ -98,6 +98,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
                     if (mfpCompactWindow()) Modifier.fillMaxWidth() else Modifier.widthIn(min = 280.dp),
                     enabled = !previewing,
                     busy = busy,
+                    large = true,
                 )
             }
         },

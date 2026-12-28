@@ -3069,7 +3069,7 @@
    "como_chegar": "Cardapio, estado `refeicaoFlexivel` do protótipo: Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar"
   },
   {
-   "id": "cardapio-refeicao-ajustada",
+   "id": "cardapio-refeicao-flexivel-ajustada",
    "tela": "Cardapio",
    "estado": "refeicaoFlexivelAjustada",
    "rfs": [
@@ -3085,7 +3085,7 @@
    "como_chegar": "Cardapio, estado `refeicaoFlexivelAjustada` do protótipo: Ajustar refeição com o arroz mudado: o dia de antes e o de agora"
   },
   {
-   "id": "cardapio-refeicao-marina",
+   "id": "cardapio-refeicao-flexivel-marina",
    "tela": "Cardapio",
    "estado": "refeicaoFlexivelMarina",
    "rfs": [
@@ -3101,7 +3101,7 @@
    "como_chegar": "Cardapio, estado `refeicaoFlexivelMarina` do protótipo: Ajustar refeição de outra pessoa, com o dia dela"
   },
   {
-   "id": "cardapio-refeicao-sem-meta",
+   "id": "cardapio-refeicao-flexivel-lia",
    "tela": "Cardapio",
    "estado": "refeicaoFlexivelLia",
    "rfs": [

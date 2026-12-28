@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -179,6 +180,14 @@ fun MfpSlider(
                     .fillMaxWidth()
                     .height(CONTROL)
                     .alpha(if (enabled) 1f else 0.5f)
+                    // The mark stays in sight when the thumb is on it, as the approved bar.
+                    .drawWithContent {
+                        drawContent()
+                        if (markAt != null) {
+                            val x = THUMB.toPx() / 2 + (size.width - THUMB.toPx()) * markAt
+                            drawRoundRect(c.textSecondary, Offset(x - 1.dp.toPx(), 13.dp.toPx()), Size(2.dp.toPx(), 18.dp.toPx()), CornerRadius(1.dp.toPx()))
+                        }
+                    }
                     .focusRequester(focus)
                     .onPreviewKeyEvent { e ->
                         val next = when (e.key) {
@@ -225,9 +234,6 @@ fun MfpSlider(
                             drawRoundRect(c.progressTrack, Offset(-inset, top), Size(size.width + 2 * inset, bar), round)
                             val filled = if (at >= 1f) size.width + 2 * inset else inset + size.width * at
                             if (at > 0f) drawRoundRect(c.actionPrimaryBg, Offset(-inset, top), Size(filled, bar), round)
-                            if (markAt != null) {
-                                drawRoundRect(c.textSecondary, Offset(size.width * markAt - 1.dp.toPx(), 13.dp.toPx()), Size(2.dp.toPx(), 18.dp.toPx()), CornerRadius(1.dp.toPx()))
-                            }
                             if (focused) {
                                 val gap = 8.dp.toPx()
                                 drawRoundRect(c.borderFocus, Offset(-inset, gap), Size(size.width + 2 * inset, size.height - 2 * gap), CornerRadius(size.height), Stroke(2.dp.toPx()))

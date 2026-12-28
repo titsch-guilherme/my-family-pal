@@ -366,6 +366,9 @@ onFlowComplete:
     element: "Voltar ao calculado"
     direction: DOWN
 - tapOn: "Voltar ao calculado"
+- extendedWaitUntil:
+    notVisible: "Voltar ao calculado"
+    timeout: 20000
 - scrollUntilVisible:
     element: "Você"
     direction: UP
@@ -501,9 +504,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Trocar a receita"
     timeout: 15000
-- scrollUntilVisible:
-    element: "Sugerida para manter as calorias da receita anterior\\."
-    direction: DOWN
+- runFlow:
+    file: ../../subflows/esperar-calculo-no-android.yaml
+    env:
+      RECEITA: "Frango com arroz"
 - runFlow:
     file: ../../subflows/ler-quantidade-da-refeicao.yaml
     env:

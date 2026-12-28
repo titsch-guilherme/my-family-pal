@@ -425,6 +425,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Trocar a receita"
     timeout: 15000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/esperar-calculo-no-android.yaml
+          env:
+            RECEITA: "${output.outra}"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -557,6 +565,14 @@ onFlowComplete:
     timeout: 15000
 - assertVisible: ".*a categoria não combina com o almoço\\..*"
 - tapOn: "Usar mesmo assim"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/esperar-calculo-no-android.yaml
+          env:
+            RECEITA: "Iogurte com aveia"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."

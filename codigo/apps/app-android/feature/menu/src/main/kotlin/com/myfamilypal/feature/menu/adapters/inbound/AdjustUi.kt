@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -114,17 +115,7 @@ internal fun DayImpact(s: MenuMealViewModel.State, modifier: Modifier = Modifier
     val macros = dayMacros(now, targets)
     val day = MenuFormat.weekdayName(s.meal.date)
     val label = stringResource(R.string.menu_day_impact)
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier
-            .fillMaxWidth()
-            .shadow(3.dp, shape, ambientColor = Color(0x59000000), spotColor = Color(0x59000000))
-            .background(c.bgSurface, shape)
-            .border(1.dp, c.borderDefault, shape)
-            .semantics { contentDescription = label }
-            .padding(13.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    ImpactPanel(label, modifier) {
         Text(
             if (s.member.memberId == s.context.memberId) stringResource(R.string.menu_your_day, day) else stringResource(R.string.menu_day_of_member, day, s.member.displayName),
             Modifier.semantics { heading() },
@@ -157,7 +148,10 @@ internal fun DayImpact(s: MenuMealViewModel.State, modifier: Modifier = Modifier
             Text(stringResource(R.string.menu_day_total_kcal, MenuFormat.kcal(kcal.toDouble())), color = c.textPrimary, style = MaterialTheme.typography.headlineSmall)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(change, color = c.textSecondary, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
+            Box {
+                Text(change, color = c.textSecondary, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
+                Announced(if (kcal == was) "" else change)
+            }
             if (macros.isNotEmpty()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     macros.forEach { MacroCoverage(listOf(stringResource(it.coverage, it.percent.toString()) to MenuRules.isMet(it.percent.toDouble()))) }
@@ -165,8 +159,25 @@ internal fun DayImpact(s: MenuMealViewModel.State, modifier: Modifier = Modifier
             }
             if (targets == null && s.member.memberId in s.targets) Note(stringResource(R.string.menu_no_target_total))
         }
-        Announced(if (kcal == was) "" else change)
     }
+}
+
+/** `mfp-menu-impact`: the raised panel of what a choice does to the day; [label] names the region. */
+@Composable
+internal fun ImpactPanel(label: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier
+            .fillMaxWidth()
+            .shadow(3.dp, shape, ambientColor = Color(0x59000000), spotColor = Color(0x59000000))
+            .background(c.bgSurface, shape)
+            .border(1.dp, c.borderDefault, shape)
+            .semantics { contentDescription = label }
+            .padding(13.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        content = content,
+    )
 }
 
 /** Says [text] once it stops changing: a screen reader hears the end of the drag, not each step. */
