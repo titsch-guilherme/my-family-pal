@@ -45,7 +45,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ação com o nome do cliente | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Ação com o nome do cliente | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-mcp-006.test.ts` | CI ci-api-agente | E2 | passou |
 | C01 Ação com o nome do cliente | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/records.test.ts` | CI ci-mcp-membros | E2 | passou |
-| C01 Ação com o nome do cliente | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
+| C01 Ação com o nome do cliente | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E4 | passou |
 | C02 Ação sobre um dependente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Ação sobre um dependente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Ação sobre um dependente | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
@@ -56,13 +56,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sem valores de saúde | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Sem valores de saúde | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-mcp-006.test.ts` | CI ci-api-agente | E2 | passou |
 | C03 Sem valores de saúde | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/records.test.ts` | CI ci-mcp-membros | E2 | passou |
-| C03 Sem valores de saúde | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
+| C03 Sem valores de saúde | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E4 | passou |
 | C04 Tentativa recusada | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Tentativa recusada | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Tentativa recusada | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Tentativa recusada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-mcp-006.test.ts` | CI ci-api-agente | E2 | passou |
 | C04 Tentativa recusada | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/records.test.ts` | CI ci-mcp-membros | E2 | passou |
-| C04 Tentativa recusada | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
+| C04 Tentativa recusada | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E4 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
 | E2 | 2026-12-28 | 9863d5507 | Local Node 24 | 686 passou / 0 falhou / 0 pulou (assistente); 108 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
 | E3 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
+| E4 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 
 ## 3. RNF verificados junto
 
