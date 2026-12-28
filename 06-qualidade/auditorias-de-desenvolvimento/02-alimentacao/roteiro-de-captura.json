@@ -4628,7 +4628,9 @@
     "RF-ALI-DIARIO-018"
    ],
    "criterios": [
-    "C01"
+    "C01",
+    "C03",
+    "C04"
    ],
    "descricao": "Prato registrado com os ingredientes",
    "plataformas": [
