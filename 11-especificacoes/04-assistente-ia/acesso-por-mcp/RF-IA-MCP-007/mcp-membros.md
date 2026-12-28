@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IA-MCP-007-mcp-membros
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-007
 componente: mcp-membros
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [mcp-membros]
-base: 4ce59cafe6387a73
+base: 9d6adfc40778c66c
 atualizado: 2026-12-28
 ---
 
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nenhum cliente` | `87a2ab7e6944c283` |
 | RN | `RN-IA-MCP-009` | `834e8395424a8e4b` |
 | Contrato | `codigo/contratos/family/commands/DisconnectMcpClient.v1.json` | `0f9e10214d621894` |
-| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
+| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `206063dced22f3fa` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-28 | status a fazer → em implementação |  |
+| 2026-12-28 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (77420748→206063dc) |
