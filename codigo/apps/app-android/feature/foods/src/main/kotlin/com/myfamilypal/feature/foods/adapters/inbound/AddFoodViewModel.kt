@@ -2,6 +2,7 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
@@ -134,7 +135,8 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         val meal: Meal,
         val diary: FoodDiary,
         val quick: RecentAndFavorites = RecentAndFavorites(emptyList(), emptyList()),
-        val excluded: List<String> = emptyList(),
+        /** The allergens the member avoids; null until they are read. */
+        val excluded: List<String>? = null,
         /** The member's restrictions ("intolerância à lactose"), to name why an allergen is avoided. */
         val restrictions: List<String> = emptyList(),
         val text: String = "",
@@ -158,6 +160,14 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     /** The food of "Quanto?", for its measures and allergens. */
     val detailFood: StateFlow<FoodDetail?> = _detailFood.asStateFlow()
+    private val _detailRecipe = MutableStateFlow<RecipeHit?>(null)
+
+    /** The recipe of "Quanto?": recents and favorites do not bring its allergens. */
+    val detailRecipe: StateFlow<RecipeHit?> = _detailRecipe.asStateFlow()
+    private val _asking = MutableStateFlow<Chosen?>(null)
+
+    /** The item with something the member avoids, waiting for "Registrar" to be confirmed (RN-ALI-DIARIO-012). */
+    val asking: StateFlow<Chosen?> = _asking.asStateFlow()
     private val _logs = MutableStateFlow(0)
 
     /** Counts the registrations, so "Quanto?" and "Calorias rápidas" close after one. */
@@ -174,7 +184,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         recipeAsked = recipeId
         viewModelScope.launch {
             val ctx = (useCases.context() as? MfpResult.Success)?.value ?: return@launch
-            (diary.gateway.getRecipe(ctx.familyId, recipeId) as? MfpResult.Success)?.value?.let { _opening.value = Chosen.of(it) }
+            (diary.gateway.getRecipe(ctx.familyId, recipeId) as? MfpResult.Success)?.value?.let {
+                _detailRecipe.value = it
+                _opening.value = Chosen.of(it)
+            }
         }
     }
 
@@ -327,7 +340,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                 is MfpResult.Success -> {
                     _state.value = Load.Ready(State(ctx, member, day, Meal.of(meal) ?: Meal.ofHour(diary.now(), day), d.value))
                     refreshQuick()
-                    (diary.gateway.getDietaryRestrictions(ctx.familyId, member) as? MfpResult.Success)?.value?.let { r -> update { it.copy(excluded = r.excludedAllergens, restrictions = r.restrictions) } }
+                    readExcluded(ctx.familyId, member)
                 }
             }
         }
@@ -381,10 +394,61 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     fun openDetail(c: Chosen) {
         _detailFood.value = null
+        _detailRecipe.value = null
+        _asking.value = null
         clearError()
         val s = current() ?: return
-        if (c.kind != ItemKind.Food) return
-        viewModelScope.launch { (useCases.food(s.context, c.id) as? MfpResult.Success)?.value?.let { _detailFood.value = it } }
+        viewModelScope.launch { readAllergens(s, c) }
+    }
+
+    /** The allergens the member avoids, kept for the screen; a failure leaves them unread. */
+    private suspend fun readExcluded(familyId: String, memberId: String): MfpResult<List<String>> =
+        diary.gateway.getDietaryRestrictions(familyId, memberId).map { r ->
+            update { it.copy(excluded = r.excludedAllergens, restrictions = r.restrictions) }
+            r.excludedAllergens
+        }
+
+    /** The allergens of the item, from its detail, kept for "Quanto?". */
+    private suspend fun readAllergens(s: State, c: Chosen): MfpResult<List<String>> =
+        if (c.kind == ItemKind.Food) {
+            useCases.food(s.context, c.id).map { food ->
+                _detailFood.value = food
+                food.allergens
+            }
+        } else {
+            diary.gateway.getRecipe(s.context.familyId, c.id).map { recipe ->
+                _detailRecipe.value = recipe
+                recipe.allergens
+            }
+        }
+
+    private fun allergensRead(c: Chosen): List<String>? =
+        if (c.kind == ItemKind.Food) _detailFood.value?.takeIf { it.foodId == c.id }?.allergens else _detailRecipe.value?.takeIf { it.recipeId == c.id }?.allergens
+
+    /**
+     * "Registrar" of "Quanto?": asks first when the item has something the member avoids. What was not read yet is read
+     * now, and without an answer nothing is logged: the person sees the error and tries again (DIV-2471).
+     */
+    fun register(c: Chosen) {
+        val s = current() ?: return
+        run({
+            val excluded = s.excluded ?: when (val r = readExcluded(s.context.familyId, s.memberId)) {
+                is MfpResult.Failure -> return@run r
+                is MfpResult.Success -> r.value
+            }
+            val allergens = when {
+                excluded.isEmpty() -> emptyList()
+                else -> allergensRead(c) ?: when (val r = readAllergens(s, c)) {
+                    is MfpResult.Failure -> return@run r
+                    is MfpResult.Success -> r.value
+                }
+            }
+            if (allergens.any { it in excluded }) MfpResult.Success(false) else diary.log(s.context, s.memberId, s.date, s.meal, listOf(c.toLogItem())).map { true }
+        }) { logged -> if (logged) done(s, 1, c.name, listOf(c)) else _asking.value = c }
+    }
+
+    fun cancelRegister() {
+        _asking.value = null
     }
 
     /** RF-ALI-DIARIO-009 C01: the heart of "Quanto?". */
@@ -399,6 +463,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /** CMD-LogFood with the items; the snackbar says what was logged. */
     fun log(items: List<Chosen>, quickName: String? = null) {
         val s = current() ?: return
+        _asking.value = null
         run({ diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }) }) { done(s, items.size, items.singleOrNull()?.name ?: quickName, items) }
     }
 
