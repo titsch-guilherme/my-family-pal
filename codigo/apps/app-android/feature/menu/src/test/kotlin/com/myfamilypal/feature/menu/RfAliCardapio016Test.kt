@@ -2,10 +2,13 @@ package com.myfamilypal.feature.menu
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.feature.menu.adapters.outbound.MenuPlanStore
 import com.myfamilypal.feature.menu.domain.CopySource
+import com.myfamilypal.feature.menu.domain.Coverage
+import com.myfamilypal.feature.menu.domain.DayPreview
 import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
@@ -30,6 +33,9 @@ class RfAliCardapio016Test : MenuScreenTest() {
     private val generated = mutableListOf<Pair<Boolean, List<MenuChoice>?>>()
     private val asked = mutableListOf<PreviewDay>()
     private var offline = false
+
+    /** The member whose calories and macros the service puts in the range of the day; everyone else gets too much fat. */
+    private var inRange: String? = null
 
     private fun world(plan: MenuPlan? = null, persona: FakeMenuPersona = FakeMenuPersona.Planning) =
         MenuWorld(persona, service = { Watched(it) }).also { w -> plan?.let(w::withPlan) }
@@ -92,6 +98,14 @@ class RfAliCardapio016Test : MenuScreenTest() {
         assertTrue(s.hasLabel("Cobertura do dia"))
         assertEquals(3, s.count("g de arroz branco cru", substring = true))
         assertEquals(PreviewDay(NEXT_WEEK, dayOf(NEXT_WEEK), includeLateSnack = false), asked.last())
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-016) C04 Meta atendida também com o dia incompleto - vale a parte da meta das refeições escolhidas`() {
+        inRange = "marina"
+        val s = open(planOf(dayOf(NEXT_WEEK).take(2)), day = 0)
+        assertEquals(1, s.count("Meta atendida"))
+        s.absent("Prot.", substring = true)
     }
 
     @Test
@@ -341,7 +355,10 @@ class RfAliCardapio016Test : MenuScreenTest() {
             real.generateMenu(familyId, weekStart, replaceExisting, includeLateSnack, choices).also { generated += replaceExisting to choices }
 
         override suspend fun previewDay(familyId: String, input: PreviewDay) =
-            if (offline) MfpResult.Failure(MfpError.Network()) else real.previewDay(familyId, input).also { asked += input }
+            if (offline) MfpResult.Failure(MfpError.Network()) else real.previewDay(familyId, input).map(::ranged).also { asked += input }
+
+        private fun ranged(day: DayPreview) =
+            if (inRange == null) day else day.copy(coverage = day.coverage.map { Coverage(it.memberId, it.date, 96.0, 96.0, 93.0, if (it.memberId == inRange) 104.0 else 130.0) })
     }
 
     private class MemoryCache(val values: MutableMap<String, String> = mutableMapOf()) : LocalCache {

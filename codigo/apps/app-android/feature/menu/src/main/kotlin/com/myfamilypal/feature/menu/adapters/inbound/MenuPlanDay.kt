@@ -173,7 +173,7 @@ private fun DayCoverage(context: MenuContext, coverage: List<Coverage>, complete
             Column {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(name, Modifier.weight(1f), color = MfpTheme.colors.textPrimary, fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold)
-                    if (complete && MenuRules.isTargetMet(c)) MfpBadge(stringResource(R.string.menu_target_met), Modifier.padding(bottom = 2.dp), tone = MfpTone.Success, dense = true)
+                    if (MenuRules.isTargetMet(c)) MfpBadge(stringResource(R.string.menu_target_met), Modifier.padding(bottom = 2.dp), tone = MfpTone.Success, dense = true)
                     if (c.hasKcalTarget) Text(stringResource(R.string.menu_coverage_percent, percent), Modifier.padding(bottom = 2.dp), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
                 }
                 if (c.hasKcalTarget) MfpProgressBar(stringResource(R.string.menu_member_coverage, name, percent), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false, height = 6.dp)
