@@ -9,7 +9,7 @@ import UIKit
 // No system dynamic color (ADR-0027): the palette is always the brand one; light/dark follow the appearance.
 
 extension Color {
-    fileprivate init(hexLight: UInt32, hexDark: UInt32, alphaLight: UInt32 = 0xFF, alphaDark: UInt32 = 0xFF) {
+    init(hexLight: UInt32, hexDark: UInt32, alphaLight: UInt32 = 0xFF, alphaDark: UInt32 = 0xFF) {
         #if canImport(UIKit)
         self.init(uiColor: UIColor { trait in
             trait.userInterfaceStyle == .dark ? UIColor(hex: hexDark, alpha: alphaDark) : UIColor(hex: hexLight, alpha: alphaLight)
