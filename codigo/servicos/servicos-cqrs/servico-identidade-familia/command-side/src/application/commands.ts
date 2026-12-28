@@ -4,6 +4,7 @@ import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/err
 import { Draft, type Change } from '../domain/draft.ts';
 import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
 import type { PreferencesUpdate } from '../domain/preferences.ts';
+import { acceptMcpNotice, disconnectMcpClient, withdrawMcpNotice } from '../domain/mcp-connections.ts';
 import * as rules from '../domain/rules.ts';
 import { inviteLinkUrl, sealInviteLink } from './invite-link-replay.ts';
 import {
@@ -24,6 +25,8 @@ export interface CommandDeps {
   readonly sealer: InviteTokenSealer;
   /** Version of the Terms of Use and Privacy Policy in force (RN-IDF-AUTH-011). */
   readonly termsVersion: string;
+  /** Version of the notice of the MCP in force (RN-IA-MCP-004). */
+  readonly mcpNoticeVersion: number;
   /** `https://my-family-pal.com` in prod, `https://dev.my-family-pal.com` in dev (RN-IDF-CONVITE-006). */
   readonly inviteBaseUrl: string;
 }
@@ -175,6 +178,13 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     result: { ...(result as object), version: change.family?.version ?? undefined },
   });
 
+  /** What the person does with their own access to the MCP: on a screen of the app, and never through an assistant (ADR-0084). */
+  const ownMcp = (envelope: CommandEnvelope, apply: (draft: Draft, userId: string) => void) => {
+    const { userId, type } = envelope.actor;
+    if (type !== 'user') throw new ForbiddenError('The MCP access is managed by the user themself.', 'user-required');
+    return run(deps, envelope, { apply: (draft) => apply(draft, userId), output: () => ({ aggregateId: userId, result: {} }) });
+  };
+
   const inviteCommand = (
     envelope: CommandEnvelope,
     familyId: string,
@@ -229,6 +239,12 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         output: (result) => ({ aggregateId: envelope.actor.userId, result }),
       });
     },
+
+    acceptMcpNotice: (envelope: CommandEnvelope, body: { noticeVersion: number; timeZone?: string }) =>
+      ownMcp(envelope, (draft, userId) => acceptMcpNotice(draft, userId, body, deps.mcpNoticeVersion)),
+    withdrawMcpNotice: (envelope: CommandEnvelope) => ownMcp(envelope, withdrawMcpNotice),
+    disconnectMcpClient: (envelope: CommandEnvelope, body: { connectionId: string }) =>
+      ownMcp(envelope, (draft, userId) => disconnectMcpClient(draft, userId, body.connectionId)),
 
     deleteUserAccount: (envelope: CommandEnvelope, profile: AccountProfile) =>
       run(deps, envelope, {

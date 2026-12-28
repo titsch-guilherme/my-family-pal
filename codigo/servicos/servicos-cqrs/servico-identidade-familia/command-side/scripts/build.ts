@@ -16,6 +16,8 @@ const functions = {
   'unconfirmed-purge': 'src/main/unconfirmed-purge-lambda.ts',
   // Expires the open invites past their validity, on a schedule (CMD-ExpireInvite, cr01 IDF-007).
   'invite-expiry': 'src/main/invite-expiry-lambda.ts',
+  // Whether a login of an AI client still comes in, for the MCP server of the members (ADR-0084 §3).
+  'mcp-gate': 'src/main/mcp-gate-lambda.ts',
 } as const;
 
 // CJS dependencies (pino, fastify...) use require/__dirname inside the ESM bundle.
