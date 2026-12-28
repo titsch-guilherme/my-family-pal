@@ -126,7 +126,7 @@ export const isMcpClientKnown = (user: UserAccount | undefined, connectionId: st
 /** The first call of a login puts the client in the list. The ones whose login is over leave, and so does the oldest of too many. */
 export const connectMcpClient = (d: Draft, userId: string, signIn: McpSignIn): void => {
   const { user, access, member } = withAccess(d, userId);
-  const { approvals, closed } = requestApproval(access, signIn, signIn.connectionId, d.ctx.now);
+  const { approvals, closed } = requestApproval(access, signIn, signIn, d.ctx.now);
   const over = new Date(d.ctx.now.getTime() - CLOSED_CONNECTION_DAYS * 24 * 60 * 60 * 1000).toISOString();
   const alive = access.clients.filter(({ connectedAt }) => connectedAt > over);
   const isEnded = ({ clientId }: McpClientConnection) => clientId !== undefined && closed.includes(clientId);

@@ -333,6 +333,22 @@ describe('[RF-IA-MCP-010] each AI client is allowed by the person', () => {
     expect((await gate(signIn('J3', undefined, undefined, MUSE))).state).toBe('granted');
   });
 
+  it('[RF-IA-MCP-010] C03 Período terminado: the clients signed in by one click share the same 24 hours', async () => {
+    const { h, gate, signIn, later, approvals } = await setup().then(async (world) => (await world.ready(), { ...world, approvals: () => world.account()?.mcpAccess?.approvals }));
+    const at = h.clock.now().getTime();
+    const logins = ['A', 'B', 'C'].map((id) => signIn(`J${id}`, undefined, at, `client-${id}`));
+    expect((await gate(logins[0]!)).state).toBe('granted');
+    later(23 * HOUR);
+    expect((await gate(logins[1]!)).state).toBe('granted');
+    later(HOUR);
+    for (const login of logins) expect(await gate(login)).toEqual({ state: 'approval_required' });
+    // The one that never called before still asks the person, for the usual time.
+    expect(approvals()?.at(-1)).toMatchObject({ clientId: 'client-C', status: 'waiting' });
+    expect(approvals()?.at(-1)?.worksUntil).toBeUndefined();
+    later(days(7) - 1);
+    expect(await gate(logins[2]!)).toEqual({ state: 'approval_required' });
+  });
+
   it('[RF-IA-MCP-010] C04 Permitir: goes on without another login, and [RF-IA-MCP-010] C06 Só na primeira vez', async () => {
     const { h, gate, signIn, later, answer, approvals } = await pending();
     const login = signIn('J1');

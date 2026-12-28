@@ -5,7 +5,7 @@ import type { McpAccess, McpClientApproval } from './model.ts';
 // a client that was allowed asks nothing.
 
 const HOUR = 60 * 60 * 1000;
-/** A new client works for this long without an answer, once. */
+/** A new client works without an answer for this long after the sign-in, once. */
 export const GRACE_HOURS = 24;
 /** After that it waits this long for the answer, stopped. */
 export const WAITING_DAYS = 7;
@@ -45,17 +45,23 @@ const kept = (approvals: ReadonlyArray<McpClientApproval>): ReadonlyArray<McpCli
 export const closeApprovals = (access: McpAccess, isClosed: (approval: McpClientApproval) => boolean): ReadonlyArray<McpClientApproval> =>
   kept((access.approvals ?? []).map((each) => (isClosed(each) ? { ...each, status: 'closed' as const } : each)));
 
-/** The first call of a login: nothing for a client that already waits or was allowed, or a new request to the person. */
-export const requestApproval = (access: McpAccess, { clientId, clientName, site }: McpClientIdentity, connectionId: string, now: Date): McpApprovalChange => {
+/**
+ * The first call of a login: nothing for a client that already waits or was allowed, or a new request to the person.
+ *
+ * The first hours count from the sign-in and not from this call: one click can sign in many clients, and whoever registered
+ * them would use one a day.
+ */
+export const requestApproval = (access: McpAccess, { clientId, clientName, site }: McpClientIdentity, { connectionId, signedInAt }: { readonly connectionId: string; readonly signedInAt: number }, now: Date): McpApprovalChange => {
   const before = approvalOf(access, clientId);
   if (before && approvalState(before, now) !== 'over') return { approvals: access.approvals ?? [], closed: [] };
+  const worksUntil = Math.min(signedInAt * 1000, now.getTime()) + GRACE_HOURS * HOUR;
   const request: McpClientApproval = {
     clientId,
     connectionId,
     name: clientName,
     ...(site ? { site } : {}),
     requestedAt: now.toISOString(),
-    ...(before ? {} : { worksUntil: new Date(now.getTime() + GRACE_HOURS * HOUR).toISOString() }),
+    ...(before || worksUntil <= now.getTime() ? {} : { worksUntil: new Date(worksUntil).toISOString() }),
     status: 'waiting',
   };
   const others = (access.approvals ?? []).filter((each) => each !== before);
