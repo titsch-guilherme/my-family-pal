@@ -46,8 +46,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `fd43e3171` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#514; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `5248f3f6c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#599; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E3 | 2026-12-28 | `SHA_JORNADA` | Local (Vitest) | passou | PR da jornada do cliente MCP; os três casos com o texto da r52; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E4 | 2026-12-28 | `SHA_JORNADA` | dev (Playwright, deploy de `7ef8f29bb`) | passou | PR da jornada do cliente MCP: `04-cliente-mcp`, papel Suporte; cobre C01 |
+| E3 | 2026-12-28 | `17a748f1443ee6cae3cbb6c8efb56aaa63a8a707` | Local (Vitest) | passou | PR da jornada do cliente MCP; os três casos com o texto da r52; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E4 | 2026-12-28 | `17a748f1443ee6cae3cbb6c8efb56aaa63a8a707` | dev (Playwright, deploy de `7ef8f29bb`) | passou | PR da jornada do cliente MCP: `04-cliente-mcp`, papel Suporte; cobre C01 |
 
 ## 3. RNF verificados junto
 
