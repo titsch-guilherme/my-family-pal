@@ -110,7 +110,11 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
     @Test("[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil")
     func avatar() async throws {
         let (v, _) = await screen()
-        try v.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == T.profileTitle }).tap()
+        let button = try v.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == T.profileTitle })
+        // The 48 pt target is the button's own content, not a frame around it (DIV-2391).
+        let target = try button.labelView().find(MfpAvatar.self).fixedFrame()
+        #expect(target.width == 48 && target.height == 48)
+        try button.tap()
         #expect(nav.routes == [.account])
     }
 

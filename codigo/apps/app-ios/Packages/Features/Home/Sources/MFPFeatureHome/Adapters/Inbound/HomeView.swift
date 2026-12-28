@@ -92,10 +92,12 @@ struct HomeView: View {
         MfpTopBar(greeting, overline: Self.longDate(model.now.date), large: true, actions: {
             if wide, model.context.value != nil { MfpIconButton(T.dataRefresh, glyph: MfpGlyph.refresh) { Task { await pullToRefresh() } } }
             if !name.isEmpty {
-                Button { navigator.go(to: .account) } label: { MfpAvatar(name, size: .small) }
+                Button { navigator.go(to: .account) } label: {
+                    // Inside the button, so the whole 48 pt answers the touch and not only the 32 pt avatar (DIV-2391).
+                    MfpAvatar(name, size: .small).frame(width: 48, height: 48).contentShape(.rect)
+                }
                     .buttonStyle(.plain)
-                    .frame(width: 48, height: 48)
-                    // The 32 pt avatar ends at the content's edge, as in the prototype; the 48 pt target goes past it.
+                    // The avatar ends at the content's edge, as in the prototype; the target goes past it.
                     .padding(.trailing, -8)
                     .accessibilityLabel(T.profileTitle)
             }

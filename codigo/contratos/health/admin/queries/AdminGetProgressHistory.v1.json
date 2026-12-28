@@ -205,7 +205,12 @@
                     ]
                   },
                   "isGoalInitial": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Valor inicial do objetivo pedido em `goalId`; sem `goalId`, de qualquer objetivo do membro."
+                  },
+                  "isOtherGoalInitial": {
+                    "type": "boolean",
+                    "description": "Com `goalId`: valor inicial de outro objetivo da mesma medida, que também conta para este (RN-SAU-PROGRESSO-008). Não é excluído sozinho. Ausente nos outros casos."
                   },
                   "createdBy": {
                     "type": "string",

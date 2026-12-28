@@ -18,6 +18,8 @@ public struct HomeSnapshot: Codable, Equatable, Sendable {
 public protocol HomeStore: Sendable {
     func snapshot() async -> HomeSnapshot?
     func keep(_ snapshot: HomeSnapshot) async
+    /// The last state goes with the family it is of (DIV-1998); the days celebrated stay with their member.
+    func erase() async
     /// The last day whose completion was celebrated on this device (RN-INI-PAINEL-008).
     func lastCelebrated(memberId: String) async -> LocalDate?
     func celebrated(memberId: String, on date: LocalDate) async

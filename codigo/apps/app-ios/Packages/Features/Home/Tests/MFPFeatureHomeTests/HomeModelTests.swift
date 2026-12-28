@@ -516,6 +516,16 @@ import Testing
         #expect(await store.snapshot() == nil)
     }
 
+    @Test("[RF-IDF-FAMILIA-008] C01 (DIV-1998) o que o aparelho guardou da família anterior não abre de novo")
+    func eraseTheKept() async {
+        let cache = InMemoryCacheStore(), store = DeviceHomeStore(cache: cache)
+        let m = make(Service(), store: store)
+        await m.start(HomeLaunched())
+        #expect(await store.snapshot() != nil)
+        await m.leftFamily()
+        #expect(await store.snapshot() == nil && m.panel == nil)
+    }
+
     @Test("(DIV-2100) sair da conta apaga também o nome da saudação")
     func sessionEnds() async {
         let m = await started()

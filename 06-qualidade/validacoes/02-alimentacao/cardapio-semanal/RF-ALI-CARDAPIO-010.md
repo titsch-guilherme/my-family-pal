@@ -57,11 +57,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Replicar uma refeição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-010.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Replicar uma refeição | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio010Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Replicar uma refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio010Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Replicar uma refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio010Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C01 Replicar uma refeição | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-010.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Cópia independente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-010.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Cópia independente | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio010Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Cópia independente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio010Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Cópia independente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio010Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C02 Cópia independente | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-010.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `bb2af63ee` | Local (Vitest) | passou | PR do web do cardápio (branch `claude/project-thread-wd46ha`): "Repetir" ganhou a escolha da refeição de destino (DIV-205); módulo `menu` do web-app e command-side do `servico-alimentacao` |
 | E4 | 2026-12-25 | `7a7fce277` | Nuvem (JVM, Gradle) | passou | PR do Cardápio no Android (branch `claude/project-thread-i6zw6f`); suíte `app-android/unit-jvm` do 02: 2.578 testes, nenhuma falha; "Repetir" com a refeição de destino |
+| E5 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Menu` 115 de 115. C01: o jantar de segunda vai para o almoço de terça, e o mesmo dia vale noutra refeição (DIV-205) |
 
 ## 3. RNF verificados junto
 

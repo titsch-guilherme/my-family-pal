@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.menu.domain.AmountChange
@@ -59,6 +60,20 @@ class RfAliCardapio014Test : MenuScreenTest() {
         s.exists("Para você: 150 g de pão francês")
         s.exists("Para você: 60 g de arroz branco cru")
         assertEquals(2, s.count("Para você", substring = true))
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-014) C08 quem saiu da família não aparece entre as quantidades (DIV-2121)`() {
+        val s = screens(
+            MenuWorld { real ->
+                object : MenuGateway by real {
+                    override suspend fun getContext() = real.getContext().map { c -> c?.copy(members = c.members.filter { it.memberId != "marina" }) }
+                }
+            }.withFlexible(),
+        )
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        assertEquals(listOf("60", "46"), listOf("Você", "Lia").map { valueOf(riceOf(it)) })
+        s.absent("marina", substring = true)
     }
 
     @Test

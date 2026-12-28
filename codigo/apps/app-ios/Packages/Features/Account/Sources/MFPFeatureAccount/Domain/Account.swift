@@ -31,6 +31,8 @@ public struct AccountError: Error, Equatable, Sendable {
     public let code: String?
     public init(_ code: String? = nil) { self.code = code }
     public static let reauthenticationRequired = "reauthentication-required"
+    /// The request did not reach the service.
+    public static let noConnection = "no-connection"
 }
 
 public enum AccountRules {
@@ -56,6 +58,24 @@ public enum AccountRules {
     public static func afterTerms(_ context: AccountContext?) -> StartDestination { context?.familyName == nil ? .createFamily : .home }
 
     public static func firstName(_ name: String) -> String { name.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? "" }
+}
+
+/// What the device keeps of the person's family, for the app to open without a connection (FL-IDF-AUTH-02 E2, DIV-2210) and
+/// the account to open the person's own profile (RN-APP-DADOS-001, DIV-2166). The Family module keeps it; the app connects the two.
+public struct SavedProfile: Sendable {
+    /// The member, only when the profile itself is kept.
+    public let memberId: @Sendable () async -> String?
+    /// The person had accepted the terms and was in a family at the last reading.
+    public let hasFamily: @Sendable () async -> Bool
+    /// The service says this account is in a family, and whether the app may open with it (no new terms to accept).
+    public let remember: @Sendable (Bool) async -> Void
+    /// The service says this account is in no family: what is kept of one leaves.
+    public let forget: @Sendable () async -> Void
+    public init(memberId: @escaping @Sendable () async -> String?, hasFamily: @escaping @Sendable () async -> Bool,
+                remember: @escaping @Sendable (Bool) async -> Void, forget: @escaping @Sendable () async -> Void) {
+        self.memberId = memberId; self.hasFamily = hasFamily; self.remember = remember; self.forget = forget
+    }
+    public static let none = SavedProfile(memberId: { nil }, hasFamily: { false }, remember: { _ in }, forget: {})
 }
 
 /// Port to the service. `getMyContext` returns `nil` when there is no account yet.

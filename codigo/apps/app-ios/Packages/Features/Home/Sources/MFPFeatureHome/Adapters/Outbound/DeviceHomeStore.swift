@@ -19,6 +19,9 @@ public struct DeviceHomeStore: HomeStore, @unchecked Sendable {
         if let data = try? JSONEncoder().encode(snapshot) { await cache.set(data, forKey: Self.key) }
     }
 
+    /// The cache only erases everything at once: nothing readable is left under the key.
+    public func erase() async { await cache.set(Data(), forKey: Self.key) }
+
     private static func celebratedKey(_ memberId: String) -> String { "mfp.home.celebrated.\(memberId)" }
 
     public func lastCelebrated(memberId: String) async -> LocalDate? {
@@ -35,6 +38,7 @@ public actor InMemoryHomeStore: HomeStore {
     public init(_ snapshot: HomeSnapshot? = nil) { kept = snapshot }
     public func snapshot() -> HomeSnapshot? { kept }
     public func keep(_ snapshot: HomeSnapshot) { kept = snapshot }
+    public func erase() { kept = nil }
     public func lastCelebrated(memberId: String) -> LocalDate? { days[memberId] }
     public func celebrated(memberId: String, on date: LocalDate) { days[memberId] = date }
 }

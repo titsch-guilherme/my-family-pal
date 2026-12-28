@@ -122,11 +122,12 @@ export interface FinishSummary {
   readonly musclesSecondary: ReadonlyArray<MuscleGroup>;
   readonly records: ReadonlyArray<SessionRecord>;
   readonly nextWorkoutId: string | null;
+  readonly workoutUpdated: boolean;
   readonly createdWorkoutId: string | null;
 }
 
 /** Summary of a saved session with the member's sessions and plan as the command holds them after saving. */
-export const finishSummary = (work: Work, session: Session, locale: Locale, createdWorkoutId: string | null): FinishSummary => {
+export const finishSummary = (work: Work, session: Session, locale: Locale, taken: Pick<FinishSummary, 'workoutUpdated' | 'createdWorkoutId'>): FinishSummary => {
   const worked = session.exercises.filter((e) => e.sets.some(done));
   const primary = [...new Set(worked.flatMap((e) => e.primaryMuscles))];
   const secondary = [...new Set(worked.flatMap((e) => e.secondaryMuscles))].filter((m) => !primary.includes(m));
@@ -146,6 +147,7 @@ export const finishSummary = (work: Work, session: Session, locale: Locale, crea
     musclesSecondary: secondary,
     records,
     nextWorkoutId: nextWorkoutId(plan, local, doneToday),
-    createdWorkoutId,
+    workoutUpdated: taken.workoutUpdated,
+    createdWorkoutId: taken.createdWorkoutId,
   };
 };

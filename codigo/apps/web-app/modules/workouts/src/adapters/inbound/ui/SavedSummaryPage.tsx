@@ -87,7 +87,7 @@ function SavedSummary({ household, saved }: SavedData) {
     try {
       const result = await uc.takeToWorkout(saved.sessionId, options);
       setSettled(result);
-      snackbar(result === 'updated' ? { text: t.summary.workoutUpdated } : { text: t.summary.workoutChanged, tone: 'error' });
+      snackbar(result === 'updated' ? { text: t.summary.workoutUpdated } : { text: t.summary.workoutEdited, tone: 'error' });
       // The workout and the list follow the versions the command answered (ADR-0078).
       void client.invalidateQueries({ queryKey: keys.all });
     } catch {

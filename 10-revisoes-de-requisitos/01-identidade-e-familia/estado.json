@@ -5762,6 +5762,34 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "divergencias": [
+            "DIV-1991"
+          ],
+          "hash": "c437d4a65ff0831b",
+          "hash_anterior": "58f39eb419deba86",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-1991"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "divergencias": [
+            "DIV-2241"
+          ],
+          "hash": "7e5968b08e8671a3",
+          "hash_anterior": "c437d4a65ff0831b",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-2241"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
           "divergencias": [
             "DIV-2380"
@@ -5783,6 +5811,20 @@
           "hash": "92f332a1a9f2f43c",
           "hash_anterior": "58f39eb419deba86",
           "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
+          "divergencias": [
+            "DIV-2380"
+          ],
+          "hash": "5b7eb2874c20018a",
+          "hash_anterior": "7e5968b08e8671a3",
+          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
         }
       ],
       "decisao": "aprovado",
@@ -5790,7 +5832,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "92f332a1a9f2f43c"
+      "hash": "5b7eb2874c20018a"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

@@ -47,6 +47,10 @@ class RfSauProgresso006ScreenTest {
         record(app)
         assertEquals("theo", app.state.entries.single { it.memberId == "theo" && it.value == 40.0 }.authorId)
         app.sees("40 m", "Hoje, 8 dez")
+        // Only him to choose: "De quem são os dados" is not there (RN-SAU-OBJETIVO-008).
+        assertFalse(app.hasControl("Você"))
+        app.measures()
+        assertFalse(app.hasControl("Você"))
     }
 
     @Test

@@ -44,7 +44,7 @@ struct RootView: View {
         }
         // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
         .onChange(of: router.entry == nil) { _, inMainArea in
-            if inMainArea { Task { await dependencies.connectPreferences() } }
+            Task { if inMainArea { await dependencies.connectPreferences() } else { await dependencies.leftMainArea() } }
         }
         .fullScreenCover(item: inviteBinding) { invite in
             // Aceitar convite (RF-IDF-CONVITE-009 a -014), por cima de qualquer tela, com ou sem sessão: tela de entrada do
@@ -73,6 +73,7 @@ struct RootView: View {
     @ViewBuilder private func entryView(_ route: MFPNavigation.Route) -> some View {
         switch route {
         case .intro: dependencies.account.makeIntroView(navigator: router)
+        case .accountBlocked: dependencies.account.makeBlockedView(navigator: router)
         case .accountStart: dependencies.account.makeStartView(navigator: router)
         case .accountTerms: dependencies.account.makeTermsView(navigator: router)
         default: dependencies.family.makeCreateFamilyView(navigator: router)

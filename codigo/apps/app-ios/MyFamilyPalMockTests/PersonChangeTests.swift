@@ -33,9 +33,12 @@ import Testing
     func anotherFamily() async {
         let d = await openedHome()
         #expect(d.homeModel.context.isReady)
+        await d.family.rememberFamily(true)  // as the accepted invite does
         await d.router.familyChanged()
         #expect(!d.homeModel.context.isReady)
         #expect(await d.cache.value(forKey: "old") == nil)
+        // The accepted invite is known before the badge is read, so the app opens without a connection (DIV-2210).
+        #expect(await d.cache.value(forKey: "family.member.v1") == Data([1]))
         for _ in 0..<200 where DestinationBadges.shared.badges[.family] == nil { try? await Task.sleep(for: .milliseconds(10)) }
         #expect(DestinationBadges.shared.badges[.family]?.count == 1)
         await d.homeModel.start(d.homeLaunched)

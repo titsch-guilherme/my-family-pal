@@ -194,6 +194,12 @@ public final class HomeModel {
         sessionName = nil
     }
 
+    /// The person left the family (DIV-1998): the next one does not open with what the device kept of it.
+    public func leftFamily() async {
+        reset()
+        await store.erase()
+    }
+
     /// The person changed family (DIV-2101): nothing read stays, a read still travelling is dropped, and the next `start` reads again.
     public func reset() {
         reading += 1

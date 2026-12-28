@@ -18,6 +18,9 @@ public final class FoodsModule: Sendable {
     /// Real service: HTTP over the `nutrition` contracts.
     public convenience init(client: APIClient) { self.init(gateway: HTTPFoodsGateway(client: client)) }
 
+    /// The person left the account: the diary's member and day and the target being adjusted leave with them (RN-IDF-AUTH-007).
+    @MainActor public func signedOut() { changes.signedOut() }
+
     /// Food → Alimentos (the catalog); `initial` opens screens over the list (Cadastrar alimento from a recipe), and
     /// `onCreateDone` goes back to who opened the form, with the food registered.
     @MainActor public func makeRootView(sectionNav: AnyView? = nil, initial: [FoodsScreen] = [],

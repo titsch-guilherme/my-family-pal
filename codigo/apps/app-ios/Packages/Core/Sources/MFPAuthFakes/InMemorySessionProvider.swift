@@ -13,6 +13,7 @@ public actor InMemorySessionProvider: SessionProvider {
 
     private var session: Session?
     private let defaultsKey: String?
+    private var blocked = false
 
     public init(token: String? = nil, defaultsKey: String? = nil) {
         self.defaultsKey = defaultsKey
@@ -33,9 +34,16 @@ public actor InMemorySessionProvider: SessionProvider {
     }
 
     public func signOut() async { save(nil) }
+    public func isBlocked() async -> Bool { blocked }
+    public func block() async {
+        guard session != nil else { return }
+        save(nil)
+        blocked = true
+    }
 
     private func save(_ value: Session?) {
         session = value
+        blocked = false
         if let key = defaultsKey { UserDefaults.standard.set(value?.userId, forKey: key) }
     }
 }

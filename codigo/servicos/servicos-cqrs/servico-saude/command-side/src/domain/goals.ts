@@ -51,12 +51,13 @@ const requireMeasure = (measureId: string, pointer: string): Measure => {
   return m;
 };
 
+/** Most recent entry by date, the last created on a tie. */
+const latestOf = (entries: ReadonlyArray<ProgressEntry>): ProgressEntry | undefined =>
+  [...entries].sort((a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)).at(-1);
+
 /** Current value of a goal: its most recent entry by date, the last created on a tie (RN-SAU-PROGRESSO-003). */
 export const currentEntry = (goal: Goal, entries: ReadonlyArray<ProgressEntry>): ProgressEntry | undefined =>
-  entries
-    .filter((e) => e.goalIds.includes(goal.id))
-    .sort((a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
-    .at(-1);
+  latestOf(entries.filter((e) => e.goalIds.includes(goal.id)));
 
 /** Target reached in the goal's direction (RN-SAU-OBJETIVO-004); the state only changes if the person accepts. */
 export const targetReached = (goal: Goal, current: number): boolean =>
@@ -64,6 +65,15 @@ export const targetReached = (goal: Goal, current: number): boolean =>
 
 const activeGoalsOf = (work: Work, memberId: string, key: string): Goal[] =>
   work.all('GOAL', memberId).filter((g) => g.status === 'active' && measureKey(g) === key);
+
+/**
+ * Goals the initial value of a new one also counts for: the active ones of the measure, when it differs from the latest
+ * entry. An equal value stays only in the new goal, so the point is not repeated in the others (RN-SAU-PROGRESSO-008).
+ */
+const goalsOfInitialValue = (work: Work, memberId: string, key: string, value: number): string[] => {
+  const latest = latestOf(work.all('ENTRY', memberId).filter((e) => measureKey(e) === key));
+  return latest?.value === value ? [] : activeGoalsOf(work, memberId, key).map((g) => g.id);
+};
 
 /** Goals whose target the new value reached (the app warns and offers to complete, RN-SAU-OBJETIVO-005). */
 const reachedGoals = (work: Work, goalIds: ReadonlyArray<string>, memberId: string): string[] => {
@@ -162,7 +172,8 @@ const goalMeasure = (input: GoalInput): { measureId: string | null; performanceN
 
 /**
  * CMD-CreateGoal (RF-SAU-OBJETIVO-002, -007): the initial value becomes the first entry (today); the target must differ
- * from it; the deadline, if any, is in the future.
+ * from it; the deadline, if any, is in the future. That entry may count for the other goals of the measure too
+ * (`goalsOfInitialValue`).
  */
 export const createGoal = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: GoalInput) => {
   assertAccess(directory, actor, input.memberId);
@@ -187,7 +198,7 @@ export const createGoal = (work: Work, directory: FamilyDirectory, actor: Direct
     date: work.today,
     source: 'goal_initial',
     assessmentId: null,
-    goalIds: [goalId],
+    goalIds: [goalId, ...goalsOfInitialValue(work, input.memberId, measureKey(target), input.initialValue)],
   });
   const goal: Goal = {
     kind: 'GOAL',

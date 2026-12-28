@@ -36,6 +36,13 @@ public final class WorkoutsModule: Sendable {
     /// A pessoa saiu da conta: as sessões em andamento saem do aparelho com ela.
     public func signedOut() async { await useCases.signedOut() }
 
+    /// The person left the family but not the account: who they are and what was read of that family are read again. The
+    /// sessions on the device stay, because they may still have sets to send.
+    public func leftFamily() async { await useCases.leftFamily() }
+
+    /// A conta foi bloqueada: também sai o que ainda não tinha sido enviado (RN-IDF-AUTH-015).
+    public func accountBlocked() async { await useCases.accountBlocked() }
+
     /// Raiz de Saúde → Treinos; `sectionNav` é o seletor de seção do destino Saúde (o app o desenha) e `onDepthChange`
     /// avisa quando a tela sai da raiz (para esconder a TabBar no celular).
     /// `sessionBar`: o cartão do treino em andamento, que pede para abrir a execução (RF-SAU-EXECUCAO-015).
