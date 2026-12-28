@@ -48,15 +48,14 @@ name: entrar no web-app pelo Safari com a conta de teste
       APAGAR: "não"
 # Confere o que ficou nos campos antes de entrar. Contorno do simulador, só para entrar com a conta de teste.
 # O e-mail vem antes: a senha digitada sem o foco cai nele, e ele também já saiu cortado (2026-12-18: só "e2" no campo).
-# Sem senha, o botão fica desabilitado. Tenta até três vezes.
+# A senha aparece como bolinhas, uma por caractere: tem de haver uma para cada (2026-12-28: só parte dela entrou, o botão
+# ficou habilitado e o web-app respondeu "E-mail ou senha incorretos"). Tenta até três vezes.
 - repeat:
     times: 3
     while:
-      visible:
-        text: "Entrar com e-mail"
-        enabled: false
+      notVisible: ${SENHA.replace(/./g, '•')}
     commands:
-      - evalScript: ${console.log('CONTORNO DO TECLADO, a senha não entrou no Safari, senha preenchida de novo')}
+      - evalScript: ${console.log('CONTORNO DO TECLADO, a senha não entrou inteira no Safari, senha preenchida de novo')}
       - runFlow:
           when:
             notVisible: ${EMAIL}

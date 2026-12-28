@@ -39,6 +39,9 @@
 .admin-usage__actions { display: flex; justify-content: flex-end; gap: var(--mfp-space-2); margin-top: var(--mfp-space-3); }
 .admin-usage__history { margin-top: var(--mfp-space-2); }
 .admin-usage__revert { white-space: nowrap; }
+.admin-usage__mcp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mfp-space-2); margin-top: var(--mfp-space-3); }
+.admin-usage__mcp-actions:empty { display: none; }
+.admin-usage__mcp-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mfp-space-2); }
 @media (max-width: 1199px) {
   .admin-usage__grid { grid-template-columns: minmax(0, 1fr); }
 }

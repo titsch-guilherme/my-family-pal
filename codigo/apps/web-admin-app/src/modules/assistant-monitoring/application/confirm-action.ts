@@ -1,24 +1,24 @@
-import type { FamilyAction, FamilyAssistant, PendingFamilyActionStore } from '../domain/family-assistant.ts';
+import type { PendingActionStore, TwoStepActions } from '../domain/confirmed-action.ts';
 import { SettingsRefusal } from '../domain/settings.ts';
 import type { ChangeOutcome } from './change-settings.ts';
 
-export interface ConfirmFamilyAction {
-  confirm(action: FamilyAction): Promise<ChangeOutcome>;
+export interface ConfirmAction<TAction> {
+  confirm(action: TAction): Promise<ChangeOutcome>;
   /** The action that waited for this sign-in, or `null` when there is none for it. */
-  waiting(confirmationId: string | null): FamilyAction | null;
-  resume(action: FamilyAction, confirmationId: string): Promise<void>;
+  waiting(confirmationId: string | null): TAction | null;
+  resume(action: TAction, confirmationId: string): Promise<void>;
 }
 
 const signInNeeded = (error: unknown): boolean => error instanceof SettingsRefusal && error.reason === 'sign-in-needed';
 
-export function createConfirmFamilyAction(deps: { readonly family: FamilyAssistant; readonly pending: PendingFamilyActionStore; readonly now: () => number }): ConfirmFamilyAction {
-  const { family, pending, now } = deps;
+export function createConfirmAction<TAction>(deps: { readonly actions: TwoStepActions<TAction>; readonly pending: PendingActionStore<TAction>; readonly now: () => number }): ConfirmAction<TAction> {
+  const { actions, pending, now } = deps;
   return {
     async confirm(action) {
-      const { confirmationId, expiresAt, signInNeeded: needed } = await family.prepare(action);
+      const { confirmationId, expiresAt, signInNeeded: needed } = await actions.prepare(action);
       if (!needed) {
         try {
-          await family.execute(action, confirmationId);
+          await actions.execute(action, confirmationId);
           return { status: 'done' };
         } catch (error) {
           // The recent sign-in ran out between the two steps: the API keeps the confirmation for the next one.
@@ -35,7 +35,7 @@ export function createConfirmFamilyAction(deps: { readonly family: FamilyAssista
     },
     async resume(action, confirmationId) {
       try {
-        await family.execute(action, confirmationId);
+        await actions.execute(action, confirmationId);
       } catch (error) {
         // Asking to sign in again here could go round in circles: tell the operator that nothing changed.
         throw signInNeeded(error) ? new SettingsRefusal('not-done', { cause: error }) : error;

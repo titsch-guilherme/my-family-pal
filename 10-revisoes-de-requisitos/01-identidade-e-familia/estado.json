@@ -5815,59 +5815,17 @@
         },
         {
           "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
+          "data": "2026-12-28",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
+          "regra": "DEC-054: o texto é o da tela aprovada",
           "divergencias": [
-            "DIV-2380"
+            "DIV-1470"
           ],
-          "hash": "e8a6c96de02eb721",
-          "hash_anterior": "45f9c199057ac56a",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
-        },
-        {
-          "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
-          "divergencias": [
-            "DIV-2380"
-          ],
-          "hash": "92f332a1a9f2f43c",
-          "hash_anterior": "58f39eb419deba86",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
-        },
-        {
-          "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
-          "divergencias": [
-            "DIV-2380"
-          ],
-          "hash": "5b7eb2874c20018a",
-          "hash_anterior": "7e5968b08e8671a3",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
-        },
-        {
-          "rodada": "2026-12-26-r37",
-          "data": "2026-12-27",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso",
-          "divergencias": [
-            "DIV-2380"
-          ],
-          "hash": "5b7eb2874c20018a",
+          "hash": "a76691631e6cf45f",
           "hash_anterior": "6db02338eef798af",
-          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso); DIV-2380"
+          "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-1470"
         },
         {
           "rodada": "2026-12-26-r37",
@@ -5875,28 +5833,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "regra": "DEC-054: o texto é o da tela aprovada",
           "divergencias": [
-            "DIV-2194"
+            "DIV-1470"
           ],
-          "hash": "978f04dbd3d808d7",
-          "hash_anterior": "7e5968b08e8671a3",
-          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-2194"
-        },
-        {
-          "rodada": "2026-12-26-r37",
-          "data": "2026-12-28",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: valem os RFs e a r41 do 03 já aprovados (DEC-2293, DEC-2296)",
-          "divergencias": [
-            "DIV-2194",
-            "DIV-2187"
-          ],
-          "hash": "e06ac55ab39ffb4c",
-          "hash_anterior": "978f04dbd3d808d7",
-          "feedback": "correção mecânica (DEC-054: valem os RFs e a r41 do 03 já aprovados (DEC-2293, DEC-2296)); DIV-2194, DIV-2187"
+          "hash": "5fcb0ebc97b518d6",
+          "hash_anterior": "4db4e7163f4d9b6b",
+          "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-1470"
         }
       ],
       "decisao": "aprovado",
@@ -5904,7 +5847,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4db4e7163f4d9b6b"
+      "hash": "5fcb0ebc97b518d6"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

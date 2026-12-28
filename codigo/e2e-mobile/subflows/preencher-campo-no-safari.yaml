@@ -7,7 +7,8 @@ appId: ${APP_ID}
 name: preencher um campo no Safari
 ---
 - runFlow: fechar-teclado-no-safari.yaml
-# O rótulo e o campo têm o mesmo texto; o campo vazio é o último. Tocar no rótulo depende de a página passar o foco.
+# O rótulo e o campo têm o mesmo texto; o campo vazio é o último. O campo já preenchido mostra o valor, e não o rótulo:
+# aí o toque vai no rótulo, que passa o foco ao campo com o cursor no fim, onde o apagar começa.
 - tapOn:
     text: ${CAMPO}
     index: -1

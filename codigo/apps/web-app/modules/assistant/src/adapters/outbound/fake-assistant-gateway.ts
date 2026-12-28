@@ -2,7 +2,7 @@
 // approved prototype (`?state=`), with the conversations of
 // 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json.
 
-import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
+import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary, McpAccess } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState, Rating } from '../../domain/conversation.ts';
 import { adjustedPlan, lunch, lunchOfThePhoto, planOfLia, snackOfLia, replacedSoup, snackToCheck, soupReady, soupToSolve, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
 import { day, dayOfLia, emptyDay, week, weight, workoutOfToday } from './prototype-views.ts';
@@ -346,6 +346,16 @@ const action = (occurredAt: string, summary: string, more: Partial<AssistantActi
 const LIA = { target: { displayName: 'Lia' }, confirmation: 'proposal' } as const;
 const prototypeActions = (state: string): readonly AssistantAction[] => {
   if (state === 'vazia') return [];
+  if (state === 'mcp') {
+    const client = { name: 'Claude' };
+    return [
+      action(at(0, 12, 40), 'Excluiu a receita Sopa de legumes', { confirmation: 'confirmed', client }),
+      action(at(0, 12, 20), 'Registrou o lanche da tarde', { target: LIA.target, client }),
+      action(at(0, 12, 10), 'Registrou o peso', { client }),
+      action(at(1, 18, 30), 'Criar um convite', { outcome: 'declined', client }),
+      action(at(1, 9, 10), 'Cancelou o convite do Pedro', { confirmation: 'confirmed' }),
+    ];
+  }
   if (state === 'membro') return [action(at(0, 16, 10), 'Registrou o lanche da tarde', LIA), action(at(0, 13, 10), 'Registrou o almoço', { confirmation: 'proposal' })];
   return [
     action(at(0, 12, 10), 'Registrou o peso', { target: { displayName: 'Marina' } }),
@@ -360,6 +370,21 @@ const prototypeActions = (state: string): readonly AssistantAction[] => {
   ];
 };
 
+/** States of the prototypes with someone who was granted. */
+const MCP_STATES: ReadonlySet<string> = new Set(['aviso', 'avisoNovo', 'conectar', 'copiado', 'conectado', 'desconectar', 'desconectado', 'retirarAceite', 'aceiteRetirado', 'comMcp', 'vaziaComMcp', 'mcp']);
+type GrantedMcp = Extract<McpAccess, { readonly access: 'granted' }>;
+const prototypeMcp = (state: string): McpAccess => {
+  if (!MCP_STATES.has(state)) return { access: 'not_granted' };
+  const accepted: GrantedMcp = {
+    access: 'granted',
+    serverUrl: 'https://my-family-pal.com/mcp',
+    notice: { currentVersion: 1, acceptedVersion: 1, acceptedAt: '2026-12-05T14:00:00Z' },
+    clients: [{ connectionId: 'mcp-claude', name: 'Claude', connectedAt: '2026-12-05T14:06:00Z', lastUsedAt: at(0, 12, 40) }],
+  };
+  if (state === 'aviso') return { ...accepted, notice: { currentVersion: 1 }, clients: [] };
+  if (state === 'avisoNovo') return { ...accepted, notice: { ...accepted.notice, currentVersion: 2 } };
+  return state === 'conectar' || state === 'copiado' ? { ...accepted, clients: [] } : accepted;
+};
 export interface FakeAssistantOptions {
   readonly state?: string;
   /** Pause between the events of an answer. */
@@ -369,7 +394,12 @@ export interface FakeAssistantOptions {
 export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAssistantOptions = {}): AssistantGateway {
   const stored = new Map<string, Conversation>();
   for (const conversation of Object.values(PROTOTYPE_CONVERSATIONS)) if (conversation.conversationId) stored.set(conversation.conversationId, conversation);
-  let history = state === 'vazia' ? [] : prototypeHistory();
+  let mcp = prototypeMcp(state);
+  const changeMcp = (change: (granted: GrantedMcp) => GrantedMcp): Promise<void> => {
+    if (mcp.access === 'granted') mcp = change(mcp);
+    return Promise.resolve();
+  };
+  let history = state === 'vazia' || state === 'vaziaComMcp' ? [] : prototypeHistory();
   let next = 0;
   const step = () => new Promise((resolve) => setTimeout(resolve, stepMs));
   const save = (conversationId: string, ...messages: readonly Message[]) => {
@@ -411,6 +441,10 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
       changeParts((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: 'done' } } : part));
       return Promise.resolve('done');
     },
+    mcpAccess: () => Promise.resolve(mcp),
+    acceptMcpNotice: (acceptedVersion) => changeMcp((granted) => ({ ...granted, notice: { ...granted.notice, acceptedVersion, acceptedAt: new Date().toISOString() } })),
+    withdrawMcpNotice: () => changeMcp((granted) => ({ ...granted, notice: { currentVersion: granted.notice.currentVersion }, clients: [] })),
+    disconnectMcpClient: (connectionId) => changeMcp((granted) => ({ ...granted, clients: granted.clients.filter((client) => client.connectionId !== connectionId) })),
     conversations: () => Promise.resolve([...history]),
     deleteConversation: (conversationId) => {
       history = history.filter((item) => item.conversationId !== conversationId);
