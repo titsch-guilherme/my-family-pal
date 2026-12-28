@@ -138,7 +138,8 @@ internal fun DayImpact(s: MenuMealViewModel.State, modifier: Modifier = Modifier
                 ringLabel = ofTarget,
                 sub = ofTarget,
                 over = over,
-                macros = macros.map { m ->
+                // The bars start with the carbs, as in the diary; the text below starts with the protein (prototype Cardapio).
+                macros = macros.sortedBy { it.kind != MfpMacro.Kind.Carboidrato }.map { m ->
                     val name = stringResource(m.name)
                     MfpEnergyMacro(m.kind, name, "", m.percent, stringResource(R.string.diary_macro_of, name, MenuFormat.kcal(m.value), MenuFormat.kcal(m.target)), name.take(1))
                 },

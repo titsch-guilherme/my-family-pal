@@ -71,6 +71,14 @@ class RfAliCardapio015Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-015) C01 as barras do dia vêm na ordem do diário - carboidrato, proteína e gordura`() {
+        val s = flexible()
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        val top = { name: String -> compose.onNode(hasContentDescription("$name: ", substring = true) and SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNode().positionInRoot.y }
+        assertEquals(listOf("Carboidrato", "Proteína", "Gordura"), listOf("Proteína", "Carboidrato", "Gordura").sortedBy(top))
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-015) C01 passar da meta mostra quanto passou`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
