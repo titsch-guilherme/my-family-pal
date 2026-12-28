@@ -290,6 +290,52 @@ import Testing
         #expect(r.nutritionEntry == .memberTargets(memberId: "marina"))
     }
 
+    @Test("[RF-INI-PAINEL-002] C03 the ring of a member opens the Diário on them")
+    func memberDiary() {
+        let r = router()
+        r.go(to: .memberDiary(memberId: "marina"))
+        #expect(r.selectedTab == .nutrition && r.section(of: .nutrition) == .diary)
+        #expect(r.nutritionEntry == .memberDiary(memberId: "marina"))
+    }
+
+    @Test("[RF-INI-PAINEL-003] C01 Cardápio de hoje opens the Cardápio on today, again on each tap")
+    func menuToday() {
+        let r = router()
+        r.go(to: .menuToday)
+        let first = r.nutritionEntries
+        #expect(r.section(of: .nutrition) == .menu)
+        #expect(r.nutritionEntry == .menuToday)
+        r.select(.home)
+        r.go(to: .menuToday)
+        #expect(r.nutritionEntries == first + 1)
+    }
+
+    @Test("[RF-INI-PAINEL-004] C02 Voltar ao treino opens Treinos on the workout in progress")
+    func workoutInProgress() {
+        let r = router()
+        r.go(to: .workoutInProgress(workoutId: "W-A"))
+        #expect(r.selectedTab == .health && r.section(of: .health) == .workouts)
+        #expect(r.workoutToResume == WorkoutToResume(workoutId: "W-A"))
+    }
+
+    @Test("[RF-INI-PASSOS-004] C04 Criar objetivo opens Objetivos on the creation, once")
+    func createGoal() {
+        let r = router()
+        r.go(to: .goalCreate)
+        #expect(r.selectedTab == .health && r.section(of: .health) == .goals)
+        #expect(r.creatingGoal)
+        r.sessionEnded()
+        #expect(!r.creatingGoal)
+    }
+
+    @Test("the routes of the Home's panel belong to the destination of their module (ADR-0051)")
+    func panelRoutesHaveOwner() {
+        #expect(Tab.of(.memberDiary(memberId: "marina")) == .nutrition)
+        #expect(Tab.of(.menuToday) == .nutrition)
+        #expect(Tab.of(.workoutInProgress(workoutId: nil)) == .health)
+        #expect(Tab.of(.goalCreate) == .health)
+    }
+
     @Test("[RF-APP-NAV-010] C04 Preferências opens over the own profile, and from elsewhere as the Family root's next screen")
     func preferencesRoute() {
         let r = router()

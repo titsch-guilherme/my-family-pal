@@ -225,4 +225,29 @@ import Testing
         #expect(await service.kept.navigationOrder?.value == ["family"])
         #expect(phone.preferences.navigationOrder?.value == ["family"])
     }
+
+    @Test("[RF-INI-PAINEL-008] C07 do recorde fica o maior, venha de onde vier")
+    func largestRecord() async {
+        let backend = Backend(remote: MemberPreferences(homeBestStreak: Timed(20, at: "2026-12-01T00:00:00Z")))
+        let s = store()
+        await s.configure(backend, member: "u-1").value
+        await s.update(homeBestStreak: 12).value
+        #expect(s.preferences.homeBestStreak?.value == 20)
+        await s.update(homeBestStreak: 21).value
+        #expect(s.preferences.homeBestStreak?.value == 21)
+        #expect(await backend.saved.last?.homeBestStreak?.value == 21)
+    }
+
+    @Test("[RF-INI-PAINEL-008] C07 dois recordes esperando a conexão: vai só o maior")
+    func largestQueued() async {
+        let backend = Backend(failures: 100)
+        let s = store()
+        await s.configure(backend, member: "u-1").value
+        await s.update(homeBestStreak: 9).value
+        await s.update(homeBestStreak: 5).value
+        #expect(s.preferences.homeBestStreak?.value == 9)
+        await backend.setFailures(0)
+        await s.retry()
+        #expect(await backend.saved.last?.homeBestStreak?.value == 9)
+    }
 }

@@ -51,6 +51,7 @@ public enum NutritionContracts {
     public static let getBaseRecipe = q("GetBaseRecipe")
     public static let addRecipeToFamily = c("AddRecipeToFamily")
 
+    public static let getHomeNutritionSummary = q("GetHomeNutritionSummary")
     public static let getWeeklyMenu = q("GetWeeklyMenu")
     public static let generateWeeklyMenu = c("GenerateWeeklyMenu")
     public static let updateMenuMeal = c("UpdateMenuMeal")

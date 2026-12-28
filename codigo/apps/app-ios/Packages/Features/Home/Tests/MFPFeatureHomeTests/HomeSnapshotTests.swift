@@ -20,59 +20,150 @@ import UIKit
     /// 18:42 de 8 de dezembro no fuso do aparelho: a hora dos dados guardados no protótipo ("mostrando dados de 18:42").
     private static let savedAt = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 18, minute: 42))!
 
-    private func capturar(_ id: String, estado: String? = nil, offline: Bool = false, dispensado: String? = nil,
-                          snackbar: String? = nil, carregando: Bool = false) async throws {
+    private final class Relogio { var agora: LocalDateTime; init(_ agora: LocalDateTime) { self.agora = agora } }
+
+    /// `agir`: what the person did before the picture; `rolar`: the end of the screen, where the shortcuts are.
+    private func capturar(_ id: String, estado: String? = nil, hora: LocalDateTime? = nil, pessoa: HomeContext? = nil, offline: Bool = false,
+                          aba: GuideTabId? = nil, atalhos: [ShortcutOption] = [], snackbar: String? = nil, carregando: Bool = false,
+                          tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases, rolar: Bool = false,
+                          agir: (HomeModel, (LocalDateTime) -> Void) async -> Void = { _, _ in }) async throws {
         let preferences = MemberPreferencesStore()
-        if let dispensado { _ = preferences.update(dismissNotice: dispensado) }
+        if let recorde = FakeHomeGateway.bestStreak[estado ?? ""] { _ = preferences.update(homeBestStreak: recorde) }
         let connectivity = FixedConnectivity(online: true)
-        let model = HomeModel(gateway: FakeHomeGateway(state: estado), preferences: preferences, connectivity: connectivity,
-                              clock: { FakeHomeGateway.timeOf(estado) }, wallClock: { Self.savedAt })
+        let relogio = Relogio(hora ?? FakeHomeGateway.timeOf(estado))
+        let model = HomeModel(gateway: Pessoa(servico: FakeHomeGateway(state: estado), quem: pessoa), preferences: preferences, connectivity: connectivity,
+                              deviceWorkout: { FakePanel(state: estado).openWorkouts[$0] }, clock: { relogio.agora }, wallClock: { Self.savedAt })
         model.sessionName = "Guilherme Silva"
         if carregando { Task { await model.start(HomeLaunched()) } } else { await model.start(HomeLaunched()) }
+        await agir(model) { relogio.agora = $0 }
         if offline { connectivity.set(false) }
-        let atalhos = HomeShortcuts.resolve(FakeHomeGateway.shortcuts[estado ?? ""], ordered: Tab.defaultOrder)
         let center = MfpSnackbarCenter()
         if let snackbar { center.show(MfpSnackbarMessage(snackbar)) }
-        let semBadge: Set<String> = ["familiaNova", "passoFeito", "acaoSemConexao", "nadaPendente"]
-        try await Captura.gravar(id, familiaBadge: !semBadge.contains(estado ?? "")) {
+        try await Captura.gravar(id, familiaBadge: [nil, "semConexao"].contains(estado), tamanhos: tamanhos, rolar: rolar) {
             HomeView(model: model, navigator: SemNavegacao(), shortcuts: atalhos, launched: HomeLaunched(), snackbar: center)
+                .environment(\.homeGuideModule, aba)
         }
     }
 
-    @Test("[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo")
-    func inicio() async throws { try await capturar("inicio") }
+    @Test("[RF-INI-PAINEL-001] a [RF-INI-PAINEL-012] o painel em andamento")
+    func andamento() async throws { try await capturar("painel-andamento") }
 
-    @Test("[RF-INI-RESUMO-002] C02 aviso dispensado: o próximo da pilha")
-    func avisoDispensado() async throws { try await capturar("inicio-aviso-dispensado", estado: "avisoDispensado") }
+    @Test("[RF-INI-PASSOS-004] C01 [RF-INI-PAINEL-009] C01 família nova: o guia e os widgets vazios")
+    func vazio() async throws { try await capturar("painel-vazio", estado: "vazio") }
 
-    @Test("[RF-INI-RESUMO-002] C03 nada pendente: sem avisos")
-    func nadaPendente() async throws { try await capturar("inicio-nada-pendente", estado: "nadaPendente") }
+    @Test("[RF-INI-PASSOS-004] C02 o guia na aba Alimentação")
+    func guiaAlimentacao() async throws { try await capturar("painel-guia-alimentacao", estado: "guiaAlimentacao", aba: .nutrition) }
 
-    @Test("[RF-INI-PASSOS-001] C01 família recém-criada: os quatro passos")
-    func familiaNova() async throws { try await capturar("inicio-familia-nova", estado: "familiaNova") }
+    @Test("[RF-INI-PASSOS-004] C03 o guia na aba Saúde")
+    func guiaSaude() async throws { try await capturar("painel-guia-saude", estado: "guiaSaude", aba: .health) }
 
-    @Test("[RF-INI-PASSOS-002] C01 o passo feito sai da lista")
-    func passoFeito() async throws { try await capturar("inicio-passo-feito", estado: "passoFeito") }
+    @Test("[RF-INI-PAINEL-011] C02 acima da meta, sem vermelho")
+    func acimaDaMeta() async throws { try await capturar("painel-acima-da-meta", estado: "acimaDaMeta") }
 
-    @Test("[RF-INI-RESUMO-003] C04 às 23h é o lanche da noite")
-    func lancheDaNoite() async throws { try await capturar("inicio-lanche-da-noite", estado: "lancheDaNoite") }
+    @Test("[RF-INI-PAINEL-004] C02 treino em andamento")
+    func treinoEmAndamento() async throws { try await capturar("painel-treino-em-andamento", estado: "treinoEmAndamento") }
 
-    @Test("[RF-INI-ATALHO-001] C01 os atalhos escolhidos aparecem no Início")
-    func comAtalhos() async throws { try await capturar("inicio-com-atalhos", estado: "comAtalhos") }
+    @Test("[RF-INI-PAINEL-007] C01 C04 o dia completo, com a comemoração")
+    func feito() async throws { try await capturar("painel-feito", estado: "feito") }
 
-    @Test("[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele")
-    func erroTreino() async throws { try await capturar("inicio-erro-treino", estado: "erroTreino") }
+    @Test("[RF-INI-PAINEL-008] C03 a sequência zerada e o recorde")
+    func sequenciaZerada() async throws { try await capturar("painel-sequencia-zerada", estado: "sequenciaZerada") }
 
-    @Test("[RF-INI-RESUMO-007] C02 sem conexão: o resumo guardado com a hora")
-    func semConexao() async throws { try await capturar("inicio-sem-conexao", estado: "semConexao", offline: true) }
+    @Test("[RF-INI-RESUMO-007] C01 Saúde fora do ar")
+    func erroSaude() async throws { try await capturar("painel-erro-saude", estado: "erroSaude") }
 
-    @Test("[RF-INI-RESUMO-007] C04 sem conexão a ação que muda dados da família explica")
-    func acaoSemConexao() async throws {
-        try await capturar("inicio-acao-sem-conexao", estado: "acaoSemConexao", offline: true, snackbar: T.dataOfflineAction)
+    @Test("[RF-INI-RESUMO-007] C02 C03 sem conexão: o guardado com a hora")
+    func semConexao() async throws { try await capturar("painel-sem-conexao", estado: "semConexao", offline: true) }
+
+    @Test("[RF-INI-RESUMO-007] C05 a primeira abertura: o lugar dos widgets")
+    func carregando() async throws { try await capturar("painel-carregando", estado: "carregando", carregando: true) }
+
+    // MARK: Evidence of flows the prototype does not draw (`so_evidencia` in the roteiro): not compared with it.
+
+    @Test("[RF-INI-RESUMO-002] C03 dispensado o convite, o aviso do cardápio sobe")
+    func avisoDispensado() async throws {
+        try await capturar("painel-aviso-dispensado", tamanhos: [.compact]) { m, _ in m.dismissNotice("failed-invite:I-ANA") }
     }
 
-    @Test("[RF-INI-RESUMO-008] carregando: os lugares dos cartões")
-    func carregando() async throws { try await capturar("inicio-carregando", estado: "carregando", carregando: true) }
+    @Test("[RF-INI-RESUMO-002] C01 C04 o convite reenviado sai dos avisos")
+    func conviteResolvido() async throws { try await capturar("painel-convite-resolvido", estado: "avisoDispensado", tamanhos: [.compact]) }
+
+    @Test("[RF-INI-RESUMO-002] C05 o aviso dispensado não volta na abertura seguinte")
+    func avisoNaoVolta() async throws {
+        try await capturar("painel-aviso-nao-volta", estado: "avisoDispensado", tamanhos: [.compact]) { m, _ in
+            m.dismissNotice("draft-menu:MENU-2026-12-07")
+            await m.start(HomeLaunched())
+        }
+    }
+
+    @Test("[RF-INI-PASSOS-003] C01 o guia dispensado não volta")
+    func guiaDispensado() async throws {
+        try await capturar("painel-guia-dispensado", estado: "vazio", tamanhos: [.compact]) { m, _ in
+            m.dismissGuide()
+            await m.start(HomeLaunched())
+        }
+    }
+
+    @Test("[RF-INI-PASSOS-003] C02 a outra administradora ainda vê o guia")
+    func guiaDaOutraAdministradora() async throws {
+        try await capturar("painel-guia-da-outra-administradora", estado: "guiaAlimentacao",
+                           pessoa: HomeContext(displayName: "Marina", familyId: "F-SILVA", memberId: "M-MARINA", isAdmin: true), tamanhos: [.compact])
+    }
+
+    @Test("[RF-INI-RESUMO-001] C05 a saudação segue o fuso do aparelho")
+    func emLisboa() async throws {
+        let instante = try #require(ISO8601DateFormatter().date(from: "2026-12-08T09:00:00Z"))
+        var calendario = Calendar(identifier: .gregorian)
+        calendario.timeZone = try #require(TimeZone(identifier: "Europe/Lisbon"))
+        let lisboa = LocalDateTime(instante, calendar: calendario)
+        try await capturar("painel-em-lisboa", estado: "nadaPendente", hora: lisboa, tamanhos: [.compact])
+    }
+
+    @Test("[RF-INI-RESUMO-001] C06 ao meio-dia a saudação vira, com a tela aberta")
+    func viradaDaSaudacao() async throws {
+        let dia = LocalDate(2026, 12, 8)
+        try await capturar("painel-virada-da-saudacao", estado: "nadaPendente", hora: LocalDateTime(date: dia, hour: 11, minute: 59), tamanhos: [.compact]) { m, acertar in
+            acertar(LocalDateTime(date: dia, hour: 12, minute: 0))
+            await m.tick()
+        }
+    }
+
+    @Test("[RF-INI-RESUMO-002] C06 [RF-INI-PASSOS-004] C05 nada pendente: sem avisos e sem guia")
+    func nadaPendente() async throws { try await capturar("painel-nada-pendente", estado: "nadaPendente", tamanhos: [.compact]) }
+
+    @Test("[RF-INI-RESUMO-001] C04 de madrugada ainda é noite")
+    func deMadrugada() async throws {
+        try await capturar("painel-de-madrugada", estado: "nadaPendente", hora: LocalDateTime(date: LocalDate(2026, 12, 8), hour: 3, minute: 0), tamanhos: [.compact])
+    }
+
+    @Test("[RF-INI-ATALHO-001] C02 [RF-INI-ATALHO-002] C03 os atalhos escolhidos")
+    func comAtalhos() async throws {
+        try await capturar("painel-com-atalhos", estado: "comAtalhos", atalhos: HomeShortcuts.resolve(FakeHomeGateway.shortcuts["comAtalhos"], ordered: Tab.defaultOrder),
+                           tamanhos: [.compact, .expanded], rolar: true)
+    }
+
+    @Test("[RF-INI-ATALHO-003] C01 sem escolha, os destinos de Mais viram atalhos")
+    func atalhosPadrao() async throws {
+        try await capturar("painel-atalhos-padrao", estado: "comAtalhos", atalhos: HomeShortcuts.resolve(nil, ordered: Tab.defaultOrder, maxBar: 3), tamanhos: [.compact], rolar: true)
+    }
+
+    @Test("[RF-INI-RESUMO-007] C04 sem conexão, a ação que muda dados da família explica")
+    func acaoSemConexao() async throws {
+        try await capturar("painel-acao-sem-conexao", estado: "acaoSemConexao", offline: true, snackbar: T.dataOfflineAction, tamanhos: [.compact])
+    }
+}
+
+/// The sample family seen by `quem`.
+private struct Pessoa: HomeGateway {
+    let servico: FakeHomeGateway
+    let quem: HomeContext?
+    func myContext() async throws -> HomeContext { if let quem { quem } else { try await servico.myContext() } }
+    func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? { try await servico.weekMenu(familyId: familyId, weekStart: weekStart) }
+    func failedInvites(familyId: String) async throws -> [FailedInvite] { try await servico.failedInvites(familyId: familyId) }
+    func members(familyId: String) async throws -> [PanelMember] { try await servico.members(familyId: familyId) }
+    func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary { try await servico.nutritionSummary(familyId: familyId, period: period) }
+    func healthSummary(familyId: String, period: SummaryPeriod) async throws -> HomeHealthSummary { try await servico.healthSummary(familyId: familyId, period: period) }
+    func ownConversations() async throws -> Int? { try await servico.ownConversations() }
 }
 
 private struct SemNavegacao: Navigator { func go(to route: Route) {} }
@@ -101,12 +192,16 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
          MfpNavItem(id: "family", label: "Família", glyph: MfpGlyph.family, badge: familiaBadge ? 1 : nil)]
     }
 
+    private static func rolagem(_ view: UIView) -> UIScrollView? {
+        view as? UIScrollView ?? view.subviews.lazy.compactMap(rolagem).first
+    }
+
     /// A tela na moldura do app: TabBar em `compact`, rail nos demais (gaveta em `large`), como o RootView.
-    static func gravar<V: View>(_ id: String, familiaBadge: Bool, @ViewBuilder _ tela: () -> V) async throws {
+    static func gravar<V: View>(_ id: String, familiaBadge: Bool, tamanhos: [Tamanho], rolar: Bool, @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         let itens = destinos(familiaBadge: familiaBadge)
-        for tamanho in Tamanho.allCases {
+        for tamanho in tamanhos {
             for escuro in [false, true] {
                 let traits = UITraitCollection { t in
                     t.horizontalSizeClass = tamanho == .compact ? .compact : .regular
@@ -138,7 +233,10 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
                 let vc = UIHostingController(rootView: raiz)
                 let config = ViewImageConfig(safeArea: .zero, size: tamanho.tela, traits: traits)
                 var imagem = UIImage()
-                for _ in 0..<2 {
+                for vez in 0..<2 {
+                    if vez == 1, rolar, let lista = rolagem(vc.view) {
+                        lista.setContentOffset(CGPoint(x: 0, y: max(0, lista.contentSize.height - lista.bounds.height)), animated: false)
+                    }
                     imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
                         Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
                     }

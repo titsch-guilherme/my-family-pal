@@ -22,8 +22,9 @@ public struct MfpSetupGuideStep: Identifiable {
 
 /// The steps that make an area ready for use, each with its own count. Steps to do keep their order and the done ones
 /// go to the end, so the next action stays on top; the first step to do is the current one. `dismissTitle` is the
-/// Button text, small at the right of the header; `footer` holds the area's main action, still available with steps to do.
-public struct MfpSetupGuide<Footer: View>: View {
+/// Button text, small at the right of the header; `displayTitle` draws the title in the display font (Home); `tabs` is a
+/// SegmentedControl between the header and the progress, when the guide has one part per module; `footer` holds the area's main action, still available with steps to do.
+public struct MfpSetupGuide<Tabs: View, Footer: View>: View {
     let overline: String
     let title: String
     let body_: String?
@@ -32,13 +33,17 @@ public struct MfpSetupGuide<Footer: View>: View {
     let doneText: String
     let dismissTitle: String?
     let onDismiss: (() -> Void)?
+    let displayTitle: Bool
+    let tabs: Tabs
     let footer: Footer
 
     public init(overline: String, title: String, body: String? = nil, steps: [MfpSetupGuideStep],
                 progressText: @escaping (Int, Int) -> String, doneText: String,
-                dismissTitle: String? = nil, onDismiss: (() -> Void)? = nil, @ViewBuilder footer: () -> Footer) {
+                dismissTitle: String? = nil, onDismiss: (() -> Void)? = nil, displayTitle: Bool = false,
+                @ViewBuilder tabs: () -> Tabs, @ViewBuilder footer: () -> Footer) {
         self.overline = overline; self.title = title; self.body_ = body; self.steps = steps; self.progressText = progressText
-        self.doneText = doneText; self.dismissTitle = dismissTitle; self.onDismiss = onDismiss; self.footer = footer()
+        self.doneText = doneText; self.dismissTitle = dismissTitle; self.onDismiss = onDismiss
+        self.displayTitle = displayTitle; self.tabs = tabs(); self.footer = footer()
     }
 
     public var body: some View {
@@ -52,6 +57,7 @@ public struct MfpSetupGuide<Footer: View>: View {
                         MfpButton(dismissTitle, variant: .text, size: .small, fullWidth: false, action: onDismiss)
                     }
                 }
+                tabs
                 if let body_ { MfpParagraph(body_, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary) }
                 // The approved prototypes keep the label's paragraph margin (13 pt) between the progress and the steps.
                 progress(done).padding(.bottom, 13)
@@ -71,7 +77,11 @@ public struct MfpSetupGuide<Footer: View>: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(overline.uppercased()).font(MfpFont.badge).tracking(0.72).foregroundStyle(MfpColor.textSecondary)
                 .mfpLineHeight(1.3, size: 12)
-            MfpParagraph(title, .sans(.bold), size: 17, style: .headline, lineHeight: 1.3).accessibilityAddTraits(.isHeader)
+            if displayTitle {
+                Text(title).font(MfpFont.h3).accessibilityAddTraits(.isHeader)
+            } else {
+                MfpParagraph(title, .sans(.bold), size: 17, style: .headline, lineHeight: 1.3).accessibilityAddTraits(.isHeader)
+            }
         }
     }
 
@@ -112,5 +122,14 @@ public struct MfpSetupGuide<Footer: View>: View {
         }
         .padding(.vertical, MfpSpace.s3)
         .frame(minHeight: 48)
+    }
+}
+
+extension MfpSetupGuide where Tabs == EmptyView {
+    public init(overline: String, title: String, body: String? = nil, steps: [MfpSetupGuideStep],
+                progressText: @escaping (Int, Int) -> String, doneText: String,
+                dismissTitle: String? = nil, onDismiss: (() -> Void)? = nil, @ViewBuilder footer: () -> Footer) {
+        self.init(overline: overline, title: title, body: body, steps: steps, progressText: progressText, doneText: doneText,
+                  dismissTitle: dismissTitle, onDismiss: onDismiss, tabs: { EmptyView() }, footer: footer)
     }
 }
