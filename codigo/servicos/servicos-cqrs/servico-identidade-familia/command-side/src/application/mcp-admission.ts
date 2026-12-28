@@ -10,5 +10,5 @@ export interface McpLogin extends McpSignIn {
 }
 
 /** Of the check of every call and of the issuer of the tokens: neither one lets in what the other refuses. */
-export const admitMcpLogin = (user: UserAccount | undefined, family: Family | undefined, login: McpLogin, noticeVersion: number): McpAdmission =>
-  login.testAccountsOnly && !isTestAccountEmail(user?.email) ? { state: 'not_granted' } : admitMcpSignIn(user, family, login, noticeVersion);
+export const admitMcpLogin = (user: UserAccount | undefined, family: Family | undefined, login: McpLogin, noticeVersion: number, now: Date): McpAdmission =>
+  login.testAccountsOnly && !isTestAccountEmail(user?.email) ? { state: 'not_granted' } : admitMcpSignIn(user, family, login, noticeVersion, now);

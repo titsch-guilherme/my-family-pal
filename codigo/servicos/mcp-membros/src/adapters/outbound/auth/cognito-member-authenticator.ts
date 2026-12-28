@@ -5,8 +5,8 @@ import type { Connection, MemberAuthenticator } from '../../../ports/member-auth
 
 export interface MemberTokenRules {
   readonly userPoolId: string;
-  /** Accepted clients, by the address of their document (CIMD), and the name of each one. */
-  readonly clients: Readonly<Record<string, string>>;
+  /** Accepted clients, by the address of their document (CIMD). */
+  readonly clients: Readonly<Record<string, { readonly name: string; readonly site: string }>>;
   /** The one of them that the E2E uses, in dev (RF-IA-MCP-009). */
   readonly testClientId?: string | undefined;
   /** Address of this server: the audience of the token (RFC 8707). */
@@ -33,10 +33,11 @@ export class CognitoMemberAuthenticator implements MemberAuthenticator {
     const { sub, aud, scope, client_id: clientId, origin_jti: connectionId, auth_time: signedInAt } = await this.#claims(token);
     const { clients, testClientId, resource, scope: required } = this.#rules;
     if (![aud].flat().includes(resource) || !String(scope ?? '').split(' ').includes(required)) throw new UnauthorizedError();
-    if (!Object.hasOwn(clients, clientId)) throw new DomainError('client_not_allowed', 'This AI client is not in the accepted list.', 401);
+    const client = Object.hasOwn(clients, clientId) ? clients[clientId] : undefined;
+    if (!client) throw new DomainError('client_not_allowed', 'This AI client is not in the accepted list.', 401);
     // Without them, nobody could end this connection, nor tell that it is older than the access.
     if (typeof connectionId !== 'string' || !connectionId || typeof signedInAt !== 'number') throw new UnauthorizedError();
-    return { personId: sub, clientName: clients[clientId] as string, connectionId, signedInAt: new Date(signedInAt * 1_000), ...(clientId === testClientId ? { testAccountsOnly: true as const } : {}) };
+    return { personId: sub, clientId, clientName: client.name, clientSite: client.site, connectionId, signedInAt: new Date(signedInAt * 1_000), ...(clientId === testClientId ? { testAccountsOnly: true as const } : {}) };
   }
 
   async #claims(token: string) {

@@ -36,10 +36,10 @@ export const memberMcpDocuments = (config: EnvConfig): Readonly<Record<string, o
     }),
   );
 
-/** Every accepted client: the address of its document and the name the person reads. */
-export const memberMcpClients = (config: EnvConfig): Readonly<Record<string, string>> => ({
-  ...config.auth.memberMcp?.clients,
-  ...Object.fromEntries(Object.entries(config.auth.memberMcp?.hostedClients ?? {}).map(([file, { name }]) => [`${config.domain.origin}/${DOCUMENTS}/${file}.json`, name])),
+/** Every accepted client, by the address of its document: the name the person reads, and the domain where its login goes back to. */
+export const memberMcpClients = (config: EnvConfig): Readonly<Record<string, { readonly name: string; readonly site: string }>> => ({
+  ...Object.fromEntries(Object.entries(config.auth.memberMcp?.clients ?? {}).map(([url, name]) => [url, { name, site: new URL(url).hostname }])),
+  ...Object.fromEntries(Object.entries(config.auth.memberMcp?.hostedClients ?? {}).map(([file, { name, callbacks }]) => [`${config.domain.origin}/${DOCUMENTS}/${file}.json`, { name, site: new URL(callbacks[0] as string).hostname }])),
 });
 
 /** Holds the id of the app client of the E2E; read by the pre token trigger and by the server. */

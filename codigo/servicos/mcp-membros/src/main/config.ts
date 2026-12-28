@@ -1,3 +1,9 @@
+export interface AiClient {
+  readonly name: string;
+  /** Domain where its login goes back to. */
+  readonly site: string;
+}
+
 export interface Config {
   /** `local` | `test` | `dev` | `prod` (the environment is a parameter). */
   readonly env: string;
@@ -7,8 +13,8 @@ export interface Config {
   readonly apiBaseUrl: string;
   /** Families' pool of the environment. */
   readonly userPoolId: string;
-  /** Accepted AI clients: address of the document of each one, and its name. */
-  readonly clients: Readonly<Record<string, string>>;
+  /** Accepted AI clients, by the address of the document of each one. */
+  readonly clients: Readonly<Record<string, AiClient>>;
   /** App client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
   readonly testClientId: string | undefined;
   readonly port: number;
@@ -23,14 +29,14 @@ const LOCAL_DEFAULTS = {
   RESOURCE_URL: 'http://localhost:4030/mcp',
   API_BASE_URL: 'http://127.0.0.1:4000',
   USER_POOL_ID: 'us-east-1_local',
-  MCP_CLIENTS: '{"https://claude.ai/oauth/mcp-oauth-client-metadata":"Claude"}',
+  MCP_CLIENTS: '{"https://claude.ai/oauth/mcp-oauth-client-metadata":{"name":"Claude","site":"claude.ai"}}',
 } as const;
 
-const clientsFrom = (text: string): Readonly<Record<string, string>> => {
-  const clients = JSON.parse(text) as Record<string, unknown>;
+const clientsFrom = (text: string): Readonly<Record<string, AiClient>> => {
+  const clients = JSON.parse(text) as Record<string, Partial<AiClient> | undefined>;
   const entries = Object.entries(clients);
-  if (entries.length === 0 || entries.some(([id, name]) => !id || typeof name !== 'string' || !name)) throw new Error('MCP_CLIENTS needs the name of each accepted client.');
-  return clients as Record<string, string>;
+  if (entries.length === 0 || entries.some(([id, client]) => !id || [client?.name, client?.site].some((each) => typeof each !== 'string' || !each))) throw new Error('MCP_CLIENTS needs the name and the site of each accepted client.');
+  return clients as Record<string, AiClient>;
 };
 
 /** Reads the environment configuration (Lambda variables set in IaC) and refuses dangerous combinations. */
@@ -49,7 +55,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     resourceUrl: read('RESOURCE_URL'),
     apiBaseUrl: read('API_BASE_URL'),
     userPoolId: read('USER_POOL_ID'),
-    clients: { ...clientsFrom(read('MCP_CLIENTS')), ...(testClientId ? { [testClientId]: 'E2E' } : {}) },
+    clients: { ...clientsFrom(read('MCP_CLIENTS')), ...(testClientId ? { [testClientId]: { name: 'E2E', site: new URL(read('RESOURCE_URL')).hostname } } : {}) },
     testClientId,
     port: Number(vars.PORT ?? 4030),
     version: vars.SERVICE_VERSION ?? 'dev',

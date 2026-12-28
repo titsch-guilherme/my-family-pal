@@ -58,7 +58,7 @@ describe('sign-in of a client', () => {
   });
 
   it('knows the person, the client and the connection, and nothing else of the token (DEC-2450)', async () => {
-    expect(await authenticator().authenticate(`Bearer ${token()}`)).toEqual({ personId: 'guilherme', clientName: 'Claude', connectionId: 'connection-1', signedInAt: new Date(SIGNED_IN * 1_000) });
+    expect(await authenticator().authenticate(`Bearer ${token()}`)).toEqual({ personId: 'guilherme', clientId: CLAUDE, clientName: 'Claude', clientSite: 'claude.ai', connectionId: 'connection-1', signedInAt: new Date(SIGNED_IN * 1_000) });
   });
 
   it('[RF-IA-MCP-002] C04 Sem login: 401 with the address of the metadata', async () => {
@@ -119,13 +119,13 @@ describe('sign-in of a client', () => {
 });
 
 describe('configuration', () => {
-  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: 'https://dev.example/mcp', API_BASE_URL: 'https://dev.example', USER_POOL_ID: POOL, MCP_CLIENTS: `{"${CLAUDE}":"Claude"}` };
+  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: 'https://dev.example/mcp', API_BASE_URL: 'https://dev.example', USER_POOL_ID: POOL, MCP_CLIENTS: JSON.stringify({ [CLAUDE]: { name: 'Claude', site: 'claude.ai' } }) };
 
   it('needs every address and the clients outside local/test, over https', () => {
-    expect(loadConfig(vars)).toMatchObject({ env: 'dev', clients: { [CLAUDE]: 'Claude' } });
+    expect(loadConfig(vars)).toMatchObject({ env: 'dev', clients: { [CLAUDE]: { name: 'Claude', site: 'claude.ai' } } });
     for (const name of ['RESOURCE_URL', 'API_BASE_URL', 'USER_POOL_ID', 'MCP_CLIENTS']) expect(() => loadConfig({ ...vars, [name]: undefined })).toThrow(name);
     expect(() => loadConfig({ ...vars, API_BASE_URL: 'http://dev.example' })).toThrow('https');
-    for (const clients of ['{}', '{"a":""}', '{"a":1}']) expect(() => loadConfig({ ...vars, MCP_CLIENTS: clients })).toThrow('MCP_CLIENTS');
+    for (const clients of ['{}', '{"a":""}', '{"a":1}', '{"a":null}', '{"a":{"name":"A"}}', '{"a":{"name":"","site":"a.com"}}']) expect(() => loadConfig({ ...vars, MCP_CLIENTS: clients })).toThrow('MCP_CLIENTS');
   });
 
   it('never gives the access of a local run in an AWS environment (ADR-0067)', () => {
@@ -134,7 +134,7 @@ describe('configuration', () => {
 });
 
 describe('test client (RF-IA-MCP-009)', () => {
-  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: config.resourceUrl.replace('http:', 'https:'), API_BASE_URL: 'https://api.test', USER_POOL_ID: POOL, MCP_CLIENTS: JSON.stringify({ [CLAUDE]: 'Claude' }), TEST_CLIENT_ID: 'e2e-client' };
+  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: config.resourceUrl.replace('http:', 'https:'), API_BASE_URL: 'https://api.test', USER_POOL_ID: POOL, MCP_CLIENTS: JSON.stringify({ [CLAUDE]: { name: 'Claude', site: 'claude.ai' } }), TEST_CLIENT_ID: 'e2e-client' };
 
   it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: the check of the access is told that only a test account may', async () => {
     const { clients, testClientId } = loadConfig(vars);
@@ -150,6 +150,6 @@ describe('test client (RF-IA-MCP-009)', () => {
 
   it('[RF-IA-MCP-009] C04 Prod não tem a entrada de teste', () => {
     expect(() => loadConfig({ ...vars, SERVICE_ENV: 'prod' })).toThrow('RF-IA-MCP-009');
-    expect(loadConfig({ ...vars, TEST_CLIENT_ID: undefined }).clients).toEqual({ [CLAUDE]: 'Claude' });
+    expect(loadConfig({ ...vars, TEST_CLIENT_ID: undefined }).clients).toEqual({ [CLAUDE]: { name: 'Claude', site: 'claude.ai' } });
   });
 });

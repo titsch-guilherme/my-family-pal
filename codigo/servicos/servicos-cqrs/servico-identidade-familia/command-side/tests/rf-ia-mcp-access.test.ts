@@ -9,6 +9,8 @@ import { PEOPLE, days, makeHarness } from './helpers.ts';
 
 const RAFA = { as: 'rafa' };
 const MINUTE = 60_000;
+const CLAUDE = 'https://claude.ai/client';
+const MUSE = 'https://muse.example/client';
 const NOTICE = { noticeVersion: MCP_NOTICE_VERSION, timeZone: 'America/Manaus' };
 
 const setup = async () => {
@@ -30,7 +32,7 @@ const setup = async () => {
   const gate = gateOf(MCP_NOTICE_VERSION);
   const now = () => h.clock.now().getTime();
   /** A login of now, in the whole seconds of `auth_time`. */
-  const signIn = (connectionId = 'J1', userId: string = PEOPLE.guilherme.userId, at = now()) => ({ userId, connectionId, clientName: 'Claude', signedInAt: Math.floor(at / 1000) });
+  const signIn = (connectionId = 'J1', userId: string = PEOPLE.guilherme.userId, at = now(), clientId = CLAUDE) => ({ userId, connectionId, clientId, clientName: clientId === CLAUDE ? 'Claude' : 'Muse', site: 'claude.ai', signedInAt: Math.floor(at / 1000) });
   const later = (ms: number) => void (h.clock.current = new Date(now() + ms));
   const change = (what: 'Grant' | 'Revoke', memberId: string) => admin.act(`Admin${what}MemberMcpAccess`, { familyId: ids.familyId, memberId }, RAFA);
   const account = (userId: string = PEOPLE.guilherme.userId) => h.repo.users.get(userId);
@@ -192,7 +194,8 @@ describe('notice of the data that leaves the app', () => {
     await h.ok(PEOPLE.guilherme, 'AcceptMcpNotice', NOTICE);
     for (const login of [phone, laptop, silent]) expect(await gate(login)).toEqual({ state: 'ended' });
     later(MINUTE);
-    expect((await gate(signIn('J3'))).state).toBe('granted');
+    // What the person had allowed went too.
+    expect((await gate(signIn('J3'))).state).toBe('approval_required');
   });
 
   it('[RF-IA-MCP-003] C05 Texto novo: asked for again until the person accepts the new one', async () => {
@@ -218,7 +221,7 @@ describe('AI clients of the person', () => {
     expect(JSON.stringify(h.repo.outbox.at(-1))).not.toContain('Claude');
     later(MINUTE);
     await gate(login);
-    expect(account()?.mcpAccess?.clients).toEqual([{ connectionId: 'J1', name: 'Claude', connectedAt }]);
+    expect(account()?.mcpAccess?.clients).toEqual([{ connectionId: 'J1', clientId: CLAUDE, name: 'Claude', connectedAt }]);
     expect(h.repo.outbox).toHaveLength(events);
     expect(uses.map(({ connectionId, lastUsedAt }) => [connectionId, lastUsedAt])).toEqual([['J1', new Date(h.clock.now().getTime() - MINUTE).toISOString()], ['J1', h.clock.now().toISOString()]]);
   });
@@ -295,5 +298,122 @@ describe('AI clients of the person', () => {
     const sent: unknown[] = [];
     await new DynamoMcpUses({ send: async (command) => (sent.push((command as { input: object }).input), {}) }, 'read').record({ userId: 'U1', connectionId: 'J1', lastUsedAt: '2026-01-01T00:00:00.000Z' });
     expect(sent).toEqual([{ TableName: 'read', Item: { PK: 'USER#U1', SK: 'MCPUSE#J1', connectionId: 'J1', lastUsedAt: '2026-01-01T00:00:00.000Z' } }]);
+  });
+});
+
+describe('[RF-IA-MCP-010] each AI client is allowed by the person', () => {
+  const HOUR = 60 * MINUTE;
+  const pending = async () => {
+    const world = await setup();
+    await world.ready();
+    expect(await world.gate(world.signIn('J1'))).toMatchObject({ state: 'granted' });
+    const answer = (name: 'Allow' | 'Refuse', connectionId = 'J1', who: Parameters<typeof world.h.send>[0] = PEOPLE.guilherme) => world.h.send(who, `${name}McpClient`, { connectionId });
+    return { ...world, answer, approvals: () => world.account()?.mcpAccess?.approvals };
+  };
+
+  it('[RF-IA-MCP-010] C01 Primeira conexão sem atrito: works for 24 hours, and the request says who and until when', async () => {
+    const { h, gate, signIn, later, approvals } = await pending();
+    const requestedAt = h.clock.now();
+    expect(approvals()).toEqual([
+      { clientId: CLAUDE, connectionId: 'J1', name: 'Claude', site: 'claude.ai', requestedAt: requestedAt.toISOString(), worksUntil: new Date(requestedAt.getTime() + 24 * HOUR).toISOString(), status: 'waiting' },
+    ]);
+    later(24 * HOUR - 1);
+    expect((await gate(signIn('J1', undefined, requestedAt.getTime()))).state).toBe('granted');
+    expect(approvals()).toHaveLength(1);
+  });
+
+  it('[RF-IA-MCP-010] C03 Período terminado: stops, and signing in again gives no other', async () => {
+    const { gate, signIn, later, approvals } = await pending();
+    const login = signIn('J1');
+    later(24 * HOUR);
+    expect(await gate(login)).toEqual({ state: 'approval_required' });
+    expect(await gate(signIn('J2'))).toEqual({ state: 'approval_required' });
+    expect(approvals()).toHaveLength(1);
+    // Another client has its own.
+    expect((await gate(signIn('J3', undefined, undefined, MUSE))).state).toBe('granted');
+  });
+
+  it('[RF-IA-MCP-010] C04 Permitir: goes on without another login, and [RF-IA-MCP-010] C06 Só na primeira vez', async () => {
+    const { h, gate, signIn, later, answer, approvals } = await pending();
+    const login = signIn('J1');
+    later(25 * HOUR);
+    expect((await answer('Allow')).status).toBe(200);
+    expect(h.repo.outbox.at(-1)).toMatchObject({ type: 'mfp.family.McpClientAllowed.v1', data: { connectionId: 'J1' } });
+    expect((await gate(login)).state).toBe('granted');
+    later(days(20));
+    expect((await gate(signIn('J2'))).state).toBe('granted');
+    expect(approvals()).toMatchObject([{ status: 'allowed' }]);
+    expect(await answer('Allow')).toMatchObject({ status: 404, body: { code: 'mcp-request-not-found' } });
+  });
+
+  it('[RF-IA-MCP-010] C05 Recusar: every login of it ends inside the 24 hours, and coming back has no other 24', async () => {
+    const { h, gate, signIn, later, answer, account } = await pending();
+    const [first, second, muse] = [signIn('J1'), signIn('J2'), signIn('J3', undefined, undefined, MUSE)];
+    await gate(second);
+    await gate(muse);
+    expect((await answer('Refuse')).status).toBe(200);
+    expect(h.repo.outbox.slice(-2).map(({ data }) => data)).toMatchObject([{ connectionId: 'J1', cause: 'refused' }, { connectionId: 'J2', cause: 'refused' }]);
+    for (const login of [first, second]) expect(await gate(login)).toEqual({ state: 'ended' });
+    expect((await gate(muse)).state).toBe('granted');
+    expect(account()?.mcpAccess?.clients).toMatchObject([{ connectionId: 'J3' }]);
+    later(MINUTE);
+    expect(await gate(signIn('J4'))).toEqual({ state: 'approval_required' });
+    expect((await answer('Allow', 'J4')).status).toBe(200);
+    expect((await gate(signIn('J4'))).state).toBe('granted');
+  });
+
+  it('[RF-IA-MCP-010] C07 Pedido vencido: 7 days after it stopped, the login ends and the request cannot be answered', async () => {
+    const { gate, signIn, later, answer } = await pending();
+    const login = signIn('J1');
+    later(24 * HOUR + days(7) - 1);
+    expect(await gate(login)).toEqual({ state: 'approval_required' });
+    later(1);
+    expect(await gate(login)).toEqual({ state: 'ended' });
+    expect((await answer('Allow')).status).toBe(404);
+    // The new request does not bring the old login back.
+    expect(await gate(signIn('J2'))).toEqual({ state: 'approval_required' });
+    expect((await answer('Allow', 'J2')).status).toBe(200);
+    expect(await gate(login)).toEqual({ state: 'ended' });
+  });
+
+  it('only the person answers, on a screen of the app', async () => {
+    const { answer, change, ids, approvals } = await pending();
+    await change('Grant', ids.marinaId);
+    expect((await answer('Allow', 'J1', PEOPLE.marina)).status).toBe(404);
+    expect((await answer('Allow', 'J1', { ...PEOPLE.guilherme, type: 'assistant' })).status).toBe(403);
+    expect(approvals()).toMatchObject([{ status: 'waiting' }]);
+  });
+
+  it('disconnecting its last login takes back what was allowed, and not before', async () => {
+    const { h, gate, signIn, answer, later, approvals } = await pending();
+    await answer('Allow');
+    await gate(signIn('J2'));
+    await h.ok(PEOPLE.guilherme, 'DisconnectMcpClient', { connectionId: 'J1' });
+    expect(approvals()).toMatchObject([{ status: 'allowed' }]);
+    await h.ok(PEOPLE.guilherme, 'DisconnectMcpClient', { connectionId: 'J2' });
+    expect(approvals()).toMatchObject([{ status: 'closed' }]);
+    later(MINUTE);
+    expect((await gate(signIn('J3'))).state).toBe('approval_required');
+  });
+
+  it('5 requests wait at most: the oldest one ends with its logins', async () => {
+    const { gate, signIn, approvals } = await pending();
+    const first = signIn('J1');
+    for (let index = 2; index <= 6; index += 1) await gate(signIn(`J${index}`, undefined, undefined, `https://ai-${index}.example/client`));
+    expect(approvals()?.filter(({ status }) => status === 'waiting').map(({ connectionId }) => connectionId)).toEqual(['J2', 'J3', 'J4', 'J5', 'J6']);
+    expect(await gate(first)).toEqual({ state: 'ended' });
+  });
+
+  it('a login of before this rule goes on, and a new one asks', async () => {
+    const { h, gate, signIn, account } = await pending();
+    const user = account()!;
+    const { approvals: _none, ...access } = user.mcpAccess!;
+    h.repo.users.set(user.userId, { ...user, mcpAccess: { ...access, clients: access.clients.map(({ clientId: _id, ...client }) => client) } });
+    const old = signIn('J1');
+    expect((await gate(old)).state).toBe('granted');
+    expect(account()?.mcpAccess).not.toHaveProperty('approvals');
+    await gate(signIn('J2'));
+    expect(account()?.mcpAccess?.approvals).toMatchObject([{ connectionId: 'J2', status: 'waiting' }]);
+    expect((await gate(old)).state).toBe('granted');
   });
 });

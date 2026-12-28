@@ -64,7 +64,10 @@ describe('login of the member MCP server', () => {
         token_endpoint_auth_method: 'none',
       },
     });
-    expect(memberMcpClients(prodConfig)).toEqual({ ...memberMcp.clients, 'https://my-family-pal.com/mcp-clients/muse.json': 'Muse' });
+    expect(memberMcpClients(prodConfig)).toEqual({
+      ...Object.fromEntries(Object.entries(memberMcp.clients).map(([url, name]) => [url, { name, site: 'claude.ai' }])),
+      'https://my-family-pal.com/mcp-clients/muse.json': { name: 'Muse', site: 'agent.meta.ai' },
+    });
     const hosting = (file: string, callback: string) => () =>
       validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clients: memberMcp.clients, hostedClients: { [file]: { name: 'X', callbacks: [callback] } } } } });
     expect(hosting('x', 'https://example.com/callback')).not.toThrow();
