@@ -440,17 +440,23 @@ def resumo_junit(arqs: list[str]) -> dict:
     return t
 
 
-def nomes_swift() -> dict[str, str]:
-    """Nome da função -> nome de exibição do @Test("...") nos testes do app iOS.
+def nomes_swift() -> dict[tuple[str, str], str]:
+    """(suíte, nome da função) -> nome de exibição do @Test("...") nos testes do app iOS.
 
-    O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto.
+    O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto. Duas suítes repetem nomes
+    de função (`dependent`, `free`), por isso a chave leva a suíte.
     """
-    out: dict[str, str] = {}
-    pat = re.compile(r'@Test\(\s*"((?:[^"\\]|\\.)*)"[^)]*\)\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:(?:private|internal|public|static|mutating|nonisolated|async|throws)\s+)*func\s+(\w+)', re.S)
+    out: dict[tuple[str, str], str] = {}
+    pat = re.compile(r'^(?:@\w+(?:\([^\n]*\))?\s+)*(?:(?:public|final|private|fileprivate|internal)\s+)*(?:struct|class|actor|enum|extension)\s+(\w+)'
+                     r'|@Test\(\s*"((?:[^"\\]|\\.)*)".*?\bfunc\s+(\w+)', re.S | re.M)
     for arq in glob.glob(os.path.join(R, "codigo/apps/app-ios/**/Tests/**/*.swift"), recursive=True):
+        suite = ""
         with open(arq, encoding="utf-8") as f:
             for m in pat.finditer(f.read()):
-                out.setdefault(m.group(2), m.group(1))
+                if m.group(1):
+                    suite = m.group(1)
+                else:
+                    out.setdefault((suite, m.group(3)), m.group(2))
     return out
 
 
@@ -470,8 +476,9 @@ def carregar_testes(mod: str) -> dict:
             mapa = nomes_swift()
             for c in casos:
                 func = re.sub(r"\(.*$", "", c["nome"]).split(".")[-1].split("/")[-1]
-                if not RF_ID.search(c["nome"]) and func in mapa:
-                    c["nome"] = f"{mapa[func]} ({func})"
+                titulo = mapa.get((c["classe"].split(".")[-1], func))
+                if not RF_ID.search(c["nome"]) and titulo:
+                    c["nome"] = f"{titulo} ({func})"
         tot = resumo_junit([x])
         suites.append({"componente": comp, "nome": nome or comp, "arquivo": os.path.relpath(x, R), **tot, **meta})
         if comp in ("app-android", "app-ios") and nome in ("e2e", "maestro"):
