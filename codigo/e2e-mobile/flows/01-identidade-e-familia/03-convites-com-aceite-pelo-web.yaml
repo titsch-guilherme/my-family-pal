@@ -53,6 +53,8 @@ onFlowComplete:
       NOME: "Rui Teste"
       CONTA: rui
 - stopApp: com.apple.mobilesafari
+# Esta jornada prova o link que a pessoa copia: lê da área de transferência, e não pela API como as outras.
+- evalScript: ${output.lerLinkCopiado = true}
 - runFlow: ../../subflows/abrir-app.yaml
 - runFlow:
     file: ../../subflows/entrar-conta-de-teste.yaml

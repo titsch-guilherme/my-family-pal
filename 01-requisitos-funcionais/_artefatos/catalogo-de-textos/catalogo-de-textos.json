@@ -9051,7 +9051,8 @@
       "pt-BR": "Meta atendida",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
     },
@@ -9060,7 +9061,8 @@
       "pt-BR": "Atendido",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
     },
@@ -9549,6 +9551,7 @@
         "web:foods",
         "web:recipes",
         "web:menu",
+        "ios:menu",
         "ios:foods"
       ],
       "nota": "Nome da medida universal de massa no sistema dos EUA, na lista de medidas (no métrico, gramas)."
@@ -9563,6 +9566,7 @@
         "web:foods",
         "web:recipes",
         "web:menu",
+        "ios:menu",
         "ios:foods"
       ],
       "nota": "Nome da medida universal de volume no sistema dos EUA, na lista de medidas (no métrico, mililitros)."
@@ -15719,7 +15723,8 @@
       "pt-BR": "Ingredientes flexíveis",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15731,7 +15736,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15743,7 +15749,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15755,7 +15762,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15769,7 +15777,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15778,7 +15787,8 @@
       "pt-BR": "Informe uma quantidade, como 60.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15790,7 +15800,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15803,7 +15814,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -20829,21 +20841,17 @@
         "android:workouts"
       ]
     },
-    "summary.workoutChanged": {
-      "en-US": "The workout changed after this session. Nothing was updated.",
-      "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
-      "destinos": [
-        "ios:workouts"
-      ],
-      "nota": "Texto de antes da DEC-2293. Sai quando o iPhone usar `summary.workoutEdited`."
-    },
     "summary.workoutEdited": {
       "en-US": "The workout changed after this session started. Nothing was updated.",
       "pt-BR": "O treino mudou depois que esta sessão começou. Nada foi atualizado.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
+      "chaves": {
+        "ios:workouts": "summaryWorkoutChanged"
+      },
       "nota": "DEC-2293. Substitui `summary.workoutChanged` em cada app, no PR da r41 dele."
     },
     "summary.savedPlain": {
@@ -20851,6 +20859,7 @@
       "pt-BR": "Treino salvo.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Sem plano ativo para dizer o próximo dia."
@@ -21586,6 +21595,7 @@
       "pt-BR": "Objetivo atualizado.",
       "destinos": [
         "android:goals",
+        "ios:goals",
         "web:goals"
       ]
     },
@@ -22509,6 +22519,7 @@
       "pt-BR": "Registro excluído.",
       "destinos": [
         "android:goals",
+        "ios:goals",
         "web:goals"
       ]
     },

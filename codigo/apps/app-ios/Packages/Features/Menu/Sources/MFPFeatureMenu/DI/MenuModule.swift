@@ -20,6 +20,13 @@ public final class MenuModule: Sendable {
     /// Real service: HTTP over the `nutrition` contracts.
     public convenience init(client: APIClient, cache: any CacheStore) { self.init(gateway: HTTPMenuGateway(client: client), cache: cache) }
 
+    /// The person left the account: the screens open and the message still to show leave with them (RN-IDF-AUTH-007).
+    @MainActor public func signedOut() {
+        flow.stack = []
+        changes.notice = nil
+        changes.changed()
+    }
+
     /// Food → Cardápio.
     @MainActor public func makeRootView(connectivity: any ConnectivityMonitor, sectionNav: AnyView? = nil, onLink: ((MenuLink) -> Void)? = nil,
                                         onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {

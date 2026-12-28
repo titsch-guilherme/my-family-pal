@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-012] 42 reordenar os exercícios"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 42 — Reordenar os exercícios do treino (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 42 — Reordenar os exercícios do treino (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia monta um treino com três exercícios, muda a ordem pelo menu e move um superset inteiro. Nada é simulado.
 #
 # Cobre (requisito · caso):
@@ -46,30 +47,39 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Remada curvada com barra"
     direction: DOWN
     timeout: 20000
-- tapOn: "Escolher Remada curvada com barra"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Remada curvada com barra"
 - tapOn: "remada curvada"
 - eraseText: 30
 - inputText: "rosca direta"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Rosca direta"
     direction: DOWN
     timeout: 20000
-- tapOn: "Escolher Rosca direta"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Rosca direta"
 - tapOn: "rosca direta"
 - eraseText: 30
 - inputText: "triceps corda"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Tríceps corda"
     direction: DOWN
     timeout: 20000
-- tapOn: "Escolher Tríceps corda"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env:
+      EXERCICIO: "Tríceps corda"
 - tapOn: "Adicionar 3"
 - extendedWaitUntil:
     visible: ".*3 exercícios.*"
@@ -98,6 +108,7 @@ onFlowComplete:
     timeout: 20000
 
 # "Mover para cima" e "Mover para baixo" mudam a ordem (C02).
+- waitForAnimationToEnd
 - tapOn: "Ações de Rosca direta"
 - waitForAnimationToEnd
 - tapOn: "Mover para cima"
@@ -107,6 +118,7 @@ onFlowComplete:
       text: "Remada curvada com barra"
       below: "Rosca direta"
     timeout: 20000
+- waitForAnimationToEnd
 - tapOn: "Ações de Rosca direta"
 - waitForAnimationToEnd
 - tapOn: "Mover para baixo"
@@ -118,6 +130,17 @@ onFlowComplete:
     timeout: 20000
 
 # Rosca direta e Tríceps corda em superset: subir um leva os dois, na mesma ordem (C03).
+# A leitura do serviço pode chegar com a ordem de antes e trocar a lista debaixo do toque (família da DIV-243): espera.
+- extendedWaitUntil:
+    visible: "Ordem salva"
+    timeout: 25000
+    optional: true
+- extendedWaitUntil:
+    visible:
+      text: "Rosca direta"
+      below: "Remada curvada com barra"
+    timeout: 20000
+- waitForAnimationToEnd
 - tapOn: "Ações de Rosca direta"
 - waitForAnimationToEnd
 - tapOn: "Fazer superset com…"
@@ -125,6 +148,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "SUPERSET.*"
     timeout: 20000
+- waitForAnimationToEnd
 - tapOn: "Ações de Tríceps corda"
 - waitForAnimationToEnd
 - tapOn: "Mover para cima"
@@ -142,8 +166,17 @@ onFlowComplete:
 - assertVisible: "SUPERSET.*"
 - takeScreenshot: ${PLAT}-e2e-03-42-superset-movido
 
-# O voltar do Android fecha o treino e mostra a visão geral (DIV-2177). Aberto de novo, ele continua na ordem nova.
-- back
+# O voltar do Android (no iPhone, "Visão geral") fecha o treino e mostra a visão geral (DIV-2177). Aberto de novo, ele continua na ordem nova.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Visão geral"
 - extendedWaitUntil:
     visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000

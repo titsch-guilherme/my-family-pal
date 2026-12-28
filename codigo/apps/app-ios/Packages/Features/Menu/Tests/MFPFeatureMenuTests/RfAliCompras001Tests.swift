@@ -135,6 +135,9 @@ import ViewInspector
         m.open()
         await m.settle()
         #expect(m.state == .failed(.noFamily))
+        // Nor does it open again without a connection.
+        w.connectivity.set(false)
+        #expect(await w.open().state == .failed(MenuError(.network)))
     }
 
     @Test("[RF-ALI-COMPRAS-001] primeira vez no aparelho - a lista mostra o esqueleto das linhas dela")

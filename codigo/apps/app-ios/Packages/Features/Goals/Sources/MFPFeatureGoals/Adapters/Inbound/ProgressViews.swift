@@ -372,7 +372,7 @@ public struct ProgressDetailView: View {
 
     func entryMeta(_ e: ProgressEntry, _ d: MemberHealth) -> String {
         var parts = [e.date == d.today ? T.progressToday(GFmt.day(e.date)) : GFmt.day(e.date)]
-        if e.isGoalInitial {
+        if model.isStart(e) {
             parts.append(model.history.count > 1 ? T.progressGoalStart : T.progressStartValueLower)
         } else if e.createdBy != d.member.memberId, let author = d.authorName(e.createdBy) {
             parts.append(e.createdBy == d.viewer.memberId ? T.progressRecordedByYou : T.progressRecordedBy(author))
@@ -397,7 +397,7 @@ public struct ProgressDetailView: View {
     @ViewBuilder var formSheet: some View {
         if let f = model.form {
             let entry = f.entry
-            let initial = entry?.isGoalInitial == true
+            let initial = entry.map(model.isStart) == true
             let title = entry.map { initial ? T.progressStartEntryTitle(GFmt.day($0.date)) : T.progressEntryTitle(GFmt.day($0.date)) } ?? recordTitle
             MfpContainedSheet(title, closeLabel: T.commonClose, busy: model.busy, onDismiss: { model.form = nil }) {
                 VStack(alignment: .leading, spacing: 10) {  // sx-opt: 10 entre os campos
@@ -431,7 +431,7 @@ public struct ProgressDetailView: View {
                 .padding(.top, MfpSpace.s2 + 4)
             } actions: {
                 HStack(spacing: MfpSpace.s3) {
-                    if let e = entry, !initial, ProgressRules.canDelete(e) {
+                    if let e = entry, ProgressRules.canDelete(e) {
                         Button { model.deleting = e } label: { MfpStrokeIcon("M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", size: 20) }
                             .buttonStyle(.mfpIconOutline)
                             .accessibilityLabel(T.progressDeleteEntry)

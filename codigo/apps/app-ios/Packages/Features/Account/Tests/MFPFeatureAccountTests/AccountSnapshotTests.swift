@@ -25,6 +25,20 @@ import MFPFeatureAccountFakes
         try await Captura.gravar("login") { IntroView(model: model, legal: legal, navigator: SemNavegacao()) }
     }
 
+    @Test("[RF-IDF-AUTH-012] conta-bloqueada")
+    func contaBloqueada() async throws {
+        let session = FakeSessionProvider(signedIn: false)
+        try await Captura.gravar("conta-bloqueada") { BlockedAccountView(model: BlockedAccountModel(session: session) { _ in }, navigator: SemNavegacao()) }
+        // A new center for each image: the message goes away by itself after 4 s.
+        try await Captura.gravar("conta-bloqueada-copiado") { enderecoCopiado(session) }
+    }
+
+    private func enderecoCopiado(_ session: FakeSessionProvider) -> some View {
+        let notices = MfpSnackbarCenter()
+        notices.show(MfpSnackbarMessage(A.blockedCopied))
+        return BlockedAccountView(model: BlockedAccountModel(session: session) { _ in }, navigator: SemNavegacao(), notices: notices)
+    }
+
     /// New account: no accepted terms and no family.
     @Test("[RF-IDF-AUTH-011] termos")
     func termos() async throws {

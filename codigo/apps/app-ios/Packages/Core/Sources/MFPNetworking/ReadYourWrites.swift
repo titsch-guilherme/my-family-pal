@@ -42,6 +42,20 @@ public actor ReadYourWrites {
     /// The version a read of the aggregate waits for, if a command of this run wrote it and no read has caught up.
     public func minVersion(_ aggregateId: String?) -> Int? { aggregateId.flatMap { written[$0] } }
 
+    /// What was written when a read left, for a read that learns only from its answer which aggregate it is about.
+    public struct Mark: Sendable {
+        fileprivate let waiting: Set<String>
+        fileprivate let latest: [String: Int]
+    }
+
+    public func mark() -> Mark { Mark(waiting: Set(written.keys), latest: latest) }
+
+    /// Whether an answer asked for at `mark` can be older than what this run wrote: some version was still waited for
+    /// then, even if another read caught up and forgot it meanwhile (DIV-1999), or a command wrote after it.
+    public func mayBeOld(_ aggregateId: String, since mark: Mark) -> Bool {
+        mark.waiting.contains(aggregateId) || latest[aggregateId] != mark.latest[aggregateId]
+    }
+
     /// Reads the aggregate with its `minVersion` (nil: no wait) until the projection has it. Each new read asks for the
     /// newest version: a command sent while this read waits or travels makes its answer old, so it is asked again (DIV-552).
     public func read<T: Sendable>(_ aggregateId: String?, _ read: @Sendable (Int?) async throws -> T) async throws -> T {

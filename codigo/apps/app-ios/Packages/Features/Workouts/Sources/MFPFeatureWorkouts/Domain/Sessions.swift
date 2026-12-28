@@ -538,6 +538,17 @@ public enum SessionRules {
         splitSupersets(&s)
     }
 
+    /// "Descanso 1:30" of the screen: another rest for the next sets of the exercise. Saving with "Atualizar o treino" takes
+    /// it to the workout (RF-SAU-EXECUCAO-004).
+    public static func changeRest(_ s: inout WorkoutSession, exercise e: Int, by delta: Int, at now: Date) {
+        guard s.exercises.indices.contains(e) else { return }
+        let seconds = min(restMax, max(0, s.exercises[e].restSeconds + delta))
+        guard seconds != s.exercises[e].restSeconds else { return }
+        s.exercises[e].restSeconds = seconds
+        s.exercises[e].restChanged = true
+        s.lastActivityAt = now
+    }
+
     public static func setNote(_ s: inout WorkoutSession, exercise e: Int, _ text: String) {
         if s.exercises.indices.contains(e) { s.exercises[e].note = String(text.prefix(noteMax)) }
     }
