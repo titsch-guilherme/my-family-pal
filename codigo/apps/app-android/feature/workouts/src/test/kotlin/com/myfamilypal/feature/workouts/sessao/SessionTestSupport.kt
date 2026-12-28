@@ -107,9 +107,9 @@ class SessionWorld(
         return s
     }
 
-    /** A free workout, done, with "Alongamento livre", a family exercise without a muscle group, and then the exercises given. */
+    /** A free workout, done, with "Corrida na areia", a family exercise without a muscle group, and then the exercises given. */
     suspend fun withoutMuscles(vararg others: String): WorkoutSession {
-        val stretch = store.exercises.createCustom(ExerciseDraft("Alongamento livre", primaryMuscles = emptyList(), logType = LogType.Reps)).ok()
+        val stretch = store.exercises.createCustom(ExerciseDraft("Corrida na areia", primaryMuscles = emptyList(), logType = LogType.Reps)).ok()
         var s = start(workoutId = null)
         clock.advance(12 * 60)
         for (e in listOf(stretch) + others.map { store.exercise(it)!! }) {

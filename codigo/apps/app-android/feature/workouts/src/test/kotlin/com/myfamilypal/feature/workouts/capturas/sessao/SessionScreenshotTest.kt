@@ -490,7 +490,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 clock.advance(58 * 60)
                 s
             }),
-            SessionCase(listOf("RF-SAU-EXERCICIO-003"), "resumo-treino-sem-grupo-muscular", summary { withoutMuscles() }),
+            SessionCase(listOf("RF-SAU-EXERCICIO-003"), "resumo-treino-sem-grupo", summary { withoutMuscles() }),
         )
 
         @JvmStatic

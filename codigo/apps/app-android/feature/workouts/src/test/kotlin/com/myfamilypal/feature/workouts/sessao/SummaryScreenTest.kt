@@ -77,14 +77,14 @@ class SummaryScreenTest {
     @Test
     fun `(RF-SAU-EXERCICIO-003) C03 Sem grupo muscular não aparece no mapa do resumo`() {
         x.summary(x.prepare { withoutMuscles() })
-        x.sees("Músculos trabalhados", "1 exercício", "Alongamento livre")
+        x.sees("Músculos trabalhados", "1 exercício", "Corrida na areia")
         assertEquals(emptySet(), mapHighlights(), "no muscle is highlighted")
     }
 
     @Test
     fun `(RF-SAU-EXERCICIO-003) C03 Sem grupo muscular ao lado de um exercício com grupo`() {
         x.summary(x.prepare { withoutMuscles(PULLOVER) })
-        x.sees("2 exercícios", "Alongamento livre", name)
+        x.sees("2 exercícios", "Corrida na areia", name)
         assertEquals(setOf("primary", "secondary"), mapHighlights())
         val pulloverItem = x.w.store.exercise(PULLOVER)!!
         val summary = x.summary.ui!!.summary
