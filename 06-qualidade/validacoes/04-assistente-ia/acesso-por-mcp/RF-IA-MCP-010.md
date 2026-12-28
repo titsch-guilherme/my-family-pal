@@ -46,13 +46,45 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Primeira conexão sem atrito |  |  |  |  |  |  |
-| C02 Aviso no Início |  |  |  |  |  |  |
-| C03 Período terminado |  |  |  |  |  |  |
-| C04 Permitir |  |  |  |  |  |  |
-| C05 Recusar |  |  |  |  |  |  |
-| C06 Só na primeira vez |  |  |  |  |  |  |
-| C07 Pedido vencido |  |  |  |  |  |  |
+| C01 Primeira conexão sem atrito | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E1 | passou |
+| C01 Primeira conexão sem atrito | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C01 Primeira conexão sem atrito | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
+| C01 Primeira conexão sem atrito | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Primeira conexão sem atrito | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Primeira conexão sem atrito | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Aviso no Início | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C02 Aviso no Início | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C02 Aviso no Início | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Aviso no Início | web | E2E | N/A — jornada ainda não escrita | dev (Playwright) | — | pendente |
+| C02 Aviso no Início | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Aviso no Início | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Período terminado | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E1 | passou |
+| C03 Período terminado | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C03 Período terminado | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Período terminado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Período terminado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Permitir | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E1 | passou |
+| C04 Permitir | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
+| C04 Permitir | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Permitir | web | E2E | N/A — jornada ainda não escrita | dev (Playwright) | — | pendente |
+| C04 Permitir | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Permitir | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Recusar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E1 | passou |
+| C05 Recusar | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
+| C05 Recusar | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Recusar | web | E2E | N/A — jornada ainda não escrita | dev (Playwright) | — | pendente |
+| C05 Recusar | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Recusar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C06 Só na primeira vez | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E1 | passou |
+| C06 Só na primeira vez | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
+| C06 Só na primeira vez | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C06 Só na primeira vez | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C06 Só na primeira vez | ios | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C07 Pedido vencido | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E1 | passou |
+| C07 Pedido vencido | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C07 Pedido vencido | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C07 Pedido vencido | and | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C07 Pedido vencido | ios | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
 ## 2. Execuções
 
@@ -60,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-28 | 7c97d8f48 | Local Node 24 | 502 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP); 441 passou / 0 falhou / 0 pulou (web, assistente e Início) | PR da abertura do MCP a qualquer cliente |
 
 ## 3. RNF verificados junto
 
@@ -82,4 +115,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- As telas do web foram comparadas com o protótipo aprovado: 40 capturas da `ConexaoMcp`, a menor com 98,9%.
+- O E2E do servidor já está na jornada `01-conectar-e-perder-o-acesso` e roda no primeiro `deploy-dev` com este código. O do web (C02, C04 e C05) ainda não foi escrito.
+- O nome é o que o cliente informou no cadastro; o cliente de teste aparece como `mcp-e2e`, sem site.
