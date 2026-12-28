@@ -97,6 +97,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Outro objetivo da mesma medida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E25 | passou |
 | C06 Outro objetivo da mesma medida | ios | mockado (casos de uso + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E25 | passou |
 | C06 Outro objetivo da mesma medida | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/58-desempenho-e-historico-do-objetivo.yaml` | dev | E30 | passou |
+| C06 Outro objetivo da mesma medida | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/58-desempenho-e-historico-do-objetivo.yaml` | dev (simulador de iPhone) | E31 | passou |
 
 ## 2. Execuções
 
@@ -134,6 +135,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E28 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#960: app-android unit-jvm 1192 |
 | E29 | 2026-12-28 | `51aa3d9a29` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#988: app-android unit-jvm 1206; capturas de objetivos e medidas refeitas, a partir de 95,6% do protótipo |
 | E30 | 2026-12-28 | `bfd18e1b2f` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#988: jornadas 02, 05 e 58 do módulo 03; o app não muda depois desse commit |
+| E31 | 2026-12-27 | `d3c131ad28` | dev (Maestro, simulador de iPhone) | passou | [PR 987](https://github.com/titsch-guilherme/my-family-pal/pull/987): jornada 03/58; app Dev do lote `83621a4a` (DEC-2435), com o código de Saúde da `main` mais a ligação com o Início |
 
 ## 3. RNF verificados junto
 

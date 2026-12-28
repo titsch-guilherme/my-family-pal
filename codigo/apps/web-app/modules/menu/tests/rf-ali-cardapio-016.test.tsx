@@ -225,6 +225,63 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     expect(openMeals(kept()!, MON)).toEqual([]);
   });
 
+  it('[RF-ALI-CARDAPIO-016] C12 Receita excluída com o resumo aberto: criar falha uma vez, e a refeição volta a ficar sem escolha', async () => {
+    const state = createFakeMenuState('planning');
+    const fake = createFakeMenuGateway(state);
+    const dinner = day(MON).find((c) => c.meal === 'dinner')!.recipeId!;
+    const has = () => state.recipes.some((r) => r.recipeId === dinner);
+    keep(plan(day(MON)));
+    const h = await renderMenu(at('summary'), {
+      state,
+      gateway: { generateMenu: (familyId, weekStart, options) => (options.choices?.some((c) => c.recipeId === dinner) && !has() ? Promise.reject(new MenuError('recipe-not-found')) : fake.generateMenu(familyId, weekStart, options)) },
+    });
+    expect(await screen.findByText('24 refeições sem escolha.')).toBeTruthy();
+    state.recipes = state.recipes.filter((r) => r.recipeId !== dinner);
+    await click('Criar cardápio');
+    expect(await screen.findByText('25 refeições sem escolha.')).toBeTruthy();
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(openMeals(kept()!, MON)).toEqual(['dinner']);
+    await click('Criar cardápio');
+    await waitFor(() => expect(h.location()).toBe(`/menu?week=${NEXT_WEEK}`));
+  });
+
+  it('[RF-ALI-CARDAPIO-016] C12 o que a pessoa escolhe enquanto o app confere a receita excluída continua escolhido, e "Criar cardápio" espera a conferência', async () => {
+    const state = createFakeMenuState('planning');
+    const fake = createFakeMenuGateway(state);
+    keep(plan(day(MON)));
+    let failed = false;
+    let checking = false;
+    let arrive = () => {};
+    const waiting = new Promise<void>((resolve) => (arrive = resolve));
+    await renderMenu(at('summary'), {
+      state,
+      gateway: {
+        generateMenu: () => {
+          failed = true;
+          return Promise.reject(new MenuError('recipe-not-found'));
+        },
+        previewDay: async (...args) => {
+          if (failed && !checking) {
+            checking = true;
+            await waiting;
+            return { ...(await fake.previewDay(...args)), unavailable: [{ date: MON, meal: 'lunch' as const }, { date: MON, meal: 'dinner' as const }] };
+          }
+          return fake.previewDay(...args);
+        },
+      },
+    });
+    expect(await screen.findByText('24 refeições sem escolha.')).toBeTruthy();
+    await click('Criar cardápio');
+    await waitFor(() => expect(checking).toBe(true));
+    expect(screen.getByRole('button', { name: 'Criar cardápio' }).getAttribute('aria-busy')).toBe('true');
+    // Meanwhile, Tuesday gets a breakfast and Monday another dinner.
+    keep(choose(kept()!, [{ date: TUE, meal: 'breakfast', recipeId: BREAD }, { date: MON, meal: 'dinner', recipeId: PORRIDGE }]));
+    arrive();
+    await waitFor(() => expect(openMeals(kept()!, MON)).toEqual(['lunch']));
+    expect(choiceOf(kept()!, MON, 'dinner')).toBe(PORRIDGE);
+    expect(choiceOf(kept()!, TUE, 'breakfast')).toBe(BREAD);
+  });
+
   it('[RN-ALI-CARDAPIO-022] ao continuar, o prato que passou a ter conflito volta a ficar sem escolha, menos o que foi escolhido com o aviso', () => {
     const dishes = [BREAD, FRUIT, OMELETTE].map((recipeId) => ({ recipeId, warnings: [] as string[] })).concat({ recipeId: TOFU, warnings: ['allergen:soy'] });
     const draft = plan(day(MON));

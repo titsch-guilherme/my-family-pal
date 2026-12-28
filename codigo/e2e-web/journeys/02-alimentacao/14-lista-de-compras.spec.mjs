@@ -108,12 +108,12 @@ const approve = async (page) => {
 const swap = async (page, mealName, recipe) => {
   await meal(page, mealName).getByRole('link', { name: /^Ajustar / }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(/\d/);
+  await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(/\d/);
   await page.waitForLoadState('networkidle');
   await page.getByRole('button', { name: 'Trocar a receita' }).click();
   await page.getByRole('dialog', { name: 'Escolher a receita' }).getByRole('button', { name: new RegExp(`^${escape(recipe)} `) }).click();
   if (recipe === 'Banana amassada') await page.getByRole('alertdialog').getByRole('button', { name: 'Usar mesmo assim' }).click();
-  await expect(main(page).getByRole('article').getByRole('heading', { level: 3 })).toHaveText(recipe);
+  await expect(main(page).getByRole('heading', { level: 2 })).toHaveText(recipe);
   await page.getByRole('button', { name: 'Salvar' }).click();
   await expect(status(page, 'Refeição salva.')).toBeVisible();
   await expect(dish(page, mealName)).toHaveText(recipe);

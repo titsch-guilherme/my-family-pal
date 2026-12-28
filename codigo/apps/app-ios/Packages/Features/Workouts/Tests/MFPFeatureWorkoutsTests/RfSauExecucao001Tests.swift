@@ -112,6 +112,19 @@ import ViewInspector
         #expect(await w.uc.ongoing(memberId: World.g)?.currentIndex == 3)
     }
 
+    @Test("[RF-SAU-EXECUCAO-001] C06 Um toque que conta duas vezes abre a execução uma vez só (DIV-2335)")
+    func openOnce() async throws {
+        let w = await World()
+        _ = try await w.start("w-pull1")
+        let t = try await day(w)
+        let item = try #require(t.selectedDay?.workout?.items.first { $0.exercise.id == "dumbbell-pullover" })
+        async let first: Void = t.openExercise(item)
+        async let second: Void = t.openExercise(item)
+        _ = await (first, second)
+        await t.openExercise(item)
+        #expect(t.flow.stack == [.session])
+    }
+
     @Test("[RF-SAU-EXECUCAO-001] C04 \"Iniciar treino\" do treino à mostra com outro em andamento pergunta")
     func startWithAnotherOpen() async throws {
         let w = await World()

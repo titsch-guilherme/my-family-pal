@@ -1,14 +1,13 @@
 // HTTP adapter of TasksGateway: servico-tarefas-e-calendario (slug planner); the family and its members come from the
 // identity service. The board waits for what this session wrote (ADR-0078).
 
-import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
+import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { BoardDay, Member, Occurrence } from '../../domain/board.ts';
 import type { FoundTask } from '../../domain/search.ts';
 import type { TaskDetail } from '../../domain/task.ts';
 import { TaskRefusedError, type Call, type TaskRefusal, type TasksGateway } from '../../domain/tasks-gateway.ts';
 
 interface MyContext {
-  readonly userId: string;
   readonly family: { readonly familyId: string; readonly name: string; readonly memberId: string; readonly kind: string } | null;
 }
 interface MembersPage {
@@ -60,12 +59,10 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
       (pending) => query<T>(http, { service: 'planner', name, params: { ...params, ...(pending.length > 0 ? { versions: versionsParam(pending) } : {}) }, ...signal(call) }),
       call?.signal,
     );
-  let me: string | undefined;
 
   return {
     async getContext(call) {
-      const context = await getFamily<MyContext>(me, 'GetMyContext', {}, call);
-      me = context.userId;
+      const context = await readMyContext<MyContext>(http, call?.signal);
       if (!context.family) return null;
       const { familyId, name, memberId, kind } = context.family;
       const members: Member[] = [];

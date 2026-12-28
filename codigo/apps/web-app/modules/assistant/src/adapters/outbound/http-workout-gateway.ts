@@ -4,7 +4,7 @@
 import type { CommandAccepted } from '@mfp/contracts';
 import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { command, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
+import { command, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import type { LogType, Rest, Workout, WorkoutExercise, WorkoutSet, WorkoutSummary } from '../../domain/workout.ts';
 import type { WorkoutGateway } from '../../domain/workout-gateway.ts';
 
@@ -106,7 +106,7 @@ export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
 
   let family: Promise<Family> | undefined;
   const familyOf = (): Promise<Family> => {
-    family ??= query<{ readonly family: Family | null }>(client, { service: 'family', name: 'GetMyContext', params: {} })
+    family ??= readMyContext<{ readonly family: Family | null }>(client)
       .then((context) => {
         if (!context.family) throw new Error('no_family');
         return context.family;
