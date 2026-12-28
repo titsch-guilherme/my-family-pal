@@ -1,15 +1,9 @@
 import { Button, Card } from '@mfp/ui';
-import type { Channel, SettingChange, SettingName, UsageSettings } from '../../../domain/settings.ts';
+import type { SettingChange, SettingName, UsageSettings } from '../../../domain/settings.ts';
 import { dateAndTime, settingValue } from './format.ts';
 import { LoadFailed } from './LoadFailed.tsx';
-import { settingName, t } from './texts.ts';
+import { channelName, settingName, t } from './texts.ts';
 import { useSettingChanges } from './use-assistant-usage.ts';
-
-const channelName = (channel: Channel | null): string => {
-  if (channel === 'web') return t.ops.channelWeb;
-  if (channel === 'api') return t.ops.channelApi;
-  return channel === 'mcp' ? t.ops.channelMcp : '—';
-};
 
 /** RF-BKO-USOIA-006: who changed what; `onRevert` puts the previous value back in the form. */
 export function SettingsHistory(props: { readonly exceptions: UsageSettings['exceptions']; readonly onRevert: ((setting: SettingName, value: number) => void) | null }) {
