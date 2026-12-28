@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/his
 afeta: [app-android, app-ios, web-app, servico-saude]
 rf: RF-INI-PAINEL-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-INI-PAINEL-004 Widget Treino de hoje
@@ -61,8 +61,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Treino do dia por membro | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Treino do dia por membro | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Treino do dia por membro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/02-painel-da-familia.yaml` | dev | E15 | passou |
-| C01 Treino do dia por membro | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C01 Treino do dia por membro | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Treino do dia por membro | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C01 Treino do dia por membro | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C02 Treino em andamento | and, ios, web |  |  |  |  |  |
 | C02 Treino em andamento | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Treino em andamento | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
@@ -70,10 +70,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Treino em andamento | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Treino em andamento | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Treino em andamento | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeViewModelTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Treino em andamento | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Treino em andamento | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Treino em andamento | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Treino em andamento | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Treino em andamento | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C02 Treino em andamento | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C02 Treino em andamento | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C02 Treino em andamento | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C02 Treino em andamento | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/ResumeFromHomeTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C03 Ninguém tem plano | and, ios, web |  |  |  |  |  |
 | C03 Ninguém tem plano | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Ninguém tem plano | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
@@ -81,22 +82,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Ninguém tem plano | sau | — | N/A — o serviço devolve `no_plan` por membro (provado em C01); o estado vazio é do app | — | — | — |
 | C03 Ninguém tem plano | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E10 | passou |
 | C03 Ninguém tem plano | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Ninguém tem plano | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Ninguém tem plano | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C04 Plano por estrutura no dia do treino | and, ios, web |  |  |  |  |  |
 | C04 Plano por estrutura no dia do treino | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Plano por estrutura no dia do treino | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Plano por estrutura no dia do treino | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C04 Plano por estrutura no dia do treino | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C04 Plano por estrutura no dia do treino | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C05 Plano por estrutura no dia de folga | and, ios, web |  |  |  |  |  |
 | C05 Plano por estrutura no dia de folga | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Plano por estrutura no dia de folga | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E14 | passou |
 | C05 Plano por estrutura no dia de folga | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C05 Plano por estrutura no dia de folga | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C05 Plano por estrutura no dia de folga | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C06 Treino de outro membro em andamento no celular dele | and, ios, web |  |  |  |  |  |
 | C06 Treino de outro membro em andamento no celular dele | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Treino de outro membro em andamento no celular dele | sau | — | N/A — a sessão do celular vive no aparelho (ADR-0038, INI-P-22) e só chega ao serviço quando é salva | — | — | — |
 | C06 Treino de outro membro em andamento no celular dele | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C06 Treino de outro membro em andamento no celular dele | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C06 Treino de outro membro em andamento no celular dele | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E17 | passou |
 
 ## 2. Execuções
 
@@ -120,6 +121,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-26 | `6cca7423d3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#881; `servico-saude`: command-side 324 e query-side 183 testes |
 | E15 | 2026-12-27 | `dd9a89ca10` | dev | passou | PR titsch-guilherme/my-family-pal#941; jornada 07/02 do Android no emulador do MacBook Air, com o app de dev do PR |
 | E16 | 2026-12-27 | `951ce7b6a5` | Local (swift test, macOS) | passou | branch `claude/project-thread-b7bvto`, PR a abrir; Home 141 e Core 172 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E17 | 2026-12-28 | `f9fece1223` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#993; Home 153 e Core 193 (em `4cb0b614da`, sem mudança no Core desde então) testes; Treinos 623 em `f0a3436803`, pacote que não mudou desde então; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
