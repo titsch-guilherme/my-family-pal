@@ -144,15 +144,29 @@ onFlowComplete:
 
 # Ajustar o jantar da semana aprovada: 1,5 porção, e o cardápio continua aprovado.
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- scrollUntilVisible:
-    element: "Você"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/trocar-quantidade.yaml
-    env:
-      CAMPO: "Você"
-      VALOR: "1,5"
-      ESQUERDA: "sim"
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/mudar-quantidade-da-refeicao.yaml
+          env:
+            PESSOA: "Você"
+            CAMPO: "Porção, em porções"
+            VALOR: "1,5"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Você"
+          direction: DOWN
+      - runFlow:
+          file: ../../subflows/trocar-quantidade.yaml
+          env:
+            CAMPO: "Você"
+            VALOR: "1,5"
+            ESQUERDA: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -164,7 +178,20 @@ onFlowComplete:
     visible: "\\d+ (a \\d+ )?de .* · aprovado"
     timeout: 15000
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- assertVisible: "Marina Teste, 1,5 porção"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade == 1.5}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Marina Teste, 1,5 porção"
 - runFlow: ../../subflows/voltar.yaml
 - scrollUntilVisible:
     element: "Jantar"
@@ -215,7 +242,20 @@ onFlowComplete:
     element: "${output.cobertura}"
     direction: DOWN
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- assertVisible: "Marina Teste, 1,5 porção"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade == 1.5}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Marina Teste, 1,5 porção"
 - runFlow: ../../subflows/voltar.yaml
 - scrollUntilVisible:
     element: "Jantar"

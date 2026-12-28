@@ -34,10 +34,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Liberar uma conta de teste | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-unit.test.ts` | CI ci-servicos | E1 | passou |
 | C01 Liberar uma conta de teste | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | CI ci-servicos | E1 | passou |
-| C01 Liberar uma conta de teste | mcp-mem | e2e | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Liberar uma conta de teste | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C02 Só conta de teste | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-unit.test.ts` | CI ci-servicos | E1 | passou |
 | C02 Só conta de teste | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | CI ci-servicos | E1 | passou |
-| C02 Só conta de teste | mcp-mem | e2e | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Só conta de teste | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C03 Pessoa de verdade não entra pelo cliente de teste | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
 | C03 Pessoa de verdade não entra pelo cliente de teste | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C03 Pessoa de verdade não entra pelo cliente de teste | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E1 | passou |
@@ -52,6 +52,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | 9863d5507 | Local Node 24 | 297 passou / 0 falhou / 0 pulou (escrita da identidade); 192 passou / 0 falhou / 0 pulou (leitura da identidade); 108 passou / 0 falhou / 0 pulou (servidor do MCP); 254 passou / 0 falhou / 19 pulou (infra) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
+| E2 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
+| E3 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 
 ## 3. RNF verificados junto
 

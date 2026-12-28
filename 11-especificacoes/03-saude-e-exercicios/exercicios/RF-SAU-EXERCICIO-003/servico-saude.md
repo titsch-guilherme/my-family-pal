@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-003-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-003
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 5ded7c91331b4d0b
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXERCICIO-003 · servico-saude — Criar exercício personalizado da família
@@ -115,3 +115,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Cenário `Atalho na busca (pedido de 2026-12-15, EXR-02)` (novo); RF `RF-SAU-EXERCICIO-003` (4355936a→ff1d96d4) |
 | 2026-12-24 | base alterada | Cenário `Exercício por tempo (proposta, 2026-12-24)` (novo); RF `RF-SAU-EXERCICIO-003` (ff1d96d4→2047fd84); RN `RN-SAU-EXERCICIO-002` (c626d49c→9395e459); RN `RN-SAU-EXERCICIO-010` (novo) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/CreateCustomExercise.v1.json` (f1e4bf55→b6433244) |
+| 2026-12-28 | status a atualizar → implementada |  |

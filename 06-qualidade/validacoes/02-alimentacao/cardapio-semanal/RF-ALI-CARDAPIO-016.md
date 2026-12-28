@@ -39,9 +39,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sem dia anterior` | `a6738140ff69728c` | E1 |
 | RN | `RN-ALI-CARDAPIO-021` | `e89c753af509e982` | E1 |
 | RN | `RN-ALI-CARDAPIO-022` | `a0fa2e6190218a10` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` | E1 |
-| Tela | `alimentacao/Cardapio` | `ba6f6f1012a76ffd` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `dcec9ebec07ea31a` | E2 |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `92f8b102e5df506f` | E2 |
+| Tela | `alimentacao/Cardapio` | `75abd7f9d9b44667` | E2 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -78,21 +78,38 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Começar pelo passo a passo | ali | N/A | N/A — a entrada da montagem é só da tela | — | — | — |
 | C02 Gerar direto, sem o passo a passo | ali | N/A | N/A — o atalho é da tela; a geração direta está no RF-ALI-CARDAPIO-002 | — | — | — |
+| C02 Gerar direto, sem o passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Escolher as refeições de um dia | ali | N/A | N/A — escolher e avançar é da tela; o cálculo do dia está nos C04 a C09 | — | — | — |
-| C04 Proporções calculadas a cada escolha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Sugestões respeitam as restrições | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Repetir em outros dias | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Completar com o app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
-| C08 Criar o rascunho | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
-| C09 Semana que já tem cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
-| C10 Deixar uma refeição sem planejar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Proporções calculadas a cada escolha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Sugestões respeitam as restrições | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
+| C06 Repetir em outros dias | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
+| C07 Completar com o app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
+| C08 Criar o rascunho | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
+| C09 Semana que já tem cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
+| C10 Deixar uma refeição sem planejar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
 | C11 Parar e continuar depois | ali | N/A | N/A — o que ficou pela metade é guardado no aparelho (RN-ALI-CARDAPIO-022) | — | — | — |
 | C12 Receita excluída enquanto a montagem estava parada | ali | N/A | N/A — o que ficou pela metade é conferido no aparelho | — | — | — |
-| C13 Sem permissão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C13 Sem permissão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
 | C14 Copiar o jantar de ontem no almoço | ali | N/A | N/A — copiar é escolher de novo no aparelho; o serviço recebe só as escolhas | — | — | — |
 | C15 Copiar no primeiro dia | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C16 Copiar o dia inteiro | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C17 Sem dia anterior | ali | N/A | N/A — a oferta de copiar é da tela | — | — | — |
+| C01 Começar pelo passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Escolher as refeições de um dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Proporções calculadas a cada escolha | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sugestões respeitam as restrições | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Repetir em outros dias | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Completar com o app | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C08 Criar o rascunho | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 Semana que já tem cardápio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C10 Deixar uma refeição sem planejar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C11 Parar e continuar depois | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C12 Receita excluída enquanto a montagem estava parada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C13 Sem permissão | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C14 Copiar o jantar de ontem no almoço | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C15 Copiar no primeiro dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C16 Copiar o dia inteiro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C17 Sem dia anterior | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -101,6 +118,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -114,6 +132,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E1 |
+| V2 | 2026-12-28 | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` 9fdac01a→dcec9ebe; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` e57a82df→92f8b102; Tela `alimentacao/Cardapio` ba6f6f10→75abd7f9 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E2 |
 
 ## 5. Critérios retirados
 

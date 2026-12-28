@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-003-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-003
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 965c6029ad0486dc
-atualizado: 2026-12-24
+base: e7b2577c2de02358
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXECUCAO-003 · servico-saude — Ajustar séries durante a sessão
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXECUCAO-004` | **Entrada de valores:** teclado numérico e botões de passo (carga: 2,5 kg ou 5 lb para barra e máquina, 1 kg ou 2 lb para halteres; repetições: 1); unidade da configuração do app, armazenamento em SI (PQ-147), com **duas casas decimais** na carga: o valor digitado é o valor guardado e mostrado, sem arredondar (DEC-525, FB-EXE-10). "Adicionar série" copia a última série e só leva o foco para o campo de carga se a nova for a série atual (FB-EXE-07). "Remover série", ao lado, tira a última série ainda não feita, sem confirmação e com "Desfazer"; sem série por fazer, o botão não aparece (FB-EXE-08). **Envio pelo teclado:** a tecla de envio do teclado (Enter, "Ir", "Concluído") em qualquer campo da série atual registra a série, como o botão "Registrar série" e o toque no check da linha; **fechar o teclado** com o campo da série atual em foco e os campos preenchidos faz o mesmo (DEC-528, FB-EXE-06); com campo vazio, só fecha. Numa série já feita, fechar o teclado grava a correção e não começa outro descanso. Todas as formas gravam os valores mostrados (regra do [Field](../../../../../05-design/design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado); decidido em 2026-12-09, revisão r01 do módulo). |
-| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar; mudança de superset e de descanso entra na lista do que muda. Em treino livre, a opção é "Salvar como treino novo". |
+| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar **e** ninguém editou o treino depois que a sessão começou, para não desfazer a edição de outra pessoa (SAU-P-39); mudança de superset e de descanso entra na lista do que muda. Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -86,9 +86,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` |
 | Cenário | `Remover série` | `da8c9b0f2cf1b73b` |
 | RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` |
-| RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` |
+| RN | `RN-SAU-EXECUCAO-006` | `7ad015706cd0ac3e` |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Acrescentar série` (75de4a33→c787bc0e); Cenário `Remover série` (c39138a6→da8c9b0f); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (f1697900→5de7f3d7); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→fb45a089) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (5de7f3d7→5af23863); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (fb45a089→dd2b310f) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (dd2b310f→7c1d7161); RN `RN-SAU-EXECUCAO-006` (7d9bb3ea→7ad01570) |
+| 2026-12-28 | status a atualizar → implementada |  |

@@ -1,7 +1,7 @@
 // HTTP adapter of HouseholdGateway (servico-identidade-familia: QRY-GetMyContext, QRY-ListFamilyMembers) and the
 // family id the health commands and queries need.
 
-import { HttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
+import { HttpError, query, readMyContext, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
 import type { Call, HouseholdGateway } from '../../domain/household-gateway.ts';
 import type { Household, Member, MemberKind } from '../../domain/workouts.ts';
 import { localToday } from './local-date.ts';
@@ -34,7 +34,7 @@ export function createHttpHousehold(http: HttpClient): HttpHousehold {
   const get = <T>(name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service: 'family', name, params, ...(call?.signal ? { signal: call.signal } : {}) });
   async function load(call?: Call): Promise<Household> {
-    const context = await get<MyContext>('GetMyContext', {}, call);
+    const context = await readMyContext<MyContext>(http, call?.signal);
     if (!context.family) throw Object.assign(new Error('no_family'), { status: 404 });
     const { familyId } = context.family;
     const members: Member[] = [];

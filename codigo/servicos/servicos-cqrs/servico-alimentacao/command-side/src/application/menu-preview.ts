@@ -7,9 +7,10 @@ import { isDate } from '../domain/dates.ts';
 import { restrictionWarnings, type Meal } from '../domain/diary.ts';
 import { amountEaten, eatenOf } from '../domain/flexible.ts';
 import type { Locale, Macros } from '../domain/food.ts';
-import { dailyTotal, mondayOf, updateMeal, type MenuMeal, type MenuMember, type WeeklyMenu } from '../domain/menu.ts';
+import { dailyTotal, mondayOf, updateMeal, type MenuMeal, type MenuMember } from '../domain/menu.ts';
 import { chosenDishes, completeWeek, plansLateSnack, previewDay, type MealChoice } from '../domain/menu-plan.ts';
 import { dishFor, loadDishes, loadMembers, type MenuDeps } from './menu-commands.ts';
+import { weekOf } from './menu-records.ts';
 import { adultMember } from './run.ts';
 
 export interface PreviewMenuDayQuery {
@@ -99,7 +100,7 @@ const plannedView = (planned: MenuMeal, members: ReadonlyArray<MenuMember>) => {
 export function menuPreview(deps: MenuDeps) {
   /** The meal and everyone's day as `UpdateMenuMeal` would leave them. */
   const adjusted = async (q: PreviewMenuDayQuery, { meal, recipeId, recalculate }: NonNullable<PreviewMenuDayQuery['adjust']>, members: ReadonlyArray<MenuMember>) => {
-    const menu = (await deps.store.get<WeeklyMenu>(q.familyId, 'menu', mondayOf(q.date)))?.data;
+    const { menu } = await weekOf(deps.store, q.familyId, mondayOf(q.date));
     if (!menu) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
     const recipe = recipeId ? await dishFor(deps, q.familyId, menu, recipeId, q.locale) : undefined;
     const input = { date: q.date, meal, ...(recipe ? { recipe } : {}), recalculate: recalculate ?? [] };

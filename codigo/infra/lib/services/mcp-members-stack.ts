@@ -15,6 +15,7 @@ import * as logs from 'aws-cdk-lib/aws-logs';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { E2eReader } from '../e2e-reader.ts';
 import { MEMBER_MCP_PATHS, memberMcpTestClientParameter, memberMcpUrl } from '../member-mcp-login.ts';
 import { mcpMembersDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
@@ -96,6 +97,7 @@ export class McpMembersStack extends Stack {
     // Created here and not by `api.addRoutes`, which would put them in the stack of the API and close a cycle.
     const route = (name: string, method: apigw.HttpMethod, path: string) =>
       new apigw.HttpRoute(this, name, { httpApi: props.api, routeKey: apigw.HttpRouteKey.with(path, method), integration });
+    if (props.memberMcp.testClientCallbacks) new E2eReader(this, 'E2e', config);
     const [mcp, metadata] = MEMBER_MCP_PATHS;
     // GET and DELETE too: the server answers them with the 405 of the protocol.
     route('Mcp', apigw.HttpMethod.ANY, mcp);

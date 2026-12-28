@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-012
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXECUCAO-012 — Indicação de aumentar, manter ou diminuir a carga
@@ -19,7 +19,7 @@ Requisito: [RF-SAU-EXECUCAO-012](../../../../01-requisitos-funcionais/03-saude-e
 |---|---|---|---|
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

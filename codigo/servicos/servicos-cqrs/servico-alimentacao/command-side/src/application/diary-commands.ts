@@ -26,8 +26,9 @@ import { changeIngredients, partsOf, partsOfFood, partsOfPlanned, rescaleIngredi
 import { event, type DomainEvent } from '../domain/events.ts';
 import { named, type BaseFood, type FamilyFood, type Locale, type Macros } from '../domain/food.ts';
 import { favoriteKey, isMemberFavoriteOf, type MemberRestrictions } from '../domain/member-data.ts';
-import { memberDish, memberServing, mondayOf, type MenuMeal, type WeeklyMenu } from '../domain/menu.ts';
+import { memberDish, memberServing, mondayOf, type MenuMeal } from '../domain/menu.ts';
 import type { Recipe } from '../domain/recipe.ts';
+import { weekOf } from './menu-records.ts';
 import type { BaseCatalog, Delete, Put, StoredRecord } from '../ports/write-store.ts';
 import { memberAccess, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
@@ -271,11 +272,11 @@ export function diaryCommands(deps: DiaryDeps) {
         const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
         assertNotFuture(body.date, localDateOf(now(), env.timeZone));
         const meal = assertMeal(body.meal);
-        const menu = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', mondayOf(body.date));
-        const planned = menu?.data.meals.find((m) => m.date === body.date && m.meal === meal);
+        const { menu } = await weekOf(deps.store, body.familyId, mondayOf(body.date));
+        const planned = menu?.meals.find((m) => m.date === body.date && m.meal === meal);
         if (!menu || !planned) throw new NotFoundError('The menu has no such meal.', 'planned-meal-not-found');
         const ctx = { entryId: nextId(), familyId: body.familyId, memberId: target.memberId, date: body.date, meal, recordedBy: actor.memberId, now: now() };
-        const menuRef = { menuId: menu.data.menuId, meal };
+        const menuRef = { menuId: menu.menuId, meal };
         const swap = body.replacement;
         let entry: DiaryEntry;
         if (swap?.kind === 'food') {

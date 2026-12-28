@@ -10,11 +10,15 @@ import { CONFIRMED_PARAM } from './use-assistant-usage.ts';
 
 /**
  * Confirms an action of the open record. The mutation resolves to `true` when it was done, and to `false` when the page is
- * leaving for the sign-in it needs; the action then runs when the operator comes back, and `onResumed` hears of it.
+ * leaving for the sign-in it needs, after `onLeaving`; the action then runs when the operator comes back, and `onResumed` hears of it.
  */
 export function useConfirmedAction<TAction>(
   actions: ConfirmAction<TAction>,
-  { onSettled, onResumed }: { readonly onSettled: (data: unknown, error: Error | null) => unknown; readonly onResumed: (action: TAction) => void },
+  { onSettled, onLeaving, onResumed }: {
+    readonly onSettled: (data: unknown, error: Error | null) => unknown;
+    readonly onLeaving: () => void;
+    readonly onResumed: (action: TAction) => void;
+  },
 ) {
   const provider = useSessionProvider();
   const { session } = useSession();
@@ -46,6 +50,7 @@ export function useConfirmedAction<TAction>(
     mutationFn: async (action: TAction) => {
       const outcome = await actions.confirm(action);
       if (outcome.status === 'done') return true;
+      onLeaving();
       const email = session?.user.email;
       await provider.signIn({ returnTo: `${pathname}?${CONFIRMED_PARAM}=${outcome.confirmationId}`, reauthenticate: true, ...(email ? { loginHint: email } : {}) });
       return false;
