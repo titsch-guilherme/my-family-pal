@@ -353,6 +353,8 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-CARDAPIO-016 | Montar o cardápio passo a passo | and, ios, web, ali | CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu, prévia do dia (nova, ADR-0092) | RNF-DESEMP-001, RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050, ADR-0092 | R1 Cardapio |
 | RF-ALI-CARDAPIO-017 | Mudar os ingredientes flexíveis no lugar da porção | and, ios, web, ali | CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, QRY-GetWeeklyMenu | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050, ADR-0092 | R1 Cardapio |
 | RF-ALI-CARDAPIO-018 | Acompanhar a geração do cardápio | and, ios, web | CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu | RNF-DESEMP-008 | ADR-0050, ADR-0080, ADR-0092 | R1 Cardapio |
+| RF-ALI-CARDAPIO-019 | Limpar o planejamento de um dia | and, ios, web, ali | limpar o dia (comando novo), CMD-UpdateMenuMeal, QRY-GetWeeklyMenu | RNF-DESEMP-001, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
+| RF-ALI-CARDAPIO-020 | Descartar o cardápio da semana | and, ios, web, ali | descartar o cardápio (comando novo), QRY-GetWeeklyMenu | RNF-DESEMP-001, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
 
 #### Lista de compras (`lista-de-compras`)
 
