@@ -7,6 +7,14 @@ name: "marcar um alimento do dia a dia"
 - scrollUntilVisible:
     element: "Adicionar alimento"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar alimento"
 - tapOn: "Adicionar alimento"
 - extendedWaitUntil:
     visible: "Buscar alimento"

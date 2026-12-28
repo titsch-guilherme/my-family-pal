@@ -95,6 +95,14 @@ onFlowComplete:
     element: "Alimentos do dia a dia.*"
     direction: DOWN
     timeout: 40000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Alimentos do dia a dia.*"
 - tapOn: "Alimentos do dia a dia.*"
 - runFlow:
     file: ../../subflows/marcar-alimento-do-dia-a-dia.yaml
@@ -119,6 +127,14 @@ onFlowComplete:
     timeout: 40000
 
 # Tirar um deles: some da lista, e o total volta ao do outro.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: ".*2 alimentos.· .* kcal por dia.*"
 - tapOn: ".*2 alimentos.· .* kcal por dia.*"
 - runFlow:
     file: ../../subflows/tirar-da-lista.yaml

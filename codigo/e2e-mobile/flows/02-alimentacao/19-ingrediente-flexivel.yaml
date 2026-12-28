@@ -104,7 +104,23 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Frango com arroz"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone o toque já caiu na categoria de baixo, "Lanches": espera a tela parar e, se ela ficou marcada, troca.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Almoço e jantar"
+- runFlow:
+    when:
+      platform: iOS
+      visible:
+        text: "Lanches"
+        checked: true
+    commands:
+      - waitForAnimationToEnd
+      - tapOn: "Lanches"
+      - tapOn: "Almoço e jantar"
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
     env:
@@ -148,6 +164,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar ingrediente"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
 - tapOn: "Adicionar ingrediente"
 - extendedWaitUntil:
     visible: "Escolha o ingrediente"
@@ -181,6 +205,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nova receita"
     timeout: 15000
+# Com dois ingredientes na lista, o botão fica atrás do "Salvar receita" no iPhone, e o toque salvaria a receita.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
 - runFlow:
     file: ../../subflows/adicionar-ingrediente.yaml
     env:
@@ -206,9 +239,13 @@ onFlowComplete:
     visible: "Gerar cardápio"
     timeout: 20000
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Gerar cardápio"
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -312,6 +349,10 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "${output.arroz} para Você, em gramas"
       - tapOn:
           text: "${output.arroz} para Você, em gramas"
           point: "92%,50%"

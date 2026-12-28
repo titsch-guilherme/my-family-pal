@@ -158,6 +158,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Pelos ingredientes"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Pelos ingredientes"
 - tapOn: "Pelos ingredientes"
 - runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
 - runFlow:

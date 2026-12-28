@@ -14,6 +14,14 @@ name: "marcar ou desmarcar um ingrediente como flexível"
 - scrollUntilVisible:
     element: ${INGREDIENTE}
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: ${INGREDIENTE}
 - tapOn: ${INGREDIENTE}
 - extendedWaitUntil:
     visible: "Quanto\\?(, .+)?"
@@ -25,6 +33,14 @@ name: "marcar ou desmarcar um ingrediente como flexível"
     file: conferir-quantidade-flexivel.yaml
     env:
       MARCADA: ${ANTES}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Quantidade flexível(, .*)?"
 - tapOn: "Quantidade flexível(, .*)?"
 - waitForAnimationToEnd
 - runFlow:
