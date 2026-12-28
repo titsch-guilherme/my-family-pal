@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-r
 afeta: []
 rf: RF-ALI-RESTRICAO-005
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-ALI-RESTRICAO-005 Avisos de restrição no alimento, na receita e no diário
@@ -72,10 +72,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Receita | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-restricao-005.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Alimento sem informação | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-restricao-005.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Detalhe do alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliRestricao005FoodTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Detalhe do alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005FoodTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Detalhe do alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005FoodTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Detalhe do alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-005-alimento.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Alimento sem informação | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliRestricao005FoodTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Alimento sem informação | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005FoodTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Alimento sem informação | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005FoodTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 Alimento sem informação | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-005-alimento.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
@@ -89,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-13 | `d1d4c9c3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-24 | `d95dcedb1` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`): os dados do aviso, no query-side do `servico-alimentacao` |
 | E5 | 2026-12-25 | `56efd1211` | Local (Vitest) | passou | PR do selo de alérgeno dentro do cartão (branch `claude/project-thread-x5gbw7`, DIV-2040); C02 no web, com o `nutrition-badges.test.ts` do shell |
+| E6 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; a leitura das restrições em "Quanto?" mudou; pacote `Foods` do app-ios 321 de 321 |
 
 ## 3. RNF verificados junto
 

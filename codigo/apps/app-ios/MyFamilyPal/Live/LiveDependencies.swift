@@ -55,11 +55,11 @@ extension AppDependencies {
         let environment = config.environment
         let unavailable = UnavailableRepository()
         return AppDependencies(config: config, session: session, available: liveDestinations(environment),
-                               preferences: { HTTPPreferencesBackend(client: $0) }) { client, session, data in
+                               preferences: { HTTPPreferencesBackend(client: $0) }) { client, session, data, cache in
             FeatureModules(
                 account: AccountModule(client: client, session: session, environment: environment, testSignIn: testSignIn),
                 family: FamilyModule(client: client, session: session, environment: environment, data: data),
-                home: .live(client: client),
+                home: .live(client: client, cache: cache),
                 foods: FoodsModule(client: client),
                 recipes: RecipesModule(client: client),
                 menu: MenuModule(client: client, cache: data.cache),

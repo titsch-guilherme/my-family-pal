@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-INI-PAINEL-012-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar o Início no iPhone
 rf: RF-INI-PAINEL-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
 base: ff357841be61b1cd
-atualizado: 2026-12-24
+atualizado: 2026-12-27
 ---
 
 # RF-INI-PAINEL-012 · app-ios — Widget Cardápio da semana
@@ -222,3 +222,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetHomeNutritionSummary.v1.json` (3af8c74d→3b421888) |
 | 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |
 | 2026-12-24 | base alterada | Componente `Widget` (322dbe14→37e87a4e); Contrato `codigo/contratos/nutrition/queries/GetHomeNutritionSummary.v1.json` (3b421888→3a5de4e8); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→02a8cf1e) |
+| 2026-12-27 | status a fazer → em implementação | Implementar o Início no iPhone |
