@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-28T06:13:25",
-  "sha": "18d94ca0a8",
+  "gerado_em": "2026-12-28T06:19:17",
+  "sha": "fd12a54b7b",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -4111,190 +4111,210 @@
             "nome": "readMyContext (ADR-0078) > [RF-APP-DADOS-006] with nothing written, one plain read: \"no family\" is the answer",
             "classe": "tests/my-context.test.ts",
             "status": "passou",
-            "tempo": "0.024638041",
+            "tempo": "0.02944388",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readMyContext (ADR-0078) > [RF-APP-DADOS-006] waits for the version of the account a command wrote",
             "classe": "tests/my-context.test.ts",
             "status": "passou",
-            "tempo": "0.004972759",
+            "tempo": "0.002027996",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readMyContext (ADR-0078) > [RF-APP-DADOS-006] a version of another aggregate does not cost a second read",
             "classe": "tests/my-context.test.ts",
             "status": "passou",
-            "tempo": "0.001008815",
+            "tempo": "0.000605932",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readMyContext (ADR-0078) > [RF-APP-DADOS-006] reads again when another read waited for the version and forgot it while the first one travelled",
             "classe": "tests/my-context.test.ts",
             "status": "passou",
-            "tempo": "0.001075198",
+            "tempo": "0.000453988",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readMyContext (ADR-0078) > [RF-APP-DADOS-006] reads again when the command lands while the first read travels",
             "classe": "tests/my-context.test.ts",
             "status": "passou",
-            "tempo": "0.001020564",
+            "tempo": "0.000502984",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "readMyContext (ADR-0078) > [RF-APP-DADOS-006] once the account is known, the first read already carries the version",
+            "classe": "tests/my-context.test.ts",
+            "status": "passou",
+            "tempo": "0.000894623",
+            "criterios": [],
+            "suite": "web-networking",
+            "sha": "07ebd7a64e",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "readMyContext (ADR-0078) > [RF-APP-DADOS-006] another account signed in on the same client waits for its own version",
+            "classe": "tests/my-context.test.ts",
+            "status": "passou",
+            "tempo": "0.000596698",
+            "criterios": [],
+            "suite": "web-networking",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] without a version written by this session the read goes as before, without minVersion",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.00516144",
+            "tempo": "0.00503298",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] reads again after 1 and 2 s while behind, and the version is forgotten once read",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.002418893",
+            "tempo": "0.002420937",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] keeps the highest version of each aggregate",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.000463571",
+            "tempo": "0.000999381",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] never holds the screen: after 1, 2, 4 and 8 s it reads without minVersion and shows what comes",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.001511455",
+            "tempo": "0.001222004",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] a command sent while the read waits: the next read asks for the newest version (DIV-551)",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.001067637",
+            "tempo": "0.000999968",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] a command that lands while a read with a version travels makes its answer old: it is read again (DIV-551)",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.000617945",
+            "tempo": "0.000765992",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] a command that lands while a read without a version travels makes its answer old: it is read again (DIV-551)",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.000502759",
+            "tempo": "0.000511454",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] the answer is old too when another read already waited for the new version and forgot it (DIV-551)",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.001190533",
+            "tempo": "0.002626183",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > [RF-APP-DADOS-006] any other error is not waited on",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.001439371",
+            "tempo": "0.001276174",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > readMany: a read of many documents (health, DEC-900) > [RF-APP-DADOS-006] sends only the versions of the kinds the read takes, waits while behind and forgets just those",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.001079935",
+            "tempo": "0.000920501",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > readMany: a read of many documents (health, DEC-900) > [RF-APP-DADOS-006] a write that lands while the list waits or travels is asked for too (DIV-551)",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.000945372",
+            "tempo": "0.000744272",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > readMany: a read of many documents (health, DEC-900) > [RF-APP-DADOS-006] with nothing written of those kinds, one plain read",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.000714747",
+            "tempo": "0.000640686",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > readMany: a read of many documents (health, DEC-900) > [RF-APP-DADOS-006] never holds the screen: after the waits, a plain read",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.000768406",
+            "tempo": "0.000714289",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
             "nome": "readYourWrites (ADR-0078) > readMany: a read of many documents (health, DEC-900) > [RF-APP-DADOS-006] carries at most 50 pairs, the newest writes",
             "classe": "tests/read-your-writes.test.ts",
             "status": "passou",
-            "tempo": "0.001328229",
+            "tempo": "0.001294",
             "criterios": [],
             "suite": "web-networking",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -4787,7 +4807,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "52 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "54 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -7182,7 +7202,7 @@
               "C04"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12652,7 +12672,7 @@
               "C01"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12664,7 +12684,7 @@
               "C02"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12676,7 +12696,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12688,7 +12708,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12700,7 +12720,7 @@
               "C03"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12712,7 +12732,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12724,7 +12744,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12736,7 +12756,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12748,7 +12768,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12760,7 +12780,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -12772,7 +12792,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -13504,7 +13524,7 @@
               "C04"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -13516,7 +13536,7 @@
               "C02"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -13528,7 +13548,7 @@
               "C01"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -13540,7 +13560,7 @@
               "C03"
             ],
             "suite": "teclado",
-            "sha": "d2b2e75d24",
+            "sha": "07ebd7a64e",
             "sha_publicado": ""
           },
           {
@@ -14651,8 +14671,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 25,
-      "sha": "d2b2e75d24",
-      "data": "2026-12-28T06:12:46",
+      "sha": "07ebd7a64e",
+      "data": "2026-12-28T06:18:43",
       "comando": "node tooling/check-keyboard.mjs --junit /home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__teclado.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -14717,12 +14737,12 @@
       "componente": "web-app",
       "nome": "web-networking",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__web-networking.xml",
-      "passou": 56,
+      "passou": 58,
       "falhou": 0,
       "pulou": 0,
-      "total": 56,
-      "sha": "d2b2e75d24",
-      "data": "2026-12-28T06:06:30",
+      "total": 58,
+      "sha": "07ebd7a64e",
+      "data": "2026-12-28T06:17:16",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__web-networking.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -17703,8 +17723,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1716)",
-      "sha": "d2b2e75d24",
-      "capturado_em": "2026-12-28T06:12:53",
+      "sha": "07ebd7a64e",
+      "capturado_em": "2026-12-28T06:18:50",
       "origem": "playwright"
     },
     {
@@ -21743,8 +21763,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "d2b2e75d24",
-        "comparado_em": "2026-12-28T06:12:55"
+        "sha": "07ebd7a64e",
+        "comparado_em": "2026-12-28T06:18:52"
       },
       {
         "arquivo": "web-nav-barra-compact-escuro.png",
