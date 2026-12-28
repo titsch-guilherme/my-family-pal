@@ -2529,11 +2529,13 @@
    "tela": "Cardapio",
    "estado": "semanaFlexivel",
    "rfs": [
-    "RF-ALI-CARDAPIO-014"
+    "RF-ALI-CARDAPIO-014",
+    "RF-ALI-CARDAPIO-017"
    ],
    "criterios": [
-    "C01",
-    "C07"
+    "RF-ALI-CARDAPIO-014:C01",
+    "RF-ALI-CARDAPIO-014:C07",
+    "RF-ALI-CARDAPIO-017:C01"
    ],
    "descricao": "Semana com ingredientes ajustados à meta de quem vê",
    "plataformas": [
