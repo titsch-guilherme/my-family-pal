@@ -316,6 +316,9 @@ import Testing
         r.go(to: .workoutInProgress(workoutId: "W-A"))
         #expect(r.selectedTab == .health && r.section(of: .health) == .workouts)
         #expect(r.workoutToResume == WorkoutToResume(workoutId: "W-A"))
+        // Asked and not opened yet when the person leaves: the next one does not go into it.
+        r.sessionEnded()
+        #expect(r.workoutToResume == nil)
     }
 
     @Test("[RF-INI-PASSOS-004] C04 Criar objetivo opens Objetivos on the creation, once")
@@ -365,6 +368,13 @@ import Testing
         r.select(.home)
         r.go(to: .familyPreferences)
         #expect(r.familyEntries == 2)
+        // The list asked from outside with a screen open: a new stack too. Asked again, there is nothing to take off.
+        r.select(.home)
+        r.go(to: .family)
+        #expect(r.familyEntries == 3 && r.familyPath.isEmpty)
+        r.select(.home)
+        r.go(to: .family)
+        #expect(r.familyEntries == 3)
     }
 
     @Test("[RF-SAU-EXECUCAO-015] C01 the card shows on the main screens, whatever the form of the navigation")

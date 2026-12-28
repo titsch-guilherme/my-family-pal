@@ -76,7 +76,7 @@ private extension PanelSlot {
 
 // MARK: - Loading
 
-/// The first load of the whole panel (RF-APP-DADOS-001, RN-APP-DADOS-007): nothing for 300 ms, then the widgets of `order`
+/// The first load of the whole panel (RF-APP-DADOS-001, RN-APP-DADOS-007): nothing for 300 ms, then the first widgets of `order`
 /// in their real sizes, announced once.
 struct PanelFirstLoad: View {
     let order: [PanelSlot]
@@ -96,13 +96,14 @@ struct PanelSkeleton: View {
     }
 }
 
-/// The place of each widget, with its shapes.
+/// The first widgets, with their shapes: the day summary, the ones of today and the streak, as approved.
 private struct PanelPlaces: View {
+    static let first = 5
     let order: [PanelSlot]
     var body: some View {
         MfpWidgetGrid {
             if order.contains(.diary) { EnergySkeleton() }
-            ForEach(order.filter { $0 != .celebration }, id: \.self) { WidgetSkeleton(format: $0.format) }
+            ForEach(order.filter { $0 != .celebration }.prefix(Self.first), id: \.self) { WidgetSkeleton(format: $0.format) }
         }
     }
 }

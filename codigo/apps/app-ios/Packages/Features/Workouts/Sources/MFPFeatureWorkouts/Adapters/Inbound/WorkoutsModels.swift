@@ -1044,17 +1044,16 @@ public final class TrainingModel {
         flow.push(.session)
     }
 
-    /// "Voltar ao treino" of the Home: the open session of whoever is using the app, whichever member was chosen here. With
-    /// none open on this device, it stays on the plan.
+    /// "Voltar ao treino" of the Home: the open session of whoever is using the app, whichever member or session was open
+    /// here. It comes from the device, so it needs no network. With none open on this device, it stays on the plan.
     public func resumeOwn() async {
-        if let open = flow.stack.lastIndex(of: .session) { flow.stack = Array(flow.stack[...open]); return }
+        await flow.settled()
+        let own = await useCases.ownOnDevice()
         sheet = nil
         flow.memberId = nil
         flow.destination?.memberId = nil
-        flow.reset()
         tab = .overview
-        await refresh()
-        await resume()
+        if let own { flow.goOn(with: own) } else { flow.reset(); await refresh() }
     }
 
     /// "Descartar e começar outra".

@@ -203,6 +203,8 @@ public final class AppRouter: Navigator {
         case .assistant: selectedTab = .assistant
         case .family:
             selectedTab = .family
+            // The same in the other direction: a screen taken off a stack that is off screen.
+            if outsideFamily, !familyPath.isEmpty { familyEntries += 1 }
             familyPath = []
         case .familyMember, .familyAdd, .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
             selectedTab = .family
@@ -230,6 +232,7 @@ public final class AppRouter: Navigator {
         workoutsDeep = false
         goalsDeep = false
         creatingGoal = false
+        workoutToResume = nil
         foodsDeep = false
         nutritionEntry = nil
         DestinationMember.shared.memberId = nil
@@ -250,6 +253,7 @@ public final class AppRouter: Navigator {
         familyPath = []
         savedWorkout = nil; savedWorkoutOrigin = nil
         creatingGoal = false
+        workoutToResume = nil
         preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
         DestinationBadges.shared.clearAll()

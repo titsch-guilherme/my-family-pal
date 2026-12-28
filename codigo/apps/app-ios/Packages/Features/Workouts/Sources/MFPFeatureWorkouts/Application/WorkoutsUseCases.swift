@@ -380,6 +380,11 @@ public struct WorkoutsUseCases: Sendable {
             ?? open.filter { $0.member != nil }.max { $0.lastActivityAt < $1.lastActivityAt }
     }
 
+    /// The open session of whoever is using the app, kept on this device: no network, and never the one of another member.
+    public func ownOnDevice() async -> WorkoutSession? {
+        await store.open().first { $0.state == .inProgress && $0.memberId == $0.recordedBy }
+    }
+
     /// Sair da conta apaga as sessões em andamento do aparelho (ADR-0038, item 3): sem isto, `ongoingOnDevice` mostraria o
     /// treino de quem saiu à próxima conta. A fila de envio fica.
     public func signedOut() async {
