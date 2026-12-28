@@ -572,12 +572,15 @@ struct World {
         #expect(model.actionError == nil)
     }
 
-    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação que falha, como a de outra conta, mostra o aviso; fechar o navegador não muda nada")
+    @Test("[RF-IDF-AUTH-010] C08 Google recusado ou de outra conta não é uma falha de rede, e sem rede fica o texto de conexão; fechar o navegador não muda nada")
     func failedReauthenticationTellsThePerson() async {
         let w = World("u-marina")
-        let failed = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.failed))
+        let failed = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.refused))
         await failed.reauthenticate()
-        #expect(errorText(failed.actionError) == T.commonNetwork)
+        #expect(failed.actionError == .reauthenticationRefused)
+        let offline = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.failed))
+        await offline.reauthenticate()
+        #expect(errorText(offline.actionError) == T.commonNetwork && offline.actionError != .reauthenticationRefused)
         let cancelled = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.cancelled))
         await cancelled.reauthenticate()
         #expect(cancelled.actionError == nil)

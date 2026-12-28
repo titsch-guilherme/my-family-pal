@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-003-servico-backoffice
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-003
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
 | 2026-12-28 | base alterada; status em implementação → a atualizar | Cenário `MCP com a sessão já aberta` (61e37245→715664c3) |
+| 2026-12-28 | status a atualizar → implementada |  |

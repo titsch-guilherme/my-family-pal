@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-API-002-servico-identidade-familia
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar busca e fichas do backoffice
 rf: RF-BKO-API-002
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: 933ea142ece5138e
-atualizado: 2026-12-24
+base: c872fb87e5078351
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-API-002 · servico-identidade-familia — Consultar usuários, famílias e dados dos membros pela API
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Revelado` | `08437572d6bfce5c` |
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `ff9af9b99ce8adbe` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `da78677dcc2e77ba` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `789752d2b8b95d4b` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminSearchAccounts.v1.json` | `97160decc8285c16` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetMemberData.v1.json` | `dbfbbd88f5ab1e26` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetMemberData.v1.json` | `169321dfc90a749b` |
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a atualizar → em implementação | Implementar busca e fichas do backoffice |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (a5cd8503→da78677d) |
 | 2026-12-24 | status a atualizar → em implementação | Implementar busca e fichas do backoffice |
+| 2026-12-28 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (da78677d→789752d2) |

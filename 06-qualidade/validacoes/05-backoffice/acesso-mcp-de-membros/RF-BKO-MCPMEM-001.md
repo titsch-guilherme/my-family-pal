@@ -52,7 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Liberar | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Liberar | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Liberar | admin | screenshot (Chromium, captura `bko-ficha-usuario-liberar-mcp`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Só aquele membro | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Sem liberação em grupo | admin | mockado | `codigo/apps/web-admin-app/tests/mcp-access.test.tsx` | Local (Vitest) | E2 | passou |
@@ -85,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-28 | `268b1910` | Local (Vitest) | passou | PR do serviço da liberação do MCP; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-28 | `a591de51a` | Local (Vitest e capturas do painel) | passou | PR do painel da liberação do MCP; capturas e anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-28 | `0c8ac16841c86a980542aa35e95fcfe0833da6df` | dev (Playwright, deploy de `932a1b0af`) | passou | PR da jornada do cliente MCP: `08-liberar-o-mcp-a-um-membro`, com o Cognito real; cobre C01, C02, C05 e C06 |
+| E4 | 2026-12-28 | `19da5e92c2e469762321fbe4af734aa0b349b50e` | Local (Vitest) | passou | PR do motivo que atravessa a passkey (`DIV-1473`) |
 
 ## 3. RNF verificados junto
 
@@ -107,4 +108,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Depois da passkey, a ficha pede de novo o motivo de abertura e só então termina a liberação (`DIV-1473`).
+- Até o PR da `DIV-1473`, a ficha pedia de novo o motivo de abertura depois da passkey. A jornada 08 deixa de responder a essa pergunta quando o painel corrigido estiver em `dev`.
