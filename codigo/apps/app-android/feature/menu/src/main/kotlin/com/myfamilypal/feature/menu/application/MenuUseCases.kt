@@ -10,18 +10,38 @@ import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuMeal
+import com.myfamilypal.feature.menu.domain.MenuPlan
+import com.myfamilypal.feature.menu.domain.MenuPlans
 import com.myfamilypal.feature.menu.domain.MenuRules
+import com.myfamilypal.feature.menu.domain.PreviewDay
 import com.myfamilypal.feature.menu.domain.Slot
 import java.time.LocalDate
 
-/** Use cases of the menu screens (RF-ALI-CARDAPIO-001 to -014, RF-ALI-RESTRICAO-004) over the [MenuGateway] port. */
-class MenuUseCases(private val gateway: MenuGateway, private val clock: MenuClock) {
+/** Use cases of the menu screens (RF-ALI-CARDAPIO-001 to -018, RF-ALI-RESTRICAO-004) over the [MenuGateway] port. */
+class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlans, private val clock: MenuClock) {
     fun today(): LocalDate = clock.today()
 
     suspend fun context() = gateway.getContext()
     suspend fun week(ctx: MenuContext, weekStart: LocalDate) = gateway.getWeeklyMenu(ctx.familyId, MenuRules.mondayOf(weekStart))
     suspend fun generate(ctx: MenuContext, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
         gateway.generateMenu(ctx.familyId, weekStart, replaceExisting, includeLateSnack)
+
+    /** What was kept of the week made step by step; null, and forgotten, once it is too old or its week is over (RN-ALI-CARDAPIO-022). */
+    suspend fun plan(ctx: MenuContext, weekStart: LocalDate): MenuPlan? {
+        val plan = plans.read(ctx, weekStart) ?: return null
+        if (plan.isAlive(today())) return plan
+        plans.remove(ctx, weekStart)
+        return null
+    }
+    suspend fun keepPlan(ctx: MenuContext, plan: MenuPlan) = plans.write(ctx, plan)
+    suspend fun forgetPlan(ctx: MenuContext, weekStart: LocalDate) = plans.remove(ctx, weekStart)
+    suspend fun previewDay(ctx: MenuContext, input: PreviewDay) = gateway.previewDay(ctx.familyId, input)
+
+    /** "Criar cardápio": the draft with what was chosen; the plan is over. */
+    suspend fun createPlanned(ctx: MenuContext, plan: MenuPlan, days: List<LocalDate>, replaceExisting: Boolean) =
+        gateway.generateMenu(ctx.familyId, plan.weekStart, replaceExisting, plan.includeLateSnack, plan.choicesToSend(days))
+            .also { if (it is MfpResult.Success) plans.remove(ctx, plan.weekStart) }
+
     suspend fun approve(ctx: MenuContext, menuId: String) = gateway.approveMenu(ctx.familyId, menuId)
     suspend fun dismissWarnings(ctx: MenuContext, menuId: String, warnings: List<String>) = gateway.dismissWarnings(ctx.familyId, menuId, warnings)
     suspend fun duplicateWeek(ctx: MenuContext, source: LocalDate, target: LocalDate, replaceExisting: Boolean) =

@@ -1,0 +1,652 @@
+appId: ${APP_ID}
+name: "[RF-ALI-CARDAPIO-016][RF-ALI-CARDAPIO-018] 33 montar o cardápio passo a passo"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 33 — Montar o cardápio da semana passo a passo (módulo 02, Android; o iPhone entra com a tela dele). Caixa preta contra dev
+# (ADR-0066): uma conta de teste vazia gera esta semana direto e monta a próxima dia a dia. Nada é simulado. A montagem
+# é sempre a da próxima semana, que tem os 7 dias pela frente em qualquer dia da rodada.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-CARDAPIO-016 · C01 a C12 e C14 a C16 (o C13, do dependente com conta, é conferido na jornada 10; ela só cita o RF no nome quando o iPhone
+#                          tiver a tela, para não vencer a rodada dele)
+#   RF-ALI-CARDAPIO-018 · C02, C03 ("Ver agora" na espera de completar, que é a mesma cena) e C08
+
+# Pré-voo: conta de teste vazia; entra, cria a família com a dependente Lia, sem meta, e define a própria meta.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow:
+    file: ../../subflows/comecar-familia.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+      CARBOIDRATO: "240"
+      PROTEINA: "100"
+      GORDURA: "60"
+
+# A Marina é vegetariana: o frango fica fora das sugestões (CARDAPIO-016 C05).
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- tapOn: "Alterar: Dieta"
+- extendedWaitUntil:
+    visible: "(.*, )?Sem carnes e peixes\\."
+    timeout: 15000
+- tapOn: "Vegetariana(, .*)?"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Vegetariana"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Banana amassada"
+      CATEGORIA: "Café da manhã"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "240"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Arroz branco"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "arroz branco cozido"
+      ALIMENTO: "Arroz, branco, grão longo, comum, enriquecido, cozido"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Banana assada"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "400"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Iogurte com aveia"
+      CATEGORIA: "Lanches"
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
+      GRAMAS: "300"
+
+# Semana sem cardápio: "Montar passo a passo" é a ação principal, e "Gerar cardápio" vem logo abaixo e gera a semana
+# inteira (CARDAPIO-016 C01 e C02). Sem tocar em nada, o cardápio abre em rascunho ao fim da cena (CARDAPIO-018 C02).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- extendedWaitUntil:
+    visible: "Prepare o primeiro cardápio|Ainda não há cardápio para esta semana"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Dispensar"
+    commands:
+      - tapOn: "Dispensar"
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para esta semana"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+- assertVisible:
+    text: "Gerar cardápio"
+    below: "Montar passo a passo"
+- takeScreenshot: ${PLAT}-e2e-02-33-semana-vazia
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "Gerando o cardápio|Cardápio pronto"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 60000
+
+# O jantar de domingo desta semana é o que o primeiro dia da próxima pode copiar.
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "6"
+- scrollUntilVisible:
+    element:
+      text: "(Arroz branco|Banana assada)"
+      below: "Jantar"
+    direction: DOWN
+    centerElement: true
+- copyTextFrom:
+    text: "(Arroz branco|Banana assada)"
+    below: "Jantar"
+- evalScript: ${output.domingo = maestro.copiedText}
+
+# Começar: as quatro primeiras refeições já vêm marcadas, e o lanche da noite não (CARDAPIO-016 C01).
+- runFlow: ../../subflows/abrir-cardapio-da-proxima-semana.yaml
+- extendedWaitUntil:
+    visible: "Ainda não há cardápio para esta semana"
+    timeout: 20000
+- tapOn: "Montar passo a passo"
+- extendedWaitUntil:
+    visible: "Refeições para planejar"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Lanche da noite"
+    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          checked: true
+          containsChild: "Jantar"
+      - assertNotVisible:
+          checked: true
+          containsChild: "Lanche da noite"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          text: "Jantar"
+          checked: true
+      - assertNotVisible:
+          text: "Lanche da noite"
+          checked: true
+- takeScreenshot: ${PLAT}-e2e-02-33-refeicoes-para-planejar
+- tapOn: "Começar"
+- extendedWaitUntil:
+    visible: "Dia 1 de 7"
+    timeout: 20000
+
+# Segunda: escolher o café da manhã abre o almoço, com as sugestões dele e sem o frango (CARDAPIO-016 C03 e C05).
+- runFlow:
+    file: ../../subflows/escolher-no-passo-a-passo.yaml
+    env:
+      REFEICAO: "café da manhã"
+      RECEITA: "Banana amassada"
+- scrollUntilVisible:
+    element: "Copiar de domingo, \\d+"
+    direction: DOWN
+- extendedWaitUntil:
+    visible: "Sugestões para a meta e as restrições de todos\\."
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Ver todas"
+    direction: DOWN
+- assertNotVisible: "(.*, )?Frango grelhado(, .*)?"
+
+# No primeiro dia, copiar vem do domingo da semana anterior (CARDAPIO-016 C15).
+- scrollUntilVisible:
+    element: "Copiar de domingo, \\d+"
+    direction: UP
+- tapOn: "Copiar de domingo, \\d+"
+- extendedWaitUntil:
+    visible: "Do cardápio da semana anterior"
+    timeout: 15000
+- assertVisible: "Para o almoço de segunda\\. .*"
+- tapOn:
+    text: "(.+, )?Jantar"
+    below: "Para o almoço de segunda\\. .*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Trocar almoço"
+    direction: UP
+- assertVisible:
+    text: "${output.domingo}"
+    above: "Trocar almoço"
+
+# "Ver todas" mostra o frango com o aviso da dieta e deixa escolher (CARDAPIO-016 C05).
+- tapOn: "Trocar almoço"
+- extendedWaitUntil:
+    visible: "Ver todas"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Ver todas"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Ver todas"
+- extendedWaitUntil:
+    visible: "Almoço: todas as receitas"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "(.*, )?Não combina com a dieta de .*"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-02-33-todas-as-receitas
+- tapOn:
+    text: "(.*, )?Frango grelhado(, .*)?"
+    below: "Almoço: todas as receitas"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Trocar almoço"
+    direction: UP
+- assertVisible:
+    text: "Frango grelhado"
+    above: "Trocar almoço"
+
+# Com o lanche e o jantar, o dia fecha: a cobertura de quem tem meta e a quantidade de cada pessoa, sem ninguém informar
+# nada (CARDAPIO-016 C04).
+- runFlow:
+    file: ../../subflows/escolher-no-passo-a-passo.yaml
+    env:
+      REFEICAO: "lanche da tarde"
+      RECEITA: "Iogurte com aveia"
+- runFlow:
+    file: ../../subflows/escolher-no-passo-a-passo.yaml
+    env:
+      REFEICAO: "jantar"
+      RECEITA: "Arroz branco"
+- scrollUntilVisible:
+    element: "Você: .*"
+    direction: UP
+- assertVisible: "Lia: 1 porção"
+- extendedWaitUntil:
+    notVisible: "As quantidades se ajustam conforme você escolhe o resto do dia\\."
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Cobertura do dia"
+    direction: UP
+- assertVisible: "(.*\\D)?\\d+% da meta"
+- takeScreenshot: ${PLAT}-e2e-02-33-dia-pronto
+
+# O café da manhã de segunda vai também para terça, quarta e quinta (CARDAPIO-016 C06).
+- scrollUntilVisible:
+    element: "Repetir café da manhã em outros dias"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Repetir café da manhã em outros dias"
+- extendedWaitUntil:
+    visible: "Repetir café da manhã de segunda em"
+    timeout: 15000
+- tapOn:
+    text: "Terça, \\d+"
+    below: "Repetir café da manhã de segunda em"
+- tapOn:
+    text: "Quarta, \\d+"
+    below: "Repetir café da manhã de segunda em"
+- tapOn:
+    text: "Quinta, \\d+"
+    below: "Repetir café da manhã de segunda em"
+- scrollUntilVisible:
+    element: "Repetir em 3 dias"
+    direction: DOWN
+- tapOn: "Repetir em 3 dias"
+- extendedWaitUntil:
+    notVisible: "Repetir café da manhã de segunda em"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/proximo-dia-do-passo-a-passo.yaml
+    env:
+      NUMERO: "2"
+- scrollUntilVisible:
+    element: "Trocar café da manhã"
+    direction: DOWN
+- assertVisible:
+    text: "Banana amassada"
+    above: "Trocar café da manhã"
+
+# Terça: o jantar de segunda no almoço, e o resto do dia igual ao de segunda, sem mexer no que já foi escolhido
+# (CARDAPIO-016 C14 e C16).
+- scrollUntilVisible:
+    element: "Copiar de segunda"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Copiar de segunda"
+- extendedWaitUntil:
+    visible: "Para o almoço de terça\\. .*"
+    timeout: 15000
+- tapOn:
+    text: "(.+, )?Jantar"
+    below: "Para o almoço de terça\\. .*"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Trocar almoço"
+    direction: UP
+- assertVisible:
+    text: "Arroz branco"
+    above: "Trocar almoço"
+- scrollUntilVisible:
+    element: "Copiar de segunda"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Copiar de segunda"
+- extendedWaitUntil:
+    visible: "Para o lanche da tarde de terça\\. .*"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-02-33-copiar-de-segunda
+- scrollUntilVisible:
+    element: "Copiar o dia inteiro"
+    direction: DOWN
+- tapOn: "Copiar o dia inteiro"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Trocar jantar"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Trocar almoço"
+    direction: UP
+- assertVisible:
+    text: "Arroz branco"
+    above: "Trocar almoço"
+- assertNotVisible: "Frango grelhado"
+- runFlow:
+    file: ../../subflows/proximo-dia-do-passo-a-passo.yaml
+    env:
+      NUMERO: "3"
+
+# Parar e continuar: fechar o app não perde as escolhas, e "Continuar" abre a quarta (CARDAPIO-016 C11).
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- runFlow: ../../subflows/abrir-cardapio-da-proxima-semana.yaml
+- extendedWaitUntil:
+    visible: "Você começou a montar esta semana\\. 2 de 7 dias prontos\\."
+    timeout: 20000
+- assertVisible: "Descartar"
+- takeScreenshot: ${PLAT}-e2e-02-33-montagem-parada
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Dia 3 de 7"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Trocar café da manhã"
+    direction: DOWN
+
+# Com a montagem parada, o arroz sai das receitas: o jantar de segunda pede outra escolha (CARDAPIO-016 C12).
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- runFlow: ../../subflows/abrir-cardapio-da-proxima-semana.yaml
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Receitas"
+- scrollUntilVisible:
+    element: "Arroz branco"
+    direction: DOWN
+- tapOn: "Arroz branco"
+- extendedWaitUntil:
+    visible: "2 porções · Para .*"
+    timeout: 20000
+- tapOn: "Mais ações"
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Excluir “Arroz branco”\\?"
+    timeout: 15000
+- tapOn:
+    text: "Excluir"
+    index: -1
+- extendedWaitUntil:
+    visible: "Buscar receita"
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible: "Arroz branco"
+    timeout: 15000
+- runFlow: ../../subflows/abrir-cardapio-da-proxima-semana.yaml
+- extendedWaitUntil:
+    visible: "Continuar"
+    timeout: 20000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Dia 3 de 7"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Dia 2 de 7"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Dia 1 de 7"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trocar almoço"
+    direction: DOWN
+- assertVisible:
+    text: "Frango grelhado"
+    above: "Trocar almoço"
+- scrollUntilVisible:
+    element: "Copiar de domingo, \\d+"
+    direction: DOWN
+- assertNotVisible: "Trocar jantar"
+- takeScreenshot: ${PLAT}-e2e-02-33-receita-excluida
+- runFlow:
+    file: ../../subflows/escolher-no-passo-a-passo.yaml
+    env:
+      REFEICAO: "jantar"
+      RECEITA: "Banana assada"
+
+# Quarta sem almoço (CARDAPIO-016 C10).
+- runFlow:
+    file: ../../subflows/proximo-dia-do-passo-a-passo.yaml
+    env:
+      NUMERO: "2"
+- runFlow:
+    file: ../../subflows/proximo-dia-do-passo-a-passo.yaml
+    env:
+      NUMERO: "3"
+- scrollUntilVisible:
+    element: "Não planejar"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Não planejar"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "(Almoço, )?Sem planejar"
+    direction: UP
+
+# "Completar com o app" escolhe o que falta, com a mesma cena de quem gera, e abre o resumo: segunda continua como
+# estava e a refeição sem planejar não conta como falta (CARDAPIO-016 C07 e C10, CARDAPIO-018 C08).
+- scrollUntilVisible:
+    element: "Completar com o app"
+    direction: UP
+- tapOn: "Completar com o app"
+- extendedWaitUntil:
+    visible: "Gerando o cardápio|Cardápio pronto|Ver agora"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Ver agora|Sua semana"
+    timeout: 60000
+- tapOn:
+    text: "Ver agora"
+    optional: true
+    retryTapIfNoChange: false
+- extendedWaitUntil:
+    visible: "Sua semana"
+    timeout: 60000
+- assertNotVisible: ".*refeiç(ão|ões) sem escolha\\."
+- scrollUntilVisible:
+    element: "(.*, )?Frango grelhado(, .*)?"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "(.*, )?Sem planejar(, .*)?"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-02-33-resumo-da-semana
+- assertNotVisible: "(.*, )?Sem escolha(, .*)?"
+
+# "Criar cardápio" deixa a semana em rascunho, pronta para aprovar (CARDAPIO-016 C08).
+- tapOn: "Criar cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Aprovar"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "0"
+- scrollUntilVisible:
+    element:
+      text: "Frango grelhado"
+      below: "Almoço"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "2"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Lanche da tarde"
+          direction: DOWN
+          centerElement: true
+      - assertNotVisible: "Almoço"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Escolher almoço"
+          direction: DOWN
+
+# Montar de novo uma semana que já tem cardápio pede confirmação, e até lá nada muda (CARDAPIO-016 C09).
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 15000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Substituir o rascunho atual.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Montar passo a passo"
+    direction: DOWN
+- tapOn: "Montar passo a passo"
+- extendedWaitUntil:
+    visible: "Refeições para planejar"
+    timeout: 20000
+- tapOn: "Começar"
+- extendedWaitUntil:
+    visible: "Dia 1 de 7"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Completar com o app"
+    direction: UP
+- tapOn: "Completar com o app"
+- extendedWaitUntil:
+    visible: "Ver agora|Sua semana"
+    timeout: 60000
+- tapOn:
+    text: "Ver agora"
+    optional: true
+    retryTapIfNoChange: false
+- extendedWaitUntil:
+    visible: "Sua semana"
+    timeout: 60000
+- tapOn: "Criar cardápio"
+- extendedWaitUntil:
+    visible: "Substituir o cardápio desta semana\\?"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-02-33-substituir
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    notVisible: "Substituir o cardápio desta semana\\?"
+    timeout: 15000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- runFlow: ../../subflows/abrir-cardapio-da-proxima-semana.yaml
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "2"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Lanche da tarde"
+          direction: DOWN
+          centerElement: true
+      - assertNotVisible: "Almoço"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Escolher almoço"
+          direction: DOWN
+- scrollUntilVisible:
+    element: "Continuar"
+    direction: UP
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Sua semana"
+    timeout: 20000
+- tapOn: "Criar cardápio"
+- extendedWaitUntil:
+    visible: "Substituir o cardápio desta semana\\?"
+    timeout: 15000
+- tapOn: "Substituir"
+- extendedWaitUntil:
+    notVisible: "Substituir o cardápio desta semana\\?"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 30000
+- assertNotVisible: "Você começou a montar esta semana\\. .*"
+- runFlow:
+    file: ../../subflows/abrir-dia-do-cardapio.yaml
+    env:
+      DIA: "2"
+- scrollUntilVisible:
+    element:
+      text: "Banana assada"
+      below: "Almoço"
+    direction: DOWN

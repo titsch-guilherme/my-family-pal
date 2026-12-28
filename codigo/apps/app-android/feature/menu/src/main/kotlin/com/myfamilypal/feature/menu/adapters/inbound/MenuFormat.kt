@@ -6,12 +6,15 @@ import com.myfamilypal.core.common.nutrition.nameOf
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.feature.menu.R
+import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.IngredientMeasure
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
+import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.MenuWarning
 import com.myfamilypal.feature.menu.domain.ShoppingAmount
@@ -238,7 +241,7 @@ internal object MenuFormat {
 
     /** What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta
      * vegetariana para Marina e sem amendoim para Lia", as the web's `tableRestrictionsText`. */
-    fun tableRestrictionsText(res: Resources, members: List<Member>, restrictions: List<com.myfamilypal.feature.menu.domain.MemberRestrictions>): String {
+    fun tableRestrictionsText(res: Resources, members: List<Member>, restrictions: List<MemberRestrictions>): String {
         val parts = members.flatMap { m ->
             val r = restrictions.firstOrNull { it.memberId == m.memberId } ?: return@flatMap emptyList()
             listOfNotNull(
@@ -247,6 +250,42 @@ internal object MenuFormat {
             )
         }
         return if (parts.isNotEmpty()) listText(parts) else res.getString(R.string.menu_no_restrictions_at_table)
+    }
+
+    /**
+     * What a dish brings to the table, for the list to say it before the choice (RN-ALI-CARDAPIO-021): whose diet or allergy
+     * it does not respect, and the meals it is for when it is not for this one. Null without anything to say.
+     */
+    fun dishNotice(res: Resources, dish: Dish, meal: Meal?, members: List<Member>, restrictions: List<MemberRestrictions>): String? {
+        fun names(matches: (MemberRestrictions) -> Boolean) = listText(members.filter { m -> restrictions.any { it.memberId == m.memberId && matches(it) } }.map { it.displayName })
+        val notices = dish.warnings.sortedByDescending { it.startsWith("diet:") }.map { code ->
+            val id = code.substringAfter(':', "")
+            val diet = code.startsWith("diet:")
+            val who = names { if (diet) it.diet == id else id in it.excludedAllergens }
+            when {
+                // The restrictions may still be loading: the code alone already says what the dish has.
+                who.isEmpty() -> "${restrictionCodeName(code)}."
+                diet -> res.getString(R.string.menu_plan_diet_of, who)
+                else -> res.getString(R.string.menu_plan_contains_for, allergenName(id), who)
+            }
+        }
+        val other = if (meal != null && dish.meals.isNotEmpty() && !dish.serves(meal)) listOf(res.getString(R.string.menu_plan_other_meal, listText(dish.meals.map { mealInText(res, it) }))) else emptyList()
+        return (notices + other).joinToString(" ").ifEmpty { null }
+    }
+
+    /** "380 kcal · P 28 g · C 43 g · G 11 g". */
+    fun macrosLine(res: Resources, m: Macros): String = res.getString(R.string.menu_plan_macros_line, kcal(m.kcal), kcal(m.proteinG), kcal(m.carbsG), kcal(m.fatG))
+
+    /** What a member eats of a dish being planned: "80 g de arroz", or "1,25 porção" without flexible ingredients. */
+    fun plannedAmount(res: Resources, meal: MenuMeal, memberId: String, us: Boolean): String {
+        val servings = MenuRules.servingOf(meal, memberId)
+        if (meal.flexibleIngredients.isEmpty()) return "${servingText(servings)} ${servingUnit(res, servings)}"
+        return listText(
+            meal.flexibleIngredients.map { i ->
+                val amount = i.members.firstOrNull { it.memberId == memberId }?.amount ?: i.amountPerServing
+                res.getString(R.string.menu_amount_of_food, AmountFormat(res, i, us).text(amount), i.name.replaceFirstChar { it.lowercase(locale()) })
+            },
+        )
     }
 
     fun memberName(res: Resources, members: List<Member>, memberId: String, me: String) =
@@ -290,6 +329,16 @@ internal object MenuFormat {
             if (w is MenuWarning.TargetChanged) {
                 out += WarningView(code, res.getString(R.string.menu_target_changed_title, memberName(res, members, w.memberId, "")), res.getString(R.string.menu_target_changed_body), listOf(code), generate = true)
             }
+        }
+        val empty = all.mapNotNull { (code, w) -> (w as? MenuWarning.EmptyMeal)?.let { code to it } }.sortedWith(compareBy({ it.second.date }, { it.second.meal }))
+        if (empty.isNotEmpty()) {
+            val (meal, day) = empty.first().second.let { mealInText(res, it.meal) to weekdayInText(it.date) }
+            out += WarningView(
+                "empty-meals",
+                res.getString(if (empty.size == 1) R.string.menu_empty_meal_title else R.string.menu_empty_meals_title),
+                if (empty.size == 1) res.getString(R.string.menu_empty_meal_body, day, meal) else res.getString(R.string.menu_empty_meals_body, empty.size.toString(), meal, day),
+                empty.map { it.first },
+            )
         }
         all.forEach { (code, w) ->
             if (w is MenuWarning.NoRecipes) out += WarningView("no-recipes:${w.meal.wire}", few, res.getString(R.string.menu_no_recipes_for_meal, mealInText(res, w.meal)), listOf(code), recipes = true)

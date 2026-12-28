@@ -165,7 +165,7 @@
     "TEXTO:nav.measurements": "b9f24a53515f3c94",
     "TEXTO:nav.menu": "b70946e85a1c0e85",
     "TEXTO:nav.menuSection": "c2c551dbf02d79b8",
-    "TEXTO:nav.recipes": "3063abaa37cb5e20",
+    "TEXTO:nav.recipes": "f5270325693a55c5",
     "TEXTO:nav.workouts": "9872ffc9979cd87e",
     "TEXTO:nav.workoutsSection": "7f2a62053a79a10c",
     "TEXTO:nutrition.afternoonSnack": "82e6c21630999a05",
@@ -214,20 +214,20 @@
     {
       "item": "TEXTO:diary.macroOf",
       "classe": "mecanica",
+      "ref": "DIV-1975",
+      "em": "2026-12-28T03:18:07",
+      "sha": "e3362e6602",
+      "de": "9119d6da7c9244e0",
+      "para": "179bb9a8e328c6ee"
+    },
+    {
+      "item": "TEXTO:diary.macroOf",
+      "classe": "mecanica",
       "ref": "DIV-2366",
       "em": "2026-12-28T04:05:56",
       "sha": "0053e168d2",
       "de": "9119d6da7c9244e0",
       "para": "4d467ce7a8cdcc4f"
-    },
-    {
-      "item": "TEXTO:diary.macroOf",
-      "classe": "mecanica",
-      "ref": "DIV-1975",
-      "em": "2026-12-28T05:49:29",
-      "sha": "fa7a2b995e",
-      "de": "4d467ce7a8cdcc4f",
-      "para": "d7e85d46fcc67b0f"
     },
     {
       "item": "ROTEIRO",
@@ -237,6 +237,24 @@
       "sha": "3e17f91928",
       "de": "0a9f9e011034f35a",
       "para": "1964b1bb8b1a2b7f"
+    },
+    {
+      "item": "TEXTO:nav.recipes",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:24:25",
+      "sha": "2ee8021550",
+      "de": "3063abaa37cb5e20",
+      "para": "f5270325693a55c5"
+    },
+    {
+      "item": "TEXTO:diary.macroOf",
+      "classe": "mecanica",
+      "ref": "DIV-1975",
+      "em": "2026-12-28T05:49:29",
+      "sha": "fa7a2b995e",
+      "de": "4d467ce7a8cdcc4f",
+      "para": "d7e85d46fcc67b0f"
     }
   ]
 }
