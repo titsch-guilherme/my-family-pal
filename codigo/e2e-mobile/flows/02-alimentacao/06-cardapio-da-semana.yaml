@@ -347,9 +347,20 @@ onFlowComplete:
     element: "Ajustar Banana amassada"
     direction: DOWN
 - tapOn: "Ajustar Banana amassada"
-- extendedWaitUntil:
-    visible: ".* · Café da manhã"
-    timeout: 15000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · Café da manhã · .* kcal por porção"
+          timeout: 15000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · Café da manhã"
+          timeout: 15000
 - runFlow:
     when:
       platform: Android
@@ -547,9 +558,20 @@ onFlowComplete:
 - tapOn:
     text: "Ajustar (Frango grelhado|Arroz branco)"
     index: 0
-- extendedWaitUntil:
-    visible: ".* · Almoço"
-    timeout: 15000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · Almoço · .* kcal por porção"
+          timeout: 15000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · Almoço"
+          timeout: 15000
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
@@ -788,9 +810,20 @@ onFlowComplete:
     element: "Ajustar Iogurte com aveia"
     direction: UP
 - tapOn: "Ajustar Iogurte com aveia"
-- extendedWaitUntil:
-    visible: ".* · Lanche da tarde"
-    timeout: 15000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · Lanche da tarde · .* kcal por porção"
+          timeout: 15000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · Lanche da tarde"
+          timeout: 15000
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
