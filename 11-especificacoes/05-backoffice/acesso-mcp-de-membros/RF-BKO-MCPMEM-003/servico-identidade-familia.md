@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-MCPMEM-003-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Fechar o MCP do backoffice
 rf: RF-BKO-MCPMEM-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
 base: 07d89ec2c46eb796
-atualizado: 2026-12-23
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-MCPMEM-003 · servico-identidade-familia — Ver quem tem acesso ao MCP
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-28 | status a fazer → implementada | Fechar o MCP do backoffice |

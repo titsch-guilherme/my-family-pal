@@ -17,6 +17,7 @@ import {
   type MemberRole,
   type UserAccount,
 } from './model.ts';
+import { endMcpAccess } from './mcp-access.ts';
 import { mergePreferences, preferencesView, type PreferencesUpdate, type Timed } from './preferences.ts';
 
 // Business rules of 01-identidade-e-familia. Each function applies one command to a Draft and returns the
@@ -141,14 +142,18 @@ export const registerUserAccount = (
 
 /** Deletes the family the draft holds: every linked account loses it (RN-IDF-FAMILIA-009). */
 const deleteFamily = (d: Draft, family: Family): void => {
-  for (const member of family.members) d.detachUser(member.userId);
+  for (const member of family.members) {
+    endMcpAccess(d, member.userId, 'member-removed');
+    d.detachUser(member.userId);
+  }
   d.setFamily(null);
   d.emitFamily('FamilyDeleted', { familyId: family.familyId });
 };
 
 /** The actor leaves; deletes the family when the rule says so. Shared by LeaveFamily and DeleteUserAccount. */
-const leave = (d: Draft, acting: Acting, deleteFamilyWhenSoleAdmin: boolean): { familyDeleted: boolean } => {
+const leave = (d: Draft, acting: Acting, deleteFamilyWhenSoleAdmin: boolean, cause: 'member-left' | 'account-deleted'): { familyDeleted: boolean } => {
   const { family, member } = acting;
+  endMcpAccess(d, acting.user.userId, cause);
   const otherAdults = activeAdults(family).filter((m) => m.memberId !== member.memberId);
   const soleAdmin = isAdmin(member) && admins(family).length === 1;
   d.emitFamily('MemberLeft', { memberId: member.memberId, kind: member.kind });
@@ -183,7 +188,7 @@ export const eraseAccount = (d: Draft, user: UserAccount): { familyDeleted: bool
     if (acting.member.kind === 'dependent') {
       throw new ForbiddenError('A dependent profile cannot delete its own account.', 'dependent-cannot-delete-account');
     }
-    familyDeleted = leave(d, acting, true).familyDeleted;
+    familyDeleted = leave(d, acting, true, 'account-deleted').familyDeleted;
   }
   d.deleteUser(userId);
   d.emitUser('UserAccountDeleted', { userId }, userId);
@@ -324,6 +329,7 @@ export const takeOut = (d: Draft, before: Family, memberId: string): { kind: Mem
       i.targetMemberId === memberId && i.status === 'open' ? { ...i, status: 'revoked' } : i,
     ),
   }));
+  endMcpAccess(d, target.userId, 'member-removed');
   d.detachUser(target.userId, before.name);
   d.emitFamily('MemberRemoved', { memberId, kind: target.kind });
   return { kind: target.kind };
@@ -342,7 +348,7 @@ export const leaveFamily = (d: Draft, userId: string, familyId: string): { famil
   if (otherAdults.length > 0 && isAdmin(acting.member) && admins(acting.family).length === 1) {
     throw new ConflictError('Make another adult an admin before leaving.', 'last-admin-must-promote');
   }
-  return leave(d, acting, false);
+  return leave(d, acting, false, 'member-left');
 };
 
 // ---------------------------------------------------------------- members

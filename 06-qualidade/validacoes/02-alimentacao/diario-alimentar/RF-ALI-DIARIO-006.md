@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar
 afeta: []
 rf: RF-ALI-DIARIO-006
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi o planejado")
@@ -78,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/HttpFoodsGatewayTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) |  |  |  |  |  |  |
 
 ## 2. Execuções
 

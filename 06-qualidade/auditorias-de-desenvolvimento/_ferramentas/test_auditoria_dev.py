@@ -1553,6 +1553,86 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
             self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
+    def lose_the_device(self, falhas: list[str], reinicia=True, jornadas="01-a,02-b,03-c"):
+        """Runs `testes` over a fake Maestro: each run writes the next XML of `falhas`. Returns (journeys of each run, result, log)."""
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a", "02-b": "b", "03-c": "c"}), \
+                mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.object(ad, "reiniciar_simulador", return_value=reinicia) as reinicio, \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            for i, corpo in enumerate(falhas, 1):
+                Path(pasta, f"{i}.xml").write_text(f"<testsuite>{corpo}</testsuite>", encoding="utf-8")
+            comando = f'echo "$MFP_JORNADAS" >> {pasta}/runs; cp {pasta}/$(wc -l < {pasta}/runs | tr -d " ").xml "{{saida}}"; ! grep -q failure "{{saida}}"'
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": comando}
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=jornadas))
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+            casos = {c["nome"]: c["status"] for c in ad.casos_junit(str(resultado))}
+            saiu = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["codigo_saida"]
+            log = [(x["jornada"], x["resultado"]) for x in map(json.loads, Path(pasta, "shots", ad.TENTATIVAS).read_text(encoding="utf-8").splitlines())]
+            return Path(pasta, "runs").read_text(encoding="utf-8").splitlines(), casos, saiu, log, reinicio.call_count
+
+    LOST = '<testcase name="a"/><testcase name="b"><failure>maestro.DeviceUnreachableException: Device became unreachable during viewHierarchy</failure></testcase>'
+
+    def test_a_lost_simulator_is_restarted_and_only_what_is_missing_runs_once_more(self):
+        for jornadas in ("01-a,02-b,03-c", None):
+            rodadas, casos, saiu, log, _ = self.lose_the_device([self.LOST, '<testcase name="b"/><testcase name="c"/>'], jornadas=jornadas)
+            self.assertEqual(rodadas, [jornadas or "", "02-b,03-c"])
+            self.assertEqual((casos, saiu), ({"a": "passou", "b": "passou", "c": "passou"}, 0))
+            self.assertEqual(log, [("a", "passou"), ("b", "falhou"), ("c", "sem resultado"), ("b", "passou"), ("c", "passou")])
+
+    def test_the_restart_touches_only_that_simulator_and_turns_its_keyboard_back_on(self):
+        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as run:
+            self.assertTrue(ad.reiniciar_simulador("UDID"))
+        comandos = [c.args[0] for c in run.call_args_list]
+        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", "spawn", "spawn"])
+        self.assertTrue(all(c[3] == "UDID" for c in comandos))
+        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[2:]))
+
+        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as run:
+            self.assertFalse(ad.reiniciar_simulador("UDID"))   # não ligou: não mexe no teclado
+            self.assertFalse(ad.reiniciar_simulador(""))
+        self.assertEqual(run.call_count, 2)
+
+    def test_a_simulator_lost_twice_or_not_restarted_stays_failed(self):
+        rodadas, casos, saiu, _, reinicios = self.lose_the_device([self.LOST, self.LOST.replace('<testcase name="a"/>', "")])
+        self.assertEqual((len(rodadas), reinicios, casos["b"], saiu), (2, 1, "falhou", 1))
+        self.assertEqual(len(self.lose_the_device([self.LOST], reinicia=False)[0]), 1)
+
+    def test_an_unknown_error_counts_as_the_lost_simulator_only_after_the_loss(self):
+        caso = '<testcase name="{}" timestamp="2026-12-27T17:0{}:00"><failure>{}</failure></testcase>'
+        perda, desconhecido, real = "Device became unreachable during touch", "Unknown error", "Element not found: Salvar"
+        titulos = {"01-a": "a", "02-b": "b", "03-c": "c"}
+        with tempfile.TemporaryDirectory() as pasta:
+            xml = Path(pasta, "s.xml")
+            for (a, b, c), esperado in (((desconhecido, perda, desconhecido), ["02-b", "03-c"]), ((perda, real, desconhecido), ["01-a", "03-c"]),
+                                        ((desconhecido, real, desconhecido), [])):
+                casos = [caso.format("c", 3, c), caso.format("a", 1, a), caso.format("b", 2, b)]   # the file is not always in order
+                xml.write_text(f"<testsuite>{''.join(casos)}</testsuite>", encoding="utf-8")
+                self.assertEqual(ad.jornadas_a_retomar(str(xml), "", titulos), esperado)
+
+    def test_an_unknown_error_after_a_journey_that_passed_is_not_the_lost_simulator(self):
+        caso = '<testcase name="{}" timestamp="2026-12-27T17:0{}:00">{}</testcase>'
+        with tempfile.TemporaryDirectory() as pasta:
+            xml = Path(pasta, "s.xml")
+            xml.write_text("<testsuite>" + caso.format("a", 1, "<failure>Device became unreachable</failure>") + caso.format("b", 2, "")
+                           + caso.format("c", 3, "<failure>Unknown error</failure>") + "</testsuite>", encoding="utf-8")
+            self.assertEqual(ad.jornadas_a_retomar(str(xml), "", {"01-a": "a", "02-b": "b", "03-c": "c"}), ["01-a"])
+
+    def test_without_a_junit_the_journey_that_really_failed_is_not_repeated(self):
+        titulos = {"01-a": "jornada a", "02-b": "jornada b", "03-c": "jornada c"}
+        texto = "[Passed] jornada a (10s)\n[Failed] jornada b (20s) (Element not found: Salvar)\n{}Device became unreachable during touch"
+        for queda in ("", "[Failed] jornada c (3s) (", "[Failed] jornada c (3s) (Unknown error)\n"):
+            self.assertEqual(ad.jornadas_a_retomar("/nao/existe.xml", texto.format(queda), titulos), ["01-a", "03-c"])
+        self.assertEqual(ad.jornadas_a_retomar("/nao/existe.xml", "[Failed] jornada b (20s) (Element not found)", titulos), [])
+
+    def test_a_journey_that_really_fails_is_never_repeated(self):
+        falha = '<testcase name="a"/><testcase name="b"><failure>Element not found: Salvar</failure></testcase>'
+        rodadas, casos, _, _, reinicios = self.lose_the_device([falha])
+        self.assertEqual((len(rodadas), casos["b"], reinicios), (1, "falhou", 0))
+
 
 class PastaImagensTest(unittest.TestCase):
     """Audit images live outside the repository, one folder per worktree (DEC-602)."""

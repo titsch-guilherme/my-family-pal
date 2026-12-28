@@ -5828,6 +5828,34 @@
         },
         {
           "rodada": "2026-12-26-r37",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso",
+          "divergencias": [
+            "DIV-2380"
+          ],
+          "hash": "5b7eb2874c20018a",
+          "hash_anterior": "6db02338eef798af",
+          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio no iPhone; só destinos e textos sem uso); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem os textos aprovados na r41 do 03 (DEC-2293, DEC-2296) e o inglês deles (DEC-2343)",
+          "divergencias": [
+            "DIV-2187"
+          ],
+          "hash": "6db02338eef798af",
+          "hash_anterior": "7e5968b08e8671a3",
+          "feedback": "correção mecânica (DEC-054: valem os textos aprovados na r41 do 03 (DEC-2293, DEC-2296) e o inglês deles (DEC-2343)); DIV-2187"
+        },
+        {
+          "rodada": "2026-12-26-r37",
           "data": "2026-12-28",
           "revisor": "Guilherme",
           "decisao": "aprovado",

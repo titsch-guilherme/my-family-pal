@@ -563,7 +563,7 @@
     "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
     "TEXTO:workouts.next": "d8d7ef6f32232653",
     "TEXTO:workouts.nextRef": "0ca968b1bb7565db",
-    "TEXTO:workouts.nextWorkout": "3facb7ea7eb919bc",
+    "TEXTO:workouts.nextWorkout": "ddd9239e7a5fd35b",
     "TEXTO:workouts.ongoingMeta": "28546c2c8f100c8d",
     "TEXTO:workouts.ongoingTitle": "384abd1405282b4e",
     "TEXTO:workouts.placeholderBody": "1a47038e4919a71e",
@@ -9930,6 +9930,15 @@
       "sha": "063cc85b6c",
       "de": "17e3ff6063a73260",
       "para": "e59a94652200c4ef"
+    },
+    {
+      "item": "TEXTO:workouts.nextWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:39",
+      "sha": "73134ed34d",
+      "de": "3facb7ea7eb919bc",
+      "para": "ddd9239e7a5fd35b"
     }
   ]
 }

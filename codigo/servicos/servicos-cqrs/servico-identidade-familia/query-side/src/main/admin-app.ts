@@ -3,6 +3,7 @@ import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
 import type { ExportFiles } from '@mfp/service-kit/data-export';
 import { registerAdminQueries } from '../adapters/inbound/http/admin-routes.ts';
 import { createAdminDataExport } from '../application/admin-data-export.ts';
+import { createAdminMcpAccess } from '../application/admin-mcp-access.ts';
 import { createAdminRecords, type Device } from '../application/admin-records.ts';
 import { createAdminSearch } from '../application/admin-search.ts';
 import { createTimelineQuery } from '../application/timeline.ts';
@@ -40,6 +41,7 @@ export const buildAdminApp = ({ config, directory, exports, devices, timeline, t
     search: createAdminSearch(directory),
     records: createAdminRecords(directory, admin.clock, devices),
     dataExport: createAdminDataExport(exports, admin.clock),
+    mcpAccess: createAdminMcpAccess(directory),
     timeline: createTimelineQuery({ directory, timeline, trail, clock: admin.clock, devices }),
   });
   return app;

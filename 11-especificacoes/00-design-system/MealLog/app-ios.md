@@ -7,8 +7,8 @@ componente_ds: MealLog
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/MealLog]
 afeta: [app-ios]
-base: 5c0d76fd2707ea91
-atualizado: 2026-12-12
+base: b0a954057bc30b7d
+atualizado: 2026-12-27
 ---
 
 # MealLog · app-ios
@@ -42,13 +42,16 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - `.mfp-meal-log__item-name`: font 500 15px/1.3 "DM Sans"
 - `.mfp-meal-log__item-meta`: font 400 13px/1.3 "DM Sans"
 - `.mfp-meal-log__item-kcal`: font 500 14px/1.2 "DM Sans"
+- `.mfp-meal-log__ingredients`: margin 0 16px 10px · padding 0 0 0 12px
+- `.mfp-meal-log__ingredient`: gap 0 8px · padding 3px 0 · font 400 13px/1.35 "DM Sans"
+- `.mfp-meal-log__more`: min-height 44px · margin-bottom -10px · padding 0 · border 0 · font 600 13px/1.3 "DM Sans"
 - `.mfp-meal-log__planned`: gap 12px · padding 10px 16px · font 400 13px/1.35 "DM Sans"
 - `.mfp-meal-log__actions`: gap 8px · padding 8px 12px
 
 ## 3. Quem depende
 
 - **Telas:** Diario.
-- **RFs:** RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-006, RF-ALI-DIARIO-008, RF-ALI-DIARIO-010, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-015, RF-ALI-DIARIO-016, RF-ALI-RESTRICAO-005. As specs de tela desses RFs em `app-ios` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+- **RFs:** RF-ALI-COMPRAS-008, RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-006, RF-ALI-DIARIO-008, RF-ALI-DIARIO-010, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-015, RF-ALI-DIARIO-016, RF-ALI-DIARIO-018, RF-ALI-DIARIO-019, RF-ALI-RESTRICAO-005. As specs de tela desses RFs em `app-ios` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
 
 ## 4. Verificação
 
@@ -60,7 +63,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `MealLog` | `576660c6f405db86` |
+| Componente | `MealLog` | `79c4e265749b3e59` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -74,3 +77,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do componente do design system |
+| 2026-12-27 | base alterada | Componente `MealLog` (576660c6→79c4e265) |

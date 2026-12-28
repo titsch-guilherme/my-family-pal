@@ -2,6 +2,7 @@ import type { AdminCommandOutput, AuditChange, AuditTarget, Reason, Session, Two
 import { EXPORT_DAYS, type ExportParts } from '@mfp/service-kit/data-export';
 import { Draft } from '../domain/draft.ts';
 import { activeAdults, type Family, type MemberRole } from '../domain/model.ts';
+import { grantMcpAccess, revokeMcpAccess, type McpAccessAuthor } from '../domain/mcp-access.ts';
 import * as rules from '../domain/operator-rules.ts';
 import type { AccessLog } from '../ports/access-log.ts';
 import type { Snapshot } from '../ports/identity-repository.ts';
@@ -41,7 +42,7 @@ type Target = Required<AuditTarget>;
 
 interface Action<TBody, TResult> {
   /** `result`: absent in the preview. */
-  readonly apply: (draft: Draft, body: TBody, author: rules.BlockAuthor, result?: TResult) => void;
+  readonly apply: (draft: Draft, body: TBody, session: Session, result?: TResult) => void;
   /** On what it acts, read once the rules have passed. */
   readonly target: (body: TBody, before: Snapshot) => Target;
   /** What the operator reads before confirming. */
@@ -57,6 +58,7 @@ interface Action<TBody, TResult> {
 }
 
 const authorOf = ({ operator }: Session, reason: Reason): rules.BlockAuthor => ({ by: operator.name, reasonCategory: reason.category });
+const mcpAuthorOf = ({ operator, channel }: Session, reason: Reason): McpAccessAuthor => ({ by: operator.name, reason, channel: channel ?? null });
 
 const changed = (field: string, before: string, after: string) => async () => ({ result: {}, changes: [{ field, before, after }] });
 
@@ -87,7 +89,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
   const action = <TBody extends UserBody | FamilyBody, TResult = object>({ apply, target, effect, withFamily, signsOut, beforeCommit, outcome }: Action<TBody, TResult>): TwoStepCommand<TBody, TResult> => ({
     async preview(body, session) {
       const before = 'userId' in body ? await loadSnapshot(repo, body.userId, withFamily ? undefined : '') : await loadSnapshot(repo, undefined, body.familyId);
-      apply(new Draft({ now: clock.now(), newId: () => ids.next() }, before.family, before.users), body, authorOf(session, body.reason));
+      apply(new Draft({ now: clock.now(), newId: () => ids.next() }, before.family, before.users), body, session);
       const about = target(body, before);
       return { effect: effect(about.label, body, before), target: about };
     },
@@ -107,7 +109,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
           by: 'operator',
           ...('userId' in body ? { subject: body.userId, ...(withFamily ? {} : { familyId: '' }) } : { familyId: body.familyId }),
           apply: (draft, before) => {
-            apply(draft, body, authorOf(session, body.reason), result);
+            apply(draft, body, session, result);
             about = inTrail(target(body, before), before);
             if ('userId' in body) familyId = before.users.get(body.userId)?.familyId;
           },
@@ -136,7 +138,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
 
   return {
     blockUser: action<UserBody>({
-      apply: (draft, { userId }, author) => rules.blockUser(draft, userId, author),
+      apply: (draft, { userId, reason }, session) => rules.blockUser(draft, userId, authorOf(session, reason)),
       target: user,
       effect: (name) => `${name} perde o acesso e as sessões são encerradas. Nenhum dado é alterado.`,
       signsOut: true,
@@ -149,7 +151,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
       outcome: changed('status', 'blocked', 'active'),
     }),
     blockFamily: action<FamilyBody>({
-      apply: (draft, _body, author) => rules.blockFamily(draft, author),
+      apply: (draft, { reason }, session) => rules.blockFamily(draft, authorOf(session, reason)),
       target: family,
       effect: (name) => `Todos os membros de ${name} com conta perdem o acesso, e os convites pendentes não podem ser aceitos. Nenhum dado é alterado.`,
       signsOut: true,
@@ -189,6 +191,22 @@ export const createAdminActions = (deps: AdminActionDeps) => {
           : `${name} sai da família. A conta continua existindo. Esta ação não pode ser desfeita.`,
       outcome: changed('membership', 'member', 'removed'),
     }),
+    grantMemberMcpAccess: action<MemberBody, { readonly grantedAt: string }>({
+      apply: (draft, { memberId, reason }, session, result) => grantMcpAccess(draft, memberId, mcpAuthorOf(session, reason), result?.grantedAt),
+      target: member,
+      effect: (name) => `${name} passa a ver no app como conectar um cliente de IA. Esse cliente recebe os dados que a pessoa consultar, inclusive os de saúde.`,
+      outcome: async () => ({ result: { grantedAt: clock.now().toISOString() }, changes: [{ field: 'mcpAccess', before: 'not_granted', after: 'granted' }] }),
+    }),
+    revokeMemberMcpAccess: action<MemberBody, { readonly disconnectedClients: number }>({
+      apply: (draft, { memberId, reason }, session) => revokeMcpAccess(draft, memberId, mcpAuthorOf(session, reason)),
+      target: member,
+      effect: () => 'Os clientes de IA conectados param na próxima chamada. Para usar de novo, é preciso liberar e conectar outra vez.',
+      async outcome({ familyId, memberId }) {
+        const before = await loadSnapshot(repo, undefined, familyId);
+        const access = before.users.get(memberIn(before, memberId)?.userId ?? '')?.mcpAccess;
+        return { result: { disconnectedClients: access?.clients.length ?? 0 }, changes: [{ field: 'mcpAccess', before: 'granted', after: 'not_granted' }] };
+      },
+    }),
     deleteUserAccount: action<PrivacyRequestBody>({
       apply: (draft, { userId }) => rules.deleteAccount(draft, userId),
       withFamily: true,
@@ -203,7 +221,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
       },
     }),
     exportUserData: action<PrivacyRequestBody, { readonly exportId: string; readonly status: 'preparing' }>({
-      apply: (draft, { userId, privacyRequest }, _author, result) => rules.requestDataExport(draft, userId, { ...privacyRequest, exportId: result?.exportId ?? '' }, EXPORT_DAYS),
+      apply: (draft, { userId, privacyRequest }, _session, result) => rules.requestDataExport(draft, userId, { ...privacyRequest, exportId: result?.exportId ?? '' }, EXPORT_DAYS),
       withFamily: true,
       target: user,
       effect: (name) => `Gera um arquivo com os dados de ${name} em todos os serviços, disponível por ${EXPORT_DAYS} dias só para você.`,

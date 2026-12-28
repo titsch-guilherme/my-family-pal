@@ -15,13 +15,24 @@ import Testing
         ])
     }
 
-    @Test("[RF-INI-RESUMO-001] C01 saudação por período e primeiro nome")
+    @Test("[RF-INI-RESUMO-001] C01 a C05 saudação por período, pela hora do aparelho, e primeiro nome")
     func greeting() {
         #expect(greetingPeriod(at(5)) == .morning)
         #expect(greetingPeriod(at(11, 59)) == .morning)
         #expect(greetingPeriod(at(12)) == .afternoon)
+        #expect(greetingPeriod(at(17, 59)) == .afternoon)
         #expect(greetingPeriod(at(18)) == .evening)
+        #expect(greetingPeriod(at(3)) == .evening)
         #expect(greetingPeriod(at(4, 59)) == .evening)
+        // 11:00 in São Paulo is already the afternoon in Lisbon (C05): the device's time zone decides.
+        let moment = Date(timeIntervalSince1970: 1_796_738_400)  // 2026-12-08T14:00:00Z
+        func local(_ zone: String) -> LocalDateTime {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(identifier: zone)!
+            return LocalDateTime(moment, calendar: calendar)
+        }
+        #expect(greetingPeriod(local("America/Sao_Paulo")) == .morning)
+        #expect(greetingPeriod(local("Europe/Lisbon")) == .afternoon)
         #expect(firstName("  Guilherme   Titschkoski ") == "Guilherme")
     }
 
