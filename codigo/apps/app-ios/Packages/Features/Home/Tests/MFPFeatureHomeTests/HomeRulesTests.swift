@@ -15,13 +15,24 @@ import Testing
         ])
     }
 
-    @Test("[RF-INI-RESUMO-001] C01 saudação por período e primeiro nome")
+    @Test("[RF-INI-RESUMO-001] C01 a C05 saudação por período, pela hora do aparelho, e primeiro nome")
     func greeting() {
         #expect(greetingPeriod(at(5)) == .morning)
         #expect(greetingPeriod(at(11, 59)) == .morning)
         #expect(greetingPeriod(at(12)) == .afternoon)
+        #expect(greetingPeriod(at(17, 59)) == .afternoon)
         #expect(greetingPeriod(at(18)) == .evening)
+        #expect(greetingPeriod(at(3)) == .evening)
         #expect(greetingPeriod(at(4, 59)) == .evening)
+        // 11:00 in São Paulo is already the afternoon in Lisbon (C05): the device's time zone decides.
+        let moment = Date(timeIntervalSince1970: 1_796_738_400)  // 2026-12-08T14:00:00Z
+        func local(_ zone: String) -> LocalDateTime {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(identifier: zone)!
+            return LocalDateTime(moment, calendar: calendar)
+        }
+        #expect(greetingPeriod(local("America/Sao_Paulo")) == .morning)
+        #expect(greetingPeriod(local("Europe/Lisbon")) == .afternoon)
         #expect(firstName("  Guilherme   Titschkoski ") == "Guilherme")
     }
 
@@ -45,7 +56,33 @@ import Testing
         #expect(next?.tomorrow == true)
     }
 
-    @Test("[RF-INI-RESUMO-003] C04 até as 4h vale o lanche da noite de ontem")
+    /// The slot of the next meal at `now`, with only these meals on the menu.
+    private func slot(_ now: LocalDateTime, _ meals: (Int, MealSlot)...) -> MealSlot? {
+        let all = meals.map { MenuMeal(date: tuesday.adding(days: $0.0), slot: $0.1, recipeId: "R", recipeName: "Receita") }
+        return nextMeal([WeekMenu(menuId: "MENU-2", weekStart: LocalDate(2026, 12, 7), draft: false, meals: all)], now: now)?.meal.slot
+    }
+
+    @Test("[RF-INI-RESUMO-003] C02 a janela troca às 14h01")
+    func windowChanges() {
+        #expect(slot(at(14), (0, .lunch), (0, .afternoonSnack), (0, .dinner)) == .lunch)
+        #expect(slot(at(14, 1), (0, .lunch), (0, .afternoonSnack), (0, .dinner)) == .afternoonSnack)
+    }
+
+    @Test("[RF-INI-RESUMO-003] C04 sem a refeição da janela vale a seguinte")
+    func missingSlot() { #expect(slot(at(15), (0, .lunch), (0, .dinner)) == .dinner) }
+
+    @Test("[RF-INI-RESUMO-003] C05 às 23h sem lanche da noite vem o café de amanhã")
+    func noLateSnack() { #expect(slot(at(23), (0, .dinner), (1, .breakfast)) == .breakfast) }
+
+    @Test("[RF-INI-RESUMO-003] C06 o lanche da noite vale até as 4h")
+    func lateSnackMeal() {
+        let tomorrow = tuesday.adding(days: 1)
+        #expect(slot(at(23), (0, .lateSnack), (1, .breakfast)) == .lateSnack)
+        #expect(slot(at(1, 0, tomorrow), (0, .lateSnack), (1, .breakfast)) == .lateSnack)
+        #expect(slot(at(4, 1, tomorrow), (0, .lateSnack), (1, .breakfast)) == .breakfast)
+    }
+
+    @Test("[RF-INI-RESUMO-003] C06 até as 4h vale o lanche da noite de ontem")
     func lateSnack() {
         #expect(currentWindow(at(3, 59)).slot == .lateSnack)
         #expect(currentWindow(at(3, 59)).date == tuesday.adding(days: -1))
@@ -56,17 +93,6 @@ import Testing
     @Test("[RF-INI-RESUMO-003] C08 sem cardápio não há cartão")
     func noMenuNoCard() {
         #expect(nextMeal([nil], now: at(12)) == nil)
-    }
-
-    @Test("[RF-INI-RESUMO-004] C01 próximo treino hoje, amanhã ou na data")
-    func nextWorkoutDays() {
-        let plan = WorkoutPlanView(days: [PlanDay(weekday: 3, workoutId: "W-A", time: "18:00")],
-                                   next: .init(weekday: 3, workoutId: "W-A", workoutName: "Treino A"))
-        #expect(nextWorkout(plan, now: at(9))?.day == .tomorrow)
-        #expect(nextWorkout(plan, now: at(9))?.time == "18:00")
-        #expect(nextWorkout(plan, now: at(9, 0, tuesday.adding(days: 1)))?.day == .today)
-        #expect(nextWorkout(plan, now: at(9, 0, tuesday.adding(days: 2)))?.day == .onDate(LocalDate(2026, 12, 16)))
-        #expect(nextWorkout(nil, now: at(9)) == nil)
     }
 
     @Test("[RF-INI-RESUMO-002] C01 ordem dos avisos e dispensa por item")
@@ -85,43 +111,8 @@ import Testing
         #expect(noticeStack(failedInvites: [], menu: nil, menuLaunched: false, weekStart: LocalDate(2026, 12, 7), dismissed: { _ in false }).isEmpty)
     }
 
-    @Test("[RF-INI-PASSOS-001] C01 família recém-criada vê os quatro passos em ordem")
-    func fourSteps() {
-        let facts = StepFacts(isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(facts, dismissed: false)?.map(\.step) == [.addMembers, .firstRecipe, .firstWorkout, .talkToAssistant])
-    }
-
-    @Test("[RF-INI-PASSOS-001] C03 quem não é administrador não vê adicionar membros")
-    func notAdmin() {
-        let facts = StepFacts(isAdmin: false, otherMembers: nil, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(facts, dismissed: false)?.map(\.step) == [.firstRecipe, .firstWorkout, .talkToAssistant])
-    }
-
-    @Test("[RF-INI-PASSOS-001] C04 sem assistente lançado o passo não aparece")
-    func noAssistant() {
-        let facts = StepFacts(isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: nil, assistantLaunched: false)
-        #expect(firstSteps(facts, dismissed: false)?.contains { $0.step == .talkToAssistant } == false)
-    }
-
-    @Test("[RF-INI-PASSOS-001] C05 tudo feito ou dispensado esconde a área")
-    func allDoneHides() {
-        let done = StepFacts(isAdmin: true, otherMembers: 2, recipes: 3, ownWorkouts: 1, ownConversations: 1, assistantLaunched: true)
-        #expect(firstSteps(done, dismissed: false) == nil)
-        let fresh = StepFacts(isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(fresh, dismissed: true) == nil)
-    }
-
-    @Test("[RF-INI-PASSOS-002] C01 o passo feito fica marcado como feito")
-    func stepDone() {
-        let facts = StepFacts(isAdmin: true, otherMembers: 0, recipes: 4, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true)
-        #expect(firstSteps(facts, dismissed: false)?.first { $0.step == .firstRecipe }?.done == true)
-    }
-
-    @Test("[RF-INI-RESUMO-009] o dia da semana do serviço de saúde vira o dia ISO")
+    @Test("a semana começa na segunda-feira")
     func weekdays() {
-        #expect(HTTPHomeGateway.weekday("mon") == 1)
-        #expect(HTTPHomeGateway.weekday("wed") == 3)
-        #expect(HTTPHomeGateway.weekday("sun") == 7)
         #expect(LocalDate(2026, 12, 8).weekday == 2)
         #expect(weekStartOf(LocalDate(2026, 12, 13)) == LocalDate(2026, 12, 7))
     }

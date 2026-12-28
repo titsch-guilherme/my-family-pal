@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/hist
 afeta: []
 rf: RF-INI-PASSOS-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-INI-PASSOS-002 Passo feito some da lista
@@ -50,14 +50,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Passo concluído | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C01 Passo concluído | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
-| C01 Passo concluído | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C01 Passo concluído | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Passo concluído | ios | — | N/A — o painel substituiu a tela `Inicio` no iPhone (INI-P-25, DEC-319) | — | — | — |
 | C02 Treino cadastrado | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C02 Treino cadastrado | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
-| C02 Treino cadastrado | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Treino cadastrado | ios | — | N/A — o painel substituiu a tela `Inicio` no iPhone (INI-P-25, DEC-319) | — | — | — |
 | C03 Todos os passos concluídos | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C03 Todos os passos concluídos | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
-| C03 Todos os passos concluídos | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 Todos os passos concluídos | ios | — | N/A — o painel substituiu a tela `Inicio` no iPhone (INI-P-25, DEC-319) | — | — | — |
 
 ## 2. Execuções
 

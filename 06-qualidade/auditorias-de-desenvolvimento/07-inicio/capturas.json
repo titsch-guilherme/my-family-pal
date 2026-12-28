@@ -1825,11 +1825,32 @@
       "origem": "roborazzi"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-compact-escuro-nativo.png",
+      "arquivo": "ios-painel-abrir-assistente-compact.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-005"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android e no iPhone ela ainda é a provisória, sem o campo de mensagem: `DIV-1341`)",
+      "roteiro": "painel-abrir-assistente",
+      "dados": "app Mock compilado em f9fece1223, no simulador iPhone 18 Pro: fluxo Maestro até o toque e foto com `simctl io screenshot`",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T05:03:00",
+      "origem": "simulador"
+    },
+    {
+      "arquivo": "ios-painel-acao-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
         "RF-INI-RESUMO-007"
       ],
@@ -1838,19 +1859,19 @@
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:14",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-compact-nativo.png",
+      "arquivo": "ios-painel-acao-sem-conexao-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
         "RF-INI-RESUMO-007"
       ],
@@ -1859,320 +1880,816 @@
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:14",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-acima-da-meta-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-PAINEL-011"
       ],
       "criterios": [
-        "RF-INI-RESUMO-007:C04"
+        "RF-INI-PAINEL-011:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-acima-da-meta-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
+      "rfs": [
+        "RF-INI-PAINEL-011"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-011:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-acima-da-meta-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
+      "rfs": [
+        "RF-INI-PAINEL-011"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-011:C02"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-expanded-nativo.png",
+      "arquivo": "ios-painel-acima-da-meta-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-PAINEL-011"
       ],
       "criterios": [
-        "RF-INI-RESUMO-007:C04"
+        "RF-INI-PAINEL-011:C02"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-large-escuro-nativo.png",
+      "arquivo": "ios-painel-acima-da-meta-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-PAINEL-011"
       ],
       "criterios": [
-        "RF-INI-RESUMO-007:C04"
+        "RF-INI-PAINEL-011:C02"
       ],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-large-nativo.png",
+      "arquivo": "ios-painel-acima-da-meta-large-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-PAINEL-011"
       ],
       "criterios": [
-        "RF-INI-RESUMO-007:C04"
+        "RF-INI-PAINEL-011:C02"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-medium-escuro-nativo.png",
+      "arquivo": "ios-painel-acima-da-meta-medium-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-PAINEL-011"
       ],
       "criterios": [
-        "RF-INI-RESUMO-007:C04"
+        "RF-INI-PAINEL-011:C02"
       ],
       "tamanho": "medium",
       "tema": "escuro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-acao-sem-conexao-medium-nativo.png",
+      "arquivo": "ios-painel-acima-da-meta-medium-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "acaoSemConexao",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-PAINEL-011"
       ],
       "criterios": [
-        "RF-INI-RESUMO-007:C04"
+        "RF-INI-PAINEL-011:C02"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
-      "roteiro": "inicio-acao-sem-conexao",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-aviso-dispensado-compact-escuro-nativo.png",
+      "arquivo": "ios-painel-andamento-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:15",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-andamento-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:16",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-andamento-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:16",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-andamento-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:16",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-andamento-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:16",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-andamento-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:16",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-andamento-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:16",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-andamento-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:16",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-atalhos-padrao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Mais destinos do que cabem na barra e nenhum atalho escolhido: os que estão em \"Mais\" viram atalhos (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-atalhos-padrao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-atalhos-padrao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mais destinos do que cabem na barra e nenhum atalho escolhido: os que estão em \"Mais\" viram atalhos (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-atalhos-padrao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-aviso-dispensado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
         "RF-INI-RESUMO-002"
       ],
       "criterios": [
-        "RF-INI-RESUMO-002:C01",
         "RF-INI-RESUMO-002:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-aviso-dispensado-compact-nativo.png",
+      "arquivo": "ios-painel-aviso-dispensado-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
         "RF-INI-RESUMO-002"
       ],
       "criterios": [
-        "RF-INI-RESUMO-002:C01",
         "RF-INI-RESUMO-002:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-aviso-dispensado-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-aviso-nao-volta-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
         "RF-INI-RESUMO-002"
       ],
       "criterios": [
-        "RF-INI-RESUMO-002:C01",
-        "RF-INI-RESUMO-002:C03"
+        "RF-INI-RESUMO-002:C05"
       ],
-      "tamanho": "expanded",
+      "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
+      "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-nao-volta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-aviso-dispensado-expanded-nativo.png",
+      "arquivo": "ios-painel-aviso-nao-volta-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
         "RF-INI-RESUMO-002"
       ],
       "criterios": [
-        "RF-INI-RESUMO-002:C01",
-        "RF-INI-RESUMO-002:C03"
+        "RF-INI-RESUMO-002:C05"
       ],
-      "tamanho": "expanded",
+      "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
+      "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-nao-volta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-aviso-dispensado-large-escuro-nativo.png",
+      "arquivo": "ios-painel-carregando-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
-      "rfs": [
-        "RF-INI-RESUMO-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-002:C01",
-        "RF-INI-RESUMO-002:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-aviso-dispensado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
-      "rfs": [
-        "RF-INI-RESUMO-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-002:C01",
-        "RF-INI-RESUMO-002:C03"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-aviso-dispensado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
-      "rfs": [
-        "RF-INI-RESUMO-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-002:C01",
-        "RF-INI-RESUMO-002:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-aviso-dispensado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "avisoDispensado",
-      "rfs": [
-        "RF-INI-RESUMO-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-002:C01",
-        "RF-INI-RESUMO-002:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
-      "roteiro": "inicio-aviso-dispensado",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-carregando-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2183,17 +2700,17 @@
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-carregando-compact-nativo.png",
+      "arquivo": "ios-painel-carregando-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2204,17 +2721,17 @@
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-carregando-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-carregando-expanded-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2225,17 +2742,17 @@
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:17",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-carregando-expanded-nativo.png",
+      "arquivo": "ios-painel-carregando-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2246,17 +2763,17 @@
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-carregando-large-escuro-nativo.png",
+      "arquivo": "ios-painel-carregando-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2267,17 +2784,17 @@
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-carregando-large-nativo.png",
+      "arquivo": "ios-painel-carregando-large-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2288,17 +2805,17 @@
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-carregando-medium-escuro-nativo.png",
+      "arquivo": "ios-painel-carregando-medium-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2309,17 +2826,17 @@
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-carregando-medium-nativo.png",
+      "arquivo": "ios-painel-carregando-medium-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "carregando",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -2330,1449 +2847,1119 @@
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Primeira abertura: espaços reservados",
-      "roteiro": "inicio-carregando",
+      "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-com-atalhos-compact-escuro-nativo.png",
+      "arquivo": "ios-painel-com-atalhos-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-ATALHO-001"
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
       ],
       "criterios": [
-        "RF-INI-ATALHO-001:C02"
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-com-atalhos-compact-nativo.png",
+      "arquivo": "ios-painel-com-atalhos-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-ATALHO-001"
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
       ],
       "criterios": [
-        "RF-INI-ATALHO-001:C02"
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-com-atalhos-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-com-atalhos-expanded-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-ATALHO-001"
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
       ],
       "criterios": [
-        "RF-INI-ATALHO-001:C02"
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:18",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-com-atalhos-expanded-nativo.png",
+      "arquivo": "ios-painel-com-atalhos-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-ATALHO-001"
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-002"
       ],
       "criterios": [
-        "RF-INI-ATALHO-001:C02"
+        "RF-INI-ATALHO-001:C02",
+        "RF-INI-ATALHO-002:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-com-atalhos-large-escuro-nativo.png",
+      "arquivo": "ios-painel-convite-resolvido-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-ATALHO-001"
+        "RF-INI-RESUMO-002"
       ],
       "criterios": [
-        "RF-INI-ATALHO-001:C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-com-atalhos-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
-      "rfs": [
-        "RF-INI-ATALHO-001"
-      ],
-      "criterios": [
-        "RF-INI-ATALHO-001:C02"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-com-atalhos-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
-      "rfs": [
-        "RF-INI-ATALHO-001"
-      ],
-      "criterios": [
-        "RF-INI-ATALHO-001:C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-com-atalhos-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "comAtalhos",
-      "rfs": [
-        "RF-INI-ATALHO-001"
-      ],
-      "criterios": [
-        "RF-INI-ATALHO-001:C02"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Atalhos escolhidos: Receitas e Medidas",
-      "roteiro": "inicio-com-atalhos",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C04"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
+      "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-convite-resolvido",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-compact-nativo.png",
+      "arquivo": "ios-painel-convite-resolvido-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
+        "RF-INI-RESUMO-002"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C04"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
+      "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-convite-resolvido",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-compact-escuro-nativo.png",
+      "arquivo": "ios-painel-de-madrugada-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-001"
       ],
       "criterios": [
+        "RF-INI-RESUMO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "23:00 no web e 3:00 no Android e no iPhone: ainda é noite (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-de-madrugada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-de-madrugada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "23:00 no web e 3:00 no Android e no iPhone: ainda é noite (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-de-madrugada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-em-lisboa-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-em-lisboa",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-em-lisboa-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-em-lisboa",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-erro-saude-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
+      "rfs": [
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:19",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-compact-nativo.png",
+      "arquivo": "ios-painel-erro-saude-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
       ],
       "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:20",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-erro-saude-expanded-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
       ],
       "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:20",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-expanded-nativo.png",
+      "arquivo": "ios-painel-erro-saude-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
       ],
       "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:20",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-large-escuro-nativo.png",
+      "arquivo": "ios-painel-erro-saude-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
       ],
       "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:20",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-large-nativo.png",
+      "arquivo": "ios-painel-erro-saude-large-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
       ],
       "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:20",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-medium-escuro-nativo.png",
+      "arquivo": "ios-painel-erro-saude-medium-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
       ],
       "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "medium",
       "tema": "escuro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:20",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-erro-treino-medium-nativo.png",
+      "arquivo": "ios-painel-erro-saude-medium-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "erroTreino",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
       "rfs": [
-        "RF-INI-RESUMO-007"
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
       ],
       "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
         "RF-INI-RESUMO-007:C01"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
-      "roteiro": "inicio-erro-treino",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:20",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-feito-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:09",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-familia-nova-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
-      "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
-      ],
-      "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-familia-nova-compact-nativo.png",
+      "arquivo": "ios-painel-feito-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-familia-nova-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-feito-expanded-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-familia-nova-expanded-nativo.png",
+      "arquivo": "ios-painel-feito-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-familia-nova-large-escuro-nativo.png",
+      "arquivo": "ios-painel-feito-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-familia-nova-large-nativo.png",
+      "arquivo": "ios-painel-feito-large-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-familia-nova-medium-escuro-nativo.png",
+      "arquivo": "ios-painel-feito-medium-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-familia-nova-medium-nativo.png",
+      "arquivo": "ios-painel-feito-medium-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "familiaNova",
+      "tela": "InicioPainel",
+      "estado": "feito",
       "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-PASSOS-003"
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
       ],
       "criterios": [
-        "RF-INI-PASSOS-001:C01",
-        "RF-INI-PASSOS-001:C02",
-        "RF-INI-RESUMO-001:C01",
-        "RF-INI-RESUMO-003:C08",
-        "RF-INI-RESUMO-004:C02"
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
-      "roteiro": "inicio-familia-nova",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:39:43",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:21",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-compact-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:22",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-compact-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:22",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-expanded-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:22",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-expanded-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:22",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-large-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:22",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-large-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-large-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:22",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-medium-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-medium-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "medium",
       "tema": "escuro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:22",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-lanche-da-noite-medium-nativo.png",
+      "arquivo": "ios-painel-guia-alimentacao-medium-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "lancheDaNoite",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-003"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C04",
-        "RF-INI-RESUMO-003:C06"
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "23:00: lanche da noite no cardápio",
-      "roteiro": "inicio-lanche-da-noite",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:23",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-large-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-da-outra-administradora-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
+        "RF-INI-PASSOS-003"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "inicio",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-RESUMO-004",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-008",
-        "RF-INI-ATALHO-003"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C03",
-        "RF-INI-RESUMO-001:C07",
-        "RF-INI-RESUMO-002:C02",
-        "RF-INI-RESUMO-003:C03",
-        "RF-INI-RESUMO-003:C07",
-        "RF-INI-RESUMO-004:C01",
-        "RF-INI-RESUMO-008:C01",
-        "RF-INI-RESUMO-008:C02",
-        "RF-INI-ATALHO-003:C02",
-        "RF-INI-PASSOS-001:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
-      "roteiro": "inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-nada-pendente-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
+        "RF-INI-PASSOS-003:C02"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
+      "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-da-outra-administradora",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:23",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-nada-pendente-compact-nativo.png",
+      "arquivo": "ios-painel-guia-da-outra-administradora-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-003"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
+        "RF-INI-PASSOS-003:C02"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
+      "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-da-outra-administradora",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:23",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-nada-pendente-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-dispensado-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-003"
       ],
       "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-nada-pendente-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-nada-pendente-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-nada-pendente-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-nada-pendente-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-nada-pendente-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "nadaPendente",
-      "rfs": [
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003",
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-RESUMO-001:C02",
-        "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01",
-        "RF-INI-PASSOS-002:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
-      "roteiro": "inicio-nada-pendente",
-      "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-inicio-passo-feito-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
-      "rfs": [
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-003:C01"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:23",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-passo-feito-compact-nativo.png",
+      "arquivo": "ios-painel-guia-dispensado-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
+      "tela": "InicioPainel",
+      "estado": "andamento",
       "rfs": [
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-003"
       ],
       "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-003:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:23",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-passo-feito-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-saude-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
       "rfs": [
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-guia-saude-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
+      "rfs": [
+        "RF-INI-PASSOS-004"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-guia-saude-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
+      "rfs": [
+        "RF-INI-PASSOS-004"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-004:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:24",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-passo-feito-expanded-nativo.png",
+      "arquivo": "ios-painel-guia-saude-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
       "rfs": [
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-004:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:24",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-passo-feito-large-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-saude-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
       "rfs": [
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-004:C03"
       ],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:24",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-passo-feito-large-nativo.png",
+      "arquivo": "ios-painel-guia-saude-large-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
       "rfs": [
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-004:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:24",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-passo-feito-medium-escuro-nativo.png",
+      "arquivo": "ios-painel-guia-saude-medium-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
       "rfs": [
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-004:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:24",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-passo-feito-medium-nativo.png",
+      "arquivo": "ios-painel-guia-saude-medium-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
-      "estado": "passoFeito",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
       "rfs": [
-        "RF-INI-PASSOS-002"
+        "RF-INI-PASSOS-004"
       ],
       "criterios": [
-        "RF-INI-PASSOS-002:C01"
+        "RF-INI-PASSOS-004:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
-      "roteiro": "inicio-passo-feito",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:24",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-compact-escuro-nativo.png",
+      "arquivo": "ios-painel-nada-pendente-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-PASSOS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-nada-pendente",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-nada-pendente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-PASSOS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-nada-pendente",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3783,18 +3970,18 @@
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-compact-nativo.png",
+      "arquivo": "ios-painel-sem-conexao-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3805,18 +3992,18 @@
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-expanded-escuro-nativo.png",
+      "arquivo": "ios-painel-sem-conexao-expanded-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3827,18 +4014,18 @@
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-expanded-nativo.png",
+      "arquivo": "ios-painel-sem-conexao-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3849,18 +4036,18 @@
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-large-escuro-nativo.png",
+      "arquivo": "ios-painel-sem-conexao-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3871,18 +4058,18 @@
       ],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-large-nativo.png",
+      "arquivo": "ios-painel-sem-conexao-large-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3893,18 +4080,18 @@
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-medium-escuro-nativo.png",
+      "arquivo": "ios-painel-sem-conexao-medium-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3915,18 +4102,18 @@
       ],
       "tamanho": "medium",
       "tema": "escuro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:25",
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-inicio-sem-conexao-medium-nativo.png",
+      "arquivo": "ios-painel-sem-conexao-medium-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
-      "tela": "Inicio",
+      "tela": "InicioPainel",
       "estado": "semConexao",
       "rfs": [
         "RF-INI-RESUMO-007"
@@ -3937,12 +4124,786 @@
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "Sem conexão: o resumo carregado fica com a hora",
-      "roteiro": "inicio-sem-conexao",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:38:10",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:26",
       "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:26",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:26",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:26",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:26",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-sequencia-zerada-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-treino-em-andamento-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:29",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:29",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:29",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:29",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:30",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:30",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:30",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:30",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-vazio-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:30",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-virada-da-saudacao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-virada-da-saudacao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:30",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-painel-virada-da-saudacao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-virada-da-saudacao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T03:59:31",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-personalizar-atalhos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "compartilhado/NavegacaoPrincipal",
+      "estado": "personalizarAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
+      "roteiro": "personalizar-atalhos",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:56:08",
+      "origem": "xctest-render"
+    },
+    {
+      "arquivo": "ios-personalizar-atalhos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "compartilhado/NavegacaoPrincipal",
+      "estado": "personalizarAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
+      "roteiro": "personalizar-atalhos",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:56:08",
+      "origem": "xctest-render"
+    },
+    {
+      "arquivo": "ios-personalizar-atalhos-limite-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "compartilhado/NavegacaoPrincipal",
+      "estado": "atalhosLimite",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
+      "roteiro": "personalizar-atalhos-limite",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:56:08",
+      "origem": "xctest-render"
+    },
+    {
+      "arquivo": "ios-personalizar-atalhos-limite-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "compartilhado/NavegacaoPrincipal",
+      "estado": "atalhosLimite",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
+      "roteiro": "personalizar-atalhos-limite",
+      "dados": "app com adaptadores simulados",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:56:08",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "web-inicio-acao-sem-conexao-compact.png",

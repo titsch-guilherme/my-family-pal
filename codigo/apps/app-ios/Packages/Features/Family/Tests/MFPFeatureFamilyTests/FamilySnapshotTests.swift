@@ -46,6 +46,19 @@ import MFPFeatureFamilyFakes
         try await Captura.gravar("familia-carregando", moldura: .destino, tamanhos: [.compact, .medium]) { FamilyListView(model: model, navigator: navigator()) }
     }
 
+    /// DadosEConexao · atualizando: only the indicator at the top while the list is read again, and no offline notice.
+    @Test("[RF-APP-DADOS-003] C03 dados-atualizando")
+    func dadosAtualizando() async throws {
+        let w = World()
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await model.refresh()
+        await w.gateway.setContextHangs(true)
+        let refresh = Task { await model.userRefresh() }
+        defer { refresh.cancel() }
+        while !model.refreshing { await Task.yield() }
+        try await Captura.gravar("dados-atualizando", moldura: .destino, tamanhos: [.compact]) { FamilyListView(model: model, navigator: navigator()) }
+    }
+
     /// DadosEConexao · primeiraVez: nothing stored; the family is known and the skeleton stands for its members, still.
     @Test("[RF-APP-DADOS-001] C02 C03 dados-primeira-vez")
     func primeiraVez() async throws {
