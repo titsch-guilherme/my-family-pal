@@ -251,7 +251,7 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
     fun confirmDeleteAssessment() {
         val id = _form.value.resultId ?: return
         _form.update { it.copy(delete = false) }
-        act({ useCases.deleteAssessment(id) }, onSuccess = { emit(HealthEffect.Back) })
+        act({ useCases.deleteAssessment(id) }, leaves = true, onSuccess = { emit(HealthEffect.Back) })
     }
 
     /**

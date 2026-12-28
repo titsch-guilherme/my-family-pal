@@ -9,6 +9,7 @@ const TODAY = '2026-12-08';
 const WEEK = '2026-12-07';
 const NEXT_WEEK = '2026-12-14';
 
+type WithDetails = { readonly details: ReadonlyArray<{ readonly value: string }> };
 type World = Awaited<ReturnType<typeof makeWorld>>;
 interface Menu {
   readonly menuId: string;
@@ -79,6 +80,75 @@ describe('a meal of the menu, with the real services', () => {
     expect(summariesOf(world)).toEqual(['Ajustar refeição: Jantar · 8 de dezembro: Peixe → Sopa']);
   });
 
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: with a dish that someone may not eat, a draft waits for the touch too, and the card says who', async () => {
+    const { world, menuId } = await setup();
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: 'Pasta de amendoim', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 }, allergens: ['peanut'], notForDiets: [] });
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Frango com amendoim', servings: 1, meals: ['lunch', 'dinner'], ingredients: [{ foodId, measureId: 'gram', quantity: 400 }] });
+    await world.onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId: world.family.liaId, diet: null, restrictions: ['allergy-peanut'] });
+    const card = await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'dinner', recipeId }, false);
+    expect(card).toMatchObject({ level: 'simple', titleKey: 'menu.adjustMeal', details: [{ value: 'Cardápio da semana · Rascunho' }, { value: 'Jantar · Hoje: Peixe → Frango com amendoim' }, { value: 'Contém amendoim (Pasta de amendoim): atenção à alergia a amendoim de Lia' }] });
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Peixe');
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Frango com amendoim');
+    // The record of actions keeps no health data (RN-IA-LIMITES-015).
+    expect(summariesOf(world)).toEqual(['Ajustar refeição: Jantar · 8 de dezembro: Peixe → Frango com amendoim']);
+  });
+
+  /** A dish with peanut, which Lia and Guilherme may not eat. */
+  const withPeanut = async (...foods: readonly string[]) => {
+    const { world, menuId } = await setup();
+    const ingredients = [];
+    for (const name of foods) {
+      const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name, state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 }, allergens: ['peanut'], notForDiets: [] });
+      ingredients.push({ foodId, measureId: 'gram', quantity: 200 });
+    }
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Frango com amendoim', servings: 1, meals: ['lunch', 'dinner'], ingredients });
+    for (const memberId of [world.family.liaId, world.family.guilhermeId]) await world.onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId, diet: null, restrictions: ['allergy-peanut'] });
+    return { world, where: { menuId, date: TODAY, meal: 'dinner' }, recipeId };
+  };
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: with long names of ingredients, and in a list of changes, it still says who', async () => {
+    const { world, where, recipeId } = await withPeanut('Peanut butter, smooth style, with salt, reduced fat', 'Peanuts, all types, dry-roasted, without salt added', 'Peanut flour, defatted, for baking and thickening');
+    const { details } = (await ask(world, 'update_menu_meal', { ...where, recipeId }, false)) as unknown as WithDetails;
+    expect(details.slice(2).map(({ value }) => value)).toEqual(['Guilherme Silva', 'Lia'].map((name) => expect.stringMatching(new RegExp(`^Contém amendoim \\(Peanut butter.*…\\): atenção à alergia a amendoim de ${name}$`))));
+    world.wait(1000);
+    world.model.add({ calls: [['update_menu_meal', { ...where, recipeId }], ['update_menu_meal', { ...where, meal: 'lunch', recipeId }]] });
+    const list = cardOf((await world.send('pedido', guilherme)).events) as unknown as WithDetails;
+    expect(list).toMatchObject({ titleKey: 'assistant.confirm.title.batch' });
+    for (const { value } of list.details) expect(value).toMatch(/de Guilherme Silva; .* de Lia$/);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: what cannot be read is not taken for no restriction, and nothing changes', async () => {
+    const { world, where, recipeId } = await withPeanut('Pasta de amendoim');
+    for (const query of ['GetDietaryRestrictions', 'GetRecipe', 'ListFamilyMembers']) {
+      world.down.add(query);
+      world.wait(1000);
+      world.model.add(call('update_menu_meal', { ...where, recipeId }), say('Não deu.'));
+      const { events } = await world.send('pedido', guilherme);
+      expect(events.some((event) => event.type === 'part.added'), query).toBe(false);
+      expect(await dishAt(world, TODAY, 'dinner'), query).toBe('Peixe');
+      world.down.delete(query);
+    }
+  });
+
+  it('someone who was only invited has no restrictions to read: the dish still changes', async () => {
+    const { world, menuId, soup } = await setup();
+    await world.identity.commands.ok(PEOPLE.guilherme, 'CreateInvite', { familyId: world.family.familyId, invitedName: 'Pedro' });
+    await world.identity.sync();
+    await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'dinner', recipeId: soup }, true);
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Sopa');
+  });
+
+  it('[RF-ALI-CARDAPIO-004] C03 Receita de categoria incompatível: a draft waits for the touch, and the card says for which meals the recipe is', async () => {
+    const { world, menuId } = await setup();
+    const yogurt = (await menuOf(world))?.meals.find(({ meal }) => meal === 'afternoon_snack')?.recipe.recipeId;
+    const card = await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'dinner', recipeId: yogurt }, false);
+    expect(card).toMatchObject({ details: [{}, {}, { value: 'A receita é de lanche da tarde: a categoria não combina com o jantar.' }] });
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Peixe');
+    // A snack also serves the late one (RN-ALI-CARDAPIO-006).
+    await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'late_snack', recipeId: yogurt }, true);
+  });
+
   it('[RN-ALI-CARDAPIO-018] the amount of a flexible ingredient changes for one person, and the card says of whom and from what', async () => {
     const { world, menuId } = await setup();
     const where = { menuId, date: TODAY, meal: 'dinner' };
@@ -119,6 +189,26 @@ describe('the menu of a week, with the real services', () => {
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
     expect((await menuOf(world))?.status).toBe('approved');
     expect(await refused(world, 'approve_weekly_menu', { menuId, weekStart: WEEK })).toContain('already approved');
+  });
+
+  it('[RF-ALI-CARDAPIO-019] a day is cleared after a touch, and the card says how many meals leave', async () => {
+    const { world, menuId } = await setup();
+    const card = await ask(world, 'clear_menu_day', { menuId, date: '2026-12-12' }, false);
+    expect(card).toMatchObject({ titleKey: 'menu.clearDayTitle', titleParams: { day: '12 de dezembro' }, details: [{ value: 'As 4 refeições desse dia saem do cardápio da família. O que já está no diário continua lá.' }], confirmLabelKey: 'menu.clearDay' });
+    expect(await dishAt(world, '2026-12-12', 'dinner')).toBeDefined();
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await menuOf(world))?.meals).toHaveLength(24);
+    expect(await refused(world, 'clear_menu_day', { menuId, date: '2026-12-12' })).toContain('already has no meals');
+  });
+
+  it('[RF-ALI-CARDAPIO-020] is discarded after a touch, with the warning that there is no undo', async () => {
+    const { world, menuId } = await setup();
+    const card = await ask(world, 'discard_weekly_menu', { menuId, weekStart: WEEK }, false);
+    expect(card).toMatchObject({ titleKey: 'menu.discardTitle', titleParams: { range: '7 a 13 de dezembro' }, consequenceKey: 'assistant.confirm.irreversible', confirmLabelKey: 'menu.discard' });
+    expect((await menuOf(world))?.meals).toHaveLength(28);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await menuOf(world))?.status).toBe('discarded');
+    expect(await refused(world, 'discard_weekly_menu', { menuId, weekStart: WEEK })).toContain('no such menu');
   });
 
   it('is repeated right away in an empty week, and only after a touch where there is one', async () => {

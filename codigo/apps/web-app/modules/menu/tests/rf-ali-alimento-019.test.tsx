@@ -3,6 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { foodPortion } from '../src/adapters/inbound/ui/format.ts';
 import { createFakeMenuGateway, createFakeMenuState, type FakeRecipe } from '../src/adapters/outbound/fake-menu-gateway.ts';
+import { dishName, pickPerson, portionField, typeIn } from './adjust-steps.ts';
 import { click, mealNames, NEXT_WEEK, renderMenu } from './harness.tsx';
 
 const WED = '2026-12-16';
@@ -40,7 +41,8 @@ describe('RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio',
 
   it('[RF-ALI-ALIMENTO-019] C03 ajustar a porção de um alimento não o manda como receita nem consulta uma receita', async () => {
     const h = await renderMenu(adjust, { state: await withCoffee() });
-    fireEvent.change(await screen.findByLabelText('Marina'), { target: { value: '1,5' } });
+    await pickPerson('Marina');
+    typeIn(await portionField(), '1,5');
     await click('Salvar');
     await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalled());
     expect(h.calls.updateMeal.mock.calls[0]![2]).toEqual({ date: WED, meal: 'breakfast', servings: [{ memberId: 'marina', servings: 1.5 }] });
@@ -57,7 +59,7 @@ describe('RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio',
     await click('Trocar a receita');
     fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Salada de grão-de-bico/ }));
     fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Usar mesmo assim' }));
-    await waitFor(() => expect(mealNames()).toEqual(['Salada de grão-de-bico']));
+    await waitFor(() => expect(dishName()).toBe('Salada de grão-de-bico'));
     expect(screen.queryByText(/xícara por porção/)).toBeNull();
     await waitFor(() => expect(h.calls.getRecipe).toHaveBeenCalledWith('familia-exemplo', 'receita-salada-de-grao-de-bico', expect.anything()));
   });

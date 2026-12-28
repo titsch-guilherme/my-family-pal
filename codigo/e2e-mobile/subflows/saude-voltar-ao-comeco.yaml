@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "voltar ao começo de uma seção da Saúde no iPhone"
+---
+# No iPhone a rolagem para cima pode terminar com o elemento embaixo do título fixo, que o Maestro não vê e que recebe o
+# toque. Aqui a tela vai até o começo. No Android não faz nada.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Objetivos"
+          direction: UP
+      - swipe: { start: "70%, 45%", end: "70%, 80%", duration: 300 }
+      - waitForAnimationToEnd

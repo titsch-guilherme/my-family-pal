@@ -30,7 +30,6 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
-import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryScreen
@@ -77,7 +76,7 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
 
     private var detail by mutableStateOf<MfpRoute.ExerciseDetail?>(null)
     private val detailVm by lazy {
-        ExerciseDetailViewModel(ExerciseUseCases(w.store.exercises, w.store.healthMembers), WorkoutUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, w.store.sessionProbe, w.store.clock) { "id" })
+        ExerciseDetailViewModel(ExerciseUseCases(w.store.exercises, w.store.healthMembers))
     }
 
     /** The detail the session sent the person to, over it (after [session]). */

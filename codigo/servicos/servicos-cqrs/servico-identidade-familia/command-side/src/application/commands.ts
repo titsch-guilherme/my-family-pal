@@ -4,6 +4,8 @@ import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/err
 import { Draft, type Change } from '../domain/draft.ts';
 import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
 import type { PreferencesUpdate } from '../domain/preferences.ts';
+import { grantMcpAccess, revokeMcpAccess, type McpAccessAuthor } from '../domain/mcp-access.ts';
+import { acceptMcpNotice, disconnectMcpClient, withdrawMcpNotice } from '../domain/mcp-connections.ts';
 import * as rules from '../domain/rules.ts';
 import { inviteLinkUrl, sealInviteLink } from './invite-link-replay.ts';
 import {
@@ -24,6 +26,8 @@ export interface CommandDeps {
   readonly sealer: InviteTokenSealer;
   /** Version of the Terms of Use and Privacy Policy in force (RN-IDF-AUTH-011). */
   readonly termsVersion: string;
+  /** Version of the notice of the MCP in force (RN-IA-MCP-004). */
+  readonly mcpNoticeVersion: number;
   /** `https://my-family-pal.com` in prod, `https://dev.my-family-pal.com` in dev (RN-IDF-CONVITE-006). */
   readonly inviteBaseUrl: string;
 }
@@ -90,6 +94,7 @@ export const run = async <R>(deps: Pick<CommandDeps, 'repo' | 'clock' | 'ids'>, 
           causationId: envelope.idempotency.key,
           actorType: actor.type,
           actorId: actor.userId,
+          origin: actor.origin,
         },
         idempotency: envelope.idempotency.recordFor(plan.stored ? plan.stored(output) : output),
       });
@@ -112,6 +117,9 @@ export const versionsOf = (change: Change): AggregateVersion[] => [
   ...(change.otherFamilies ?? []).flatMap(({ after }) => (after ? [{ aggregateId: after.familyId, version: after.version }] : [])),
   ...change.users.map((user) => ({ aggregateId: user.userId, version: user.version })),
 ];
+
+/** Who the record of the access names when a test asked for it (RF-IA-MCP-009). */
+const E2E_AUTHOR: McpAccessAuthor = { by: 'Teste E2E', reason: { category: 'other', text: 'Teste E2E' }, channel: 'api' };
 
 const withVersions = (output: CommandOutput, change: Change): CommandOutput => {
   const versions = versionsOf(change);
@@ -175,6 +183,13 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     result: { ...(result as object), version: change.family?.version ?? undefined },
   });
 
+  /** What the person does with their own access to the MCP: on a screen of the app, and never through an assistant (ADR-0084). */
+  const ownMcp = (envelope: CommandEnvelope, apply: (draft: Draft, userId: string) => void) => {
+    const { userId, type, origin } = envelope.actor;
+    if (type !== 'user' || origin) throw new ForbiddenError('The MCP access is managed by the user themself.', 'user-required');
+    return run(deps, envelope, { apply: (draft) => apply(draft, userId), output: () => ({ aggregateId: userId, result: {} }) });
+  };
+
   const inviteCommand = (
     envelope: CommandEnvelope,
     familyId: string,
@@ -230,6 +245,12 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       });
     },
 
+    acceptMcpNotice: (envelope: CommandEnvelope, body: { noticeVersion: number; timeZone?: string }) =>
+      ownMcp(envelope, (draft, userId) => acceptMcpNotice(draft, userId, body, deps.mcpNoticeVersion)),
+    withdrawMcpNotice: (envelope: CommandEnvelope) => ownMcp(envelope, withdrawMcpNotice),
+    disconnectMcpClient: (envelope: CommandEnvelope, body: { connectionId: string }) =>
+      ownMcp(envelope, (draft, userId) => disconnectMcpClient(draft, userId, body.connectionId)),
+
     deleteUserAccount: (envelope: CommandEnvelope, profile: AccountProfile) =>
       run(deps, envelope, {
         apply: (draft) => rules.deleteUserAccount(draft, envelope.actor.userId, profile.authTime),
@@ -246,6 +267,19 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         allowSystem: true,
         apply: (draft) => rules.deleteUserAccount(draft, userId, Math.floor(draft.ctx.now.getTime() / 1000)),
         output: (result) => ({ aggregateId: userId, result }),
+      }),
+
+    /** Of CMD-SetTestAccountMcpAccess (RN-IA-MCP-012): the rules of the operators' grant. The caller checks the reserved domain. */
+    setTestAccountMcpAccess: (envelope: CommandEnvelope, userId: string, granted: boolean) =>
+      run(deps, envelope, {
+        subject: userId,
+        allowSystem: true,
+        apply: (draft) => {
+          const { memberId, mcpAccess } = draft.requireUser(userId);
+          if (granted === (mcpAccess !== undefined)) return;
+          (granted ? grantMcpAccess : revokeMcpAccess)(draft, memberId ?? '', E2E_AUTHOR);
+        },
+        output: () => ({ aggregateId: userId, result: {} }),
       }),
 
     createFamily: (envelope: CommandEnvelope, body: { name: string }) =>

@@ -6,21 +6,12 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
-import com.myfamilypal.core.navigation.UnitChoice
-import com.myfamilypal.core.navigation.UnitConversion
-import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.menu.application.MenuUseCases
-import com.myfamilypal.feature.menu.domain.AmountChange
-import com.myfamilypal.feature.menu.domain.FlexibleAmount
-import com.myfamilypal.feature.menu.domain.FlexibleIngredient
-import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGuide
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
-import com.myfamilypal.feature.menu.domain.RecipeInfo
-import com.myfamilypal.feature.menu.domain.RecipeOption
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
@@ -101,11 +92,11 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
 
     fun takeNotice() = changes.take()
 
-    /** Runs a command once at a time; a failure becomes [error] and [onError]. */
-    protected fun <T> run(block: suspend () -> MfpResult<T>, onError: (String) -> Unit = {}, onDone: (T) -> Unit) {
-        if (_busy.value) return
+    /** Runs a command once at a time, with [running] telling so; a failure becomes [error] and [onError]. */
+    protected fun <T> run(block: suspend () -> MfpResult<T>, onError: (String) -> Unit = {}, running: MutableStateFlow<Boolean> = _busy, onDone: (T) -> Unit) {
+        if (running.value) return
         viewModelScope.launch {
-            _busy.value = true
+            running.value = true
             _error.value = null
             when (val r = block()) {
                 is MfpResult.Success -> onDone(r.value)
@@ -115,7 +106,7 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
                     onError(code)
                 }
             }
-            _busy.value = false
+            running.value = false
         }
     }
 
@@ -361,191 +352,6 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     fun adjust(meal: MenuMeal) = emit(MenuEffect.Navigate(MfpRoute.MenuMeal(meal.date.toString(), meal.meal.wire)))
     fun navigate(route: MfpRoute) = emit(MenuEffect.Navigate(route))
-}
-
-/**
- * Adjust a meal of the menu (prototype Cardapio, states refeicao and duplicarRefeicao): swap the recipe, change each
- * member's serving, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -005 C02, -010, RF-ALI-RESTRICAO-004 C04.
- */
-@HiltViewModel
-class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: MenuChanges) : MenuBaseViewModel(useCases, changes) {
-    private var date: String = ""
-    private var mealWire: String = ""
-
-    data class State(
-        val context: MenuContext,
-        val today: LocalDate,
-        val menuId: String,
-        val meal: MenuMeal,
-        val recipeId: String,
-        val shown: MenuMeal,
-        val texts: Map<String, String>,
-        val info: RecipeInfo? = null,
-        val restrictions: List<MemberRestrictions> = emptyList(),
-        /** What was typed for the flexible ingredients; the others show what the menu has. */
-        val amountTexts: Map<AmountKey, String> = emptyMap(),
-    ) {
-        /** What the field of a member's amount shows. */
-        fun amountText(ingredient: FlexibleIngredient, member: FlexibleAmount, us: Boolean): String =
-            amountTexts[AmountKey(ingredient.foodId, member.memberId, us)] ?: MenuFormat.ingredientQuantity(member.amount, ingredient.liquid, us)
-
-        /** The amount in g or mL, `null` when invalid. What was not typed keeps its exact amount: 46.25 g shows as 46 and still adds up as 46.25. */
-        fun amountOf(ingredient: FlexibleIngredient, member: FlexibleAmount, us: Boolean): Double? {
-            val text = amountText(ingredient, member, us)
-            if (text == MenuFormat.ingredientQuantity(member.amount, ingredient.liquid, us)) return member.amount
-            // The limit is what the service stores, in g or mL: 400 oz fits the field and does not fit it.
-            return MenuRules.parseAmount(text)?.let { UnitConversion.toSi(it, MenuFormat.ingredientUnit(ingredient.liquid, us)) }?.takeIf { it <= MenuRules.AMOUNT_MAX }
-        }
-
-        private fun <T> amounts(block: (FlexibleIngredient, FlexibleAmount) -> T?): List<T> =
-            shown.flexibleIngredients.flatMap { i -> i.members.mapNotNull { block(i, it) } }
-
-        fun amountsInvalid(us: Boolean) = amounts { i, m -> m.takeIf { amountOf(i, m, us) == null } }.isNotEmpty()
-        fun changedAmounts(us: Boolean) = amounts { i, m -> amountOf(i, m, us)?.takeIf { it != m.amount }?.let { AmountChange(m.memberId, i.foodId, it) } }
-
-        val parsed: Map<String, Double?> get() = texts.mapValues { MenuRules.parseServing(it.value) }
-        val invalid get() = parsed.values.any { it == null }
-        val changed get() = recipeId != meal.recipeId || context.members.any { m -> parsed[m.memberId]?.let { it != MenuRules.servingOf(meal, m.memberId) } == true }
-    }
-
-    /** With the units, so what was typed in grams is never read as ounces when they change. */
-    data class AmountKey(val foodId: String, val memberId: String, val us: Boolean)
-
-    /** A recipe that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04). */
-    data class Confirm(val recipe: RecipeOption, val otherMeals: List<Meal>?, val conflicts: List<MenuRules.Conflict>)
-
-    private val _state = MutableStateFlow<Load<State?>>(Load.Loading)
-
-    /** Ready(null): the meal is not in the menu, the week is past or the user cannot edit. */
-    val state: StateFlow<Load<State?>> = _state.asStateFlow()
-    private val _recipes = MutableStateFlow<Load<List<RecipeOption>>>(Load.Loading)
-    val recipes: StateFlow<Load<List<RecipeOption>>> = _recipes.asStateFlow()
-    private val _confirm = MutableStateFlow<Confirm?>(null)
-    val confirm: StateFlow<Confirm?> = _confirm.asStateFlow()
-
-    /** Opens the meal of [date] (ISO) and [meal] (contract); the same slot again keeps what is being edited. */
-    fun load(date: String, meal: String) {
-        if (date == this.date && meal == mealWire && _state.value !is Load.Failed) return
-        this.date = date
-        mealWire = meal
-        load()
-    }
-
-    fun retry() = load()
-
-    private fun current() = (_state.value as? Load.Ready)?.value
-
-    private fun load() {
-        _state.value = Load.Loading
-        viewModelScope.launch {
-            val ctx = when (val r = useCases.context()) {
-                is MfpResult.Success -> r.value ?: kotlin.run { _state.value = Load.Ready(null); return@launch }
-                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
-            }
-            val today = useCases.today()
-            val day = runCatching { LocalDate.parse(date) }.getOrDefault(today)
-            val slot = Meal.of(mealWire) ?: Meal.Lunch
-            val menu = when (val r = useCases.week(ctx, day)) {
-                is MfpResult.Success -> r.value
-                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
-            }
-            val meal = menu?.meals?.firstOrNull { it.date == day && it.meal == slot }
-            if (menu == null || meal == null || !ctx.canEdit || MenuRules.isPastWeek(menu.weekStart, today)) {
-                _state.value = Load.Ready(null)
-                return@launch
-            }
-            val texts = ctx.members.associate { it.memberId to MenuFormat.servingText(MenuRules.servingOf(meal, it.memberId)) }
-            _state.value = Load.Ready(State(ctx, today, menu.menuId, meal, meal.recipeId, meal, texts))
-            val info = (useCases.dish(ctx, meal) as? MfpResult.Success)?.value
-            val restrictions = useCases.restrictions(ctx)
-            current()?.let { _state.value = Load.Ready(it.copy(info = info.takeIf { i -> i?.recipeId == it.recipeId } ?: it.info, restrictions = restrictions)) }
-        }
-    }
-
-    fun setServing(memberId: String, text: String) {
-        val s = current() ?: return
-        _state.value = Load.Ready(s.copy(texts = s.texts + (memberId to text)))
-    }
-
-    fun setAmount(foodId: String, memberId: String, us: Boolean, text: String) {
-        val s = current() ?: return
-        _state.value = Load.Ready(s.copy(amountTexts = s.amountTexts + (AmountKey(foodId, memberId, us) to text)))
-    }
-
-    fun loadRecipes() {
-        val s = current() ?: return
-        if (_recipes.value is Load.Ready) return
-        _recipes.value = Load.Loading
-        viewModelScope.launch {
-            _recipes.value = when (val r = useCases.recipes(s.context)) {
-                is MfpResult.Success -> Load.Ready(r.value)
-                is MfpResult.Failure -> Load.Failed(r.error)
-            }
-        }
-    }
-
-    /** A recipe of other meals or with a restriction of someone at the table asks first. */
-    fun pick(recipe: RecipeOption) {
-        val s = current() ?: return
-        viewModelScope.launch {
-            val info = (useCases.recipe(s.context, recipe.recipeId) as? MfpResult.Success)?.value
-            val other = recipe.meals.takeIf { it.isNotEmpty() && s.meal.meal !in it }
-            val conflicts = MenuRules.conflicts(info, s.restrictions, MenuFormat::restrictionFor)
-            if (other != null || conflicts.isNotEmpty()) _confirm.value = Confirm(recipe, other, conflicts) else use(recipe, info)
-        }
-    }
-
-    fun confirmPick() {
-        val c = _confirm.value ?: return
-        _confirm.value = null
-        viewModelScope.launch {
-            val s = current() ?: return@launch
-            use(c.recipe, (useCases.recipe(s.context, c.recipe.recipeId) as? MfpResult.Success)?.value)
-        }
-    }
-
-    fun cancelPick() {
-        _confirm.value = null
-    }
-
-    private fun use(recipe: RecipeOption, info: RecipeInfo?) {
-        val s = current() ?: return
-        val shown = if (recipe.recipeId == s.meal.recipeId) s.meal else s.meal.copy(recipeId = recipe.recipeId, recipeName = recipe.name, perServing = s.meal.perServing.copy(kcal = recipe.kcal), serving = null, flexibleIngredients = emptyList())
-        _state.value = Load.Ready(s.copy(recipeId = recipe.recipeId, shown = shown, info = info))
-    }
-
-    fun save() {
-        val s = current() ?: return
-        val us = UnitsInUse.current.food == UnitChoice.Food.Us
-        if (s.invalid || s.amountsInvalid(us)) return
-        val amounts = s.changedAmounts(us)
-        // Nothing changed: saving just goes back, as the web.
-        if (!s.changed && amounts.isEmpty()) {
-            emit(MenuEffect.Back)
-            return
-        }
-        run({ useCases.saveMeal(s.context, s.menuId, s.meal, s.recipeId, s.parsed.mapValues { it.value!! }, amounts) }) {
-            changes.changed(MenuNotice.MealSaved)
-            emit(MenuEffect.Back)
-        }
-    }
-
-    fun clear() {
-        val s = current() ?: return
-        run({ useCases.clearMeal(s.context, s.menuId, s.meal) }) {
-            changes.changed(MenuNotice.MealCleared)
-            emit(MenuEffect.Back)
-        }
-    }
-
-    fun repeat(dates: List<LocalDate>, target: Meal, onDone: () -> Unit) {
-        val s = current() ?: return
-        run({ useCases.repeatMeal(s.context, s.menuId, s.meal, dates, target) }) {
-            onDone()
-            changes.changed()
-            emit(MenuEffect.Snackbar(MenuNotice.MealRepeated(dates.size)))
-        }
-    }
 }
 
 /** Today's and tomorrow's meals of the family menu (prototype Cardapio, state hoje; RF-ALI-CARDAPIO-011). An adult opens a meal to adjust it. */

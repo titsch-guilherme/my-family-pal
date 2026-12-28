@@ -49,19 +49,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Lista | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Lista | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Lista | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C01 Lista | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Desconectar | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Desconectar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
-| C02 Desconectar | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Desconectar | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E7 | passou |
+| C02 Desconectar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E5 | passou |
 | C03 Nenhum cliente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Nenhum cliente | web | E2E | `codigo/e2e-web/journeys/04-assistente-ia/03-conectar-outra-ia.spec.mjs` | dev (Playwright) | E8 | passou |
 | C03 Nenhum cliente | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C03 Nenhum cliente | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Acesso retirado pela equipe | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Acesso retirado pela equipe | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Acesso retirado pela equipe | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Acesso retirado pela equipe | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C04 Acesso retirado pela equipe | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
 ## 2. Execuções
 
@@ -71,7 +76,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 | E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
-| E3 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
+| E3 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | [PR 971](https://github.com/titsch-guilherme/my-family-pal/pull/971) |
+| E4 | 2026-12-28 | 4b1ba9ce7 | Local Node 24 | 476 passou / 0 falhou / 0 pulou (serviço de identidade e família) | [PR 972](https://github.com/titsch-guilherme/my-family-pal/pull/972) |
+| E5 | 2026-12-28 | 9863d5507 | Local Node 24 | 297 passou / 0 falhou / 0 pulou (escrita da identidade) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
+| E6 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
+| E7 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
+| E8 | 2026-12-28 | f4ef2e225 | dev (Playwright) | 1 passou / 0 falhou / 0 pulou (jornada `03-conectar-outra-ia`) | [PR 996](https://github.com/titsch-guilherme/my-family-pal/pull/996) |
 
 ## 3. RNF verificados junto
 
@@ -94,6 +104,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Só o servidor. A conferência do acesso, a pausa, as exigências da equipe e o registro das ações são simulados nos testes: os adaptadores de verdade vêm nos próximos PRs, e o servidor não é publicado antes deles.
+- O servidor e o serviço de identidade e família. A pausa, as exigências da equipe e o registro das ações ainda são simulados nos testes do servidor, que não é publicado antes de ter os adaptadores de verdade.
 - O E2E em `dev` do `mcp-mem` ainda não existe: depende do cliente de teste do `RF-IA-MCP-009`.
 - Web: a tela é provada com o serviço simulado. As jornadas contra `dev` esperam o serviço responder `GetMyMcpAccess`.

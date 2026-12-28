@@ -31,17 +31,20 @@ function Layout() {
   );
 }
 
-/** The card of the assistant for the record of a family, which belongs to another module: the app puts it there. */
-export const AssistantFamilyCard = (props: { readonly family: OpenFamily; readonly canChange: boolean }) => (
+/**
+ * `onLeaving`, in both cards: the page is about to leave for the sign-in an action needs.
+ * The card of the assistant for the record of a family, which belongs to another module: the app puts it there.
+ */
+export const AssistantFamilyCard = (props: { readonly family: OpenFamily; readonly canChange: boolean; readonly onLeaving: () => void }) => (
   <AssistantMonitoringDependenciesProvider canChange={props.canChange}>
-    <FamilyAssistantCard family={props.family} />
+    <FamilyAssistantCard family={props.family} onLeaving={props.onLeaving} />
   </AssistantMonitoringDependenciesProvider>
 );
 
 /** The card of the access to the MCP for the record of a person; `by` is the operator who is signed in. */
-export const MemberMcpAccessCard = (props: { readonly user: OpenUser; readonly by: string; readonly canChange: boolean }) => (
+export const MemberMcpAccessCard = (props: { readonly user: OpenUser; readonly by: string; readonly canChange: boolean; readonly onLeaving: () => void }) => (
   <AssistantMonitoringDependenciesProvider canChange={props.canChange}>
-    <McpAccessCard user={props.user} by={props.by} />
+    <McpAccessCard user={props.user} by={props.by} onLeaving={props.onLeaving} />
   </AssistantMonitoringDependenciesProvider>
 );
 

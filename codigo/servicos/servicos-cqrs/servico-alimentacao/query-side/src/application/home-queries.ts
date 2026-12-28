@@ -9,7 +9,7 @@ import type { DiaryEntryRecord, MemberTargetsRecord } from '../domain/diary-view
 import { MAX_HOME_DAYS, mealDay, todayIntake } from '../domain/home.ts';
 import type { RecipeRecord } from '../domain/recipe-view.ts';
 import type { ReadModel } from '../ports/read-model.ts';
-import { guideRecipeCounts, mondayOf, type MenuRecord } from './menu-queries.ts';
+import { guideRecipeCounts, menuOfWeek, mondayOf } from './menu-queries.ts';
 
 export interface HomeQuery {
   readonly actor: Actor;
@@ -49,7 +49,7 @@ export function createHomeQueries(views: ReadModel) {
         Promise.all(
           members.map((m) => Promise.all(months.map((month) => views.listRecords<DiaryEntryRecord>(q.familyId, 'entry', `${m.memberId}#${month}`))).then((lists) => Map.groupBy(lists.flat(), (e) => e.date))),
         ),
-        Promise.all(distinct(dates.map(mondayOf)).map((week) => views.getRecord<MenuRecord>(q.familyId, 'menu', week))),
+        Promise.all(distinct(dates.map(mondayOf)).map((week) => menuOfWeek(views, q.familyId, week))),
         views.listRecords<RecipeRecord>(q.familyId, 'recipe', ''),
       ]);
       const planned = Map.groupBy(menus.flatMap((menu) => menu?.meals ?? []), (m) => m.date);

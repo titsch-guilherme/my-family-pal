@@ -1,6 +1,7 @@
 // The sign-in pages of the operators' pool, which Cognito serves in English (ADR-0060). Every journey of the backoffice
 // goes through them as a person does: provisional password, own password, authenticator app and passkey.
 import { expect } from '@playwright/test';
+import { typeSecret } from './secret.mjs';
 import { randomPassword } from './test-accounts.mjs';
 import { authenticator } from './totp.mjs';
 
@@ -25,7 +26,7 @@ const openLogin = async (page, env, email) => {
 };
 
 const typePassword = async (page, password) => {
-  await page.getByLabel('Password', { exact: true }).fill(password);
+  await typeSecret(page.getByLabel('Password', { exact: true }), password);
   await press(page, /^(Sign in|Continue)$/);
 };
 
@@ -42,8 +43,8 @@ export const chooseOwnPassword = async (page, env, operator) => {
   await confirmAddress(page, operator.email);
   await typePassword(page, operator.password);
   const password = randomPassword();
-  await page.getByLabel('New password', { exact: true }).fill(password);
-  await page.getByLabel(/^(Confirm|Reenter).*password$/i).fill(password);
+  await typeSecret(page.getByLabel('New password', { exact: true }), password);
+  await typeSecret(page.getByLabel(/^(Confirm|Reenter).*password$/i), password);
   await press(page, /^(Change password|Continue|Confirm)$/);
   await expect(page.getByRole('heading', { name: 'Set up authenticator app MFA' })).toBeVisible();
   return { ...operator, password };

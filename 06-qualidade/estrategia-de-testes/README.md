@@ -164,7 +164,7 @@ Varredura de segredos (gitleaks), dependências (Dependabot/Renovate + auditoria
 9. **Quem implementa escreve a jornada (decisão do responsável, 2026-12-17, `DEC-673`).** O PR da feature pode entrar sem a jornada nova. Depois, a mesma thread escreve a dos casos E2E que criou ou mudou e a roda contra `dev`; só então a feature conta como implementada. O portão de qualidade confere o resultado da jornada, e não só a linha `coberto` da matriz (`DEC-663`). A thread de E2E cuida só do passivo.
 10. **No PR, só as jornadas do que ele muda; ao fechar o módulo, todas (decisões do responsável, 2026-12-25, `DEC-2020` e `DEC-2021`).** Vale para o Maestro: `jornadas_do_pr.py` escolhe pelo diff, e o portão de código cobra essas. A suíte inteira roda na `main` quando o responsável a dispara, ao fechar cada módulo (`codigo/e2e-mobile/scripts/rodada-completa.sh`); não há rodada agendada. O portão de qualidade continua exigindo todas.
 
-Estrutura: [`codigo/e2e-mobile`](../../codigo/e2e-mobile/README.md) (`flows/<modulo>/NN-<jornada>.yaml`, pré-voo em `scripts/`) e [`codigo/e2e-web`](../../codigo/e2e-web/README.md) (`journeys/<modulo>/NN-<jornada>.spec.mjs`).
+Estrutura: [`codigo/e2e-mobile`](../../codigo/e2e-mobile/README.md) (`flows/<modulo>/NN-<jornada>.yaml`, pré-voo em `scripts/`) e [`codigo/e2e-web`](../../codigo/e2e-web/README.md) (`journeys/<modulo>/NN-<jornada>.spec.mjs`). Os canais sem app, hoje o MCP para membros, ficam em [`codigo/e2e-channels`](../../codigo/e2e-channels/README.md) (ADR-0085).
 
 | Ambiente | URL | O que roda | Quando |
 |---|---|---|---|

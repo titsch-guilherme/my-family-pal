@@ -1,10 +1,10 @@
 // Pieces shared by the menu screens: the meal card of the family menu and the coverage panel (prototype Cardapio).
 
-import { Badge, MealCard, ProgressBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { Avatar, Badge, MealCard, ProgressBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
 import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
-import { hasKcalTarget, isMet, isTargetMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
+import { hasKcalTarget, isMet, isTargetMet, servingOf, type Coverage, type Member, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
 import { foodPortion, kcalText, macroShares, mealName, nameOf, ownAmounts, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
@@ -46,14 +46,54 @@ export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: Men
 }
 
 /** A macro of the coverage: with the check and the success colour when it is met (RN-ALI-CARDAPIO-005). */
-function MacroCoverage({ percent, text }: { readonly percent: number; readonly text: string }) {
-  if (!isMet(percent)) return text;
+export function MacroCoverage({ percent, text }: { readonly percent: number; readonly text: string }) {
+  return isMet(percent) ? <CheckedText label={t.menu.macroMet} text={text} /> : text;
+}
+
+function CheckedText({ label, text }: { readonly label: string; readonly text: string }) {
   return (
     <span className="mfp-menu-met">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={t.menu.macroMet}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={label}>
         <path d="M5 12.5l4.5 4.5L19 7.5" />
       </svg>
       {text}
+    </span>
+  );
+}
+
+/** "Prot. 95% · Carb. 101% · Gord. 91%", only of what the target has. */
+export function MacroLine({ percent, spaced = false }: { readonly percent: Coverage['percent']; readonly spaced?: boolean }) {
+  const macros = [
+    { percent: percent.protein, text: t.menu.proteinCoverage },
+    { percent: percent.carbs, text: t.menu.carbsCoverage },
+    { percent: percent.fat, text: t.menu.fatCoverage },
+  ].flatMap(({ percent: value, text }) => (value === undefined ? [] : [{ percent: value, text: text(String(Math.round(value))) }]));
+  if (macros.length === 0) return null;
+  return (
+    <p className={spaced ? 'mfp-nutri-note mfp-menu-macros' : 'mfp-nutri-note mfp-nutri-note--after'}>
+      {macros.map((macro, i) => (
+        <Fragment key={macro.text}>
+          {i === 0 ? null : spaced ? ' ' : ' · '}
+          {spaced ? (
+            <span>
+              <MacroCoverage {...macro} />
+            </span>
+          ) : (
+            <MacroCoverage {...macro} />
+          )}
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
+/** A member's share of the calories of a day, in one line: the face and "95%", with the check when the target is met. */
+export function MemberShare({ context, member, percent, met }: { readonly context: MenuContext; readonly member: Member; readonly percent: number; readonly met: boolean }) {
+  const text = `${Math.round(percent)}%`;
+  return (
+    <span className="mfp-menu-plan__person">
+      <Avatar name={member.displayName} size="sm" tone={toneOf(context, member.memberId)} />
+      {met ? <CheckedText label={t.menu.targetMet} text={text} /> : <span>{text}</span>}
     </span>
   );
 }
@@ -82,11 +122,6 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
             </Fragment>
           );
         }
-        const macros = [
-          { percent: c.percent.protein, text: t.menu.proteinCoverage },
-          { percent: c.percent.carbs, text: t.menu.carbsCoverage },
-          { percent: c.percent.fat, text: t.menu.fatCoverage },
-        ].flatMap(({ percent, text }) => (percent === undefined ? [] : [{ percent, text: text(pct(percent)) }]));
         const met = isTargetMet(c);
         const ofTarget = hasKcalTarget(c.percent) ? <span className="mfp-nutri-note">{t.menu.coveragePercent(pct(c.percent.kcal))}</span> : null;
         return (
@@ -103,16 +138,7 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
               )}
             </div>
             {hasKcalTarget(c.percent) ? <ProgressBar value={Math.min(100, c.percent.kcal)} label={t.menu.memberCoverage(name, pct(c.percent.kcal))} /> : null}
-            {macros.length > 0 ? (
-              <p className="mfp-nutri-note mfp-nutri-note--after">
-                {macros.map((macro, i) => (
-                  <Fragment key={macro.text}>
-                    {i > 0 ? ' · ' : null}
-                    <MacroCoverage {...macro} />
-                  </Fragment>
-                ))}
-              </p>
-            ) : null}
+            <MacroLine percent={c.percent} />
           </div>
         );
       })}

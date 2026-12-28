@@ -76,6 +76,7 @@ import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.adapters.inbound.clock
 import com.myfamilypal.feature.workouts.adapters.inbound.joinedList
 import com.myfamilypal.feature.workouts.adapters.inbound.kg
+import com.myfamilypal.feature.workouts.adapters.inbound.loadLabel
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Strength
@@ -106,7 +107,9 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
                 // Saved without network: the "Não sincronizada" banner on the summary says it (ResumoTreino · semRede).
                 is SummaryEffect.Saved -> if (e.outcome.synced) {
                     val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d.toString(), it) } ?: res.getString(R.string.workouts_day_n, d.toString()) }
-                    snackbar.showSnackbar(next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain))
+                    val saved = next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain)
+                    // The session was saved, the workout was not updated: the person has to know both.
+                    snackbar.showSnackbar(if (e.outcome.workoutChanged) "${res.getString(R.string.summary_saved_plain)} ${res.getString(R.string.summary_workout_edited)}" else saved)
                     if (leaveAfterSave) navigator.back()
                 }
             }
@@ -377,7 +380,8 @@ private fun EditSet(e: SessionExercise, x: SummaryEdit, vm: WorkoutSummaryViewMo
     val time = e.isTime(e.sets[x.set])
     val filled = (WorkoutSessionViewModel.countOf(e, x.reps, time) ?: 0) > 0 && WorkoutSessionViewModel.accepted(e, x.load, x.reps, time) && (!e.weighted || WorkoutSessionViewModel.parse(x.load) != null || e.sets[x.set].loadKg == null)
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-        if (e.weighted) MfpField(stringResource(R.string.summary_set_weight, n), x.load, { vm.editFields(it, x.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, onSubmit = vm::saveEdit)
+        // "Série 1 · lb": the unit the value is shown and typed in (RF-SAU-EXECUCAO-013 C02, DIV-520).
+        if (e.weighted) MfpField(stringResource(R.string.health_join_dot, stringResource(R.string.health_set_n, n), loadLabel()), x.load, { vm.editFields(it, x.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, onSubmit = vm::saveEdit)
         MfpField(if (time) stringResource(R.string.session_time_of_set, n) else stringResource(R.string.health_col_reps), x.reps, { vm.editFields(x.load, it) }, Modifier.weight(1f), kind = if (time) MfpFieldKind.Text else MfpFieldKind.Integer, onSubmit = vm::saveEdit)
         MfpButton(stringResource(R.string.summary_edit_done), vm::saveEdit, enabled = filled)
     }
@@ -398,7 +402,7 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
             optionalLabel = stringResource(R.string.common_optional),
         )
         val changes = ui.changes
-        if (ui.session.free || changes.any || ui.loadsDiffer) Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (ui.session.free || ui.offersChanges || ui.offersLoads) Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (ui.session.free) {
                 val defaultName = stringResource(R.string.workouts_free_workout)
                 MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, { vm.toggleSaveAsNew(it, defaultName) }, description = stringResource(R.string.summary_save_as_new_help))
@@ -407,8 +411,8 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                 }
             } else {
                 val lines = changeLines(changes, ui.session.workoutName)
-                if (changes.any) MfpCheckbox(stringResource(R.string.summary_update_workout), ui.options.updateWorkout, vm::toggleUpdate, description = lines.joinToString("\n").ifEmpty { null })
-                if (ui.loadsDiffer) MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
+                if (ui.offersChanges) MfpCheckbox(stringResource(R.string.summary_update_workout), ui.options.updateWorkout, vm::toggleUpdate, description = lines.joinToString("\n").ifEmpty { null })
+                if (ui.offersLoads) MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
             }
         }
     }

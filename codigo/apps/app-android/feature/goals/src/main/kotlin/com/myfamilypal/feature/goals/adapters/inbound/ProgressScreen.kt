@@ -467,7 +467,7 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
     val initial = sheet.initial && goal != null
     val sheetTitle = if (initial) stringResource(R.string.progress_start_entry_title, shortDate(entry.date, loc)) else stringResource(R.string.progress_entry_title, shortDate(entry.date, loc))
     MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = sheetTitle, closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
-        if (!sheet.initial) {
+        if (sheet.deletable) {
             HealthDock(
                 stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true,
                 leadingIcon = TrashGlyph, leadingLabel = stringResource(R.string.progress_delete_entry), onLeading = vm::requestDeleteEntry, leadingEnabled = !busy,

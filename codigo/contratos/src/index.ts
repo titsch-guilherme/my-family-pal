@@ -62,6 +62,9 @@ export interface CloudEvent<TData = unknown> {
   readonly actortype: 'user' | 'assistant' | 'admin' | 'system';
   /** Account of who did it, when it was a person (`actor.sub` of the envelope). Absent in events older than 2026-12-24. */
   readonly actorid?: string;
+  /** Channel that acted for the person (`actor.via` of the envelope), and the name of the AI client. Only when it was the MCP. */
+  readonly actorvia?: 'mcp';
+  readonly actorclient?: string;
   readonly traceparent?: string;
   readonly data: TData;
 }
@@ -82,7 +85,7 @@ export const isTestAccountEmail = (email: string | undefined): boolean =>
   typeof email === 'string' && new RegExp(`^${TEST_ACCOUNT_EMAIL_PREFIX}[a-z0-9]{10,40}@${TEST_ACCOUNT_EMAIL_DOMAIN.replace(/\./g, '\\.')}$`).test(email);
 /** Feature flag of e-mail and password sign-in (AWS AppConfig): the product sign-in (ADR-0071) and, in dev, the test accounts. */
 export const FLAG_PASSWORD_SIGN_IN = 'auth.password-sign-in.enabled';
-/** Header that carries the test account key on `CMD-CreateTestAccount` and `CMD-DeleteTestAccount`. */
+/** Header that carries the test account key on the commands of the test accounts. */
 export const TEST_ACCOUNT_KEY_HEADER = 'x-mfp-test-key';
 
 /**

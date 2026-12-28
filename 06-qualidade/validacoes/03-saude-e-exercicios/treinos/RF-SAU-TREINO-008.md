@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-TREINO-008 Gerenciar os treinos de um dependente
@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `719619f9667366e0` | E14 |
 | Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `7eb3bb681f21bbe8` | E14 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E14 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E14 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E18 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E14 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -54,20 +54,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Responsável | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E15 | passou |
-| C01 Responsável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Responsável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C01 Responsável | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E16 | passou |
 | C01 Responsável | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008Tests.swift` | Local (swift test, macOS) | E17 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E15 | passou |
-| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008Tests.swift` | Local (swift test, macOS) | E17 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E16 | passou |
 | C03 Quem não é responsável | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E15 | passou |
-| C03 Quem não é responsável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 Quem não é responsável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 Quem não é responsável | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008Tests.swift` | Local (swift test, macOS) | E17 | passou |
 | C03 Quem não é responsável | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E16 | passou |
-| C01 Responsável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C03 Quem não é responsável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Responsável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
+| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
+| C03 Quem não é responsável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C01 Responsável | ios | mockado (ViewInspector + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | ios | mockado (ViewInspector + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C03 Quem não é responsável | ios | mockado (ViewInspector + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
@@ -95,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-26 | `cb7844ef6` | Local Linux (nuvem): Vitest | passou | PR que substitui o #695 (quem montou o plano, quem registrou); command-side 302, query-side 179 |
 | E16 | 2026-12-26 | `cb7844ef6` | Local Linux (nuvem): Vitest | passou | PR que substitui o #695 (quem montou o plano, quem registrou); workouts 410, goals 127, ui-web 135; capturas das telas refeitas |
 | E17 | 2026-12-27 | `e8ffad2e1` | Local (swift test, macOS) | passou | [PR 910](https://github.com/titsch-guilherme/my-family-pal/pull/910); Workouts 412; casos na tela de Treinos e volta para "Você" quando o membro sai da família |
+| E18 | 2026-12-28 | `f03e76a17d` | Local (JVM, Gradle) | passou | [PR 986](https://github.com/titsch-guilherme/my-family-pal/pull/986) (DIV-2441 no Android): app-android unit-jvm 1196; 72 capturas de `TreinosPlano` contra o protótipo atual, mínimo de 95,1% |
 
 ## 3. RNF verificados junto
 
@@ -118,6 +119,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-25 | só web: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios, web; Componente `ActionDock` falta em ios; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios, web | C01, C02, C03 | — | E12 |
 | V10 | 2026-12-25 | só and: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and, ios; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` falta em and, ios; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, ios; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios | C01, C02, C03 | — | E13 |
 | V11 | 2026-12-25 | só ios: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` falta em ios; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios; Componente `ActionDock` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E14 |
+| V12 | 2026-12-28 | só and: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03 | — | E18 |
+| V13 | 2026-12-28 | só web: Tela `saude-e-exercicios/TreinosPlano` falta em ios, web | — | C01: a tela só mudou no estado registrado (próximo treino depois de registrar), que este critério não usa; C02: a tela só mudou no estado registrado (próximo treino depois de registrar), que este critério não usa; C03: a tela só mudou no estado registrado (próximo treino depois de registrar), que este critério não usa | E18 |
+| V14 | 2026-12-28 | só ios: Tela `saude-e-exercicios/TreinosPlano` falta em ios | — | C01: a tela só mudou no estado registrado (próximo treino depois de registrar), que este critério não usa; C02: a tela só mudou no estado registrado (próximo treino depois de registrar), que este critério não usa; C03: a tela só mudou no estado registrado (próximo treino depois de registrar), que este critério não usa | E18 |
 
 ## 5. Critérios retirados
 

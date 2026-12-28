@@ -38,7 +38,8 @@ sealed interface Load<out T> {
 sealed interface HealthMessage {
     data class GoalCreated(val title: String) : HealthMessage
     data class Recorded(val metric: Metric, val remaining: Double?) : HealthMessage
-    data object Saved : HealthMessage
+    data object GoalUpdated : HealthMessage
+    data object EntryDeleted : HealthMessage
 
     /** The command failed: nothing was kept, and the person tries again (DIV-2178). */
     data object NotSaved : HealthMessage
@@ -179,12 +180,14 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     /**
      * Runs a command and rereads the snapshot. With [settled], the reading is repeated a few times, a little longer
      * each time, until what the command wrote shows: the service's read side catches up a moment after the command is
-     * accepted, and against dev the first reading may not have it yet.
+     * accepted, and against dev the first reading may not have it yet. With [leaves], the screen closes on success and keeps
+     * what it was showing: a deleted record would leave it empty while it goes away.
      */
     protected fun <T> act(
         block: suspend () -> MfpResult<T>,
         onFailure: (MfpError) -> Boolean = { false },
         settled: ((HealthSnapshot, T) -> Boolean)? = null,
+        leaves: Boolean = false,
         onSuccess: (T) -> Unit = {},
     ) {
         if (_busy.value) return
@@ -198,7 +201,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
                         if (wait > 0) delay(wait)
                         val r = read()
                         if (r is MfpResult.Success) {
-                            _snapshot.value = shown(r.value)
+                            if (!leaves) _snapshot.value = shown(r.value)
                             if (settled == null || settled(r.value, result.value)) break
                         }
                     }
@@ -297,7 +300,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             settled = { after, _ -> after.goal(goalId)?.let { it.target == target && it.title == form.title && it.deadline == form.deadline } ?: true },
             onSuccess = {
                 _edit.value = null
-                emit(HealthEffect.Snackbar(HealthMessage.Saved))
+                emit(HealthEffect.Snackbar(HealthMessage.GoalUpdated))
             },
         )
     }
@@ -338,8 +341,11 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         val goal = ready()?.goal(d.goalId) ?: return
         if (GoalRules.deleteConfirmation(goal.entryCount) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
         _dialog.value = null
-        act({ useCases.deleteGoal(d.goalId) }, settled = { after, _ -> after.goal(d.goalId) == null }, onSuccess = { onGoalDeleted(goal) })
+        act({ useCases.deleteGoal(d.goalId) }, settled = { after, _ -> after.goal(d.goalId) == null }, leaves = leavesWithGoal, onSuccess = { onGoalDeleted(goal) })
     }
+
+    /** The screen is about the goal, and closes when the goal is deleted ([onGoalDeleted]). */
+    protected open val leavesWithGoal: Boolean get() = false
 
     protected open fun onGoalDeleted(goal: Goal) = Unit
 

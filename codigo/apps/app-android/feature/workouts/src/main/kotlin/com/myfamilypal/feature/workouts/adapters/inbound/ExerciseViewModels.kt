@@ -99,25 +99,29 @@ data class LibraryUi(
 
     val query_: ExerciseQuery get() = ExerciseQuery(query, muscle.muscles, equipment?.equipment.orEmpty())
 
-    /** Chosen exercises stay on top while the member keeps searching; then the results (RN-SAU-EXERCICIO-004). */
-    val rows: List<Exercise>
-        get() {
-            val all = data.catalog.exercises
-            // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
-            // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
-            // Without a search, the section "Mesmos músculos" shows the first suggestions (RN-SAU-TREINO-014).
-            // The workout's own exercises are not offered (r11: Remada unilateral, already in Puxar 1, is not listed).
-            if (mode == LibraryMode.Swap) {
-                val exclude = workout?.exercises?.map { it.exerciseId }.orEmpty().toSet() + listOfNotNull(swapping?.exerciseId)
-                val found = data.search(query_).filterNot { it.id in exclude }
-                if (query.isNotBlank()) return found
-                val source = all.firstOrNull { it.id == swapping?.exerciseId } ?: return found.take(SWAP_SUGGESTIONS)
-                val ids = found.map { it.id }.toSet()
-                return ExerciseSearch.swapSuggestions(all, source, exclude).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
-            }
-            val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
-            return pinned + data.search(query_).filterNot { it.id in selected }
+    /**
+     * Chosen exercises stay on top while the member keeps searching; then the results (RN-SAU-EXERCICIO-004).
+     * Searched once for each state: the screen reads them several times each time it draws (DIV-2411).
+     */
+    val rows: List<Exercise> by lazy(LazyThreadSafetyMode.NONE) { found() }
+
+    private fun found(): List<Exercise> {
+        val all = data.catalog.exercises
+        // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
+        // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
+        // Without a search, the section "Mesmos músculos" shows the first suggestions (RN-SAU-TREINO-014).
+        // The workout's own exercises are not offered (r11: Remada unilateral, already in Puxar 1, is not listed).
+        if (mode == LibraryMode.Swap) {
+            val exclude = workout?.exercises?.map { it.exerciseId }.orEmpty().toSet() + listOfNotNull(swapping?.exerciseId)
+            val found = data.search(query_).filterNot { it.id in exclude }
+            if (query.isNotBlank()) return found
+            val source = all.firstOrNull { it.id == swapping?.exerciseId } ?: return found.take(SWAP_SUGGESTIONS)
+            val ids = found.map { it.id }.toSet()
+            return ExerciseSearch.swapSuggestions(all, source, exclude).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
         }
+        val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
+        return pinned + data.search(query_).filterNot { it.id in selected }
+    }
 
     val recentOverline: Boolean get() = mode != LibraryMode.Swap && muscle == MuscleChip.All && equipment == null && rows.isNotEmpty()
 
@@ -154,8 +158,10 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
             val created = knownFamily?.let { family - it }.orEmpty()
             knownFamily = family
             val previous = (_state.value as? Load.Ready)?.value
+            // Chosen in the detail; one left by a choice that is over is dropped.
+            val picked = listOfNotNull(exercises.takePickedInDetail())
             _state.value = Load.Ready(
-                previous?.copy(data = data, workout = workout, dayNumber = day, selected = previous.selected + created, query = if (created.isEmpty()) previous.query else "")
+                previous?.copy(data = data, workout = workout, dayNumber = day, selected = (previous.selected + created + picked).distinct(), query = if (created.isEmpty()) previous.query else "")
                     ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, newName = route.newName,
                         placement = PlanPlacement.of(route.placement), planName = route.planName).let { ui -> if (mode == LibraryMode.Swap) ui.copy(swapChoice = ui.rows.firstOrNull()?.id) else ui },
             )
@@ -184,7 +190,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         val s = (_state.value as? Load.Ready)?.value ?: return
         when (s.mode) {
             LibraryMode.Swap -> edit { it.copy(swapChoice = exercise.id) }
-            else -> effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseDetail(exercise.id, s.data.memberId)))
+            else -> effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseDetail(exercise.id, s.data.memberId, adding = s.mode == LibraryMode.Pick)))
         }
     }
 
@@ -250,7 +256,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
 data class VideoSheetUi(val link: String = "", val invalid: Boolean = false, val failed: Boolean = false)
 
 @HiltViewModel
-class ExerciseDetailViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
+class ExerciseDetailViewModel @Inject constructor(private val exercises: ExerciseUseCases) : ViewModel() {
     private val _state = MutableStateFlow<Load<ExerciseOverview>>(Load.Loading)
     val state: StateFlow<Load<ExerciseOverview>> = _state
     private val effects = Channel<HealthEffect>(Channel.BUFFERED)
@@ -351,21 +357,10 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         }
     }
 
-    /** The workout as it was when adding to it failed: the next touch adds to this one, and not twice. */
-    private var addingTo: Workout? = null
-
-    /** "Adicionar ao treino": to the member's next workout of the plan (or the first workout), then back. */
+    /** "Adicionar ao treino": back to the choice of exercises, with this one chosen (FL-SAU-EXERCICIO-01 A1). */
     fun addToWorkout() {
-        val exercise = ready?.exercise ?: return
-        viewModelScope.launch {
-            val target = addingTo ?: run {
-                val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
-                overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
-            }
-            val added = workouts.addExercises(target.id, listOf(exercise.id), seen = target) is MfpResult.Success
-            addingTo = target.takeUnless { added }
-            effects.send(if (added) HealthEffect.Back else HealthEffect.NotSaved)
-        }
+        exercises.pickedInDetail(ready?.exercise?.id ?: return)
+        effects.trySend(HealthEffect.Back)
     }
 }
 

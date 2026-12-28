@@ -1,7 +1,8 @@
 // HTTP adapter of HealthGateway: servico-saude (codigo/contratos/health) and, for the viewer and the members,
 // servico-identidade-familia (QRY-GetMyContext, QRY-ListFamilyMembers), over @mfp/web-networking.
 
-import { command, createCreationKeys, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
+import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
+import { command, createCreationKeys, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import type { Call, HealthGateway } from '../../domain/health-gateway.ts';
 import type { BodyAssessmentSummary, Goal, HealthProfile, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
 import { withTimeZone } from './health-http-client.ts';
@@ -36,10 +37,23 @@ export function createHttpHealthGateway(client: HttpClient): HealthGateway {
   // What this session wrote, here and in the family module (ADR-0078), kept by the outer client that every module shares.
   const written = readYourWritesOf(client);
   let familyId: string | null = null;
-  const get = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call) =>
+  const plain = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service, name, params, ...(call?.signal ? { signal: call.signal } : {}) });
+  /**
+   * A read of health waits for the documents of the kinds it reads that this session wrote (ADR-0078, DEC-900): the start
+   * of the goal just created is its current value, not the entry before it (DIV-2345).
+   */
+  const get = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call): Promise<T> => {
+    if (service !== 'health') return plain<T>(service, name, params, call);
+    const kinds: ReadonlyArray<string> = healthReadScope(name).kinds;
+    return written.readMany(
+      (aggregateId) => kinds.some((kind) => aggregateId.startsWith(`${kind}/`)),
+      (pending) => plain<T>(service, name, pending.length > 0 ? { ...params, versions: versionsParam(pending) } : params, call),
+      call?.signal,
+    );
+  };
   const keys = createCreationKeys<keyof typeof UNDONE_BY>(UNDONE_BY);
-  /** The versions a command wrote are recorded for the reads of the other modules, such as the goal of the Home (ADR-0078, DIV-379). */
+  /** The versions a command wrote are recorded for the next reads, here and in the other modules, such as the goal of the Home (ADR-0078, DIV-379). */
   const accepted = async (name: string, body: object, idempotencyKey?: string) => {
     const answer = await command(http, { service: 'health', name, body: { familyId: await family(), ...body }, ...(idempotencyKey ? { idempotencyKey } : {}) });
     written.record(answer.versions);
@@ -59,7 +73,7 @@ export function createHttpHealthGateway(client: HttpClient): HealthGateway {
     }
   };
   async function household(call?: Call): Promise<Household> {
-    const context = await get<MyContext>('family', 'GetMyContext', {}, call);
+    const context = await readMyContext<MyContext>(client, call?.signal);
     if (!context.family) throw Object.assign(new Error('no_family'), { status: 404 });
     const id = context.family.familyId;
     familyId = id;

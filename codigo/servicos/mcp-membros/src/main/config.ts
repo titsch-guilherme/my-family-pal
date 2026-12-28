@@ -9,6 +9,8 @@ export interface Config {
   readonly userPoolId: string;
   /** Accepted AI clients: address of the document of each one, and its name. */
   readonly clients: Readonly<Record<string, string>>;
+  /** App client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
+  readonly testClientId: string | undefined;
   readonly port: number;
   readonly version: string;
   readonly logLevel: string | undefined;
@@ -40,12 +42,15 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     if (name.endsWith('_URL') && !isLocal(env) && new URL(value).protocol !== 'https:') throw new Error(`${name} must be https outside local/test.`);
     return value;
   };
+  const testClientId = vars.TEST_CLIENT_ID;
+  if (testClientId && env === 'prod') throw new Error('prod never has the test client of the MCP (RF-IA-MCP-009).');
   return {
     env,
     resourceUrl: read('RESOURCE_URL'),
     apiBaseUrl: read('API_BASE_URL'),
     userPoolId: read('USER_POOL_ID'),
-    clients: clientsFrom(read('MCP_CLIENTS')),
+    clients: { ...clientsFrom(read('MCP_CLIENTS')), ...(testClientId ? { [testClientId]: 'E2E' } : {}) },
+    testClientId,
     port: Number(vars.PORT ?? 4030),
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,

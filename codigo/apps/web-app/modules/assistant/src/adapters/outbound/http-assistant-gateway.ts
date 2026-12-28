@@ -1,7 +1,7 @@
 // api-agente over HTTP (contracts in codigo/contratos/agent). The routes are `/agent/v1/...`, apart from the `/api` ones.
 
 import type { CommandAccepted } from '@mfp/contracts';
-import { command as sendCommand, isHttpError, newIdempotencyKey, query, readYourWritesOf, type AggregateVersion, type HttpClient, type StreamingHttpClient } from '@mfp/web-networking';
+import { command as sendCommand, isHttpError, newIdempotencyKey, query, readMyContext, readYourWritesOf, type AggregateVersion, type HttpClient, type StreamingHttpClient } from '@mfp/web-networking';
 import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary, type McpAccess, type SharedInvite } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, DeviceActionPart, Message, MessagePart, PickPhotoPart, Resolution } from '../../domain/conversation.ts';
 
@@ -150,7 +150,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
 
     async invite(inviteId) {
       const family = <T>(name: string, params: Readonly<Record<string, string>> = {}) => query<T>(api, { service: 'family', name, params });
-      const { family: mine } = await family<{ readonly family: { readonly familyId: string } | null }>('GetMyContext');
+      const { family: mine } = await readMyContext<{ readonly family: { readonly familyId: string } | null }>(api);
       if (!mine) throw new NotInFamilyError();
       const { familyId } = mine;
       const [{ url, expiresAt }, { items }] = await Promise.all([
@@ -168,7 +168,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
         (minVersion) => query<McpAccess>(api, { service: 'family', name: 'GetMyMcpAccess', params: minVersion === undefined ? {} : { minVersion }, ...(signal ? { signal } : {}) }),
         signal,
       ),
-    acceptMcpNotice: (noticeVersion) => changeMcp('AcceptMcpNotice', { noticeVersion }),
+    acceptMcpNotice: (noticeVersion) => changeMcp('AcceptMcpNotice', { noticeVersion, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
     withdrawMcpNotice: () => changeMcp('WithdrawMcpNotice', {}),
     disconnectMcpClient: (connectionId) =>
       changeMcp('DisconnectMcpClient', { connectionId }).catch((error: unknown) => {

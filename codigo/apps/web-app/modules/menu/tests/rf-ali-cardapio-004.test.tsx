@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { click, mealNames, NEXT_WEEK, renderMenu } from './harness.tsx';
+import { dishName, pickPerson, portionField, typeIn } from './adjust-steps.ts';
+import { click, NEXT_WEEK, renderMenu } from './harness.tsx';
 import { stateWithDraft } from './menu-steps.ts';
 import { createFakeMenuGateway } from '../src/adapters/outbound/fake-menu-gateway.ts';
 
@@ -13,7 +14,7 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
     const h = await renderMenu(adjust, { state: await stateWithDraft() });
     await click('Trocar a receita');
     fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Salada de grão-de-bico/ }));
-    await waitFor(() => expect(mealNames()).toEqual(['Salada de grão-de-bico']));
+    await waitFor(() => expect(dishName()).toBe('Salada de grão-de-bico'));
     await click('Salvar');
     await waitFor(() => expect(h.location()).toBe(`/menu?week=${NEXT_WEEK}&day=${WED}`));
     expect(h.calls.updateMeal).toHaveBeenCalledWith('familia-exemplo', h.state.menus[NEXT_WEEK]!.menuId, { date: WED, meal: 'dinner', recipeId: 'receita-salada-de-grao-de-bico' });
@@ -23,7 +24,8 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
 
   it('[RF-ALI-CARDAPIO-004] C02 Ajustar porção manualmente: a porção fica marcada como manual', async () => {
     const h = await renderMenu(adjust, { state: await stateWithDraft() });
-    fireEvent.change(await screen.findByLabelText('Marina'), { target: { value: '1,5' } });
+    await pickPerson('Marina');
+    typeIn(await portionField(), '1,5');
     await click('Salvar');
     await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalled());
     expect(h.calls.updateMeal.mock.calls[0]![2]).toEqual({ date: WED, meal: 'dinner', servings: [{ memberId: 'marina', servings: 1.5 }] });
@@ -37,7 +39,7 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
     const confirm = await screen.findByRole('alertdialog', { name: 'Usar “Mamão com aveia” no jantar?' });
     expect(within(confirm).getByText(/a categoria não combina com o jantar/)).toBeTruthy();
     fireEvent.click(within(confirm).getByRole('button', { name: 'Usar mesmo assim' }));
-    await waitFor(() => expect(mealNames()).toEqual(['Mamão com aveia']));
+    await waitFor(() => expect(dishName()).toBe('Mamão com aveia'));
   });
 
   it('[RF-ALI-CARDAPIO-004] C02 a porção salva chega numa leitura tardia sem apagar o que foi digitado (DIV-207)', async () => {
@@ -62,16 +64,19 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
         },
       },
     });
-    const marina = (await screen.findByLabelText('Marina')) as HTMLInputElement;
-    expect(marina.value).toBe('1');
-    fireEvent.change(await screen.findByLabelText('Lia'), { target: { value: '0,5' } });
+    await pickPerson('Marina');
+    expect((await portionField()).value).toBe('1');
+    await pickPerson('Lia');
+    typeIn(await portionField(), '0,5');
     // A command elsewhere on the screen reads the menu again (useMenuAction invalidates it).
     await click('Repetir em outros dias');
     const sheet = await screen.findByRole('dialog', { name: /^Repetir o jantar/ });
     fireEvent.click(within(sheet).getAllByRole('checkbox')[0]!);
     fireEvent.click(within(sheet).getByRole('button', { name: /^Repetir em 1 dia/ }));
-    await waitFor(() => expect(((screen.getByLabelText('Marina')) as HTMLInputElement).value).toBe('1,5'));
-    expect(((screen.getByLabelText('Lia')) as HTMLInputElement).value).toBe('0,5');
+    await pickPerson('Marina');
+    await waitFor(async () => expect((await portionField()).value).toBe('1,5'));
+    await pickPerson('Lia');
+    expect((await portionField()).value).toBe('0,5');
   });
 
   it('[RF-ALI-CARDAPIO-004] C02 os membros que chegam numa leitura tardia entram com a porção, sem apagar o que foi digitado', async () => {
@@ -90,12 +95,14 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
         },
       },
     });
-    fireEvent.change(await screen.findByLabelText('Marina'), { target: { value: '1,5' } });
-    expect(screen.queryByLabelText('Lia')).toBeNull();
+    await pickPerson('Marina');
+    typeIn(await portionField(), '1,5');
+    expect(screen.queryByRole('button', { name: 'Lia' })).toBeNull();
     await h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true });
-    const lia = (await screen.findByLabelText('Lia')) as HTMLInputElement;
-    await waitFor(() => expect(lia.value).toMatch(/\d/));
-    expect((screen.getByLabelText('Marina') as HTMLInputElement).value).toBe('1,5');
+    await pickPerson('Lia');
+    expect((await portionField()).value).toMatch(/\d/);
+    await pickPerson('Marina');
+    expect((await portionField()).value).toBe('1,5');
   });
 
   it('[RF-ALI-CARDAPIO-004] C02 reabrir logo depois de salvar mostra a porção salva, ajustada à mão, antes da projeção (DIV-207)', async () => {
@@ -107,7 +114,8 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
       state,
       gateway: { getWeeklyMenu: async (familyId, weekStart, call) => (weekStart === NEXT_WEEK ? structuredClone(before) : fake.getWeeklyMenu(familyId, weekStart, call)) },
     });
-    fireEvent.change(await screen.findByLabelText('Marina'), { target: { value: '1,5' } });
+    await pickPerson('Marina');
+    typeIn(await portionField(), '1,5');
     await click('Salvar');
     await waitFor(() => expect(h.location()).toBe(`/menu?week=${NEXT_WEEK}&day=${WED}`));
     const open = await waitFor(() => {
@@ -116,9 +124,9 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
       return a!;
     });
     fireEvent.click(open);
-    const marina = (await screen.findByLabelText('Marina')) as HTMLInputElement;
-    await waitFor(() => expect(marina.value).toBe('1,5'));
-    expect(screen.getByText('ajustada à mão')).toBeTruthy();
+    await pickPerson('Marina');
+    await waitFor(async () => expect((await portionField()).value).toBe('1,5'));
+    expect(screen.getByRole('button', { name: 'Voltar ao calculado' })).toBeTruthy();
   });
 
   it('[RF-ALI-CARDAPIO-004] C01 trocar a receita depois de salvar a porção esquece a porção guardada: as porções são recalculadas (DIV-207)', async () => {
@@ -138,17 +146,19 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
         return a!;
       });
       fireEvent.click(open);
-      return (await screen.findByLabelText('Marina')) as HTMLInputElement;
+      await pickPerson('Marina');
+      return portionField();
     };
-    fireEvent.change(await screen.findByLabelText('Marina'), { target: { value: '1,5' } });
+    await pickPerson('Marina');
+    typeIn(await portionField(), '1,5');
     await click('Salvar');
-    await waitFor(async () => expect((await reopen()).value).toBe('1,5'));
+    expect((await reopen()).value).toBe('1,5');
     await click('Trocar a receita');
     fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Salada de grão-de-bico/ }));
-    await waitFor(() => expect(mealNames()).toEqual(['Salada de grão-de-bico']));
+    await waitFor(() => expect(dishName()).toBe('Salada de grão-de-bico'));
     await click('Salvar');
     const marina = await reopen();
     expect(marina.value).not.toBe('1,5');
-    expect(screen.queryByText('ajustada à mão')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Voltar ao calculado' })).toBeNull();
   });
 });

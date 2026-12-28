@@ -598,8 +598,8 @@
                     "description": "1 a 200 caracteres, sem espaços nas pontas."
                   },
                   "minItems": 0,
-                  "maxItems": 20,
-                  "description": "Códigos que o cliente escreve com o catálogo (DEC-104): no-targets, targets-changed:<memberId> (a meta do membro mudou depois que o rascunho foi gerado, RN-ALI-MACRO-009), no-recipes:<refeição>, repeated-recipes, restrictions:<allergen:x|diet:y>,..., coverage:<memberId>:<data>:<macro>:<%>. Sem os que o próprio membro dispensou nesta versão do cardápio (CMD-DismissMenuWarnings, RN-ALI-CARDAPIO-015)."
+                  "maxItems": 60,
+                  "description": "Códigos que o cliente escreve com o catálogo (DEC-104): no-targets, targets-changed:<memberId> (a meta do membro mudou depois que o rascunho foi gerado, RN-ALI-MACRO-009), no-recipes:<refeição>, repeated-recipes, empty-meal:<data>:<refeição> (a refeição ficou sem prato, RN-ALI-CARDAPIO-022), restrictions:<allergen:x|diet:y>,..., coverage:<memberId>:<data>:<macro>:<%>. Sem os que o próprio membro dispensou nesta versão do cardápio (CMD-DismissMenuWarnings, RN-ALI-CARDAPIO-015)."
                 },
                 "includeLateSnack": {
                   "type": "boolean",

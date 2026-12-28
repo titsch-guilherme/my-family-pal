@@ -127,6 +127,29 @@ import Testing
         #expect(try JSONDecoder().decode(MemberPreferences.self, from: newer).restSound?.value == .classic)
     }
 
+    @Test("[RF-SAU-EXECUCAO-014] C03 A escolha aceita pelo serviço continua no aparelho até a leitura mostrá-la")
+    func restSoundSurvivesALaggingRead() async {
+        let storage = MemoryStorage()
+        // The service accepts the sound, but its read model has not caught up yet (DIV-2443).
+        let backend = Backend()
+        let before = store(storage)
+        await before.configure(backend, member: "u-1").value
+        await before.update(restSound: .set(.low)).value
+        #expect(!before.pending)
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] != nil)
+        // The app opens again and reads the service before its read model has the change.
+        let after = store(storage)
+        await after.configure(backend, member: "u-1").value
+        // The late read keeps the copy on the device; without it, only this run of the app would still know the choice.
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] != nil)
+        #expect(after.preferences.restSound?.value == .low)
+        // Once the read shows it, the device forgets it.
+        await backend.setRemote(MemberPreferences(restSound: Timed(.low, at: "2026-12-08T12:00:00.000Z")))
+        await after.refresh()
+        #expect(after.preferences.restSound?.value == .low)
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] == nil)
+    }
+
     @Test("[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado")
     func perMember() async {
         let storage = MemoryStorage()

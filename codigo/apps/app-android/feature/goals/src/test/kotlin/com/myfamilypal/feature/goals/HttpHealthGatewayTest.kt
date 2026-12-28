@@ -278,6 +278,23 @@ class HttpHealthGatewayTest {
     }
 
     @Test
+    fun `(RF-SAU-PROGRESSO-004) C02 an entry another goal started from is told apart`() = runTest {
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":86,"unit":"kg","date":"2026-08-01","source":"manual",
+            "assessmentId":null,"isGoalInitial":false,"isOtherGoalInitial":true,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-08-01T12:00:00Z","editedAt":null},"""
+        val s = gateway().snapshot().ok()
+        assertEquals(setOf("e-0", "e-1"), s.entries.filter { it.memberId == "m-gui" && it.startsGoal }.map { it.id }.toSet())
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-005) C03 the goals an entry counts for are the ones the service says`() = runTest {
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":86,"unit":"kg","date":"2026-08-01","source":"manual",
+            "assessmentId":null,"isGoalInitial":false,"goalIds":["g-0"],"createdBy":"m-gui","editedBy":null,"createdAt":"2026-08-01T12:00:00Z","editedAt":null},"""
+        val s = gateway().snapshot().ok()
+        assertEquals(setOf("g-0"), s.entry("e-0")!!.goalIds)
+        assertEquals(null, s.entry("e-1")!!.goalIds, "a service that does not say it yet")
+    }
+
+    @Test
     fun `the goal's starting entry is the one created with it, even with another goal of the same measure`() = runTest {
         olderGoals = """{"goalId":"g-0","memberId":"m-gui","type":"body_weight","measureId":"body-weight","performanceName":null,"unit":"kg",
             "title":"Chegar a 84 kg","initialValue":88,"targetValue":84,"currentValue":86,"direction":"decrease","percentComplete":50,"remaining":2,

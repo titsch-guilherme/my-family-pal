@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-004-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-004
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 0945b46d254f92e3
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXERCICIO-004 · servico-saude — Editar e excluir exercício personalizado
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` (c40f681f→69ccebd1) |
 | 2026-12-26 | base alterada | Cenário `Excluir o único exercício de um treino` (novo); RN `RN-SAU-EXERCICIO-005` (433f9b2c→83c268ad) |
+| 2026-12-28 | status a atualizar → implementada |  |

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-004-mcp-backoffice
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-004
@@ -8,7 +8,7 @@ componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
 base: ef3e323aef0229ab
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-MCP-004 · mcp-backoffice — Confirmação em duas etapas para o que muda dados
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a fazer → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Cenário `Aprovação recusada, vencida ou de outra pessoa` (novo); Cenário `Irreversível pede a pessoa` (5c727285→c3d9ad60); RN `RN-BKO-MCP-004` (53f1cdc8→2107245e) |
 | 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-28 | status em implementação → implementada |  |

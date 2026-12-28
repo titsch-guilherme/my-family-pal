@@ -1,7 +1,7 @@
 // TanStack Query over the use cases: queries per screen and one mutation helper that refreshes the module's data.
 
 import { retryLateMember } from '@mfp/web-networking';
-import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { hashKey, useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useGoalsUseCases } from '../../../di/goals-dependencies.tsx';
 import type { GoalChanges, HistoryQuery } from '../../../domain/health-gateway.ts';
 import type { Goal, GoalStatus } from '../../../domain/health.ts';
@@ -139,14 +139,17 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
  * no screen of the module is open any more.
  * `confirmed`, when the command knows what a read must bring (the goal it created, by id), decides instead: the
  * reads go on until it says so.
+ * `gone`: the read the open screen is made of, when the command deletes what it shows. It is only marked stale: the
+ * reads wait for the deletion (ADR-0078), and the screen would say it could not load before the person leaves it.
  */
-export function useCommand<A extends unknown[], R = void>(run: (...args: A) => Promise<R>, confirmed?: (client: QueryClient, result: R) => boolean) {
+export function useCommand<A extends unknown[], R = void>(run: (...args: A) => Promise<R>, confirmed?: (client: QueryClient, result: R) => boolean, gone?: QueryKey) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (args: A) => run(...args),
     onMutate: () => shownBy(client),
     onSuccess: async (result, _args, before) => {
-      await client.invalidateQueries({ queryKey: [ROOT] });
+      if (gone) await client.invalidateQueries({ queryKey: gone, exact: true, refetchType: 'none' });
+      await client.invalidateQueries({ queryKey: [ROOT], ...(gone ? { predicate: (query) => hashKey(query.queryKey) !== hashKey(gone) } : {}) });
       void (async () => {
         const queries = () => client.getQueryCache().findAll({ queryKey: [ROOT] });
         let seen = false;

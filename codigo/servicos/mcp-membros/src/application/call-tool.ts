@@ -1,5 +1,4 @@
-import { randomUUID } from 'node:crypto';
-import { localDate, type MemberContext, type PreparedChange, type ToolContext, type ToolOutcome } from '@mfp/api-agente/tools';
+import { localDate, type ActionDraft, type MemberContext, type PreparedChange, type ToolContext, type ToolOutcome } from '@mfp/api-agente/tools';
 import { isOnlyInApp, placeOf, sharePlace } from '../domain/app-places.ts';
 import { CONFIRMATION_MS, highest, type Level } from '../domain/confirmation.ts';
 import { ToolFailure, confirmationInvalid, invalidArguments, onlyInApp, rateLimited, refused, serviceUnavailable, type AppPlace } from '../domain/failure.ts';
@@ -34,12 +33,17 @@ export interface Done {
   readonly openInApp?: AppPlace;
 }
 
+/** The one of a member, as the contracts have it. What the client sent may be anything. */
+const ID = /^[\w-]{1,64}$/;
+
 export type CallTool = (call: Call) => Promise<Answer>;
 
 export interface CallToolDeps extends AdmissionDeps {
   readonly store: MemberStore;
   readonly records: ActionRecords;
   readonly now: () => Date;
+  /** In time order: the app lists the actions by it. */
+  readonly newId: () => string;
 }
 
 /** A change as this channel sees it, whether the assistant would make it at once or show it on a card. */
@@ -47,6 +51,8 @@ interface Change {
   readonly preview: Preview;
   readonly level: Level;
   readonly entry: Pick<ActionRecord, 'summary' | 'targetMemberId' | 'targetName'>;
+  /** Whose data the preview tells. */
+  readonly about: NonNullable<ActionDraft['mentions']>;
   readonly make: (idempotencyKey: string) => Promise<ToolOutcome>;
 }
 
@@ -79,7 +85,7 @@ const doneOf = (summary: string, outcome: Extract<ToolOutcome, { state: 'ok' | '
  * decided here is of the channel: who gets in, how many times, and what waits for a preview or stays in the app.
  */
 export const createCallTool = (deps: CallToolDeps): CallTool => {
-  const { toolbox, store, records, appOrigin, now } = deps;
+  const { toolbox, store, records, appOrigin, now, newId } = deps;
   const admit = createAdmission(deps);
   const onBehalf = createOnBehalf(deps);
 
@@ -105,7 +111,7 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
     const outcome = await tool.run(context, args);
     const memberId = args.memberId ?? (outcome.state === 'ok' ? (outcome.result as { readonly memberId?: unknown } | null)?.memberId : undefined);
     // Data of someone else is on record, whether it was given or refused; without the record, it is not given.
-    if (typeof memberId === 'string' && memberId !== member.memberId) await recorderFor(call, member)(randomUUID(), { kind: 'lookup', confirmation: 'none', targetMemberId: memberId, outcome: recordedOutcome(outcome) });
+    if (typeof memberId === 'string' && memberId !== member.memberId) await recorderFor(call, member)(newId(), { kind: 'lookup', confirmation: 'none', targetMemberId: memberId, outcome: recordedOutcome(outcome) });
     if (isRefused(outcome)) throw failureOf(outcome, context, false);
     if (outcome.state !== 'ok') throw new Error(`${tool.name}: a query answered ${outcome.state}.`);
     return { kind: 'result', ...(tool.isPagedHere ? pageOf(outcome.result, position) : { data: outcome.result }) };
@@ -113,11 +119,11 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
 
   const changeOf = async ({ tool }: Call, context: ToolContext, args: Arguments): Promise<Change | Refused> => {
     const found = await (tool.prepare ? tool.prepare(context, args) : tool.run(context, args));
-    if ('make' in found) return { preview: previewOfChange(found), level: 'none', entry: entryOf(found), make: found.make };
+    if ('make' in found) return { preview: previewOfChange(found), level: 'none', entry: entryOf(found), about: found.target ? [found.target] : [], make: found.make };
     if (isRefused(found)) return found;
     if (found.state !== 'to_confirm') throw new Error(`${tool.name}: a change answered ${found.state}.`);
-    const { step } = found.draft;
-    return { preview: previewOfDraft(found.draft), level: step.level, entry: entryOf(step), make: (idempotencyKey) => toolbox.send(step.command, { ...context, idempotencyKey }) };
+    const { step, mentions = [] } = found.draft;
+    return { preview: previewOfDraft(found.draft), level: step.level, entry: entryOf(step), about: [...(step.target ? [step.target] : []), ...mentions], make: (idempotencyKey) => toolbox.send(step.command, { ...context, idempotencyKey }) };
   };
 
   /** On record before it goes out, and again with what came of it. */
@@ -143,8 +149,19 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
     if (wait !== undefined) throw rateLimited(wait);
 
     const required = controls.levels[tool.name];
+    /** A change that did not go out is on record as refused (RN-IA-MCP-008): the record says of whom, and not what was sent. */
+    const refuse = async (failure: ToolFailure, member: MemberContext, entry: Partial<ActionRecord> = {}): Promise<never> => {
+      const { memberId } = call.args;
+      const target = typeof memberId === 'string' && ID.test(memberId) && memberId !== member.memberId ? { targetMemberId: memberId } : {};
+      await recorderFor(call, member)(newId(), { kind: 'change', confirmation: 'none', outcome: 'declined', ...target, ...entry });
+      throw failure;
+    };
     const inApp = (): ToolFailure => onlyInApp(placeOf(tool.name, appOrigin));
-    if (isOnlyInApp(tool.name) || tool.level === 'reinforced' || (tool.change && required === 'reinforced')) throw inApp();
+    if (isOnlyInApp(tool.name) || tool.level === 'reinforced' || (tool.change && required === 'reinforced')) {
+      if (!tool.change) throw inApp();
+      const { member } = await onBehalf(call, admitted);
+      return await refuse(inApp(), member);
+    }
 
     const { confirmation_id: confirmationId, cursor, ...rest } = call.args;
     const args = tool.isPagedHere || cursor === undefined ? rest : { ...rest, cursor };
@@ -165,23 +182,21 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
     if (!tool.change) return await lookUp(call, context, args, position ?? 0);
 
     const change = await changeOf(call, context, args);
-    if ('state' in change) {
-      const memberId = args.memberId;
-      await recorderFor(call, member)(randomUUID(), { kind: 'change', confirmation: 'none', outcome: recordedOutcome(change), ...(typeof memberId === 'string' && memberId !== member.memberId ? { targetMemberId: memberId } : {}) });
-      throw failureOf(change, context, false);
-    }
+    if ('state' in change) return await refuse(failureOf(change, context, false), member, { outcome: recordedOutcome(change) });
     const level = highest(change.level, required);
-    if (level === 'reinforced') throw inApp();
+    if (level === 'reinforced') return await refuse(inApp(), member, change.entry);
 
     const fingerprint = fingerprintOf(tool.name, args, change.preview);
     if (typeof confirmationId === 'string') {
-      if (!(await store.use({ id: confirmationId, personId, connectionId, fingerprint }, now()))) throw confirmationInvalid();
+      if (!(await store.use({ id: confirmationId, personId, connectionId, fingerprint }, now()))) return await refuse(confirmationInvalid(), member, change.entry);
       await store.countChange(personId, now());
       return await make(call, context, change, 'confirmed', confirmationId);
     }
-    if (level === 'none' && (await store.takeFreeChange(personId, now()))) return await make(call, context, change, 'none', randomUUID());
+    if (level === 'none' && (await store.takeFreeChange(personId, now()))) return await make(call, context, change, 'none', newId());
 
-    const id = randomUUID();
+    // The preview tells of other people, even if nobody confirms it: on record as what was looked up, or it is not given.
+    for (const { memberId, displayName } of change.about.filter((each) => each.memberId !== member.memberId)) await recorderFor(call, member)(newId(), { kind: 'lookup', confirmation: 'none', targetMemberId: memberId, targetName: displayName, outcome: 'done' });
+    const id = newId();
     const expiresAt = new Date(now().getTime() + CONFIRMATION_MS);
     await store.keep({ id, personId, connectionId, fingerprint }, expiresAt);
     return { kind: 'preview', data: { ...change.preview, confirmation_id: id, expiresAt: expiresAt.toISOString() } };

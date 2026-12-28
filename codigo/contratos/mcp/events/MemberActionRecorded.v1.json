@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/mcp/events/MemberActionRecorded.v1.json",
+  "title": "MemberActionRecorded",
+  "description": "O que um cliente de IA fez, tentou ou teve recusado em nome de uma pessoa, ou consultou de outro membro. Nunca leva valor de saúde nem o conteúdo da resposta. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-MemberActionRecorded",
+    "service": "mcp",
+    "type": "mfp.mcp.MemberActionRecorded.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "api-agente (Ações do assistente)"
+    ],
+    "requirements": [
+      "RF-IA-MCP-006"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "actionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador da ação (ULID), o mesmo nos dois avisos da mesma alteração: um antes de ela sair e outro com o resultado."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "change",
+        "lookup"
+      ],
+      "description": "Alteração, ou consulta a dado de outro membro."
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante em UTC (ISO 8601)."
+    },
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Conta da pessoa (`sub`)."
+    },
+    "requestedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Nome de exibição de quem pediu, para os responsáveis por um dependente."
+    },
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Família da pessoa (ULID)."
+    },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Nome do cliente de IA."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "Cliente de IA que pediu."
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Nome da ferramenta (snake_case)."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "Resumo montado pelo sistema, sem valores de saúde. Ausente quando a ação foi recusada antes de se saber qual seria."
+    },
+    "targetMemberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "De quem é o dado, quando não é de quem pediu."
+    },
+    "targetName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Nome de exibição de quem é o dado."
+    },
+    "confirmation": {
+      "type": "string",
+      "enum": [
+        "none",
+        "confirmed"
+      ],
+      "description": "Se a pessoa confirmou depois da prévia."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "done",
+        "declined",
+        "failed"
+      ],
+      "description": "Ausente enquanto a alteração sai: se ficar assim, não se sabe se ela foi feita."
+    }
+  },
+  "required": [
+    "actionId",
+    "kind",
+    "occurredAt",
+    "userId",
+    "requestedBy",
+    "familyId",
+    "client",
+    "tool",
+    "confirmation"
+  ]
+}
