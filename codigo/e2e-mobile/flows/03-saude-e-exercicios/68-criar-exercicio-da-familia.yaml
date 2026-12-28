@@ -3,10 +3,11 @@ name: "[RF-SAU-EXERCICIO-003] 68 criar exercício da família"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 68 — Criar um exercício da família (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta vazia
+# Jornada 68 — Criar um exercício da família (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta vazia
 # procura um exercício que não existe, cria um por tempo a partir da busca, sem grupo muscular, e faz a primeira série
 # dele com a contagem para baixo. Nada é simulado.
 #
@@ -27,7 +28,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "Cadeirinha"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - takeScreenshot: ${PLAT}-e2e-03-68-atalho-na-busca
 - tapOn: "Criar exercício da família"
 - extendedWaitUntil:
@@ -41,7 +42,7 @@ onFlowComplete:
 - tapOn: "Cadeirinha"
 - eraseText: 40
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - waitForAnimationToEnd
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
@@ -63,13 +64,16 @@ onFlowComplete:
       CAMPO: "Nome"
       TEXTO: "Cadeirinha na parede"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - waitForAnimationToEnd
 - assertNotVisible: "Digite um nome de 1 a 80 caracteres\\."
 - scrollUntilVisible:
     element: "Como registrar"
     direction: DOWN
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo nome; o campo é o último.
+- tapOn:
+    text: "Como registrar"
+    index: -1
 - waitForAnimationToEnd
 - tapOn: "Tempo com contagem regressiva"
 - extendedWaitUntil:

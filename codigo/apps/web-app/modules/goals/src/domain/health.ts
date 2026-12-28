@@ -70,6 +70,8 @@ export interface ProgressEntry {
   readonly isGoalInitial?: boolean;
   /** Starts another goal of the measure and counts for this one too: it is corrected here, not deleted alone. */
   readonly isOtherGoalInitial?: boolean;
+  /** Without a goal in the read: the goals it counts for, decided by the service when it was written (RN-SAU-PROGRESSO-008). */
+  readonly goalIds?: ReadonlyArray<string>;
   readonly createdBy: string;
   readonly editedBy?: string | null;
   /** When the entry was recorded (UTC ISO instant, never changes; DEC-050). */

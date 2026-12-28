@@ -1731,5 +1731,40 @@ class OutroServicoTest(unittest.TestCase):
         self.assertIn("role", erros[0])
 
 
+class NomesDosTestesSwiftTest(unittest.TestCase):
+    """DIV-2071: two suites may use the same function name; each result keeps the title of its own suite."""
+
+    SUITE = '@Suite("x")\nstruct {s} {{\n    @Test("[{rf}] C0{n} Dependente", arguments: [Erro(.rede)])\n    @MainActor func dependent() async throws {{}}\n}}\n'
+    XML = ('<testsuites><testsuite name="s"><testcase classname="PTests.ATests" name="dependent()"/><testcase classname="PTests.BTests" name="dependent()">'
+           '<failure message="x"/></testcase><testcase classname="PTests.CTests" name="dependent()"/></testsuite></testsuites>')
+
+    def test_same_function_name_in_two_suites(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
+            testes = os.path.join(tmp, "codigo/apps/app-ios/Packages/P/Tests/PTests")
+            xml = os.path.join(tmp, ad.PASTA, "03-b", ad.LOCAL, "testes")
+            os.makedirs(testes)
+            os.makedirs(xml)
+            for s, rf, n in (("ATests", "RF-SAU-A-001", 1), ("BTests", "RF-SAU-B-002", 2)):
+                with open(os.path.join(testes, f"{s}.swift"), "w", encoding="utf-8") as f:
+                    f.write(self.SUITE.format(s=s, rf=rf, n=n))
+            with open(os.path.join(xml, "app-ios__p.xml"), "w", encoding="utf-8") as f:
+                f.write(self.XML)
+            por_rf = ad.carregar_testes("03-b")["por_rf"]
+        achado = {rf: [(c["criterios"], c["status"]) for c in comps["app-ios"]] for rf, comps in por_rf.items()}
+        # the result of a suite without that title in the repository (CTests) proves nothing
+        self.assertEqual(achado, {"RF-SAU-A-001": [(["C01"], "passou")], "RF-SAU-B-002": [(["C02"], "falhou")]})
+
+    def test_same_suite_and_function_in_two_packages(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
+            for alvo, rf, n in (("HomeTests", "RF-INI-A-001", 1), ("GoalsTests", "RF-SAU-B-002", 2)):
+                pasta = os.path.join(tmp, "codigo/apps/app-ios/Packages", alvo, "Tests", alvo)
+                os.makedirs(pasta)
+                with open(os.path.join(pasta, "SameTests.swift"), "w", encoding="utf-8") as f:
+                    f.write(self.SUITE.format(s="SameTests", rf=rf, n=n))
+            nomes = ad.nomes_swift()
+        self.assertEqual(nomes, {("HomeTests.SameTests", "dependent"): "[RF-INI-A-001] C01 Dependente",
+                                 ("GoalsTests.SameTests", "dependent"): "[RF-SAU-B-002] C02 Dependente"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -153,8 +153,10 @@ fun MfpSlider(
                 name = numberLabel,
                 enabled = enabled,
                 onDraft = { typed ->
+                    // Focus or a move of the cursor is not typing: 46.25 g shows as "46" and stays 46.25.
+                    val before = draft?.text ?: format(value)
                     draft = typed
-                    if (typed != null) parse(typed.text)?.let { if (it != value) onValueChange(it) }
+                    if (typed != null && typed.text != before) parse(typed.text)?.let { if (it != value) onValueChange(it) }
                 },
             )
         }

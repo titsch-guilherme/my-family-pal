@@ -60,13 +60,17 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "rosca direta"
-- hideKeyboard
-- tapOn: "Escolher Rosca direta"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env: { EXERCICIO: "Rosca direta" }
 - tapOn: "rosca direta"
 - eraseText: 20
 - inputText: "barra fixa"
-- hideKeyboard
-- tapOn: "Escolher Barra fixa"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env: { EXERCICIO: "Barra fixa" }
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
     visible: ".*2 exercícios.*"
@@ -103,6 +107,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Barra fixa, .*"
     timeout: 30000
+# O aviso do treino em andamento entra no alto e empurra a lista: espera ela assentar para o toque não cair no de cima.
+- waitForAnimationToEnd
 - tapOn: "Barra fixa, .*"
 - extendedWaitUntil:
     visible: "Exercício 2 de 2( · .*)?"
@@ -119,10 +125,11 @@ onFlowComplete:
 - tapOn: "Carga da série 1"
 - inputText: "20"
 # O teclado numérico sobe depois de digitar e leva o botão junto; mirar antes disso toca onde o botão estava. Espera a
-# tecla de apagar do teclado e o fim da animação.
+# tecla de apagar do teclado e o fim da animação. Num simulador em que o teclado some depois de digitar, segue sem ele.
 - extendedWaitUntil:
     visible: "Delete"
     timeout: 5000
+    optional: true
 - waitForAnimationToEnd
 - tapOn: "Registrar série"
 # No iPhone a folha do aviso sobe com animação: espera por ela antes de decidir.

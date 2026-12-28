@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-009][RF-SAU-EXECUCAO-011] 50 treino
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
