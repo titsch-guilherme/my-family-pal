@@ -2564,11 +2564,13 @@
    "tela": "Cardapio",
    "estado": "semanaFlexivel",
    "rfs": [
-    "RF-ALI-CARDAPIO-014"
+    "RF-ALI-CARDAPIO-014",
+    "RF-ALI-CARDAPIO-017"
    ],
    "criterios": [
-    "C01",
-    "C07"
+    "RF-ALI-CARDAPIO-014:C01",
+    "RF-ALI-CARDAPIO-014:C07",
+    "RF-ALI-CARDAPIO-017:C01"
    ],
    "descricao": "Semana com ingredientes ajustados à meta de quem vê",
    "plataformas": [
@@ -3102,6 +3104,70 @@
     ]
    },
    "como_chegar": "Cardapio, estado `refeicaoFlexivel` do protótipo: Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar"
+  },
+  {
+   "id": "cardapio-refeicao-flexivel-ajustada",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivelAjustada",
+   "rfs": [
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ajustar refeição com o arroz mudado: o dia de antes e o de agora",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelAjustada` do protótipo: Ajustar refeição com o arroz mudado: o dia de antes e o de agora"
+  },
+  {
+   "id": "cardapio-refeicao-flexivel-marina",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivelMarina",
+   "rfs": [
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Ajustar refeição de outra pessoa, com o dia dela",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelMarina` do protótipo: Ajustar refeição de outra pessoa, com o dia dela"
+  },
+  {
+   "id": "cardapio-refeicao-flexivel-lia",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivelLia",
+   "rfs": [
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Ajustar refeição de quem não tem meta: só o total do dia",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `refeicaoFlexivelLia` do protótipo: Ajustar refeição de quem não tem meta: só o total do dia"
+  },
+  {
+   "id": "cardapio-trocar-receita",
+   "tela": "Cardapio",
+   "estado": "trocarReceita",
+   "rfs": [
+    "RF-ALI-CARDAPIO-015"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `trocarReceita` do protótipo: Ajustar refeição com outra receita: a porção sugerida e a barra dela"
   },
   {
    "id": "cardapio-duplicar-refeicao",

@@ -72,6 +72,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Pessoa sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Barra com leitor de tela e teclado | ali | N/A | N/A — teclado e leitor de tela são do cliente | — | — | — |
+| C01 Ver o impacto enquanto arrasta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Ajustar a porção pela barra | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Digitar o valor | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Pessoa sem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C06 Voltar ao calculado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C07 Barra com leitor de tela e teclado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle) | E2 | passou |
 
 ## 2. Execuções
 
@@ -80,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `92789087ff` | Local (JVM, Gradle) | passou | PR do Ajustar refeição no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

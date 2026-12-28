@@ -168,7 +168,20 @@ onFlowComplete:
     element: "Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana\\."
     direction: DOWN
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- assertVisible: "Marina Teste, 1 porção"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade == 1}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Marina Teste, 1 porção"
 - runFlow: ../../subflows/voltar.yaml
 - scrollUntilVisible:
     element: "Jantar"
@@ -337,10 +350,26 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".* · Café da manhã"
     timeout: 15000
-- assertVisible: "Marina Teste, .* porções"
-- scrollUntilVisible:
-    element: "Calculadas pela meta de cada um\\..*"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade > 1}
+      - scrollUntilVisible:
+          element: "Calculada pela meta de cada um\\."
+          direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Marina Teste, .* porções"
+      - scrollUntilVisible:
+          element: "Calculadas pela meta de cada um\\..*"
+          direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 - scrollUntilVisible:
     element: "Banana amassada"
@@ -359,11 +388,24 @@ onFlowComplete:
 - copyTextFrom: "(Atendido )?Prot\\. \\d+% · (Atendido )?Carb\\. \\d+%"
 - evalScript: ${output.cobertura = maestro.copiedText}
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- scrollUntilVisible:
-    element: "Marina Teste, .* porç(ão|ões)"
-    direction: DOWN
-- copyTextFrom: "Marina Teste, .* porç(ão|ões)"
-- evalScript: ${output.porcao = maestro.copiedText}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - evalScript: ${output.porcao = output.quantidade}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Marina Teste, .* porç(ão|ões)"
+          direction: DOWN
+      - copyTextFrom: "Marina Teste, .* porç(ão|ões)"
+      - evalScript: ${output.porcao = maestro.copiedText}
 - evalScript: ${output.outra = "Arroz branco"}
 - runFlow:
     when:
@@ -383,6 +425,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Trocar a receita"
     timeout: 15000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/esperar-calculo-no-android.yaml
+          env:
+            RECEITA: "${output.outra}"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -403,20 +453,47 @@ onFlowComplete:
 - evalScript: ${output.cobertura = maestro.copiedText}
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "${output.outra}"
-- extendedWaitUntil:
-    notVisible: "${output.porcao}"
-    timeout: 15000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade != output.porcao}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          notVisible: "${output.porcao}"
+          timeout: 15000
 
 # A porção manual fica marcada e também recalcula a cobertura (CARDAPIO-004 C02).
-- scrollUntilVisible:
-    element: "Você"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/trocar-quantidade.yaml
-    env:
-      CAMPO: "Você"
-      VALOR: "1,5"
-      ESQUERDA: "sim"
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/mudar-quantidade-da-refeicao.yaml
+          env:
+            PESSOA: "Você"
+            CAMPO: "Porção, em porções"
+            VALOR: "1,5"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Você"
+          direction: DOWN
+      - runFlow:
+          file: ../../subflows/trocar-quantidade.yaml
+          env:
+            CAMPO: "Você"
+            VALOR: "1,5"
+            ESQUERDA: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -431,10 +508,26 @@ onFlowComplete:
     notVisible: "${output.cobertura}"
     timeout: 20000
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- assertVisible: "Marina Teste, 1,5 porção"
-- scrollUntilVisible:
-    element: "ajustada à mão"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade == 1.5}
+      - scrollUntilVisible:
+          element: "Voltar ao calculado"
+          direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Marina Teste, 1,5 porção"
+      - scrollUntilVisible:
+          element: "ajustada à mão"
+          direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 - scrollUntilVisible:
     element: "Jantar"
@@ -472,6 +565,14 @@ onFlowComplete:
     timeout: 15000
 - assertVisible: ".*a categoria não combina com o almoço\\..*"
 - tapOn: "Usar mesmo assim"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/esperar-calculo-no-android.yaml
+          env:
+            RECEITA: "Iogurte com aveia"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."

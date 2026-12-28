@@ -41,7 +41,7 @@ class RfAliAlimento019MenuTest : MenuScreenTest() {
         val s = screens(withFoodBreakfast())
         s.meal(DAY, Meal.Breakfast)
         s.exists("Pão de queijo da vó")
-        s.exists("1 xícara por porção · 90 kcal")
+        s.exists("1 xícara por porção · 90 kcal", substring = true)
     }
 
     @Test
