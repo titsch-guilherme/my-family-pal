@@ -3,13 +3,14 @@ name: "[RF-INI-PAINEL-002][RF-INI-PAINEL-004][RF-INI-PAINEL-005][RF-INI-PAINEL-0
 tags:
   - 07-inicio
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 02 — O painel de uma família com o dia em andamento (módulo 07, Android). Caixa preta contra dev (ADR-0066):
+# Jornada 02 — O painel de uma família com o dia em andamento (módulo 07, Android e iPhone). Caixa preta contra dev (ADR-0066):
 # duas contas de teste vazias num aparelho só, uma por vez. Marina e Rui, adultos, e a dependente Lia têm cardápio, meta,
 # plano de treino e registros do dia; cada widget conta isso, e o Rui completa o dia dele. Nada é simulado. Porte da
-# jornada web 07/02. O iPhone ainda não tem o painel de widgets, e entra nesta jornada quando tiver.
+# jornada web 07/02. Onde o iPhone mostra outra coisa ou precisa de outro toque, o passo é separado por plataforma.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-INI-PAINEL-002 · C01 Um anel por membro; C03 Tocar no membro abre o diário dele
@@ -143,21 +144,31 @@ onFlowComplete:
     centerElement: true
 - tapOn: "Medidas.*"
 - tapOn: "Salvar"
-# Salvo, volta às Preferências, que não têm a barra de abas: sai por elas e pelo perfil.
-- extendedWaitUntil:
-    visible: "Padrões de treino"
-    timeout: 20000
-- waitForAnimationToEnd
-- runFlow: ../../subflows/voltar.yaml
-- extendedWaitUntil:
-    visible: "Seu perfil|Sair da conta"
-    timeout: 10000
-- waitForAnimationToEnd
-- runFlow: ../../subflows/voltar.yaml
-- extendedWaitUntil:
-    visible: "Saúde"
-    timeout: 10000
-- waitForAnimationToEnd
+# Salvo, volta às Preferências, que não têm a barra de abas: sai por elas e pelo perfil. No iPhone reabre o app, como na 01.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Padrões de treino"
+          timeout: 20000
+      - waitForAnimationToEnd
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          visible: "Seu perfil|Sair da conta"
+          timeout: 10000
+      - waitForAnimationToEnd
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          visible: "Saúde"
+          timeout: 10000
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - runFlow: ../../subflows/inicio-reabrir.yaml
 
 # O objetivo da Marina: de 90 para 80 kg, agora com 84. Antes dos planos, para Saúde estar nela e não na Lia.
 - tapOn:
@@ -171,29 +182,43 @@ onFlowComplete:
     visible: "Criar o primeiro objetivo"
     timeout: 30000
 - tapOn: "Criar o primeiro objetivo"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "PASSO 1 DE 3.*"
+          timeout: 20000
+      - tapOn: "Peso corporal"
+      - tapOn: "Continuar"
+      - extendedWaitUntil:
+          visible: "PASSO 3 DE 3.*"
+          timeout: 5000
+      - tapOn:
+          text: "kg"
+          index: 0
+      - inputText: "90"
+      - tapOn:
+          text: "kg"
+          index: 1
+      - inputText: "80"
+      - hideKeyboard
+      - scrollUntilVisible:
+          element: "Chegar a 80 kg.*"
+          direction: DOWN
+      - tapOn: "Criar objetivo"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/objetivo-criar-peso.yaml
+          env:
+            PARTIDA: "90"
+            ALVO: "80"
+            UNIDADE: "kg"
 - extendedWaitUntil:
-    visible: "PASSO 1 DE 3.*"
-    timeout: 20000
-- tapOn: "Peso corporal"
-- tapOn: "Continuar"
-- extendedWaitUntil:
-    visible: "PASSO 3 DE 3.*"
-    timeout: 5000
-- tapOn:
-    text: "kg"
-    index: 0
-- inputText: "90"
-- tapOn:
-    text: "kg"
-    index: 1
-- inputText: "80"
-- hideKeyboard
-- scrollUntilVisible:
-    element: "Chegar a 80 kg.*"
-    direction: DOWN
-- tapOn: "Criar objetivo"
-- extendedWaitUntil:
-    visible: "Peso · sem prazo"
+    visible: "Peso.·.sem prazo|Chegar a 80 kg: 0% concluído"
     timeout: 20000
 - runFlow:
     file: ../../subflows/registrar-peso.yaml
@@ -349,19 +374,39 @@ onFlowComplete:
 - tapOn:
     text: "Saúde"
     index: -1
-- extendedWaitUntil:
-    visible: "Dia 1 · .*"
-    timeout: 30000
-- tapOn: "Dia 1 · .*"
-- extendedWaitUntil:
-    visible: "Ações do treino"
-    timeout: 15000
-- tapOn: "Ações do treino"
-- tapOn: "Registrar como feito"
-- extendedWaitUntil:
-    visible: "Registrar treino feito"
-    timeout: 10000
-- tapOn: "Registrar"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Dia 1 · .*"
+          timeout: 30000
+      - tapOn: "Dia 1 · .*"
+      - extendedWaitUntil:
+          visible: "Ações do treino"
+          timeout: 15000
+      - tapOn: "Ações do treino"
+      - tapOn: "Registrar como feito"
+      - extendedWaitUntil:
+          visible: "Registrar treino feito"
+          timeout: 10000
+      - tapOn: "Registrar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/plano-abrir-treino.yaml
+          env:
+            NOME: "Treino do Rui"
+      - tapOn: "Ações do treino"
+      - waitForAnimationToEnd
+      - tapOn: "Registrar como feito.*"
+      - extendedWaitUntil:
+          visible: "Registrar treino feito"
+          timeout: 10000
+      - waitForAnimationToEnd
+      - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: ".* registrado hoje\\..*"
     timeout: 20000

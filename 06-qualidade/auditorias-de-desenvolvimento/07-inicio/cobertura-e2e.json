@@ -150,7 +150,8 @@
       "cenario": "C03",
       "titulo": "Atalhos valem em todos os aparelhos do membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -245,7 +246,8 @@
       "cenario": "C01",
       "titulo": "Um anel por membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-002",
@@ -268,7 +270,8 @@
       "cenario": "C03",
       "titulo": "Tocar no membro abre o diário dele",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-002",
@@ -339,7 +342,8 @@
       "cenario": "C01",
       "titulo": "Treino do dia por membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-004",
@@ -386,7 +390,8 @@
       "cenario": "C01",
       "titulo": "Pontos da semana",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-005",
@@ -433,7 +438,8 @@
       "cenario": "C01",
       "titulo": "Andamento do objetivo em anel",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-006",
@@ -456,7 +462,8 @@
       "cenario": "C01",
       "titulo": "Dia completo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-007",
@@ -479,7 +486,8 @@
       "cenario": "C02",
       "titulo": "Sequência cresce no dia feito",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-008",
@@ -526,7 +534,8 @@
       "cenario": "C01",
       "titulo": "Adultos e dependentes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-010",
@@ -549,7 +558,8 @@
       "cenario": "C01",
       "titulo": "Resumo do dia no topo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-011",
@@ -572,7 +582,8 @@
       "cenario": "C05",
       "titulo": "Tocar abre o diário",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-011",
@@ -595,7 +606,8 @@
       "cenario": "C01",
       "titulo": "Semana do cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-012",
@@ -828,7 +840,8 @@
       "cenario": "C02",
       "titulo": "Dispensar vale só para quem dispensou",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PASSOS-003",
