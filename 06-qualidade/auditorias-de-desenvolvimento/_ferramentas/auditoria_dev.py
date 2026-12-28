@@ -404,10 +404,10 @@ def teclado_na_tela(udid: str, intervalo: float = 30):
     def cuidar() -> None:
         while not fim.wait(intervalo):
             voltou, falhou = ajustar_teclado(udid)
-            voltas.extend(voltou)
-            falhas.extend(falhou)
+            voltas.extend(voltou[:1])   # os dois domínios voltam juntos: uma vez por conferência
+            falhas.extend(falhou[:1])
 
-    falhas += ajustar_teclado(udid)[1]
+    falhas += ajustar_teclado(udid)[1][:1]
     vigia = threading.Thread(target=cuidar, daemon=True)
     vigia.start()
     try:

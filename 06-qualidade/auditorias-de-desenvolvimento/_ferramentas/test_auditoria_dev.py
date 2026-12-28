@@ -1620,17 +1620,18 @@ class TestesExecutarTest(unittest.TestCase):
 
     def test_the_keyboard_stays_on_the_screen_while_the_round_runs(self):
         import threading
-        ligada, consertada = {"v": "0"}, threading.Event()
+        ligada, consertada = dict.fromkeys(ad.DOMINIOS_DO_TECLADO, "0"), threading.Event()
 
         def run(cmd, **_):
             if "write" in cmd:
-                ligada["v"] = "0"
-                consertada.set()
-            return SimpleNamespace(returncode=0, stdout=ligada["v"])
+                ligada[cmd[6]] = "0"
+                if set(ligada.values()) == {"0"}:
+                    consertada.set()
+            return SimpleNamespace(returncode=0, stdout=ligada[cmd[6]])
         with mock.patch.object(ad.subprocess, "run", side_effect=run) as chamadas, mock.patch("builtins.print") as diz:
             with ad.teclado_na_tela("UDID", intervalo=0.01):
                 self.assertFalse(consertada.is_set())   # já desligada: só lê
-                ligada["v"] = "1"   # o sistema a liga no meio da jornada
+                ligada.update(dict.fromkeys(reversed(ligada), "1"))   # o sistema a liga, nos dois domínios, no meio da jornada
                 self.assertTrue(consertada.wait(5))
         self.assertIn("1 vez(es)", diz.call_args.args[0])
         self.assertTrue(all(c.args[0][:4] == ["xcrun", "simctl", "spawn", "UDID"] for c in chamadas.call_args_list))
