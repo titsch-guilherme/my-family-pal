@@ -6024,6 +6024,20 @@
           "hash": "bc4582f6705b61cb",
           "hash_anterior": "fa13bf0260df373b",
           "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2366"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos novos dentro de RF aprovado",
+          "divergencias": [
+            "DIV-2366"
+          ],
+          "hash": "4c4864be41234b3f",
+          "hash_anterior": "c60ce73861ecbef8",
+          "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2366"
         }
       ],
       "decisao": "aprovado",
@@ -6031,7 +6045,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c60ce73861ecbef8"
+      "hash": "4c4864be41234b3f"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
