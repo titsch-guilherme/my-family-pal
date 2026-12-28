@@ -8456,8 +8456,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:35",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8477,8 +8477,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:35",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8498,8 +8498,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8519,8 +8519,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8540,8 +8540,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8561,8 +8561,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8582,8 +8582,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8603,8 +8603,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8624,8 +8624,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8645,8 +8645,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8666,8 +8666,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8687,8 +8687,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10547,8 +10547,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10568,8 +10568,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10861,8 +10861,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:53",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10889,8 +10889,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10942,8 +10942,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10970,8 +10970,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10998,8 +10998,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11026,8 +11026,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:54",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18699,6 +18699,48 @@
       "sha": "3737e3869e",
       "capturado_em": "2026-12-26T18:16:53",
       "origem": "playwright"
+    },
+    {
+      "arquivo": "ios-excluir-conta-recusada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-excluir-conta-recusada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
+      "origem": "swift-snapshot-testing"
     }
   ]
 }
