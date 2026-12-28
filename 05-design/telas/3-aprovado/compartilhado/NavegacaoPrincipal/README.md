@@ -88,5 +88,6 @@ Vai para reaprovação na r15.
 - Estado novo `personalizarComMais`: "Personalizar navegação" com seis destinos, que faltava desde que o web ganhou Tarefas. Os grupos "Na barra" e "Em Mais" já estavam no web e no Android, com textos do catálogo.
 - `personalizar` não muda: é a tela com cinco destinos, como estão hoje o Android, o iPhone e o web de dev e de prod, onde Tarefas está escondida.
 - No rail (`medium` e `expanded`), `comMais` e `maisAberto` mostram quatro destinos e "Mais", como manda a `RN-APP-NAV-002`. Antes listavam os sete.
+- iPhone: com mais de cinco destinos, o código escreve "Na barra" ou "Em Mais" embaixo do nome de cada linha, sem os títulos dos grupos. Só aparece quando o iPhone ganhar Tarefas; nessa hora, ele passa aos títulos deste desenho. O Android já usa os títulos.
 
 Vai para reaprovação na r21.
