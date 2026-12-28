@@ -36,6 +36,13 @@ fun HttpRequestBuilder.idempotencyKey(key: String) {
     attributes.put(IdempotencyKeyAttr, key)
 }
 
+private val NoIdempotencyKeyAttr = AttributeKey<Unit>("mfp.noIdempotencyKey")
+
+/** For a command whose contract takes no `Idempotency-Key` (e-mail and password, ADR-0071): the service keeps nothing of it. */
+fun HttpRequestBuilder.withoutIdempotencyKey() {
+    attributes.put(NoIdempotencyKeyAttr, Unit)
+}
+
 /**
  * Injeta nas requisições: `Authorization` (via porta de sessão), `X-Correlation-Id`, `traceparent`
  * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`). Health and nutrition service calls also
@@ -65,7 +72,7 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
             request.header(MfpHeaders.TIME_ZONE, timeZone())
         }
         val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(path)
-        if (isCommand && !request.headers.contains(MfpHeaders.IDEMPOTENCY_KEY)) {
+        if (isCommand && !request.attributes.contains(NoIdempotencyKeyAttr) && !request.headers.contains(MfpHeaders.IDEMPOTENCY_KEY)) {
             val key = request.attributes.getOrNull(IdempotencyKeyAttr) ?: ids.newId()
             request.header(MfpHeaders.IDEMPOTENCY_KEY, key)
         }

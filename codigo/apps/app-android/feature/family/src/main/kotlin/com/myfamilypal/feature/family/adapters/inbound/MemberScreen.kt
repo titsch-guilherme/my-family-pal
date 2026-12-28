@@ -7,6 +7,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.platform.LocalContext
+import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordPrompt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.semantics.heading
@@ -58,6 +60,8 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpPasswordDialog
+import com.myfamilypal.core.designsystem.components.MfpPasswordDialogTexts
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.avatarToneFor
@@ -148,8 +152,9 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             is Load.Failed -> MfpEmptyState(stringResource(R.string.member_not_found), tone = MfpTone.Danger)
             is Load.Ready -> {
                 if (wide) Text(title, Modifier.semantics { heading() }.cssLineBox(26.4.sp), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp))
-                ErrorBanner(error)
                 val c = s.value
+                // The refused reauthentication goes below the header (PerfilAdulto · reautenticacaoRecusada).
+                if (error != ReauthenticationRefused) ErrorBanner(error)
                 CompositionLocalProvider(LocalWideDetail provides wide) { when {
                     c.member.status == MemberStatus.Pending -> PendingMember(c, viewModel, confirm, onRename = { renaming = true })
                     c.member.kind == MemberKind.Dependent -> DependentProfile(c, viewModel, confirm, onRename = { renaming = true }, onTraining = { editingTraining = true })
@@ -215,6 +220,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             title = stringResource(R.string.adult_reauth_title),
             body = stringResource(R.string.adult_reauth_body),
             confirm = stringResource(R.string.adult_reauth_confirm),
+            dismiss = stringResource(R.string.common_cancel),
             onConfirm = viewModel::reauthenticate,
             onDismiss = viewModel::dismissReauth,
         )
@@ -251,6 +257,60 @@ private val LocalWideDetail = staticCompositionLocalOf { false }
 @Composable
 private fun actionWidth(): Modifier = if (LocalWideDetail.current) Modifier else Modifier.fillMaxWidth()
 
+/** "Confirme que é você" with the current password (PerfilAdulto · reautenticarSenha*, RF-IDF-AUTH-010 C05 to C07). */
+@Composable
+private fun DeleteWithPassword(prompt: PasswordPrompt, vm: MemberViewModel, deletesFamily: Boolean) {
+    val navigator = LocalMfpNavigator.current
+    MfpPasswordDialog(
+        MfpPasswordDialogTexts(
+            title = stringResource(R.string.adult_reauth_title),
+            body = stringResource(R.string.adult_reauth_password_body),
+            label = stringResource(R.string.password_current_password),
+            show = stringResource(R.string.password_show_password),
+            hide = stringResource(R.string.password_hide_password),
+            forgot = stringResource(R.string.password_forgot),
+            google = if (prompt.withGoogleToo) stringResource(R.string.adult_reauth_with_google) else null,
+            cancel = stringResource(R.string.common_cancel),
+            confirm = stringResource(if (deletesFamily) R.string.adult_delete_family_confirm else R.string.adult_delete_confirm),
+            busy = stringResource(R.string.adult_reauth_deleting),
+        ),
+        error = if (prompt.problem == PasswordConfirmation.Wrong) stringResource(R.string.password_current_wrong) else null,
+        locked = if (prompt.problem == PasswordConfirmation.TooManyAttempts) stringResource(R.string.password_too_many) else null,
+        busy = prompt.busy,
+        onEdit = vm::editPassword,
+        onSubmit = vm::deleteWithPassword,
+        onForgot = {
+            vm.dismissPassword()
+            navigator.navigate(MfpRoute.PasswordForgot)
+        },
+        onGoogle = vm::confirmWithGoogle,
+        onDismiss = vm::dismissPassword,
+    )
+}
+
+/** "Trocar senha": only for an account with a password, while the sign-in with it is on (RF-IDF-SENHA-007 C01 and C02). */
+@Composable
+private fun ChangePasswordEntry(vm: MemberViewModel) {
+    val navigator = LocalMfpNavigator.current
+    val signInOn by vm.passwordChange.signInOn.collectAsStateWithLifecycle()
+    if (!vm.hasPassword || !signInOn) return
+    MfpListItem(
+        title = stringResource(R.string.password_profile_item),
+        chevron = true,
+        onClick = {
+            vm.passwordChange.seen()
+            navigator.navigate(MfpRoute.AccountPassword)
+        },
+    )
+}
+
+/** Back from "Trocar senha" with a new one (C03). */
+@Composable
+private fun PasswordChangedNotice(vm: MemberViewModel) {
+    val changed by vm.passwordChange.changed.collectAsStateWithLifecycle()
+    if (changed) MfpBanner(stringResource(R.string.password_changed), tone = MfpTone.Success)
+}
+
 @Composable
 private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confirm: MutableState<Confirm?>, onRename: () -> Unit) {
     val navigator = LocalMfpNavigator.current
@@ -265,9 +325,12 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
         add(stringResource(R.string.adult_status) to stringResource(R.string.badge_active))
         if (c.own) add(stringResource(R.string.adult_family) to c.data.family.name)
     }
-    Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(R.string.family_meta_adult, roleLabel), facts) {
+    Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (c.own && vm.hasPassword) R.string.family_meta_adult_password else R.string.family_meta_adult, roleLabel), facts) {
         MfpBadge(stringResource(R.string.badge_active), tone = MfpTone.Success)
     }
+    if (c.own) PasswordChangedNotice(vm)
+    val error by vm.actionError.collectAsStateWithLifecycle()
+    if (error == ReauthenticationRefused) ErrorBanner(error)
     if (c.own && onlyAdmin && !onlyAdult) MfpBanner(stringResource(R.string.adult_only_admin_note))
     if (c.own && onlyAdult) MfpBanner(stringResource(R.string.adult_only_adult_note))
 
@@ -294,6 +357,8 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
         ),
     )
     val delete = Confirm(stringResource(R.string.adult_delete_title), stringResource(R.string.adult_delete_confirm), vm::deleteAccount, items = listOf(stringResource(R.string.adult_delete_item1), stringResource(R.string.adult_delete_item2), stringResource(R.string.adult_delete_item3), stringResource(R.string.adult_delete_item4)))
+    val passwordPrompt by vm.passwordPrompt.collectAsStateWithLifecycle()
+    passwordPrompt?.let { prompt -> DeleteWithPassword(prompt, vm, deletesFamily = onlyAdmin || onlyAdult) }
     val demoteSelf = Confirm(stringResource(R.string.adult_demote_self_title), stringResource(R.string.adult_demote_self_confirm), { vm.changeRole(MemberRole.Member) }, body = stringResource(R.string.adult_demote_self_body))
     val promote = Confirm(stringResource(R.string.adult_promote_title, name), stringResource(R.string.adult_promote), { vm.changeRole(MemberRole.Admin) }, body = stringResource(R.string.adult_promote_body, name))
     val demote = Confirm(stringResource(R.string.adult_demote_title, name), stringResource(R.string.adult_demote_confirm), { vm.changeRole(MemberRole.Member) }, body = stringResource(R.string.adult_demote_body, name))
@@ -313,7 +378,10 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     }
     // Preferências (r27, IDF-P-25): language, units and "Personalizar navegação", after the account actions and before the
     // danger zone (PerfilAdulto, FamiliaAdaptativa).
-    if (c.own) PreferencesEntry()
+    if (c.own) {
+        PreferencesEntry()
+        ChangePasswordEntry(vm)
+    }
     // The adult's own profile screen gives the note 18 of line height; the list-detail uses the plain caption (12/1.3).
     if (!c.own) Text(stringResource(R.string.adult_privacy), style = if (LocalWideDetail.current) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
     // Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03 and C04): the actions that delete data or take access away
@@ -370,12 +438,14 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (guardian) R.string.dependent_meta else R.string.dependent_meta_other), headerFacts) {
         MfpBadge(stringResource(R.string.badge_dependent), tone = MfpTone.Info)
     }
+    if (c.own) PasswordChangedNotice(vm)
     if (!guardian) {
         // A dependent with a linked account signs out from their own profile (RF-IDF-AUTH-008). No "Delete account"
         // (RN-IDF-AUTH-010) and no "Leave family" (RN-IDF-MEMBRO-007): only the guardian unlinks or removes.
         if (c.own) {
             val signOut = Confirm(stringResource(R.string.adult_sign_out_title), stringResource(R.string.common_sign_out), vm::signOut, body = stringResource(R.string.adult_sign_out_body))
             Actions { MfpButton(stringResource(R.string.common_sign_out), { confirm.value = signOut }, actionWidth(), MfpButtonStyle.Text) }
+            ChangePasswordEntry(vm)
         }
         return
     }

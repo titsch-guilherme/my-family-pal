@@ -469,7 +469,10 @@ private fun MealBlock(
         )
     }
     // RF-ALI-DIARIO-011: in someone else's diary, what a third adult logged says who (prototype Diario `lia`), as the web.
-    fun loggedBy(e: DiaryEntry) = if (e.recordedBy == day.context.memberId || e.recordedBy == day.memberId) "" else res.getString(R.string.diary_member_logged, day.context.memberNames[e.recordedBy] ?: e.recordedBy)
+    fun loggedBy(e: DiaryEntry): String {
+        val author = if (e.recordedBy == day.context.memberId || e.recordedBy == day.memberId) null else day.context.authorName(e.recordedBy)
+        return author?.let { res.getString(R.string.diary_member_logged, it) }.orEmpty()
+    }
     val items = if (day.future) {
         planned.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion, it.serving)) }
     } else {

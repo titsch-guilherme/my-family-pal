@@ -23,6 +23,8 @@ public struct HTTPAccountGateway: AccountGateway {
             return nil
         } catch let APIError.problem(p) {
             throw AccountError(p.code)
+        } catch APIError.transport {
+            throw AccountError(AccountError.noConnection)
         } catch {
             throw AccountError()
         }

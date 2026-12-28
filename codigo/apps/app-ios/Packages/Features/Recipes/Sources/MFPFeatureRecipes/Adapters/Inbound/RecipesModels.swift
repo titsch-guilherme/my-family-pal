@@ -57,8 +57,14 @@ public final class RecipesChanges {
     public var notice: RecipesNotice?
     @ObservationIgnored private var drafts: [String: RecipeForm] = [:]
     @ObservationIgnored private var unread: Set<String> = []
-    /// The food registered from the recipe being written, until its form takes it (RF-ALI-RECEITA-003 C05, DIV-1167).
+    /// Grows when the account changes: a form opened before it keeps no draft in the next one (DIV-1995).
+    @ObservationIgnored private(set) var account = 0
+    /// The food registered from the recipe being written, or found by its barcode, until its form takes it
+    /// (RF-ALI-RECEITA-003 C05 and RF-ALI-RECEITA-013, DIV-1167).
     @ObservationIgnored var createdFood: String?
+    /// What was typed in "Escolha o ingrediente" when the reader opened: without a food, the form of that recipe comes back there
+    /// (RF-ALI-RECEITA-013 C05).
+    @ObservationIgnored var choosing: (draft: String, text: String)?
     /// The waits between reads of something this app just created, about 8 s in all.
     nonisolated static let createdDelays: [Duration] = [.seconds(1), .seconds(1), .seconds(2), .seconds(4)]
     nonisolated public init() {}
@@ -76,6 +82,17 @@ public final class RecipesChanges {
     public func draft(_ id: String) -> RecipeForm? { drafts[id] }
     public func saveDraft(_ id: String, _ form: RecipeForm) { drafts[id] = form }
     public func clearDraft(_ id: String) { drafts[id] = nil }
+
+    /// The person left the account: what they were writing and the message still to show leave with them.
+    func signedOut() {
+        account += 1
+        drafts = [:]
+        unread = []
+        createdFood = nil
+        choosing = nil
+        notice = nil
+        version += 1
+    }
 }
 
 /// Shared runner of the models: one command at a time, the failure kept for the view.
@@ -537,19 +554,31 @@ public final class RecipeFormModel: RecipesCommandModel {
     var debounce: Duration = .milliseconds(300)
     var createdDelays = RecipesChanges.createdDelays
     private var draftId: String { recipeId ?? Self.new }
+    private let account: Int
 
     public init(recipeId: String?, useCases: RecipesUseCases, changes: RecipesChanges) {
         self.recipeId = recipeId
+        account = changes.account
         super.init(useCases: useCases, changes: changes)
     }
 
     public var current: State? { state.value }
 
+    private func saveDraft(_ form: RecipeForm) { if account == changes.account { changes.saveDraft(draftId, form) } }
+
     public func load() async {
         guard current == nil else { return }
         await loadForm()
-        // Back from registering the missing food: how much of it goes in the recipe.
-        guard current?.context.canEdit == true, let foodId = changes.createdFood else { return }
+        guard current?.context.canEdit == true else { return }
+        let choosing = changes.choosing
+        changes.choosing = nil
+        // Back from the reader: "Escolha o ingrediente" as it was, also under the quantity of the food.
+        if let choosing, choosing.draft == draftId {
+            openSearch()
+            if !choosing.text.isEmpty { setSearchText(choosing.text) }
+        }
+        // Back from registering the missing food, or with the one found: how much of it goes in the recipe.
+        guard let foodId = changes.createdFood else { return }
         changes.createdFood = nil
         await chooseFood(foodId, justCreated: true)
     }
@@ -578,7 +607,7 @@ public final class RecipeFormModel: RecipesCommandModel {
         guard var s = current else { return }
         transform(&s.form)
         state = .ready(s)
-        changes.saveDraft(draftId, s.form)
+        saveDraft(s.form)
     }
 
     public func toggleGroup(_ g: MealGroup) {
@@ -686,7 +715,13 @@ public final class RecipeFormModel: RecipesCommandModel {
 
     /// "Cadastrar alimento": the form is kept for the way back (RF-ALI-RECEITA-003 C05).
     public func createFood() {
-        if let s = current { changes.saveDraft(draftId, s.form) }
+        if let s = current { saveDraft(s.form) }
+    }
+
+    /// "Código de barras": the form and the search are kept for the way back (RF-ALI-RECEITA-013).
+    public func readBarcode() {
+        createFood()
+        if account == changes.account { changes.choosing = (draftId, searchText) }
     }
 }
 

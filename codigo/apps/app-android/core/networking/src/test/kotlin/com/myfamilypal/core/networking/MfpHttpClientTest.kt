@@ -107,6 +107,17 @@ class MfpHttpClientTest {
     }
 
     @Test
+    fun `(RF-IDF-SENHA-001) the commands of e-mail and password carry no Idempotency-Key, as their contracts say`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+        val api = apiClient(captured) { Triple("""{"ok":true}""", HttpStatusCode.OK, json) }
+
+        api.keylessCommand<Ping, Ping>(FamilyContracts.signUpWithPassword, Ping())
+
+        assertEquals(HttpMethod.Post, captured.single().method)
+        assertNull(captured.single().headers[MfpHeaders.IDEMPOTENCY_KEY])
+    }
+
+    @Test
     fun `B3 health calls carry the device time zone and other services do not`() = runTest {
         val captured = mutableListOf<HttpRequestData>()
         val client = MfpHttpClient.create(

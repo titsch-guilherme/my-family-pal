@@ -4,9 +4,12 @@
 Entram, por plataforma:
 
 - **RF**: as jornadas que a matriz (`cobertura-e2e.json`) liga aos RFs que o PR toca, quando ele muda o app da plataforma;
+- **código comum**: a `01/01-primeiro-acesso`, quando ele muda o app fora dos módulos de cliente (DEC-2380);
 - **jornada**: a que o próprio PR escreve ou muda;
 - **peça**: para cada subflow ou script que ele muda, a jornada mais curta que passa por ele, se nenhuma das escolhidas já
   passa. Uma prova que a peça funciona; as outras jornadas que a usam ficam para a rodada completa.
+
+Mudança que a plataforma não executa (comentário, bloco `when: platform` ou etiqueta da outra) não conta nela.
 
 O portão de código (`auditoria_dev.py gate`) cobra essas jornadas, e não a suíte inteira. A suíte inteira roda na
 `main` quando o responsável a dispara, ao fechar cada módulo (DEC-2021): `codigo/e2e-mobile/scripts/rodada-completa.sh` chama
@@ -106,11 +109,13 @@ def pecas_implicitas(arquivos: frozenset[Path], plat: str) -> tuple[str, ...]:
     return (*DE_TODAS, *((DO_CONVITE,) if plat == "and" and _usa_link(arquivos) else ()))
 
 
-def escolher(e2e: Path, plat: str, alterados: set[str], tocados: set[str], matriz: list[dict], muda_app: bool) -> tuple[dict, list[str]]:
+def escolher(e2e: Path, plat: str, alterados: set[str], tocados: set[str], matriz: list[dict], muda_app: bool,
+             muda_comum: bool = False) -> tuple[dict, list[str]]:
     """({(módulo, jornada): motivos}, RFs tocados sem jornada na plataforma).
 
     `alterados`: caminhos relativos a `e2e`. `matriz`: linhas de todos os módulos, com `modulo`. `muda_app`: o PR muda o
-    código do app da plataforma; sem isso, o RF tocado não pede jornada nela.
+    código do app da plataforma; sem isso, o RF tocado não pede jornada nela. `muda_comum`: ele muda o código comum do app,
+    e isso pede a jornada do primeiro acesso (DEC-2380).
     """
     todas = jornadas(e2e, plat)
     escolhidas: dict[tuple[str, str], list[str]] = {}
@@ -122,6 +127,8 @@ def escolher(e2e: Path, plat: str, alterados: set[str], tocados: set[str], matri
             escolhidas.setdefault(j, []).append(rf)
         if linhas and not dele:
             sem_jornada.append(rf)
+    if muda_comum and ad.PRIMEIRO_ACESSO in todas:
+        escolhidas.setdefault(ad.PRIMEIRO_ACESSO, []).append("o código comum do app mudou")
     for j, arq in todas.items():
         if str(arq.relative_to(e2e)) in alterados:
             escolhidas.setdefault(j, []).append("a jornada mudou")
@@ -214,11 +221,10 @@ def main() -> int:
     mapa = ad.mapa_de_capacidades()
     tocados = (citados & set(mapa)) | ad.rfs_pedidos(a.rfs, mapa)
     e2e, matriz = Path(ad.R, ad.JORNADAS_MOBILE), matriz_completa()
-    das_jornadas = {os.path.relpath(f, ad.JORNADAS_MOBILE) for f in alterados if ad.na_pasta(f, ad.JORNADAS_MOBILE)}
     saida = {}
     for plat, comp in COMPONENTE.items():
         muda_app = any(ad.na_pasta(f, ad.RAIZ_COMP[comp]) for f in alterados)
-        js, sem = escolher(e2e, plat, das_jornadas, tocados, matriz, muda_app)
+        js, sem = escolher(e2e, plat, ad.jornadas_alteradas(alterados, base, plat), tocados, matriz, muda_app, ad.muda_codigo_comum(alterados, plat))
         saida[plat] = {"jornadas": [{"modulo": m, "jornada": j, "motivos": mot} for (m, j), mot in js.items()],
                        "rfs_sem_jornada": sem, "minutos": minutos(e2e, plat, js), "minutos_de_todas": minutos(e2e, plat, jornadas(e2e, plat))}
     if a.json:

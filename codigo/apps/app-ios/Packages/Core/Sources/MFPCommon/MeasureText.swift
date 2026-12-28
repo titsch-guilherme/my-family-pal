@@ -13,9 +13,16 @@ public enum MeasureText {
     public static func label(_ measureName: String, quantity: Double, pt: Bool) -> String {
         let names = NutritionNames.measureKinds.map { (id: $0.id, name: $0.name(pt).lowercased()) }
             + NutritionNames.universalMeasures.map { (id: $0.id, name: $0.name(pt).lowercased()) }
-        let name = names.first { $0.id == measureName }?.name ?? measureName
-        let known = names.contains { $0.name == name.lowercased() }
+        let name = kindName(measureName, pt: pt) ?? names.first { $0.id == measureName }?.name ?? measureName
+        let known = kindName(measureName, pt: pt) != nil || names.contains { $0.name == name.lowercased() }
         return isPlural(quantity, pt: pt) && (known || takesPlural(name, pt: pt)) ? plural(name, pt: pt) : name
+    }
+
+    /// "fatia", "porção": the name of a kind of measure in the middle of a line, nil when the id is not one. The kind a food
+    /// gets by default is "porção", as in the screens, and not the "Porção padrão" of the catalog (DIV-2224).
+    public static func kindName(_ id: String, pt: Bool) -> String? {
+        if id == "serving" { return pt ? "porção" : "serving" }
+        return NutritionNames.measureKinds.first { $0.id == id }?.name(pt).lowercased()
     }
 
     /// Whether a free name, made up by the family or from the base catalog, is a whole word whose plural is safe to write.

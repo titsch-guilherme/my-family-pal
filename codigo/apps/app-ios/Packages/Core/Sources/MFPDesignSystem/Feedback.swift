@@ -87,10 +87,13 @@ public struct MfpBanner<Actions: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             if let onDismiss {
-                Button(action: onDismiss) { Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)) }
-                    .buttonStyle(.plain).foregroundStyle(tone.foreground)
-                    .frame(width: 44, height: 44).padding(.top, -12).padding(.trailing, -10)
-                    .accessibilityLabel(dismissLabel)
+                // The 44 pt are part of the button: around it, they take the space but only the cross takes the touch.
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).frame(width: 44, height: 44).contentShape(.rect)
+                }
+                .buttonStyle(.plain).foregroundStyle(tone.foreground)
+                .accessibilityLabel(dismissLabel)
+                .padding(.top, -12).padding(.trailing, -10)
             }
         }
         .padding(.top, 14).padding(.bottom, tight ? 15 : 14)
@@ -115,12 +118,17 @@ public struct MfpEmptyState<Actions: View>: View {
     let systemImage: String?
     var glyph: String?
     var inColumn = false
+    var columnVertical: CGFloat = MfpSpace.s6
+    var details: AnyView?
     let colors: (Color, Color)
     let actions: Actions
 
     /// Inside a screen column that already has its side margins (AceitarConvite): 24 pt above and below, none on the
     /// sides (`style="padding: var(--mfp-space-6) 0"` in the prototype), so the text uses the column's full width.
-    public func inColumn(_ on: Bool = true) -> Self { var c = self; c.inColumn = on; return c }
+    public func inColumn(_ on: Bool = true, vertical: CGFloat = MfpSpace.s6) -> Self { var c = self; c.inColumn = on; c.columnVertical = vertical; return c }
+
+    /// Own content after the message (a second paragraph, a contact), inside the state's column.
+    public func details<Details: View>(@ViewBuilder _ content: () -> Details) -> Self { var c = self; c.details = AnyView(content()); return c }
 
     public init(_ title: String, message: String? = nil, systemImage: String? = nil, tone: MfpTone = .neutral,
                 @ViewBuilder actions: () -> Actions = { EmptyView() }) {
@@ -167,6 +175,7 @@ public struct MfpEmptyState<Actions: View>: View {
             if let message {
                 MfpParagraph(message, size: 15, lineHeight: 1.5, color: MfpColor.textSecondary, alignment: .center)
             }
+            if let details { details }
             // mfp-empty-state__actions só existe quando há ações (sem ela não sobra o espaço de 12 + 8 pt embaixo).
             if Actions.self != EmptyView.self {
                 VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
@@ -174,7 +183,7 @@ public struct MfpEmptyState<Actions: View>: View {
         }
         // .mfp-empty-state é border-box (max-width 400 com 24 de padding dos lados): o conteúdo vai até 352 pt.
         .frame(maxWidth: inColumn ? 400 : 400 - 2 * MfpSpace.s6)
-        .padding(.vertical, inColumn ? MfpSpace.s6 : MfpSpace.s8)
+        .padding(.vertical, inColumn ? columnVertical : MfpSpace.s8)
         .padding(.horizontal, inColumn ? 0 : MfpSpace.s6)
         .frame(maxWidth: .infinity)
     }
@@ -220,6 +229,8 @@ public struct MfpField: View {
     let systemImage: String?
     let maxLength: Int?
     let readOnly: Bool
+    /// What VoiceOver says instead of the label, when the short one depends on what is around it ("Marina").
+    let spokenLabel: String?
     let startsSelected: Bool
     let onSubmit: (() -> Void)?
     @State private var selection: TextSelection?
@@ -230,7 +241,9 @@ public struct MfpField: View {
     /// `startsSelected`: the field opens focused with its text selected, so typing replaces a suggestion.
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
-                maxLength: Int? = nil, readOnly: Bool = false, startsSelected: Bool = false, onSubmit: (() -> Void)? = nil) {
+                maxLength: Int? = nil, readOnly: Bool = false, spokenLabel: String? = nil, startsSelected: Bool = false,
+                onSubmit: (() -> Void)? = nil) {
+        self.spokenLabel = spokenLabel
         self.label = label; self._text = text; self.help = help; self.error = error; self.placeholder = placeholder
         self.optionalLabel = optionalLabel; self.kind = kind; self.unit = unit; self.systemImage = systemImage
         self.maxLength = maxLength; self.readOnly = readOnly; self.startsSelected = startsSelected; self.onSubmit = onSubmit
@@ -287,7 +300,7 @@ public struct MfpField: View {
                     }
                     // Envio pelo teclado: the return key runs the screen's main action, or goes to the next field (`mfpAdvances`).
                     .onSubmit { onSubmit?() }
-                    .accessibilityLabel(unit.map { "\(label), \($0)" } ?? label)
+                    .accessibilityLabel(spokenLabel ?? unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
                     // mfp-field--unit: o número termina 56 pt dentro da borda de 1 (padding-right: 56).
                     .padding(.trailing, unit == nil ? 0 : 43)
@@ -529,14 +542,20 @@ public final class MfpSnackbarCenter {
     public private(set) var current: MfpSnackbarMessage?
     private var action: (() -> Void)?
     private var timer: Task<Void, Never>?
+    /// What tells VoiceOver about a message; the tests listen here.
+    static var announce: (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
 
     public init() {}
+
+    /// A screen that opens with `message` already in place. Showing the same message when the screen appears tells VoiceOver
+    /// about it and starts its time; nothing is told for a screen that is built and never appears.
+    public init(arriving message: MfpSnackbarMessage?) { current = message }
 
     public func show(_ message: MfpSnackbarMessage, action: (() -> Void)? = nil) {
         timer?.cancel()
         current = message
         self.action = action
-        AccessibilityNotification.Announcement(message.text).post()
+        Self.announce(message.text)
         let sticky = message.actionLabel != nil && (message.error || Self.voiceOverRunning)
         guard !sticky else { return }
         let seconds: Double = message.actionLabel == nil ? 4 : 10
@@ -589,8 +608,8 @@ struct MfpSnackbarView: View {
                     .padding(.horizontal, MfpSpace.s3).frame(minHeight: 44)
             }
             if message.error && message.actionLabel != nil {
-                Button { center.dismiss() } label: { Image(systemName: "xmark") }
-                    .frame(width: 44, height: 44).accessibilityLabel("Fechar")
+                Button { center.dismiss() } label: { Image(systemName: "xmark").frame(width: 44, height: 44).contentShape(.rect) }
+                    .accessibilityLabel("Fechar")
             }
         }
         .foregroundStyle(MfpColor.textInverse)
@@ -694,10 +713,11 @@ private struct MfpWindowProbe: View {
 extension View {
     /// Mostra a Snackbar de `center` acima da área segura inferior, com transição de baixo para cima.
     /// `above`: the action docks on screen, when they are drawn by the screens below this one (the app's own messages).
-    public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil) -> some View {
+    /// `inset`: extra distance from the bottom, on the screens whose prototype keeps more than the usual 12 pt.
+    public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil, inset: CGFloat = 0) -> some View {
         overlay(alignment: .bottom) {
             if let message = center.current {
-                MfpSnackbarSlot(message: message, center: center, docks: docks?.height ?? 0)
+                MfpSnackbarSlot(message: message, center: center, docks: (docks?.height ?? 0) + inset)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .id(message.id)
             }

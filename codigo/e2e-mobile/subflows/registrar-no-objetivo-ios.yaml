@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "registrar um valor no objetivo de peso aberto (iPhone)"
+---
+# No detalhe de um objetivo de peso: registra VALOR com a data de DIAS dias a partir de hoje (negativo no passado; 0 fica
+# com hoje) e espera a folha fechar.
+# env: VALOR e DIAS.
+- scrollUntilVisible:
+    element: "Registrar peso"
+    direction: UP
+- tapOn: "Registrar peso"
+- extendedWaitUntil:
+    visible: "Salvar registro"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Peso, kg"
+- inputText: ${VALOR}
+- runFlow: fechar-teclado.yaml
+- runFlow:
+    when:
+      true: ${DIAS != '0'}
+    commands:
+      - tapOn: "Hoje · .*"
+      - runFlow:
+          file: escolher-data-ios.yaml
+          env:
+            DIAS: ${DIAS}
+- waitForAnimationToEnd
+# Um toque só: o aviso do alvo atingido abre logo depois, e um segundo toque cairia nele.
+- tapOn: "Salvar registro"
+- extendedWaitUntil:
+    notVisible: "Salvar registro"
+    timeout: 20000

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/health/commands/UpdateWorkoutFromSession.v1.json",
   "title": "UpdateWorkoutFromSession",
-  "description": "Leva para o treino as mudanças de uma sessão já salva (RN-SAU-EXECUCAO-018): as mudanças do dia, as cargas de hoje como alvo ou, no treino livre, um treino novo. A sessão não muda. Se o treino mudou depois da sessão, recusa com 409 `workout-changed`.",
+  "description": "Leva para o treino as mudanças de uma sessão já salva (RN-SAU-EXECUCAO-018): as mudanças do dia, as cargas de hoje como alvo ou, no treino livre, um treino novo. A sessão não muda. Se o treino mudou depois que a sessão começou, recusa com 409 `workout-changed`.",
   "x-contract": {
     "id": "CMD-UpdateWorkoutFromSession",
     "service": "health",

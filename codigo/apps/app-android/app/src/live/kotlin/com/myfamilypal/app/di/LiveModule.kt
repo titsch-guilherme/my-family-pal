@@ -3,19 +3,21 @@ package com.myfamilypal.app.di
 import android.app.Application
 import android.util.Log
 import com.myfamilypal.app.BuildConfig
+import com.myfamilypal.app.session.ForgettingFamilyGateway
 import com.myfamilypal.core.auth.CognitoConfig
 import com.myfamilypal.core.auth.CognitoSessionProvider
 import com.myfamilypal.core.auth.CustomTabBrowserLauncher
 import com.myfamilypal.core.auth.HttpTokenEndpoint
 import com.myfamilypal.core.auth.KeystoreTokenStore
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.SignInOutcome
-import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
+import com.myfamilypal.feature.account.adapters.outbound.HttpPasswordGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
 import com.myfamilypal.feature.foods.domain.FoodsClock
@@ -25,9 +27,11 @@ import java.time.LocalDateTime
 import com.myfamilypal.feature.menu.adapters.outbound.HttpMenuGateway
 import com.myfamilypal.feature.menu.domain.MenuClock
 import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.domain.ShoppingSnapshots
 import com.myfamilypal.feature.recipes.adapters.outbound.HttpRecipesGateway
 import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
+import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.home.adapters.outbound.DeviceHomeStore
@@ -71,15 +75,14 @@ object LiveModule {
             HttpTokenEndpoint(config),
             KeystoreTokenStore(application),
             CustomTabBrowserLauncher(application),
-            // Só a variante dev tem o fluxo de senha das contas de teste (ADR-0066); em prod é `null`.
-            passwords = VariantTestSignIn.passwordApi(config),
+            passwords = LivePasswordLogin.passwordApi(config),
         )
     }
 
-    /** Login de teste (RF-IDF-TESTE-002): a variante decide (src/dev tem; src/prod nunca tem). */
+    /** Login por e-mail e senha, igual em dev e prod (RF-IDF-SENHA-009 C03). */
     @Provides
     @Singleton
-    fun provideTestSignIn(application: Application, session: SessionProvider): TestSignIn = VariantTestSignIn.create(application, session)
+    fun providePasswordLogin(application: Application, session: SessionProvider): PasswordLogin = LivePasswordLogin.create(application, session)
 
     @Provides
     @Singleton
@@ -87,7 +90,11 @@ object LiveModule {
 
     @Provides
     @Singleton
-    fun provideFamilyGateway(http: HttpFamilyGateway): FamilyGateway = http
+    fun providePasswordGateway(http: HttpPasswordGateway): PasswordGateway = http
+
+    @Provides
+    @Singleton
+    fun provideFamilyGateway(http: HttpFamilyGateway, shopping: ShoppingSnapshots): FamilyGateway = ForgettingFamilyGateway(http, shopping)
 
     // Health (module 03, B1 of the PR 68 review): every port talks to the health service over HTTP.
     @Provides

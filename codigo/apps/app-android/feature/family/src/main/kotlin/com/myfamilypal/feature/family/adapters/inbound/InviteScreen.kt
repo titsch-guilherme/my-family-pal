@@ -65,8 +65,9 @@ import com.myfamilypal.feature.family.domain.InviteType
  * Expired, used, cancelled and unknown look the same; whoever is already in another family must leave first.
  */
 @Composable
-fun InviteRoute(token: String, viewModel: InviteViewModel = hiltViewModel()) {
-    LaunchedEffect(token) { viewModel.load(token) }
+fun InviteRoute(token: String, accepts: Boolean = false, viewModel: InviteViewModel = hiltViewModel()) {
+    LaunchedEffect(token) { viewModel.load(token, accepts) }
+    val withPassword by viewModel.passwordAvailable.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.actionError.collectAsStateWithLifecycle()
@@ -119,6 +120,15 @@ fun InviteRoute(token: String, viewModel: InviteViewModel = hiltViewModel()) {
             middle = { Intro(s.preview) },
             actions = {
                 MfpButton(stringResource(if (s.preview.type == InviteType.Link) R.string.accept_sign_in_and_link else R.string.accept_sign_in_and_accept), viewModel::signInAndAccept, full, MfpButtonStyle.Google, large = true)
+                if (withPassword) {
+                    MfpButton(
+                        stringResource(R.string.password_invite_accept),
+                        { navigator.navigate(MfpRoute.InviteSignIn(token, s.preview.inviterFirstName)) },
+                        full,
+                        MfpButtonStyle.Outline,
+                        large = true,
+                    )
+                }
                 Legal(viewModel)
             },
         )

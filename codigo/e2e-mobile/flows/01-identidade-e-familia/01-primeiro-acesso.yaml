@@ -36,12 +36,39 @@ onFlowComplete:
 # Introdução: Google, orientação de convite, aviso legal e o formulário de teste.
 - runFlow: ../../subflows/abrir-app.yaml
 - assertVisible: "Tem um convite\\? Abra o link recebido."
-- assertVisible: ".*Termos de Uso.*"
-- assertVisible: "Só para contas de teste neste ambiente."
+# O Android já tem o formulário do produto; o iPhone ainda tem o de teste. Com o formulário, o aviso legal fica no fim da
+# rolagem em telas baixas; depois de vê-lo, a tela volta ao começo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: ".*Termos de Uso.*"
+      - assertVisible: "Só para contas de teste neste ambiente."
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: ".*Criar conta com e-mail"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: ".*Termos de Uso.*"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Continuar com Google"
+          direction: UP
+      - scrollUntilVisible:
+          element: "Entrar com e-mail"
+          direction: DOWN
 # Campos vazios: o botão não faz nada (a árvore de acessibilidade não expõe o estado desabilitado no texto do botão).
 - tapOn: "Entrar com e-mail"
 - assertNotVisible: "E-mail ou senha incorretos."
-- assertVisible: "Só para contas de teste neste ambiente."
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Só para contas de teste neste ambiente."
+- assertVisible: "Entrar com e-mail"
 - takeScreenshot: ${PLAT}-e2e-01-entrada
 
 # Senha errada: uma mensagem só, e o app continua na entrada.

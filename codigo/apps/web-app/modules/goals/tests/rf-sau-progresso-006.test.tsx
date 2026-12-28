@@ -31,6 +31,12 @@ describe('RF-SAU-PROGRESSO-006 Registrar progresso de um dependente e do própri
     await waitFor(() => expect(state.entries.find((e) => e.memberId === THEO && e.value === 40)?.createdBy).toBe(THEO));
   });
 
+  it('[RF-SAU-PROGRESSO-006] C02 Dependente com conta registra o próprio: sem escolha de pessoa em Medidas', async () => {
+    await renderGoals('/measurements', { variant: 'theoViewer' });
+    expect(await screen.findByRole('heading', { name: 'Medidas' })).toBeTruthy();
+    expect(screen.queryByRole('group', { name: 'De quem são os dados' })).toBeNull();
+  });
+
   it('[RF-SAU-PROGRESSO-006] C03 Dependente não registra de outro', async () => {
     const { gateway } = await renderGoals('/measurements?member=m-guilherme', { variant: 'theoViewer' });
     expect(await screen.findByRole('heading', { name: 'Medidas' })).toBeTruthy();

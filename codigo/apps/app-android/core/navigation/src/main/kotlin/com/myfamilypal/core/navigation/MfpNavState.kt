@@ -171,9 +171,19 @@ class MfpNavState(start: MfpRoute) {
 
     /** Starts everything over on a route (login, logout, switching family). */
     fun reset(route: MfpRoute) {
+        val fromInvite = entry.lastOrNull { it is MfpRoute.InviteSignIn } as? MfpRoute.InviteSignIn
         entry.clear()
         stacks.values.forEach { it.clear() }
         current = MfpDestination.Home
-        navigate(route)
+        when {
+            // Signed in from an invite: back to it, which registers the account and leads to the app (RF-IDF-SENHA-003 C07).
+            fromInvite != null && route == MfpRoute.AccountStart -> navigate(MfpRoute.Invite(fromInvite.token, accepts = true))
+            // The e-mail and password screens start over: still from the invite.
+            fromInvite != null && route == MfpRoute.Intro -> {
+                navigate(MfpRoute.Invite(fromInvite.token))
+                navigate(fromInvite)
+            }
+            else -> navigate(route)
+        }
     }
 }

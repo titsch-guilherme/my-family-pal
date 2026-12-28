@@ -236,17 +236,17 @@
             <span><p class="tp-day__name">Empurrar 1</p><p class="tp-day__meta">Peito, ombros e tríceps · cerca de 1 h 05 · 8 exercícios</p></span>
             <span class="tp-day__right"><span>ontem</span></span>
           </a></li>
-          <li><a class="tp-day" href="{{dayHref}}" aria-current="true">
+          <li><a class="tp-day" href="{{dayHref}}" aria-current="{{day2Next}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
             <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>2</strong></span>
             <span><p class="tp-day__name">Puxar 1</p><p class="tp-day__meta">Costas e bíceps · cerca de 58 min · 7 exercícios</p></span>
-            <span class="tp-day__right"><span class="mfp-badge mfp-badge--success">Próximo</span><span>há 6 dias</span></span>
+            <span class="tp-day__right"><sc-if value="{{nextIsDay2}}"><span class="mfp-badge mfp-badge--success">Próximo</span></sc-if><span>há 6 dias</span></span>
           </a></li>
           <li><a class="tp-day" href="{{dayHref}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
             <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>3</strong></span>
             <span><p class="tp-day__name">Pernas 1</p><p class="tp-day__meta">Pernas e glúteos · cerca de 1 h 02 · {{legsCount}}</p></span>
-            <span class="tp-day__right"><span>há 5 dias</span></span>
+            <span class="tp-day__right"><span>{{legsLast}}</span></span>
           </a></li>
           <li><a class="tp-day tp-day--rest" href="{{overviewHref}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
@@ -254,11 +254,11 @@
             <span><p class="tp-day__name">Folga</p><p class="tp-day__meta">Folga sugerida entre treinos</p></span>
             <span class="tp-day__right"></span>
           </a></li>
-          <li><a class="tp-day" href="{{dayHref}}">
+          <li><a class="tp-day" href="{{dayHref}}" aria-current="{{day5Next}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
             <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>5</strong></span>
             <span><p class="tp-day__name">Empurrar 2</p><p class="tp-day__meta">Peito, ombros e tríceps · cerca de 1 h 01 · 7 exercícios</p></span>
-            <span class="tp-day__right"><span>há 4 dias</span></span>
+            <span class="tp-day__right"><sc-if value="{{nextIsDay5}}"><span class="mfp-badge mfp-badge--success">Próximo</span></sc-if><span>há 4 dias</span></span>
           </a></li>
           <li><a class="tp-day" href="{{dayHref}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
@@ -930,6 +930,7 @@ class Component extends DCLogic {
     const noPlan = state === 'semPlano';
     const guardian = state === 'dependente';
     const weekly = state === 'planoSemanal' || state === 'novoTreinoSemanal';
+    const logged = state === 'registrado';
     const edit = state === 'editarTreino' || state === 'excluirTreino';
     const empty = ['vazio', 'criarPlano', 'copiarDe', 'novoTreinoSemPlano'].indexOf(state) >= 0;
     const who = guardian ? 'theo' : (weekly ? 'marina' : 'me');
@@ -955,14 +956,15 @@ class Component extends DCLogic {
       hasPlan: !empty && !edit && !plans && !noPlan, isPlans: plans, isNoPlan: noPlan,
       isEdit: edit, showNav: !edit && !plans, showLegCurl: state !== 'removido' && state !== 'arrastar', isDragging: state === 'arrastar', legsCount: state === 'removido' ? '6 exercícios' : '7 exercícios',
       planName: guardian ? 'Corpo todo' : (weekly ? 'Semana ABC' : 'Empurrar, puxar e pernas'),
-      planMeta: guardian ? 'Por estrutura · 2 treinos e 1 folga · montado por Guilherme · próximo: Dia 1, Corpo todo A' : (weekly ? 'Por dia da semana · 3 treinos · próximo: amanhã 18:00' : 'Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas · próximo: Dia 2, Puxar 1'),
+      planMeta: guardian ? 'Por estrutura · 2 treinos e 1 folga · montado por Guilherme · próximo: Dia 1, Corpo todo A' : (weekly ? 'Por dia da semana · 3 treinos · próximo: amanhã 18:00' : 'Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas · próximo: ' + (logged ? 'Dia 5, Empurrar 2' : 'Dia 2, Puxar 1')),
       isStructure: !weekly, daysMine: !guardian && !weekly, daysTheo: guardian, daysWeek: weekly,
       detailMine: !guardian && !weekly, detailTheo: guardian, detailWeek: weekly,
+      nextIsDay2: !logged, nextIsDay5: logged, day2Next: String(!logged), day5Next: String(logged), legsLast: logged ? 'hoje' : 'há 5 dias',
       dayTabLabel: guardian ? 'Dia 1 · Corpo todo A' : (weekly ? 'Qua · B — Pernas e glúteos' : 'Dia 3 · Pernas 1'),
       tabOverview: String(!dayLike), tabDay: String(dayLike),
       hideOverview: dayLike, hideDay: !dayLike,
       showStart: ((!overlay && !empty && state !== 'emAndamento') || state === 'excluirTreino') && !plans && !noPlan,
-      startLabel: edit ? 'Salvar' : (dayLike ? 'Iniciar este treino' : (guardian ? 'Iniciar treino · Dia 1' : (weekly ? 'Iniciar treino' : 'Iniciar treino · Dia 2'))),
+      startLabel: edit ? 'Salvar' : (dayLike ? 'Iniciar este treino' : (guardian ? 'Iniciar treino · Dia 1' : (weekly ? 'Iniciar treino' : (logged ? 'Iniciar treino · Dia 5' : 'Iniciar treino · Dia 2')))),
       dockHref: edit ? self('dia') : (guardian ? go(ex, 'dependente') : (dayLike ? self('sessaoAberta') : go(ex, 'serie'))),
       showTabs: !edit && !plans,
       isMenu: state === 'acoes', isWorkoutActions: state === 'acoesTreino', isDeleteWorkout: state === 'excluirTreino', isCreatePlan: state === 'criarPlano', isCopyFrom: state === 'copiarDe', isNewWorkout: ['novoTreino', 'novoTreinoSemanal', 'novoTreinoSemPlano'].indexOf(state) >= 0, newNoPlan: empty, newInPlan: !empty, newName: empty ? 'Treino A' : 'Treino D', newWeekly: state === 'novoTreinoSemanal', newStructure: state === 'novoTreino',

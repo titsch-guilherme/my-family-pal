@@ -310,7 +310,7 @@
         "workoutChanges": {
           "type": "object",
           "additionalProperties": false,
-          "description": "O que a sessão ainda pode levar para o treino (RN-SAU-EXECUCAO-018). Ausente quando não há o que levar ou quando o treino mudou depois da sessão.",
+          "description": "O que a sessão ainda pode levar para o treino (RN-SAU-EXECUCAO-018). Ausente quando não há o que levar ou quando o treino mudou depois que a sessão começou.",
           "properties": {
             "swaps": {
               "type": "array",

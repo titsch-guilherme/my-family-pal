@@ -2361,7 +2361,8 @@
       "cenario": "C03",
       "titulo": "Porção personalizada sem nome",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
@@ -2590,7 +2591,8 @@
       "cenario": "C01",
       "titulo": "Fonte do produto no detalhe",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2613,7 +2615,8 @@
       "cenario": "C02",
       "titulo": "A cópia da família mantém a fonte",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2636,7 +2639,8 @@
       "cenario": "C03",
       "titulo": "Alérgenos que a fonte não informa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2659,7 +2663,8 @@
       "cenario": "C04",
       "titulo": "Alimento genérico antes do produto de marca",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2774,7 +2779,8 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2797,7 +2803,8 @@
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -2820,7 +2827,8 @@
       "cenario": "C04",
       "titulo": "Desistir do código",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-ALIMENTO-022",
@@ -3480,7 +3488,8 @@
       "cenario": "C02",
       "titulo": "Código digitado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
@@ -3503,7 +3512,8 @@
       "cenario": "C03",
       "titulo": "Código não encontrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",
@@ -3526,7 +3536,8 @@
       "cenario": "C05",
       "titulo": "Desistir do código",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "32-ingrediente-pelo-codigo-de-barras"
     },
     {
       "rf": "RF-ALI-RECEITA-013",

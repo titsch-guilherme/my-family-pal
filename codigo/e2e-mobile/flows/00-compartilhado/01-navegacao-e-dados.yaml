@@ -498,29 +498,18 @@ onFlowComplete:
     timeout: 20000
 - runFlow: ../../subflows/voltar-para-familia.yaml
 
-# iOS: o link do convite abre no Safari (PQ-182); a segunda conta entra no web-app e vincula por lá, antes de entrar
-# no app.
+# iOS: o link do convite abre no Safari (PQ-182); a segunda conta aceita os termos e o vínculo pela API pública
+# (DEC-2383), antes de entrar no app.
 - runFlow:
     when:
       platform: iOS
     commands:
-      - runFlow:
-          file: ../../subflows/entrar-conta-de-teste-no-safari.yaml
+      - runScript:
+          file: ../../scripts/aceitar-convite.js
           env:
             EMAIL: ${output.rui.email}
             SENHA: ${output.rui.senha}
-      - extendedWaitUntil:
-          visible: "Aceitar e criar conta"
-          timeout: 30000
-      - tapOn: "Aceitar e criar conta"
-      - extendedWaitUntil:
-          visible: "Criar família"
-          timeout: 30000
-      - runFlow:
-          file: ../../subflows/aceitar-convite-no-safari.yaml
-          env:
             LINK: ${output.linkLeo}
-            BOTAO: "Vincular conta"
 
 # A segunda conta entra no app, no mesmo aparelho.
 - runFlow:
