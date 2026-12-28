@@ -218,6 +218,12 @@ class MenuScreens(
         compose.waitForIdle()
     }
 
+    /** Lets the clock of the screen run, for what waits to settle. */
+    fun settle(ms: Long) {
+        compose.mainClock.advanceTimeBy(ms)
+        idle()
+    }
+
     fun count(text: String, substring: Boolean = false) = compose.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().size
     fun exists(text: String, substring: Boolean = false) = assertTrue(count(text, substring) > 0, "expected the text \"$text\" on screen")
     fun absent(text: String, substring: Boolean = false) = assertEquals(0, count(text, substring), "did not expect the text \"$text\" on screen")

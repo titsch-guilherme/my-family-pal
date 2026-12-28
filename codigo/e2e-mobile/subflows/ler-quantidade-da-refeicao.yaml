@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "ler uma quantidade em Ajustar refeição"
+---
+# Em "Ajustar refeição", com a pessoa certa escolhida. env: CAMPO, como em mudar-quantidade-da-refeicao.
+# Saída: output.quantidade, um número.
+- scrollUntilVisible:
+    element: ${CAMPO}
+    direction: DOWN
+# No Android o nome do campo é um elemento dentro dele: o número está no elemento de fora.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - copyTextFrom:
+          containsChild: ${CAMPO}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom: ${CAMPO}
+- evalScript: ${output.quantidade = Number(maestro.copiedText.replace(/\./g, '').replace(',', '.'))}
+- assertTrue: ${output.quantidade > 0}
