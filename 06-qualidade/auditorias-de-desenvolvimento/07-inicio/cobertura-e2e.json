@@ -928,69 +928,6 @@
     },
     {
       "rf": "RF-INI-RESUMO-002",
-      "cenario": "C02",
-      "titulo": "Pilha com mais de um aviso",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C02",
-      "titulo": "Pilha com mais de um aviso",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C02",
-      "titulo": "Pilha com mais de um aviso",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C03",
-      "titulo": "Dispensar mostra o próximo",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C03",
-      "titulo": "Dispensar mostra o próximo",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C03",
-      "titulo": "Dispensar mostra o próximo",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C04",
-      "titulo": "Resolver mostra o próximo",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C04",
-      "titulo": "Resolver mostra o próximo",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
-      "cenario": "C04",
-      "titulo": "Resolver mostra o próximo",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-002",
       "cenario": "C06",
       "titulo": "Nada pendente",
       "plataforma": "and",
