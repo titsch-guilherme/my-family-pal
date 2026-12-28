@@ -98,6 +98,16 @@ private struct StepFailed: Error, CustomStringConvertible { let description: Str
 
     // MARK: RF-IDF-AUTH-010
 
+    @Test("[RF-IDF-AUTH-010] C08 Google recusado ou de outra conta: o perfil diz uma vez que a conta não foi excluída, e não que faltou rede")
+    func refusedGoogleSignIn() async throws {
+        let w = World()
+        let model = await w.loaded("m-guilherme")
+        model.actionError = .reauthenticationRefused
+        let texts = try MemberView(model: model, navigator: NoNavigation()).inspect().texts
+        #expect(texts.filter { $0 == "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil." }.count == 1)
+        #expect(!texts.contains(T.commonNetwork))
+    }
+
     @Test("[RF-IDF-AUTH-010] C02 Excluir conta: the reinforced confirmation lists what is lost, and confirming deletes the account and signs out")
     func deletesAccount() async throws {
         let w = World("u-marina")

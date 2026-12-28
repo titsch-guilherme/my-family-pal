@@ -102,6 +102,8 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
 
+**Ações do MCP para membros** (`RF-IA-MCP-006`): o `mcp-membros` avisa por evento, e a função `mcp-actions` grava no mesmo registro, com `channel=mcp` e o nome do cliente. Os dois avisos de uma alteração podem chegar em qualquer ordem ou repetidos: o que tem resultado prevalece. Ali não há "Desfazer". A função `mcp-controls` responde ao servidor se há pausa em vigor.
+
 **Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app, que também é quem começa a sessão (`DEC-1539`).
 
 As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
