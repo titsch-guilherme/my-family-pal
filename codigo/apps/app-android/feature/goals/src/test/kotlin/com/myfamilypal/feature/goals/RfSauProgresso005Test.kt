@@ -96,6 +96,9 @@ class RfSauProgresso005Test {
         val after = s.copy(goals = s.goals + other, entries = s.entries.map { it.copy(goalIds = setOf(first.id)) } + start)
         assertEquals(listOf(81.4, 80.0), listOf(first, other).map { GoalRules.progress(it, after).current })
         assertEquals(3.4, GoalRules.progress(first, after).remaining)
+        // An empty list says that the entry counts for no goal; no list, that the service is an older one.
+        val none = after.copy(entries = after.entries.map { if (it.id == start.id) it.copy(goalIds = emptySet()) else it })
+        assertEquals(81.4, GoalRules.progress(first, none).current)
         // It counts for both when the service says so, and a service that does not say keeps the newest of the measure.
         listOf(setOf(first.id, other.id), null).forEach { ids ->
             val counted = after.copy(entries = after.entries.map { if (it.id == start.id) it.copy(goalIds = ids) else it })
