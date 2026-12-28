@@ -15,9 +15,12 @@ Servidor MCP para membros liberados um a um: expõe as ferramentas do assistente
 | Endereço | `https://my-family-pal.com/mcp` (dev: `https://dev.my-family-pal.com/mcp`) |
 | Stack | Node 26.14.0 + Fastify 5.12.8 num Lambda (ADR-0006, ADR-0033), Streamable HTTP, sem estado entre requisições |
 | Estado próprio | Tabela DynamoDB com ids de confirmação (TTL de 5 minutos) e contadores de limite |
-| Estado de outro dono | Liberação, aceite e clientes conectados, no `servico-identidade-familia`: o app lê e desconecta por `/api`, e retirar a liberação ou o aceite desconecta tudo na mesma gravação. O `mcp-membros` só informa a conexão e o último uso, na conferência de cada chamada (contrato interno a definir com o código do servidor) |
-| Código | `codigo/servicos/mcp-membros` (a criar) |
-| Isolamento | Não é o `api-agente` nem o `mcp-backoffice`; não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
+| Estado de outro dono | Liberação, aceite e clientes conectados, no `servico-identidade-familia`: o app lê e desconecta por `/api`, e retirar a liberação ou o aceite desconecta tudo na mesma gravação. O `mcp-membros` só informa a conexão e o último uso, na conferência de cada chamada, por uma função daquele serviço sem rota (`mcp-gate`) |
+| Código | [`codigo/servicos/mcp-membros`](../../../codigo/servicos/mcp-membros/README.md) |
+| Ferramentas | As do assistente, pela entrada pública `@mfp/api-agente/tools`, com os mesmos cartões e o mesmo registro. As de proposta saem; no lugar delas ficam `log_food` e `create_recipe`, criadas na hora (`DEC-2451`) |
+| Token para os serviços | A função `mcp-token` do `servico-identidade-familia` confere a liberação de novo e assina com uma chave KMS. Vale 2 minutos, só na API `mfp-<ambiente>-mcp-api`, e só para o que tem contrato exposto ao assistente; escreve só no serviço da ferramenta. O autorizador (`mcp-authorizer`) confere e entrega aos serviços a pessoa, a família e o nome do cliente (`DEC-2453`) |
+| Data de hoje | No fuso do aparelho em que a pessoa aceitou o aviso, porque o cliente de IA não informa o dele (`DEC-2452`) |
+| Isolamento | Publicado à parte do `api-agente` e do `mcp-backoffice`: do primeiro usa só o código das ferramentas, nunca a conversa, o modelo ou as tabelas; não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
 
 ## Fluxo de uma chamada
 
@@ -66,7 +69,7 @@ Provado em `dev` em 2026-12-22 (`PQ-424`), com um pool separado e já apagado. P
 - `application`: listar ferramentas por papel, executar (leitura, escrita direta, escrita em duas etapas, só no app).
 - `adapters/inbound`: `POST /mcp`, `GET /.well-known/oauth-protected-resource/mcp`, validação do JWT.
 - `adapters/outbound`: consulta de liberação, emissor de token derivado, cliente HTTP de `/api`, DynamoDB, evento de ação.
-- `generated/`: ferramentas geradas dos contratos com `x-assistant.exposed`, com teste de paridade.
+- Ferramentas: geradas dos contratos com `x-assistant.exposed` no `api-agente`; o teste de paridade daqui confere que todas estão servidas, com o nível de confirmação do contrato.
 
 ## Segurança
 

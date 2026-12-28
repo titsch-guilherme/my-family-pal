@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-004-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-004
@@ -8,7 +8,7 @@ componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia]
 base: 95aa62f0e9cfee46
-atualizado: 2026-12-22
+atualizado: 2026-12-28
 ---
 
 # RF-IA-MCP-004 · servico-identidade-familia — As mesmas ferramentas do assistente, com as permissões da pessoa
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
+| 2026-12-28 | status a fazer → em implementação |  |

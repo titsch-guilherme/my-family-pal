@@ -4,6 +4,9 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
+  "exports": {
+    "./tools": "./src/tools.ts"
+  },
   "description": "Assistente (api-agente): servidor Fastify hexagonal com o contrato do AgentCore (ADR-0007, ADR-0033).",
   "scripts": {
     "dev": "node --watch src/main/server.ts",

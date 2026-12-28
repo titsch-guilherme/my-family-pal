@@ -38,10 +38,12 @@ public struct Workout: Sendable, Equatable, Identifiable {
     /// Quem criou, quando foi outro adulto ou o responsável (RN-SAU-TREINO-008) ou a cópia (RN-SAU-TREINO-016).
     public var createdBy: String?
     public var copiedFrom: String?
+    /// The last edit, by anyone; nil when the service did not say.
+    public var updatedAt: Date?
     public init(id: String, memberId: String, name: String, manualMinutes: Int? = nil, items: [WorkoutItem], lastSessionAt: Date? = nil,
-                createdBy: String? = nil, copiedFrom: String? = nil) {
+                createdBy: String? = nil, copiedFrom: String? = nil, updatedAt: Date? = nil) {
         self.id = id; self.memberId = memberId; self.name = name; self.manualMinutes = manualMinutes; self.items = items
-        self.lastSessionAt = lastSessionAt; self.createdBy = createdBy; self.copiedFrom = copiedFrom
+        self.lastSessionAt = lastSessionAt; self.createdBy = createdBy; self.copiedFrom = copiedFrom; self.updatedAt = updatedAt
     }
 
     public var estimatedMinutes: Int { manualMinutes ?? WorkoutRules.estimatedMinutes(items) }

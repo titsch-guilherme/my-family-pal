@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-001-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-001
@@ -8,7 +8,7 @@ componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia]
 base: 8ddb7e9d6f981ede
-atualizado: 2026-12-22
+atualizado: 2026-12-28
 ---
 
 # RF-IA-MCP-001 · servico-identidade-familia — Só o membro liberado usa o MCP
@@ -110,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Cenário `Assistente pausado` (novo); RF `RF-IA-MCP-001` (38e334ff→59973714); RN `RN-IA-MCP-001` (47480396→33a9a732) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo) |
+| 2026-12-28 | status a fazer → em implementação |  |

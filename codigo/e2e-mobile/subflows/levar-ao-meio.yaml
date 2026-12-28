@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "levar um elemento de baixo para o meio da tela"
+---
+# No iPhone a rolagem pode parar com o elemento debaixo da barra de navegação, que recebe o toque no lugar dele.
+# env: ELEMENTO.
+- scrollUntilVisible:
+    element: ${ELEMENTO}
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd

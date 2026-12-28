@@ -51,7 +51,7 @@ public struct SavedSession: Sendable, Equatable, Identifiable {
     }
 }
 
-/// `workoutChanged`: alguém editou o treino depois da sessão, e nada foi levado.
+/// `workoutChanged`: alguém editou o treino depois que a sessão começou, e nada foi levado.
 public enum SavedTake: Sendable, Equatable { case updated, workoutChanged }
 
 public enum SavedRecords {

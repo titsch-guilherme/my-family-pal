@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EX
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -131,6 +132,7 @@ onFlowComplete:
           point: "90%,50%"
 - eraseText: 4
 - inputText: "10"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - tapOn: "Salvar"

@@ -423,6 +423,10 @@ export const PT_BR = {
     familyCatalog: 'Da família',
     chooseIngredient: 'Escolha o ingrediente',
   },
+  menu: {
+    fewerWarnings: 'Mostrar menos',
+    flexibleIngredients: 'Ingredientes flexíveis',
+  },
   shopping: {
     title: 'Lista de compras',
   },
@@ -864,6 +868,10 @@ export const EN_US: Texts = {
     foodLine: (source: string, amount: string, kcal: string) => `${source} · ${amount} · ${kcal} kcal`,
     familyCatalog: 'Family',
     chooseIngredient: 'Choose the ingredient',
+  },
+  menu: {
+    fewerWarnings: 'Show less',
+    flexibleIngredients: 'Flexible ingredients',
   },
   shopping: {
     title: 'Shopping list',

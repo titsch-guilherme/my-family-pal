@@ -163,7 +163,7 @@ onFlowComplete:
 - tapOn:
     text: "Supino reto com barra.*"
     below: "Filtros"
-# "Sua última vez" fica no fim do detalhe, e o botão começa atrás da barra "Adicionar ao treino".
+# "Sua última vez" fica no fim do detalhe: rola até o botão aparecer.
 - extendedWaitUntil:
     visible: "Duplicar como exercício da família"
     timeout: 20000
