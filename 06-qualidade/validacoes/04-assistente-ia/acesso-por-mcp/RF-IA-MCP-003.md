@@ -50,11 +50,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Aviso | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C02 Sem aceite não funciona | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C01 Aviso | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C02 Sem aceite não funciona | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C02 Sem aceite não funciona | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C03 Aceite registrado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Aceite registrado | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Voltar atrás | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -64,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Texto novo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Texto novo | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
 ## 2. Execuções
 
@@ -71,7 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | 1419dc8a6 | Local Node 22 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E1 | 2026-12-28 | 1419dc8a6 | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
 
 ## 3. RNF verificados junto
 

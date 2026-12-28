@@ -37,13 +37,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Consultar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C02 Alterar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C03 Lista conforme o papel | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C03 Lista conforme o papel | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C03 Lista conforme o papel | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C04 O serviço dá a palavra final | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C04 O serviço dá a palavra final | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Outra família | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C05 Outra família | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C06 Ferramentas de proposta ficam de fora | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C07 Ação que depende do aparelho | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C07 Ação que depende do aparelho | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C07 Ação que depende do aparelho | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
 
 ## 2. Execuções
 
@@ -51,7 +53,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | 1419dc8a6 | Local Node 22 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E1 | 2026-12-28 | 1419dc8a6 | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
 
 ## 3. RNF verificados junto
 

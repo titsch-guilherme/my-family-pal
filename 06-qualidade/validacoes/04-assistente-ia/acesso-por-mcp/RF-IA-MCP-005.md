@@ -36,13 +36,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Prévia primeiro | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C02 Confirmar | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C03 Confirmação que não vale | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C04 Só no app | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C01 Prévia primeiro | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C01 Prévia primeiro | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C02 Confirmar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C02 Confirmar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C03 Confirmação que não vale | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C03 Confirmação que não vale | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C04 Só no app | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C04 Só no app | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C05 Sem confirmação | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C06 Exigência a mais da equipe | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C07 Muitas alterações seguidas | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C06 Exigência a mais da equipe | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C06 Exigência a mais da equipe | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C07 Muitas alterações seguidas | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C07 Muitas alterações seguidas | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E1 | passou |
 
 ## 2. Execuções
 
@@ -50,7 +56,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | 1419dc8a6 | Local Node 22 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E1 | 2026-12-28 | 1419dc8a6 | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
 
 ## 3. RNF verificados junto
 

@@ -48,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Lista | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Lista | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Lista | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Lista | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Desconectar | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -56,9 +57,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Nenhum cliente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Nenhum cliente | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Acesso retirado pela equipe | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Acesso retirado pela equipe | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Acesso retirado pela equipe | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Acesso retirado pela equipe | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
 ## 2. Execuções
 
@@ -66,7 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | 1419dc8a6 | Local Node 22 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E1 | 2026-12-28 | 1419dc8a6 | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
 
 ## 3. RNF verificados junto
 

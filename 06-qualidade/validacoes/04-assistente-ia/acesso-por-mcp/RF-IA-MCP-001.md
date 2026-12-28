@@ -48,7 +48,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Nasce desligado | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C01 Nasce desligado | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C01 Nasce desligado | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C01 Nasce desligado | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Liberar um membro não libera a família | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C02 Liberar um membro não libera a família | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -56,13 +57,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 O administrador da família não libera | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 O administrador da família não libera | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 O administrador da família não libera | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
-| C04 Acesso retirado | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C03 O administrador da família não libera | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C04 Acesso retirado | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C04 Acesso retirado | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C04 Acesso retirado | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Dependente não entra | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C05 Dependente não entra | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C06 Saída da família | mcp-mem | E2E | N/A — ainda não implementado neste componente | — | — | pendente |
 | C06 Saída da família | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
-| C07 Assistente pausado | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C07 Assistente pausado | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C07 Assistente pausado | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 
 ## 2. Execuções
 
@@ -70,7 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | 1419dc8a6 | Local Node 22 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E1 | 2026-12-28 | 1419dc8a6 | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
 
 ## 3. RNF verificados junto
 

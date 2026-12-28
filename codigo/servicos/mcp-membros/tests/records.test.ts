@@ -4,7 +4,7 @@ import { accepted, call, connect, makeWorld, problem } from './helpers.ts';
 const LOG = { date: '2026-12-28', meal: 'lunch', items: [{ kind: 'recipe', recipeId: 'r1', quantity: 1 }] };
 
 describe('what goes on record', () => {
-  it('[RF-IA-MCP-006] C01 Ação com o nome do cliente: before it goes out, and with what came of it', async () => {
+  it('Ação com o nome do cliente: before it goes out, and with what came of it', async () => {
     const world = makeWorld();
     const client = await connect(world);
     const { confirmation_id } = (await call(client, 'delete_recipe', { recipeId: 'r1' })).data;
@@ -21,7 +21,7 @@ describe('what goes on record', () => {
     expect(world.services.commands()).toEqual([]);
   });
 
-  it('[RF-IA-MCP-006] C03 Sem valores de saúde: the client gets the value, and the record does not', async () => {
+  it('Sem valores de saúde: the client gets the value, and the record does not', async () => {
     const world = makeWorld({ RecordProgress: () => accepted({ entryId: 'p1' }) });
     const answer = await call(await connect(world), 'record_progress', { measureId: 'weight', value: 81.4, unit: 'kg', date: '2026-12-28' });
     expect(answer).toMatchObject({ kind: 'done' });
@@ -30,7 +30,7 @@ describe('what goes on record', () => {
     expect(JSON.stringify(world.records)).not.toMatch(/81[.,]4/);
   });
 
-  it('[RF-IA-MCP-006] C04 Tentativa recusada: by the service, before or after the preview', async () => {
+  it('Tentativa recusada: by the service, before or after the preview', async () => {
     const world = makeWorld({ LogFood: () => problem(422, 'x', 'x') });
     const client = await connect(world);
     await call(client, 'log_food', LOG);

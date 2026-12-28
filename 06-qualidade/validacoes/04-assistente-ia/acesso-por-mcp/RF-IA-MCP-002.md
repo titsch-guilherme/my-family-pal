@@ -58,16 +58,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Endereço à mão no app | and | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C02 Endereço à mão no app | ios | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C02 Endereço à mão no app | web | mockado | N/A — componente ainda sem código | — | — | pendente |
+| C02 Endereço à mão no app | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Quem não foi liberado não vê a opção | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Quem não foi liberado não vê a opção | and | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C03 Quem não foi liberado não vê a opção | ios | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C03 Quem não foi liberado não vê a opção | web | mockado | N/A — componente ainda sem código | — | — | pendente |
+| C03 Quem não foi liberado não vê a opção | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Sem login | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Sem login | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C05 Cliente fora da lista | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C05 Cliente fora da lista | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C05 Cliente fora da lista | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C06 Token de outro lugar | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C06 Token de outro lugar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C06 Token de outro lugar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C07 O token do cliente não abre o resto | id-fam | mockado (serviço com repositório em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
 | C07 O token do cliente não abre o resto | mcp-mem | E2E | N/A — componente ainda sem código | — | — | pendente |
 | C08 O token não leva dados pessoais | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
@@ -82,7 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | d5f22276b | Local Node 22 | 171 passou / 0 falhou / 0 pulou (leitura da identidade); 243 passou / 0 falhou / 15 pulou (infra) | PR #965 |
-| E2 | 2026-12-28 | 1419dc8a6 | Local Node 22 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E2 | 2026-12-28 | 1419dc8a6 | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
 
 ## 3. RNF verificados junto
 
