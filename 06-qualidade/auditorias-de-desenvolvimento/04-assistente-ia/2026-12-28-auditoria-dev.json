@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
   "titulo": "04-assistente-ia",
-  "gerado_em": "2026-12-28T02:53:34",
-  "sha": "16fa238ba",
+  "gerado_em": "2026-12-28T03:16:04",
+  "sha": "ef87a5ffd",
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -27,7 +27,7 @@
         {
           "componente": "servico-identidade-familia",
           "caminho": "11-especificacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-001/servico-identidade-familia.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -73,6 +73,14 @@
           "onde": "Local Node 24",
           "resultado": "84 passou / 0 falhou / 0 pulou (servidor do MCP)",
           "evidencia": "[PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967)"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-28",
+          "sha": "4b1ba9ce7",
+          "onde": "Local Node 24",
+          "resultado": "476 passou / 0 falhou / 0 pulou (serviço de identidade e família)",
+          "evidencia": "PR do acesso e do token, a abrir"
         }
       ],
       "a_revalidar": null,
@@ -87,72 +95,158 @@
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C01 Nasce desligado: no tool reads or changes anything",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.588765286",
+            "tempo": "0.63412087",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C02 Liberar um membro não libera a família",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.037919191",
+            "tempo": "0.037637992",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C04 Acesso retirado: the next call is refused, with the same login",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.013421654",
+            "tempo": "0.015096759",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C06 the access does not go to another family",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.013465809",
+            "tempo": "0.0310174",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C05 Dependente não entra, even if the access were on record",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.010545322",
+            "tempo": "0.01448974",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-001] C07 Assistente pausado: nothing is read, and the same client goes on after the pause",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.014384608",
+            "tempo": "0.025357822",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          }
+        ],
+        "servico-identidade-familia": [
+          {
+            "nome": "who comes in by the MCP > [RF-IA-MCP-001] C01 Nasce desligado",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.222199843",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "who comes in by the MCP > [RF-IA-MCP-001] C02 Liberar um membro não libera a família",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.160138767",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "who comes in by the MCP > [RF-IA-MCP-001] C03 O administrador da família não libera: no command of the app grants it",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.060310725",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "who comes in by the MCP > [RF-IA-MCP-001] C04 Acesso retirado: the next call is refused, and a new grant does not bring the old login back",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.101785546",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "who comes in by the MCP > [RF-IA-MCP-001] C04 a new grant asks for the notice again",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.099664686",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "who comes in by the MCP > [RF-IA-MCP-001] C05 Dependente não entra, even if the access were on record",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.07762344",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "who comes in by the MCP > [RF-IA-MCP-001] C06 Saída da família: the access and the notice end, and another family does not bring them back",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.089296944",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ]
@@ -186,10 +280,10 @@
               "criterio": "C01 Nasce desligado",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -217,10 +311,10 @@
               "criterio": "C02 Liberar um membro não libera a família",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -266,10 +360,10 @@
               "criterio": "C03 O administrador da família não libera",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             },
             {
               "criterio": "C03 O administrador da família não libera",
@@ -311,10 +405,10 @@
               "criterio": "C04 Acesso retirado",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -342,10 +436,10 @@
               "criterio": "C05 Dependente não entra",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -373,10 +467,10 @@
               "criterio": "C06 Saída da família",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -384,7 +478,7 @@
             "app-ios",
             "web-app"
           ],
-          "status": "falha",
+          "status": "aviso",
           "capturas": []
         },
         {
@@ -408,10 +502,18 @@
               "onde": "CI ci-mcp-membros",
               "execucao": "E2",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C07 Assistente pausado",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "app-android",
             "app-ios",
             "web-app"
@@ -431,7 +533,7 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Serviço: a fazer; MCP: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Serviço: em implementação; MCP: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
@@ -443,7 +545,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "9/38 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
+          "detalhe": "16/38 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -461,7 +563,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Serviço, Android, iOS, Web"
+          "detalhe": "13 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -479,7 +581,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/22 caso × componente com teste na camada; faltam: C01 Unitário × id-fam, C01 E2E × mcp-mem, C02 Unitário × id-fam, C02 E2E × mcp-mem, C03 Unitário × id-fam, C03 Mockado × and, C03 Mockado × ios, C03 Mockado × web…"
+          "detalhe": "14/22 caso × componente com teste na camada; faltam: C01 E2E × mcp-mem, C02 E2E × mcp-mem, C03 Mockado × and, C03 Mockado × ios, C03 Mockado × web, C04 E2E × mcp-mem, C05 E2E × mcp-mem, C06 E2E × mcp-mem"
         }
       ],
       "sem_linha": [
@@ -561,11 +663,6 @@
         {
           "cenario": "C07",
           "titulo": "Assistente pausado",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C07",
-          "titulo": "Assistente pausado",
           "componente": "app-android"
         },
         {
@@ -583,14 +680,6 @@
       "casos_faltas": [
         {
           "caso": "C01",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Nasce desligado",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
           "camada": "e2e",
           "abrev": "mcp-mem",
           "componente": "mcp-membros",
@@ -599,27 +688,11 @@
         },
         {
           "caso": "C02",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Liberar um membro não libera a família",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
           "camada": "e2e",
           "abrev": "mcp-mem",
           "componente": "mcp-membros",
           "titulo": "Liberar um membro não libera a família",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "O administrador da família não libera",
-          "motivo": ""
         },
         {
           "caso": "C03",
@@ -647,14 +720,6 @@
         },
         {
           "caso": "C04",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Acesso retirado",
-          "motivo": ""
-        },
-        {
-          "caso": "C04",
           "camada": "e2e",
           "abrev": "mcp-mem",
           "componente": "mcp-membros",
@@ -663,27 +728,11 @@
         },
         {
           "caso": "C05",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Dependente não entra",
-          "motivo": ""
-        },
-        {
-          "caso": "C05",
           "camada": "e2e",
           "abrev": "mcp-mem",
           "componente": "mcp-membros",
           "titulo": "Dependente não entra",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C06",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Saída da família",
-          "motivo": ""
         },
         {
           "caso": "C06",
@@ -706,7 +755,7 @@
               ],
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -730,7 +779,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -754,7 +803,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -784,7 +833,7 @@
               ],
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -808,7 +857,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -832,7 +881,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -956,168 +1005,168 @@
             "nome": "access to the server, on every call > [RF-IA-MCP-002] C09 Conta de e-mail e senha: with the Google of another e-mail, the client hears that there is no access",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.011351277",
+            "tempo": "0.015521202",
             "criterios": [
               "C09"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C01 Conectar: publishes where to sign in, and then acts as the person",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.424215634",
+            "tempo": "0.441511173",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C04 Sem login: 401 with the address of the metadata",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.010864446",
+            "tempo": "0.007081862",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C05 Cliente fora da lista",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.028708307",
+            "tempo": "0.023100299",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one of the operators’ pool",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.007609472",
+            "tempo": "0.011156081",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one of the app, without an audience",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.007659978",
+            "tempo": "0.00972847",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one issued to another server",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.007346987",
+            "tempo": "0.008362982",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one without the scope",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.009773381",
+            "tempo": "0.012548095",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one with a longer scope that only looks like it",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.008657132",
+            "tempo": "0.008031153",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one expired",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.010009328",
+            "tempo": "0.009379088",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one of identity",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.009571355",
+            "tempo": "0.010831438",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one that nobody could disconnect",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.01039838",
+            "tempo": "0.012120352",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one without the time of the login",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.010770093",
+            "tempo": "0.010023426",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-IA-MCP-002] C06 Token de outro lugar: refuses one with a forged signature",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.010349613",
+            "tempo": "0.008164605",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ],
@@ -1126,70 +1175,70 @@
             "nome": "token of the member MCP (RF-IA-MCP-002) > [RF-IA-MCP-002] O token não leva dados pessoais: by the address of its document",
             "classe": "tests/rf-ia-mcp-002.test.ts",
             "status": "passou",
-            "tempo": "0.003107056",
+            "tempo": "0.003133756",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "token of the member MCP (RF-IA-MCP-002) > [RF-IA-MCP-002] O token não leva dados pessoais: when the event has no scopes",
             "classe": "tests/rf-ia-mcp-002.test.ts",
             "status": "passou",
-            "tempo": "0.000522902",
+            "tempo": "0.000609599",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "token of the member MCP (RF-IA-MCP-002) > [RF-IA-MCP-002] O token não leva dados pessoais: when the event has the id of the app client",
             "classe": "tests/rf-ia-mcp-002.test.ts",
             "status": "passou",
-            "tempo": "0.000280219",
+            "tempo": "0.000243414",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "token of the member MCP (RF-IA-MCP-002) > [RF-IA-MCP-002] O token não leva dados pessoais: on a renewal",
             "classe": "tests/rf-ia-mcp-002.test.ts",
             "status": "passou",
-            "tempo": "0.000224142",
+            "tempo": "0.000430005",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "token of the member MCP (RF-IA-MCP-002) > [RF-IA-MCP-002] O token não leva dados pessoais: the apps keep theirs",
             "classe": "tests/rf-ia-mcp-002.test.ts",
             "status": "passou",
-            "tempo": "0.000850924",
+            "tempo": "0.000867177",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "token of the member MCP (RF-IA-MCP-002) > [RF-IA-MCP-002] Conta de e-mail e senha: with Google linked, the token is of the same account; another e-mail follows the usual rules",
             "classe": "tests/rf-ia-mcp-002.test.ts",
             "status": "passou",
-            "tempo": "0.000962409",
+            "tempo": "0.000844027",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "token of the member MCP (RF-IA-MCP-002) > [RF-IA-MCP-002] O token do cliente não abre o resto: the API refuses it even with no authorizer in front",
             "classe": "tests/rf-ia-mcp-002.test.ts",
             "status": "passou",
-            "tempo": "0.124128766",
+            "tempo": "0.139052068",
             "criterios": [],
             "suite": "identidade-familia-query-side",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ]
@@ -2090,7 +2139,7 @@
         {
           "componente": "servico-identidade-familia",
           "caminho": "11-especificacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-003/servico-identidade-familia.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -2136,6 +2185,14 @@
           "onde": "Local Node 24",
           "resultado": "84 passou / 0 falhou / 0 pulou (servidor do MCP)",
           "evidencia": "[PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967)"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-28",
+          "sha": "4b1ba9ce7",
+          "onde": "Local Node 24",
+          "resultado": "476 passou / 0 falhou / 0 pulou (serviço de identidade e família)",
+          "evidencia": "PR do acesso e do token, a abrir"
         }
       ],
       "a_revalidar": null,
@@ -2150,24 +2207,86 @@
             "nome": "access to the server, on every call > [RF-IA-MCP-003] C02 Sem aceite não funciona: says where the notice is in the app",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.011533176",
+            "tempo": "0.017023751",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "access to the server, on every call > [RF-IA-MCP-003] C04 Voltar atrás: an ended connection has to sign in again",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.019708338",
+            "tempo": "0.024662078",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          }
+        ],
+        "servico-identidade-familia": [
+          {
+            "nome": "notice of the data that leaves the app > [RF-IA-MCP-003] C03 Aceite registrado: with the date and the version of the text",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.075442644",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "notice of the data that leaves the app > [RF-IA-MCP-003] C03 only the text in force, and only a time zone that exists",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.085498232",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "notice of the data that leaves the app > [RF-IA-MCP-003] C04 Voltar atrás: every client goes, also one that had not called yet",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.063260057",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "notice of the data that leaves the app > [RF-IA-MCP-003] C05 Texto novo: asked for again until the person accepts the new one",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.062954986",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "the access of the person to the MCP > [RF-IA-MCP-003] C03 Aceite registrado: which text is in force, and which one was accepted and when",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.127990107",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "identidade-familia-query-side",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ]
@@ -2214,11 +2333,18 @@
               "onde": "—",
               "execucao": "—",
               "resultado": "N/A"
+            },
+            {
+              "criterio": "C01 Aviso",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
+          "sem_linha": [],
           "status": "aviso",
           "capturas": []
         },
@@ -2243,10 +2369,18 @@
               "onde": "CI ci-mcp-membros",
               "execucao": "E2",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Sem aceite não funciona",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
           "sem_linha": [
-            "servico-identidade-familia",
             "app-android",
             "app-ios",
             "web-app"
@@ -2289,10 +2423,10 @@
               "criterio": "C03 Aceite registrado",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             },
             {
               "criterio": "C03 Aceite registrado",
@@ -2352,10 +2486,10 @@
               "criterio": "C04 Voltar atrás",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [],
@@ -2397,10 +2531,10 @@
               "criterio": "C05 Texto novo",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             },
             {
               "criterio": "C05 Texto novo",
@@ -2428,7 +2562,7 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Serviço: a fazer; MCP: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Serviço: em implementação; MCP: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
@@ -2440,7 +2574,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "6/26 linhas critério × componente; sem linha no registro: C01 × Serviço, C02 × Serviço, C02 × Android, C02 × iOS, C02 × Web (`auditoria_dev.py ligar`)"
+          "detalhe": "11/26 linhas critério × componente; sem linha no registro: C02 × Android, C02 × iOS, C02 × Web (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -2458,7 +2592,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Serviço, Android, iOS, Web"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -2476,20 +2610,10 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/29 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C02 E2E × mcp-mem, C03 Unitário × id-fam…"
+          "detalhe": "6/29 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C02 E2E × mcp-mem, C03 Mockado × and…"
         }
       ],
       "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Aviso",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Sem aceite não funciona",
-          "componente": "servico-identidade-familia"
-        },
         {
           "cenario": "C02",
           "titulo": "Sem aceite não funciona",
@@ -2566,14 +2690,6 @@
         },
         {
           "caso": "C03",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Aceite registrado",
-          "motivo": ""
-        },
-        {
-          "caso": "C03",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
@@ -2619,14 +2735,6 @@
           "componente": "web-app",
           "titulo": "Aceite registrado",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C04",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Voltar atrás",
-          "motivo": ""
         },
         {
           "caso": "C04",
@@ -2683,14 +2791,6 @@
           "componente": "mcp-membros",
           "titulo": "Voltar atrás",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C05",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Texto novo",
-          "motivo": ""
         },
         {
           "caso": "C05",
@@ -2783,7 +2883,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -2823,7 +2923,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ],
               [
                 "mcp-mem",
@@ -2871,7 +2971,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -2907,7 +3007,7 @@
         {
           "componente": "servico-identidade-familia",
           "caminho": "11-especificacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-004/servico-identidade-familia.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -2935,6 +3035,14 @@
           "onde": "Local Node 24",
           "resultado": "84 passou / 0 falhou / 0 pulou (servidor do MCP)",
           "evidencia": "[PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967)"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-28",
+          "sha": "4b1ba9ce7",
+          "onde": "Local Node 24",
+          "resultado": "476 passou / 0 falhou / 0 pulou (serviço de identidade e família)",
+          "evidencia": "PR do acesso e do token, a abrir"
         }
       ],
       "a_revalidar": null,
@@ -2949,158 +3057,184 @@
             "nome": "tools of the assistant > [RF-IA-MCP-004] C03 Lista conforme o papel",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.086373079",
+            "tempo": "0.062936283",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "tools of the assistant > [RF-IA-MCP-004] C06 Ferramentas de proposta ficam de fora, and nothing speaks of them",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.02968484",
+            "tempo": "0.038757817",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C02 Alterar: what is logged is in the diary",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.845453187",
+            "tempo": "0.897098714",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C04 O serviço dá a palavra final",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.224084044",
+            "tempo": "0.245128534",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C05 Outra família",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.14488674",
+            "tempo": "0.141470117",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-004] C07 Ação que depende do aparelho",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.094469406",
+            "tempo": "0.081997592",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (legacy protocol) > [RF-IA-MCP-004] C01 Consultar",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.38046802",
+            "tempo": "0.418911549",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (legacy protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.052019233",
+            "tempo": "0.029755161",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (modern protocol) > [RF-IA-MCP-004] C01 Consultar",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.044942673",
+            "tempo": "0.034730611",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (modern protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.016901333",
+            "tempo": "0.024550523",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "the service has the last word > [RF-IA-MCP-004] C04 O serviço dá a palavra final: a tool of another role is refused, and nothing changes",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.025497374",
+            "tempo": "0.045407575",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "the service has the last word > [RF-IA-MCP-004] C05 Outra família: does not say whether the person exists",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.027220915",
+            "tempo": "0.032022249",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "what depends on the device > [RF-IA-MCP-004] C07 Ação que depende do aparelho: the invite is created, and its link stays in the app",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.05186932",
+            "tempo": "0.017950195",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          }
+        ],
+        "servico-identidade-familia": [
+          {
+            "nome": "what the services say to the calls of an AI client > [RF-IA-MCP-004] C04 O serviço dá a palavra final: the role of the person refuses, and nothing changes",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.037127299",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "identidade-familia-query-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "what the services say to the calls of an AI client > [RF-IA-MCP-004] C05 Outra família: a member of another family is as one that does not exist",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.070847675",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "identidade-familia-query-side",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ]
@@ -3120,12 +3254,19 @@
               "onde": "CI ci-mcp-membros",
               "execucao": "E2",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Consultar",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3140,12 +3281,19 @@
               "onde": "CI ci-mcp-membros",
               "execucao": "E2",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Alterar",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3169,12 +3317,19 @@
               "onde": "CI ci-mcp-membros",
               "execucao": "E2",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Lista conforme o papel",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3194,14 +3349,14 @@
               "criterio": "C04 O serviço dá a palavra final",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3221,14 +3376,14 @@
               "criterio": "C05 Outra família",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3243,12 +3398,19 @@
               "onde": "CI ci-mcp-membros",
               "execucao": "E2",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C06 Ferramentas de proposta ficam de fora",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3272,12 +3434,19 @@
               "onde": "CI ci-mcp-membros",
               "execucao": "E2",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C07 Ação que depende do aparelho",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -3291,8 +3460,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Serviço: a fazer; MCP: em implementação"
+          "status": "aviso",
+          "detalhe": "Serviço: em implementação; MCP: em implementação"
         },
         {
           "chave": "registro",
@@ -3303,8 +3472,8 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "9/16 linhas critério × componente; sem linha no registro: C01 × Serviço, C02 × Serviço, C03 × Serviço, C06 × Serviço, C07 × Serviço (`auditoria_dev.py ligar`)"
+          "status": "ok",
+          "detalhe": "16/16 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -3321,8 +3490,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Serviço"
+          "status": "ok",
+          "detalhe": "15 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -3340,36 +3509,10 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/18 caso × componente com teste na camada; faltam: C01 E2E × mcp-mem, C02 E2E × mcp-mem, C03 E2E × mcp-mem, C04 Unitário × id-fam, C04 E2E × mcp-mem, C05 Unitário × id-fam, C05 E2E × mcp-mem, C06 E2E × mcp-mem…"
+          "detalhe": "11/18 caso × componente com teste na camada; faltam: C01 E2E × mcp-mem, C02 E2E × mcp-mem, C03 E2E × mcp-mem, C04 E2E × mcp-mem, C05 E2E × mcp-mem, C06 E2E × mcp-mem, C07 E2E × mcp-mem"
         }
       ],
-      "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Consultar",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Alterar",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Lista conforme o papel",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C06",
-          "titulo": "Ferramentas de proposta ficam de fora",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C07",
-          "titulo": "Ação que depende do aparelho",
-          "componente": "servico-identidade-familia"
-        }
-      ],
+      "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -3398,27 +3541,11 @@
         },
         {
           "caso": "C04",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "O serviço dá a palavra final",
-          "motivo": ""
-        },
-        {
-          "caso": "C04",
           "camada": "e2e",
           "abrev": "mcp-mem",
           "componente": "mcp-membros",
           "titulo": "O serviço dá a palavra final",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C05",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Outra família",
-          "motivo": ""
         },
         {
           "caso": "C05",
@@ -3513,7 +3640,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -3537,7 +3664,7 @@
             "unitário": [
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -3648,182 +3775,182 @@
             "nome": "two steps > [RF-IA-MCP-005] C01 Prévia primeiro: what goes away, in the words of the app, and nothing changes",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.510893039",
+            "tempo": "0.405047327",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C02 Confirmar: made once",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.04201112",
+            "tempo": "0.038938548",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C03 Confirmação que não vale: late, of another client, person or data",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.065533774",
+            "tempo": "0.066946338",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C03 asks again when what is there is no longer what the person saw",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.022536456",
+            "tempo": "0.022151319",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C04 Só no app: says where, and reads nothing",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.024120051",
+            "tempo": "0.018926823",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C06 Exigência a mais da equipe: only ever raises the level",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.029718154",
+            "tempo": "0.05333187",
             "criterios": [
               "C06"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C07 Muitas alterações seguidas: the 6th in 5 minutes has a preview, over all the clients",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.072825713",
+            "tempo": "0.065491265",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-IA-MCP-005] C01 no tool of simple or reinforced confirmation sends a command on its first call (RNF-MCPMEM-SEG-004)",
             "classe": "tests/confirmation.test.ts",
             "status": "passou",
-            "tempo": "0.108092965",
+            "tempo": "0.100243334",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in DynamoDB > [RF-IA-MCP-005] C07 gives 5 free changes in 5 minutes, also to calls at the same time",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.002344844",
+            "tempo": "0.002019096",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in DynamoDB > [RF-IA-MCP-005] C03 uses a confirmation once, in time, and only as it was given",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.000658349",
+            "tempo": "0.000761045",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in memory > [RF-IA-MCP-005] C07 gives 5 free changes in 5 minutes, also to calls at the same time",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.000488069",
+            "tempo": "0.000766112",
             "criterios": [
               "C07"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in memory > [RF-IA-MCP-005] C03 uses a confirmation once, in time, and only as it was given",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.000264136",
+            "tempo": "0.000356236",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "over the real services > [RF-IA-MCP-005] C02 Confirmar: a recipe created here is deleted once",
             "classe": "tests/real-services.test.ts",
             "status": "passou",
-            "tempo": "0.298195259",
+            "tempo": "0.296730509",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (legacy protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.052019233",
+            "tempo": "0.029755161",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "with the official client (modern protocol) > [RF-IA-MCP-004] C02 Alterar, [RF-IA-MCP-005] C05 Sem confirmação: made at once, for the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.016901333",
+            "tempo": "0.024550523",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ]
@@ -4824,7 +4951,7 @@
         {
           "componente": "servico-identidade-familia",
           "caminho": "11-especificacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-007/servico-identidade-familia.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -4870,6 +4997,14 @@
           "onde": "Local Node 24",
           "resultado": "84 passou / 0 falhou / 0 pulou (servidor do MCP)",
           "evidencia": "[PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967)"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-28",
+          "sha": "4b1ba9ce7",
+          "onde": "Local Node 24",
+          "resultado": "476 passou / 0 falhou / 0 pulou (serviço de identidade e família)",
+          "evidencia": "PR do acesso e do token, a abrir"
         }
       ],
       "a_revalidar": null,
@@ -4884,12 +5019,38 @@
             "nome": "access to the server, on every call > [RF-IA-MCP-007] C02 Desconectar: an ended connection has to sign in again",
             "classe": "tests/access.test.ts",
             "status": "passou",
-            "tempo": "0.041641168",
+            "tempo": "0.033050004",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          }
+        ],
+        "servico-identidade-familia": [
+          {
+            "nome": "AI clients of the person > [RF-IA-MCP-007] C02 Desconectar: that one is refused, and the access goes on for a new connection",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.056548829",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "AI clients of the person > [RF-IA-MCP-007] C02 only the person, and only a client of theirs",
+            "classe": "tests/rf-ia-mcp-access.test.ts",
+            "status": "passou",
+            "tempo": "0.065336069",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "identidade-familia-command-side",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ]
@@ -4936,11 +5097,18 @@
               "onde": "—",
               "execucao": "—",
               "resultado": "N/A"
+            },
+            {
+              "criterio": "C01 Lista",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
+          "sem_linha": [],
           "status": "aviso",
           "capturas": []
         },
@@ -4988,10 +5156,10 @@
               "criterio": "C02 Desconectar",
               "componente": "id-fam",
               "nivel": "unitário",
-              "teste": "N/A — ainda não implementado neste componente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts`",
+              "onde": "CI ci-servicos",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [],
@@ -5037,11 +5205,18 @@
               "onde": "—",
               "execucao": "—",
               "resultado": "N/A"
+            },
+            {
+              "criterio": "C03 Nenhum cliente",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
+          "sem_linha": [],
           "status": "aviso",
           "capturas": []
         },
@@ -5084,11 +5259,18 @@
               "onde": "—",
               "execucao": "—",
               "resultado": "N/A"
+            },
+            {
+              "criterio": "C04 Acesso retirado pela equipe",
+              "componente": "id-fam",
+              "nivel": "N/A",
+              "teste": "N/A — sem caso neste componente (tabela de casos de teste do RF)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "N/A"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
+          "sem_linha": [],
           "status": "aviso",
           "capturas": []
         }
@@ -5104,7 +5286,7 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Serviço: a fazer; MCP: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Serviço: em implementação; MCP: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
@@ -5116,7 +5298,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "4/20 linhas critério × componente; sem linha no registro: C01 × Serviço, C03 × Serviço, C04 × Serviço (`auditoria_dev.py ligar`)"
+          "detalhe": "8/20 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -5134,7 +5316,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "1 teste(s) passaram; sem resultado de: Serviço, Android, iOS, Web"
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -5152,26 +5334,10 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/30 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C02 Unitário × id-fam, C02 Mockado × and…"
+          "detalhe": "2/30 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C02 Mockado × and, C02 Mockado × ios…"
         }
       ],
-      "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Lista",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Nenhum cliente",
-          "componente": "servico-identidade-familia"
-        },
-        {
-          "cenario": "C04",
-          "titulo": "Acesso retirado pela equipe",
-          "componente": "servico-identidade-familia"
-        }
-      ],
+      "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -5220,14 +5386,6 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Lista",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "unitário",
-          "abrev": "id-fam",
-          "componente": "servico-identidade-familia",
-          "titulo": "Desconectar",
           "motivo": ""
         },
         {
@@ -5453,7 +5611,7 @@
               ],
               [
                 "id-fam",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -5626,96 +5784,96 @@
             "nome": "what the server keeps, in DynamoDB > [RF-IA-MCP-008] C02 counts the calls of the minute and of the day",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.042682384",
+            "tempo": "0.05095664",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "what the server keeps, in memory > [RF-IA-MCP-008] C02 counts the calls of the minute and of the day",
             "classe": "tests/dynamo-member-store.test.ts",
             "status": "passou",
-            "tempo": "0.008586149",
+            "tempo": "0.00632787",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "the service has the last word > [RF-IA-MCP-008] C01 Regra do app: the code and the message of the service",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.015265534",
+            "tempo": "0.023875357",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C03 Texto dos dados não é instrução",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.02026998",
+            "tempo": "0.018659835",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C04 Resposta longa: pages of 100, to the last item",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.029116524",
+            "tempo": "0.023277592",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C04 leaves the pages of a contract that has them to the service, which gives 100 at most",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.017512627",
+            "tempo": "0.012805491",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C02 Limite de chamadas: 60 in a minute, over all the clients of the person",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.220251102",
+            "tempo": "0.228704717",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           },
           {
             "nome": "content and size of the answers > [RF-IA-MCP-008] C05 Não gasta o teto do assistente: nothing goes to the assistant nor to a model",
             "classe": "tests/tools.test.ts",
             "status": "passou",
-            "tempo": "0.015148711",
+            "tempo": "0.01847292",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-membros",
-            "sha": "16fa238ba",
+            "sha": "ef87a5ffd",
             "sha_publicado": ""
           }
         ]
@@ -35819,6 +35977,34 @@
             "sha": "16fa238ba",
             "sha_publicado": ""
           }
+        ],
+        "servico-alimentacao": [
+          {
+            "nome": "RF-IA-CONVERSA-016 Cartões de visualização > [RF-IA-CONVERSA-016] C07 Sem dados",
+            "classe": "tests/rf-ia-conversa-016.test.ts",
+            "status": "passou",
+            "tempo": "0.557179188",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "alimentacao-query-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          }
+        ],
+        "servico-saude": [
+          {
+            "nome": "RF-IA-CONVERSA-016 Cartões de visualização > [RF-IA-CONVERSA-016] C07 Sem dados",
+            "classe": "tests/rf-ia-conversa-016.test.ts",
+            "status": "passou",
+            "tempo": "0.220779718",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "saude-query-side",
+            "sha": "ef87a5ffd",
+            "sha_publicado": ""
+          }
         ]
       },
       "capturas": [
@@ -36434,7 +36620,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, servico-saude, Android, iOS, Web"
+          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -42686,7 +42872,7 @@
     "parciais": 57,
     "nao_iniciados": 3,
     "cenarios": 305,
-    "cenarios_ok": 60,
+    "cenarios_ok": 67,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
@@ -42699,8 +42885,8 @@
       "specs": {
         "rotulo": "Specs implementadas em todos os componentes",
         "ok": 0,
-        "aviso": 14,
-        "falha": 45,
+        "aviso": 15,
+        "falha": 44,
         "na": 1,
         "adiado": 0
       },
@@ -42714,8 +42900,8 @@
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 14,
-        "aviso": 43,
+        "ok": 15,
+        "aviso": 42,
         "falha": 0,
         "na": 3,
         "adiado": 0
@@ -42738,8 +42924,8 @@
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 14,
-        "aviso": 42,
+        "ok": 15,
+        "aviso": 41,
         "falha": 4,
         "na": 0,
         "adiado": 0
@@ -42789,13 +42975,27 @@
       "componente": "mcp-membros",
       "nome": "mcp-membros",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/mcp-membros__mcp-membros.xml",
-      "passou": 84,
+      "passou": 96,
       "falhou": 0,
       "pulou": 0,
-      "total": 84,
-      "sha": "16fa238ba",
-      "data": "2026-12-28T02:52:54",
+      "total": 96,
+      "sha": "ef87a5ffd",
+      "data": "2026-12-28T03:13:02",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/mcp-membros__mcp-membros.xml",
+      "codigo_saida": 0,
+      "maquina": "Linux"
+    },
+    {
+      "componente": "servico-alimentacao",
+      "nome": "alimentacao-query-side",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-alimentacao__alimentacao-query-side.xml",
+      "passou": 357,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 357,
+      "sha": "ef87a5ffd",
+      "data": "2026-12-28T03:14:35",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-alimentacao__alimentacao-query-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
     },
@@ -42803,12 +43003,12 @@
       "componente": "servico-identidade-familia",
       "nome": "identidade-familia-command-side",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-identidade-familia__identidade-familia-command-side.xml",
-      "passou": 260,
+      "passou": 288,
       "falhou": 0,
       "pulou": 0,
-      "total": 260,
-      "sha": "16fa238ba",
-      "data": "2026-12-28T02:53:09",
+      "total": 288,
+      "sha": "ef87a5ffd",
+      "data": "2026-12-28T03:13:17",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-identidade-familia__identidade-familia-command-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -42817,13 +43017,27 @@
       "componente": "servico-identidade-familia",
       "nome": "identidade-familia-query-side",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-identidade-familia__identidade-familia-query-side.xml",
-      "passou": 180,
+      "passou": 188,
       "falhou": 0,
       "pulou": 0,
-      "total": 180,
-      "sha": "16fa238ba",
-      "data": "2026-12-28T02:53:16",
+      "total": 188,
+      "sha": "ef87a5ffd",
+      "data": "2026-12-28T03:13:25",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-identidade-familia__identidade-familia-query-side.xml",
+      "codigo_saida": 0,
+      "maquina": "Linux"
+    },
+    {
+      "componente": "servico-saude",
+      "nome": "saude-query-side",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-saude__saude-query-side.xml",
+      "passou": 184,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 184,
+      "sha": "ef87a5ffd",
+      "data": "2026-12-28T03:14:48",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/servico-saude__saude-query-side.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
     }
@@ -61516,19 +61730,19 @@
       "id": "04/acesso-por-mcp",
       "completos": 0,
       "total": 9,
-      "faltam": 376
+      "faltam": 335
     },
     {
       "id": "04/acompanhamento-de-treino",
       "completos": 0,
       "total": 8,
-      "faltam": 393
+      "faltam": 392
     },
     {
       "id": "04/cardapio-por-pedido",
       "completos": 0,
       "total": 1,
-      "faltam": 60
+      "faltam": 59
     },
     {
       "id": "04/catalogo-de-ferramentas",
@@ -61546,25 +61760,25 @@
       "id": "04/conversacao",
       "completos": 0,
       "total": 18,
-      "faltam": 771
+      "faltam": 767
     },
     {
       "id": "04/planos-de-treino",
       "completos": 0,
       "total": 1,
-      "faltam": 93
+      "faltam": 92
     },
     {
       "id": "04/receita-por-foto-ou-texto",
       "completos": 0,
       "total": 1,
-      "faltam": 89
+      "faltam": 88
     },
     {
       "id": "04/registro-alimentar",
       "completos": 0,
       "total": 1,
-      "faltam": 81
+      "faltam": 80
     }
   ]
 }

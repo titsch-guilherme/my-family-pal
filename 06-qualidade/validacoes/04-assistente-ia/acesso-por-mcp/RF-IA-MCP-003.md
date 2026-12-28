@@ -51,8 +51,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Aviso | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C01 Aviso | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Sem aceite não funciona | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C02 Sem aceite não funciona | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Sem aceite não funciona | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Aceite registrado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -77,7 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 | E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
-| E3 | 2026-12-28 | a78c8d11b | Local Node 24 | 467 passou / 0 falhou / 0 pulou (serviço de identidade e família) | PR da conferência do acesso, a abrir |
+| E3 | 2026-12-28 | 4b1ba9ce7 | Local Node 24 | 476 passou / 0 falhou / 0 pulou (serviço de identidade e família) | PR do acesso e do token, a abrir |
 
 ## 3. RNF verificados junto
 
