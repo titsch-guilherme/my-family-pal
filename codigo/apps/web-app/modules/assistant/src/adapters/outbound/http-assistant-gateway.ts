@@ -168,7 +168,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
         (minVersion) => query<McpAccess>(api, { service: 'family', name: 'GetMyMcpAccess', params: minVersion === undefined ? {} : { minVersion }, ...(signal ? { signal } : {}) }),
         signal,
       ),
-    acceptMcpNotice: (noticeVersion) => changeMcp('AcceptMcpNotice', { noticeVersion }),
+    acceptMcpNotice: (noticeVersion) => changeMcp('AcceptMcpNotice', { noticeVersion, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
     withdrawMcpNotice: () => changeMcp('WithdrawMcpNotice', {}),
     disconnectMcpClient: (connectionId) =>
       changeMcp('DisconnectMcpClient', { connectionId }).catch((error: unknown) => {
