@@ -5813,6 +5813,35 @@ export const CREATION_DEFINITIONS: readonly ToolDefinition[] = [
                   "fatG"
                 ],
                 "description": "Calorias e macros."
+              },
+              "ingredientAmounts": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 60,
+                "description": "Ingredientes mudados ou tirados neste registro, numa receita ou num alimento composto. Só os que mudaram; os outros ficam na quantidade da receita. Não muda a receita nem o cardápio. Ausente: a quantidade da receita.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "foodId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Alimento do ingrediente."
+                    },
+                    "amount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 50000,
+                      "multipleOf": 0.01,
+                      "description": "Quanto a pessoa comeu, em g ou mL, na porção inteira do registro; 0 tira o ingrediente."
+                    }
+                  },
+                  "required": [
+                    "foodId",
+                    "amount"
+                  ]
+                }
               }
             },
             "required": [
