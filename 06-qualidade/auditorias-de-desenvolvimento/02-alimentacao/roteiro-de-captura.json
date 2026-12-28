@@ -573,7 +573,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=afternoon_snack&recipe=receita-frango-ao-curry-com-arroz",
+    "rota": "diary/add?meal=afternoon_snack&recipe=receita-frango-ao-curry-com-arroz&persona=sem-flexivel",
     "tamanhos": [
      "compact",
      "medium",
@@ -836,6 +836,41 @@
     ]
    },
    "como_chegar": "AdicionarAlimento, estado `caloriasRapidas` do protótipo: Calorias rápidas"
+  },
+  {
+   "id": "adicionar-alimento-receita-flexivel",
+   "tela": "AdicionarAlimento",
+   "estado": "receitaFlexivel",
+   "rfs": [
+    "RF-ALI-DIARIO-019"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Registrar uma receita com ingredientes flexíveis",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?meal=lunch&recipe=receita-frango-ao-curry-com-arroz&persona=antes-do-almoco",
+    "passos": [
+     {
+      "pausa": 800
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `receitaFlexivel` do protótipo: Registrar uma receita com ingredientes flexíveis"
   },
   {
    "id": "alimentos-lista",
@@ -3914,11 +3949,13 @@
    "tela": "Diario",
    "estado": "registrarPlanejado",
    "rfs": [
-    "RF-ALI-DIARIO-006"
+    "RF-ALI-DIARIO-006",
+    "RF-ALI-DIARIO-019"
    ],
    "criterios": [
-    "C01",
-    "C02"
+    "RF-ALI-DIARIO-006:C01",
+    "RF-ALI-DIARIO-006:C02",
+    "RF-ALI-DIARIO-019:C05"
    ],
    "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
    "plataformas": [
@@ -4520,6 +4557,354 @@
     ]
    },
    "como_chegar": "Diario, estado `maisAcoes` do protótipo: Mais ações do diário"
+  },
+  {
+   "id": "diario-registrar-flexivel",
+   "tela": "Diario",
+   "estado": "registrarFlexivel",
+   "rfs": [
+    "RF-ALI-DIARIO-019"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=antes-do-almoco",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `registrarFlexivel` do protótipo: Comi o planejado com uma barra para cada ingrediente flexível"
+  },
+  {
+   "id": "diario-registrar-outros",
+   "tela": "Diario",
+   "estado": "registrarOutros",
+   "rfs": [
+    "RF-ALI-DIARIO-019"
+   ],
+   "criterios": [
+    "C10"
+   ],
+   "descricao": "Outros ingredientes abertos na folha do planejado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=antes-do-almoco",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": "Outros ingredientes"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `registrarOutros` do protótipo: Outros ingredientes abertos na folha do planejado"
+  },
+  {
+   "id": "diario-registrar-sem-ingrediente",
+   "tela": "Diario",
+   "estado": "registrarSemIngrediente",
+   "rfs": [
+    "RF-ALI-DIARIO-019"
+   ],
+   "criterios": [
+    "C09"
+   ],
+   "descricao": "Registrar o almoço sem o creme de leite",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=antes-do-almoco",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": "Outros ingredientes"
+     },
+     {
+      "tocar": "Creme de leite"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `registrarSemIngrediente` do protótipo: Registrar o almoço sem o creme de leite"
+  },
+  {
+   "id": "diario-ingredientes",
+   "tela": "Diario",
+   "estado": "ingredientes",
+   "rolar_ate": "Peito de frango",
+   "rfs": [
+    "RF-ALI-DIARIO-018"
+   ],
+   "criterios": [
+    "C01",
+    "C03",
+    "C04"
+   ],
+   "descricao": "Prato registrado com os ingredientes",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=antes-do-almoco",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": "Registrar tudo"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `ingredientes` do protótipo: Prato registrado com os ingredientes"
+  },
+  {
+   "id": "diario-ingredientes-abertos",
+   "tela": "Diario",
+   "estado": "ingredientesAbertos",
+   "rolar_ate": "Cebola",
+   "rfs": [
+    "RF-ALI-DIARIO-018"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Lista de ingredientes aberta no cartão",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=antes-do-almoco",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": "Registrar tudo"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "clicar": "Mais 3 ingredientes"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `ingredientesAbertos` do protótipo: Lista de ingredientes aberta no cartão"
+  },
+  {
+   "id": "diario-ingredientes-sem-um",
+   "tela": "Diario",
+   "estado": "ingredientesSemUm",
+   "rolar_ate": "Leite de coco",
+   "rfs": [
+    "RF-ALI-DIARIO-018",
+    "RF-ALI-DIARIO-019"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-018:C01",
+    "RF-ALI-DIARIO-019:C09"
+   ],
+   "descricao": "O prato no diário sem o ingrediente que foi tirado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=antes-do-almoco",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": "Outros ingredientes"
+     },
+     {
+      "tocar": "Creme de leite"
+     },
+     {
+      "clicar": "Registrar tudo"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `ingredientesSemUm` do protótipo: O prato no diário sem o ingrediente que foi tirado"
+  },
+  {
+   "id": "diario-editar-flexivel",
+   "tela": "Diario",
+   "estado": "editarFlexivel",
+   "rfs": [
+    "RF-ALI-DIARIO-019"
+   ],
+   "criterios": [
+    "C06"
+   ],
+   "descricao": "Alterar um registro com ingredientes flexíveis",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=antes-do-almoco",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": "Registrar tudo"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "clicar": "Frango ao curry com arroz"
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": "Alterar"
+     },
+     {
+      "pausa": 1200
+     },
+     {
+      "preencher": {
+       "campo": "Arroz branco cru, em gramas",
+       "valor": "60"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `editarFlexivel` do protótipo: Alterar um registro com ingredientes flexíveis"
   },
   {
    "id": "meta-nutricional-ver",

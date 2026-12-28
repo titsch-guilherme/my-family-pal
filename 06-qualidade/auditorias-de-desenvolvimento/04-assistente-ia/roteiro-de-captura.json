@@ -3491,7 +3491,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/conversations",
+    "rota": "assistant/conversations?state=comMcp",
     "tamanhos": [
      "compact",
      "medium",
@@ -3518,7 +3518,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/conversations",
+    "rota": "assistant/conversations?state=vaziaComMcp",
     "tamanhos": [
      "compact",
      "medium",
@@ -3547,7 +3547,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/actions",
+    "rota": "assistant/actions?state=mcp",
     "tamanhos": [
      "compact",
      "medium",
@@ -3574,7 +3574,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=aviso",
     "tamanhos": [
      "compact",
      "medium",
@@ -3601,7 +3601,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=avisoNovo",
     "tamanhos": [
      "compact",
      "medium",
@@ -3630,7 +3630,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=conectar",
     "tamanhos": [
      "compact",
      "medium",
@@ -3657,12 +3657,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=copiado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Copiar endereço",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"copiado\" do protótipo: Endereço copiado"
@@ -3684,7 +3695,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=conectado",
     "tamanhos": [
      "compact",
      "medium",
@@ -3711,12 +3722,20 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=desconectar",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Desconectar Claude"
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"desconectar\" do protótipo: Confirmação para desconectar"
@@ -3738,12 +3757,26 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=desconectado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Desconectar Claude"
+     },
+     {
+      "clicar": {
+       "texto": "Desconectar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"desconectado\" do protótipo: App desconectado"
@@ -3765,12 +3798,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=retirarAceite",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Retirar o aceite",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"retirarAceite\" do protótipo: Confirmação para retirar o aceite"
@@ -3792,12 +3836,29 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=aceiteRetirado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Retirar o aceite",
+       "exato": true
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Retirar e desconectar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"aceiteRetirado\" do protótipo: Aceite retirado"
@@ -3821,7 +3882,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/mcp",
+    "rota": "assistant/mcp?state=semAcesso",
     "tamanhos": [
      "compact",
      "medium",

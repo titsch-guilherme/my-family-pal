@@ -10,8 +10,9 @@ import { afterEach, vi } from 'vitest';
 import { ActionsPage } from '../src/adapters/inbound/ui/ActionsPage.tsx';
 import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.tsx';
+import { McpPage } from '../src/adapters/inbound/ui/McpPage.tsx';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
-import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary, SharedInvite } from '../src/domain/assistant-gateway.ts';
+import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary, McpAccess, SharedInvite } from '../src/domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
 import type { Dictation } from '../src/domain/dictation.ts';
 import type { Workout, WorkoutSet, WorkoutSummary } from '../src/domain/workout.ts';
@@ -133,6 +134,23 @@ export class ScriptedGateway implements AssistantGateway {
   };
   done: AssistantAction[] = [];
   actions = () => Promise.resolve([...this.done]);
+  /** What the next read says: a command changes nothing by itself. Nobody is granted, unless the test says so. */
+  mcp: McpAccess | Error = { access: 'not_granted' };
+  mcpAccess = () => (this.mcp instanceof Error ? Promise.reject(this.mcp) : Promise.resolve(this.mcp));
+  readonly mcpCommands: (readonly [name: string, value?: string | number])[] = [];
+  mcpResult: () => Promise<void> = () => Promise.resolve();
+  acceptMcpNotice = (version: number) => {
+    this.mcpCommands.push(['accept', version]);
+    return this.mcpResult();
+  };
+  withdrawMcpNotice = () => {
+    this.mcpCommands.push(['withdraw']);
+    return this.mcpResult();
+  };
+  disconnectMcpClient = (connectionId: string) => {
+    this.mcpCommands.push(['disconnect', connectionId]);
+    return this.mcpResult();
+  };
   readonly decisions: [string, Decision][] = [];
   resolution: Promise<Resolution> = Promise.resolve('confirmed');
   decide = (pendingActionId: string, decision: Decision) => {
@@ -214,6 +232,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
               <Route path="/assistant/conversations" element={<ConversationsPage />} />
               <Route path="/account/start" element={<StartOfTheApp />} />
               <Route path="/assistant/actions" element={<ActionsPage />} />
+              <Route path="/assistant/mcp" element={<McpPage />} />
             </Routes>
           </AssistantDependenciesProvider>
         </SnackbarProvider>

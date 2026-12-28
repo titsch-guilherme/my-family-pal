@@ -2,6 +2,7 @@
 // ListRecentAndFavoriteItems, GetMemberMacroTargets, GetDietaryRestrictions and their commands). Pure: the meal of
 // the hour, day arithmetic and the summary numbers the screens show (RN-ALI-DIARIO-002, -003, -004).
 
+import type { DishIngredient, IngredientAmount } from './dish.ts';
 import type { FoodIngredient, Macros } from './food.ts';
 
 export const MEALS = ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'] as const;
@@ -29,6 +30,8 @@ export interface DiaryEntry {
   readonly baseUnit?: 'g' | 'mL';
   /** Logged by "Comi o planejado" (RN-ALI-DIARIO-007), also a swapped item of kind food or recipe: "do cardápio". */
   readonly fromMenu?: boolean;
+  /** Of a recipe or composite food (RN-ALI-DIARIO-021); absent in the others and in entries from before the list. */
+  readonly ingredients?: readonly DishIngredient[];
 }
 
 export interface Targets {
@@ -59,6 +62,8 @@ export interface PlannedMeal {
   readonly portion: number;
   readonly kcal: number;
   readonly serving?: FoodServing;
+  /** What the member has of each ingredient in the menu; absent in a simple food and in the older menus. */
+  readonly ingredients?: readonly DishIngredient[];
 }
 
 /** What one serving of a food of the menu is: its default measure ("1 xícara", "100 g"). */
@@ -104,6 +109,8 @@ export interface RecipeHit {
   readonly perServing: Macros;
   readonly servings?: number;
   readonly allergens?: readonly string[];
+  /** Of the whole recipe; only when it is opened (QRY-GetRecipe). */
+  readonly ingredients?: readonly (FoodIngredient & { readonly flexible?: boolean })[];
 }
 
 export interface RecentAndFavorites {
@@ -221,6 +228,8 @@ export interface LogItem {
   readonly quantity?: number;
   readonly quickName?: string;
   readonly quick?: Macros;
+  /** The ingredients changed or taken out, in g or mL of the whole portion; the others follow the recipe (RN-ALI-DIARIO-022). */
+  readonly ingredientAmounts?: readonly IngredientAmount[];
 }
 
 /** SetMemberMacroTargets `targets`: grams are stored; percent is only the editing mode (RN-ALI-MACRO-011). */

@@ -203,6 +203,20 @@ body,
 .mfp-nutri-members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mfp-space-3); }
 .mfp-nutri-members .mfp-field__input { width: 100%; }
 .mfp-meal-card__note { margin-top: var(--mfp-space-2); }
+/* The ingredients of a dish being logged (prototype Diario `registrarFlexivel`, `registrarOutros`). */
+.mfp-nutri-bars { gap: var(--mfp-space-4); }
+.mfp-nutri-others { display: flex; flex-direction: column; gap: 8px; }
+.mfp-nutri-others__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 4px 0; border: 0; background: none; text-align: left; font: 400 15px/1.35 var(--mfp-font-sans); color: var(--mfp-text-primary); cursor: pointer; }
+.mfp-nutri-others__head > span { display: flex; flex-direction: column; gap: 2px; }
+.mfp-nutri-others__head svg { flex: none; width: 20px; height: 20px; transition: transform 160ms; }
+.mfp-nutri-others__head[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mfp-nutri-others__head:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; border-radius: 8px; }
+.mfp-nutri-others__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.mfp-nutri-others__list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--mfp-border-default); }
+.mfp-nutri-others > .mfp-button { align-self: flex-start; margin-left: -12px; }
+.mfp-nutri-log-sheet { padding: 0 16px 16px; }
+.mfp-nutri-log-sheet .mfp-energy-summary-compact { padding: 8px 12px; }
+@media (prefers-reduced-motion: reduce) { .mfp-nutri-others__head svg { transition: none; } }
 .mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
 .mfp-nutri-segmented { width: 100%; }
 /* Two actions in the dock (prototype `sx-dock`): the primary fills the width in compact, from medium both go right. */

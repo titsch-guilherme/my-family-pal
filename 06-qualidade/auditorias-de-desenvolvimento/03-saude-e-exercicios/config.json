@@ -259,77 +259,123 @@
         }
       ],
       "regra": "borda de 1,5 do chip, que o Chromium desenha com 1 no protótipo"
-    },
-    {
-      "arquivo": "ios-treinos-plano-registrado-compact-nativo.png",
-      "tela": "TreinosPlano",
-      "estado": "registrado",
-      "tamanho": "compact",
-      "tema": "claro",
-      "decisao": "DEC-2112",
-      "prototipo_hash": "17e3ff6063a73260",
-      "aderencia": 0.949,
-      "regioes": [],
-      "regra": "o protótipo deixa o próximo no Dia 2, contra o próprio aviso (DIV-2150)"
-    },
-    {
-      "arquivo": "ios-treinos-plano-registrado-large-nativo.png",
-      "tela": "TreinosPlano",
-      "estado": "registrado",
-      "tamanho": "large",
-      "tema": "claro",
-      "decisao": "DEC-2112",
-      "prototipo_hash": "17e3ff6063a73260",
-      "aderencia": 0.9442,
-      "regioes": [],
-      "regra": "o protótipo deixa o próximo no Dia 2, contra o próprio aviso (DIV-2150)"
-    },
-    {
-      "arquivo": "ios-treinos-plano-registrado-medium-nativo.png",
-      "tela": "TreinosPlano",
-      "estado": "registrado",
-      "tamanho": "medium",
-      "tema": "claro",
-      "decisao": "DEC-2112",
-      "prototipo_hash": "17e3ff6063a73260",
-      "aderencia": 0.944,
-      "regioes": [],
-      "regra": "o protótipo deixa o próximo no Dia 2, contra o próprio aviso (DIV-2150)"
     }
   ],
   "telas_por_plataforma": [],
   "adiamentos": [
     {
-      "rf": "RF-SAU-EXERCICIO-005",
+      "rf": "RF-SAU-EXECUCAO-006",
       "componentes": [
-        "app-ios"
+        "app-android"
       ],
-      "telas": [
-        "BibliotecaExercicios"
+      "casos": [
+        "C02"
       ],
       "verificacoes": [
-        "visual",
-        "design"
+        "casos"
       ],
-      "decisao": "DEC-654",
-      "gatilho": "etapa B da execução e histórico no iPhone",
-      "motivo": "O iPhone ainda não mostra o histórico de outro membro na biblioteca (captura biblioteca-exercicios-historico-membro, RF-SAU-EXERCICIO-005:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
+      "camadas": [
+        "e2e"
+      ],
+      "decisao": "DEC-2350",
+      "gatilho": "conversa do assistente no Android",
+      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app Android ainda não tem. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
     },
     {
-      "rf": "RF-SAU-EXERCICIO-006",
+      "rf": "RF-SAU-EXECUCAO-017",
+      "componentes": [
+        "app-android"
+      ],
+      "casos": [
+        "C01",
+        "C02",
+        "C03",
+        "C08"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "camadas": [
+        "e2e"
+      ],
+      "decisao": "DEC-2042",
+      "gatilho": "conversa do assistente no Android",
+      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app Android ainda não tem. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-004",
+      "componentes": [
+        "app-android"
+      ],
+      "casos": [
+        "C01"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "camadas": [
+        "e2e"
+      ],
+      "decisao": "DEC-2350",
+      "gatilho": "conversa do assistente no Android",
+      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app Android ainda não tem. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-006",
       "componentes": [
         "app-ios"
       ],
-      "telas": [
-        "ExecucaoTreino"
+      "casos": [
+        "C02"
       ],
       "verificacoes": [
-        "visual",
-        "design"
+        "casos"
       ],
-      "decisao": "DEC-654",
-      "gatilho": "etapa B da execução e histórico no iPhone",
-      "motivo": "O iPhone ainda não mostra a primeira vez de um exercício sem \"Recorde\" na execução (captura execucao-treino-primeira-vez, RF-SAU-EXERCICIO-006:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
+      "camadas": [
+        "e2e"
+      ],
+      "decisao": "DEC-2434",
+      "gatilho": "conversa do assistente no iPhone",
+      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app do iPhone ligado à API ainda não oferece. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "componentes": [
+        "app-ios"
+      ],
+      "casos": [
+        "C01",
+        "C02",
+        "C03",
+        "C08"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "camadas": [
+        "e2e"
+      ],
+      "decisao": "DEC-2434",
+      "gatilho": "conversa do assistente no iPhone",
+      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app do iPhone ligado à API ainda não oferece. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-004",
+      "componentes": [
+        "app-ios"
+      ],
+      "casos": [
+        "C01"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "camadas": [
+        "e2e"
+      ],
+      "decisao": "DEC-2434",
+      "gatilho": "conversa do assistente no iPhone",
+      "motivo": "A tela só abre por \"Abrir resumo\", do assistente, que o app do iPhone ligado à API ainda não oferece. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
     }
   ],
   "contrato": "health",
