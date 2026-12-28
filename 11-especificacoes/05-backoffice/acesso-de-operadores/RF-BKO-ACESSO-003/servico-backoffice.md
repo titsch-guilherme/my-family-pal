@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-ACESSO-003-servico-backoffice
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-003
 componente: servico-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-backoffice]
-base: 5bd8c41656c11700
-atualizado: 2026-12-24
+base: 842b3db4b467a951
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-ACESSO-003 · servico-backoffice — Um login para o frontend, a API e o MCP
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-28-r53 (2026-12-28) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-BKO-ACESSO-003` | `ca1fc371cdb2d0ed` |
 | Cenário | `API por um script` | `c3ec1f18e8064ec6` |
-| Cenário | `MCP com a sessão já aberta` | `61e372450d5deeb8` |
+| Cenário | `MCP com a sessão já aberta` | `715664c3ee935e1c` |
 | Cenário | `Sair de tudo` | `fa298753fdc745ea` |
 | Cenário | `Sessão vencida em todos os canais` | `18f5c133cc3cb895` |
 | RN | `RN-BKO-ACESSO-003` | `34ca3631accc1be2` |
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-28 | base alterada; status em implementação → a atualizar | Cenário `MCP com a sessão já aberta` (61e37245→715664c3) |

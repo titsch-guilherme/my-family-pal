@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.domain
 
+import java.time.Instant
 import java.time.LocalDate
 import kotlin.math.roundToInt
 
@@ -37,6 +38,8 @@ data class Workout(
     val manualMinutes: Int? = null,
     val copiedFrom: String? = null,
     val lastSessionOn: LocalDate? = null,
+    /** The last edit, by anyone; null when the service did not say. */
+    val updatedAt: Instant? = null,
 )
 
 /** How the targets of an exercise read (RN-SAU-TREINO-011). */
