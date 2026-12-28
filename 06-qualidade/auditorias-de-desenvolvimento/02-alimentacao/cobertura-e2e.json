@@ -4476,6 +4476,27 @@
       "jornada": "27-ingredientes-no-diario"
     },
     {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C07",
+      "titulo": "Item com restrição (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C07",
+      "titulo": "Item com restrição (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C07",
+      "titulo": "Item com restrição (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-ALI-DIARIO-007",
       "cenario": "C01",
       "titulo": "Calorias rápidas",
@@ -5264,6 +5285,48 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "20-codigo-de-barras-e-medidas"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C03",
+      "titulo": "Itens com restrição (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C03",
+      "titulo": "Itens com restrição (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C03",
+      "titulo": "Itens com restrição (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C04",
+      "titulo": "Cancelar o aviso (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C04",
+      "titulo": "Cancelar o aviso (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C04",
+      "titulo": "Cancelar o aviso (decidido em 2026-12-28, DEC-2544)",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-018",

@@ -10521,6 +10521,12 @@
         "em": "2026-12-27T16:20:47",
         "confirmado_por": "Guilherme, thread Montar o cardápio por assistente passo a passo, 2026-12-27 16:20 UTC (R35 aprovado)"
       }
+    },
+    {
+      "rodada": "2026-12-28-r36",
+      "gerada_em": "2026-12-28T12:24:12",
+      "itens": 340,
+      "registrada_em": null
     }
   ],
   "auditorias": [

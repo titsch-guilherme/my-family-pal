@@ -2572,6 +2572,12 @@
       "aprovados": 1,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-28-r22",
+      "gerada_em": "2026-12-28T12:24:12",
+      "itens": 93,
+      "registrada_em": null
     }
   ],
   "auditorias": [
