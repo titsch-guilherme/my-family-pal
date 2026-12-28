@@ -122,11 +122,31 @@ public enum FakeFoodsData {
     public static var diaryFoods: [FakeFood] { web.diaryFoods.map(\.fake) }
     /// "Today" of the diary's example data (12 Dec 2026).
     public static var today: DiaryDay { DiaryDay(iso: web.diaryToday)! }
-    public static var entries: [FakeEntry] { web.diaryEntries.map(\.fake) }
+    public static var entries: [FakeEntry] {
+        web.diaryEntries.map { e in
+            var fake = e.fake
+            // Guilherme's lunch, logged from the menu: the one dish of the day with its ingredients (RF-ALI-DIARIO-018 C01).
+            if e.entryId == "registro-005", let recipe = e.sourceId { fake.entry.ingredients = FakeDishes.planned(recipe, portion: e.quantity ?? 1) }
+            return fake
+        }
+    }
     /// Marina past her target (prototype Diario, state `acima`).
     public static var aboveTargetEntries: [FakeEntry] { web.aboveTargetEntries.map(\.fake) }
-    public static var plannedToday: [PlannedMeal] { web.plannedToday }
-    public static var plannedTodayLia: [PlannedMeal] { web.plannedTodayLia }
+    private static func withIngredients(_ plans: [PlannedMeal]) -> [PlannedMeal] {
+        plans.map { p in
+            var p = p
+            p.ingredients = FakeDishes.planned(p.recipeId, portion: p.portion)
+            return p
+        }
+    }
+    public static var plannedToday: [PlannedMeal] { withIngredients(web.plannedToday) }
+    public static var plannedTodayLia: [PlannedMeal] { withIngredients(web.plannedTodayLia) }
+    /// The curry of the menu, with 80 g of rice for Guilherme where the recipe has 46 g (prototype Diario `antesDoAlmoco`).
+    public static var plannedLunch: PlannedMeal {
+        let recipe = "receita-frango-ao-curry-com-arroz"
+        return PlannedMeal(meal: .lunch, recipeId: recipe, recipeName: "Frango ao curry com arroz", portion: 1, kcal: 743.1,
+                           ingredients: FakeDishes.planned(recipe, portion: 1, adjusted: [IngredientAmount(foodId: "alimento-arroz-branco-cru", amount: 80)]))
+    }
     public static var plannedTomorrow: [PlannedMeal] { web.plannedTomorrow }
     public static var favorites: [String: [QuickItem]] { web.favorites.mapValues { $0.map(\.item) } }
     public static var targets: [String: FakeTargets] { web.targets.mapValues(\.fake) }

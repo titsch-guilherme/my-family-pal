@@ -3698,7 +3698,8 @@
       "cenario": "C03",
       "titulo": "Treino sem exercícios",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "67-registro-rapido-e-treino-livre-ios"
     },
     {
       "rf": "RF-SAU-TREINO-003",

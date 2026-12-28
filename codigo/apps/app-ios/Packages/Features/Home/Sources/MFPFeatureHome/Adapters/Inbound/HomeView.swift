@@ -8,15 +8,14 @@ public enum HomeTags {
     public static let loading = "home-loading"
     public static let steps = "home-steps"
     public static let notice = "home-notice"
-    public static let meal = "home-meal"
-    public static let workout = "home-workout"
     public static let shortcuts = "home-shortcuts"
     public static let assistant = "home-assistant"
 }
 
-/// Home (07-inicio, approved Inicio prototype): greeting and date, first steps, notices, next meal, next workout,
-/// shortcuts and the assistant's entry. One column up to 840 pt and two from there (a centered 720 pt column with the
-/// bar), shortcuts two per row and four from 600 pt, "Atualizar" in the bar from 600 pt (RN-INI-RESUMO-008).
+/// Home (07-inicio, approved InicioPainel prototype): greeting and date, the day of whoever is using the app, the guide of a
+/// new family, the notices, the widgets of today, of the streak and of the week, the shortcuts and the assistant's entry, in
+/// this reading order at every size (RN-INI-PAINEL-002). From 840 pt a centered 720 pt column with the bar; shortcuts two
+/// per row and four from 600 pt, "Atualizar" in the bar from 600 pt (RN-INI-RESUMO-008).
 struct HomeView: View {
     @State var model: HomeModel
     let navigator: any Navigator
@@ -35,14 +34,14 @@ struct HomeView: View {
             let side: CGFloat = expanded ? max(24, (geo.size.width - 720) / 2) : window < 600 ? 16 : 24
             VStack(spacing: 0) {
                 topBar(wide: window >= 600).padding(.horizontal, expanded ? side - MfpSpace.s6 : 0)
-                if !model.isOnline, let savedAt = model.savedAt {
-                    MfpBanner(T.dataOfflineShowing(Self.time(savedAt)), tone: .warning, glyph: MfpGlyph.wifiOff)
+                if let stale {
+                    MfpBanner(stale, tone: .warning, glyph: MfpGlyph.wifiOff)
                         .padding(.horizontal, side).padding(.vertical, MfpSpace.s2)
                         .accessibilityIdentifier("mfp-offline-banner")
                 }
                 ScrollViewReader { proxy in
                     ScrollView {
-                        HomeBody(model: model, shortcuts: shortcuts, twoColumns: expanded, wideShortcuts: window >= 600, actions: actions)
+                        HomeBody(model: model, shortcuts: shortcuts, wideShortcuts: window >= 600, actions: actions)
                             .padding(.horizontal, side).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
                             .id("top")
                     }
@@ -62,13 +61,18 @@ struct HomeView: View {
         }
         .background(MfpColor.bgApp)
         .accessibilityAction(named: Text(T.dataRefresh)) { Task { await pullToRefresh() } }
-        .onChange(of: model.refreshedCount) { _, _ in AccessibilityNotification.Announcement(T.dataRefreshed).post() }
-        .task(id: launched) { await model.start(launched) }
+        .onChange(of: model.refreshedCount) { _, _ in AccessibilityNotification.Announcement(model.refreshFailed ? T.dataRefreshFailedShowing(Self.time(model.savedAt)) : T.dataRefreshed).post() }
+        .task(id: launched) {
+            await model.start(launched)
+            await model.waitForFamily()
+        }
+        // The record and the celebration wait for the member's preferences.
+        .onChange(of: model.preferences.loaded) { _, _ in Task { await model.settle() } }
         .task {
-            // The greeting changes at 5h, 12h and 18h without leaving the screen (RF-INI-RESUMO-001 C06).
+            // The greeting changes at 5h, 12h and 18h (RF-INI-RESUMO-001 C06) and the next meal with its window.
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(max(60, minutesToNextGreetingChange(model.now) * 60)))
-                model.tick()
+                try? await Task.sleep(for: .seconds(60))
+                await model.tick()
             }
         }
     }
@@ -88,14 +92,23 @@ struct HomeView: View {
         MfpTopBar(greeting, overline: Self.longDate(model.now.date), large: true, actions: {
             if wide, model.context.value != nil { MfpIconButton(T.dataRefresh, glyph: MfpGlyph.refresh) { Task { await pullToRefresh() } } }
             if !name.isEmpty {
-                Button { navigator.go(to: .account) } label: { MfpAvatar(name, size: .small) }
+                Button { navigator.go(to: .account) } label: {
+                    // Inside the button, so the whole 48 pt answers the touch and not only the 32 pt avatar (DIV-2391).
+                    MfpAvatar(name, size: .small).frame(width: 48, height: 48).contentShape(.rect)
+                }
                     .buttonStyle(.plain)
-                    .frame(width: 48, height: 48)
-                    // The 32 pt avatar ends at the content's edge, as in the prototype; the 48 pt target goes past it.
+                    // The avatar ends at the content's edge, as in the prototype; the target goes past it.
                     .padding(.trailing, -8)
                     .accessibilityLabel(T.profileTitle)
             }
         })
+    }
+
+    /// What is on screen is not from now: no connection, or a refresh failed, whoever asked for it (APP-P-10, DEC-415).
+    private var stale: String? {
+        guard let savedAt = model.savedAt else { return nil }
+        if !model.isOnline { return T.dataOfflineShowing(Self.time(savedAt)) }
+        return model.refreshFailed ? T.dataRefreshFailedShowing(Self.time(savedAt)) : nil
     }
 
     private var actions: HomeActions {
@@ -103,7 +116,7 @@ struct HomeView: View {
             navigate: { navigator.go(to: $0) },
             retry: { Task { await model.retry() } },
             dismissNotice: { model.dismissNotice($0) },
-            dismissSteps: { model.dismissSteps() },
+            dismissGuide: { model.dismissGuide() },
             offlineAction: { snackbar.show(MfpSnackbarMessage(T.dataOfflineAction)) },
             isOnline: model.isOnline)
     }
@@ -148,7 +161,7 @@ struct HomeActions {
     var navigate: (Route) -> Void
     var retry: () -> Void
     var dismissNotice: (String) -> Void
-    var dismissSteps: () -> Void
+    var dismissGuide: () -> Void
     /// An action that changes family data, offline (RF-INI-RESUMO-007 C04).
     var offlineAction: () -> Void
     var isOnline: Bool
@@ -157,42 +170,27 @@ struct HomeActions {
 private struct HomeBody: View {
     let model: HomeModel
     let shortcuts: [ShortcutOption]
-    let twoColumns: Bool
     let wideShortcuts: Bool
     let actions: HomeActions
 
     var body: some View {
         switch model.context {
         case .loading:
-            // The places of the cards, in the grid of the screen, and the assistant's entry across it.
-            VStack(spacing: MfpSpace.s4) {
-                if twoColumns {
-                    HStack(alignment: .top, spacing: MfpSpace.s4) {
-                        VStack(spacing: MfpSpace.s4) { Placeholder(height: 168); Placeholder(height: 76) }
-                        Placeholder(height: 76)
-                    }
-                } else {
-                    Placeholder(height: 168); Placeholder(height: 76); Placeholder(height: 76)
-                }
-                Placeholder(height: 52)
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(T.homeLoading)
-            .accessibilityIdentifier(HomeTags.loading)
+            PanelFirstLoad(order: model.order)
         case .failed:
             CardError(text: T.homeError, retry: actions.retry)
         case .ready:
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                let cards = self.cards
-                if twoColumns {
-                    ForEach(Array(stride(from: 0, to: cards.count, by: 2)), id: \.self) { i in
-                        HStack(alignment: .top, spacing: MfpSpace.s4) {
-                            cards[i].frame(maxWidth: .infinity, alignment: .top)
-                            if i + 1 < cards.count { cards[i + 1].frame(maxWidth: .infinity, alignment: .top) } else { Color.clear.frame(maxWidth: .infinity, maxHeight: 0) }
-                        }
-                    }
-                } else {
-                    ForEach(cards.indices, id: \.self) { cards[$0] }
+            let panel = model.panel
+            // The panel is about whoever is using the app: its diary is their own, not the one last seen there.
+            let open = { (route: Route) in actions.navigate(route == .diary ? panel.map { .memberDiary(memberId: $0.me) } ?? route : route) }
+            MfpWidgetGrid {
+                if let panel {
+                    PanelEnergy(state: panel, navigate: open)
+                    if let guide = model.guide { GuideCard(tabs: guide, me: panel.me, navigate: open, dismiss: actions.dismissGuide) }
+                }
+                noticesCard
+                if let panel {
+                    HomePanel(state: panel, navigate: open, generate: { changingFamilyData(.menu) }, retry: actions.retry)
                 }
                 if !shortcuts.isEmpty { Shortcuts(shortcuts: shortcuts, wide: wideShortcuts, navigate: actions.navigate) }
                 if model.launched.assistant { AssistantEntry { actions.navigate(.assistant) } }
@@ -200,189 +198,48 @@ private struct HomeBody: View {
         }
     }
 
-    private var cards: [AnyView] {
-        [stepsCard, noticesCard, mealCard, workoutCard].compactMap { $0 }
+    /// A screen that changes family data does not open offline: it says why (RF-INI-RESUMO-007 C04).
+    private func changingFamilyData(_ route: Route) {
+        if actions.isOnline { actions.navigate(route) } else { actions.offlineAction() }
     }
 
-    /// RF-INI-PASSOS-001 to -003.
-    private var stepsCard: AnyView? {
-        switch model.steps {
-        case .failed: return AnyView(CardError(text: T.homeStepsLoadError, retry: actions.retry))
-        case .loading: return AnyView(Placeholder(height: 76))
-        case .ready(let steps):
-            guard let steps else { return nil }
-            return AnyView(MfpCard {
-                HStack {
-                    MfpCardHeader(T.homeStepsTitle, display: true)
-                    Spacer(minLength: MfpSpace.s2)
-                    MfpButton(T.homeDismiss, variant: .text, size: .small, fullWidth: false, action: actions.dismissSteps)
-                }
-                VStack(spacing: 0) {
-                    let pending = steps.filter { !$0.done }
-                    ForEach(Array(pending.enumerated()), id: \.offset) { i, item in
-                        if i > 0 { MfpListDivider() }
-                        Button { actions.navigate(Self.route(item.step)) } label: {
-                            MfpListItem(Self.label(item.step), compact: true, divided: true, chevron: true)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .mfpDividedList()
-            }
-            .accessibilityIdentifier(HomeTags.steps))
-        }
-    }
-
-    /// RF-INI-RESUMO-002: the top of the stack; its action opens a screen that changes family data (offline it explains).
-    private var noticesCard: AnyView? {
+    /// RF-INI-RESUMO-002: the top of the stack.
+    @ViewBuilder private var noticesCard: some View {
         switch model.notices {
-        case .failed: return AnyView(CardError(text: T.homeNoticesLoadError, retry: actions.retry))
-        case .loading: return AnyView(Placeholder(height: 168))
+        case .failed: CardError(text: T.homeNoticesLoadError, retry: actions.retry)
+        case .loading: EmptyView()
         case .ready(let notices):
-            guard let top = notices.first else { return nil }
-            let (title, action, route, familyData): (String, String, Route, Bool) = switch top {
-            case .failedInvite(let i): (T.homeNoticeFailedInvite(i.invitedName), T.homeNoticeFailedInviteAction, .familyMember(id: i.targetMemberId), false)
-            case .draftMenu: (T.homeNoticeDraftMenu, T.homeNoticeDraftMenuAction, .menu, true)
-            case .noMenu: (T.homeNoticeNoMenu, T.homeNoticeNoMenuAction, .menu, true)
-            }
-            let overline: String? = switch top {
-            case _ where notices.count > 1: T.homeNoticePosition(1, notices.count)
-            case .draftMenu(_, let week), .noMenu(let week): T.homeNoticeMenuWeek(Self.weekRange(week))
-            default: nil
-            }
-            return AnyView(MfpCard(.brand) {
-                // mfp-card__overline and the title 4 pt below it.
-                VStack(alignment: .leading, spacing: 4) {
-                    if let overline {
-                        Text(overline.uppercased()).font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textOnBrand)
-                    }
-                    MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, color: MfpColor.textOnBrand)
-                        .accessibilityAddTraits(.isHeader)
+            if let top = notices.first {
+                let (title, action, route, familyData): (String, String, Route, Bool) = switch top {
+                case .failedInvite(let i): (T.homeNoticeFailedInvite(i.invitedName), T.homeNoticeFailedInviteAction, .familyMember(id: i.targetMemberId), false)
+                case .draftMenu: (T.homeNoticeDraftMenu, T.homeNoticeDraftMenuAction, .menu, true)
+                case .noMenu: (T.homeNoticeNoMenu, T.homeNoticeNoMenuAction, .menu, true)
                 }
-                HStack(spacing: MfpSpace.s2) {
-                    MfpButton(action, variant: .onBrandSecondary, fullWidth: false) {
-                        if familyData && !actions.isOnline { actions.offlineAction() } else { actions.navigate(route) }
-                    }
-                    MfpButton(T.homeDismiss, variant: .onBrandText, fullWidth: false) { actions.dismissNotice(top.key) }
+                let overline: String? = switch top {
+                case _ where notices.count > 1: T.homeNoticePosition(1, notices.count)
+                case .draftMenu(_, let week), .noMenu(let week): T.homeNoticeMenuWeek(PanelText.weekRange(week))
+                default: nil
                 }
-                .padding(.top, MfpSpace.s2)
-            }
-            .accessibilityIdentifier(HomeTags.notice))
-        }
-    }
-
-    /// RF-INI-RESUMO-003.
-    private var mealCard: AnyView? {
-        switch model.meal {
-        case .failed: return AnyView(CardError(text: T.homeMealLoadError, retry: actions.retry))
-        case .loading: return AnyView(Placeholder(height: 76))
-        case .ready(let next):
-            guard let next else { return nil }
-            let label = Self.mealLabel(next.meal.slot)
-            let overline = next.tomorrow ? "\(label) · \(T.nutritionTomorrow)" : label
-            return AnyView(Button { actions.navigate(.menu) } label: {
-                MfpCard {
-                    HStack(spacing: MfpSpace.s3) {
-                        MfpListItemIcon(path: MfpGlyph.food, module: .alimentacao)
-                        CardTitle(next.meal.recipeName, overline: T.homeNextMeal(overline))
-                        if next.draft { MfpBadge(T.menuStatusDraft, tone: .warning) }
+                MfpCard(.brand) {
+                    // mfp-card__overline and the title 4 pt below it.
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let overline {
+                            Text(overline.uppercased()).font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textOnBrand)
+                        }
+                        MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, color: MfpColor.textOnBrand)
+                            .accessibilityAddTraits(.isHeader)
                     }
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier(HomeTags.meal))
-        }
-    }
-
-    /// RF-INI-RESUMO-004.
-    private var workoutCard: AnyView? {
-        switch model.workout {
-        case .failed: return AnyView(CardError(text: T.homeWorkoutLoadError, retry: actions.retry))
-        case .loading: return AnyView(Placeholder(height: 76))
-        case .ready(let next):
-            guard let next else { return nil }
-            return AnyView(Button { actions.navigate(.workouts) } label: {
-                MfpCard {
-                    HStack(spacing: MfpSpace.s3) {
-                        MfpListItemIcon(path: MfpGlyph.health, module: .saude)
-                        CardTitle(next.name, overline: Self.workoutWhen(next))
+                    HStack(spacing: MfpSpace.s2) {
+                        MfpButton(action, variant: .onBrandSecondary, fullWidth: false) {
+                            if familyData { changingFamilyData(route) } else { actions.navigate(route) }
+                        }
+                        MfpButton(T.homeDismiss, variant: .onBrandText, fullWidth: false) { actions.dismissNotice(top.key) }
                     }
+                    .padding(.top, MfpSpace.s2)
                 }
+                .accessibilityIdentifier(HomeTags.notice)
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier(HomeTags.workout))
         }
-    }
-
-    static func label(_ step: FirstStep) -> String {
-        switch step {
-        case .addMembers: T.homeStepAddMembers
-        case .firstRecipe: T.homeStepFirstRecipe
-        case .firstWorkout: T.homeStepFirstWorkout
-        case .talkToAssistant: T.homeStepTalkToAssistant
-        }
-    }
-
-    static func route(_ step: FirstStep) -> Route {
-        switch step {
-        case .addMembers: .family
-        case .firstRecipe: .recipeCreate
-        case .firstWorkout: .workouts
-        case .talkToAssistant: .assistant
-        }
-    }
-
-    static func mealLabel(_ slot: MealSlot) -> String {
-        switch slot {
-        case .breakfast: T.nutritionBreakfast
-        case .lunch: T.nutritionLunch
-        case .afternoonSnack: T.nutritionAfternoonSnack
-        case .dinner: T.nutritionDinner
-        case .lateSnack: T.nutritionLateSnack
-        }
-    }
-
-    static func workoutWhen(_ w: NextWorkout) -> String {
-        let day: String = switch w.day {
-        case nil: ""
-        case .today: T.nutritionToday
-        case .tomorrow: T.nutritionTomorrow
-        case .onDate(let d): HomeView.weekdayName(d)
-        }
-        let when = [day, w.time ?? ""].filter { !$0.isEmpty }.joined(separator: " ")
-        return when.isEmpty ? String(T.workoutsNextWorkout("").dropLast(3)) : T.workoutsNextWorkout(when)
-    }
-
-    static func weekRange(_ start: LocalDate) -> String {
-        let end = start.adding(days: 6)
-        return start.month == end.month
-            ? T.menuRangeSameMonth("\(start.day)", "\(end.day)", HomeView.monthName(end.month))
-            : T.menuRangeTwoMonths("\(start.day)", HomeView.monthName(start.month), "\(end.day)", HomeView.monthName(end.month))
-    }
-}
-
-/// mfp-card__overline and mfp-card__title (4 pt apart), with the browser's line breaks: the overline keeps " ·" with
-/// the word before it, and the title breaks greedily (`MfpParagraph`), as in the prototype.
-private struct CardTitle: View {
-    let title: String
-    let overline: String
-    init(_ title: String, overline: String) { self.title = title; self.overline = overline }
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(overline.uppercased().replacingOccurrences(of: " · ", with: "\u{00A0}· "))
-                .font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textSecondary)
-            MfpParagraph(title, .sans(.bold), size: 17, style: .headline, lineHeight: 1.3)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-private struct Placeholder: View {
-    let height: CGFloat
-    var body: some View {
-        RoundedRectangle(cornerRadius: 20).fill(MfpColor.bgSubtle).frame(maxWidth: .infinity).frame(height: height)
-            .accessibilityHidden(true)
     }
 }
 
@@ -398,7 +255,7 @@ private struct CardError: View {
 }
 
 /// RF-INI-ATALHO-001: two per row on a phone, four from 600 pt.
-private struct Shortcuts: View {
+struct Shortcuts: View {
     let shortcuts: [ShortcutOption]
     let wide: Bool
     let navigate: (Route) -> Void

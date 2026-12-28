@@ -177,9 +177,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Informação nutricional.*|Medidas"
     timeout: 20000
-- scrollUntilVisible:
-    element: ".*[Cc]ontém trigo e ovo.*"
-    direction: DOWN
+# Cada alérgeno tem a própria etiqueta, no topo do detalhe.
+- extendedWaitUntil:
+    visible: "Contém trigo"
+    timeout: 15000
+- assertVisible: "Contém ovo"
 - takeScreenshot: ${PLAT}-e2e-02-36-alergenos-do-pao
 - runFlow: ../../subflows/voltar.yaml
 

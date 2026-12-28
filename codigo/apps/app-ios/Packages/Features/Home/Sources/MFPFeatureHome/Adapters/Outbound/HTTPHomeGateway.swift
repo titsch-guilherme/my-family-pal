@@ -11,7 +11,8 @@ public struct HTTPHomeGateway: HomeGateway {
     /// without one (DIV-1616): `myContext` waits for it.
     public func myContext() async throws -> HomeContext {
         let c = try await client.myContext()
-        return HomeContext(displayName: c.displayName, familyId: c.family?.familyId, memberId: c.family?.memberId, isAdmin: c.family?.role == "admin")
+        return HomeContext(displayName: c.displayName, familyId: c.family?.familyId, memberId: c.family?.memberId, isAdmin: c.family?.role == "admin",
+                           isDependent: c.family?.kind == "dependent")
     }
 
     public func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? {
@@ -25,57 +26,45 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func failedInvites(familyId: String) async throws -> [FailedInvite] {
-        let r: ListPendingInvitesResponse = try await client.send(.query(FamilyContracts.listPendingInvitesPath, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId),
-        ]))
+        let r: ListPendingInvitesResponse = try await familyRead(familyId, FamilyContracts.listPendingInvitesPath, ["familyId": familyId])
         return r.items.filter { $0.state == "expired" }
             .map { FailedInvite(inviteId: $0.inviteId, invitedName: $0.invitedName, targetMemberId: $0.targetMemberId) }
     }
 
-    public func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? {
-        let r: GetWorkoutPlanResponse = try await client.send(.query(HealthWorkoutsContracts.getWorkoutPlanPath, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "memberId", value: memberId),
-        ]))
-        guard let active = r.active else { return nil }
-        let days = (active.days ?? []).compactMap { d in Self.weekday(d.weekday).map { PlanDay(weekday: $0, workoutId: d.workoutId, time: d.time) } }
-        let next = r.next.map { WorkoutPlanView.Next(weekday: $0.weekday.flatMap(Self.weekday), workoutId: $0.workoutId, workoutName: $0.workoutName) }
-        return WorkoutPlanView(days: days, next: next)
+    public func members(familyId: String) async throws -> [PanelMember] {
+        var members: [PanelMember] = [], next: String?
+        repeat {
+            var params = ["familyId": familyId, "limit": "100"]
+            if let next { params["nextToken"] = next }
+            let page: ListFamilyMembersResponse = try await familyRead(familyId, FamilyContracts.listFamilyMembersPath, params)
+            members += page.items.compactMap { m in
+                guard let kind = MemberKind(rawValue: m.kind), let status = MemberStatus(rawValue: m.status) else { return nil }
+                return PanelMember(memberId: m.memberId, displayName: m.displayName, kind: kind, status: status)
+            }
+            next = page.nextToken
+        } while next != nil
+        return members
     }
 
-    public func otherMembers(familyId: String, memberId: String) async throws -> Int {
-        // Whoever was just added in Família counts at once (ADR-0078).
-        let r: ListFamilyMembersResponse = try await client.written.read(familyId) { [client] minVersion in
-            let params = ["familyId": familyId, "limit": "10"].withMinVersion(minVersion)
-            return try await client.send(.query(FamilyContracts.listFamilyMembersPath,
-                                                queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+    /// A read of the family that waits for what this run wrote in it: whoever was just added in Família counts at once (ADR-0078).
+    private func familyRead<T: Decodable & Sendable>(_ familyId: String, _ path: String, _ params: [String: String]) async throws -> T {
+        try await client.written.read(familyId) { [client] minVersion in
+            try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
         }
-        return r.items.filter { $0.memberId != memberId && $0.status != "removed" }.count
     }
 
-    public func recipes(familyId: String) async throws -> Int {
-        let r: Page = try await client.queryNutrition(NutritionContracts.searchRecipes, ["familyId": familyId])
-        return r.items.count
+    public func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary {
+        try await client.queryNutrition(NutritionContracts.getHomeNutritionSummary, Self.params(familyId, period))
     }
 
-    public func ownWorkouts(familyId: String, memberId: String) async throws -> Int {
-        let r: Page = try await client.send(.query(HealthWorkoutsContracts.listWorkoutsPath, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "memberId", value: memberId),
-            URLQueryItem(name: "limit", value: "1"),
-        ]))
-        return r.items.count
+    public func healthSummary(familyId: String, period: SummaryPeriod) async throws -> HomeHealthSummary {
+        try await client.queryHealth(HealthWorkoutsContracts.getHomeHealthSummaryPath, Self.params(familyId, period))
+    }
+
+    private static func params(_ familyId: String, _ period: SummaryPeriod) -> [String: String] {
+        ["familyId": familyId, "date": period.date.iso, "from": period.from.iso]
     }
 
     /// INI-P-10: the assistant does not serve QRY-ListConversations yet; the step stays not done.
     public func ownConversations() async throws -> Int? { nil }
-
-    /// `mon` … `sun`, as the health service stores them → ISO weekday (1 = Monday).
-    static func weekday(_ value: String) -> Int? {
-        ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].firstIndex(of: String(value.lowercased().prefix(3))).map { $0 + 1 }
-    }
-
-    /// Only the number of items matters here.
-    private struct Page: Decodable, Sendable {
-        let items: [Ignored]
-        struct Ignored: Decodable, Sendable { init(from decoder: any Decoder) throws {} }
-    }
 }

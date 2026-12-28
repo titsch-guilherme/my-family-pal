@@ -8,6 +8,9 @@ public struct WorkoutsRootView: View {
     let sectionNav: AnyView
     let sessionBar: SessionBarModel?
     let onDepthChange: (Bool) -> Void
+    /// The Home asked for the workout in progress; `onResumed` says it was opened.
+    let resuming: Bool
+    let onResumed: () -> Void
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
     @State private var flow: WorkoutsFlow
@@ -24,9 +27,11 @@ public struct WorkoutsRootView: View {
 
     /// `onSavedSessionClosed`: o resumo pedido saiu da tela; `back` diz que foi por "Voltar".
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, sessionBar: SessionBarModel? = nil,
-                savedSession: String? = nil, onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                savedSession: String? = nil, onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in },
+                resuming: Bool = false, onResumed: @escaping () -> Void = {}) {
         self.useCases = useCases; self.sectionNav = sectionNav; self.sessionBar = sessionBar; self.onDepthChange = onDepthChange
         self.savedSession = savedSession; self.onSavedSessionClosed = onSavedSessionClosed
+        self.resuming = resuming; self.onResumed = onResumed
         flow.freeWorkoutName = T.workoutsFreeWorkout
         flow.language = Fmt.language
         _flow = State(initialValue: flow)
@@ -45,6 +50,12 @@ public struct WorkoutsRootView: View {
             .onChange(of: savedSession) { _, _ in openSaved() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
             .onAppear { openSaved(); prepare(); onDepthChange(!flow.stack.isEmpty) }
+            // "Voltar ao treino" of the Home (RF-INI-PAINEL-004 C02).
+            .task(id: resuming) {
+                guard resuming else { return }
+                await training.resumeOwn()
+                onResumed()
+            }
             // "Continuar" on the card of the main screens (RF-SAU-EXECUCAO-015 C01).
             .onChange(of: sessionBar?.requested, initial: true) { _, requested in
                 guard let requested else { return }

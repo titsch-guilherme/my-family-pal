@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-INI-PAINEL-005-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar o Início no iPhone
 rf: RF-INI-PAINEL-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
 base: 41584bbf6fa4fb01
-atualizado: 2026-12-24
+atualizado: 2026-12-27
 ---
 
 # RF-INI-PAINEL-005 · app-ios — Widget Semana de treinos
@@ -221,3 +221,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/health/queries/GetHomeHealthSummary.v1.json` (dc24e1cc→fc0dc250) |
 | 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |
 | 2026-12-24 | base alterada | Componente `Widget` (322dbe14→37e87a4e); Contrato `codigo/contratos/health/queries/GetHomeHealthSummary.v1.json` (fc0dc250→7f9e5d1e) |
+| 2026-12-27 | status a fazer → em implementação | Implementar o Início no iPhone |
