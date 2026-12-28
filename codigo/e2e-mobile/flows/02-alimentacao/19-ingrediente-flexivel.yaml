@@ -104,7 +104,7 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Frango com arroz"
 - runFlow: ../../subflows/fechar-teclado.yaml
-# No iPhone o toque já caiu na categoria de baixo, "Lanches": espera a tela parar e, se ela ficou marcada, troca.
+# No iPhone o toque já caiu na categoria de baixo, "Lanches": espera a tela parar e, se ela ficou marcada, registra e troca.
 - runFlow:
     when:
       platform: iOS
@@ -118,6 +118,8 @@ onFlowComplete:
         text: "Lanches"
         checked: true
     commands:
+      - takeScreenshot: ${PLAT}-e2e-02-19-contorno-lanches
+      - evalScript: ${console.log('CONTORNO DA CATEGORIA, o toque em Almoço e jantar marcou Lanches, categoria trocada')}
       - waitForAnimationToEnd
       - tapOn: "Lanches"
       - tapOn: "Almoço e jantar"
