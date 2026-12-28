@@ -43,6 +43,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Pessoa de verdade não entra pelo cliente de teste | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C04 Prod não tem a entrada de teste | infra | unitário | `codigo/infra/test/member-mcp-login.test.ts` | CI ci-infra | E1 | passou |
 | C04 Prod não tem a entrada de teste | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | CI ci-servicos | E1 | passou |
+| C04 Prod não tem a entrada de teste | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
 ## 2. Execuções
 
