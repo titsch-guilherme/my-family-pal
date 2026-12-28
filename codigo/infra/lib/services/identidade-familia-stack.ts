@@ -218,7 +218,13 @@ export class IdentidadeFamiliaStack extends Stack {
       const { exports } = props.management;
       // Timeline (RF-BKO-VISAO-006): the events of the three services -> SQS (+ DLQ) -> a table of its own, that only
       // this function and the sign-in trigger write.
-      const timeline = fn('Timeline', serviceDist(SERVICE, 'query-side', 'timeline'), 'index.handler', { TIMELINE_TABLE: props.timelineTable.tableName, ...pseudonym.variables }, 30);
+      const timeline = fn('Timeline', serviceDist(SERVICE, 'query-side', 'timeline'), 'index.handler', {
+        TIMELINE_TABLE: props.timelineTable.tableName,
+        BACKOFFICE_AUDIT_TABLE: props.management.auditTable.tableName,
+        ...pseudonym.variables,
+      }, 30);
+      // What the system did to an access goes to the trail of the operators (RN-BKO-MCPMEM-005), which is append-only.
+      timeline.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [props.management.auditTable.tableArn] }));
       props.timelineTable.grant(timeline, 'dynamodb:PutItem', 'dynamodb:ConditionCheckItem', 'dynamodb:Query', 'dynamodb:BatchWriteItem');
       props.key.grantEncryptDecrypt(timeline);
       pseudonym.grantRead(timeline);

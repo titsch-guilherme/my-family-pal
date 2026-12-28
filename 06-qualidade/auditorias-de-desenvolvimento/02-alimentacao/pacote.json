@@ -3,10 +3,10 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "ebcc17faa91ec410",
+    "TELA:AdicionarAlimento": "4d62202df06e0b1d",
     "TELA:Alimentos": "b1a25b5eb2768f37",
-    "TELA:Cardapio": "9cd802da564338d8",
-    "TELA:Diario": "586985585eccc725",
+    "TELA:Cardapio": "ea54daf0fd14fb1f",
+    "TELA:Diario": "d7b61feb955dec6e",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "ddfe0cb13628b140",
     "TELA:Restricoes": "291913cf9d8d80a7",
@@ -569,8 +569,8 @@
     "TEXTO:diary.swap": "38f1e4e2fdda849a",
     "TEXTO:diary.swapFor": "1dec911f760fef61",
     "TEXTO:diary.swapSuggested": "fe596f96ae34ae59",
-    "TEXTO:nutrition.fluidOunces": "72bb983f25fa70b1",
-    "TEXTO:nutrition.ounces": "63c090239718a5b0",
+    "TEXTO:nutrition.fluidOunces": "9fd8d2232f634754",
+    "TEXTO:nutrition.ounces": "a3947f56803a5e16",
     "TEXTO:nutrition.unitFlOz": "b9d1b9575d32e9a1",
     "TEXTO:nutrition.unitOz": "2cf8740d360bd735",
     "TEXTO:health.unitKg": "8a1cc46c39f042c8",
@@ -646,18 +646,18 @@
     "TEXTO:recipes.flexibleNote": "edef310a10eb9ac3",
     "TEXTO:recipes.flexibleQuantity": "eea41ad456bdf4c5",
     "TEXTO:recipes.flexibleQuantityHint": "751225a68bfc745c",
-    "TEXTO:menu.amountOfFood": "270c56fc9c3d6f49",
-    "TEXTO:menu.flexibleFor": "091f6b710e1ed72c",
-    "TEXTO:menu.flexibleHint": "64c8aa3f2f838e1b",
-    "TEXTO:menu.flexibleInRecipe": "cacd206c9ce6a411",
-    "TEXTO:menu.flexibleIngredients": "8793478ed29cd1c3",
-    "TEXTO:menu.flexibleInvalid": "b7a6c42974cde5b3",
-    "TEXTO:menu.flexibleTotal": "847a9b31ebda539e",
-    "TEXTO:menu.ownAmounts": "579d98344a57ba63",
+    "TEXTO:menu.amountOfFood": "6617c5c6196a8345",
+    "TEXTO:menu.flexibleFor": "0d27d0341a7d9e1f",
+    "TEXTO:menu.flexibleHint": "0560fc11184f235f",
+    "TEXTO:menu.flexibleInRecipe": "258e8a7d5f5de4fc",
+    "TEXTO:menu.flexibleIngredients": "1888a23c36864c71",
+    "TEXTO:menu.flexibleInvalid": "b16cbf543824d143",
+    "TEXTO:menu.flexibleTotal": "1b2f8a91557590b3",
+    "TEXTO:menu.ownAmounts": "868a68bd8c777159",
     "TEXTO:menu.targetChangedTitle": "1103ed3e83aa9fea",
     "TEXTO:menu.targetChangedBody": "e59289418d9bbba1",
-    "TEXTO:menu.macroMet": "ebe30b1a8a1fbfc0",
-    "TEXTO:menu.targetMet": "3465b42733229f2a",
+    "TEXTO:menu.macroMet": "d3ce2e9b8adf1892",
+    "TEXTO:menu.targetMet": "738df6e09561f641",
     "TEXTO:foods.compositeServingsHelp": "5f0924200b4aadca"
   },
   "mudancas": [
@@ -9851,6 +9851,114 @@
       "para": "66d251ae2fa97e41"
     },
     {
+      "item": "TEXTO:menu.amountOfFood",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:18",
+      "sha": "c99950604",
+      "de": "270c56fc9c3d6f49",
+      "para": "6617c5c6196a8345"
+    },
+    {
+      "item": "TEXTO:menu.flexibleFor",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:19",
+      "sha": "c99950604",
+      "de": "091f6b710e1ed72c",
+      "para": "0d27d0341a7d9e1f"
+    },
+    {
+      "item": "TEXTO:menu.flexibleHint",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:21",
+      "sha": "c99950604",
+      "de": "64c8aa3f2f838e1b",
+      "para": "0560fc11184f235f"
+    },
+    {
+      "item": "TEXTO:menu.flexibleInRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:23",
+      "sha": "c99950604",
+      "de": "cacd206c9ce6a411",
+      "para": "258e8a7d5f5de4fc"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:25",
+      "sha": "c99950604",
+      "de": "8793478ed29cd1c3",
+      "para": "1888a23c36864c71"
+    },
+    {
+      "item": "TEXTO:menu.flexibleInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:28",
+      "sha": "c99950604",
+      "de": "b7a6c42974cde5b3",
+      "para": "b16cbf543824d143"
+    },
+    {
+      "item": "TEXTO:menu.flexibleTotal",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:30",
+      "sha": "c99950604",
+      "de": "847a9b31ebda539e",
+      "para": "1b2f8a91557590b3"
+    },
+    {
+      "item": "TEXTO:menu.ownAmounts",
+      "classe": "mecanica",
+      "ref": "DIV-1945",
+      "em": "2026-12-26T09:06:32",
+      "sha": "c99950604",
+      "de": "579d98344a57ba63",
+      "para": "868a68bd8c777159"
+    },
+    {
+      "item": "TEXTO:menu.macroMet",
+      "classe": "mecanica",
+      "ref": "DIV-1947",
+      "em": "2026-12-26T09:06:34",
+      "sha": "c99950604",
+      "de": "ebe30b1a8a1fbfc0",
+      "para": "d3ce2e9b8adf1892"
+    },
+    {
+      "item": "TEXTO:menu.targetMet",
+      "classe": "mecanica",
+      "ref": "DIV-1947",
+      "em": "2026-12-26T09:06:36",
+      "sha": "c99950604",
+      "de": "3465b42733229f2a",
+      "para": "738df6e09561f641"
+    },
+    {
+      "item": "TEXTO:nutrition.fluidOunces",
+      "classe": "mecanica",
+      "ref": "DIV-1958",
+      "em": "2026-12-26T09:06:38",
+      "sha": "c99950604",
+      "de": "72bb983f25fa70b1",
+      "para": "9fd8d2232f634754"
+    },
+    {
+      "item": "TEXTO:nutrition.ounces",
+      "classe": "mecanica",
+      "ref": "DIV-1958",
+      "em": "2026-12-26T09:06:40",
+      "sha": "c99950604",
+      "de": "63c090239718a5b0",
+      "para": "a3947f56803a5e16"
+    },
+    {
       "item": "TEXTO:common.retry",
       "classe": "mecanica",
       "ref": "DIV-2098",
@@ -10103,6 +10211,33 @@
       "para": "f02cdab9757492b3"
     },
     {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-27T13:50:25",
+      "sha": "ef064db1d",
+      "de": "ebcc17faa91ec410",
+      "para": "4d62202df06e0b1d"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-27T13:50:27",
+      "sha": "ef064db1d",
+      "de": "9cd802da564338d8",
+      "para": "e082f82afd886d79"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-27T13:50:29",
+      "sha": "ef064db1d",
+      "de": "586985585eccc725",
+      "para": "d7b61feb955dec6e"
+    },
+    {
       "item": "TEXTO:common.back",
       "classe": "mecanica",
       "ref": "DIV-2241",
@@ -10110,6 +10245,15 @@
       "sha": "1ff3e53795",
       "de": "9e6fd4d0027fdbd6",
       "para": "a9a1333d41f442b2"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-2364",
+      "em": "2026-12-27T16:21:48",
+      "sha": "bd47fa02c",
+      "de": "e082f82afd886d79",
+      "para": "ea54daf0fd14fb1f"
     }
   ]
 }

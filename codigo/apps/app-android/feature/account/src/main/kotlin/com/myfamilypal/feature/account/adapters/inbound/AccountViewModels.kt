@@ -201,7 +201,7 @@ class AccountStartViewModel @Inject constructor(
             when (val r = useCases.start()) {
                 // FL-IDF-AUTH-02 E2: without a connection the app opens with what is stored (DIV-2210).
                 is MfpResult.Failure -> if (r.error is MfpError.Network && stored.exists()) go(MfpRoute.Home, reset = true) else _failed.value = true
-                is MfpResult.Success -> if (r.value == StartDestination.Terms && flow.registersAccount) registerNewAccount() else {
+                is MfpResult.Success -> if (r.value == StartDestination.Terms && flow.registersAccount(session?.session?.value?.userId)) registerNewAccount() else {
                     flow.clear()
                     when (r.value) {
                         // Opening offline would skip the new terms (RF-IDF-AUTH-011 C03).

@@ -38,6 +38,16 @@ class HealthUseCases(
 
     fun savedAssessments(memberId: String): Int = savedAssessments[memberId] ?: 0
 
+    /**
+     * Dependents whose health warning this account already read since the app opened, on any screen of Saúde
+     * (RN-SAU-OBJETIVO-009, DEC-2297).
+     */
+    private val warned: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    fun wasWarned(memberId: String): Boolean = memberId in warned
+
+    fun rememberWarned(memberId: String) { warned += memberId }
+
     private fun invalid(code: String, field: String? = null): MfpResult.Failure =
         MfpResult.Failure(MfpError.Validation(code = code, fields = listOfNotNull(field?.let { com.myfamilypal.core.common.FieldError(it, code) })))
 
@@ -67,6 +77,7 @@ class HealthUseCases(
     fun forgetSaved() {
         synchronized(savedGoals) { savedGoals.clear() }
         savedAssessments.clear()
+        warned.clear()
         gateway.signedOut()
     }
 

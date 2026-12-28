@@ -49,7 +49,7 @@ import kotlin.math.abs
 
 @Composable
 fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId) { viewModel.load(memberId) }
+    LaunchedEffect(memberId) { viewModel.load(memberId, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val form by viewModel.form.collectAsStateWithLifecycle()
     val result by viewModel.result.collectAsStateWithLifecycle()
@@ -58,6 +58,8 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
     val error by viewModel.error.collectAsStateWithLifecycle()
     val notice by viewModel.notice.collectAsStateWithLifecycle()
     val navigator = LocalMfpNavigator.current
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
     // Saved here or in "Ajustar": back to the target, which says it was saved.
     LaunchedEffect(notice) { if (notice == FoodsNotice.TargetsSaved) navigator.back() }
 
@@ -69,7 +71,7 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
     MemberFrame(
         stringResource(R.string.targets_calculate_title),
         state,
-        remember { SnackbarHostState() },
+        snackbar,
         viewModel::retry,
         dock = if (choices == null) null else ({ _ ->
             MfpActionDock(nutri = true) {

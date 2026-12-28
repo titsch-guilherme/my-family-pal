@@ -25,6 +25,18 @@
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
+   "componente": "servico-identidade-familia",
+   "nome": "identidade-familia-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-identidade-familia",
+   "nome": "identidade-familia-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
    "componente": "web-app",
    "nome": "assistant",
    "pasta": "codigo/apps/web-app/modules/assistant",

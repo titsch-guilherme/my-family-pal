@@ -3,7 +3,7 @@ id: FL-ALI-DIARIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-27
 ---
 
 # fluxos — diario-alimentar
@@ -13,7 +13,7 @@ Dado sensível: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformid
 ### FL-ALI-DIARIO-01 — Registrar o que comi
 
 - Ator principal: membro (ou responsável, no diário do dependente).
-- Requisitos: RF-ALI-DIARIO-001, -003, -004, -005, -009, -012, -013.
+- Requisitos: RF-ALI-DIARIO-001, -003, -004, -005, -009, -012, -013, -018, -019.
 - Pré-condições: membro na família; para o dependente, o usuário é responsável.
 
 **Caminho feliz**
@@ -25,9 +25,9 @@ Dado sensível: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformid
 
 **Alternativos**
 - A1 — Ler código (passo 3): leitor da câmera com lanterna e "Digitar o código"; achou → passo 4; não achou → "Cadastrar este produto" (`FL-ALI-ALIMENTO-01`) e volta ao passo 4.
-- A2 — Receita (passo 3): o detalhe pede porções (passo 4).
+- A2 — Receita (passo 3): o detalhe pede porções e mostra uma barra para cada ingrediente flexível e "Outros ingredientes", para tirar ou mudar o resto (passo 4).
 - A3 — Calorias rápidas (passo 3): formulário de calorias, macros e descrição; salva direto no passo 5.
-- A4 — Comi o planejado (passo 2): na refeição que tem cardápio, um toque registra as receitas com a porção do membro (`RN-ALI-DIARIO-007`).
+- A4 — Comi o planejado (passo 2): na refeição que tem cardápio, abre a folha com os itens e as quantidades do membro; ele ajusta os flexíveis pela barra e tira ou muda qualquer outro ingrediente, se quiser, e registra tudo (`RN-ALI-DIARIO-007`, `-022`). O diário mostra o prato com os ingredientes (`RN-ALI-DIARIO-021`).
 - A5 — Copiar de outro dia (passo 2): escolhe o dia e a refeição de origem; os itens entram na refeição (`RN-ALI-DIARIO-010`).
 
 **Exceções**

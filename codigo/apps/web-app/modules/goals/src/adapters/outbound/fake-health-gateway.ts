@@ -54,6 +54,7 @@ interface StoredGoal {
   status: GoalStatus;
   statusChangedAt: string | null;
   createdAt: string;
+  readonly initialEntryId?: string;
   /** Frozen values of a goal that is no longer active and has no entries here. */
   readonly snapshot?: { readonly initialValue: number; readonly currentValue: number };
 }
@@ -224,24 +225,22 @@ const historyOf = (state: FakeState, g: StoredGoal) => state.entries.filter((e) 
 /** Entries that count for the goal: from its start entry on (RN-SAU-OBJETIVO-003). */
 const goalEntries = (state: FakeState, g: StoredGoal) => (g.snapshot ? [] : historyOf(state, g).filter((e) => e.date >= g.createdAt));
 
-/** The start entry of each goal (the oldest one from its creation date). */
-function initialIds(state: FakeState): Set<string> {
-  const ids = new Set<string>();
-  for (const g of state.goals) {
-    const first = goalEntries(state, g).reduce<ProgressEntry | undefined>((a, e) => (!a || e.date < a.date ? e : a), undefined);
-    if (first) ids.add(first.entryId);
-  }
-  return ids;
-}
+/** The start entry of a goal: the one it was created with, or the oldest from its creation date. */
+const startOf = (state: FakeState, g: StoredGoal): ProgressEntry | undefined =>
+  goalEntries(state, g).find((e) => e.entryId === g.initialEntryId) ?? goalEntries(state, g).reduce<ProgressEntry | undefined>((a, e) => (!a || e.date < a.date ? e : a), undefined);
 
-const flagged = (state: FakeState, items: ReadonlyArray<ProgressEntry>): ProgressEntry[] => {
+const initialIds = (state: FakeState): Set<string> => new Set(state.goals.flatMap((g) => startOf(state, g)?.entryId ?? []));
+
+const flagged = (state: FakeState, items: ReadonlyArray<ProgressEntry>, goal?: StoredGoal): ProgressEntry[] => {
   const ids = initialIds(state);
-  return items.map((e) => ({ ...e, isGoalInitial: ids.has(e.entryId) }));
+  if (!goal) return items.map((e) => ({ ...e, isGoalInitial: ids.has(e.entryId) }));
+  const own = startOf(state, goal)?.entryId;
+  return items.map((e) => ({ ...e, isGoalInitial: e.entryId === own, ...(e.entryId !== own && ids.has(e.entryId) ? { isOtherGoalInitial: true } : {}) }));
 };
 
 export function toGoal(state: FakeState, g: StoredGoal): Goal {
   const entries = goalEntries(state, g);
-  const start = entries.reduce<ProgressEntry | undefined>((a, e) => (!a || e.date < a.date ? e : a), undefined);
+  const start = startOf(state, g);
   const initial = g.snapshot?.initialValue ?? start?.value ?? g.targetValue;
   const current = g.snapshot?.currentValue ?? latestOf(entries)?.value ?? initial;
   return {
@@ -316,7 +315,7 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
       if (query.performanceName) items = items.filter((e) => e.performanceName === query.performanceName);
       if (query.from) items = items.filter((e) => e.date >= query.from!);
       if (query.to) items = items.filter((e) => e.date <= query.to!);
-      return { items: flagged(state, [...items].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))), targetValue };
+      return { items: flagged(state, [...items].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)), query.goalId ? findGoal(query.goalId) : undefined), targetValue };
     },
     async createGoal(input: NewGoal) {
       await wait();
@@ -326,11 +325,12 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
       // The start value is the first entry of the goal (RN-SAU-OBJETIVO-003); an unchanged latest entry is reused.
       const reuse = previous && previous.value === input.initialValue;
       const createdAt = reuse ? previous.date : state.today;
+      const initialEntryId = reuse ? previous.entryId : `e-${state.seq++}`;
       if (!reuse) {
-        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, value: input.initialValue, unit: input.unit, date: state.today, source: 'manual', createdBy: state.viewerMemberId, createdAt: new Date().toISOString(), editedAt: null });
+        state.entries.push({ entryId: initialEntryId, memberId: input.memberId, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, value: input.initialValue, unit: input.unit, date: state.today, source: 'manual', createdBy: state.viewerMemberId, createdAt: new Date().toISOString(), editedAt: null });
       }
       const goalId = `g-${state.seq++}`;
-      state.goals.push({ goalId, memberId: input.memberId, type: input.type, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, unit: input.unit, title: input.title, targetValue: input.targetValue, deadline: input.deadline ?? null, status: 'active', statusChangedAt: null, createdAt });
+      state.goals.push({ goalId, memberId: input.memberId, type: input.type, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, unit: input.unit, title: input.title, targetValue: input.targetValue, deadline: input.deadline ?? null, status: 'active', statusChangedAt: null, createdAt, initialEntryId });
       return { goalId };
     },
     async updateGoal(goalId, changes: GoalChanges) {

@@ -1,0 +1,195 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-27-r41",
+  "gerado_em": "2026-12-27T12:31:44",
+  "exportado_em": "2026-12-27T12:33:24Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread \"Fechar a Saúde no Android\" em 2026-12-27 12:33 UTC (\"Aprovar tudo\"): \"Aprovar a rodada r41 da Saúde, com os 23 itens como estão?\".",
+  "itens": {
+    "PQ:SAU-P-38": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "17136c15ec88cca3",
+      "tipo": "PQ",
+      "id": "SAU-P-38",
+      "titulo": "Quem já tem um objetivo ativo de uma medida cria outro da mesma medida. O valor inicial do novo conta para o que já existia? Hoje fica só no novo, e os dois podem mostrar valores atuais diferentes (PQ-2290)"
+    },
+    "PQ:SAU-P-39": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "50e4b8e01a997a8e",
+      "tipo": "PQ",
+      "id": "SAU-P-39",
+      "titulo": "Se alguém edita o treino durante a sessão, o resumo ainda oferece \"Atualizar o treino\"? Hoje oferece, e aceitar pode trazer de volta um exercício que a outra pessoa tirou (PQ-1533)"
+    },
+    "PQ:SAU-P-40": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "368fea03ec6c336b",
+      "tipo": "PQ",
+      "id": "SAU-P-40",
+      "titulo": "Quem é o autor de um treino ou plano copiado: quem copiou ou quem montou o original? (PQ-2291)"
+    },
+    "PQ:SAU-P-41": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5e0dad19ccbe9ea9",
+      "tipo": "PQ",
+      "id": "SAU-P-41",
+      "titulo": "Na conta de um dependente, Objetivos e Progresso mostram a escolha \"De quem são os dados\" só com ele. A fileira continua? (DIV-2185)"
+    },
+    "PQ:SAU-P-42": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f50cfb92c74909a7",
+      "tipo": "PQ",
+      "id": "SAU-P-42",
+      "titulo": "O que o app diz ao editar um objetivo e ao excluir um registro? No iPhone aparece \"Salvar\" e \"Registro salvo.\" (DIV-2187)"
+    },
+    "RF:RF-SAU-EXECUCAO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a46b5161ca595d48",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-008",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino"
+    },
+    "RF:RF-SAU-EXECUCAO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "95b460efe385f2c8",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-017",
+      "titulo": "Atualizar o treino pelo resumo de um treino já salvo"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "26a22465dff77ab9",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "RF:RF-SAU-OBJETIVO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e86d58f3641cdbdd",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-002",
+      "titulo": "Criar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a9707cc7c7e18656",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-004",
+      "titulo": "Editar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3deda94b15355108",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-007",
+      "titulo": "Gerenciar os objetivos de um dependente"
+    },
+    "CAP:objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "725a6d51e29940d6",
+      "tipo": "CAP",
+      "id": "CAP-SAU-OBJETIVO",
+      "titulo": "objetivos"
+    },
+    "RF:RF-SAU-PROGRESSO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "855e035f6055e8d7",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-004",
+      "titulo": "Excluir registro"
+    },
+    "RF:RF-SAU-PROGRESSO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bdbd9b07b87ecce4",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-006",
+      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta"
+    },
+    "CAP:progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cfbc654b10f3ccea",
+      "tipo": "CAP",
+      "id": "CAP-SAU-PROGRESSO",
+      "titulo": "progresso"
+    },
+    "CAP:treinos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01294408206d4cd6",
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos"
+    },
+    "CT:RF-SAU-EXECUCAO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d504275eb8324d2a",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-008 · casos de teste",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino"
+    },
+    "CT:RF-SAU-EXERCICIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "073ba6039106c892",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-003 · casos de teste",
+      "titulo": "Criar exercício personalizado da família"
+    },
+    "CT:RF-SAU-OBJETIVO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e54743dbf50a09cd",
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-002 · casos de teste",
+      "titulo": "Criar objetivo"
+    },
+    "CT:RF-SAU-PROGRESSO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9756b313037c07d4",
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-006 · casos de teste",
+      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "925dd14cf87a3bdd",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1ac5c3504aff267a",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    },
+    "TELA:saude-e-exercicios/Progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ba7f26300ab9146e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas"
+    }
+  }
+}

@@ -113,23 +113,17 @@ internal object MenuFormat {
             }
             return "${num(FoodUnits.shown(s.quantity, liquid))} $unit"
         }
-        val q = num(s.quantity)
-        // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
-        if (s.measureName == "serving") return "$q ${servingUnit(res, s.quantity)}"
-        // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
-        val known = NutritionNames.measureKinds.firstOrNull { it.id == s.measureName }?.name(locale())
-            ?: NutritionNames.universalMeasures.firstOrNull { it.id == s.measureName }?.name(locale())
-        return "$q ${known?.let { lower(it) } ?: s.measureName}"
+        return measureText(res, s.quantity, s.measureName)
     }
 
-    /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
-    private fun plural(name: String): String = when {
-        ' ' in name || name.endsWith("s") -> name
-        locale().language == "en" -> if (name in setOf("small", "medium", "large", "custom")) name else "${name}s"
-        name.endsWith("ão") -> name.dropLast(2) + "ões"
-        name.endsWith("r") || name.endsWith("z") -> "${name}es"
-        name.endsWith("l") -> name.dropLast(1) + "is"
-        else -> "${name}s"
+    /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
+    private fun measureText(res: Resources, quantity: Double, measureName: String): String {
+        // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+        if (measureName == "serving") return "${num(quantity)} ${servingUnit(res, quantity)}"
+        val known = NutritionNames.measureKinds.associate { it.id to lower(it.name(locale())) } + NutritionNames.universalMeasures.associate { it.id to lower(it.name(locale())) }
+        val name = known[measureName] ?: measureName
+        val one = if (locale().language == "pt") quantity < 2 else quantity == 1.0
+        return "${num(quantity)} ${if (one || !(lower(name) in known.values || MeasurePlural.applies(name, locale().language == "pt"))) name else MeasurePlural.of(name, locale().language == "pt")}"
     }
 
     /** Rounded up to a multiple of [step]; the noise of adding decimals does not count as more. */
@@ -140,12 +134,7 @@ internal object MenuFormat {
      * [us] units of the preferences.
      */
     fun shoppingAmount(res: Resources, amount: ShoppingAmount, us: Boolean): String {
-        amount.measure?.let { m ->
-            val quantity = upTo(m.quantity, 1.0)
-            if (m.measureName == "serving") return "${num(quantity)} ${servingUnit(res, quantity)}"
-            val name = NutritionNames.measureKinds.firstOrNull { it.id == m.measureName }?.let { lower(it.name(locale())) } ?: m.measureName
-            return "${num(quantity)} ${if (quantity == 1.0) name else plural(name)}"
-        }
+        amount.measure?.let { return measureText(res, upTo(it.quantity, 1.0), it.measureName) }
         if (us) {
             val shown = UnitConversion.fromSi(amount.value, if (amount.liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz)
             return "${num(upTo(shown, 0.1), 1)} ${res.getString(if (amount.liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz)}"
@@ -272,10 +261,18 @@ internal object MenuFormat {
 
     /**
      * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal,
-     * target not met (by day and member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+     * target not met (by day and member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out,
+     * and so are the ones about someone who left the family (DIV-2121).
      */
     fun warningViews(res: Resources, codes: List<String>, members: List<Member>, me: String): List<WarningView> {
-        val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }
+        val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }.filter { (_, w) ->
+            val about = when (w) {
+                is MenuWarning.TargetChanged -> w.memberId
+                is MenuWarning.Low -> w.memberId
+                else -> null
+            }
+            about == null || members.any { it.memberId == about }
+        }
         val few = res.getString(R.string.menu_few_compatible_recipes)
         val out = mutableListOf<WarningView>()
         val noTargets = all.filter { it.second == MenuWarning.NoTargets }.map { it.first }

@@ -1270,14 +1270,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1dda8f94e840e653"
+        },
+        {
+          "rodada": "2026-12-28-r14",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "40075bbae84c4398"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r05",
-      "data": "2026-12-14",
+      "rodada": "2026-12-28-r14",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1dda8f94e840e653"
+      "hash": "40075bbae84c4398"
     },
     "CT:RF-INI-RESUMO-003": {
       "tipo": "CT",
@@ -2733,6 +2741,16 @@
       "aprovados": 1,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-28-r14",
+      "gerada_em": "2026-12-28T00:43:19",
+      "itens": 111,
+      "registrada_em": "2026-12-28T00:46:27",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 1
     }
   ],
   "auditorias": [

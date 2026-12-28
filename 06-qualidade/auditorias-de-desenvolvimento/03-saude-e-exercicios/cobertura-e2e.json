@@ -1939,22 +1939,6 @@
       "rf": "RF-SAU-EXERCICIO-003",
       "cenario": "C03",
       "titulo": "Sem grupo muscular",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "so-visual",
-      "nota": "O mapa muscular do resumo é um desenho sem texto; a jornada 68 confere que o exercício sem grupo muscular é salvo."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-003",
-      "cenario": "C03",
-      "titulo": "Sem grupo muscular",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-003",
-      "cenario": "C03",
-      "titulo": "Sem grupo muscular",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "05-exercicios-e-treinos"
@@ -2139,7 +2123,8 @@
       "cenario": "C03",
       "titulo": "Histórico de outro membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "63-objetivos-e-historico-de-outro-adulto"
     },
     {
       "rf": "RF-SAU-EXERCICIO-005",
@@ -2328,7 +2313,8 @@
       "cenario": "C03",
       "titulo": "Outro adulto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "63-objetivos-e-historico-de-outro-adulto"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -2399,7 +2385,8 @@
       "cenario": "C03",
       "titulo": "Desempenho",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -2446,7 +2433,8 @@
       "cenario": "C05",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -2457,6 +2445,28 @@
       "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-OBJETIVO-002",
+      "cenario": "C06",
+      "titulo": "Outro objetivo da mesma medida",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
+    },
+    {
       "rf": "RF-SAU-OBJETIVO-003",
       "cenario": "C01",
       "titulo": "Andamento",
@@ -2757,7 +2767,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2828,7 +2839,8 @@
       "cenario": "C03",
       "titulo": "Valor inválido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2899,7 +2911,8 @@
       "cenario": "C01",
       "titulo": "Gráfico",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -2922,7 +2935,8 @@
       "cenario": "C02",
       "titulo": "Lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -2993,7 +3007,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-003",
@@ -3112,7 +3127,8 @@
       "cenario": "C03",
       "titulo": "Com objetivo ativo da mesma medida",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -3135,7 +3151,8 @@
       "cenario": "C01",
       "titulo": "Responsável registra",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3158,7 +3175,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta registra o próprio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3181,7 +3199,8 @@
       "cenario": "C03",
       "titulo": "Dependente não registra de outro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3204,7 +3223,8 @@
       "cenario": "C04",
       "titulo": "Quem não é da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3514,7 +3534,8 @@
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-001",
@@ -4005,7 +4026,8 @@
       "cenario": "C01",
       "titulo": "Responsável",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-008",
@@ -4028,7 +4050,8 @@
       "cenario": "C02",
       "titulo": "Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "55-treinos-entre-adultos"
     },
     {
       "rf": "RF-SAU-TREINO-008",
@@ -4571,7 +4594,8 @@
       "cenario": "C02",
       "titulo": "Copiar para um dependente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-016",
@@ -4594,7 +4618,8 @@
       "cenario": "C03",
       "titulo": "Cópia independente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-016",

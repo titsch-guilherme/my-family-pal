@@ -111,7 +111,7 @@ import ViewInspector
         #expect(!all.contains(T.summaryBringToWorkout) && !all.contains(T.summaryUpdateAction))
     }
 
-    @Test("[RF-SAU-EXECUCAO-017] C06 O treino mudou depois")
+    @Test("[RF-SAU-EXECUCAO-017] C06 O treino mudou depois que a sessão começou")
     func changedLater() async throws {
         let w = await World()
         let saved = savedSession(of: try await finished(w), workoutName: "Puxar 1", changes: swap)

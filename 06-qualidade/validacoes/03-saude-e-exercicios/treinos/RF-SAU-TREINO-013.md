@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-013
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-TREINO-013 Agrupar exercícios em superset
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-TREINO-013` | `ba043842cff6ea22` | E2 |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `719619f9667366e0` | E15 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E15 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E12 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E16 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E12 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -54,20 +54,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Criar superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E13 | passou |
-| C01 Criar superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Criar superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C01 Criar superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-013.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 Desfazer superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E13 | passou |
-| C02 Desfazer superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Desfazer superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Desfazer superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-013.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Descanso do superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E13 | passou |
-| C03 Descanso do superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Descanso do superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Descanso do superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-013.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Criar superset | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013Tests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Desfazer superset | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013Tests.swift` | Local (swift test, macOS) | E12 | passou |
 | C03 Descanso do superset | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013Tests.swift` | Local (swift test, macOS) | E12 | passou |
-| C01 Criar superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
-| C02 Desfazer superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
-| C03 Descanso do superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Criar superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
+| C02 Desfazer superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
+| C03 Descanso do superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C01 Criar superset | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Desfazer superset | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C03 Descanso do superset | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
@@ -93,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); servico-saude command-side 304 e query-side 182; o serviço não muda no PR |
 | E14 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); web-app workouts 418 e ui-web 135, sem refazer as capturas do Chromium; o web não muda no PR |
 | E15 | 2026-12-26 | `1b46050ab` | Local (JVM, Gradle) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-android unit-jvm 825; o Android não muda no PR |
+| E16 | 2026-12-28 | `3eb90341c9` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#950: app-android unit-jvm 1182 |
 
 ## 3. RNF verificados junto
 
@@ -117,6 +118,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V10 | 2026-12-26 | só sau: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and, sau, web; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, sau, web | C01, C02, C03 | — | E13 |
 | V11 | 2026-12-26 | só web: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and, web; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, web | C01, C02, C03 | — | E14 |
 | V12 | 2026-12-26 | só and: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and | C01, C02, C03 | — | E15 |
+| V13 | 2026-12-28 | só and: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03 | — | E16 |
+| V14 | 2026-12-28 | só ios, web: Tela `saude-e-exercicios/TreinosPlano` falta em ios, web | — | C01: o protótipo só muda o próximo treino no estado registrado, sem tocar no superset (DIV-2150); C02: o protótipo só muda o próximo treino no estado registrado, sem tocar no superset (DIV-2150); C03: o protótipo só muda o próximo treino no estado registrado, sem tocar no superset (DIV-2150) | E16 |
 
 ## 5. Critérios retirados
 

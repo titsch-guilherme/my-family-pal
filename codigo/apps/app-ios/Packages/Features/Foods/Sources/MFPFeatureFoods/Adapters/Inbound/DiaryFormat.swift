@@ -7,17 +7,23 @@ import MFPDesignSystem
 // summary values (RN-ALI-DIARIO-003).
 
 enum DiaryFmt {
-    /// "você" or the member who logged the entry.
-    @MainActor static func who(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String {
-        entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.memberNames[entry.recordedBy] ?? entry.recordedBy
+    /// "você" or the member who logged the entry; none when they left the family (DIV-2121).
+    @MainActor static func who(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String? {
+        entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.authorName(entry.recordedBy)
     }
 
     /// The line of an entry in the day: in someone else's diary, or in the person's own, what another adult logged says
     /// who (prototype Diario, `lia`; RN-ALI-DIARIO-008).
     @MainActor static func dayMeta(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String {
         let other = entry.recordedBy != day.context.memberId && entry.recordedBy != day.memberId
-        let author = other ? day.context.memberNames[entry.recordedBy].map(T.diaryMemberLogged) : nil
+        let author = other ? day.context.authorName(entry.recordedBy).map(T.diaryMemberLogged) : nil
         return [entryMeta(entry), author ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// "Café da manhã · registrado por você às 7:42", or the meal and the time without the author.
+    static func entryLine(_ entry: DiaryEntry, who: String?) -> String {
+        let time = timeOf(entry.recordedAt)
+        return who.map { T.diaryEntryLoggedBy(mealName(entry.meal), $0, time) } ?? "\(mealName(entry.meal)) · \(time)"
     }
 
     static func mealName(_ meal: Meal) -> String {
