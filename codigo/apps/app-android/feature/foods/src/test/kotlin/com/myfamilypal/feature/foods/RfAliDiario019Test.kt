@@ -343,4 +343,110 @@ class RfAliDiario019Test : FoodsScreenTest() {
         assertEquals(emptyList(), curry.at(0.75).changesFrom(curry))
         assertNull(curry.withAmounts(curry.ingredients.map { IngredientAmount(it.foodId, 0.0) }))
     }
+
+    private val coconutField = "Quantidade de leite de coco"
+    private val coconutOut = listOf(IngredientAmount(COCONUT, 0.0))
+
+    /** The zero typed and the button tapped at once: on the device a button does not take the focus from the field. */
+    private fun typeZero() {
+        s.click("Outros ingredientes")
+        s.type(coconutField, "0")
+        box("Leite de coco").assertIsOn()
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) C10 com o zero ainda no campo, Registrar tudo tira o ingrediente`() {
+        openLunch()
+        typeZero()
+        s.click("Registrar tudo")
+        assertEquals(coconutOut, sent.planned.single().ingredientAmounts)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) C10 com o zero ainda no campo, Salvar tira o ingrediente`() {
+        openEdit()
+        typeZero()
+        s.click("Salvar")
+        assertEquals(0.0, sent.updates.single().ingredientAmounts.single { it.foodId == COCONUT }.amount)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) C10 com o zero ainda no campo, Escolher e Registrar tiram o ingrediente`() {
+        s.add(meal = "lunch")
+        s.openFood("frango", "Frango ao curry com arroz")
+        typeZero()
+        s.click("Escolher")
+        s.click("Registrar 1", substring = true)
+        val item = assertIs<LogItem.Recipe>(sent.logged.single())
+        assertEquals(coconutOut, item.ingredientAmounts)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) C10 zero e depois outro número - o ingrediente fica, com o número`() {
+        openLunch()
+        typeZero()
+        s.type(coconutField, "0,5")
+        s.click("Registrar tudo")
+        assertEquals(listOf(IngredientAmount(COCONUT, 0.5)), sent.planned.single().ingredientAmounts)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) C09 Voltar à receita desfaz também o que está no campo`() {
+        openLunch()
+        s.click("Outros ingredientes")
+        s.type(coconutField, "30")
+        s.type(coconutField, "0")
+        s.click("Voltar à receita")
+        assertEquals("50", s.valueOf(coconutField))
+        box("Leite de coco").assertIsOn()
+        s.click("Registrar tudo")
+        assertEquals(emptyList(), sent.planned.single().ingredientAmounts)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) C09 com o zero num campo, desmarcar outro ingrediente tira os dois`() {
+        openLunch()
+        typeZero()
+        toggle("Creme de leite")
+        box("Leite de coco").assertIsOff()
+        box("Creme de leite").assertIsOff()
+        s.click("Registrar tudo")
+        assertEquals(setOf(IngredientAmount(COCONUT, 0.0), IngredientAmount(CREAM, 0.0)), sent.planned.single().ingredientAmounts.toSet())
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) C09 fechar a lista com o zero no campo já diz o que saiu`() {
+        openLunch()
+        typeZero()
+        s.click("Outros ingredientes")
+        s.exists("Sem leite de coco")
+    }
+
+    private fun closeAsks(change: () -> Unit) {
+        openLunch()
+        change()
+        compose.onNode(hasContentDescription("Fechar")).performSemanticsAction(SemanticsActions.OnClick)
+        s.idle()
+        s.exists("Descartar o que você mudou?")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019, RN-APP-TELA-006) fechar a folha depois de mover só uma barra pergunta antes de descartar`() = closeAsks { drag("Arroz branco cru", 60.0) }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019, RN-APP-TELA-006) fechar a folha depois de mudar só um ingrediente pergunta antes de descartar`() = closeAsks {
+        s.click("Outros ingredientes")
+        s.type(coconutField, "100")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019, RN-APP-TELA-006) a barra de volta à quantidade do cardápio não é mudança`() {
+        openLunch()
+        drag("Arroz branco cru", 60.0)
+        drag("Arroz branco cru", 80.0)
+        compose.onNode(hasContentDescription("Fechar")).performSemanticsAction(SemanticsActions.OnClick)
+        s.idle()
+        s.absent("Descartar o que você mudou?")
+        s.absent("Registrar almoço")
+    }
 }

@@ -147,8 +147,7 @@ internal fun AddFoodScreen(
         val item = s.current(open)
         val closeDetail = {
             detail = null
-            vm.cancelRegister()
-            vm.clearError()
+            vm.closeDetail()
         }
         BackHandler { closeDetail() }
         HowMuchScreen(
@@ -168,7 +167,7 @@ internal fun AddFoodScreen(
             onFavorite = { vm.setFavorite(item, it) },
             onChoose = {
                 vm.choose(it)
-                detail = null
+                closeDetail()
             },
             asking = asking?.takeIf { it.key == item.key },
             onRegister = vm::register,
@@ -480,13 +479,17 @@ private fun HowMuchScreen(
     val conflicts = (food?.allergens ?: recipe?.allergens ?: item.allergens).filter { it in excluded }
     val conflictNames = FoodsFormat.lower(FoodsFormat.joinNames(conflicts.map(FoodsFormat::allergenName)))
     val liquid = food?.liquid ?: false
-    fun next() = item.copy(
-        unitValues = if (adjusted && q != null) Chosen.scale(values, 1 / q) else unitValues,
-        ingredientAmounts = ingredientAmounts,
-        quantity = q ?: item.quantity,
-        measureId = measure?.measureId ?: item.measureId,
-        measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
-    )
+    fun next(): Chosen {
+        val saved = dish?.settled
+        val amounts = if (saved != null && start != null) saved.changesFrom(start) else ingredientAmounts
+        return item.copy(
+            unitValues = if (amounts.isNotEmpty() && q != null) Chosen.scale(saved?.values ?: values, 1 / q) else unitValues,
+            ingredientAmounts = amounts,
+            quantity = q ?: item.quantity,
+            measureId = measure?.measureId ?: item.measureId,
+            measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
+        )
+    }
     // Why each allergen is avoided: "Contém leite: atenção à intolerância à lactose de Guilherme" (as the food detail).
     fun restrictionOf(a: String) = restrictions.firstOrNull { id -> NutritionNames.restrictions.firstOrNull { it.id == id }?.allergens?.contains(a) == true }
         ?.let { id -> FoodsFormat.lower(NutritionNames.restrictions.first { it.id == id }.name()) }

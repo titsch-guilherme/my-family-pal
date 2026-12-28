@@ -116,4 +116,35 @@ class RnAliDiario012RegistrarTest : FoodsScreenTest() {
         slow.absent(question, substring = true)
         assertEquals(before + 1, slow.before)
     }
+
+    @Test
+    fun `(RF-ALI-DIARIO-019, RN-ALI-DIARIO-022) o detalhe de outra receita, que chega tarde, não toma o lugar da receita aberta`() {
+        slow.world
+        slow.add(meal = "lunch")
+        val late = CompletableDeferred<Unit>()
+        reads.hold = late
+        slow.openFood("omelete", "Omelete de legumes")
+        slow.tap("Voltar")
+        reads.hold = null
+        slow.openFood("frango", "Frango ao curry com arroz")
+        slow.exists("Outros ingredientes")
+        late.complete(Unit)
+        slow.idle()
+        slow.exists("Outros ingredientes")
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-005, RN-ALI-DIARIO-012) voltar antes de a resposta chegar desiste de registrar`() {
+        slow.world
+        slow.add(meal = "breakfast")
+        reads.hold = CompletableDeferred()
+        slow.openFood("iogurte", "Iogurte natural integral")
+        val before = slow.before
+        slow.clickLast("Registrar")
+        slow.tap("Voltar")
+        reads.hold!!.complete(Unit)
+        slow.idle()
+        assertEquals(before, slow.before)
+        slow.absent(question, substring = true)
+    }
 }
