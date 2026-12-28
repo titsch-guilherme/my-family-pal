@@ -176,6 +176,10 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Gerar cardápio"
     direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -335,6 +339,10 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Gerar cardápio"
     direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
