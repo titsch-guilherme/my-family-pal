@@ -19,25 +19,25 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-ALI-CARDAPIO-014` | `7d31615169a6e1f7` | E11 | and, ios, web |
-| Cenário | `Ajuste distribuído no dia` | `2e5079303dabbcf8` | E11 | and, ios, web |
+| RF | `RF-ALI-CARDAPIO-014` | `7d31615169a6e1f7` | E12 | ios, web |
+| Cenário | `Ajuste distribuído no dia` | `2e5079303dabbcf8` | E12 | ios, web |
 | Cenário | `Dia que já atende a meta` | `3c389724fb74a8f8` | E2 | — |
 | Cenário | `Só o que precisa muda` | `91245b77673cc1bb` | E2 | — |
 | Cenário | `Diminuir quando passa da meta` | `cb29c016e6613709` | E2 | — |
-| Cenário | `Limite do ajuste` | `69f6e193c4f801d1` | E11 | and, ios, web |
+| Cenário | `Limite do ajuste` | `69f6e193c4f801d1` | E12 | ios, web |
 | Cenário | `Membro sem meta` | `b2b7f9573bad480a` | E2 | — |
-| Cenário | `Ver as próprias quantidades` | `e90ed37e87b858f8` | E11 | and, ios, web |
-| Cenário | `Ver as quantidades de todos e o total a preparar` | `dd6c63ca2495c03d` | E11 | and, ios, web |
-| Cenário | `Mudar uma quantidade à mão` | `e3dc3635a74d4b67` | E11 | and, ios, web |
-| Cenário | `Registrar o que estava no cardápio` | `63aab19ec7ec7157` | E11 | and, ios, web |
+| Cenário | `Ver as próprias quantidades` | `e90ed37e87b858f8` | E12 | ios, web |
+| Cenário | `Ver as quantidades de todos e o total a preparar` | `dd6c63ca2495c03d` | E12 | ios, web |
+| Cenário | `Mudar uma quantidade à mão` | `e3dc3635a74d4b67` | E12 | ios, web |
+| Cenário | `Registrar o que estava no cardápio` | `63aab19ec7ec7157` | E12 | ios, web |
 | Cenário | `Receita sem ingrediente flexível` | `d77a63a4052d3528` | E2 | — |
-| RN | `RN-ALI-CARDAPIO-017` | `af3c88d65526a713` | E11 | and, ios, web |
+| RN | `RN-ALI-CARDAPIO-017` | `af3c88d65526a713` | E12 | ios, web |
 | RN | `RN-ALI-CARDAPIO-018` | `721f23686c2651bc` | E2 | — |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` | E11 | and, ios, web |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` | E11 | and, ios, web |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` | E11 | and, ios, web |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E11 | and, ios, web |
-| Tela | `alimentacao/Cardapio` | `ba6f6f1012a76ffd` | E8 | and, ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` | E12 | ios, web |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` | E12 | ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` | E12 | ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E12 | ios, web |
+| Tela | `alimentacao/Cardapio` | `ba6f6f1012a76ffd` | E12 | ios, web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E2 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
@@ -48,23 +48,23 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E2 | — |
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E11 | and, ios, web |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E12 | ios, web |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
 | Componente | `MealCard` | `9641d3c1801d0c47` | E2 | — |
-| Componente | `ModuleScene` | `77aaa83ea60dc251` | E11 | and, ios, web |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E12 | ios, web |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E2 | — |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
 | Componente | `SetupGuide` | `90d8ae17502a4a3c` | E2 | — |
 | Componente | `Sheet` | `3bc0c698c67722db` | E2 | — |
-| Componente | `Slider` | `6680928fe2752492` | E11 | and, ios, web |
+| Componente | `Slider` | `6680928fe2752492` | E12 | ios, web |
 | Componente | `Snackbar` | `4043294fb5739ed8` | E2 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E11 | and, ios, web |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E12 | ios, web |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` | E11 | and, ios, web |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` | E12 | ios, web |
 
 ## 1. Critérios de aceite → testes
 
@@ -90,19 +90,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Membro sem meta | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C06 Membro sem meta | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C06 Membro sem meta | web | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
-| C07 Ver as próprias quantidades | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C07 Ver as próprias quantidades | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C07 Ver as próprias quantidades | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C07 Ver as próprias quantidades | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
-| C08 Ver as quantidades de todos e o total a preparar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C08 Ver as quantidades de todos e o total a preparar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C08 Ver as quantidades de todos e o total a preparar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C08 Ver as quantidades de todos e o total a preparar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
-| C09 Mudar uma quantidade à mão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C09 Mudar uma quantidade à mão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C09 Mudar uma quantidade à mão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C09 Mudar uma quantidade à mão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C10 Registrar o que estava no cardápio | and | N/A | N/A — regra do serviço, provada em `ali`; no aplicativo entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
 | C10 Registrar o que estava no cardápio | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
 | C10 Registrar o que estava no cardápio | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
-| C11 Receita sem ingrediente flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C11 Receita sem ingrediente flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C11 Receita sem ingrediente flexível | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C11 Receita sem ingrediente flexível | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Ajuste distribuído no dia | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E11 | passou |
@@ -134,6 +134,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 | E10 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Menu` 115 de 115. C07, C08, C09 e C11 em `RfAliCardapio014Tests`; as três capturas `-flexivel` ficam para a janela do simulador |
 | E11 | 2026-12-28 | `9a91fa2a6` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#966; o ingrediente flexível muda no lugar da porção, até o triplo (r34): command-side 481 e query-side 357 |
+| E12 | 2026-12-28 | `d7613e6cf1` | Local (JVM, Gradle) | passou | PR do Ajustar refeição no Android: a tela virou barra, com o impacto no dia; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -150,6 +151,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-25 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` cf00d232→d973f4ea; Tela `alimentacao/Cardapio` c3860d37→e7483a7e | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E6 |
 | V3 | 2026-12-26 | Tela `alimentacao/Cardapio` e7483a7e→9e32d06f | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C05: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C06: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C07: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C08: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C09: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C10: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C11: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E8 |
 | V4 | 2026-12-28 | só ali: RF `RF-ALI-CARDAPIO-014` 2bbd50fa→7d316151; Cenário `Ajuste distribuído no dia` 54d676b5→2e507930; Cenário `Limite do ajuste` b4406d2f→69f6e193; Cenário `Ver as próprias quantidades` 139143ee→e90ed37e; Cenário `Ver as quantidades de todos e o total a preparar` 8d04b016→dd6c63ca; Cenário `Mudar uma quantidade à mão` 63e16b61→e3dc3635; Cenário `Registrar o que estava no cardápio` 31f3ff8a→63aab19e; RN `RN-ALI-CARDAPIO-017` 3ef32615→af3c88d6; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` 3a8813e2→9fdac01a; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` d973f4ea→e57a82df; Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` 48ccb430→415ce96b; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` 1bfd1439→3e17a70a; Tela `alimentacao/Cardapio` 9e32d06f→ba6f6f10; Componente `EnergySummaryCompact` novo; Componente `ModuleScene` novo; Componente `Slider` novo; Componente `StepProgress` novo; Fluxo `alimentacao/02-planejar-a-semana` novo | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E11 |
+| V5 | 2026-12-28 | só and: RF `RF-ALI-CARDAPIO-014` falta em and, ios, web; Cenário `Ajuste distribuído no dia` falta em and, ios, web; Cenário `Limite do ajuste` falta em and, ios, web; Cenário `Ver as próprias quantidades` falta em and, ios, web; Cenário `Ver as quantidades de todos e o total a preparar` falta em and, ios, web; Cenário `Mudar uma quantidade à mão` falta em and, ios, web; Cenário `Registrar o que estava no cardápio` falta em and, ios, web; RN `RN-ALI-CARDAPIO-017` falta em and, ios, web; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em and, ios, web; Tela `alimentacao/Cardapio` falta em and, ios, web; Componente `EnergySummaryCompact` falta em and, ios, web; Componente `ModuleScene` falta em and, ios, web; Componente `Slider` falta em and, ios, web; Componente `StepProgress` falta em and, ios, web; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios, web | C07, C08, C09, C11 | C01: conta do serviço, provada em ali, e o Android só mostra o resultado; C02: conta do serviço, provada em ali, e o Android só mostra o resultado; C03: conta do serviço, provada em ali, e o Android só mostra o resultado; C04: conta do serviço, provada em ali, e o Android só mostra o resultado; C05: conta do serviço, provada em ali, e o Android só mostra o resultado; C06: conta do serviço, provada em ali, e o Android só mostra o resultado; C10: conta do serviço, provada em ali, e o Android só mostra o resultado | E12 |
 
 ## 5. Critérios retirados
 
