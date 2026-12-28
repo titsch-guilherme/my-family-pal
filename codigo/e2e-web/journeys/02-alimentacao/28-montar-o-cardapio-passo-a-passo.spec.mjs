@@ -123,8 +123,8 @@ const following = (page) => page.getByRole('button', { name: 'Próximo dia' }).c
 const waitForMenu = async (page, { skip = false } = {}) => {
   const scene = main(page).getByRole('region', { name: 'Gerando o cardápio' });
   await expect(scene).toBeVisible();
-  // The service may take longer than the three phrases: then there is nothing to skip.
-  if (skip) await main(page).getByRole('button', { name: 'Ver agora' }).click({ timeout: 6_000 }).catch(() => {});
+  // Without the button, the case is not proven: the journey fails, also when the service took longer than the three phrases.
+  if (skip) await main(page).getByRole('button', { name: 'Ver agora' }).click({ timeout: 10_000 });
   await expect(scene).toBeHidden();
 };
 
