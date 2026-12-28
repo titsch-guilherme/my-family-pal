@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-006-mcp-backoffice
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-006
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` (e07bbdb8→c5488d29) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` (c5488d29→5540cf1c) |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` (e8dc587e→6da6b7d2) |
+| 2026-12-28 | status a atualizar → implementada |  |

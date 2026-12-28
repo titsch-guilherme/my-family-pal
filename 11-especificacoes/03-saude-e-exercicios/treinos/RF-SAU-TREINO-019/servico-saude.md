@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-019-servico-saude
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Definir os padrões de série do treino
 rf: RF-SAU-TREINO-019
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 1728b9a591aa448b
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-TREINO-019 · servico-saude — Padrões de série do membro
@@ -118,3 +118,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a fazer → em implementação | Definir os padrões de série do treino |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/health/commands/SetTrainingDefaults.v1.json` (53a7d6e6→7ae060c3); Contrato `codigo/contratos/health/events/TrainingDefaultsSet.v1.json` (802810ad→766d4d01); Contrato `codigo/contratos/health/queries/GetTrainingDefaults.v1.json` (ef2c3dba→4ed48340) |
 | 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-28 | status em implementação → implementada |  |

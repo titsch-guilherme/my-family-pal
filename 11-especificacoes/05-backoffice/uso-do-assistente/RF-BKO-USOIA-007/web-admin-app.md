@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-USOIA-007-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-USOIA-007
@@ -8,7 +8,7 @@ componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
 base: 12d431eb39f98be3
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-USOIA-007 · web-admin-app — Pausar e retomar o assistente de uma pessoa ou de uma família
@@ -257,3 +257,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/agent/admin/queries/AdminListAssistantControls.v1.json` (a0902905→faeb6514) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` (1562e207→5f4ea2c5); Contrato `codigo/contratos/agent/admin/queries/AdminListAssistantControls.v1.json` (faeb6514→2f2f5d18); Tela `backoffice/FichaFamilia` (a0a5722a→e7793ee3) |
 | 2026-12-25 | base alterada | Tela `backoffice/FichaFamilia` (e7793ee3→b74bc240) |
+| 2026-12-28 | status a fazer → implementada |  |

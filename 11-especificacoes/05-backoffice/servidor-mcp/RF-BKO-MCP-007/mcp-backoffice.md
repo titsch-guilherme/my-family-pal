@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-007-mcp-backoffice
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-007
@@ -8,7 +8,7 @@ componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
 base: a521847d678e6928
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-MCP-007 · mcp-backoffice — Ver e desconectar clientes MCP
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Cenário `Desconectar` (e3b23d3d→786d13c7); Cenário `Lista de clientes` (2b820981→f68783f6); Contrato `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` (dbe70ef3→460ee246); RN `RN-BKO-MCP-007` (2bd2245b→ecd2cbae) |
+| 2026-12-28 | status a fazer → implementada |  |
