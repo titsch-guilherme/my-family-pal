@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-003-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-003
@@ -139,6 +139,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1470** (2026-12-28): **O fim automático do acesso ao MCP de um membro entra na trilha pela função da linha do tempo, a partir do evento.** A `RN-BKO-MCPMEM-005` pede o registro também quando ninguém da equipe agiu, e quem sai, é removido ou exclui a conta passa pela API das famílias, que não escreve na trilha e não deve ganhar esse aces…
 - **DEC-1471** (2026-12-28): **O cartão do acesso ao MCP pede só o texto do motivo, e a lista de acessos também busca pela conta.** (1) O painel de liberar e de retirar tem um só campo "Motivo", como no protótipo, mas de texto livre: o protótipo mostra uma lista de motivos prontos. O campo começa com o texto dado para abrir a ficha. O tipo do m…
 - **DEC-1472** (2026-12-28): **O cliente MCP do backoffice conecta direto quando o operador já tem a sessão aberta, sem tela de confirmação.** O `RF-BKO-ACESSO-003` C01 e o protótipo `Entrar` pediam para confirmar o cliente, e o login do Cognito não tem essa etapa (`DIV-1471`). Basta a liberação do acesso à pessoa: só clientes cadastrados conec…
+- **DEC-1473** (2026-12-28): **Três casos de teste do login do MCP do backoffice mudam de camada, sem mudar o comportamento.** A sessão vencida em todos os canais (`RF-BKO-ACESSO-003` C03) vale por testes com o relógio simulado, no painel e no servidor MCP, sem jornada: uma jornada não espera as 8 horas da sessão. Conectar e recusar cliente não…
 - **DEC-2401** (2026-12-28): **O texto dos campos vai para o centro em todas as plataformas que têm o desvio.** O web corrige junto com os protótipos, no componente que os dois dividem. O iPhone foi medido e já está no centro, então não muda; o Android também não
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -163,7 +164,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 MCP com a sessão já aberta | cobre | E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-003.test.tsx` |
 | C02 API por um script | cobre | E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-003.test.tsx` |
-| C03 Sessão vencida em todos os canais | cobre | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-003.test.tsx` |
+| C03 Sessão vencida em todos os canais | cobre | Mockado | `codigo/apps/web-admin-app/tests/rf-bko-acesso-003.test.tsx` |
 | C04 Sair de tudo | provável N/A | Mockado, E2E | `codigo/apps/web-admin-app/tests/rf-bko-acesso-003.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-ACESSO-003] <título do cenário>`, para `grep -r RF-BKO-ACESSO-003 codigo/` achar todos.
@@ -220,3 +221,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |
 | 2026-12-25 | base alterada | Componente `Avatar` (novo); Componente `DataTable` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Tela `backoffice/MinhaConta` (novo) |
 | 2026-12-28 | base alterada | Cenário `MCP com a sessão já aberta` (61e37245→715664c3); Tela `backoffice/Entrar` (537eeb11→14855a16); Tela `backoffice/MinhaConta` (271d5a87→595927a0) |
+| 2026-12-28 | status a fazer → implementada |  |
