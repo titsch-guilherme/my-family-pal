@@ -119,6 +119,48 @@ import UIKit
         try await dia("diario-registrar-planejado", m, sheet: .planned(PlannedLog(diary: m, meal: plan.meal, plans: m.d.plannedMeals.filter { $0.meal == plan.meal })))
     }
 
+    /// The sheet of the planned lunch, with `edit` done to it (prototype Diario `registrarFlexivel` and the ones after it).
+    private func almoco(_ id: String, _ edit: (PlannedLog) throws -> Void = { _ in }) async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        try edit(log)
+        try await dia(id, m, sheet: .planned(log))
+    }
+
+    @Test("[RF-ALI-DIARIO-019] diario-registrar-flexivel")
+    func diarioRegistrarFlexivel() async throws { try await almoco("diario-registrar-flexivel") }
+
+    @Test("[RF-ALI-DIARIO-019] diario-registrar-outros")
+    func diarioRegistrarOutros() async throws { try await almoco("diario-registrar-outros") { $0.othersOpen = true } }
+
+    @Test("[RF-ALI-DIARIO-019] diario-registrar-sem-ingrediente")
+    func diarioRegistrarSemIngrediente() async throws {
+        try await almoco("diario-registrar-sem-ingrediente") { $0.othersOpen = true; try $0.change(Curry.cream, 0) }
+    }
+
+    @Test("[RF-ALI-DIARIO-018] diario-ingredientes")
+    func diarioIngredientes() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        #expect(await log.logAll())
+        try await dia("diario-ingredientes", m)
+    }
+
+    @Test("[RF-ALI-DIARIO-019] diario-ingredientes-sem-um")
+    func diarioIngredientesSemUm() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        try log.change(Curry.cream, 0)
+        #expect(await log.logAll())
+        try await dia("diario-ingredientes-sem-um", m)
+    }
+
+    @Test("[RF-ALI-DIARIO-019] diario-editar-flexivel")
+    func diarioEditarFlexivel() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        #expect(await log.logAll())
+        let e = try #require(m.d.entries(of: .lunch).first), day = try #require(m.day)
+        await m.startEdit(e)
+        try await gravar("diario-editar-flexivel") { EditEntryPage(model: m, entry: e, who: DiaryFmt.who(day, e), close: {}) }
+    }
+
     @Test("[RF-ALI-DIARIO-006] diario-trocar-item")
     func diarioTrocarItem() async throws {
         let m = await FoodsWorld().diary()

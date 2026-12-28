@@ -30,5 +30,7 @@ func logged(_ w: FoodsWorld, _ member: String = "guilherme") async -> [DiaryEntr
         await m.openDetail(c)
         return c
     }
-    return .of(try #require(r.recipes.first { $0.name == name }))
+    let c = Chosen.of(try #require(r.recipes.first { $0.name == name }))
+    await m.openDetail(c)
+    return c
 }

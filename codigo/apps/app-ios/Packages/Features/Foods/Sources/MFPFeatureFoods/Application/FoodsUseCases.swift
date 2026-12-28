@@ -116,11 +116,13 @@ public final class FoodsUseCases: Sendable {
     }
     @discardableResult
     public func logPlanned(_ c: FoodsContext, member: String, date: DiaryDay, meal: Meal, servings: Double? = nil,
-                           replacement: PlannedReplacement? = nil) async throws -> LogResult {
-        try await gateway.logPlannedMeal(familyId: c.familyId, memberId: member, date: date, meal: meal, servings: servings, replacement: replacement)
+                           replacement: PlannedReplacement? = nil, ingredientAmounts: [IngredientAmount] = []) async throws -> LogResult {
+        try await gateway.logPlannedMeal(familyId: c.familyId, memberId: member, date: date, meal: meal, servings: servings, replacement: replacement,
+                                         ingredientAmounts: ingredientAmounts)
     }
-    public func update(_ c: FoodsContext, entryId: String, meal: Meal? = nil, measureId: String? = nil, quantity: Double? = nil) async throws {
-        try await gateway.updateEntry(familyId: c.familyId, entryId: entryId, meal: meal, measureId: measureId, quantity: quantity)
+    public func update(_ c: FoodsContext, entryId: String, meal: Meal? = nil, measureId: String? = nil, quantity: Double? = nil,
+                       ingredientAmounts: [IngredientAmount] = []) async throws {
+        try await gateway.updateEntry(familyId: c.familyId, entryId: entryId, meal: meal, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts)
     }
     public func remove(_ c: FoodsContext, entryId: String) async throws { try await gateway.deleteEntry(familyId: c.familyId, entryId: entryId) }
     @discardableResult
@@ -140,11 +142,14 @@ public final class FoodsUseCases: Sendable {
         return clean.isEmpty ? [] : try await gateway.searchRecipes(familyId: c.familyId, text: clean)
     }
 
-    /// The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-102).
+    /// The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-102),
+    /// with what was changed in its ingredients.
     public static func relogItem(_ e: DiaryEntry) -> LogItem? {
         if e.kind == .quick { return .quick(values: e.values, name: e.name) }
         guard let source = e.sourceId else { return nil }
-        return e.kind == .food ? .food(foodId: source, measureId: e.measureId, quantity: e.quantity) : .recipe(recipeId: source, quantity: e.quantity ?? 1)
+        let changed = (e.ingredients ?? []).filter(\.isChanged).map { IngredientAmount(foodId: $0.foodId, amount: $0.amount) }
+        return e.kind == .food ? .food(foodId: source, measureId: e.measureId, quantity: e.quantity, ingredientAmounts: changed)
+            : .recipe(recipeId: source, quantity: e.quantity ?? 1, ingredientAmounts: changed)
     }
 
     // MARK: Targets and restrictions

@@ -57,7 +57,6 @@ public struct MfpSlider: View {
     @State private var selection: TextSelection?
     @FocusState private var typing: Bool
     @FocusState private var onBar: Bool
-    @ScaledMetric(relativeTo: .body) private var numberWidth: CGFloat = 32
     @Environment(\.isEnabled) private var enabled
 
     /// - Parameters:
@@ -93,34 +92,10 @@ public struct MfpSlider: View {
             }
         }
         .opacity(enabled ? 1 : 0.5)
-        .mfpKeptInView(typing)
     }
 
     private var number: some View {
-        HStack(spacing: 4) {
-            TextField("", text: text, selection: $selection)
-                .multilineTextAlignment(.trailing)
-                .fixedSize()
-                .frame(minWidth: numberWidth, alignment: .trailing)
-                .focused($typing)
-                #if canImport(UIKit)
-                .keyboardType(.decimalPad)
-                #endif
-                .autocorrectionDisabled()
-                .accessibilityLabel(numberLabel)
-            Text(unit).accessibilityHidden(true)
-        }
-        .font(MfpFont.sans(15, .body, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-        .padding(.horizontal, 8)
-        .frame(minHeight: 32)
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
-        .overlay {
-            RoundedRectangle(cornerRadius: MfpRadius.sm)
-                .strokeBorder(typing ? MfpColor.borderFocus : MfpColor.borderControl, lineWidth: typing ? 2 : 1)
-        }
-        // 44 pt to the finger, 32 to the eye; the whole box opens the keyboard.
-        .padding(.vertical, 6).contentShape(.rect).onTapGesture { typing = true }.padding(.vertical, -6)
-        .mfpAdvances($typing, numeric: true, reachable: enabled)
+        MfpAmountInput(numberLabel, text: text, selection: $selection, typing: $typing, unit: unit)
         .onChange(of: typing) { _, now in
             draft = nil
             let shown = format(value)
@@ -190,6 +165,51 @@ public struct MfpSlider: View {
         typing = false
         draft = nil
         if next != value { onChange(next) }
+    }
+}
+
+/// `.mfp-slider__value`: the small number field of an amount with its unit, in the Slider and beside an item of a list.
+public struct MfpAmountInput: View {
+    let label: String
+    @Binding var text: String
+    @Binding var selection: TextSelection?
+    let typing: FocusState<Bool>.Binding
+    let unit: String
+    @ScaledMetric(relativeTo: .body) private var numberWidth: CGFloat = 32
+    @Environment(\.isEnabled) private var enabled
+
+    /// - Parameter label: its name for VoiceOver: "Arroz branco cru, em gramas".
+    public init(_ label: String, text: Binding<String>, selection: Binding<TextSelection?>, typing: FocusState<Bool>.Binding, unit: String) {
+        self.label = label; _text = text; _selection = selection; self.typing = typing; self.unit = unit
+    }
+
+    public var body: some View {
+        let focused = typing.wrappedValue
+        HStack(spacing: 4) {
+            TextField("", text: $text, selection: $selection)
+                .multilineTextAlignment(.trailing)
+                .fixedSize()
+                .frame(minWidth: numberWidth, alignment: .trailing)
+                .focused(typing)
+                #if canImport(UIKit)
+                .keyboardType(.decimalPad)
+                #endif
+                .autocorrectionDisabled()
+                .accessibilityLabel(label)
+            Text(unit).accessibilityHidden(true)
+        }
+        .font(MfpFont.sans(15, .body, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+        .padding(.horizontal, 8)
+        .frame(minHeight: 32)
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
+        .overlay {
+            RoundedRectangle(cornerRadius: MfpRadius.sm)
+                .strokeBorder(focused ? MfpColor.borderFocus : MfpColor.borderControl, lineWidth: focused ? 2 : 1)
+        }
+        // 44 pt to the finger, 32 to the eye; the whole box opens the keyboard.
+        .padding(.vertical, 6).contentShape(.rect).onTapGesture { typing.wrappedValue = true }.padding(.vertical, -6)
+        .mfpAdvances(typing, numeric: true, reachable: enabled)
+        .mfpKeptInView(focused)
     }
 }
 
