@@ -81,7 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | d5f22276b | Local Node 22 | 171 passou / 0 falhou / 0 pulou (leitura da identidade); 243 passou / 0 falhou / 15 pulou (infra) | PR #PRNUM |
+| E1 | 2026-12-28 | d5f22276b | Local Node 22 | 171 passou / 0 falhou / 0 pulou (leitura da identidade); 243 passou / 0 falhou / 15 pulou (infra) | PR #965 |
 
 ## 3. RNF verificados junto
 
