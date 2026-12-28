@@ -20,7 +20,7 @@ export const undoActionHandler =
   async (caller: Caller, { actionId }: { readonly actionId: string }): Promise<{ readonly ok: true }> => {
     const { userId } = caller;
     const record = await actions.find(userId, actionId);
-    if (!record?.undo) throw new NotFoundError('There is nothing to undo.', 'action-not-found');
+    if (!record?.undo || !record.conversationId) throw new NotFoundError('There is nothing to undo.', 'action-not-found');
     const { conversationId, undo } = record;
     // A second touch only finishes what the first may have left: the card.
     if (!record.undoneAt) {

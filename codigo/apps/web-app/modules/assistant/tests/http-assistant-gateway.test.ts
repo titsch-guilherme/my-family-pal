@@ -214,7 +214,7 @@ describe('HTTP gateway of the assistant', () => {
     await gateway.withdrawMcpNotice();
     expect(requests).toMatchObject([
       { method: 'GET', path: '/api/family/v1/queries/GetMyMcpAccess', query: {} },
-      { method: 'POST', path: '/api/family/v1/commands/AcceptMcpNotice', body: { noticeVersion: 1 } },
+      { method: 'POST', path: '/api/family/v1/commands/AcceptMcpNotice', body: { noticeVersion: 1, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone } },
       { method: 'GET', path: '/api/family/v1/queries/GetMyMcpAccess', query: { minVersion: 7 } },
       { method: 'POST', path: '/api/family/v1/commands/DisconnectMcpClient', body: { connectionId: 'm1' } },
       { method: 'POST', path: '/api/family/v1/commands/WithdrawMcpNotice', body: {} },

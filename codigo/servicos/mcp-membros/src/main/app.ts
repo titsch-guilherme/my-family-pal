@@ -1,5 +1,5 @@
 import type { Fetch } from '@mfp/api-agente/tools';
-import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
+import { createServiceApp, ulid, type ServiceApp } from '@mfp/service-kit';
 import { createMembersMcp } from '../adapters/inbound/http/mcp-server.ts';
 import { registerMcpRoutes } from '../adapters/inbound/http/routes.ts';
 import { createAssistantToolbox } from '../adapters/outbound/assistant/assistant-toolbox.ts';
@@ -48,10 +48,10 @@ export const buildApp = (config: Config, parts: AppParts): ServiceApp => {
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(parts.logStream ? { logStream: parts.logStream } : {}),
   });
-  const { userPoolId, clients, resourceUrl } = config;
+  const { userPoolId, clients, testClientId, resourceUrl } = config;
   const scope = mcpScope(resourceUrl);
   const toolbox = createAssistantToolbox({ apiBaseUrl: config.apiBaseUrl, fetcher, now });
-  const deps = { access, controls, tokens, toolbox, store, records, now, appOrigin: new URL(resourceUrl).origin };
+  const deps = { access, controls, tokens, toolbox, store, records, now, newId: () => ulid(), appOrigin: new URL(resourceUrl).origin };
   const mcp = createMembersMcp({
     version: config.version,
     tools: toolbox.tools,
@@ -62,7 +62,7 @@ export const buildApp = (config: Config, parts: AppParts): ServiceApp => {
   });
   registerMcpRoutes(app, {
     resource: { url: resourceUrl, issuer: `https://cognito-idp.${userPoolId.split('_')[0]}.amazonaws.com/${userPoolId}`, scope },
-    authenticator: parts.authenticator ?? new CognitoMemberAuthenticator({ userPoolId, clients, resource: resourceUrl, scope }),
+    authenticator: parts.authenticator ?? new CognitoMemberAuthenticator({ userPoolId, clients, testClientId, resource: resourceUrl, scope }),
     mcp,
   });
   return app;

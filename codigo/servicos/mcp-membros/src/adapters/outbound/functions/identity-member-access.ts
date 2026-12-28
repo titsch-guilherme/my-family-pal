@@ -1,6 +1,6 @@
 import type { Access, MemberAccess } from '../../../ports/member-access.ts';
 import type { Connection } from '../../../ports/member-authenticator.ts';
-import { askIdentity, type LambdaClientLike } from './ask-identity.ts';
+import { askFunction, type LambdaClientLike } from './ask-function.ts';
 
 const STATES: ReadonlyArray<Access['state']> = ['granted', 'not_granted', 'consent_required', 'ended'];
 
@@ -10,7 +10,13 @@ const isAccess = (answer: unknown): answer is Access => {
 };
 
 /** The login, as the family service takes it. */
-export const signInOf = ({ personId, connectionId, clientName, signedInAt }: Connection) => ({ userId: personId, connectionId, clientName, signedInAt: Math.floor(signedInAt.getTime() / 1_000) });
+export const signInOf = ({ personId, connectionId, clientName, signedInAt, testAccountsOnly }: Connection) => ({
+  userId: personId,
+  connectionId,
+  clientName,
+  signedInAt: Math.floor(signedInAt.getTime() / 1_000),
+  ...(testAccountsOnly ? { testAccountsOnly } : {}),
+});
 
 /**
  * The family service reads what is stored now, and also keeps the client in the list of the person and when it was used.
@@ -26,7 +32,7 @@ export class IdentityMemberAccess implements MemberAccess {
   }
 
   async check(connection: Connection): Promise<Access> {
-    const answer = await askIdentity(this.#client, this.#functionName, signInOf(connection));
+    const answer = await askFunction(this.#client, this.#functionName, signInOf(connection));
     if (!isAccess(answer)) throw new Error('The family service did not answer whether the person has the access.');
     return answer;
   }

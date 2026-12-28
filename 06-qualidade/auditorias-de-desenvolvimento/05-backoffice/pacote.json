@@ -5,9 +5,9 @@
   "itens": {
     "TELA:Busca": "9b8e191e457bf4fb",
     "TELA:Catalogo": "2dad8d05c6450dc5",
-    "TELA:Entrar": "a9fc864af0d7113d",
+    "TELA:Entrar": "b887360c990e62a6",
     "TELA:FichaFamilia": "7a33006c1c353ee9",
-    "TELA:FichaUsuario": "1ba0fe2ef9cb9f11",
+    "TELA:FichaUsuario": "7e41d9e8e03bdb9d",
     "TELA:Lotes": "f79401f6638c4a7a",
     "TELA:Operadores": "0fde62b8e6c4bebc",
     "TELA:Trilha": "8b066feaa9960b2b",
@@ -296,18 +296,10 @@
     "TEXTO:opsFamily.weeklyMenuDays": "d707db42aa10ca6e",
     "TEXTO:opsFamily.workoutPlan": "3706f02d80fef2f2",
     "TEXTO:opsFamily.workouts": "f57c0fb362fbf99c",
-    "TEXTO:opsLogin.access": "c55ec9c16ec27314",
-    "TEXTO:opsLogin.accessByRole": "36c9e33ebd191330",
-    "TEXTO:opsLogin.allow": "7353eb73155e63af",
     "TEXTO:opsLogin.askAdmin": "792b3138a5959f65",
     "TEXTO:opsLogin.backToPasskey": "9f707ea55d6d9475",
     "TEXTO:opsLogin.backup": "fbac72af56b60df2",
     "TEXTO:opsLogin.backupOptions": "fc63819d170c6539",
-    "TEXTO:opsLogin.client": "730669e3ce6b80ed",
-    "TEXTO:opsLogin.clientBody": "d085c463e6c207dd",
-    "TEXTO:opsLogin.clientNote": "c7b2011f71814733",
-    "TEXTO:opsLogin.clientRegistered": "1acbe19bb96f621c",
-    "TEXTO:opsLogin.clientTitle": "0ec501d4abe09a4f",
     "TEXTO:opsLogin.code": "dbafec58282d9b1b",
     "TEXTO:opsLogin.codeBody": "8b471cf2a4848b27",
     "TEXTO:opsLogin.codeInvalid": "10b96de791b87b82",
@@ -339,8 +331,6 @@
     "TEXTO:opsLogin.useAuthenticator": "340f3bf9c0a419d6",
     "TEXTO:opsLogin.useOtherMethod": "164d4934edac7ac3",
     "TEXTO:opsLogin.usePasskey": "aadc072f6b258d00",
-    "TEXTO:opsLogin.validity": "5b4a8b78aaefa28f",
-    "TEXTO:opsLogin.validityBody": "7bea0ad0f449b53f",
     "TEXTO:opsLogin.withPasskey": "09b6798ab7629f4b",
     "TEXTO:opsLogin.workEmail": "496d6bfe7897284a",
     "TEXTO:opsSearch.all": "04a3f2e71eb9494a",
@@ -578,7 +568,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "bbe8d1da592c4ff8",
-    "ROTEIRO": "268a80eda521ea33",
+    "ROTEIRO": "ae3e0cf6568ede25",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -6900,6 +6890,123 @@
       "sha": "f176b726b",
       "de": "b1a94567538e9341",
       "para": "e8fffe6560f2b456"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:30",
+      "sha": "17a748f14",
+      "de": "268a80eda521ea33",
+      "para": "ae3e0cf6568ede25"
+    },
+    {
+      "item": "TELA:Entrar",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:32",
+      "sha": "17a748f14",
+      "de": "a9fc864af0d7113d",
+      "para": "b887360c990e62a6"
+    },
+    {
+      "item": "TEXTO:opsLogin.access",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:34",
+      "sha": "17a748f14",
+      "de": "c55ec9c16ec27314",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.accessByRole",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:35",
+      "sha": "17a748f14",
+      "de": "36c9e33ebd191330",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.allow",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:37",
+      "sha": "17a748f14",
+      "de": "7353eb73155e63af",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.client",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:39",
+      "sha": "17a748f14",
+      "de": "730669e3ce6b80ed",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.clientBody",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:40",
+      "sha": "17a748f14",
+      "de": "d085c463e6c207dd",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.clientNote",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:42",
+      "sha": "17a748f14",
+      "de": "c7b2011f71814733",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.clientRegistered",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:43",
+      "sha": "17a748f14",
+      "de": "1acbe19bb96f621c",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.clientTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:45",
+      "sha": "17a748f14",
+      "de": "0ec501d4abe09a4f",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.validity",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:46",
+      "sha": "17a748f14",
+      "de": "5b4a8b78aaefa28f",
+      "para": ""
+    },
+    {
+      "item": "TEXTO:opsLogin.validityBody",
+      "classe": "mecanica",
+      "ref": "DIV-1471",
+      "em": "2026-12-28T03:28:48",
+      "sha": "17a748f14",
+      "de": "7bea0ad0f449b53f",
+      "para": ""
+    },
+    {
+      "item": "TELA:FichaUsuario",
+      "classe": "mecanica",
+      "ref": "DIV-1472",
+      "em": "2026-12-28T03:28:50",
+      "sha": "17a748f14",
+      "de": "1ba0fe2ef9cb9f11",
+      "para": "7e41d9e8e03bdb9d"
     }
   ]
 }
