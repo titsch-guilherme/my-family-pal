@@ -439,7 +439,7 @@ Cenário: Aviso no Início
   E "Ver pedido" abre a tela do MCP
 
 Cenário: Período terminado
-  Dado que passaram 15 minutos da primeira chamada e "Guilherme" não respondeu
+  Dado que passaram 24 horas da primeira chamada e "Guilherme" não respondeu
   Quando o cliente chama qualquer ferramenta
   Então recebe "client_approval_required" com o caminho da tela no app, e nada é lido nem alterado
   E entrar de novo por esse cliente não abre outro período
@@ -461,7 +461,7 @@ Cenário: Só na primeira vez
   Então o cliente funciona sem outro pedido
 
 Cenário: Pedido vencido
-  Dado um pedido em espera há mais de 24 horas
+  Dado um pedido parado há mais de 7 dias, sem resposta
   Então ele não aparece mais na tela nem no Início, e a conexão está encerrada
 ```
 

@@ -1081,7 +1081,7 @@ def tela_mcp() -> str:
         {"id": "copiado", "label": "Endereço copiado (RF-IA-MCP-002)", **volta, "snack": TEXTOS["assistant.mcp.copied"]["pt-BR"]},
         {"id": "conectado", "label": "Um app conectado (RF-IA-MCP-007)", **volta},
         {"id": "pedido", "label": "Um app novo pede permissão (RF-IA-MCP-010)", **volta},
-        {"id": "pedidoParado", "label": "Passados 15 minutos sem resposta (RF-IA-MCP-010)", **volta},
+        {"id": "pedidoParado", "label": "Passadas 24 horas sem resposta (RF-IA-MCP-010)", **volta},
         {"id": "permitido", "label": "Pedido permitido (RF-IA-MCP-010)", **volta, "snack": TEXTOS["assistant.mcp.allowed"]["pt-BR"].replace("{client}", pedido["name"])},
         {"id": "recusado", "label": "Pedido recusado (RF-IA-MCP-010)", **volta, "snack": TEXTOS["assistant.mcp.refused"]["pt-BR"]},
         {"id": "desconectar", "label": "Desconectar: confirmação (RF-IA-MCP-007)", **volta, "overlay": "desconectar"},
@@ -1091,7 +1091,7 @@ def tela_mcp() -> str:
         {"id": "semAcesso", "label": "Acesso retirado pela equipe (RF-IA-MCP-007)", "back": ["HistoricoConversas", "lista"], "tabs": False},
     ]
     blocos = {"aviso": aviso, "avisoNovo": mudou + aviso, "conectar": vazio, "copiado": vazio, "conectado": cheio,
-              "pedido": pedindo(t("assistant.mcp.requestGrace", time=pedido["worksUntil"][11:16])) + cheio, "pedidoParado": pedindo(t("assistant.mcp.requestPaused")) + cheio,
+              "pedido": pedindo(t("assistant.mcp.requestGrace", time="amanhã, " + pedido["worksUntil"][11:16])) + cheio, "pedidoParado": pedindo(t("assistant.mcp.requestPaused")) + cheio,
               "permitido": apps(dados["clients"] + [novo]) + como + retirar, "recusado": cheio, "desconectar": cheio,
               "desconectado": vazio, "retirarAceite": cheio, "aceiteRetirado": aviso, "semAcesso": sem_acesso}
     rodapes = {"aviso": aceitar, "avisoNovo": aceitar, "aceiteRetirado": aceitar}

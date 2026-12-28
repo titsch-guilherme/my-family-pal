@@ -3,7 +3,7 @@ id: CAP-IA-MCP
 status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 98-prompt/2026-12-22-001-mcp-para-membros.md, DEC-940, DEC-941, DEC-942, DEC-943]
 afeta: [mcp-membros, servico-identidade-familia, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-28
 ---
 
 # acesso-por-mcp
@@ -33,7 +33,7 @@ Membro adulto liberado; cliente de IA conectado; operador (só para liberar e re
 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | derivado | aprovado |
 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | derivado | aprovado |
 | RF-IA-MCP-009 | Entrada de teste do MCP, só em dev | pedido (2026-12-23); DEC-949 | aprovado |
-| RF-IA-MCP-010 | Permitir cada cliente de IA na primeira conexão | pedido (2026-12-28); DEC-2459 | proposto |
+| RF-IA-MCP-010 | Permitir cada cliente de IA na primeira conexão | pedido (2026-12-28); DEC-2459 | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

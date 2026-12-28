@@ -32,7 +32,7 @@ Onde o membro liberado aceita o aviso, copia o endereço do servidor e desconect
 - `copiado`: endereço copiado.
 - `conectado`: um app conectado, com a data e o último uso.
 - `pedido`: um app que a pessoa ainda não permitiu entrou com a conta dela; o cartão mostra o nome, o site e a hora, até quando ele funciona sem permissão, "Permitir" e "Recusar", acima de tudo.
-- `pedidoParado`: passaram 15 minutos sem resposta, e o app parou até a pessoa permitir.
+- `pedidoParado`: passaram 24 horas sem resposta, e o app parou até a pessoa permitir.
 - `permitido` e `recusado`: resultado de cada escolha.
 - `desconectar` e `desconectado`: confirmação e resultado.
 - `retirarAceite` e `aceiteRetirado`: confirmação e resultado; todos os apps são desconectados.

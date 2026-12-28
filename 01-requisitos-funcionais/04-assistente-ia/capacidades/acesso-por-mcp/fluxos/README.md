@@ -26,7 +26,7 @@ atualizado: 2026-12-22
 - A1. O membro conecta antes de aceitar o aviso: as chamadas recebem `consent_required` com o caminho da tela.
 - A2. O membro não reconhece o pedido e toca em "Recusar" no passo 7: a conexão é encerrada.
 - A3. O membro que entrou não foi liberado: as chamadas recebem `access_not_granted`.
-- A4. O membro não responde em 15 minutos: as chamadas recebem `client_approval_required` com o caminho da tela, até ele permitir.
+- A4. O membro não responde em 24 horas: as chamadas recebem `client_approval_required` com o caminho da tela, até ele permitir.
 
 ### FL-IA-MCP-02 — Pedido que muda dados
 

@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
   "rodada": "2026-12-28-r26",
-  "gerado_em": "2026-12-28T16:16:31",
+  "gerado_em": "2026-12-28T16:19:33",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -367,7 +367,7 @@
       "tipo": "RF",
       "id": "RF-IA-MCP-010",
       "titulo": "Permitir cada cliente de IA na primeira conexão",
-      "hash": "68e9847cd4c81b27",
+      "hash": "469ac55091b01624",
       "status_doc": "proposto",
       "resolvido": ""
     },
@@ -375,7 +375,7 @@
       "tipo": "CAP",
       "id": "CAP-IA-MCP",
       "titulo": "acesso-por-mcp",
-      "hash": "6a8c125868aca71e",
+      "hash": "9225257831ecd1d8",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -863,7 +863,7 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "18b2946d50353aed",
+      "hash": "1649200a7f90338f",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -871,7 +871,7 @@
       "tipo": "ART",
       "id": "ART-DADOS-EXEMPLO",
       "titulo": "Dados de exemplo canônicos",
-      "hash": "fe449289b0d172bc",
+      "hash": "58c4701909ff75d3",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1383,7 +1383,7 @@
       "tipo": "TELA",
       "id": "assistente-ia/ConexaoMcp",
       "titulo": "Conectar outra IA",
-      "hash": "c739f766c65cac8e",
+      "hash": "a363874904e08d73",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1823,7 +1823,7 @@
       "tipo": "ADR",
       "id": "ADR-0093",
       "titulo": "MCP para membros aberto a qualquer cliente de IA, com permissão por cliente",
-      "hash": "cbb8890005acf39f",
+      "hash": "880fce9cf803ad65",
       "status_doc": "proposto",
       "resolvido": ""
     }

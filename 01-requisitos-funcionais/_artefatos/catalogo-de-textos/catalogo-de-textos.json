@@ -12466,8 +12466,8 @@
       ]
     },
     "assistant.mcp.step4": {
-      "en-US": "Then come back here and tap Allow, so it does not stop after 15 minutes.",
-      "pt-BR": "Depois, volte aqui e toque em Permitir, para ele não parar em 15 minutos.",
+      "en-US": "Then come back here and tap Allow, so it does not stop after 24 hours.",
+      "pt-BR": "Depois, volte aqui e toque em Permitir, para ele não parar em 24 horas.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
