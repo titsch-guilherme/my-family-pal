@@ -14,7 +14,8 @@
     "requirements": [
       "RF-ALI-CARDAPIO-004",
       "RF-ALI-CARDAPIO-010",
-      "RF-ALI-CARDAPIO-014"
+      "RF-ALI-CARDAPIO-014",
+      "RF-ALI-CARDAPIO-015"
     ]
   },
   "x-assistant": {
@@ -58,7 +59,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 64,
-      "description": "Receita da família, ou o alimento que já está neste cardápio (RF-ALI-ALIMENTO-019)."
+      "description": "Receita da família, ou alimento marcado para o cardápio, pelo id dele (RF-ALI-ALIMENTO-019). O alimento que já está neste cardápio fica como foi copiado."
     },
     "servings": {
       "type": "array",
@@ -122,6 +123,27 @@
           "amount"
         ]
       }
+    },
+    "recalculate": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Membro (ULID)."
+      },
+      "description": "Membros que voltam às quantidades calculadas nesta refeição: o que foi mudado à mão deixa de valer (RN-ALI-CARDAPIO-020)."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app que ajusta (DEC-1565): o alimento do catálogo base entra no cardápio com o nome nesse idioma. Ausente: o nome do USDA."
     },
     "leftoverOf": {
       "oneOf": [

@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] 53 trocar
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -49,6 +50,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Pullover com halter(, .*)?"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - waitForAnimationToEnd
 - tapOn: "Pullover com halter(, .*)?"
 - extendedWaitUntil:
@@ -74,7 +79,7 @@ onFlowComplete:
     element: "3 séries · por halter"
     direction: DOWN
     centerElement: true
-- assertVisible: "14 kg × 12"
+- assertVisible: "(Corrigir a série ., )?14 kg × 12.*"
 - takeScreenshot: ${PLAT}-e2e-03-53-volume-do-par
 
 # De volta ao treino, mais uma série, com 23,75 kg: o valor vale na série, no resumo e no histórico (EXECUCAO-002 C11).
@@ -109,7 +114,7 @@ onFlowComplete:
     timeout: 10000
 - assertVisible: "1\\.578 kg"
 - scrollUntilVisible:
-    element: "23,75 kg × 12"
+    element: "(Corrigir a série ., )?23,75 kg × 12.*"
     direction: DOWN
     centerElement: true
 

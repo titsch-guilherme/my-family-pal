@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-MCP-003
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
 afeta: [servico-identidade-familia, mcp-membros, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-IA-MCP-003 — Aviso e aceite antes de conectar
@@ -18,7 +18,7 @@ Requisito: [RF-IA-MCP-003](../../../../01-requisitos-funcionais/04-assistente-ia
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | pronta |
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | em implementação | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |

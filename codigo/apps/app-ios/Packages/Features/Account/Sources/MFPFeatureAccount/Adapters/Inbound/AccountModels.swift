@@ -3,6 +3,9 @@ import Foundation
 import MFPAuth
 import MFPNavigation
 import Observation
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// App launch (RF-IDF-AUTH-001/-006). The splash is the system default (empty `UILaunchScreen` in Info.plist, with the
 /// app icon); when it ends, without a valid session comes the intro, and with a session (kept between launches and
@@ -45,7 +48,11 @@ public final class IntroModel {
         testFailed = false
         let result = await testSignIn.signIn(email: email, password: password)
         testBusy = false
-        if result == .success { next = .accountStart } else { testFailed = true }
+        switch result {
+        case .success: next = .accountStart
+        case .blocked: next = .accountBlocked
+        default: testFailed = true
+        }
     }
 
     public func signIn() async {
@@ -57,9 +64,40 @@ public final class IntroModel {
         busy = false
         switch result {
         case .success: next = .accountStart
+        case .blocked: next = .accountBlocked
         case .cancelled: break
-        case .failed, .restricted: outcome = result
+        // `refused` only comes from a reauthentication.
+        case .failed, .restricted, .refused: outcome = result
         }
+    }
+}
+
+/// "Sua conta está bloqueada" (RF-IDF-AUTH-012): leaving it goes back to the intro, to sign in with another account.
+@Observable @MainActor
+public final class BlockedAccountModel {
+    public private(set) var next: Route?
+    private let session: any SessionProvider
+    private let pasteboard: @MainActor (String) -> Void
+
+    /// Address of the support, the recipient of "Escrever para o suporte".
+    public var supportMail: URL { URL(string: "mailto:\(A.blockedEmail)")! }
+
+    public init(session: any SessionProvider, pasteboard: @escaping @MainActor (String) -> Void = BlockedAccountModel.systemPasteboard) {
+        self.session = session
+        self.pasteboard = pasteboard
+    }
+
+    public func copyAddress() { pasteboard(A.blockedEmail) }
+
+    public func backToSignIn() async {
+        await session.signOut()
+        next = .intro
+    }
+
+    public static func systemPasteboard(_ text: String) {
+        #if canImport(UIKit)
+        UIPasteboard.general.string = text
+        #endif
     }
 }
 
@@ -69,18 +107,21 @@ public final class AccountStartModel {
     public private(set) var failed = false
     public private(set) var next: Route?
     private let useCases: AccountUseCases
+    private let saved: SavedProfile
 
-    public init(useCases: AccountUseCases) { self.useCases = useCases }
+    public init(useCases: AccountUseCases, saved: SavedProfile = .none) { self.useCases = useCases; self.saved = saved }
 
     public func start() async {
         failed = false
         do {
-            next = switch try await useCases.start() {
-            case .terms: .accountTerms
-            case .createFamily: .familyCreate
-            case .home: .home
+            switch try await useCases.start() {
+            case .terms: await saved.remember(false); next = .accountTerms
+            case .createFamily: await saved.forget(); next = .familyCreate
+            case .home: await saved.remember(true); next = .home
             }
         } catch {
+            // Without a connection the app opens with what the device keeps (FL-IDF-AUTH-02 E2, DIV-2210).
+            if (error as? AccountError)?.code == AccountError.noConnection, await saved.hasFamily() { next = .home; return }
             failed = true
         }
     }
@@ -148,6 +189,8 @@ public final class ProfileModel {
     public private(set) var state: State = .loading
     public private(set) var busy = false
     public private(set) var error = false
+    /// The sign-in of "Excluir conta" was refused or of another account (RF-IDF-AUTH-010 C08).
+    public private(set) var reauthRefused = false
     public var needsReauth = false
     public private(set) var next: Route?
     /// E-mail of the Google account (from the ID token), on the card's "E-mail" row.
@@ -155,15 +198,29 @@ public final class ProfileModel {
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
-    public init(useCases: AccountUseCases, session: any SessionProvider) { self.useCases = useCases; self.session = session }
+    private let saved: SavedProfile
+
+    public init(useCases: AccountUseCases, session: any SessionProvider, saved: SavedProfile = .none) {
+        self.useCases = useCases; self.session = session; self.saved = saved
+    }
 
     public func refresh() async {
         email = await session.currentSession()?.email
         do {
             guard let context = try await useCases.gateway.getMyContext() else { next = .accountTerms; return }
-            if let memberId = context.memberId { next = .familyMember(id: memberId); return }
+            if let memberId = context.memberId {
+                await saved.remember(AccountRules.startDestination(context) == .home)
+                next = .familyMember(id: memberId)
+                return
+            }
+            await saved.forget()
             state = .ready(context)
         } catch {
+            // Without a connection the profile kept on the device opens, and says from when it is (DIV-2166).
+            if (error as? AccountError)?.code == AccountError.noConnection, let memberId = await saved.memberId() {
+                next = .familyMember(id: memberId)
+                return
+            }
             state = .failed
         }
     }
@@ -177,6 +234,7 @@ public final class ProfileModel {
         guard !busy else { return }
         busy = true
         error = false
+        reauthRefused = false
         defer { busy = false }
         do {
             try await useCases.deleteAccount()
@@ -191,8 +249,11 @@ public final class ProfileModel {
     public func reauthenticate() async {
         needsReauth = false
         error = false
-        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        reauthRefused = false
+        // FL-IDF-AUTH-05 E1: refused, or with another account. Closing the browser changes nothing (A3); without network it
+        // is the connection that failed.
         let outcome = await session.reauthenticate()
-        error = outcome == .failed || outcome == .restricted
+        reauthRefused = outcome == .refused
+        error = outcome == .failed
     }
 }

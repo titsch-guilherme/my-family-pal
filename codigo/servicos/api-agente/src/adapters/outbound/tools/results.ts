@@ -6,6 +6,7 @@ import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { FAMILY_RESULTS } from './family.ts';
 import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
+import { logFood } from './food-log.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
@@ -120,6 +121,14 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
   return { title: 'diary.editEntry', value: lineOf(result), record, ...whose, result };
 };
 
+/** Only of a channel without proposal cards (RN-IA-MCP-005): the assistant proposes it. */
+const createRecipe: DescribeDirect = ({ name }) => ({
+  title: 'recipes.newRecipeTitle',
+  value: String(name),
+  result: { title: String(name), link: { destination: 'nutrition.recipe' } },
+  createdId: (made) => (made as { recipeId: string }).recipeId,
+});
+
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */
 export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   ...FAMILY_RESULTS,
@@ -138,9 +147,11 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   CreateCustomExercise: createCustomExercise,
   CreateFood: createFood,
   CreateGoal: createGoal,
+  CreateRecipe: createRecipe,
   DuplicateMeal: duplicateMeal,
   DuplicateWeeklyMenu: duplicateWeeklyMenu,
   GenerateWeeklyMenu: generateWeeklyMenu,
+  LogFood: logFood,
   LogPlannedMeal: logPlannedMeal,
   LogWorkoutSession: logWorkoutSession,
   RecordProgress: recordProgress,

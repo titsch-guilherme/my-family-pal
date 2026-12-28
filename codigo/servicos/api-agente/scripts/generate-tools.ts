@@ -24,6 +24,7 @@ const COMMANDS = new Set([
   'ChangeMemberRole',
   'ChooseWorkoutPlan',
   'ClearCheckedShoppingItems',
+  'ClearMenuDay',
   'ConvertDependentToAdult',
   'CopyDiaryMeal',
   'CopyWorkout',
@@ -42,6 +43,7 @@ const COMMANDS = new Set([
   'DeleteRecipe',
   'DeleteWorkout',
   'DeleteWorkoutPlan',
+  'DiscardWeeklyMenu',
   'DiscardWorkoutSession',
   'DuplicateMeal',
   'DuplicateWeeklyMenu',
@@ -97,15 +99,17 @@ const PROGRESS_LOOKUP = {
   entryDate: ENTRY_DATE,
 };
 const PLAN_LOOKUP = { memberId: MEMBER };
+const MENU_LOOKUP = { weekStart: { type: 'string', format: 'date', description: 'Monday of the week of the menu.' } };
 const DIARY_LOOKUP = { memberId: MEMBER, entryDate: ENTRY_DATE };
 
 /** Commands that only take the id of an entry: how the tool finds it, for the card to say what it is. They are not sent. */
 const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
-  ApproveWeeklyMenu: { weekStart: { type: 'string', format: 'date', description: 'Monday of the week of the menu.' } },
+  ApproveWeeklyMenu: MENU_LOOKUP,
   ArchiveWorkoutPlan: PLAN_LOOKUP,
   CopyWorkout: { sourceMemberId: { type: 'string', minLength: 1, maxLength: 64, description: 'Whose workout or plan is copied.' } },
   DeleteDiaryEntry: DIARY_LOOKUP,
   DeleteProgressEntry: PROGRESS_LOOKUP,
+  DiscardWeeklyMenu: MENU_LOOKUP,
   LogWorkoutSession: {
     date: { type: 'string', format: 'date', description: 'Day of the workout: up to today, and at most 30 days ago.' },
     time: { type: 'string', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', description: 'Local time (HH:MM), only when the person says it. Without it, the time of now.' },
@@ -152,9 +156,10 @@ const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'r
 
 /**
  * Hidden only of one command: a workout done is logged without its sets, as on the screen; and the measures of a food are
- * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one).
+ * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one); and the choices of the menu
+ * planned step by step come from its screen, while a conversation fixes a recipe with `pin_recipe` (ADR-0092).
  */
-const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
+const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { GenerateWeeklyMenu: ['plan'], LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
 
 /** Of the ones that only find what the command is about. */
 const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];
@@ -431,6 +436,12 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
   });
 };
 
+/**
+ * What the assistant only proposes on a card. A channel without cards, as the MCP of the members, creates it at once with
+ * the tool of the contract (RN-IA-MCP-005). `SetWorkoutPlan` is a tool of the assistant too.
+ */
+const CREATED_WITHOUT_CARD = new Set(['LogFood', 'CreateRecipe']);
+
 const proposalOf = (service: string, contract: CommandContract) => {
   const { tool, description, params } = PROPOSALS[contract.title] as (typeof PROPOSALS)[string];
   const { properties, required = [] } = params(contract);
@@ -475,6 +486,9 @@ export const generate = (): string => {
       .filter((contract) => contract.title in PROPOSALS)
       .map((contract) => proposalOf(service, contract)),
   ]).toSorted((a, b) => (a.name < b.name ? -1 : 1));
+  const creations = contractsIn<CommandContract>('nutrition/commands/')
+    .filter((contract) => isReady(contract) && CREATED_WITHOUT_CARD.has(contract.title))
+    .flatMap((contract) => toolsOf('nutrition', 'command', contract, contract));
   const body = JSON.stringify(tools, withoutCitations, 2);
   const version = createHash('sha256').update(body).digest('hex').slice(0, 12);
   return [
@@ -484,6 +498,9 @@ export const generate = (): string => {
     `export const CATALOG_VERSION = '${version}';`,
     '',
     `export const TOOL_DEFINITIONS: readonly ToolDefinition[] = ${body};`,
+    '',
+    '/** Made at once, by a channel that has no card to propose them (RN-IA-MCP-005). The assistant never gets these. */',
+    `export const CREATION_DEFINITIONS: readonly ToolDefinition[] = ${JSON.stringify(creations, withoutCitations, 2)};`,
     '',
   ].join('\n');
 };

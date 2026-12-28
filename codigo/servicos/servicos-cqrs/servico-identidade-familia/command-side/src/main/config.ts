@@ -80,6 +80,9 @@ export interface TestAccountsConfig {
 /** Acceptance version of the legal texts the landing publishes (RN-LND-LEGAL-004), single source in `@mfp/contracts`. */
 export const DEFAULT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
 
+/** Notice of the data that leaves the app through the MCP (RN-IA-MCP-004). */
+export const MCP_NOTICE_VERSION: number = LEGAL.mcpNotice.version;
+
 const INVITE_ORIGINS: Readonly<Record<string, string>> = {
   prod: 'https://my-family-pal.com',
   dev: 'https://dev.my-family-pal.com',

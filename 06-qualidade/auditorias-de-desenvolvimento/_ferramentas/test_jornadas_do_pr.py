@@ -56,6 +56,13 @@ class ChoiceTest(unittest.TestCase):
     def test_only_on_the_platform_the_pull_request_changes(self):
         self.assertEqual(self.choose(tocados=[RF], muda_app=False), ([], []))
 
+    def test_common_code_brings_the_first_access_journey(self):
+        mod, nome = jp.ad.PRIMEIRO_ACESSO
+        self.write(f"flows/{mod}/{nome}.yaml", fluxo("- back\n", "and"))
+        for plat, muda, esperado in (("and", True, [nome]), ("and", False, []), ("ios", True, [])):
+            js, _ = jp.escolher(self.e2e, plat, set(), set(), [], True, muda)
+            self.assertEqual([j for _, j in js], esperado)
+
     def test_a_touched_rf_without_a_journey_is_named(self):
         self.assertEqual(self.choose(tocados=[RF], situacao="a-cobrir"), ([], [RF]))
 
@@ -74,6 +81,15 @@ class ChoiceTest(unittest.TestCase):
     def test_a_subflow_of_the_other_platform_brings_nothing(self):
         self.assertEqual(self.choose("subflows/only-ios.yaml")[0], [])
         self.assertEqual(self.choose("subflows/only-ios.yaml", plat="ios")[0], ["02-short"])
+
+    def test_a_step_split_by_platform_stays_the_same_where_it_did_not_change(self):
+        old = "- back\n- runFlow:\n    file: a.yaml\n    env:\n      A: b\n- tapOn: \"X\"\n"
+        split = ("- back\n- runFlow:\n    when:\n      platform: Android\n    commands:\n      - tapOn: \"Y\"\n"
+                 "- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - runFlow:\n          file: a.yaml\n          env:\n            A: b\n- tapOn: \"X\"\n")
+        self.assertEqual(jp.linhas_da_plataforma(split, "ios"), old.splitlines())
+        self.assertNotEqual(jp.linhas_da_plataforma(split, "and"), old.splitlines())
+        with_condition = split.replace("      platform: iOS\n", "      platform: iOS\n      visible: \"X\"\n")
+        self.assertNotEqual(jp.linhas_da_plataforma(with_condition, "ios"), old.splitlines())
 
     def test_scripts_the_runner_and_documents(self):
         self.assertEqual(self.choose("scripts/pre-voo.js")[0], ["02-short"])

@@ -20,8 +20,8 @@ name: "marcar um exercício na biblioteca"
       - tapOn: ${ANTERIOR}
       - eraseText: 40
 - inputText: ${BUSCA}
-- hideKeyboard
-- extendedWaitUntil:
-    visible: "Escolher ${EXERCICIO}"
-    timeout: 20000
-- tapOn: "Escolher ${EXERCICIO}"
+- runFlow: fechar-teclado.yaml
+- runFlow:
+    file: marcar-exercicio.yaml
+    env:
+      EXERCICIO: ${EXERCICIO}

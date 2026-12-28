@@ -186,7 +186,7 @@ struct FoodDetailView: View {
     @ViewBuilder private func detail(_ c: FoodDetailModel.Content) -> some View {
         let f = c.food
         if c.family {
-            let createdBy = f.createdBy.map { T.foodsCreatedBy(c.context.memberNames[$0] ?? $0, Fmt.shortDate(f.createdAt ?? "")) }
+            let createdBy = f.createdBy.flatMap(c.context.authorName).map { T.foodsCreatedBy($0, Fmt.shortDate(f.createdAt ?? "")) }
             let barcode = f.barcode.map { T.foodsBarcodeLine($0) }
             Note([f.category.map { Fmt.categoryName($0) }, f.branded ? f.brand : nil, createdBy, barcode].compactMap { $0 }.joined(separator: " · "))
             RestrictionBadges(food: f)
@@ -441,7 +441,8 @@ struct FoodFormView: View {
 
     @ViewBuilder private func basis(_ c: FoodFormModel.Content) -> some View {
         if !c.editing {
-            MfpSegmentedControl(T.foodsHowToEnter, options: [T.foodsPer100g, T.foodsPerLabelServing, T.foodsByIngredients],
+            // The product of an ingredient's barcode has its values on the label: it is not made of ingredients.
+            MfpSegmentedControl(T.foodsHowToEnter, options: [T.foodsPer100g, T.foodsPerLabelServing] + (model.byLabel ? [] : [T.foodsByIngredients]),
                                 selected: FormBasis.allCases.firstIndex(of: c.form.basis) ?? 0, wraps: true) { i in
                 model.edit { $0.basis = FormBasis.allCases[i] }
             }
@@ -503,7 +504,7 @@ struct FoodMeasuresView: View {
     @State private var picking = false
 
     var body: some View {
-        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, spacing: MfpSpace.s3, snackbar: snackbar) {
+        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, spacing: MfpSpace.s3, top: 7, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()

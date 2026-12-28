@@ -227,6 +227,41 @@ class SummaryScreenTest {
         assertTrue(x.w.store.workouts.getValue(PULL1).exercises[pullover].sets.all { it.loadKg == 16.0 })
     }
 
+    /** Puxar 1 with a swap and another load, so that the summary has the two options to offer. */
+    private fun changed(): WorkoutSession = x.prepare {
+        var s = sessions.swap(start(PULL1), 1, store.exercise("seated-cable-row")!!)
+        s = sessions.goTo(s, pullover)
+        for (i in 0..2) s = sessions.edit(s, pullover, i, 12, 16.0)
+        clock.advance(60)
+        logAll(s, pullover)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão`() {
+        val s = changed()
+        x.w.editWorkout()
+        val before = x.w.store.workouts.getValue(PULL1).exercises
+        x.summary(s)
+        x.doesNotSee("Atualizar o treino com essas mudanças", "Usar as cargas de hoje como alvo")
+        save()
+        assertEquals(1, x.w.archive.saved.size, "the session is saved")
+        assertEquals(before, x.w.store.workouts.getValue(PULL1).exercises)
+        x.seesPart("Treino salvo. Próximo: Dia 3")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - a edição chega com a opção já marcada`() {
+        x.summary(changed())
+        x.tap("Atualizar o treino com essas mudanças")
+        x.tap("Usar as cargas de hoje como alvo")
+        x.w.editWorkout()
+        val before = x.w.store.workouts.getValue(PULL1).exercises
+        save()
+        assertEquals(1, x.w.archive.saved.size, "the session is saved")
+        assertEquals(before, x.w.store.workouts.getValue(PULL1).exercises)
+        x.sees("Treino salvo. O treino mudou depois que esta sessão começou. Nada foi atualizado.")
+    }
+
     @Test
     fun `(RF-SAU-EXECUCAO-008) C04 Descartar`() {
         val plan = x.w.store.plans.getValue(GUILHERME)

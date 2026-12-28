@@ -1,12 +1,12 @@
 // Commands of the family's weekly menu (capability cardapio-semanal; contracts CMD-GenerateWeeklyMenu,
-// -UpdateMenuMeal, -ApproveWeeklyMenu, -DuplicateMeal, -DuplicateWeeklyMenu). Adults plan; dependents only view
+// -UpdateMenuMeal, -ApproveWeeklyMenu, -DuplicateMeal, -DuplicateWeeklyMenu, -ClearMenuDay, -DiscardWeeklyMenu). Adults plan; dependents only view
 // (RN-ALI-CARDAPIO-013). One record per family and week, id `<weekStart>` (RN-ALI-CARDAPIO-001).
 
 import type { CommandOutput } from '@mfp/service-kit';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { dailyFoodValues, type MemberDailyFoods } from '../domain/daily-foods.ts';
 import { localDateOf } from '../domain/local-date.ts';
-import type { Meal } from '../domain/diary.ts';
+import type { Meal, RecipeSnapshot } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
 import { named, type Locale } from '../domain/food.ts';
 import type { MemberRestrictions, MemberTargets } from '../domain/member-data.ts';
@@ -14,7 +14,9 @@ import {
   approve,
   assertNotPast,
   checkWeekStart,
+  clearDay,
   copyOfWeek,
+  discard,
   dishOfFood,
   foodIdsOf,
   duplicateMeal,
@@ -31,9 +33,11 @@ import {
   type MenuMember,
   type WeeklyMenu,
 } from '../domain/menu.ts';
+import { chosenDishes, plansLateSnack, type MealChoice } from '../domain/menu-plan.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
+import { listMenus, weekOf } from './menu-records.ts';
 import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
 import { familyFoods, foodLoader, shoppingList } from './shopping-commands.ts';
 
@@ -46,6 +50,8 @@ export interface GenerateWeeklyMenuBody {
   readonly weekStart: string;
   readonly replaceExisting?: boolean;
   readonly options?: { readonly includeLateSnack?: boolean; readonly constraints?: ReadonlyArray<MenuConstraint> };
+  /** What the family chose step by step (RF-ALI-CARDAPIO-016); absent, the app chooses everything. */
+  readonly plan?: { readonly choices: ReadonlyArray<MealChoice>; readonly missing: 'complete' | 'empty' };
   /** The app's language: a marked base food enters the menu with its name in it (DEC-1565). */
   readonly locale?: Locale;
 }
@@ -59,6 +65,10 @@ export interface UpdateMenuMealBody {
   readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
   /** Amounts of flexible ingredients set by hand (RN-ALI-CARDAPIO-018). */
   readonly ingredientAmounts?: ReadonlyArray<IngredientAmount>;
+  /** Members back to the calculated amounts in this meal (RN-ALI-CARDAPIO-020). */
+  readonly recalculate?: ReadonlyArray<string>;
+  /** The app's language, for the name of a marked base food (DEC-1565). */
+  readonly locale?: Locale;
   /** Kept in the contract for compatibility; the "leftover" type no longer exists (RF-ALI-CARDAPIO-010), so it is ignored. */
   readonly leftoverOf?: { readonly date: string; readonly meal: Meal } | null;
 }
@@ -82,6 +92,10 @@ export interface DuplicateWeeklyMenuBody {
   readonly sourceWeekStart: string;
   readonly targetWeekStart: string;
   readonly replaceExisting?: boolean;
+}
+
+export interface ClearMenuDayBody extends MenuRef {
+  readonly date: string;
 }
 
 export const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
@@ -133,6 +147,39 @@ export const loadMembers = async (deps: MenuDeps, familyId: string): Promise<Men
   );
 };
 
+/** The food as a dish of one serving, while it is marked for some meal. */
+const markedDish = async (deps: MenuDeps, familyId: string, { foodId, meals }: FoodMenuMeals, locale: Locale | undefined): Promise<Dish[]> => {
+  const food = meals.length > 0 ? await foodLoader(deps)(familyId, foodId) : null;
+  return food ? [dishOfFood(named(food, locale), meals)] : [];
+};
+
+/**
+ * What the family can plan with: its recipes and the foods marked for at least one meal, as dishes of one serving, base
+ * foods named in `locale` (RF-ALI-ALIMENTO-019).
+ */
+export const loadDishes = async (deps: MenuDeps, familyId: string, locale: Locale | undefined): Promise<Dish[]> => {
+  const markedFoods = async () => {
+    const marked = await deps.store.list<FoodMenuMeals>(familyId, 'foodmeals');
+    return (await Promise.all(marked.map(({ data }) => markedDish(deps, familyId, data, locale)))).flat();
+  };
+  const [recipes, marked, foods] = await Promise.all([listRecipes(deps.store, familyId), markedFoods(), familyFoods(deps, familyId)]);
+  return [...recipes.map((r): Dish => r.data), ...marked].map((dish) => withOpenComposites(dish, foods));
+};
+
+/**
+ * The dish for a meal of the menu: a recipe of the family or a food marked for it. A food already in this menu is kept as
+ * it was copied (RF-ALI-ALIMENTO-019).
+ */
+export const dishFor = async (deps: MenuDeps, familyId: string, menu: WeeklyMenu, recipeId: string, locale: Locale | undefined): Promise<RecipeSnapshot> => {
+  const planned = menu.meals.find((m) => m.recipe.food && m.recipe.recipeId === recipeId)?.recipe;
+  if (planned) return planned;
+  const recipe = await deps.store.get<Recipe>(familyId, 'recipe', recipeId);
+  const marked = recipe ? undefined : await deps.store.get<FoodMenuMeals>(familyId, 'foodmeals', recipeId);
+  const dish = recipe?.data ?? (marked ? (await markedDish(deps, familyId, marked.data, locale))[0] : undefined);
+  if (!dish) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
+  return snapshotOf(withOpenComposites(dish, await familyFoods(deps, familyId)));
+};
+
 export function menuCommands(deps: MenuDeps) {
   const nextId = () => deps.ids.next();
   const now = () => deps.clock.now();
@@ -141,15 +188,15 @@ export function menuCommands(deps: MenuDeps) {
   const shopping = shoppingList(deps);
 
   const findMenu = async (ref: MenuRef): Promise<StoredRecord<WeeklyMenu>> => {
-    const found = (await deps.store.list<WeeklyMenu>(ref.familyId, 'menu')).find((r) => r.data.menuId === ref.menuId);
+    const found = (await listMenus(deps.store, ref.familyId)).find((r) => r.data.menuId === ref.menuId);
     if (!found) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
     return found;
   };
 
   /** RN-ALI-CARDAPIO-001/-002: one menu per week; replacing needs the flag the client sends after the confirmation. */
   const existingFor = async (familyId: string, weekStart: string, replace: boolean | undefined) => {
-    const current = await deps.store.get<WeeklyMenu>(familyId, 'menu', weekStart);
-    if (current && !replace) throw new ConflictError('The week already has a menu; confirm to replace it.', 'menu-exists');
+    const current = await weekOf(deps.store, familyId, weekStart);
+    if (current.menu && !replace) throw new ConflictError('The week already has a menu; confirm to replace it.', 'menu-exists');
     return current;
   };
 
@@ -170,18 +217,6 @@ export function menuCommands(deps: MenuDeps) {
 
   const loadFood = foodLoader(deps);
 
-  /** The foods marked for at least one meal, as dishes of one serving, base foods named in `locale` (RF-ALI-ALIMENTO-019). */
-  const markedFoods = async (familyId: string, locale: Locale | undefined): Promise<Dish[]> => {
-    const marked = (await deps.store.list<FoodMenuMeals>(familyId, 'foodmeals')).filter((r) => r.data.meals.length > 0);
-    const dishes = await Promise.all(
-      marked.map(async ({ data }) => {
-        const food = await loadFood(familyId, data.foodId);
-        return food ? [dishOfFood(named(food, locale), data.meals)] : [];
-      }),
-    );
-    return dishes.flat();
-  };
-
   /** Category of each food of the dishes: the family's copy, else the base item (for `exclude_category`). */
   const categoriesOf = async (familyId: string, recipes: ReadonlyArray<Dish>) => {
     const ids = [...new Set(recipes.flatMap((r) => foodIdsOf(r)))];
@@ -199,8 +234,8 @@ export function menuCommands(deps: MenuDeps) {
         const weekStart = checkWeekStart(body.weekStart);
         assertNotPast(weekStart, today(env));
         const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
-        const [recipes, marked, members, foods] = await Promise.all([listRecipes(deps.store, body.familyId), markedFoods(body.familyId, body.locale), loadMembers(deps, body.familyId), familyFoods(deps, body.familyId)]);
-        const dishes = [...recipes.map((r): Dish => r.data), ...marked].map((dish) => withOpenComposites(dish, foods));
+        const [dishes, members] = await Promise.all([loadDishes(deps, body.familyId, body.locale), loadMembers(deps, body.familyId)]);
+        const choices = body.plan?.choices ?? [];
         const constraints = body.options?.constraints ?? [];
         const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, dishes) : new Map<string, string | null>();
         const menu = newMenu({
@@ -209,16 +244,17 @@ export function menuCommands(deps: MenuDeps) {
           weekStart,
           recipes: dishes,
           members,
-          includeLateSnack: body.options?.includeLateSnack ?? current?.data.includeLateSnack ?? false,
+          includeLateSnack: plansLateSnack(body.options?.includeLateSnack, choices, current.menu?.includeLateSnack),
           constraints,
           categoryOf: (foodId) => categories.get(foodId) ?? null,
+          ...(body.plan ? { plan: { chosen: chosenDishes(choices, dishes, weekStart), missing: body.plan.missing, past: { before: today(env), meals: current.menu?.meals ?? [] } } } : {}),
           createdBy: member.memberId,
           now: now(),
-          previousVersion: current?.version ?? 0,
+          previousVersion: current.version,
         });
         return {
-          puts: [putMenu(menu, current?.version ?? 0)],
-          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current), mealCount: menu.meals.length } })],
+          puts: [putMenu(menu, current.version)],
+          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current.menu), mealCount: menu.meals.length } })],
           aggregateId: menu.menuId,
           result: { menuId: menu.menuId, coverageOk: coverageOk(menu), warnings: menu.warnings },
         };
@@ -227,20 +263,14 @@ export function menuCommands(deps: MenuDeps) {
     /** CMD-UpdateMenuMeal (RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-005 C02). */
     updateMenuMeal: (env: CommandEnvelope, body: UpdateMenuMealBody): Promise<CommandOutput> =>
       changeMenu(env, body, async (menu, members, by, at) => {
-        let recipe;
-        if (body.recipeId) {
-          // A food of the menu comes with its own id as `recipeId` (RF-ALI-ALIMENTO-019): it is kept as it was copied.
-          const planned = menu.meals.find((m) => m.recipe.food && m.recipe.recipeId === body.recipeId)?.recipe;
-          const found = planned ? undefined : await deps.store.get<Recipe>(body.familyId, 'recipe', body.recipeId);
-          if (!planned && !found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
-          recipe = planned ?? snapshotOf(withOpenComposites(found!.data, await familyFoods(deps, body.familyId)));
-        }
+        const recipe = body.recipeId ? await dishFor(deps, body.familyId, menu, body.recipeId, body.locale) : undefined;
         const input = {
           date: body.date,
           meal: body.meal,
           ...(recipe ? { recipe } : {}),
           ...(body.servings?.length ? { servings: body.servings } : {}),
           ...(body.ingredientAmounts?.length ? { ingredientAmounts: body.ingredientAmounts } : {}),
+          ...(body.recalculate?.length ? { recalculate: body.recalculate } : {}),
         };
         return { menu: updateMeal(menu, input, members, by, at), changed: [{ date: body.date, meal: body.meal }] };
       }),
@@ -248,6 +278,28 @@ export function menuCommands(deps: MenuDeps) {
     /** CMD-DuplicateMeal (RF-ALI-CARDAPIO-010). */
     duplicateMeal: (env: CommandEnvelope, body: DuplicateMealBody): Promise<CommandOutput> =>
       changeMenu(env, body, async (menu, members, by, at) => ({ menu: duplicateMeal(menu, body.from, body.to, members, by, at), changed: body.to })),
+
+    /** CMD-ClearMenuDay (RF-ALI-CARDAPIO-019). */
+    clearMenuDay: (env: CommandEnvelope, body: ClearMenuDayBody): Promise<CommandOutput> =>
+      changeMenu(env, body, async (current, members, by, at) => {
+        const { menu, cleared } = clearDay(current, body.date, members, by, at);
+        return { menu, changed: cleared };
+      }),
+
+    /** CMD-DiscardWeeklyMenu (RF-ALI-CARDAPIO-020): there is no undo, so the client asks first. */
+    discardWeeklyMenu: (env: CommandEnvelope, body: MenuRef): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const { data: menu, version } = await findMenu(body);
+        assertNotPast(menu.weekStart, today(env));
+        const left = discard(menu, member.memberId, now());
+        const list = await shopping.withoutMenu(env, menu);
+        return {
+          puts: [{ record: { familyId: menu.familyId, kind: 'menu', id: menu.weekStart, version: left.version, data: left }, expectedVersion: version }, ...(list ? [list] : [])],
+          events: [menuEvent('WeeklyMenuDiscarded', { eventId: nextId(), menu, now: now(), data: {} })],
+          aggregateId: menu.menuId,
+        };
+      }),
 
     /**
      * CMD-DismissMenuSetupGuide (RF-ALI-CARDAPIO-013 C06, RN-ALI-CARDAPIO-014): hides the menu's first-use guide only
@@ -322,21 +374,21 @@ export function menuCommands(deps: MenuDeps) {
         const targetWeek = checkWeekStart(body.targetWeekStart);
         assertNotPast(targetWeek, today(env));
         if (sourceWeek === targetWeek) throw new DomainError('same-week', 'Choose another week as the destination.');
-        const source = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', sourceWeek);
+        const { menu: source } = await weekOf(deps.store, body.familyId, sourceWeek);
         if (!source) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
         const current = await existingFor(body.familyId, targetWeek, body.replaceExisting);
-        const menu = copyOfWeek(source.data, {
+        const menu = copyOfWeek(source, {
           familyId: body.familyId,
           menuId: nextId(),
           weekStart: targetWeek,
           members: await loadMembers(deps, body.familyId),
           createdBy: member.memberId,
           now: now(),
-          previousVersion: current?.version ?? 0,
+          previousVersion: current.version,
         });
         return {
-          puts: [putMenu(menu, current?.version ?? 0)],
-          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current), mealCount: menu.meals.length } })],
+          puts: [putMenu(menu, current.version)],
+          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current.menu), mealCount: menu.meals.length } })],
           aggregateId: menu.menuId,
           };
       }),

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.domain
 
+import java.time.Instant
 import java.time.LocalDate
 import kotlin.math.roundToInt
 
@@ -37,6 +38,8 @@ data class Workout(
     val manualMinutes: Int? = null,
     val copiedFrom: String? = null,
     val lastSessionOn: LocalDate? = null,
+    /** The last edit, by anyone; null when the service did not say. */
+    val updatedAt: Instant? = null,
 )
 
 /** How the targets of an exercise read (RN-SAU-TREINO-011). */
@@ -153,6 +156,16 @@ object Workouts {
         val group = exercises[j].supersetGroup ?: exercises[i].supersetGroup ?: ((exercises.mapNotNull { it.supersetGroup }.maxOrNull() ?: 0) + 1)
         val joined = exercises.mapIndexed { k, e -> if (k == i || k == j || (e.supersetGroup != null && (e.supersetGroup == exercises[i].supersetGroup || e.supersetGroup == exercises[j].supersetGroup))) e.copy(supersetGroup = group) else e }
         return if (joined.count { it.supersetGroup == group } > SUPERSET_MAX) null else joined
+    }
+
+    /**
+     * Undoes the superset that [exerciseId] is in. Null when the exercise is no longer in the workout. The number of a
+     * group is not kept between reads (the service numbers them in order of appearance), so it does not say which
+     * superset was tapped (DIV-2297).
+     */
+    fun undoSupersetOf(exercises: List<WorkoutExercise>, exerciseId: String): List<WorkoutExercise>? {
+        val exercise = exercises.firstOrNull { it.id == exerciseId } ?: return null
+        return exercise.supersetGroup?.let { undoSuperset(exercises, it) } ?: exercises
     }
 
     /** Undoing a superset keeps the order (RN-SAU-TREINO-013). */

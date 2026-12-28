@@ -88,6 +88,11 @@ describe('searching the trail (RF-BKO-AUDIT-002)', () => {
     expect(mine).not.toContain(real.id);
   });
 
+  it('[RF-BKO-MCPMEM-002] C03 Fim automático: what no operator did is shown as done by the system', async () => {
+    const t = await withTrail(event({ operatorId: 'system', roles: [], channel: undefined, clientId: 'servico-identidade-familia', operation: 'AdminRevokeMemberMcpAccess' }));
+    expect((await t.search('rafa', { targetId: FAMILY })).items).toMatchObject([{ operatorId: 'system', operatorName: 'Sistema', roles: [], outcome: 'done' }]);
+  });
+
   it('joins the two records of a command, and shows as failed one that never ended', async () => {
     const done = event({ operation: 'AdminBlockUser', correlationId: 'same' });
     const t = await withTrail(

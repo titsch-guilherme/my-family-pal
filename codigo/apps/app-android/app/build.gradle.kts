@@ -190,10 +190,11 @@ dependencies {
     // decisão de consentimento (ADR-0012).
     "devImplementation"(platform(libs.firebase.bom))
     "devImplementation"(libs.firebase.crashlytics)
-    // Remote Config só em dev (ADR-0066): o toggle que mostra o login de teste. prod não leva o SDK nem o formulário.
+    // Remote Config em dev e prod: o toggle que mostra o login por e-mail e senha (RF-IDF-SENHA-009, ADR-0071).
     "devImplementation"(libs.firebase.config)
     "prodImplementation"(platform(libs.firebase.bom))
     "prodImplementation"(libs.firebase.crashlytics)
+    "prodImplementation"(libs.firebase.config)
 
     testImplementation(project(":core:testing"))
     testImplementation(libs.ktor.client.mock)

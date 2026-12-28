@@ -62,16 +62,6 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{s.autorizarCliente}}">
-        <div class="mfp-card mfp-card--elevated">
-          <p class="mfp-card__overline">Conectar cliente MCP</p>
-          <h1 class="mfp-text-h2">Claude Code quer acessar o backoffice como Rafa</h1>
-          <dl class="bko-facts"><dt>Cliente</dt><dd>Claude Code (cadastrado pela equipe)</dd><dt>Acesso</dt><dd>As ferramentas do seu papel: Administrador da plataforma</dd><dt>Validade</dt><dd>1 hora, renovada enquanto a sessão durar (até 8 horas)</dd></dl>
-          <div class="mfp-banner" style="margin-top:16px"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body">O que mudar dados ainda pede a sua confirmação a cada vez, e o que for irreversível pede a passkey. Tudo entra na trilha com o canal "mcp".</p></div></div>
-          <div class="bko-row" style="justify-content:flex-end;margin-top:16px"><button type="button" class="mfp-button mfp-button--text">Recusar</button><button type="button" class="mfp-button mfp-button--primary">Permitir</button></div>
-        </div>
-      </sc-if>
-
       <sc-if value="{{s.aprovarAcao}}">
         <div class="mfp-card mfp-card--elevated">
           <p class="mfp-card__overline">Pedido pelo Claude Code</p>
@@ -172,7 +162,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["entrar", "Entrar com passkey"], ["primeiroAcesso", "Primeiro acesso: criar passkey"], ["codigoReserva", "Código do autenticador (reserva)"], ["recuperar", "Perdi minha passkey"], ["autorizarCliente", "Conectar cliente MCP (autorização)"], ["aprovarAcao", "Aprovar ação pedida pelo MCP"], ["acaoAprovada", "Ação do MCP aprovada"], ["acaoRecusada", "Ação do MCP recusada"], ["pedidoInvalido", "Pedido do MCP vencido ou inválido"], ["reautenticar", "Reautenticar antes de ação irreversível"], ["sessaoExpirada", "Sessão terminou"], ["semAcesso", "Conta sem acesso"]];
+    const STATES = [["entrar", "Entrar com passkey"], ["primeiroAcesso", "Primeiro acesso: criar passkey"], ["codigoReserva", "Código do autenticador (reserva)"], ["recuperar", "Perdi minha passkey"], ["aprovarAcao", "Aprovar ação pedida pelo MCP"], ["acaoAprovada", "Ação do MCP aprovada"], ["acaoRecusada", "Ação do MCP recusada"], ["pedidoInvalido", "Pedido do MCP vencido ou inválido"], ["reautenticar", "Reautenticar antes de ação irreversível"], ["sessaoExpirada", "Sessão terminou"], ["semAcesso", "Conta sem acesso"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';

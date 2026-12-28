@@ -149,6 +149,21 @@ enum T {
     static func exercisesDeleteOnlyExercise(_ name: String) -> String { pick("“\(name)” é o único exercício de um treino. Edite ou exclua esse treino antes.", "“\(name)” is the only exercise in a workout. Edit or delete that workout first.") }
     static var exercisesNameInvalid: String { pick("Digite um nome de 1 a 80 caracteres.", "Enter a name with 1 to 80 characters.") }
     static var exercisesLogTypeRequired: String { pick("Escolha como registrar.", "Choose how to log it.") }
+    static var exercisesFamilyVideo: String { pick("Vídeo da família", "Family video") }
+    static var exercisesVideoIntro: String { pick("Guarde o link de um vídeo do YouTube que mostra a execução. Só a sua família vê.", "Save the link to a YouTube video that shows how to do it. Only your family sees it.") }
+    static var exercisesAddVideo: String { pick("Adicionar vídeo", "Add video") }
+    static func exercisesVideoAddedBy(_ name: String, _ date: String) -> String { pick("adicionado por \(name) em \(date)", "added by \(name) on \(date)") }
+    static func exercisesVideoAddedOn(_ date: String) -> String { pick("adicionado em \(date)", "added on \(date)") }
+    static var exercisesWatchVideo: String { pick("Ver vídeo", "Watch video") }
+    static var exercisesChangeVideo: String { pick("Trocar vídeo", "Change video") }
+    static var exercisesRemoveVideo: String { pick("Tirar vídeo", "Remove video") }
+    static var exercisesVideoOutside: String { pick("Abre no YouTube, fora do app. Só a sua família vê este link.", "Opens on YouTube, outside the app. Only your family sees this link.") }
+    static var exercisesVideoTitle: String { pick("Vídeo de execução", "Exercise video") }
+    static var exercisesVideoLink: String { pick("Link do YouTube", "YouTube link") }
+    static var exercisesVideoLinkPlaceholder: String { pick("https://youtu.be/…", "https://youtu.be/…") }
+    static var exercisesVideoLinkHelp: String { pick("Só a sua família vê. O vídeo abre no YouTube, fora do app.", "Only your family sees it. The video opens on YouTube, outside the app.") }
+    static var exercisesVideoLinkInvalid: String { pick("Use um link do YouTube.", "Use a YouTube link.") }
+    static var exercisesVideoFailed: String { pick("Não foi possível mudar o vídeo. Tente de novo.", "Couldn't change the video. Try again.") }
     static var exercisesLogTypeCountdown: String { pick("Tempo com contagem regressiva", "Time, counting down") }
     static var exercisesLogTypeStopwatch: String { pick("Tempo com cronômetro", "Time, with a stopwatch") }
     static var exercisesLogTypeDistance: String { pick("Distância e tempo (cronômetro)", "Distance and time (stopwatch)") }
@@ -273,6 +288,22 @@ enum T {
     static var workoutsRemoveFromPlan: String { pick("Tirar do plano", "Take out of the plan") }
     static var workoutsRemoveFromPlanMeta: String { pick("Ele fica em Treinos livres", "It stays in Free workouts") }
     static func workoutsRemoveFromPlanTitle(_ name: String) -> String { pick("Tirar “\(name)” do plano?", "Take “\(name)” out of the plan?") }
+    static var workoutsLogDone: String { pick("Registrar como feito", "Log as done") }
+    static var workoutsLogDoneMeta: String { pick("Sem passar pela execução", "Without going through the session") }
+    static var workoutsLogDoneTitle: String { pick("Registrar treino feito", "Log a finished workout") }
+    static func workoutsLogDoneBody(_ name: String) -> String { pick("\(name) · sem as séries.", "\(name) · without the sets.") }
+    static func workoutsLogDoneBodyCycle(_ name: String, _ done: String, _ next: String) -> String { pick("\(name) · sem as séries. O \(done) conta como feito, e o próximo passa a ser o \(next).", "\(name) · without the sets. \(done) counts as done, and \(next) becomes the next one.") }
+    static var workoutsLogDoneDate: String { pick("Data", "Date") }
+    static var workoutsLogDoneTime: String { pick("Hora", "Time") }
+    static var workoutsLogDoneDateInvalid: String { pick("Informe uma data dos últimos 30 dias.", "Enter a date from the last 30 days.") }
+    static var workoutsLogDoneTimeInvalid: String { pick("Informe uma hora até agora.", "Enter a time up to now.") }
+    static var workoutsLogDoneDurationHelp: String { pick("A estimada do treino. Ajuste se foi diferente.", "The workout's estimate. Change it if it was different.") }
+    static func workoutsLogDoneDurationInvalid(_ max: Int) -> String { pick("Informe de 1 a \(max) minutos.", "Enter 1 to \(max) minutes.") }
+    static var workoutsLogDoneAction: String { pick("Registrar", "Log") }
+    static var workoutsLogDoneFailed: String { pick("Não foi possível registrar o treino. Tente de novo.", "Couldn't log the workout. Try again.") }
+    static func workoutsLogged(_ name: String, _ when: String) -> String { pick("\(name) registrado \(when).", "\(name) logged \(when).") }
+    static func workoutsLoggedNext(_ name: String, _ when: String, _ next: String) -> String { pick("\(name) registrado \(when). O próximo é o \(next).", "\(name) logged \(when). \(next) is next.") }
+    static var workoutsContinueWorkout: String { pick("Continuar treino", "Continue workout") }
     static func workoutsRemoveFromPlanCycleBody(_ days: Int) -> String { pick("O ciclo fica com \(days) dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.", "The cycle goes down to \(days) days and the days after it are renumbered. The workout and its sessions stay, in Free workouts.") }
     static var workoutsRemoveFromPlanWeeklyBody: String { pick("Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.", "That day becomes a rest day. The workout and its sessions stay, in Free workouts.") }
     static func workoutsRemovedFromPlan(_ name: String) -> String { pick("\(name) saiu do plano e está em Treinos livres.", "\(name) left the plan and is in Free workouts.") }
@@ -403,9 +434,12 @@ enum T {
     static var summaryUpdateAction: String { pick("Atualizar treino", "Update workout") }
     static var summarySaveNewAction: String { pick("Salvar treino novo", "Save new workout") }
     static var summaryWorkoutUpdated: String { pick("Treino atualizado.", "Workout updated.") }
-    static var summaryWorkoutChanged: String { pick("O treino mudou depois desta sessão. Nada foi atualizado.", "The workout changed after this session. Nothing was updated.") }
+    static var summaryWorkoutChanged: String { pick("O treino mudou depois que esta sessão começou. Nada foi atualizado.", "The workout changed after this session started. Nothing was updated.") }
+    static var summarySavedPlain: String { pick("Treino salvo.", "Workout saved.") }
     static var summarySaveAsNew: String { pick("Salvar como treino novo", "Save as a new workout") }
     static var summarySaveAsNewHelp: String { pick("Entra na sua lista de treinos com os exercícios e as séries de hoje", "It's added to your workouts with today's exercises and sets") }
+    static var datePickerToday: String { pick("Hoje", "Today") }
+    static var datePickerYesterday: String { pick("Ontem", "Yesterday") }
     static var sessionPause: String { pick("Pausar", "Pause") }
     static var sessionResume: String { pick("Retomar", "Resume") }
     static var sessionPauseWorkout: String { pick("Pausar o treino", "Pause workout") }

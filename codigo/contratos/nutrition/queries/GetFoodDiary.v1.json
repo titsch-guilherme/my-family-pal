@@ -16,7 +16,9 @@
       "RF-ALI-DIARIO-013",
       "RF-ALI-DIARIO-014",
       "RF-ALI-DIARIO-016",
-      "RF-ALI-ALIMENTO-019"
+      "RF-ALI-ALIMENTO-019",
+      "RF-ALI-DIARIO-018",
+      "RF-ALI-DIARIO-019"
     ]
   },
   "x-assistant": {
@@ -231,6 +233,176 @@
                   "mL"
                 ],
                 "description": "Unidade de `baseAmount`."
+              },
+              "ingredients": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 60,
+                "description": "Ingredientes da receita ou do alimento composto, congelados no registro (RN-ALI-DIARIO-021). Ausente em alimento simples, calorias rápidas e registros de antes da lista.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "foodId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Alimento do ingrediente."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "Nome guardado junto com o prato."
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "g",
+                        "mL"
+                      ],
+                      "description": "Unidade das quantidades."
+                    },
+                    "measure": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "description": "Medida própria do alimento usada na receita (\"grande\", \"fatia\"), quando o ajuste anda em 0,25 dela. Ausente: 5 g ou 5 mL.",
+                      "properties": {
+                        "measureId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "measureName": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "baseAmount": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 500000,
+                          "description": "Equivalência em g ou mL."
+                        }
+                      },
+                      "required": [
+                        "measureId",
+                        "measureName",
+                        "baseAmount"
+                      ]
+                    },
+                    "flexible": {
+                      "type": "boolean",
+                      "description": "Marcado como flexível na receita (RN-ALI-RECEITA-014): ganha a barra."
+                    },
+                    "recipeAmount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "multipleOf": 0.01,
+                      "description": "Quantidade da receita nesta porção: a marca da barra e o valor de \"Voltar à receita\"."
+                    },
+                    "amount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "multipleOf": 0.01,
+                      "description": "Quanto a pessoa comeu; 0 quando foi tirado do registro, que não aparece no diário e volta em \"Alterar\"."
+                    },
+                    "recipeValues": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kcal": {
+                          "type": "number",
+                          "maximum": 10000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Calorias (kcal)."
+                        },
+                        "proteinG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "carbsG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "fatG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        }
+                      },
+                      "required": [
+                        "kcal",
+                        "proteinG",
+                        "carbsG",
+                        "fatG"
+                      ],
+                      "description": "Calorias e macros de `recipeAmount`, para a conta enquanto a pessoa arrasta."
+                    },
+                    "values": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kcal": {
+                          "type": "number",
+                          "maximum": 10000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Calorias (kcal)."
+                        },
+                        "proteinG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "carbsG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "fatG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        }
+                      },
+                      "required": [
+                        "kcal",
+                        "proteinG",
+                        "carbsG",
+                        "fatG"
+                      ],
+                      "description": "Calorias e macros de `amount`."
+                    }
+                  },
+                  "required": [
+                    "foodId",
+                    "name",
+                    "unit",
+                    "flexible",
+                    "recipeAmount",
+                    "amount",
+                    "recipeValues",
+                    "values"
+                  ]
+                }
               }
             },
             "required": [
@@ -612,6 +784,176 @@
                 "minimum": 0,
                 "maximum": 10000,
                 "multipleOf": 0.1
+              },
+              "ingredients": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 60,
+                "description": "Ingredientes do que está planejado para o membro (RN-ALI-DIARIO-022): `recipeAmount` é a receita vezes a porção dele e `amount`, a quantidade dele no cardápio, de onde as barras de \"Comi o planejado\" partem. Ausente em alimento simples e em cardápio de antes da lista.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "foodId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Alimento do ingrediente."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "Nome guardado junto com o prato."
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "g",
+                        "mL"
+                      ],
+                      "description": "Unidade das quantidades."
+                    },
+                    "measure": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "description": "Medida própria do alimento usada na receita (\"grande\", \"fatia\"), quando o ajuste anda em 0,25 dela. Ausente: 5 g ou 5 mL.",
+                      "properties": {
+                        "measureId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "measureName": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "baseAmount": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 500000,
+                          "description": "Equivalência em g ou mL."
+                        }
+                      },
+                      "required": [
+                        "measureId",
+                        "measureName",
+                        "baseAmount"
+                      ]
+                    },
+                    "flexible": {
+                      "type": "boolean",
+                      "description": "Marcado como flexível na receita (RN-ALI-RECEITA-014): ganha a barra."
+                    },
+                    "recipeAmount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "multipleOf": 0.01,
+                      "description": "Quantidade da receita nesta porção: a marca da barra e o valor de \"Voltar à receita\"."
+                    },
+                    "amount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "multipleOf": 0.01,
+                      "description": "Quanto a pessoa comeu; 0 quando foi tirado do registro, que não aparece no diário e volta em \"Alterar\"."
+                    },
+                    "recipeValues": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kcal": {
+                          "type": "number",
+                          "maximum": 10000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Calorias (kcal)."
+                        },
+                        "proteinG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "carbsG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "fatG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        }
+                      },
+                      "required": [
+                        "kcal",
+                        "proteinG",
+                        "carbsG",
+                        "fatG"
+                      ],
+                      "description": "Calorias e macros de `recipeAmount`, para a conta enquanto a pessoa arrasta."
+                    },
+                    "values": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kcal": {
+                          "type": "number",
+                          "maximum": 10000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Calorias (kcal)."
+                        },
+                        "proteinG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "carbsG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "fatG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        }
+                      },
+                      "required": [
+                        "kcal",
+                        "proteinG",
+                        "carbsG",
+                        "fatG"
+                      ],
+                      "description": "Calorias e macros de `amount`."
+                    }
+                  },
+                  "required": [
+                    "foodId",
+                    "name",
+                    "unit",
+                    "flexible",
+                    "recipeAmount",
+                    "amount",
+                    "recipeValues",
+                    "values"
+                  ]
+                }
               }
             },
             "required": [

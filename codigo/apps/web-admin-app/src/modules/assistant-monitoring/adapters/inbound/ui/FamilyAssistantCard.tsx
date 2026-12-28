@@ -1,17 +1,16 @@
 import { Badge, Banner, Button, Card, ProgressBar, useSnackbar } from '@mfp/ui';
-import { useEffect, useRef, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { useAssistantMonitoring } from '../../../di/assistant-monitoring-dependencies.tsx';
 import type { Pause } from '../../../domain/controls.ts';
 import { capOf, pausable, targetOf, type FamilyAction, type FamilyCap, type FamilyMonth, type OpenFamily } from '../../../domain/family-assistant.ts';
-import { SettingsRefusal } from '../../../domain/settings.ts';
 import './assistant-usage.css';
 import { failureText } from './failure.ts';
 import { FamilyActionDialog, type FamilyRequest } from './FamilyActionDialog.tsx';
 import { cents, dayAndMonth, fullDate, moment, nearDay, whole } from './format.ts';
 import { LoadFailed } from './LoadFailed.tsx';
 import { t } from './texts.ts';
-import { CONFIRMED_PARAM, useSettings } from './use-assistant-usage.ts';
+import { useSettings } from './use-assistant-usage.ts';
 import { PAUSE_PARAM } from './paths.ts';
 import { useFamilyAction, useFamilyMonth, useFamilyPauses } from './use-family-assistant.ts';
 
@@ -51,43 +50,20 @@ const nextMonth = (): Date => {
   return new Date(now.getFullYear(), now.getMonth() + 1, 1);
 };
 
-/** The action confirmed before the sign-in runs when the operator comes back from it. */
-function useReturnFromSignIn({ waiting, resume }: Pick<ReturnType<typeof useFamilyAction>, 'waiting' | 'resume'>, onDone: (action: FamilyAction) => void) {
-  const [params, setParams] = useSearchParams();
-  const notify = useSnackbar();
-  const confirmed = params.get(CONFIRMED_PARAM);
-  const handled = useRef<string | null>(null);
-  useEffect(() => {
-    // Always read, so an action the operator gave up on is forgotten.
-    const action = waiting(confirmed);
-    // React may repeat the effect: each confirmation is handled once.
-    if (!confirmed || handled.current === confirmed) return;
-    handled.current = confirmed;
-    setParams({}, { replace: true });
-    const failed = (error: unknown) => notify({ text: failureText(error), tone: 'error', duration: 0 });
-    if (action) resume({ action, confirmationId: confirmed }).then(() => onDone(action), failed);
-    // The sign-in took longer than the confirmation lasts: without this the operator would think it was done.
-    else failed(new SettingsRefusal('not-done'));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the arrival from the sign-in matters
-  }, [confirmed]);
-}
-
 /** RF-BKO-USOIA-005 C01, -003 and -007, in the record of the family. */
-export function FamilyAssistantCard({ family }: { readonly family: OpenFamily }) {
+export function FamilyAssistantCard({ family, onLeaving }: { readonly family: OpenFamily; readonly onLeaving: () => void }) {
   const { canChange } = useAssistantMonitoring();
-  const { pathname } = useLocation();
   const [params, setParams] = useSearchParams();
   const notify = useSnackbar();
   const month = useFamilyMonth(family);
   const settings = useSettings();
   const controls = useFamilyPauses(family);
-  const action = useFamilyAction(pathname);
   const [asked, setAsked] = useState<FamilyRequest | null>(null);
   const done = (made: FamilyAction) => {
     const text = doneText(made);
     if (text) notify({ text });
   };
-  useReturnFromSignIn(action, done);
+  const confirm = useFamilyAction({ onResumed: done, onLeaving });
 
   const parts = [month, settings, controls];
   if (month.data === undefined || !settings.data || !controls.data) {
@@ -106,7 +82,6 @@ export function FamilyAssistantCard({ family }: { readonly family: OpenFamily })
   const fromAlert = targets.find(({ user }) => user !== null && user.userId === params.get(PAUSE_PARAM));
   const request: FamilyRequest | null = asked ?? (canChange && fromAlert ? { type: 'pause', targets, chosen: fromAlert } : null);
 
-  const { confirm } = action;
   const ask = (next: FamilyRequest) => {
     confirm.reset();
     setAsked(next);

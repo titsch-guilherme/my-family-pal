@@ -1,0 +1,99 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-27-r35",
+  "gerado_em": "2026-12-27T16:17:53",
+  "exportado_em": "2026-12-27T16:20:13Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "R35 aprovado (mensagem na thread, 2026-12-27 16:20 UTC)",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fc4b00cac390004a",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "36d9aeaf412f09c7",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-CARDAPIO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3b8cbef8e4dd8347",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-019",
+      "titulo": "Limpar o planejamento de um dia"
+    },
+    "CT:RF-ALI-CARDAPIO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "39c4fe00b2c52701",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-019 · casos de teste",
+      "titulo": "Limpar o planejamento de um dia"
+    },
+    "RF:RF-ALI-CARDAPIO-020": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "993ec19ed568648d",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-020",
+      "titulo": "Descartar o cardápio da semana"
+    },
+    "CT:RF-ALI-CARDAPIO-020": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "99a1c814509d2b7d",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-020 · casos de teste",
+      "titulo": "Descartar o cardápio da semana"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "575da081476483b7",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "RF:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0dda01af4bcb022b",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-006",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "CT:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6d7b5ab698faf8ea",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-006 · casos de teste",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ba6f6f1012a76ffd",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "FLUXO:alimentacao/02-planejar-a-semana": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aada71a3dae7c33f",
+      "tipo": "FLUXO",
+      "id": "alimentacao/02-planejar-a-semana",
+      "titulo": "Fluxo 02. Planejar a semana da família"
+    }
+  }
+}

@@ -120,42 +120,57 @@ public struct WorkoutsUseCases: Sendable {
         ExerciseRules.swapSuggestions(for: exercise, in: try await gateway.exercises(), excluding: excluding, language: language)
     }
 
+    public func newId() -> String { ids.uuid() }
+
     /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
-    public func createCustomExercise(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
+    /// `id` is the idempotency key: sent again with the same one, the exercise is created only once (DIV-2119).
+    public func createCustomExercise(id: String? = nil, name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
                                      logType: LogType?, stopwatch: Bool? = nil, createdBy: String) async throws -> Exercise {
         let errors = ExerciseRules.validate(name: name, logType: logType, primary: primary, secondary: secondary)
         guard errors.isEmpty, let logType else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
-        let e = Exercise(id: ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
+        let e = Exercise(id: id ?? ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
                          secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy,
                          stopwatch: stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
     /// "Duplicar como exercício da família" (RF-SAU-EXERCICIO-004 C03).
-    public func duplicateAsFamily(_ base: Exercise, language: AppLanguage, createdBy: String) async throws -> Exercise {
+    public func duplicateAsFamily(_ base: Exercise, id: String? = nil, language: AppLanguage, createdBy: String) async throws -> Exercise {
         var e = base
-        e = Exercise(id: ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
+        e = Exercise(id: id ?? ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
                      logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy,
                      stopwatch: e.stopwatch)
+        try Self.check(e)
         return try await gateway.createCustomExercise(e)
     }
 
-    public func renameCustomExercise(_ e: Exercise, to name: String, viewer: Viewer) async throws {
+    /// Saves the exercise as the form left it (RF-SAU-EXERCICIO-004 C01).
+    public func updateCustomExercise(_ e: Exercise, viewer: Viewer) async throws {
         guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        guard ExerciseRules.validate(name: name, logType: e.logType, primary: e.primary, secondary: e.secondary).isEmpty else {
-            throw WorkoutsError(.validation, "name")
-        }
-        var updated = e
-        updated.names = .init(name.trimmingCharacters(in: .whitespacesAndNewlines))
-        try await gateway.updateCustomExercise(updated)
+        try Self.check(e)
+        try await gateway.updateCustomExercise(e)
+    }
+
+    private static func check(_ e: Exercise) throws {
+        let errors = ExerciseRules.validate(name: e.names.pt, logType: e.logType, primary: e.primary, secondary: e.secondary)
+        guard errors.isEmpty else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
     }
 
     /// Quantos treinos perdem o exercício ao excluir (a confirmação simples diz o número).
     public func deletionImpact(_ e: Exercise) async throws -> Int { try await gateway.workoutsUsing(exerciseId: e.id) }
 
     public func deleteCustomExercise(_ e: Exercise, viewer: Viewer) async throws {
-        guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        try await gateway.deleteCustomExercise(id: e.id)
+        guard ExerciseRules.canDelete(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        // Asked again after a lost answer, it is already gone.
+        do { try await gateway.deleteCustomExercise(id: e.id) } catch let error as WorkoutsError where error.kind == .notFound {}
+    }
+
+    /// Adds, changes or takes away (nil) the family's video (RF-SAU-EXERCICIO-007 C01, C03, C05).
+    public func setVideo(exerciseId: String, link: String?, viewer: Viewer) async throws -> ExerciseVideo? {
+        guard viewer.isAdult else { throw WorkoutsError(.forbidden) }
+        guard let link else { return try await gateway.setVideo(exerciseId: exerciseId, url: nil) }
+        guard let url = VideoLink.normalize(link) else { throw WorkoutsError(.validation) }
+        return try await gateway.setVideo(exerciseId: exerciseId, url: url)
     }
 
     /// Histórico do membro no exercício (RF-SAU-EXERCICIO-005): outro adulto vê; dependente com conta vê só o próprio.
@@ -217,23 +232,46 @@ public struct WorkoutsUseCases: Sendable {
     /// Cria um treino (RF-SAU-TREINO-003): recusa sem exercício; dependente com conta só para o próprio perfil. It goes to
     /// its `placement` of the active plan; with `newPlan` (a name) it is the first workout of a new plan: a cycle of one day,
     /// or the week with that day (RF-SAU-TREINO-010).
-    public func createWorkout(name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil,
-                              placement: PlanPlacement? = nil, newPlan: String? = nil) async throws -> Workout {
+    /// `id` is the idempotency key: sent again with the same one and the same content, the workout is created only once (DIV-2155).
+    /// `planMayExist`: an earlier attempt sent the new plan and had no answer, so the workout may be in it and is not taken away.
+    /// `onPlanFailure` says what became of the workout when its new plan failed.
+    public func createWorkout(id: String? = nil, name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil,
+                              placement: PlanPlacement? = nil, newPlan: String? = nil, planMayExist: Bool = false,
+                              onPlanFailure: @MainActor (NewPlanFailure) -> Void = { _ in }) async throws -> Workout {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         let errors = WorkoutRules.validate(name: name, items: items)
         guard errors.isEmpty else { throw WorkoutsError(.validation, "\(errors[0])") }
-        var w = Workout(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
+        var w = Workout(id: id ?? ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
                         items: items, createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
         w.id = try await gateway.createWorkout(w, placement: newPlan == nil ? placement : nil)
         if let newPlan {
             let model: PlanModel = if case .weekday(let day)? = placement { .weekly(PlanRules.weekly([day: w.id])) } else { .cycle([.workout(w.id)]) }
             do { try await createPlan(name: newPlan, model: model, member: member, viewer: viewer) } catch {
-                // Trying again makes the workout again: the one without its plan does not stay behind.
-                try? await gateway.deleteWorkout(id: w.id)
+                // Without an answer, the plan may be there with the workout: trying again sends both with the same keys. Refused,
+                // trying again makes the workout again: the one without its plan does not stay behind.
+                if (error as? WorkoutsError)?.kind == .network {
+                    await onPlanFailure(.unanswered)
+                } else if !planMayExist, await isGone(w.id) {
+                    await onPlanFailure(.undone)
+                }
                 throw error
             }
         }
         return w
+    }
+
+    /// Takes away the workout whose new plan was refused. When that fails too, the workout stays, to be used by the next attempt.
+    private func isGone(_ workoutId: String) async -> Bool {
+        do { try await gateway.deleteWorkout(id: workoutId) } catch { return (error as? WorkoutsError)?.kind == .notFound }
+        return true
+    }
+
+    /// What became of a new workout whose new plan failed.
+    public enum NewPlanFailure: Sendable {
+        /// The plan was refused and the workout was taken away: its key is of a workout that is gone.
+        case undone
+        /// The plan had no answer: it may exist, with the workout in it.
+        case unanswered
     }
 
     /// Salva alterações do treino (RF-SAU-TREINO-004, -011 a -015); sessões registradas não mudam.
@@ -246,7 +284,19 @@ public struct WorkoutsUseCases: Sendable {
     /// Excluir o treino tira-o do plano e mantém as sessões (RF-SAU-TREINO-005).
     public func deleteWorkout(_ w: Workout, member: HealthMember, viewer: Viewer) async throws {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        try await gateway.deleteWorkout(id: w.id)
+        try await Self.gone { try await gateway.deleteWorkout(id: w.id) }
+    }
+
+    /// Asked again after a lost answer, it is already gone: that is what the person wanted (DIV-2183).
+    private static func gone(_ command: () async throws -> Void) async throws {
+        do { try await command() } catch let error as WorkoutsError where error.kind == .notFound {}
+    }
+
+    public func deletePlan(id: String) async throws { try await Self.gone { try await gateway.deletePlan(id: id) } }
+
+    /// As `deletePlan`: the service refuses a plan that is already among the saved ones.
+    public func archivePlan(id: String) async throws {
+        do { try await gateway.archivePlan(id: id) } catch let error as WorkoutsError where error.code == "plan-not-active" {}
     }
 
     public func savePlan(_ p: WorkoutPlan, member: HealthMember, viewer: Viewer) async throws {
@@ -303,6 +353,16 @@ public struct WorkoutsUseCases: Sendable {
         return try await gateway.copyWorkout(w.id, to: target.id)
     }
 
+    /// "Registrar como feito" (RF-SAU-TREINO-007 C04, C05): the session without sets, up to now and at most 30 days back
+    /// in the calendar of this device.
+    public func logDone(_ w: Workout, sessionId: String, at: Date, minutes: Int?, member: HealthMember, viewer: Viewer, calendar: Calendar) async throws {
+        // Theo logs his own workouts, too (C03).
+        guard member.id == w.memberId, WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        guard at <= now, QuickLogRules.validDay(at, now: now, calendar: calendar),
+              minutes.map({ (1...QuickLogRules.maxMinutes).contains($0) }) ?? true else { throw WorkoutsError(.validation) }
+        try await gateway.logSession(QuickLog(sessionId: sessionId, memberId: w.memberId, workoutId: w.id, performedAt: at, durationMinutes: minutes))
+    }
+
     // MARK: Execução (RF-SAU-EXECUCAO-001 a -010)
 
     /// Sessão em andamento do membro guardada no aparelho (para "Continuar a sessão" ou retomar).
@@ -325,6 +385,17 @@ public struct WorkoutsUseCases: Sendable {
     public func signedOut() async {
         for s in await store.open() { await ended(s) }
         await gateway.signedOut()
+    }
+
+    /// The gateway keeps the family of the viewer while the app runs; another family starts from a new read (DIV-1998).
+    public func leftFamily() async { await gateway.signedOut() }
+
+    /// Conta bloqueada (RN-IDF-AUTH-015): nada da família fica no aparelho, nem a fila de envio.
+    public func accountBlocked() async {
+        await signedOut()
+        for s in await store.pendingUploads() { await store.removeUpload(id: s.id) }
+        // A Live Activity e o aviso do descanso citam o treino e o exercício: saem mesmo sem sessão guardada.
+        await alerts.sessionEnded()
     }
 
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.
@@ -373,7 +444,9 @@ public struct WorkoutsUseCases: Sendable {
         return (try? await gateway.workouts(memberId: s.memberId))?.first { $0.id == id }?.items
     }
 
-    public enum SaveResult: Sendable, Equatable { case saved, savedOffline }
+    /// `savedWorkoutChanged`: the session was saved, but the workout changed after it started and kept its own version, though
+    /// an option to update it was marked (RF-SAU-EXECUCAO-008 C07).
+    public enum SaveResult: Sendable, Equatable { case saved, savedWorkoutChanged, savedOffline }
 
     /// Salva a sessão (RF-SAU-EXECUCAO-008): exige ao menos uma série feita; sem rede, fica "Não sincronizada" no
     /// aparelho e é enviada depois sem duplicar (RF-SAU-EXECUCAO-009). A sessão entra na fila antes do envio e só sai
@@ -389,10 +462,10 @@ public struct WorkoutsUseCases: Sendable {
         done.savedBy = await currentUser()
         await store.enqueueUpload(done)
         do {
-            try await gateway.finishSession(done, options: options)
+            let finish = try await gateway.finishSession(done, options: options)
             await store.removeUpload(id: done.id)
             await ended(s)
-            return .saved
+            return Self.keptItsVersion(s, options, finish) ? .savedWorkoutChanged : .saved
         } catch let e as WorkoutsError where e.kind == .network {
             await ended(s)
             return .savedOffline
@@ -401,6 +474,17 @@ public struct WorkoutsUseCases: Sendable {
             throw error
         }
     }
+
+    private static func keptItsVersion(_ s: WorkoutSession, _ options: SaveOptions, _ finish: SessionFinish) -> Bool {
+        s.workoutId != nil && (options.updateWorkout || options.useTodayLoads) && finish.workoutUpdated == false
+    }
+
+    /// The person still has to know that the workout was not updated: Treinos tells when it is on screen.
+    public func leaveNotUpdatedNotice() async {
+        await store.leaveNotUpdatedNotice(user: await currentUser())
+        sessionChanges.send()
+    }
+    public func takeNotUpdatedNotice() async -> Bool { await store.takeNotUpdatedNotice(user: await currentUser()) }
 
     private func ended(_ s: WorkoutSession) async {
         await closed.add(s.id)
@@ -422,8 +506,10 @@ public struct WorkoutsUseCases: Sendable {
                 continue
             }
             do {
-                try await gateway.finishSession(s, options: s.pendingOptions ?? .init())
+                let options = s.pendingOptions ?? .init()
+                let finish = try await gateway.finishSession(s, options: options)
                 await store.removeUpload(id: s.id)
+                if Self.keptItsVersion(s, options, finish) { await leaveNotUpdatedNotice() }
                 // O app fechou entre enviar e receber a resposta: o serviço já tem o treino, então ele fecha aqui também.
                 if await store.load(memberId: s.memberId)?.id == s.id { await ended(s) }
             } catch let e as WorkoutsError where e.kind == .network || (e.kind == .conflict && e.code == "concurrent-update") {

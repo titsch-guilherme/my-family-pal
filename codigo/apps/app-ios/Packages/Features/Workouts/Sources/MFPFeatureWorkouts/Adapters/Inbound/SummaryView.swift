@@ -111,7 +111,7 @@ public struct SummaryView: View {
                         if model.structureChanged {
                             MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: updateHelp(s))
                         }
-                        MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads)
+                        if !model.workoutChanged { MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads) }
                     }
                 }
                 .padding(.top, 4)

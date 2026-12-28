@@ -45,9 +45,20 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var finished: [WorkoutSession] = []
     public private(set) var discarded: [String] = []
     var offline = false
+    var losesWriteAnswer = false
+    private var dropsAfterWrite = false
+    var planRefusal: WorkoutsError?
+    var deletionFails = false
+    var losesPlanAnswer = false
+    var lostRemoval: (plan: WorkoutPlan, position: Int)?
+    /// The next new plan is saved, but its answer does not arrive.
+    public func loseNextPlanAnswer() { losesPlanAnswer = true }
+    var createdWorkouts: [String: Workout] = [:]
+    var losesAnswer = false
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
     private var heldHistory: [CheckedContinuation<Void, Never>]?
+    private var heldPlans: [CheckedContinuation<Void, Never>]?
     private var heldFinish: [CheckedContinuation<Void, Never>]?
     var nextId = 1
 
@@ -71,6 +82,14 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     // MARK: Ajustes de teste
 
     public func setOffline(_ value: Bool) { offline = value }
+    /// The next workout or plan is saved, but its answer does not arrive.
+    public func loseNextWriteAnswer() { losesWriteAnswer = true }
+    /// The next workout or plan is saved and answered, and the connection drops right after.
+    public func dropAfterNextWrite() { dropsAfterWrite = true }
+    /// New plans fail with `error`; with `deletionToo`, so does taking away the workout made for them.
+    public func refusePlans(_ error: WorkoutsError?, deletionToo: Bool = false) { planRefusal = error; deletionFails = deletionToo }
+    /// The next exercise is created, but its answer does not arrive.
+    public func loseNextAnswer() { losesAnswer = true }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     /// The member leaves the family.
@@ -82,6 +101,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         histories[memberId, default: [:]][exerciseId] = entries
     }
     public func workout(_ id: String) -> Workout? { workoutsById[id] }
+    /// Someone else edits the workout at this time.
+    public func edit(_ id: String, name: String, at time: Date) {
+        workoutsById[id]?.name = name
+        workoutsById[id]?.updatedAt = time
+    }
     public func planOf(_ memberId: String) -> WorkoutPlan? { plans[memberId] }
     /// Tira o plano e os treinos do membro (o estado "sem treinos" com o resto da família semeado).
     public func clear(memberId: String) {
@@ -135,7 +159,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
         try check()
+        // The same key again answers what was created the first time, as the service does.
+        if let made = catalog.first(where: { $0.id == e.id }) { return made }
         catalog.append(e)
+        if losesAnswer { losesAnswer = false; throw WorkoutsError(.network) }
         return e
     }
 
@@ -152,17 +179,50 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func deleteCustomExercise(id: String) async throws {
         try check()
-        guard let e = catalog.first(where: { $0.id == id }), e.isFamily else { throw WorkoutsError(.forbidden) }
+        guard let e = catalog.first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
+        guard e.isFamily else { throw WorkoutsError(.forbidden) }
+        // As the service: a workout is never left without exercises.
+        if workoutsById.values.contains(where: { !$0.items.isEmpty && $0.items.allSatisfy { $0.exercise.id == id } }) {
+            throw WorkoutsError(.conflict, WorkoutsError.onlyExerciseOfWorkout)
+        }
         catalog.removeAll { $0.id == id }
         for (wid, var w) in workoutsById {
             w.items.removeAll { $0.exercise.id == id }
             workoutsById[wid] = w
         }
+        if losesAnswer { losesAnswer = false; throw WorkoutsError(.network) }
+    }
+
+    /// The family's video of each exercise (RF-SAU-EXERCICIO-007), by exercise id.
+    public private(set) var videos: [String: ExerciseVideo] = [:]
+    private var videoFailure = false
+    public func seedVideo(exerciseId: String, _ video: ExerciseVideo?) { videos[exerciseId] = video }
+    /// Makes the next change of a video fail, as the service not answering.
+    public func failNextVideo() { videoFailure = true }
+
+    public func familySide(exerciseId: String) async throws -> ExerciseFamilySide {
+        try check()
+        return ExerciseFamilySide(createdBy: catalog.first { $0.id == exerciseId }?.createdBy, video: videos[exerciseId])
+    }
+    public func setVideo(exerciseId: String, url: String?) async throws -> ExerciseVideo? {
+        try check()
+        if videoFailure { videoFailure = false; throw WorkoutsError(.network) }
+        videos[exerciseId] = url.map { ExerciseVideo(url: $0, addedBy: viewerId, addedAt: Self.now) }
+        return videos[exerciseId]
     }
 
     public func workoutsUsing(exerciseId: String) async throws -> Int {
         try check()
         return workoutsById.values.filter { $0.items.contains { $0.exercise.id == exerciseId } }.count
+    }
+
+    /// The next plans saved stay on their way until `releasePlans`.
+    public func holdPlans() { heldPlans = [] }
+    public var plansOnTheWay: Int { heldPlans?.count ?? 0 }
+    public func releasePlans() {
+        let waiting = heldPlans ?? []
+        heldPlans = nil
+        for c in waiting { c.resume() }
     }
 
     /// Segura o histórico, como uma rede lenta, até `releaseHistory`.
@@ -193,8 +253,42 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             laggingReads -= 1
             return old.filter { $0.memberId == memberId }
         }
-        return workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
+        var answer = workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
+        if namesItemsByPlace {
+            for w in answer.indices {
+                let id = answer[w].id
+                var groups: [String] = []
+                for g in answer[w].items.compactMap(\.supersetId) where !groups.contains(g) { groups.append(g) }
+                answer[w].items = answer[w].items.enumerated().map { i, x in
+                    WorkoutItem(id: "\(id)-\(i)", exercise: x.exercise, sets: x.sets, restSeconds: x.restSeconds,
+                                supersetId: x.supersetId.flatMap { groups.firstIndex(of: $0) }.map { "ss-\($0 + 1)" })
+                }
+            }
+        }
+        if holdsNextRead {
+            holdsNextRead = false
+            await withCheckedContinuation { heldRead = $0 }
+        }
+        return answer
     }
+
+    private var namesItemsByPlace = false
+    /// The reads name each item and each superset by its place in the workout, as `HTTPWorkoutsGateway` does.
+    public func nameItemsByPlace() { namesItemsByPlace = true }
+
+    private var holdsNextRead = false
+    private var heldRead: CheckedContinuation<Void, Never>?
+    public var readIsHeld: Bool { heldRead != nil }
+    /// The next read of the workouts takes its answer now and gives it only after `releaseRead`.
+    public func holdNextRead() { holdsNextRead = true }
+    public func releaseRead() { heldRead?.resume(); heldRead = nil }
+
+    private var holdsNextSave = false
+    private var heldSave: CheckedContinuation<Void, Never>?
+    public var saveIsHeld: Bool { heldSave != nil }
+    /// The next workout saved reaches the service only after `releaseSave`.
+    public func holdNextSave() { holdsNextSave = true }
+    public func releaseSave() { heldSave?.resume(); heldSave = nil }
 
     var laggingReads = 0
     var lagSnapshot: [Workout]?
@@ -205,17 +299,37 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         laggingReads = reads
     }
 
+    private var saveRefusal: WorkoutsError?
+    /// Every change of a workout is refused with `error`; the reads go on.
+    public func refuseSaves(_ error: WorkoutsError?) { saveRefusal = error }
+
     @discardableResult
     public func saveWorkout(_ w: Workout) async throws -> String {
+        if holdsNextSave {
+            holdsNextSave = false
+            await withCheckedContinuation { heldSave = $0 }
+        }
         try check()
+        if let saveRefusal { throw saveRefusal }
         if workoutsById[w.id] == nil { workoutOrder.append(w.id) }
         workoutsById[w.id] = w
+        try answer()
         return w.id
+    }
+
+    private func answer() throws {
+        if dropsAfterWrite { dropsAfterWrite = false; offline = true }
+        if losesWriteAnswer { losesWriteAnswer = false; throw WorkoutsError(.network) }
     }
 
     @discardableResult
     public func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String {
         try check()
+        // As the service: the same key with the same content answers the workout already made; with other content, it is refused.
+        if let made = createdWorkouts[w.id] {
+            guard made == w else { throw WorkoutsError(.conflict) }
+            return w.id
+        }
         if var p = plans[w.memberId] {
             switch (placement, p.model) {
             case (nil, _): break
@@ -229,17 +343,20 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             }
             plans[w.memberId] = p
         }
+        createdWorkouts[w.id] = w
         return try await saveWorkout(w)
     }
 
     public func deleteWorkout(id: String) async throws {
         try check()
+        if deletionFails { throw WorkoutsError(.network) }
         guard let w = workoutsById.removeValue(forKey: id) else { throw WorkoutsError(.notFound) }
         workoutOrder.removeAll { $0 == id }
         if var p = plans[w.memberId], p.isCycle {
             p.model = .cycle(p.cycle.filter { $0.workoutId != id })
             plans[w.memberId] = p
         }
+        try answer()
     }
 
     public func trainingDefaults(memberId: String) async throws -> TrainingDefaults {
@@ -266,21 +383,33 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         laggingPlanReads = reads
     }
     @discardableResult
-    public func savePlan(_ p: WorkoutPlan) async throws -> String { try check(); plans[p.memberId] = p; return p.id }
+    public func savePlan(_ p: WorkoutPlan) async throws -> String {
+        if heldPlans != nil { await withCheckedContinuation { heldPlans?.append($0) } }
+        try check()
+        plans[p.memberId] = p
+        try answer()
+        return p.id
+    }
 
     @discardableResult
     public func createPlan(_ p: WorkoutPlan) async throws -> String {
         try check()
+        if let planRefusal { throw planRefusal }
         archive(memberId: p.memberId)
         plans[p.memberId] = p
+        if losesPlanAnswer { losesPlanAnswer = false; throw WorkoutsError(.network) }
         return p.id
     }
 
     public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
         try check()
         guard let current = plans[p.memberId], current.id == p.id else { throw WorkoutsError(.notFound) }
+        // As the service with the same key: over the plan the person had when the answer was lost, it is the same removal.
+        if let lost = lostRemoval, lost.plan == p, lost.position == position { lostRemoval = nil; return }
         guard let next = PlanRules.removingDay(position, from: current) else { throw WorkoutsError(.validation, WorkoutsUseCases.planNeedsAWorkout) }
         plans[p.memberId] = next
+        if losesWriteAnswer { lostRemoval = (p, position) }
+        try answer()
     }
 
     private func summary(_ p: WorkoutPlan, _ at: Date) -> PlanSummary {
@@ -308,8 +437,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func archivePlan(id: String) async throws {
         try check()
-        guard let p = plans.values.first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
+        guard let p = plans.values.first(where: { $0.id == id }) else {
+            throw savedPlans.contains { $0.plan.id == id } ? WorkoutsError(.conflict, "plan-not-active") : WorkoutsError(.notFound)
+        }
         archive(memberId: p.memberId)
+        try answer()
     }
 
     public func choosePlan(id: String, memberId: String) async throws {
@@ -326,6 +458,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         try check()
         guard let i = savedPlans.firstIndex(where: { $0.plan.id == id }) else { throw WorkoutsError(.notFound) }
         savedPlans.remove(at: i)
+        try answer()
     }
 
     @discardableResult
@@ -374,22 +507,43 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             histories[s.memberId, default: [:]][ex.exercise.id, default: []].append(entry)
         }
         var created: String?
+        var updated: Bool?
         if let id = s.workoutId, var w = workoutsById[id] {
             w.lastSessionAt = end
-            w = SessionRules.updatedWorkout(w, from: s, applyChanges: options.updateWorkout, useLoads: options.useTodayLoads)
+            let asked = options.updateWorkout || options.useTodayLoads, edited = w.updatedAt.map { $0 > s.startedAt } == true
+            if asked { updated = !edited }
+            if !edited { w = SessionRules.updatedWorkout(w, from: s, applyChanges: options.updateWorkout, useLoads: options.useTodayLoads) }
             workoutsById[id] = w
         } else if let name = options.newWorkoutName {
             let w = SessionRules.newWorkout(from: s, id: newId("w"), name: name)
             workoutsById[w.id] = w; workoutOrder.append(w.id); created = w.id
         }
-        guard let p = plans[s.memberId] else { return SessionFinish(createdWorkoutId: created) }
+        guard let p = plans[s.memberId] else { return SessionFinish(createdWorkoutId: created, workoutUpdated: updated) }
         let advanced = PlanRules.advance(p, doneWorkoutId: s.workoutId)
         plans[s.memberId] = advanced
         let next = PlanRules.next(advanced.cycle, lastDone: advanced.lastDonePosition).flatMap { advanced.cycle[$0.position].workoutId }
-        return SessionFinish(nextWorkoutId: next, createdWorkoutId: created)
+        return SessionFinish(nextWorkoutId: next, createdWorkoutId: created, workoutUpdated: updated)
     }
 
     public func discardSession(id: String) async throws { try check(); discarded.append(id) }
+
+    /// Workouts logged without the guided session, and every try (RF-SAU-TREINO-007 C04).
+    public private(set) var quickLogs: [QuickLog] = []
+    public private(set) var quickLogTries: [QuickLog] = []
+
+    public func logSession(_ log: QuickLog) async throws {
+        quickLogTries.append(log)
+        try check()
+        guard var w = workoutsById[log.workoutId] else { throw WorkoutsError(.notFound) }
+        guard !quickLogs.contains(where: { $0.sessionId == log.sessionId }) else { return }
+        quickLogs.append(log)
+        w.lastSessionAt = max(w.lastSessionAt ?? log.performedAt, log.performedAt)
+        workoutsById[w.id] = w
+        if var p = plans[log.memberId], let done = PlanRules.positionDone(p, workoutId: w.id) {
+            p.lastDonePosition = done
+            plans[log.memberId] = p
+        }
+    }
 
     // MARK: Treino já salvo (RF-SAU-EXECUCAO-017)
 

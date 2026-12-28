@@ -5,19 +5,21 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
+import com.myfamilypal.feature.menu.adapters.inbound.AmountFormat
 import com.myfamilypal.feature.menu.domain.AmountChange
+import com.myfamilypal.feature.menu.domain.FlexibleAmount
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MealChange
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuRules
-import com.myfamilypal.feature.menu.domain.ServingChange
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -26,19 +28,22 @@ class RfAliCardapio014Test : MenuScreenTest() {
     private val rice = "alimento-arroz-branco-cru"
 
     /** What the app sends to change a meal. */
-    private class Sent(gateway: MenuGateway, val changes: MutableList<Triple<String?, List<ServingChange>, List<AmountChange>>>) : MenuGateway by gateway {
-        private val inner = gateway
-        override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>, amounts: List<AmountChange>): MfpResult<Unit> {
-            changes += Triple(recipeId, servings, amounts)
-            return inner.updateMeal(familyId, menuId, slot, recipeId, servings, amounts)
+    private class Sent(private val inner: MenuGateway, val changes: MutableList<MealChange>) : MenuGateway by inner {
+        override suspend fun updateMeal(familyId: String, menuId: String, change: MealChange): MfpResult<Unit> {
+            changes += change
+            return inner.updateMeal(familyId, menuId, change)
         }
     }
 
-    private val sent = mutableListOf<Triple<String?, List<ServingChange>, List<AmountChange>>>()
+    private val lunch = Slot(FAKE_MENU_TODAY, Meal.Lunch)
+    private val sent = mutableListOf<MealChange>()
     private fun flexible() = screens(MenuWorld { Sent(it, sent) }.withFlexible())
-    private fun riceOf(member: String, unit: String = "gramas") = "Arroz branco cru para $member, em $unit"
+    private fun riceIn(unit: String = "gramas") = "Arroz branco cru, em $unit"
     private fun valueOf(label: String) =
         compose.onNode(hasContentDescription(label) and hasSetTextAction()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text
+
+    /** The rice of each person of the family, choosing one at a time. */
+    private fun MenuScreens.riceOfEach(vararg people: String) = people.map { click(it); valueOf(riceIn()) }
 
     @AfterTest
     fun internationalUnits() = UnitsInUse.set(UnitChoice.International)
@@ -47,8 +52,8 @@ class RfAliCardapio014Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-014) C07 Ver as próprias quantidades - só nas refeições ajustadas da semana`() {
         val s = flexible()
         s.week()
-        s.exists("Para você: 150 g de pão francês")
-        s.exists("Para você: 60 g de arroz branco cru")
+        s.exists("Para você: 100 g de pão francês")
+        s.exists("Para você: 80 g de arroz branco cru")
         assertEquals(2, s.count("Para você", substring = true))
     }
 
@@ -56,44 +61,60 @@ class RfAliCardapio014Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-014) C07 Hoje mostra as mesmas quantidades`() {
         val s = flexible()
         s.today()
-        s.exists("Para você: 150 g de pão francês")
-        s.exists("Para você: 60 g de arroz branco cru")
+        s.exists("Para você: 100 g de pão francês")
+        s.exists("Para você: 80 g de arroz branco cru")
         assertEquals(2, s.count("Para você", substring = true))
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-014) C08 quem saiu da família não aparece entre as quantidades (DIV-2121)`() {
+        val s = screens(
+            MenuWorld { real ->
+                object : MenuGateway by real {
+                    override suspend fun getContext() = real.getContext().map { c -> c?.copy(members = c.members.filter { it.memberId != "marina" }) }
+                }
+            }.withFlexible(),
+        )
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        assertEquals(listOf("80", "46"), s.riceOfEach("Você", "Lia"))
+        s.absent("marina", substring = true)
+        // It still counts in what there is to prepare, as in the shopping list.
+        s.exists("Preparar 186 g no total: Você 80 · Lia 46")
     }
 
     @Test
     fun `(RF-ALI-CARDAPIO-014) C08 Ver as quantidades de todos e o total a preparar`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.exists("Em gramas, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.")
-        s.exists("Na receita: 46 g por porção")
-        assertEquals(listOf("60", "60", "46"), listOf("Você", "Marina", "Lia").map { valueOf(riceOf(it)) })
-        s.exists("Preparar 166 g no total")
-        s.exists("Na receita: 125 g por porção")
-        s.exists("Preparar 375 g no total")
+        s.exists("Na receita: 46 g")
+        s.exists("Preparar 186 g no total: Você 80 · Marina 60 · Lia 46")
+        s.exists("Na receita: 125 g")
+        s.exists("Preparar 375 g no total: Você 125 · Marina 125 · Lia 125")
+        assertEquals(listOf("80", "60", "46"), s.riceOfEach("Você", "Marina", "Lia"))
     }
 
     @Test
     fun `(RF-ALI-CARDAPIO-014) C09 Mudar uma quantidade à mão - envia só ela, o total muda e ela fica como manual`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.type(riceOf("Marina"), "50")
-        s.exists("Preparar 156 g no total")
+        s.click("Marina")
+        s.type(riceIn(), "50")
+        s.exists("Preparar 176 g no total: Você 80 · Marina 50 · Lia 46")
         s.click("Salvar")
-        assertEquals(listOf(Triple(null as String?, emptyList<ServingChange>(), listOf(AmountChange("marina", rice, 50.0)))), sent.toList())
+        assertEquals(listOf(MealChange(lunch, amounts = listOf(AmountChange("marina", rice, 50.0)))), sent.toList())
+        assertEquals(FlexibleAmount("marina", 50.0, adjusted = true, manual = true), s.world.meal(FAKE_MENU_TODAY, Meal.Lunch)!!.flexibleIngredients.first().members[1])
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        assertEquals("50", valueOf(riceOf("Marina")))
-        s.exists("ajustada à mão")
-        assertEquals(1, s.count("ajustada à mão"))
+        assertEquals(listOf("50"), s.riceOfEach("Marina"))
     }
 
     @Test
-    fun `(RN-ALI-CARDAPIO-018) uma quantidade inválida impede salvar`() {
+    fun `(RN-ALI-CARDAPIO-018) uma quantidade inválida não muda nada`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.type(riceOf("Lia"), "abc")
-        s.exists("Informe uma quantidade, como 60.")
-        assertTrue(s.isTextDisabled("Salvar"))
+        s.type(riceIn(), "abc")
+        s.exists("Preparar 186 g no total", substring = true)
+        s.click("Salvar")
+        assertEquals(emptyList(), sent.toList())
     }
 
     @Test
@@ -104,15 +125,15 @@ class RfAliCardapio014Test : MenuScreenTest() {
     }
 
     @Test
-    fun `(RN-ALI-CARDAPIO-018) trocar a receita tira o painel dos ingredientes da receita de antes`() {
+    fun `(RN-ALI-CARDAPIO-018) trocar a receita tira as barras dos ingredientes da receita de antes`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.type(riceOf("Marina"), "50")
+        s.type(riceIn(), "50")
         s.click("Trocar a receita")
         s.click("Salada de grão-de-bico")
-        s.absent("Ingredientes flexíveis")
+        s.absent("Arroz branco cru")
         s.click("Salvar")
-        assertEquals(listOf(Triple("receita-salada-de-grao-de-bico" as String?, emptyList<ServingChange>(), emptyList<AmountChange>())), sent.toList())
+        assertEquals(listOf(MealChange(lunch, recipeId = "receita-salada-de-grao-de-bico")), sent.toList())
     }
 
     @Test
@@ -120,52 +141,47 @@ class RfAliCardapio014Test : MenuScreenTest() {
         UnitsInUse.set(UnitChoice.Imperial)
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.exists("Em onças, ajustados à meta de cada um.", substring = true)
-        assertEquals("2,1", valueOf(riceOf("Marina", "onças")))
-        s.type(riceOf("Marina", "onças"), "2")
+        s.click("Marina")
+        assertEquals("2,1", valueOf(riceIn("onças")))
+        s.type(riceIn("onças"), "2")
         s.click("Salvar")
-        assertEquals(listOf(AmountChange("marina", rice, 56.7)), sent.single().third)
+        assertEquals(listOf(AmountChange("marina", rice, 56.7)), sent.single().amounts)
     }
 
     @Test
     fun `(RN-ALI-CARDAPIO-018) em onças, o limite vale para os gramas que o serviço guarda`() {
-        UnitsInUse.set(UnitChoice.Imperial)
-        val s = flexible()
-        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.type(riceOf("Marina", "onças"), "400")
-        s.exists("Informe uma quantidade, como 60.")
-        assertTrue(s.isTextDisabled("Salvar"))
-        s.type(riceOf("Marina", "onças"), "352")
-        assertFalse(s.isTextDisabled("Salvar"))
+        val res = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>().resources
+        val ounces = AmountFormat(res, liquid = false, measure = null, us = true)
+        assertNull(ounces.parse("400"))
+        assertEquals(9979.03, ounces.parse("352")!!, 0.01)
     }
 
     @Test
-    fun `(RN-ALI-ALIMENTO-011) as unidades que mudam com a tela aberta mudam o painel, e 50 g digitados não viram 50 onças`() {
+    fun `(RN-ALI-ALIMENTO-011) as unidades que mudam com a tela aberta mudam a barra, e 50 g digitados não viram 50 onças`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.type(riceOf("Marina"), "50")
+        s.type(riceIn(), "50")
         UnitsInUse.set(UnitChoice.Imperial)
         s.idle()
-        s.exists("Em onças", substring = true)
-        assertEquals("2,1", valueOf(riceOf("Marina", "onças")))
+        assertEquals("1,8", valueOf(riceIn("onças")))
     }
 
     @Test
     fun `(RN-ALI-CARDAPIO-018) mil gramas ou mais aparecem no campo sem o ponto de milhar, que seria lido como decimal`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.type(riceOf("Marina"), "1250")
+        s.type(riceIn(), "1250")
         s.click("Salvar")
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        assertEquals("1250", valueOf(riceOf("Marina")))
+        assertEquals("1250", valueOf(riceIn()))
     }
 
     @Test
-    fun `(RF-ALI-CARDAPIO-014) C11 Receita sem ingrediente flexível - as telas continuam como antes`() {
+    fun `(RF-ALI-CARDAPIO-014) C11 Receita sem ingrediente flexível - só a barra da porção`() {
         val s = screens()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.exists("Porções")
-        s.absent("Ingredientes flexíveis")
-        assertFalse(s.count("Para você", substring = true) > 0)
+        assertTrue(s.hasLabel("Porção"))
+        s.absent("Os outros ingredientes seguem a porção.")
+        assertEquals(0, s.count("Para você", substring = true))
     }
 }

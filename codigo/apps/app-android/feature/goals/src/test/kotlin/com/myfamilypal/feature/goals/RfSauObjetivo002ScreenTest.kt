@@ -111,4 +111,21 @@ class RfSauObjetivo002ScreenTest {
         app.doesNotSee("Entendi")
         app.sees("Novo objetivo", "Peso corporal")
     }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C06 Outro objetivo da mesma medida - both goals show the value given`() {
+        val app = HealthScreens(compose)
+        app.goals()
+        app.tap("Novo objetivo")
+        app.tap("Peso corporal")
+        app.tap("Continuar")
+        app.type("Valor de partida", "81")
+        app.type("Alvo", "76")
+        app.tap("Criar objetivo")
+        val other = app.state.goals.single { it.target == 76.0 }
+        app.goal(other.id)
+        app.sees("81,0 kg")
+        app.goal("g-weight")
+        app.sees("81,0 kg", "63% concluído")
+    }
 }

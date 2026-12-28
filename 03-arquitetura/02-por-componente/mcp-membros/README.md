@@ -2,8 +2,8 @@
 id: ARQ-COMP-MCP-MEMBROS
 status: proposto
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp, ADR-0084, DEC-947, ADR-0015, ADR-0017, ADR-0033]
-afeta: [mcp-membros, servico-identidade-familia]
-atualizado: 2026-12-22
+afeta: [mcp-membros, servico-identidade-familia, api-agente]
+atualizado: 2026-12-28
 ---
 
 # Arquitetura — `mcp-membros`
@@ -15,9 +15,14 @@ Servidor MCP para membros liberados um a um: expõe as ferramentas do assistente
 | Endereço | `https://my-family-pal.com/mcp` (dev: `https://dev.my-family-pal.com/mcp`) |
 | Stack | Node 26.14.0 + Fastify 5.12.8 num Lambda (ADR-0006, ADR-0033), Streamable HTTP, sem estado entre requisições |
 | Estado próprio | Tabela DynamoDB com ids de confirmação (TTL de 5 minutos) e contadores de limite |
-| Estado de outro dono | Liberação, aceite e clientes conectados, no `servico-identidade-familia`: o app lê e desconecta por `/api`, e retirar a liberação ou o aceite desconecta tudo na mesma gravação. O `mcp-membros` só informa a conexão e o último uso, na conferência de cada chamada (contrato interno a definir com o código do servidor) |
-| Código | `codigo/servicos/mcp-membros` (a criar) |
-| Isolamento | Não é o `api-agente` nem o `mcp-backoffice`; não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
+| Estado de outro dono | Liberação, aceite e clientes conectados, no `servico-identidade-familia`: o app lê e desconecta por `/api`, e retirar a liberação ou o aceite desconecta tudo na mesma gravação. O `mcp-membros` só informa a conexão e o último uso, na conferência de cada chamada, por uma função daquele serviço sem rota (`mcp-gate`) |
+| Código | [`codigo/servicos/mcp-membros`](../../../codigo/servicos/mcp-membros/README.md) |
+| Ferramentas | As do assistente, pela entrada pública `@mfp/api-agente/tools`, com os mesmos cartões e o mesmo registro. As de proposta saem; no lugar delas ficam `log_food` e `create_recipe`, criadas na hora (`DEC-2451`) |
+| Token para os serviços | A função `mcp-token` do `servico-identidade-familia` confere a liberação de novo e assina com uma chave KMS. Vale 2 minutos, só na API `mfp-<ambiente>-mcp-api`, e só para o que tem contrato exposto ao assistente; escreve só no serviço da ferramenta. O autorizador (`mcp-authorizer`) confere e entrega aos serviços a pessoa, a família e o nome do cliente (`DEC-2453`) |
+| Pausa e níveis | A função `mcp-controls` do `api-agente` diz, a cada chamada, se a equipe pausou o assistente para a pessoa ou a família. Sem resposta clara, a chamada não segue. Os níveis vêm vazios: a equipe ainda não tem onde mudar um |
+| Registro das ações | Evento `EVT-MemberActionRecorded` ([contratos](../../../codigo/contratos/mcp/README.md)): uma vez antes de a alteração sair e outra com o resultado. Se o primeiro não for aceito, a alteração não sai. O `api-agente` recebe por uma fila (`mcp-actions`) e grava com o nome do cliente (RF-IA-MCP-006) |
+| Data de hoje | No fuso do aparelho em que a pessoa aceitou o aviso, porque o cliente de IA não informa o dele (`DEC-2452`) |
+| Isolamento | Publicado à parte do `api-agente` e do `mcp-backoffice`: do primeiro usa só o código das ferramentas, nunca a conversa, o modelo ou as tabelas; não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
 
 ## Fluxo de uma chamada
 
@@ -56,8 +61,9 @@ Provado em `dev` em 2026-12-22 (`PQ-424`), com um pool separado e já apagado. P
 | Recurso | *Resource server* do pool cujo identificador é o endereço do MCP, com o escopo `<endereço do MCP>/use`. Escopo de outro recurso é recusado |
 | Clientes aceitos | Política CIMD só com os documentos `https://claude.ai/oauth/mcp-oauth-client-metadata` (claude.ai, Desktop e celular) e `https://claude.ai/oauth/claude-code-client-metadata` (Claude Code) |
 | Claims do token | `aud` = endereço do MCP, `scope` = `<endereço do MCP>/use`, `client_id` = endereço do documento do cliente. A renovação mantém o `aud` |
-| Sem dados pessoais | O gatilho `preTokenGeneration` põe hoje e-mail, nome, foto e famílias em todo token de acesso. Antes de o app client `mcp-members` existir, ele precisa reconhecer esse cliente e deixar os dados de fora |
-| Ainda não provado | Conta Google e páginas gerenciadas no mesmo pool: é a primeira conferência depois da troca em `dev` |
+| Sem dados pessoais | O gatilho `preTokenGeneration` reconhece o cliente de IA pelo endereço do documento (`client_id` começa com `https://`) ou pelo escopo do MCP, e não põe nada no token: nem dados do Google, nem famílias, nem `mfp:uid`, nem o escopo do assistente. Tira também `cognito:groups`. O Cognito não deixa tirar o `username` (`DEC-2450`) |
+| Onde está | `codigo/infra/lib/member-mcp-login.ts`, ligado por `auth.memberMcp` em `codigo/infra/envs` (só `dev`; exige as páginas gerenciadas) |
+| Ainda não provado | Conta Google e páginas gerenciadas no mesmo pool, e o que o evento do gatilho traz para um cliente CIMD, na conexão e na renovação: é a primeira conferência em `dev`, antes de liberar alguém |
 
 ## Camadas (hexagonal, como os serviços)
 
@@ -65,7 +71,7 @@ Provado em `dev` em 2026-12-22 (`PQ-424`), com um pool separado e já apagado. P
 - `application`: listar ferramentas por papel, executar (leitura, escrita direta, escrita em duas etapas, só no app).
 - `adapters/inbound`: `POST /mcp`, `GET /.well-known/oauth-protected-resource/mcp`, validação do JWT.
 - `adapters/outbound`: consulta de liberação, emissor de token derivado, cliente HTTP de `/api`, DynamoDB, evento de ação.
-- `generated/`: ferramentas geradas dos contratos com `x-assistant.exposed`, com teste de paridade.
+- Ferramentas: geradas dos contratos com `x-assistant.exposed` no `api-agente`; o teste de paridade daqui confere que todas estão servidas, com o nível de confirmação do contrato.
 
 ## Segurança
 

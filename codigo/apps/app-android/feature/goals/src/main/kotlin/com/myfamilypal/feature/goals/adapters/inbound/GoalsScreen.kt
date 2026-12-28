@@ -85,6 +85,8 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
     val created = stringResource(R.string.goals_created, "%s")
     val recorded = stringResource(R.string.progress_recorded, "%s")
     val recordedNoGoal = stringResource(R.string.progress_recorded_no_goal)
+    val goalUpdated = stringResource(R.string.goals_updated)
+    val entryDeleted = stringResource(R.string.progress_entry_deleted)
     val notSaved = stringResource(R.string.common_network)
     LaunchedEffect(effects) {
         effects.collect { effect ->
@@ -96,7 +98,8 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
                     when (val m = effect.message) {
                         is HealthMessage.GoalCreated -> created.replace("%s", m.title)
                         is HealthMessage.Recorded -> if (m.remaining != null && m.remaining > 0) recorded.replace("%s", formatValue(m.metric, m.remaining, loc, measured = false)) else recordedNoGoal
-                        HealthMessage.Saved -> recordedNoGoal
+                        HealthMessage.GoalUpdated -> goalUpdated
+                        HealthMessage.EntryDeleted -> entryDeleted
                         HealthMessage.NotSaved -> notSaved
                     },
                 )
@@ -204,7 +207,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
 private fun Header(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMember) {
     SectionTabs(HealthSection.Goals, member.id, s.viewerId)
     val visible = HealthAccess.visibleMembers(s)
-    if (visible.isNotEmpty()) MemberChips(visible, member.id, s.viewerId) { vm.selectMember(it.id) }
+    if (visible.size > 1) MemberChips(visible, member.id, s.viewerId) { vm.selectMember(it.id) }
 }
 
 @Composable

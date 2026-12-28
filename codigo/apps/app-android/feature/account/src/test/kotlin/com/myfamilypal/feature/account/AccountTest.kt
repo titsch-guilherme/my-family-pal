@@ -351,6 +351,15 @@ class AccountTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-011) C03 sem conseguir ler a conta, a tela volta ao começo, que oferece tentar de novo`() = runTest(main.dispatcher) {
+        val vm = TermsViewModel(AccountUseCases(FakeAccountGateway().apply { failNext = MfpError.Network() }), FakeSessionProvider(), config)
+        val navs = navs(vm)
+        advanceUntilIdle()
+        assertNull(vm.newVersion.value)
+        assertEquals(listOf(AccountNav(MfpRoute.AccountStart, reset = true)), navs)
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-011) C03 recusar a versão nova sai da conta sem apagá-la`() = runTest(main.dispatcher) {
         val old = AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = "terms-0.0+privacy-0.0")
         val gateway = FakeAccountGateway(old)

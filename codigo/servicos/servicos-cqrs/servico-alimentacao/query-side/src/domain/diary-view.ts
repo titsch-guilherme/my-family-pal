@@ -31,6 +31,18 @@ export interface DiaryEntryRecord {
   readonly nutrients: Readonly<Record<string, number>>;
   readonly allergens: ReadonlyArray<string>;
   readonly notForDiets: ReadonlyArray<string>;
+  /** RN-ALI-DIARIO-021: values and nutrients are those of `recipeAmount`; absent in records before it. */
+  readonly ingredients?: ReadonlyArray<{
+    readonly foodId: string;
+    readonly name: string;
+    readonly unit: 'g' | 'mL';
+    readonly measure: { readonly measureId: string; readonly measureName: string; readonly baseAmount: number } | null;
+    readonly flexible: boolean;
+    readonly recipeAmount: number;
+    readonly amount: number;
+    readonly values: Macros;
+    readonly nutrients?: Readonly<Record<string, number>>;
+  }>;
   readonly recordedBy: string;
   readonly recordedAt: string;
   /** "Comi o planejado" (RN-ALI-DIARIO-007): the menu meal it came from; absent in records before it. */
@@ -169,6 +181,36 @@ export function warningsOf(entry: DiaryEntryRecord, restrictions: RestrictionsRe
   return [...allergens, ...diet].slice(0, 5);
 }
 
+const scaled = (m: Macros, k: number): Macros => ({ kcal: round1(m.kcal * k), proteinG: round1(m.proteinG * k), carbsG: round1(m.carbsG * k), fatG: round1(m.fatG * k) });
+
+export const ingredientView = ({ foodId, name, unit, measure, flexible, recipeAmount, amount, values }: NonNullable<DiaryEntryRecord['ingredients']>[number]) => ({
+  foodId,
+  name,
+  unit,
+  ...(measure ? { measure } : {}),
+  flexible,
+  recipeAmount: round2(recipeAmount),
+  amount: round2(amount),
+  recipeValues: scaled(values, 1),
+  values: scaled(values, recipeAmount > 0 ? amount / recipeAmount : 1),
+});
+
+/** What the dish of an entry is worth without the changes to its ingredients, which are only of that entry (RN-ALI-DIARIO-022). */
+export function wholeDish({ values, nutrients, ingredients }: DiaryEntryRecord): Pick<DiaryEntryRecord, 'values' | 'nutrients'> {
+  const changed = (ingredients ?? []).filter((i) => i.recipeAmount > 0 && i.amount !== i.recipeAmount);
+  if (changed.length === 0) return { values, nutrients };
+  const back = (value: number, of: (i: (typeof changed)[number]) => number) => round1(Math.max(0, changed.reduce((sum, i) => sum + of(i) * (1 - i.amount / i.recipeAmount), value)));
+  return {
+    values: {
+      kcal: back(values.kcal, (i) => i.values.kcal),
+      proteinG: back(values.proteinG, (i) => i.values.proteinG),
+      carbsG: back(values.carbsG, (i) => i.values.carbsG),
+      fatG: back(values.fatG, (i) => i.values.fatG),
+    },
+    nutrients: Object.fromEntries(Object.entries(nutrients).map(([id, value]) => [id, back(value, (i) => i.nutrients?.[id] ?? 0)])),
+  };
+}
+
 /** The entry as GetFoodDiary returns it. */
 export function entryView(entry: DiaryEntryRecord, restrictions: RestrictionsRecord | undefined) {
   return {
@@ -188,6 +230,7 @@ export function entryView(entry: DiaryEntryRecord, restrictions: RestrictionsRec
     ...(entry.menuRef ? { fromMenu: true } : {}),
     ...(entry.baseAmount !== null ? { baseAmount: entry.baseAmount } : {}),
     ...(entry.baseUnit !== null ? { baseUnit: entry.baseUnit } : {}),
+    ...(entry.ingredients ? { ingredients: entry.ingredients.map(ingredientView) } : {}),
   };
 }
 

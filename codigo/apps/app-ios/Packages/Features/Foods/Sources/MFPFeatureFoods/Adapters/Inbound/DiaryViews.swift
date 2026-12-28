@@ -431,7 +431,7 @@ private struct MealBlock: View {
 struct EditEntryPage: View {
     let model: DiaryModel
     let entry: DiaryEntry
-    let who: String
+    let who: String?
     let close: () -> Void
     @State private var quantity: String
     @State private var measureId: String
@@ -439,7 +439,7 @@ struct EditEntryPage: View {
     @State private var picking: Picking?
     private enum Picking: Hashable { case measure, meal }
 
-    init(model: DiaryModel, entry: DiaryEntry, who: String, close: @escaping () -> Void) {
+    init(model: DiaryModel, entry: DiaryEntry, who: String?, close: @escaping () -> Void) {
         self.model = model; self.entry = entry; self.who = who; self.close = close
         _quantity = State(initialValue: Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)))
         _measureId = State(initialValue: entry.measureId ?? "")
@@ -461,12 +461,12 @@ struct EditEntryPage: View {
         }()
         let measureOptions = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
-        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close) {
+        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close, top: 7) {
             Panel {
                 // The prototype's `h2` and `.sx-note` keep 12 pt between them (`margin-block-end` of the heading).
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     PanelHeading(entry.name)
-                    Note(T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt)))
+                    Note(DiaryFmt.entryLine(entry, who: who))
                 }
                 if hasQuantity {
                     // 120 pt for how much and the measure beside it (prototype `.sx-qty`).

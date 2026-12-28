@@ -462,7 +462,7 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
             MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.common_edit), viewModel::duplicateOrEdit)
             MfpIconButton(WorkoutGlyphs.Trash, stringResource(R.string.common_delete), viewModel::askDelete)
         }) else null,
-        dock = if (ready != null) ({ MfpActionDock { MfpButton(stringResource(R.string.exercises_add_to_workout), viewModel::addToWorkout, large = true) } }) else null,
+        dock = if (ready != null && route.adding) ({ MfpActionDock { MfpButton(stringResource(R.string.exercises_add_to_workout), viewModel::addToWorkout, large = true) } }) else null,
     ) {
         LoadBody(state, { viewModel.load(route.exerciseId, route.memberId) }) { o -> DetailBody(o, videoBusy, viewModel) }
     }

@@ -19,6 +19,8 @@ import SetFoodMenuMeals from '@mfp/contracts/nutrition/commands/SetFoodMenuMeals
 import DismissMenuWarnings from '@mfp/contracts/nutrition/commands/DismissMenuWarnings.v1.json' with { type: 'json' };
 import DismissMenuSetupGuide from '@mfp/contracts/nutrition/commands/DismissMenuSetupGuide.v1.json' with { type: 'json' };
 import DuplicateMeal from '@mfp/contracts/nutrition/commands/DuplicateMeal.v1.json' with { type: 'json' };
+import ClearMenuDay from '@mfp/contracts/nutrition/commands/ClearMenuDay.v1.json' with { type: 'json' };
+import DiscardWeeklyMenu from '@mfp/contracts/nutrition/commands/DiscardWeeklyMenu.v1.json' with { type: 'json' };
 import DuplicateWeeklyMenu from '@mfp/contracts/nutrition/commands/DuplicateWeeklyMenu.v1.json' with { type: 'json' };
 import GenerateWeeklyMenu from '@mfp/contracts/nutrition/commands/GenerateWeeklyMenu.v1.json' with { type: 'json' };
 import UpdateMenuMeal from '@mfp/contracts/nutrition/commands/UpdateMenuMeal.v1.json' with { type: 'json' };
@@ -35,7 +37,8 @@ import SetShoppingItemsChecked from '@mfp/contracts/nutrition/commands/SetShoppi
 import RemoveShoppingItem from '@mfp/contracts/nutrition/commands/RemoveShoppingItem.v1.json' with { type: 'json' };
 import ClearCheckedShoppingItems from '@mfp/contracts/nutrition/commands/ClearCheckedShoppingItems.v1.json' with { type: 'json' };
 import RestoreShoppingItems from '@mfp/contracts/nutrition/commands/RestoreShoppingItems.v1.json' with { type: 'json' };
-import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
+import PreviewMenuDay from '@mfp/contracts/nutrition/queries/PreviewMenuDay.v1.json' with { type: 'json' };
+import { registerCommand, registerPostQuery, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type {
   AddFoodMeasureBody,
   AddFoodToFamilyCatalogBody,
@@ -51,7 +54,7 @@ import type {
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
 import type { MemberCommands, MemberRef, SetDailyFoodBody, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
 import type { AddRecipeToFamilyBody, CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
-import type { DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
+import type { ClearMenuDayBody, DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
 import type {
   AddShoppingItemsBody,
   RemoveShoppingItemBody,
@@ -61,12 +64,13 @@ import type {
   ShoppingListRef,
   UpdateShoppingItemBody,
 } from '../../../application/shopping-commands.ts';
+import type { MenuPreview, PreviewMenuDayQuery } from '../../../application/menu-preview.ts';
 import type { CommandEnvelope } from '../../../application/run.ts';
 import { timeZoneOf } from '../../../domain/local-date.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { routeSchema } from './contract-schema.ts';
 
-export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands & ShoppingCommands;
+export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands & MenuPreview & ShoppingCommands;
 
 const envelope = ({ actor, ctx, idempotency, request }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
@@ -116,6 +120,8 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<{ familyId: string }>('DismissMenuSetupGuide', DismissMenuSetupGuide, handlers.dismissMenuSetupGuide);
   command<DismissMenuWarningsBody>('DismissMenuWarnings', DismissMenuWarnings, handlers.dismissMenuWarnings);
   command<DuplicateMealBody>('DuplicateMeal', DuplicateMeal, handlers.duplicateMeal);
+  command<ClearMenuDayBody>('ClearMenuDay', ClearMenuDay, handlers.clearMenuDay);
+  command<MenuRef>('DiscardWeeklyMenu', DiscardWeeklyMenu, handlers.discardWeeklyMenu);
   command<DuplicateWeeklyMenuBody>('DuplicateWeeklyMenu', DuplicateWeeklyMenu, handlers.duplicateWeeklyMenu);
   command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
   command<ShoppingListRef>('PrepareShoppingList', PrepareShoppingList, handlers.prepareShoppingList);
@@ -125,4 +131,13 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<RemoveShoppingItemBody>('RemoveShoppingItem', RemoveShoppingItem, handlers.removeShoppingItem);
   command<ShoppingListRef>('ClearCheckedShoppingItems', ClearCheckedShoppingItems, handlers.clearCheckedShoppingItems);
   command<RestoreShoppingItemsBody>('RestoreShoppingItems', RestoreShoppingItems, handlers.restoreShoppingItems);
+
+  // The only query of this side: it runs the calculation that generates the menu (ADR-0092).
+  registerPostQuery<Omit<PreviewMenuDayQuery, 'actor'>, unknown>(app, {
+    slug: SERVICE_SLUG,
+    major: API_MAJOR,
+    name: 'PreviewMenuDay',
+    bodySchema: PreviewMenuDay.properties.params,
+    handler: ({ actor, query }) => handlers.previewMenuDay({ actor, ...query }),
+  });
 };

@@ -5,10 +5,9 @@ import type { Actor } from '@mfp/service-kit';
 import { DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { actingMember } from '../domain/access.ts';
 import { addDays, isDate } from '../domain/dates.ts';
-import type { Meal } from '../domain/diary-view.ts';
-import type { MemberTargetsRecord } from '../domain/diary-view.ts';
+import { ingredientView, type Meal, type MemberTargetsRecord } from '../domain/diary-view.ts';
 import type { RecipeRecord } from '../domain/recipe-view.ts';
-import type { ReadModel } from '../ports/read-model.ts';
+import type { ReadModel, RecordMirror } from '../ports/read-model.ts';
 
 export interface WeeklyMenuQuery {
   readonly actor: Actor;
@@ -33,6 +32,8 @@ export interface PlannedDish {
     readonly measure: { readonly measureId: string; readonly measureName: string; readonly baseAmount: number } | null;
     readonly values: Macros;
   }>;
+  /** The ones that are not flexible; absent in a simple food and in the menus from before the list (RN-ALI-DIARIO-021). */
+  readonly otherIngredients?: PlannedDish['flexibleIngredients'];
   readonly food?: {
     readonly measureId: string;
     readonly quantity: number;
@@ -89,6 +90,47 @@ const flexibleView = (recipe: PlannedDish, servings: ReadonlyArray<ServingRecord
     };
   });
 
+/** Every ingredient of one serving, with what it is worth: what the screens recompute while the person drags. */
+const ingredientsView = ({ flexibleIngredients = [], otherIngredients }: PlannedDish) => {
+  if (!otherIngredients) return {};
+  const line = (flexible: boolean) => ({ foodId, name, unit, amount, measure, values }: NonNullable<PlannedDish['flexibleIngredients']>[number]) => ({
+    foodId,
+    name,
+    unit,
+    ...(measure ? { measure } : {}),
+    flexible,
+    amountPerServing: round2(amount),
+    values: roundMacros(values),
+  });
+  return { ingredients: [...flexibleIngredients.map(line(true)), ...otherIngredients.map(line(false))] };
+};
+
+/** What the member has of each ingredient in the menu: where "Comi o planejado" starts from (RN-ALI-DIARIO-022). */
+export const plannedIngredients = ({ flexibleIngredients = [], otherIngredients }: PlannedDish, serving: Pick<ServingRecord, 'servings' | 'ingredientAmounts'>) => {
+  if (!otherIngredients || flexibleIngredients.length + otherIngredients.length === 0) return {};
+  const line = (flexible: boolean) => ({ foodId, name, unit, amount, measure, values }: NonNullable<PlannedDish['flexibleIngredients']>[number]) => {
+    const recipeAmount = amount * serving.servings;
+    const { kcal, proteinG, carbsG, fatG } = values;
+    const k = serving.servings;
+    return ingredientView({ foodId, name, unit, measure, flexible, recipeAmount, amount: serving.ingredientAmounts?.[foodId] ?? recipeAmount, values: { kcal: kcal * k, proteinG: proteinG * k, carbsG: carbsG * k, fatG: fatG * k } });
+  };
+  return { ingredients: [...flexibleIngredients.map(line(true)), ...otherIngredients.map(line(false))] };
+};
+
+/** RN-ALI-CARDAPIO-020: what each member eats in each day with a meal, the daily foods included. */
+const dayTotalsOf = ({ meals, dailyTotals = {} }: MenuRecord) => {
+  const totals = new Map<string, { memberId: string; date: string; values: Macros }>();
+  for (const { date, recipe, servings } of meals) {
+    for (const serving of servings) {
+      const key = `${date}|${serving.memberId}`;
+      const before = totals.get(key)?.values ?? dailyTotals[serving.memberId] ?? { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 };
+      const eaten = eatenOf(recipe, serving);
+      totals.set(key, { memberId: serving.memberId, date, values: { kcal: before.kcal + eaten.kcal, proteinG: before.proteinG + eaten.proteinG, carbsG: before.carbsG + eaten.carbsG, fatG: before.fatG + eaten.fatG } });
+    }
+  }
+  return [...totals.values()].map((t) => ({ ...t, values: roundMacros(t.values) }));
+};
+
 /** The menu as the command side stores it (only what the query reads). */
 export interface MenuRecord {
   readonly menuId: string;
@@ -101,6 +143,7 @@ export interface MenuRecord {
     readonly recipe: PlannedDish;
     readonly servings: ReadonlyArray<ServingRecord>;
   }>;
+  readonly dailyTotals?: Readonly<Record<string, Macros>>;
   readonly coverage: ReadonlyArray<{ readonly memberId: string; readonly date: string; readonly percent: Readonly<Record<string, number>> }>;
   readonly warnings: ReadonlyArray<string>;
   readonly approvedAt: string | null;
@@ -117,6 +160,7 @@ export interface DismissedWarningsRecord {
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
+const roundMacros = (m: Macros): Macros => ({ kcal: round1(m.kcal), proteinG: round1(m.proteinG), carbsG: round1(m.carbsG), fatG: round1(m.fatG) });
 
 /**
  * RN-ALI-CARDAPIO-014: the guide's steps, in order, with the minimum of eligible recipes of each meal step (product
@@ -144,17 +188,29 @@ export const guideRecipeCounts = (recipes: ReadonlyArray<RecipeRecord>) => {
 /** Monday of the week of a date (AAAA-MM-DD). */
 export const mondayOf = (date: string): string => addDays(date, -((new Date(`${date}T00:00:00.000Z`).getUTCDay() + 6) % 7));
 
+/** What is left of a menu the family discarded: the week has none (RN-ALI-CARDAPIO-025), but it had one (`GetMenuSetupGuide`). */
+type DiscardedRecord = { readonly status: 'discarded' };
+
+/** The menu of a week, by its Monday. */
+export const menuOfWeek = async (views: RecordMirror, familyId: string, weekStart: string): Promise<MenuRecord | undefined> => {
+  const record = await views.getRecord<MenuRecord | DiscardedRecord>(familyId, 'menu', weekStart);
+  return record?.status === 'discarded' ? undefined : record;
+};
+
+export const listMenus = async (views: RecordMirror, familyId: string): Promise<MenuRecord[]> =>
+  (await views.listRecords<MenuRecord | DiscardedRecord>(familyId, 'menu', '')).filter((record) => record.status !== 'discarded');
+
 /** The menu a week query asks for; `undefined` when the week has none. */
 export const findMenu = async (views: ReadModel, q: Pick<WeeklyMenuQuery, 'familyId' | 'weekStart' | 'date'>): Promise<MenuRecord | undefined> => {
   const day = q.weekStart ?? q.date;
   if (!day || !isDate(day)) throw new DomainError('invalid-week', 'Inform the week (Monday) or a date.');
   const weekStart = mondayOf(day);
   if (q.weekStart && weekStart !== q.weekStart) throw new DomainError('invalid-week', 'The week starts on a Monday (AAAA-MM-DD).');
-  return views.getRecord<MenuRecord>(q.familyId, 'menu', weekStart);
+  return menuOfWeek(views, q.familyId, weekStart);
 };
 
-/** The menu as the contract answers it; who asks decides which coverage and warnings are seen. */
-export const menuView = (menu: MenuRecord, { coverage, warnings }: Pick<MenuRecord, 'coverage' | 'warnings'>) => ({
+/** The menu as the contract answers it; who asks decides which coverage, totals (`only` one member's) and warnings are seen. */
+export const menuView = (menu: MenuRecord, { coverage, warnings, only }: Pick<MenuRecord, 'coverage' | 'warnings'> & { readonly only?: string | undefined }) => ({
   menuId: menu.menuId,
   weekStart: menu.weekStart,
   status: menu.status,
@@ -168,9 +224,11 @@ export const menuView = (menu: MenuRecord, { coverage, warnings }: Pick<MenuReco
     ...dishKind(m.recipe),
     servings: m.servings.map((s) => ({ memberId: s.memberId, servings: s.servings, manual: s.manual })),
     ...(m.recipe.flexibleIngredients ? { flexibleIngredients: flexibleView(m.recipe, m.servings) } : {}),
+    ...ingredientsView(m.recipe),
     leftoverOf: null,
-    perServing: { kcal: round1(m.recipe.perServing.kcal), proteinG: round1(m.recipe.perServing.proteinG), carbsG: round1(m.recipe.perServing.carbsG), fatG: round1(m.recipe.perServing.fatG) },
+    perServing: roundMacros(m.recipe.perServing),
   })),
+  dayTotals: dayTotalsOf(menu).filter((t) => !only || t.memberId === only),
   coverage,
   warnings,
 });
@@ -193,6 +251,7 @@ export function createMenuQueries(views: ReadModel) {
       const seesAll = me.kind === 'adult';
       return {
         menu: menuView(menu, {
+          only: seesAll ? undefined : me.memberId,
           coverage: menu.coverage.filter((c) => seesAll || c.memberId === me.memberId),
           warnings: menu.warnings.filter((w) => !dismissed.includes(w)).filter((w) => seesAll || !ofOneMember(w) || w.startsWith(`coverage:${me.memberId}:`) || w === `targets-changed:${me.memberId}`),
         }),
@@ -202,7 +261,7 @@ export function createMenuQueries(views: ReadModel) {
     /**
      * QRY-GetMenuSetupGuide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014): read from the family's data on every call,
      * nothing kept twice. Visible for an adult while the family never generated nor duplicated a menu (any menu record,
-     * live or removed) and the member did not dismiss it.
+     * live or discarded) and the member did not dismiss it.
      */
     getMenuSetupGuide: async (q: { readonly actor: Actor; readonly familyId: string }) => {
       if (q.actor.type !== 'user' && q.actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');

@@ -3,7 +3,7 @@
 
 import type { Macro } from '@mfp/ui';
 import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale, withoutThousands } from '@mfp/web-navigation';
-import { addDays, AMOUNT_MAX, daysBetween, parseAmount, parseWarning, type FlexibleIngredient, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
+import { addDays, AMOUNT_MAX, daysBetween, MEALS, parseAmount, parseWarning, servesMeal, weekPosition, type Dish, type FlexibleIngredient, type FoodServing, type IngredientMeasure, type Macros, type Meal, type MenuWarning, type Member, type PreviewMeal } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import type { ShoppingAmount } from '../../../domain/shopping.ts';
 import { pluralOf, takesPlural } from './measure-plural.ts';
@@ -27,6 +27,10 @@ export const kcalText = (value: number) => num(Math.round(value), 0);
 export const dayChip = (date: string) => `${capital(fmt(date, { weekday: 'short' }).replace('.', '').replace('-feira', ''))} ${Number(date.slice(8))}`;
 /** "Sábado, 12" (day group, the adjust note and the repeat list). */
 export const dayLong = (date: string) => t.menu.dayGroup(capital(fmt(date, { weekday: 'long' }).replace('-feira', '')), String(Number(date.slice(8))));
+/** "sábado, 12" (inside a sentence): lower case in pt-BR, as written in en-US. */
+export const dayInText = (date: string) => t.menu.dayGroup(fmt(date, { weekday: 'long' }).replace('-feira', ''), String(Number(date.slice(8))));
+/** "Sábado". */
+export const weekdayName = (date: string) => capital(fmt(date, { weekday: 'long' }).replace('-feira', ''));
 /** "terça" (inside a sentence). */
 export const weekdayInText = (date: string) => fmt(date, { weekday: 'long' }).replace('-feira', '').toLocaleLowerCase(lang());
 const month = (date: string, form: 'long' | 'short') => fmt(date, { month: form }).replace('.', '');
@@ -48,6 +52,15 @@ export function weekRangeShort(weekStart: string): string {
     : t.menu.rangeShortTwoMonths(d(weekStart), month(weekStart, 'short'), d(end), month(end, 'short'));
 }
 
+/** "Esta semana", "Próxima semana", or the week's days. */
+export function weekTitle(weekStart: string, today: string) {
+  const position = weekPosition(weekStart, today);
+  if (position === 'current') return t.menu.thisWeek;
+  if (position === 'next') return t.menu.nextWeek;
+  if (position === 'past') return t.menu.pastWeek;
+  return t.menu.weekOf(weekRangeShort(weekStart));
+}
+
 /** "Hoje", "Amanhã", "Esta semana"… */
 export function relativeDay(date: string, today: string): string | null {
   const diff = daysBetween(today, date);
@@ -60,6 +73,8 @@ export const servingUnit = (servings: number) => (new Intl.PluralRules(uiLocale(
 
 /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
 function measureText(quantity: number, measureName: string): string {
+  // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+  if (measureName === 'serving') return `${num(quantity)} ${servingUnit(quantity)}`;
   const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
   const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
   const known = measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
@@ -97,13 +112,44 @@ export const ingredientAmount = (value: number, unit: 'g' | 'mL'): string =>
 export const ingredientUnitName = (unit: 'g' | 'mL'): string =>
   foodSystem() === 'us' ? (unit === 'mL' ? t.nutrition.fluidOunces : t.nutrition.ounces) : nameIn(UNIVERSAL_MEASURES, unit === 'mL' ? 'milliliter' : 'gram').toLocaleLowerCase(lang());
 
+type Measured = { readonly unit: 'g' | 'mL'; readonly measure?: IngredientMeasure | undefined };
+const inMeasure = (value: number, measure: IngredientMeasure) => Math.round((value / measure.baseAmount) * 100) / 100;
+/** "80 g", "1,6 oz", or "1,5 fatia" when the recipe uses the food's own measure. */
+export const amountText = (value: number, { unit, measure }: Measured): string => (measure ? measureText(inMeasure(value, measure), measure.measureName) : ingredientAmount(value, unit));
+/** The same, only the number: "80", "1,5". */
+export const amountNumber = (value: number, { unit, measure }: Measured): string =>
+  measure ? new Intl.NumberFormat(lang(), { maximumFractionDigits: 2, useGrouping: false }).format(inMeasure(value, measure)) : ingredientQuantity(value, unit);
+/** The same, only the unit: "g", "fatia". */
+export const amountUnit = (value: number, of: Measured): string => amountText(value, of).slice(amountNumber(value, of).length).trim();
+/** What was typed, in g or mL; null when it cannot be read. */
+export function typedAmount(text: string, { unit, measure }: Measured): number | null {
+  if (!measure) return typedIngredient(text, unit);
+  const typed = parseAmount(withoutThousands(text));
+  return typed !== null && typed * measure.baseAmount <= AMOUNT_MAX ? Math.round(typed * measure.baseAmount * 100) / 100 : null;
+}
+/** Spoken with the field: "gramas", "fatias". */
+export const amountUnitName = ({ unit, measure }: Measured): string => (measure ? measureText(2, measure.measureName).replace(/^\S+ /, '') : ingredientUnitName(unit));
+
+/** "+72", "−120", with the sign always. */
+export const signed = (value: number) => `${value > 0 ? '+' : '−'}${kcalText(Math.abs(value))}`;
+
+/** "380 kcal · P 29 g · C 43 g · G 11 g". */
+export const macrosLine = (m: Macros) => t.menu.plan.macrosLine(kcalText(m.kcal), kcalText(m.proteinG), kcalText(m.carbsG), kcalText(m.fatG));
+
 /** RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; `null` without any. */
 export function ownAmounts(ingredients: ReadonlyArray<FlexibleIngredient>, memberId: string): string | null {
   const own = ingredients.flatMap((i) => {
     const mine = i.members.find((m) => m.memberId === memberId);
-    return mine?.adjusted ? [t.menu.amountOfFood(ingredientAmount(mine.amount, i.unit), i.name.charAt(0).toLocaleLowerCase(lang()) + i.name.slice(1))] : [];
+    return mine?.adjusted ? [t.menu.amountOfFood(amountText(mine.amount, i), i.name.charAt(0).toLocaleLowerCase(lang()) + i.name.slice(1))] : [];
   });
   return own.length > 0 ? t.menu.ownAmounts(listText(own)) : null;
+}
+
+/** What a member eats of a dish being planned: "80 g de arroz", or "1,25 porção" without flexible ingredients. */
+export function plannedAmount(meal: PreviewMeal, memberId: string): string {
+  const flexible = (meal.flexibleIngredients ?? []).map((i) => t.menu.amountOfFood(amountText(i.members.find((m) => m.memberId === memberId)?.amount ?? i.amountPerServing, i), i.name.charAt(0).toLocaleLowerCase(lang()) + i.name.slice(1)));
+  const servings = meal.servings.find((s) => s.memberId === memberId)?.servings ?? 1;
+  return flexible.length > 0 ? listText(flexible) : `${servingText(servings)} ${servingUnit(servings)}`;
 }
 
 /** Rounded up to a multiple of `step`; the noise of adding decimals does not count as more. */
@@ -153,6 +199,29 @@ export function restrictionCodeName(code: string): string {
 
 export const allergenName = (id: string) => nameIn(ALLERGENS, id).toLocaleLowerCase(lang());
 export const dietName = (id: string) => nameIn(DIETS, id).toLocaleLowerCase(lang());
+
+/**
+ * What to know before choosing the dish: "Não combina com a dieta de Marina. Contém leite: Guilherme.", and the meals it is
+ * for when it is not for this one (RN-ALI-CARDAPIO-021). Null without anything to say.
+ */
+export function dishNotice(
+  dish: Pick<Dish, 'warnings' | 'meals'>,
+  meal: Meal,
+  members: ReadonlyArray<Member>,
+  restrictions: ReadonlyArray<{ readonly memberId: string; readonly diet: string | null; readonly excludedAllergens: ReadonlyArray<string> }>,
+): string | null {
+  const names = (matches: (r: (typeof restrictions)[number]) => boolean) => listText(members.filter((m) => restrictions.some((r) => r.memberId === m.memberId && matches(r))).map((m) => m.displayName));
+  const codes = [...dish.warnings].sort((a, b) => Number(b.startsWith('diet:')) - Number(a.startsWith('diet:')));
+  const notices = codes.flatMap((code) => {
+    const [kind, id = ''] = code.split(':');
+    const who = names((r) => (kind === 'diet' ? r.diet === id : r.excludedAllergens.includes(id)));
+    // The restrictions may still be loading: the code alone already says what the dish has.
+    if (!who) return [`${restrictionCodeName(code)}.`];
+    return [kind === 'diet' ? t.menu.plan.dietOf(who) : t.menu.plan.containsFor(allergenName(id), who)];
+  });
+  const other = dish.meals.length > 0 && !servesMeal(dish, meal) ? [t.menu.plan.otherMeal(listText(dish.meals.map(mealInText)))] : [];
+  return notices.length + other.length > 0 ? [...notices, ...other].join(' ') : null;
+}
 
 /** "e" / "and" list of the locale. */
 export const listText = (items: ReadonlyArray<string>) => new Intl.ListFormat(lang(), { type: 'conjunction' }).format(items);
@@ -213,6 +282,17 @@ export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArra
   for (const w of of('targets-changed')) {
     const name = memberName(members, w.memberId, '');
     if (name !== null) out.push({ key: w.code, title: t.menu.targetChangedTitle(name), body: t.menu.targetChangedBody, generate: true, codes: [w.code] });
+  }
+  const empty = of('empty-meal').sort((a, b) => a.date.localeCompare(b.date) || MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal));
+  if (empty.length > 0) {
+    const [first] = empty as [(typeof empty)[number]];
+    const words = [mealInText(first.meal), weekdayInText(first.date)] as const;
+    out.push({
+      key: 'empty-meals',
+      title: empty.length === 1 ? t.menu.emptyMealTitle : t.menu.emptyMealsTitle,
+      body: empty.length === 1 ? t.menu.emptyMealBody(words[1], words[0]) : t.menu.emptyMealsBody(String(empty.length), words[0], words[1]),
+      codes: empty.map((w) => w.code),
+    });
   }
   for (const w of of('no-recipes')) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true, codes: [w.code] });
 

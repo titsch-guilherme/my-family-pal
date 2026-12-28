@@ -102,6 +102,7 @@ public struct TrainingView: View {
             }
         }
         .task { if model.state == .loading { await model.refresh() } }
+        .task { await model.followNotUpdatedNotices() }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
         // O aviso sai do fluxo quando a Snackbar some (não volta ao reabrir o plano).
         .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
@@ -152,6 +153,10 @@ public struct TrainingView: View {
         }
         .background(MfpColor.bgApp)
         .mfpSheet(item: openSheet) { sheet($0) }
+        // Above "Salvar", as over the action bar of the plan.
+        .overlay { Color.clear.mfpSnackbar(snackbar).padding(.bottom, snackbarBottom(wide: false)).allowsHitTesting(snackbar.current != nil) }
+        .onChange(of: model.flow.flash) { _, flash in show(flash) }
+        .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
     }
 
     private var deleteBinding: Binding<Bool> {
@@ -321,13 +326,15 @@ public struct TrainingView: View {
         }
     }
 
-    /// "amanhã 18:00", "hoje 18:00" ou "quarta 18:00" para o próximo do plano semanal.
+    /// "amanhã 18:00", "hoje às 18:00" ou "quarta · 18:00" para o próximo do plano semanal; sem horário, só o dia.
     private func when(_ day: PlanDay) -> String {
         let time = day.time ?? ""
         switch day.inDays {
-        case 1?: return T.workoutsTomorrowAt(time)
-        case 0?: return T.sessionTodayAt(time)
-        default: return day.weekday.map { T.healthJoinDot(Fmt.weekdayLong($0).lowercased(with: Fmt.locale), time) } ?? time
+        case 1?: return T.workoutsTomorrowAt(time).trimmingCharacters(in: .whitespaces)
+        case 0?: return time.isEmpty ? T.workoutsLastDoneToday : T.sessionTodayAt(time)
+        default:
+            guard let name = day.weekday.map({ Fmt.weekdayLong($0).lowercased(with: Fmt.locale) }) else { return time }
+            return time.isEmpty ? name : T.healthJoinDot(name, time)
         }
     }
 
@@ -403,14 +410,10 @@ public struct TrainingView: View {
                 .accessibilityLabel(T.workoutsPlanDays)
             HStack(spacing: MfpSpace.s2) {
                 addButton(T.workoutsAddWorkout)
-                if !weekly {
+                // Only while one more day fits in the cycle (RN-SAU-TREINO-010, DIV-2176).
+                if !weekly, d.days.count < PlanRules.maxPositions {
                     Button(T.workoutsAddRest) { Task { await model.addRest() } }.buttonStyle(.mfp(.text, fullWidth: false))
-                        .disabled(d.days.count >= PlanRules.maxPositions)
                 }
-            }
-            if !d.others.isEmpty {
-                FreeWorkoutsBlock(workouts: d.others.map(FreeWorkout.init), now: model.useCases.now, onOpen: { model.open(workoutId: $0) }) { EmptyView() }
-                    .padding(.top, MfpSpace.s1)
             }
         }
     }
@@ -549,7 +552,7 @@ public struct TrainingView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         MfpParagraph(w.name, .serif, size: 22, style: .title2, lineHeight: 1.2)
                         Text(T.workoutsDayDetailMeta(Fmt.duration(minutes: w.estimatedMinutes), Fmt.exercises(w.exerciseCount),
-                                                     Fmt.clock(WorkoutRules.defaultRestSeconds)))
+                                                     Fmt.clock(WorkoutRules.usualRest(w.items))))
                             .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -683,7 +686,9 @@ public struct TrainingView: View {
     // MARK: Dock
 
     @ViewBuilder private var dock: some View {
-        if let d = data, !d.isEmpty, d.ongoing == nil, model.sheet == nil, let day = model.tab == .overview ? d.next : model.selectedDay, day.workout != nil {
+        if model.tab != .overview, model.sheet == nil, model.ongoingHere {
+            MfpActionDock { MfpButton(T.workoutsContinueWorkout, large: true) { Task { await model.resume() } } }
+        } else if let d = data, !d.isEmpty, d.ongoing == nil, model.sheet == nil, let day = model.tab == .overview ? d.next : model.selectedDay, day.workout != nil {
             MfpActionDock {
                 MfpButton(model.tab != .overview ? T.workoutsStartThis : weekly ? T.workoutsStart : T.workoutsStartDay(T.workoutsDayN(day.position + 1)),
                           large: true) { Task { await model.start() } }
@@ -696,7 +701,7 @@ public struct TrainingView: View {
     /// Só as folhas (ações, séries, trocar); conflito e cópia são diálogos próprios.
     private var openSheet: TrainingModel.Sheet? {
         switch model.sheet {
-        case .actions?, .sets?, .swap?, .workoutActions?, .copyFrom?, .newWorkout?, .addToPlan?, .planActions?, .week?: model.sheet
+        case .actions?, .sets?, .swap?, .workoutActions?, .logDone?, .copyFrom?, .newWorkout?, .addToPlan?, .planActions?, .week?: model.sheet
         default: nil
         }
     }
@@ -707,6 +712,7 @@ public struct TrainingView: View {
         case .sets(let id): if let item = model.item(id) { SetsSheet(item: item, model: model) }
         case .swap(let id, let list): if let item = model.item(id) { swapSheet(item, list) }
         case .workoutActions: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
+        case .logDone: LogDoneSheet(model: model)
         case .copyFrom(let sources): copyFromSheet(sources)
         case .newWorkout: NewWorkoutSheet(model: model) { onOpenLibrary(.newWorkout($0)) }
         case .week: WeekSheet(model: model)
@@ -768,6 +774,9 @@ public struct TrainingView: View {
     private func workoutActionsSheet(_ w: Workout) -> some View {
         MfpContainedSheet(w.name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
+                if !model.ongoingHere {
+                    HealthActionRow(glyph: HealthGlyph.done, title: T.workoutsLogDone, meta: T.workoutsLogDoneMeta) { model.openLogDone() }
+                }
                 // O protótipo (r09) desenha estas três linhas sem ícone.
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
                 HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
@@ -911,10 +920,15 @@ public struct TrainingView: View {
         case .copied(let member): snackbar.show(MfpSnackbarMessage(T.workoutsWorkoutPlanCopied(member)))
         case .saved(let n, let name):
             if let n, let name { snackbar.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name)))) }
+        case .savedWorkoutChanged: snackbar.show(MfpSnackbarMessage("\(T.summarySavedPlain) \(T.summaryWorkoutChanged)"))
+        case .logged(let name, let at, let next):
+            let when = Fmt.lastDone(at, now: model.useCases.now) ?? ""
+            snackbar.show(MfpSnackbarMessage(next.map { T.workoutsLoggedNext(name, when, T.workoutsDayN($0)) } ?? T.workoutsLogged(name, when)))
         case .setRemoved: return
         case .removedFromPlan(let name): snackbar.show(MfpSnackbarMessage(T.workoutsRemovedFromPlan(name)))
         case .archived(let name): snackbar.show(MfpSnackbarMessage(T.workoutsArchived(name)))
         case .notSaved: snackbar.show(MfpSnackbarMessage(T.workoutsSaveFailed, error: true))
+        case .failed: snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true))
         }
     }
 }
@@ -961,7 +975,17 @@ final class SetsDraft {
     }
 
     func addSet() { loads.append(loads.last ?? ""); reps.append(reps.last ?? "") }
-    func removeSet(_ i: Int) { loads.remove(at: i); reps.remove(at: i) }
+    func removeSet(_ i: Int) {
+        guard loads.indices.contains(i) else { return }
+        loads.remove(at: i); reps.remove(at: i)
+    }
+
+    /// The cell of a set. The field of a set just removed may still read or write it once: it finds nothing, instead of
+    /// an index that no longer exists.
+    func cell(_ column: ReferenceWritableKeyPath<SetsDraft, [String]>, _ i: Int) -> Binding<String> {
+        Binding(get: { self[keyPath: column].indices.contains(i) ? self[keyPath: column][i] : "" },
+                set: { if self[keyPath: column].indices.contains(i) { self[keyPath: column][i] = $0 } })
+    }
 }
 
 /// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015): alvo por série em campos (carga e repetições, ou
@@ -1002,8 +1026,8 @@ struct SetsSheet: View {
                 ForEach(draft.loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
-                        if draft.hasLoad { SetTargetField(text: $draft.loads[i], label: T.healthWeightOfSet(i + 1)) }
-                        SetTargetField(text: $draft.reps[i], label: draft.timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1), time: draft.timed)
+                        if draft.hasLoad { SetTargetField(text: draft.cell(\.loads, i), label: T.healthWeightOfSet(i + 1)) }
+                        SetTargetField(text: draft.cell(\.reps, i), label: draft.timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1), time: draft.timed)
                         Button { draft.removeSet(i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
                             .buttonStyle(.mfpIcon())
                             .frame(width: 44)
@@ -1056,6 +1080,64 @@ struct SetsSheet: View {
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s3)
         }
+    }
+}
+
+/// TreinosPlano · registrarFeito: date and time of now and the estimate, to change (RF-SAU-TREINO-007 C04, C05).
+private struct LogDoneSheet: View {
+    let model: TrainingModel
+    @State private var picking = false
+
+    init(model: TrainingModel) { self.model = model }
+
+    var body: some View {
+        if let form = model.logDone {
+            MfpContainedSheet(T.workoutsLogDoneTitle, closeLabel: T.commonClose, busy: form.saving, unsaved: form.changed, onDismiss: { model.sheet = nil }) {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    Text(summary(form)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.45, size: 14).fixedSize(horizontal: false, vertical: true)
+                    // .tp-when: 3fr and 2fr, 8 apart.
+                    RatioColumns(ratio: 1.5, spacing: MfpSpace.s2) {
+                        MfpDateField(T.workoutsLogDoneDate, text: relative(form).map { T.healthJoinDot($0, Fmt.fieldDate(form.day)) } ?? Fmt.fieldDate(form.day),
+                                     relative: relative(form), error: form.dayOk ? nil : T.workoutsLogDoneDateInvalid, isOpen: $picking)
+                        MfpField(T.workoutsLogDoneTime, text: field(\.time), error: form.tried && !form.timeOk ? T.workoutsLogDoneTimeInvalid : nil, maxLength: 5)
+                    }
+                    if picking {
+                        MfpCalendar(date: Binding(get: { form.day }, set: { model.logDone?.day = $0; picking = false }),
+                                    in: QuickLogRules.oldest(form.now, calendar: Fmt.calendar)...form.now, timeZone: Fmt.timeZone)
+                    }
+                    MfpField(T.summaryDuration, text: field(\.minutes), help: T.workoutsLogDoneDurationHelp,
+                             error: form.tried && !form.minutesOk ? T.workoutsLogDoneDurationInvalid(QuickLogRules.maxMinutes) : nil,
+                             kind: .integer, unit: T.healthUnitMinutes, maxLength: 3)
+                    // The snackbar of the screen stays behind the sheet, which is still open.
+                    if form.failed {
+                        Text(T.workoutsLogDoneFailed).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.dangerFg)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .onAppear { AccessibilityNotification.Announcement(T.workoutsLogDoneFailed).post() }
+                    }
+                    MfpButton(T.workoutsLogDoneAction, busy: form.saving, large: true) { Task { await model.saveLogDone() } }
+                }
+                .padding(.horizontal, MfpSpace.s5).padding(.vertical, MfpSpace.s2)
+            }
+        }
+    }
+
+    private func field(_ key: WritableKeyPath<LogDoneForm, String>) -> Binding<String> {
+        Binding(get: { model.logDone?[keyPath: key] ?? "" }, set: { model.logDone?[keyPath: key] = $0 })
+    }
+
+    private func relative(_ form: LogDoneForm) -> String? {
+        let cal = Fmt.calendar
+        if cal.isDate(form.day, inSameDayAs: form.now) { return T.datePickerToday }
+        guard let yesterday = cal.date(byAdding: .day, value: -1, to: form.now) else { return nil }
+        return cal.isDate(form.day, inSameDayAs: yesterday) ? T.datePickerYesterday : nil
+    }
+
+    private func summary(_ form: LogDoneForm) -> String {
+        let plan = model.data?.plan
+        guard let done = PlanRules.positionDone(plan, workoutId: form.workout.id),
+              let next = PlanRules.next(plan?.cycle ?? [], lastDone: done)?.position else { return T.workoutsLogDoneBody(form.workout.name) }
+        return T.workoutsLogDoneBodyCycle(form.workout.name, T.workoutsDayN(done + 1), T.workoutsDayN(next + 1))
     }
 }
 

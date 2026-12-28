@@ -6,6 +6,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuFormat
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MealChange
 import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.ServingChange
@@ -74,6 +75,14 @@ class RfAliCardapio009Test : MenuScreenTest() {
         val views = MenuFormat.warningViews(res, codes, members, "g")
         assertEquals(listOf("no-targets", "no-recipes:dinner", "coverage:g:kcal", "coverage:m:fat", "coverage:m:protein", "restrictions", "repeated"), views.map { it.key })
         assertEquals(listOf("coverage:m:2026-12-14:fat:70", "coverage:m:2026-12-16:fat:75"), views.first { it.key == "coverage:m:fat" }.codes)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-009) C04 o aviso sobre quem saiu da família não aparece (DIV-2121)`() {
+        val res = ApplicationProvider.getApplicationContext<android.content.Context>().resources
+        val members = listOf(Member("g", "Guilherme", dependent = false))
+        val codes = listOf("targets-changed:m", "coverage:m:2026-12-14:fat:70", "targets-changed:g", "coverage:g:2026-12-14:kcal:80", "repeated-recipes")
+        assertEquals(listOf("targets-changed:g", "coverage:g:kcal", "repeated"), MenuFormat.warningViews(res, codes, members, "g").map { it.key })
     }
 
     @Test
@@ -156,7 +165,7 @@ class RfAliCardapio009Test : MenuScreenTest() {
         s.tap("Fechar aviso")
         s.absent(PROTEIN)
         runBlocking {
-            w.gateway.updateMeal("familia-exemplo", w.menu(NEXT_WEEK)!!.menuId, Slot(LocalDate.of(2026, 12, 16), Meal.Dinner), servings = listOf(ServingChange("marina", 1.5)))
+            w.gateway.updateMeal("familia-exemplo", w.menu(NEXT_WEEK)!!.menuId, MealChange(Slot(LocalDate.of(2026, 12, 16), Meal.Dinner), servings = listOf(ServingChange("marina", 1.5))))
         }
         s.week(NEXT_WEEK)
         s.exists(PROTEIN)

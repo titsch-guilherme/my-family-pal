@@ -53,6 +53,7 @@ const KEYS = [
   'dependent.unlinkTitle',
   'diary.atePlanned',
   'diary.copyMealFromOtherDay',
+  'diary.dietWarning',
   'diary.editEntry',
   'exercises.addVideo',
   'exercises.changeVideo',
@@ -101,8 +102,14 @@ const KEYS = [
   'menu.adjustMeal',
   'menu.approveBody',
   'menu.approveTitle',
+  'menu.clearDayBody',
+  'menu.clearDayBodyOne',
+  'menu.clearDayTitle',
+  'menu.discardBody',
+  'menu.discardTitle',
   'menu.generate',
   'menu.includeLateSnack',
+  'menu.incompatibleMeal',
   'menu.rangeSameMonth',
   'menu.rangeTwoMonths',
   'menu.repeatOtherDays',
@@ -127,6 +134,7 @@ const KEYS = [
   'nutrition.lunch',
   'nutrition.markFavorite',
   'nutrition.protein',
+  'nutrition.restrictionWarning',
   'nutrition.serving',
   'nutrition.servings',
   'nutrition.unmarkFavorite',
@@ -258,7 +266,7 @@ export const generate = (): string => {
   type Named = { readonly id: string; readonly name: Readonly<Record<'en-US' | 'pt-BR', string>> };
   const { foodSpecificKinds, measures: universal } = JSON.parse(readFileSync(PORTIONS, 'utf8')) as { readonly foodSpecificKinds: readonly Named[]; readonly measures: ReadonlyArray<Named & { readonly kind: 'mass' | 'volume'; readonly baseAmount: number }> };
   const namesOf = (items: readonly Named[]) => Object.fromEntries(items.map(({ id, name }) => [id, { 'en-US': name['en-US'], 'pt-BR': name['pt-BR'] }]));
-  const { allergens, diets, restrictions } = JSON.parse(readFileSync(RESTRICTIONS, 'utf8')) as Readonly<Record<'allergens' | 'diets' | 'restrictions', readonly Named[]>>;
+  const { allergens, diets, restrictions } = JSON.parse(readFileSync(RESTRICTIONS, 'utf8')) as Readonly<Record<'allergens' | 'diets', readonly Named[]>> & { readonly restrictions: ReadonlyArray<Named & { readonly allergens: readonly string[] }> };
   const { categories } = JSON.parse(readFileSync(FOOD_CATEGORIES, 'utf8')) as { readonly categories: readonly Named[] };
   const { nutrients } = JSON.parse(readFileSync(NUTRIENTS, 'utf8')) as { readonly nutrients: ReadonlyArray<Named & { readonly unit: string }> };
   const portions = Object.fromEntries(universal.map(({ id, kind, baseAmount, name }) => [id, { unit: kind === 'mass' ? 'g' : 'mL', baseAmount, 'en-US': name['en-US'], 'pt-BR': name['pt-BR'] }]));
@@ -278,6 +286,9 @@ export const generate = (): string => {
     `export const UNIVERSAL_PORTIONS: Readonly<Record<string, { readonly unit: string; readonly baseAmount: number; readonly 'en-US': string; readonly 'pt-BR': string }>> = ${JSON.stringify(portions, null, 2)};`,
     '',
     `export const RESTRICTIONS: Readonly<Record<string, { readonly 'en-US': string; readonly 'pt-BR': string }>> = ${JSON.stringify(namesOf([...diets, ...restrictions]), null, 2)};`,
+    '',
+    '/** The allergens that each restriction leaves out. */',
+    `export const RESTRICTION_ALLERGENS: Readonly<Record<string, readonly string[]>> = ${JSON.stringify(Object.fromEntries(restrictions.map(({ id, allergens: out }) => [id, out])), null, 2)};`,
     '',
     '/** What a food can be marked with. */',
     `export const FOOD_TRAITS: Readonly<Record<'allergens' | 'categories' | 'diets', Readonly<Record<string, { readonly 'en-US': string; readonly 'pt-BR': string }>>>> = ${JSON.stringify({ allergens: namesOf(allergens), categories: namesOf(categories), diets: namesOf(diets) }, null, 2)};`,

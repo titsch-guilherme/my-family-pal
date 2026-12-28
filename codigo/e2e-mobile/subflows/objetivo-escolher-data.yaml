@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "escolher a data do registro do objetivo"
+---
+# Na folha de registro aberta, com a data em hoje: escolhe a de DIAS dias atrás.
+# env: DIAS (maior que 0).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Data, .*"
+      - tapOn: "Usar o modo de entrada de texto"
+      - eraseText: 12
+      - inputText: ${var d = new Date(); d.setDate(d.getDate() - Number(DIAS)); ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear()}
+      - tapOn: "OK"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Hoje · .*"
+      - runFlow:
+          file: escolher-data-ios.yaml
+          env:
+            DIAS: ${String(0 - Number(DIAS))}

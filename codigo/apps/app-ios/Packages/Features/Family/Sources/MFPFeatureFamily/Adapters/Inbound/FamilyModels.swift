@@ -193,6 +193,7 @@ public final class FamilyDataEnvironment {
     public let cache: any CacheStore
     let now: () -> Date
     private static let key = "family.snapshot.v1"
+    static let inFamilyKey = "family.member.v1"
 
     public init(connectivity: any ConnectivityMonitor, cache: any CacheStore, now: @escaping () -> Date = Date.init) {
         self.connectivity = connectivity; self.cache = cache; self.now = now
@@ -203,6 +204,12 @@ public final class FamilyDataEnvironment {
         return try? JSONDecoder().decode(FamilySnapshot.self, from: data)
     }
 
+    /// In the same store, so signing out and leaving the family erase it too.
+    /// `false`: new terms still to accept, so the app does not open with it (RF-IDF-AUTH-011 C03).
+    func rememberFamily(_ mayOpen: Bool) async { await cache.set(Data([mayOpen ? 1 : 0]), forKey: Self.inFamilyKey) }
+
+    func hasFamily() async -> Bool { await cache.value(forKey: Self.inFamilyKey) == Data([1]) }
+
     func write(_ data: FamilyData, profile: MemberProfile? = nil) async -> Date {
         var profiles = await read()?.profiles ?? [:]
         if let profile { profiles[profile.member.memberId] = profile }
@@ -210,6 +217,7 @@ public final class FamilyDataEnvironment {
         if let json = try? JSONEncoder().encode(FamilySnapshot(data: data, profiles: profiles, savedAt: at)) {
             await cache.set(json, forKey: Self.key)
         }
+        await rememberFamily(!data.context.termsPending)
         return at
     }
 }
@@ -578,7 +586,10 @@ public final class MemberModel: FamilyActionModel {
     public func leave() async -> Bool {
         guard let c = content else { return false }
         let ok = await act { try await useCases.leaveFamily(c.data.viewer.familyId) } != nil
-        if ok { flash.familyLeft(c.data.viewer.familyId, name: c.data.family.name); noFamily = true }
+        if ok {
+            await env?.cache.removeAll()  // what the device has is of the family just left, the shopping list too
+            flash.familyLeft(c.data.viewer.familyId, name: c.data.family.name); noFamily = true
+        }
         return ok
     }
 
@@ -596,9 +607,11 @@ public final class MemberModel: FamilyActionModel {
     public func reauthenticate() async {
         needsReauth = false
         actionError = nil
-        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        // FL-IDF-AUTH-05 E1: refused, or with another account. Closing the browser changes nothing (A3); without network it
+        // is the connection that failed.
         let outcome = await session.reauthenticate()
-        if outcome == .failed || outcome == .restricted { actionError = FamilyError(.unauthorized) }
+        if outcome == .refused { actionError = .reauthenticationRefused }
+        if outcome == .failed { actionError = FamilyError(.network) }
     }
 
     private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter, family: familyName) }
@@ -772,10 +785,12 @@ public final class CreateFamilyModel: FamilyActionModel {
     public var name = ""
     private let session: any SessionProvider
     private var created = false
+    /// New terms still to accept at the last reading: the app does not open without a connection before them (RF-IDF-AUTH-011 C03).
+    private var termsPending = false
 
-    init(useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+    init(useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, env: FamilyDataEnvironment? = nil) {
         self.session = session
-        super.init(useCases: useCases, flash: flash)
+        super.init(useCases: useCases, flash: flash, env: env)
     }
 
     /// The family the person is no longer in: the one just left here, or the one someone else removed them from.
@@ -807,6 +822,7 @@ public final class CreateFamilyModel: FamilyActionModel {
                 return
             }
             if awaited { newAccountRead() }
+            termsPending = context.termsPending
             // RF-IDF-FAMILIA-008: who has just left sees "Criar sua família", even while the context still names the family.
             if let family = context.family, !created, !flash.hasJustLeft(family.familyId) { next = .home; return }
             if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }
@@ -821,6 +837,7 @@ public final class CreateFamilyModel: FamilyActionModel {
         guard FamilyRules.isValidName(name) else { return }
         created = true
         if await act({ try await useCases.createFamily(name: name) }) != nil {
+            await env?.rememberFamily(!termsPending)  // the read model may take a while to have it (DIV-2210)
             flash.familyCreated()
             flash.leftFamily = nil
             next = .home
@@ -851,12 +868,16 @@ public final class InviteModel: FamilyActionModel {
     private let session: any SessionProvider
     public private(set) var state: State = .loading
     public private(set) var accepted = false
+    private let cache: (any CacheStore)?
     private var mustSwitch = false
     private var autoAccept = false
+    /// New terms still to accept at the last reading: the app does not open without a connection before them (RF-IDF-AUTH-011 C03).
+    private var termsPending = false
 
-    init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+    init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, cache: (any CacheStore)? = nil) {
         self.token = token
         self.session = session
+        self.cache = cache
         super.init(useCases: useCases, flash: flash)
     }
 
@@ -866,6 +887,7 @@ public final class InviteModel: FamilyActionModel {
         guard await session.currentSession() != nil else { state = .signedOut(preview); return }
         let context: MyContext?
         do { context = try await useCases.gateway.getMyContext() } catch { state = .networkError; return }
+        termsPending = context?.termsPending ?? false
         guard let current = context?.family else {
             state = .ready(preview, registered: context != nil)
             if autoAccept { autoAccept = false; await accept() }
@@ -895,14 +917,19 @@ public final class InviteModel: FamilyActionModel {
     public func accept() async {
         var registered = true
         if case let .ready(_, r) = state { registered = r }
-        if await act({ try await useCases.acceptInvite(token: token, registerFirst: !registered) }, handle: handle) != nil { accepted = true }
+        if await act({ try await useCases.acceptInvite(token: token, registerFirst: !registered) }, handle: handle) != nil { await entered() }
     }
 
     public func switchAndAccept() async {
         guard case .otherFamily = state else { return }
-        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil {
-            accepted = true
-        }
+        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil { await entered() }
+    }
+
+    /// What the device has is of the family before this one, the shopping list too (also when someone else took the person out).
+    private func entered() async {
+        await cache?.removeAll()
+        await cache?.set(Data([termsPending ? 0 : 1]), forKey: FamilyDataEnvironment.inFamilyKey)
+        accepted = true
     }
 
     private func handle(_ error: FamilyError) -> Bool {

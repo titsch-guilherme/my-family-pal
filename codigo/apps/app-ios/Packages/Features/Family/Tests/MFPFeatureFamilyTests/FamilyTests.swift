@@ -1,6 +1,7 @@
 import MFPAuth
 import MFPConfig
 import MFPNetworking
+import MFPStorage
 import Foundation
 import os
 import MFPTesting
@@ -283,6 +284,20 @@ struct World {
         #expect(create.leftFamily == "Família de Guilherme")
     }
 
+    @Test("[RF-IDF-FAMILIA-008] C01 quem saiu deixa de ter no aparelho os dados da família")
+    func leavesNothingOnTheDevice() async {
+        let w = World("u-marina")
+        let cache = InMemoryCacheStore()
+        await cache.set(Data("list".utf8), forKey: "shopping.snapshot.v1")
+        let env = FamilyDataEnvironment(connectivity: FixedConnectivity(), cache: cache)
+        let model = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: w.session, env: env)
+        await model.load()
+        #expect(await env.read() != nil)
+        #expect(await model.leave())
+        #expect(await env.read() == nil)
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") == nil)
+    }
+
     @Test("[RF-IDF-FAMILIA-008] C01 quem saiu vê \"Criar sua família\" mesmo com a leitura atrasada")
     func leavesWhileTheReadModelLags() async {
         // E2E journey 03 against dev (2026-12-14): the context still named the family and the app opened "Início".
@@ -557,12 +572,15 @@ struct World {
         #expect(model.actionError == nil)
     }
 
-    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação que falha, como a de outra conta, mostra o aviso; fechar o navegador não muda nada")
+    @Test("[RF-IDF-AUTH-010] C08 Google recusado ou de outra conta não é uma falha de rede, e sem rede fica o texto de conexão; fechar o navegador não muda nada")
     func failedReauthenticationTellsThePerson() async {
         let w = World("u-marina")
-        let failed = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.failed))
+        let failed = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.refused))
         await failed.reauthenticate()
-        #expect(errorText(failed.actionError) == T.commonNetwork)
+        #expect(failed.actionError == .reauthenticationRefused)
+        let offline = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.failed))
+        await offline.reauthenticate()
+        #expect(errorText(offline.actionError) == T.commonNetwork && offline.actionError != .reauthenticationRefused)
         let cancelled = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.cancelled))
         await cancelled.reauthenticate()
         #expect(cancelled.actionError == nil)
@@ -709,6 +727,20 @@ struct World {
         #expect(model.accepted)
         #expect(await w.gateway.familyId(ofUser: "u-casey") == "f-1")
         #expect(await w.gateway.families[created ?? ""] == nil)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] C02 quem troca de família deixa de ter no aparelho os dados da anterior")
+    func switchLeavesNothingOnTheDevice() async throws {
+        let w = World("u-casey")
+        _ = try await w.useCases.createFamily(name: "Família de Casey")
+        let cache = InMemoryCacheStore()
+        await cache.set(Data("list".utf8), forKey: "shopping.snapshot.v1")
+        let model = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: w.useCases, flash: w.flash, session: w.session, cache: cache)
+        await model.refresh()
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") != nil)
+        await model.switchAndAccept()
+        #expect(model.accepted)
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") == nil)
     }
 
     // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.

@@ -246,7 +246,8 @@
       ],
       "descricao": "Detalhe do exercício com o vídeo da família",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises/dumbbell-pullover?state=detalheVideo",
@@ -268,7 +269,8 @@
       ],
       "descricao": "Adicionar o vídeo de execução",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises/dumbbell-pullover?state=adicionarVideo",
@@ -290,7 +292,8 @@
       ],
       "descricao": "Link que não é do YouTube",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/exercises/dumbbell-pullover?state=videoInvalido",
@@ -846,7 +849,8 @@
       "descricao": "Registrar como feito, sem a execução",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=registrarFeito",
@@ -869,7 +873,8 @@
       "descricao": "Treino registrado, com o próximo dia no aviso",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "workouts?state=registrado",
@@ -2112,6 +2117,25 @@
         ]
       },
       "como_chegar": "Saúde → ResumoTreino, estado \"livre\" do protótipo: Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)"
+    },
+    {
+      "id": "resumo-treino-sem-grupo",
+      "tela": "ResumoTreino",
+      "estado": "semGrupo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C03"
+      ],
+      "descricao": "Exercício sem grupo muscular fora do mapa do resumo",
+      "plataformas": [
+        "ios"
+      ],
+      "como_chegar": "Treino livre só com um exercício da família sem grupo muscular (\"Corrida na areia\"), uma série feita, concluir: ele aparece na lista de exercícios e o mapa fica sem cor",
+      "so_evidencia": [
+        "ios"
+      ]
     },
     {
       "id": "resumo-treino-por-fazer",

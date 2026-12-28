@@ -218,6 +218,30 @@ import ViewInspector
         #expect(try texts(view).contains("Da família"))
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C01 Tentar de novo depois de uma resposta perdida não repete o exercício (DIV-2119)")
+    func retryAfterLostAnswer() async throws {
+        let w = await World()
+        let (model, _) = createForm(w, "Subida no caixote")
+        model.draft.log = .weightReps
+        await w.gateway.loseNextAnswer()
+        #expect(await model.saveDraft() == .failed)
+        #expect(model.creating && model.draft.name == "Subida no caixote")
+        #expect(await model.saveDraft() == .saved)
+        func made(_ name: String) async throws -> Int { try await w.gateway.exercises().filter { $0.names.pt == name }.count }
+        #expect(try await made("Subida no caixote") == 1)
+        // The same name again, on purpose, is another exercise.
+        model.creating = true
+        #expect(await model.saveDraft() == .saved)
+        #expect(try await made("Subida no caixote") == 2)
+        // Changed before trying again, it goes with another key: the service would refuse the old one.
+        await w.gateway.loseNextAnswer()
+        model.draft.name = "Subida alta"
+        #expect(await model.saveDraft() == .failed)
+        model.draft.name = "Subida lateral"
+        #expect(await model.saveDraft() == .saved)
+        #expect(try await made("Subida lateral") == 1)
+    }
+
     @Test("[RF-SAU-EXERCICIO-003] C02 Campos mínimos na tela")
     func missingFieldsOnScreen() async throws {
         let w = await World()
@@ -245,6 +269,33 @@ import ViewInspector
         await until { !model.creating }
         let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Corrida na areia" })
         #expect(!created.hasMuscles)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C03 O exercício sem grupo muscular fica fora do mapa do resumo, na tela")
+    func withoutMusclesInTheSummary() async throws {
+        let w = await World()
+        let free = try await w.uc.createCustomExercise(name: "Corrida na areia", primary: [], equipment: .other, logType: .duration, createdBy: World.g)
+        let press = try #require(try await w.gateway.exercises().first { $0.id == "incline-dumbbell-press" })
+        /// The summary of a free workout with these exercises, one set each: what the map says, and the texts on the screen.
+        func summary(_ exercises: [Exercise]) async throws -> (map: String, texts: [String]) {
+            let w = await World()
+            var s = try await w.start(nil)
+            for (i, e) in exercises.enumerated() {
+                SessionRules.addExercise(&s, e, id: "x\(i)", history: [])
+                _ = SessionRules.logSet(&s, exercise: i, set: 0, value: e.logType == .duration ? LoggedSet(durationSeconds: 60) : LoggedSet(loadKg: 20, reps: 10), at: w.clock.now)
+            }
+            s.endedAt = w.clock.now
+            let flow = WorkoutsFlow(memberId: World.g)
+            flow.session = s
+            let view = SummaryView(model: SummaryModel(useCases: w.uc, flow: flow), onSaved: {}, onDiscarded: {})
+            let map = try view.inspect().find(MfpMuscleMap.self).hStack().accessibilityLabel().string()
+            return (map, try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() })
+        }
+        let both = try await summary([press, free])
+        #expect(both.texts.contains("Corrida na areia"))
+        #expect(both.map == (try await summary([press])).map && !both.map.isEmpty)
+        // Alone, it paints nothing.
+        #expect(try await summary([free]).map.isEmpty)
     }
 
     @Test("[RF-SAU-EXERCICIO-003] C05 Exercício por tempo na tela: as cinco formas de registrar e o que cada uma quer dizer")
@@ -308,6 +359,24 @@ import ViewInspector
         // The form opens with the name that was searched.
         let names = try view.inspect().findAll(ViewType.TextField.self).compactMap { try? $0.input() }
         #expect(names.contains("Pular no trampolim"), "\(names)")
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C04 Atalho na busca: criado o exercício, a busca volta vazia e ele fica marcado (DIV-2330)")
+    func searchIsClearedAfterCreating() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.query = "Pular no trampolim"
+        await model.refresh()
+        #expect(model.results.isEmpty)
+        try tap(LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {}), "Criar exercício da família")
+        model.draft.log = .weightReps
+        await w.gateway.setOffline(true)
+        #expect(await model.saveDraft() == .failed)
+        #expect(model.query == "Pular no trampolim", "a failure keeps what was typed")
+        await w.gateway.setOffline(false)
+        #expect(await model.saveDraft() == .saved)
+        #expect(model.query.isEmpty && model.results.count > 1)
+        #expect(model.selected.count == 1 && model.results.contains { $0.id == model.selected[0] })
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino na tela")

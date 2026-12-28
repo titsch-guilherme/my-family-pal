@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import catalog from '../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json' with { type: 'json' };
 import { OUTPUT as TEXTS_OUTPUT, generate as generateTexts } from '../scripts/generate-texts.ts';
 import { OUTPUT, generate } from '../scripts/generate-tools.ts';
+import { CREATION_DEFINITIONS } from '../src/adapters/outbound/tools/catalog.generated.ts';
 import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
 import { PHOTO_SENT } from '../src/domain/photo.ts';
@@ -18,6 +19,13 @@ describe('tools (ADR-0052 §3)', () => {
     expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
   });
 
+  it('what is only proposed here has its own tool for a channel without cards, that the model never gets (RN-IA-MCP-005)', () => {
+    const own = CREATION_DEFINITIONS.map(({ name }) => name);
+    expect(own).toEqual(['create_recipe', 'log_food']);
+    const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'), () => Promise.resolve({ items: [] }));
+    expect(offeredTo('admin').filter(({ name }) => own.includes(name))).toEqual([]);
+  });
+
   it('only look things up, have a card or show a button (RN-IA-CONVERSA-011)', () => {
     const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'), () => Promise.resolve({ items: [] }));
     const names = offeredTo('admin').map(({ name }) => name);
@@ -31,6 +39,7 @@ describe('tools (ADR-0052 §3)', () => {
       'cancel_invite',
       'choose_workout_plan',
       'clear_checked_shopping_items',
+      'clear_menu_day',
       'convert_dependent_to_adult',
       'copy_diary_meal',
       'copy_workout',
@@ -49,6 +58,7 @@ describe('tools (ADR-0052 §3)', () => {
       'delete_recipe',
       'delete_workout',
       'delete_workout_plan',
+      'discard_weekly_menu',
       'discard_workout_session',
       'duplicate_meal',
       'duplicate_weekly_menu',

@@ -35,6 +35,7 @@ class RfSauObjetivo004ScreenTest {
         app.tap("Salvar")
         assertEquals(80.0, app.world.goal("g-weight").target)
         assertEquals(before, app.state.entries.toList())
+        app.sees("Objetivo atualizado.")
         app.sees("77% concluído", "80 kg")
     }
 

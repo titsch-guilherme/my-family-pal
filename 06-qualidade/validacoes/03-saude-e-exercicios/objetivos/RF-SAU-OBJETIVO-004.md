@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-004
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-OBJETIVO-004 Editar objetivo
@@ -20,13 +20,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
 | RF | `RF-SAU-OBJETIVO-004` | `f7bc1e2698918ba3` | E2 |
-| Cenário | `Alterar alvo` | `5c86d4c2dc5042bb` | E2 |
+| Cenário | `Alterar alvo` | `472b2597189bb13f` | E28 |
 | Cenário | `Tipo e unidade` | `15810f5aeeaa6961` | E2 |
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` | E2 |
 | RN | `RN-SAU-OBJETIVO-006` | `0964cbb296bf884d` | E2 |
 | Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` | E18 |
 | Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` | E2 |
-| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E18 |
+| Tela | `saude-e-exercicios/Objetivos` | `20b03e47f0d6a97d` | E28 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -53,18 +53,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Alterar alvo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E15 | passou |
-| C01 Alterar alvo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E17 | passou |
-| C01 Alterar alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E16 | passou |
-| C02 Tipo e unidade | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E15 | passou |
-| C02 Tipo e unidade | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E17 | passou |
-| C01 Alterar alvo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C02 Tipo e unidade | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
-| C02 Tipo e unidade | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E16 | passou |
-| C01 Alterar alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C01 Alterar alvo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Tipo e unidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Tipo e unidade | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C01 Alterar alvo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E24 | passou |
+| C01 Alterar alvo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E28 | passou |
+| C01 Alterar alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E25 | passou |
+| C02 Tipo e unidade | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E24 | passou |
+| C02 Tipo e unidade | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E28 | passou |
+| C01 Alterar alvo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004ScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
+| C02 Tipo e unidade | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004ScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
+| C02 Tipo e unidade | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E25 | passou |
+| C01 Alterar alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C01 Alterar alvo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
+| C02 Tipo e unidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C02 Tipo e unidade | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
 
 ## 2. Execuções
 
@@ -94,6 +94,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-26 | `e51367787` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#821: servico-saude command-side 302 e query-side 179; o serviço não muda no PR |
 | E21 | 2026-12-26 | `e51367787` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#821: web-app goals 128, ui-web 135; capturas web claras da tela refeitas e comparadas com o protótipo; o web não muda no PR |
 | E22 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
+| E23 | 2026-12-27 | `07e0b0a1c1` | Local macOS: swift test e xcodebuild (simulador); dev (iPhone 18 Pro Max, simulador) | passou | PR titsch-guilherme/my-family-pal#919: app-ios goals 192, core 158, core-simulador 32, snapshots 130; 16 capturas da edição refeitas e comparadas com o protótipo; jornadas E2E 03/02, 03/03, 03/05 e 03/08 contra dev, com a 05 mudando o alvo duas vezes seguidas (DIV-2331) |
+| E24 | 2026-12-27 | `89c3d9073f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 328 e query-side 184, com a r41 |
+| E25 | 2026-12-27 | `89c3d9073f` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#957: web goals 176; capturas de objetivos e medidas refeitas, de 99% a 100% do protótipo |
+| E26 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
+| E27 | 2026-12-27 | `e28cdb0f2d` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955): jornadas 02, 03 e 05 do módulo 03 |
+| E28 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#960: app-android unit-jvm 1192 |
 
 ## 3. RNF verificados junto
 
@@ -115,6 +121,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-27 | só web: Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/Objetivos` falta em and, ios, web; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `SessionBar` falta em and, ios, web; Componente `Snackbar` falta em and, ios, web | C01, C02 | — | E16 |
 | V8 | 2026-12-27 | só and: Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` falta em and, ios; Tela `saude-e-exercicios/Objetivos` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `SessionBar` falta em and, ios; Componente `Snackbar` falta em and, ios | C01, C02 | — | E17 |
 | V9 | 2026-12-27 | só ios: Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` falta em ios; Tela `saude-e-exercicios/Objetivos` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `SessionBar` falta em ios; Componente `Snackbar` falta em ios | C01, C02 | — | E18 |
+| V10 | 2026-12-27 | só sau: Cenário `Alterar alvo` 5c86d4c2→472b2597; Tela `saude-e-exercicios/Objetivos` d41b5bf0→20b03e47 | C01 | — | E24 |
+| V11 | 2026-12-27 | só web: Cenário `Alterar alvo` falta em and, ios, web; Tela `saude-e-exercicios/Objetivos` falta em and, ios, web | C01, C02 | — | E25 |
+| V12 | 2026-12-27 | só ios: Cenário `Alterar alvo` falta em and, ios; Tela `saude-e-exercicios/Objetivos` falta em and, ios | C01, C02 | — | E26 |
+| V13 | 2026-12-28 | só and: Cenário `Alterar alvo` falta em and; Tela `saude-e-exercicios/Objetivos` falta em and | C01, C02 | — | E28 |
 
 ## 5. Critérios retirados
 
@@ -125,4 +135,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- iPhone: até 2026-12-27, a segunda edição seguida pelo detalhe partia do alvo antigo e podia não ser enviada (DIV-2331, corrigida; achada pela jornada 03/05).

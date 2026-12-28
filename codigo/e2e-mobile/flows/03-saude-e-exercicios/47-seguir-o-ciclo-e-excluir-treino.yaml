@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-008][RF-SAU-TREINO-010] 47 seguir o ciclo e excluir trei
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---

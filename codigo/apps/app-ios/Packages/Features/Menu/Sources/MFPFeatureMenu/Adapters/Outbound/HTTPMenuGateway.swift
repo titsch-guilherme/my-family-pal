@@ -63,7 +63,7 @@ public actor HTTPMenuGateway: MenuGateway {
 
     public func context() async throws -> MenuContext? {
         let me: MyContextDTO
-        do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as MenuError where e.kind == .notFound { return nil }
+        do { me = try await mapped { try await client.myContext() } } catch let e as MenuError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         // Names decorate the servings and the coverage; the menu works without them.
         let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
@@ -89,10 +89,11 @@ public actor HTTPMenuGateway: MenuGateway {
     /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
     struct CommandReply<T: Decodable>: Decodable { let result: T }
 
-    public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange]) async throws {
+    public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange], amounts: [IngredientAmount]) async throws {
         try await command(NutritionContracts.updateMenuMeal, UpdateMenuMealBody(
             familyId: familyId, menuId: menuId, date: slot.date.iso, meal: slot.meal.rawValue, recipeId: recipeId,
-            servings: servings.isEmpty ? nil : servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) }))
+            servings: servings.isEmpty ? nil : servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) },
+            ingredientAmounts: amounts.isEmpty ? nil : amounts.map { IngredientAmountDTO(memberId: $0.memberId, foodId: $0.foodId, amount: $0.amount) }))
     }
 
     public func approveMenu(familyId: String, menuId: String) async throws {
@@ -170,6 +171,10 @@ public actor HTTPMenuGateway: MenuGateway {
                 return MenuMeal(date: date, meal: meal, recipeId: x.recipeId, recipeName: x.recipeName,
                                 servings: (x.servings ?? []).map { MenuServing($0.memberId, $0.servings, manual: $0.manual == true) },
                                 perServing: Macros(x.perServing.kcal, x.perServing.proteinG, x.perServing.carbsG, x.perServing.fatG),
+                                flexible: (x.flexibleIngredients ?? []).map { i in
+                                    FlexibleIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", amountPerServing: i.amountPerServing,
+                                                       members: i.members.map { .init($0.memberId, $0.amount, adjusted: $0.adjusted, manual: $0.manual) })
+                                },
                                 serving: x.itemKind == "food" ? x.serving.map { FoodServing($0.quantity, $0.measureName) } : nil)
             },
             coverage: (m.coverage ?? []).compactMap { c in

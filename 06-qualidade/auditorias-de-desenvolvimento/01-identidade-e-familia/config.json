@@ -273,6 +273,17 @@
       "aderencia": 0.9488,
       "regioes": [],
       "regra": "rasterização do texto do Android no tema escuro (medidas, cores e quebras de linha iguais ao protótipo; o tema claro fica em 95,7%)"
+    },
+    {
+      "arquivo": "and-criar-conta-email-invalido-medium-nativo.png",
+      "decisao": "DEC-2242",
+      "tela": "CriarConta",
+      "estado": "emailInvalido",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "dc2c502baf1365b7",
+      "aderencia": 0.9466,
+      "regioes": []
     }
   ],
   "telas_por_plataforma": [

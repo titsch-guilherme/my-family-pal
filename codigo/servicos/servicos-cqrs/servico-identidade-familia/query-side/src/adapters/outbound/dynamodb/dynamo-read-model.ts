@@ -1,5 +1,5 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
-import type { AccessView, FamilyView, InvitePreviewView, UserView } from '../../../domain/views.ts';
+import type { AccessView, FamilyView, InvitePreviewView, McpUseView, UserView } from '../../../domain/views.ts';
 import type { AccessLog, AccountDirectory, ReadModelRepository } from '../../../ports/read-model.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
@@ -7,12 +7,14 @@ import type { DocumentClientLike } from './document-client.ts';
 //   FAMILY#<familyId>   VIEW   family document (members, invites, version)
 //   USER#<userId>       VIEW   account document (current family pointer)
 //   USER#<userId>       ACCESS#<clientId>   last use of each app client (written by the pre token trigger, not projected)
+//   USER#<userId>       MCPUSE#<connectionId>   last use of each client of the MCP (written by the MCP gate of the command side, not projected)
 //   PREVIEW#<hash>      VIEW   public invite preview (only while the invite is open)
 
 const familyKey = (familyId: string) => ({ PK: `FAMILY#${familyId}`, SK: 'VIEW' });
 const userKey = (userId: string) => ({ PK: `USER#${userId}`, SK: 'VIEW' });
 const ACCESS = 'ACCESS#';
 const accessKey = (userId: string, clientId: string) => ({ PK: `USER#${userId}`, SK: `${ACCESS}${clientId}` });
+const MCP_USE = 'MCPUSE#';
 const previewKey = (tokenHash: string) => ({ PK: `PREVIEW#${tokenHash}`, SK: 'VIEW' });
 
 const isConditionFailure = (error: unknown) => error instanceof Error && error.name === 'ConditionalCheckFailedException';
@@ -64,6 +66,7 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
     const families: FamilyView[] = [];
     const users: UserView[] = [];
     const accesses: AccessView[] = [];
+    const mcpUses: McpUseView[] = [];
     let start: Record<string, unknown> | undefined;
     do {
       const out = (await this.#client.send(
@@ -71,7 +74,7 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
           TableName: this.#table,
           FilterExpression: 'begins_with(PK, :family) OR begins_with(PK, :user)',
           ExpressionAttributeValues: { ':family': 'FAMILY#', ':user': 'USER#' },
-          ProjectionExpression: 'PK, SK, clientId, lastUsedAt, familyId, #name, createdAt, #block, #members, #version, userId, email, displayName, memberId',
+          ProjectionExpression: 'PK, SK, clientId, lastUsedAt, familyId, #name, createdAt, #block, #members, #version, userId, email, displayName, memberId, connectionId, mcpAccess',
           ExpressionAttributeNames: { '#name': 'name', '#block': 'block', '#members': 'members', '#version': 'version' },
           ...(start ? { ExclusiveStartKey: start } : {}),
         }),
@@ -79,11 +82,12 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
       for (const { PK, SK, ...view } of out?.Items ?? []) {
         if (PK.startsWith('FAMILY#')) families.push({ ...(view as unknown as FamilyView), invites: [] });
         else if (SK.startsWith(ACCESS)) accesses.push(view as unknown as AccessView);
+        else if (SK.startsWith(MCP_USE)) mcpUses.push({ ...(view as unknown as McpUseView), userId: PK.slice('USER#'.length) });
         else users.push(view as unknown as UserView);
       }
       start = out?.LastEvaluatedKey;
     } while (start);
-    return { families, users, accesses };
+    return { families, users, accesses, mcpUses };
   }
 
   async listAccesses(userId: string) {
@@ -122,9 +126,23 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
   }
 
   async deleteUser(userId: string) {
+    const own = (await this.#client.send(
+      new QueryCommand({ TableName: this.#table, KeyConditionExpression: 'PK = :pk', ExpressionAttributeValues: { ':pk': userKey(userId).PK }, ProjectionExpression: 'PK, SK' }),
+    )) as { Items?: Array<{ PK: string; SK: string }> } | undefined;
     // The account goes last: a retry after a failure in the middle still finds it and finishes.
-    for (const { clientId } of await this.listAccesses(userId)) await this.#delete(accessKey(userId, clientId));
+    for (const { PK, SK } of own?.Items ?? []) if (SK !== userKey(userId).SK) await this.#delete({ PK, SK });
     await this.#delete(userKey(userId));
+  }
+
+  async listMcpUses(userId: string) {
+    const out = (await this.#client.send(
+      new QueryCommand({
+        TableName: this.#table,
+        KeyConditionExpression: 'PK = :pk AND begins_with(SK, :use)',
+        ExpressionAttributeValues: { ':pk': userKey(userId).PK, ':use': MCP_USE },
+      }),
+    )) as { Items?: McpUseView[] } | undefined;
+    return (out?.Items ?? []).map(({ connectionId, lastUsedAt }) => ({ userId, connectionId, lastUsedAt }));
   }
 
   getPreview(tokenHash: string) {

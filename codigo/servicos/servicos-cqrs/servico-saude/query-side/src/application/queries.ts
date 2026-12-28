@@ -115,14 +115,14 @@ const sessionExerciseView = (e: SessionExercise) => ({
 
 /**
  * What the summary of a saved session can still take to the workout (RN-SAU-EXECUCAO-018). Nothing when the workout
- * changed after the session, so that an older session never undoes a newer edit, nor when it was already taken.
+ * changed after the session started, so that it never undoes that edit, nor when it was already taken.
  */
 const takeable = (session: Session, workout: Workout | undefined, nameOf: NameOf): { workoutChanges?: WorkoutChanges; canSaveAsWorkout?: true } => {
   if (session.mode !== 'guided') return {};
   if (session.workoutId === null) return session.savedAsWorkoutId ? {} : { canSaveAsWorkout: true };
   if (session.takenToWorkoutAt) return {};
-  // As instants: the app may send the end of the session with an offset.
-  if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.finishedAt ?? session.performedAt)) return {};
+  // As instants: the app may send the start of the session with an offset.
+  if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.startedAt)) return {};
   const changes = workoutChanges(session, workout, nameOf);
   return changes ? { workoutChanges: changes } : {};
 };
@@ -582,7 +582,10 @@ const handlersOf = (deps: QueryDeps) => {
       q: { familyId: string; memberId: string; goalId?: string; measureId?: string; performanceName?: string; from?: string; to?: string },
     ) => {
       await reader(deps, actor, q.familyId, q.memberId);
-      const entries = await read.list(q.familyId, 'ENTRY', q.memberId);
+      const [entries, goals] = await Promise.all([read.list(q.familyId, 'ENTRY', q.memberId), read.list(q.familyId, 'GOAL', q.memberId)]);
+      // The initial value of a goal may count for the others too (RN-SAU-PROGRESSO-008): it starts only its own.
+      const initials = new Set(goals.map((g) => g.initialEntryId));
+      const initialOf = goals.find((g) => g.id === q.goalId)?.initialEntryId;
       let selected: ProgressEntry[];
       let targetValue: number | null = null;
       if (q.goalId) {
@@ -616,7 +619,10 @@ const handlersOf = (deps: QueryDeps) => {
             ...(e.note ? { note: e.note } : {}),
             source: e.source === 'goal_initial' ? ('manual' as const) : e.source,
             assessmentId: e.assessmentId,
-            isGoalInitial: e.source === 'goal_initial',
+            isGoalInitial: q.goalId ? e.id === initialOf : initials.has(e.id),
+            ...(initials.has(e.id) && q.goalId && e.id !== initialOf ? { isOtherGoalInitial: true } : {}),
+            // Decided when the entry was written: a client cannot tell from the values, which may be corrected (DIV-2336).
+            ...(q.goalId ? {} : { goalIds: e.goalIds }),
             createdBy: authorOf(e.createdBy),
             createdAt: e.createdAt,
             editedBy: e.editedBy && authorOf(e.editedBy),

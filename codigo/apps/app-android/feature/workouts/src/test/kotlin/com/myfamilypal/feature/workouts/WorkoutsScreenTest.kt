@@ -5,13 +5,17 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performSemanticsAction
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Workouts
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
@@ -314,6 +318,14 @@ class WorkoutsScreenTest {
     // ------------------------------------------------------------------------------------ RF-SAU-TREINO-008
 
     @Test
+    fun `DIV-2441 o dependente com conta nao ve o aviso de quem cuida dele`() {
+        world.signInAs(THEO)
+        x.plan()
+        x.sees("Adicionar treino")
+        x.doesNotSee("Você é responsável por ele")
+    }
+
+    @Test
     fun `(RF-SAU-TREINO-008) C01 Responsavel na tela`() {
         x.plan("Theo")
         x.seesPart("Você é responsável por ele")
@@ -563,6 +575,21 @@ class WorkoutsScreenTest {
         x.tap("Desfazer superset")
         x.settle()
         x.doesNotSee("SUPERSET")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-013) C02 Desfazer superset na tela - the one just created, over another whose number the service changed (DIV-2297)`() {
+        day("Puxar 1")
+        x.tapLabel("Ações de Barra fixa")
+        x.tap("Fazer superset com…")
+        // The service numbers the groups in order of appearance: the new one, above, becomes 1 and the other becomes 2.
+        world.store.workouts[PULL1] = world.workout(PULL1).let { w ->
+            val numbers = HttpHealthStore.supersetNumbers(w.exercises.map { it.supersetGroup })
+            w.copy(exercises = w.exercises.mapIndexed { i, e -> e.copy(supersetGroup = numbers[i]) })
+        }
+        compose.onAllNodesWithText("Desfazer superset", useUnmergedTree = true).onFirst().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("barbell-curl", "triceps-rope-pushdown"), exercises(PULL1).filter { it.supersetGroup != null }.map { it.exerciseId })
     }
 
     @Test

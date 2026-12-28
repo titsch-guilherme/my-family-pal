@@ -8,6 +8,7 @@ import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.FoodServing
+import com.myfamilypal.feature.menu.domain.IngredientMeasure
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
@@ -86,6 +87,9 @@ internal object MenuFormat {
         }
     }
 
+    /** "Sábado", the start of a title. */
+    fun weekdayName(date: LocalDate) = capital(weekday(date, TextStyle.FULL))
+
     /** "Hoje", "Amanhã", "Ontem" or null. */
     fun relativeDay(res: Resources, date: LocalDate, today: LocalDate): String? = when (ChronoUnit.DAYS.between(today, date)) {
         0L -> res.getString(R.string.nutrition_today)
@@ -113,21 +117,17 @@ internal object MenuFormat {
             }
             return "${num(FoodUnits.shown(s.quantity, liquid))} $unit"
         }
-        val q = num(s.quantity)
-        // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
-        val known = NutritionNames.measureKinds.firstOrNull { it.id == s.measureName }?.name(locale())
-            ?: NutritionNames.universalMeasures.firstOrNull { it.id == s.measureName }?.name(locale())
-        return "$q ${known?.let { lower(it) } ?: s.measureName}"
+        return measureText(res, s.quantity, s.measureName)
     }
 
-    /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
-    private fun plural(name: String): String = when {
-        ' ' in name || name.endsWith("s") -> name
-        locale().language == "en" -> if (name in setOf("small", "medium", "large", "custom")) name else "${name}s"
-        name.endsWith("ão") -> name.dropLast(2) + "ões"
-        name.endsWith("r") || name.endsWith("z") -> "${name}es"
-        name.endsWith("l") -> name.dropLast(1) + "is"
-        else -> "${name}s"
+    /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
+    fun measureText(res: Resources, quantity: Double, measureName: String): String {
+        // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
+        if (measureName == "serving") return "${num(quantity)} ${servingUnit(res, quantity)}"
+        val known = NutritionNames.measureKinds.associate { it.id to lower(it.name(locale())) } + NutritionNames.universalMeasures.associate { it.id to lower(it.name(locale())) }
+        val name = known[measureName] ?: measureName
+        val one = if (locale().language == "pt") quantity < 2 else quantity == 1.0
+        return "${num(quantity)} ${if (one || !(lower(name) in known.values || MeasurePlural.applies(name, locale().language == "pt"))) name else MeasurePlural.of(name, locale().language == "pt")}"
     }
 
     /** Rounded up to a multiple of [step]; the noise of adding decimals does not count as more. */
@@ -138,11 +138,7 @@ internal object MenuFormat {
      * [us] units of the preferences.
      */
     fun shoppingAmount(res: Resources, amount: ShoppingAmount, us: Boolean): String {
-        amount.measure?.let { m ->
-            val quantity = upTo(m.quantity, 1.0)
-            val name = NutritionNames.measureKinds.firstOrNull { it.id == m.measureName }?.let { lower(it.name(locale())) } ?: m.measureName
-            return "${num(quantity)} ${if (quantity == 1.0) name else plural(name)}"
-        }
+        amount.measure?.let { return measureText(res, upTo(it.quantity, 1.0), it.measureName) }
         if (us) {
             val shown = UnitConversion.fromSi(amount.value, if (amount.liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz)
             return "${num(upTo(shown, 0.1), 1)} ${res.getString(if (amount.liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz)}"
@@ -185,11 +181,14 @@ internal object MenuFormat {
     fun ownAmounts(res: Resources, ingredients: List<FlexibleIngredient>, memberId: String, us: Boolean): String? {
         val own = ingredients.mapNotNull { i ->
             i.members.firstOrNull { it.memberId == memberId && it.adjusted }?.let {
-                res.getString(R.string.menu_amount_of_food, ingredientAmount(res, it.amount, i.liquid, us), i.name.replaceFirstChar { c -> c.lowercase(locale()) })
+                res.getString(R.string.menu_amount_of_food, AmountFormat(res, i, us).text(it.amount), i.name.replaceFirstChar { c -> c.lowercase(locale()) })
             }
         }
         return if (own.isEmpty()) null else res.getString(R.string.menu_own_amounts, listText(own))
     }
+
+    /** "+72", "−120", with the sign always. */
+    fun signed(value: Double) = "${if (value > 0) "+" else "−"}${kcal(kotlin.math.abs(value))}"
 
     /** Share of the calories of protein, carbs and fat (the meal card's bar). */
     data class Shares(val protein: Int, val carbs: Int, val fat: Int)
@@ -269,10 +268,18 @@ internal object MenuFormat {
 
     /**
      * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal,
-     * target not met (by day and member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+     * target not met (by day and member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out,
+     * and so are the ones about someone who left the family (DIV-2121).
      */
     fun warningViews(res: Resources, codes: List<String>, members: List<Member>, me: String): List<WarningView> {
-        val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }
+        val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }.filter { (_, w) ->
+            val about = when (w) {
+                is MenuWarning.TargetChanged -> w.memberId
+                is MenuWarning.Low -> w.memberId
+                else -> null
+            }
+            about == null || members.any { it.memberId == about }
+        }
         val few = res.getString(R.string.menu_few_compatible_recipes)
         val out = mutableListOf<WarningView>()
         val noTargets = all.filter { it.second == MenuWarning.NoTargets }.map { it.first }
@@ -308,4 +315,37 @@ internal object MenuFormat {
         if (repeated.isNotEmpty()) out += WarningView("repeated", few, res.getString(R.string.menu_repeated_recipes), repeated, recipes = true)
         return out
     }
+}
+
+/**
+ * The amount of a flexible ingredient on its bar: in g or mL, in oz or fl oz with the [us] units of the preferences, or in
+ * the food's own measure when the recipe uses one ("1,5 fatia").
+ */
+internal class AmountFormat(private val res: Resources, private val liquid: Boolean, private val measure: IngredientMeasure?, private val us: Boolean) {
+    constructor(res: Resources, ingredient: FlexibleIngredient, us: Boolean) : this(res, ingredient.liquid, ingredient.measure, us)
+
+    private fun inMeasure(value: Double, measure: IngredientMeasure) = Math.round(value / measure.baseAmount * 100) / 100.0
+
+    /** "80 g", "1,6 oz", "1,5 fatia". */
+    fun text(value: Double): String =
+        measure?.let { MenuFormat.measureText(res, inMeasure(value, it), it.measureName) } ?: MenuFormat.ingredientAmount(res, value, liquid, us)
+
+    /** Only the number, as the field shows it: without the thousands separator, which it would read back as a decimal. */
+    fun number(value: Double): String = measure?.let {
+        NumberFormat.getNumberInstance(Locale.getDefault()).apply {
+            maximumFractionDigits = 2
+            isGroupingUsed = false
+        }.format(inMeasure(value, it))
+    } ?: MenuFormat.ingredientQuantity(value, liquid, us)
+
+    /** Only the unit: "g", "fatia". */
+    fun unit(value: Double): String = text(value).substringAfter(' ')
+
+    /** Spoken with the field: "gramas", "fatias". */
+    val unitName: String get() = if (measure == null) MenuFormat.ingredientUnitName(res, liquid, us) else unit(2 * measure.baseAmount)
+
+    /** What was typed, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
+    fun parse(text: String): Double? = MenuRules.parseAmount(text)
+        ?.let { if (measure == null) UnitConversion.toSi(it, MenuFormat.ingredientUnit(liquid, us)) else Math.round(it * measure.baseAmount * 100) / 100.0 }
+        ?.takeIf { it <= MenuRules.AMOUNT_MAX }
 }

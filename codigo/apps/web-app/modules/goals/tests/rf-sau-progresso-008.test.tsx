@@ -132,4 +132,25 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras', () => {
     expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Excluir avaliação' })).toBeTruthy();
   });
+
+  it('RN-SAU-PROGRESSO-009 excluir a avaliação: volta às medidas sem dizer que não carregou, com a leitura já em dia (DIV-2345)', async () => {
+    const alerts = new Set<string>();
+    const observer = new MutationObserver(() => screen.queryAllByRole('alert').forEach((alert) => alerts.add(alert.textContent ?? '')));
+    // The goals answer after the history, as two requests do: the screen is still open in between.
+    const { state } = await renderGoals('/measurements/assessment/a-1', {
+      gateway: (real) => ({
+        listGoals: async (...args) => {
+          if (!state.entries.some((e) => e.assessmentId === 'a-1')) await new Promise((resolve) => setTimeout(resolve, 100));
+          return real.listGoals(...args);
+        },
+      }),
+    });
+    await click('Excluir avaliação');
+    observer.observe(document.body, { childList: true, subtree: true });
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Excluir' }));
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Excluir avaliação' })).toBeNull());
+    expect(await screen.findByText('Circunferências')).toBeTruthy();
+    observer.disconnect();
+    expect([...alerts]).toEqual([]);
+  });
 });

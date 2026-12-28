@@ -3,10 +3,11 @@ name: "[RF-ALI-CARDAPIO-005][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-010] 22 avisos
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 22 — Avisos empilhados do cardápio e refeição repetida em outro dia (módulo 02, Android). Caixa preta contra dev
+# Jornada 22 — Avisos empilhados do cardápio e refeição repetida em outro dia (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): duas contas de teste vazias num aparelho só. Nada é simulado. Porte das jornadas web 13 e 22. Precisa do
 # app com os avisos que se fecham e com a refeição de destino em "Repetir em outros dias" (PR do Cardápio, frente 3).
 #
@@ -123,14 +124,45 @@ onFlowComplete:
     timeout: 10000
 - assertNotVisible: "Meta de proteína de Marina Teste não atendida"
 
-# Marina fecha o aviso da proteína: some para ela, também ao abrir a tela de novo (CARDAPIO-009 C05).
+# Marina fecha o aviso da proteína: some para ela, também ao abrir a tela de novo (CARDAPIO-009 C05). Recolhida a lista, no
+# iPhone o botão pode ficar atrás do cabeçalho: volta ao meio da tela antes do toque.
+- scrollUntilVisible:
+    element: "Mais \\d+ avisos"
+    direction: UP
+    centerElement: true
 - tapOn: "Mais \\d+ avisos"
 - scrollUntilVisible:
     element: "Meta de proteína de Marina Teste não atendida"
     direction: DOWN
-- tapOn:
-    text: "Fechar aviso"
-    rightOf: "Meta de proteína de Marina Teste não atendida"
+# O `rightOf` só compara a posição horizontal: com o aviso da refeição vazia também na tela, o primeiro "Fechar aviso" é o
+# dele. No iPhone, onde os dois cabem juntos, o botão certo é o que fica abaixo do texto daquele aviso.
+# No Android os dois só cabem juntos em algumas telas: com o outro aviso à vista vale o mesmo; sem ele, basta o `rightOf`.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Fechar aviso"
+          rightOf: "Meta de proteína de Marina Teste não atendida"
+          below: "Não há receitas para .*: a refeição ficou vazia\\."
+- runFlow:
+    when:
+      platform: Android
+      visible: "Não há receitas para .*: a refeição ficou vazia\\."
+    commands:
+      - tapOn:
+          text: "Fechar aviso"
+          rightOf: "Meta de proteína de Marina Teste não atendida"
+          below: "Não há receitas para .*: a refeição ficou vazia\\."
+      - evalScript: ${output.avisoFechado = true}
+- runFlow:
+    when:
+      platform: Android
+      true: ${!output.avisoFechado}
+    commands:
+      - tapOn:
+          text: "Fechar aviso"
+          rightOf: "Meta de proteína de Marina Teste não atendida"
 - extendedWaitUntil:
     notVisible: "Meta de proteína de Marina Teste não atendida"
     timeout: 15000
@@ -191,15 +223,29 @@ onFlowComplete:
     file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
     env:
       REFEICAO: "Almoço"
-- scrollUntilVisible:
-    element: "Você"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/trocar-quantidade.yaml
-    env:
-      CAMPO: "Você"
-      VALOR: "2"
-      ESQUERDA: "sim"
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/mudar-quantidade-da-refeicao.yaml
+          env:
+            PESSOA: "Você"
+            CAMPO: "Porção, em porções"
+            VALOR: "2"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Você"
+          direction: DOWN
+      - runFlow:
+          file: ../../subflows/trocar-quantidade.yaml
+          env:
+            CAMPO: "Você"
+            VALOR: "2"
+            ESQUERDA: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -309,11 +355,24 @@ onFlowComplete:
     file: ../../subflows/ajustar-refeicao-do-cardapio.yaml
     env:
       REFEICAO: "Almoço"
-- scrollUntilVisible:
-    element: "Marina Teste, .* porç(ão|ões)"
-    direction: DOWN
-- copyTextFrom: "Marina Teste, .* porç(ão|ões)"
-- evalScript: ${output.porcao = maestro.copiedText}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - evalScript: ${output.porcao = output.quantidade}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Marina Teste, .* porç(ão|ões)"
+          direction: DOWN
+      - copyTextFrom: "Marina Teste, .* porç(ão|ões)"
+      - evalScript: ${output.porcao = maestro.copiedText}
 
 # Repetir o almoço de sábado no jantar de domingo: a mesma receita, a mesma porção, e a cobertura do domingo muda
 # (CARDAPIO-010 C01).
@@ -324,14 +383,33 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Repetir o almoço de sábado em"
     timeout: 15000
-- tapOn: "Refeição: Almoço"
-- extendedWaitUntil:
-    visible: "Jantar"
-    timeout: 10000
-- tapOn: "Jantar"
-- extendedWaitUntil:
-    visible: "Refeição: Jantar"
-    timeout: 10000
+# No iPhone o rótulo é o nome do campo, e o valor vem à parte.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Refeição"
+      - extendedWaitUntil:
+          visible: "Jantar"
+          timeout: 10000
+      - tapOn: "Jantar"
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          notVisible: "Lanche da tarde"
+          timeout: 10000
+      - assertVisible: "Jantar"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Refeição: Almoço"
+      - extendedWaitUntil:
+          visible: "Jantar"
+          timeout: 10000
+      - tapOn: "Jantar"
+      - extendedWaitUntil:
+          visible: "Refeição: Jantar"
+          timeout: 10000
 - tapOn: "Domingo.*"
 - takeScreenshot: ${PLAT}-e2e-02-22-repetir-em-outra-refeicao
 - scrollUntilVisible:
@@ -360,9 +438,22 @@ onFlowComplete:
 - assertTrue: ${maestro.copiedText != output.cobertura}
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "Frango grelhado"
-- scrollUntilVisible:
-    element: "${output.porcao}"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade == output.porcao}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "${output.porcao}"
+          direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 - waitForAnimationToEnd
 
@@ -398,6 +489,19 @@ onFlowComplete:
       DIA: "6"
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "Frango grelhado"
-- scrollUntilVisible:
-    element: "${output.porcao}"
-    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+      - assertTrue: ${output.quantidade == output.porcao}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "${output.porcao}"
+          direction: DOWN

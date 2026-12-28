@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-014
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: bae375d009622377
-atualizado: 2026-12-26
+base: f5894683478cd563
+atualizado: 2026-12-28
 ---
 
 # RF-ALI-CARDAPIO-014 · app-ios — Ajustar os ingredientes flexíveis à meta de cada membro
@@ -24,12 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r20 (2026-12-23) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r34 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Cardapio |
-| Componentes do design system em `3-aprovado` | ✅ | 22 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 26 componentes |
+| Fluxos em `3-aprovado` | ✅ | 02-planejar-a-semana |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-38, ALI-P-39, ALI-P-40, ALI-P-41 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-38, ALI-P-39, ALI-P-40, ALI-P-41, ALI-P-59 |
 
 **Pronta.**
 
@@ -55,7 +56,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) | `semana`, `semanaAtendida`, `semanaFlexivel`, `guia`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`, `hojeFlexivel` | compact, medium, expanded, large | [Cardapio.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html) | 3-aprovado |
+| [Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) | `semana`, `semanaAtendida`, `semanaFlexivel`, `guia`, `vazio`, `montarContinuar`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarCompletando`, `montarResumo`, `montarSubstituir`, `gerar`, `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `maisAcoes`, `limparDia`, `diaLimpo`, `descartar`, `descartado`, `semanaPassada`, `hoje`, `hojeFlexivel` | compact, medium, expanded, large | [Cardapio.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -65,6 +66,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | expanded | NavigationRail (9 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | large | rail expandido (gaveta) (9 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+
+- Cardapio: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -80,16 +83,20 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
 | Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
 | EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| EnergySummaryCompact | [EnergySummaryCompact/app-ios.md](../../../00-design-system/EnergySummaryCompact/app-ios.md) | 3-aprovado |
 | Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
 | IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
 | ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
 | MealCard | [MealCard/app-ios.md](../../../00-design-system/MealCard/app-ios.md) | 3-aprovado |
+| ModuleScene | [ModuleScene/app-ios.md](../../../00-design-system/ModuleScene/app-ios.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
 | SetupGuide | [SetupGuide/app-ios.md](../../../00-design-system/SetupGuide/app-ios.md) | 3-aprovado |
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Slider | [Slider/app-ios.md](../../../00-design-system/Slider/app-ios.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| StepProgress | [StepProgress/app-ios.md](../../../00-design-system/StepProgress/app-ios.md) | 3-aprovado |
 | TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
 
@@ -102,25 +109,29 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | Cardapio | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Cardapio | `mfp-banner-stack` | `collapsed`, `expanded` | `MfpBannerStack` | ✓ |
-| Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Cardapio | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | Cardapio | `mfp-card` | — | `MfpCard` | ✓ |
 | Cardapio | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Cardapio | `mfp-chip` | — | `MfpChip` | ✓ |
 | Cardapio | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Cardapio | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Cardapio | `mfp-energy-summary-compact` | `over` | `MfpEnergySummaryCompact` | ✓ |
 | Cardapio | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Cardapio | `mfp-field` | — | `MfpField` | ✓ |
 | Cardapio | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Cardapio | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
 | Cardapio | `mfp-macro-bar` | — | `MfpMacroBar` | ✓ |
 | Cardapio | `mfp-meal-card` | — | `MfpMealCard` | ✓ |
+| Cardapio | `mfp-module-scene` | `still` | `MfpModuleScene` | falta |
 | Cardapio | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| Cardapio | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| Cardapio | `mfp-progress` | — | `MfpProgressBar` | ✓ |
 | Cardapio | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
 | Cardapio | `mfp-segmented` | — | `MfpSegmented` | falta |
 | Cardapio | `mfp-setup-guide` | — | `MfpSetupGuide` | ✓ |
 | Cardapio | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| Cardapio | `mfp-slider` | — | `MfpSlider` | falta |
 | Cardapio | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Cardapio | `mfp-step-progress` | — | `MfpStepProgress` | ✓ |
 | Cardapio | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
 | Cardapio | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
 
@@ -158,6 +169,40 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Cardapio: `.sx-own`: margin-top 8px
 - Cardapio: `.sx-flex .mfp-field__input`: width 100%
 - Cardapio: `.sx-fab-space`: height 72px
+- Cardapio: `.gen`: gap 16px · padding 4px 0 8px
+- Cardapio: `.gen__art`: width 100% · max-width 480px · height 280px · padding 24px · border-radius 28px
+- Cardapio: `.gen__text`: min-height 62px · max-width 360px
+- Cardapio: `.gen__phrase`: margin 0 · font 600 24px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- Cardapio: `.gen__bar`: width 100% · max-width 320px
+- Cardapio: `.gen__foot`: min-height 48px
+- Cardapio: `.gen__sr`: width 1px · height 1px · margin -1px
+- Cardapio: `.wz-copy svg`: width 18px · height 18px
+- Cardapio: `.sx-dish`: margin 0 · font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- Cardapio: `.sx-impact`: gap 8px · padding 12px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Cardapio: `.sx-impact h3`: margin 0 · font 700 14px/1.3 "DM Sans"
+- Cardapio: `.sx-impact .mfp-energy-summary-compact`: padding 0 · border 0 · min-height 0
+- Cardapio: `.sx-impact__foot`: gap 2px
+- Cardapio: `.sx-impact .mfp-badge`: padding-block 1px
+- Cardapio: `.sx-bars`: gap 16px
+- Cardapio: `.wz-cov .mfp-progress`: height 6px
+- Cardapio: `.wz-cov .sx-row > span:first-child`: font 600 14px/1.3 "DM Sans"
+- Cardapio: `.wz-cov .sx-seal`: margin-bottom 2px
+- Cardapio: `.wz-row`: width 100% · font inherit
+- Cardapio: `.wz-best`: width fit-content · margin-bottom 4px
+- Cardapio: `.wz-add svg`: width 22px · height 22px
+- Cardapio: `.wz-done`: gap 8px · padding 14px 16px 6px
+- Cardapio: `.wz-check`: width 28px · height 28px · border-radius 50%
+- Cardapio: `.wz-check svg`: width 16px · height 16px
+- Cardapio: `.wz-people`: gap 6px 14px · margin 0 · padding 0 · font 500 13px/1.3 "DM Sans"
+- Cardapio: `.wz-people li, .wz-day__p`: gap 6px
+- Cardapio: `.wz-people .mfp-avatar, .wz-day__p .mfp-avatar`: width 22px · height 22px · font-size 11px
+- Cardapio: `.wz-acts`: gap 4px
+- Cardapio: `.wz-warn`: gap 6px · margin-top 4px · font 500 13px/1.35 "DM Sans"
+- Cardapio: `.wz-warn svg`: width 16px · height 16px
+- Cardapio: `.wz-day`: gap 2px · padding 12px 16px · font inherit
+- Cardapio: `.wz-day__t`: font 700 15px/1.3 "DM Sans"
+- Cardapio: `.wz-day__m`: font 400 13px/1.4 "DM Sans"
+- Cardapio: `.wz-day__c`: gap 16px · margin-top 6px · font 500 13px/1.3 "DM Sans"
 
 **Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
 
@@ -166,6 +211,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | `cardapio-semana-flexivel` | Cardapio `semanaFlexivel` | compact | — |
 | `cardapio-refeicao-flexivel` | Cardapio `refeicaoFlexivel` | compact | — |
 | `cardapio-hoje-flexivel` | Cardapio `hojeFlexivel` | compact | — |
+
+**Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
@@ -183,6 +230,12 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
 - **DEC-1953** (2026-12-25): **Rodada r27 do 02 aprovada, com as sugestões das duas perguntas.** Onde o cenário era mais antigo que a tela aprovada, vale a tela: porção do item base, cadastro numa página, alérgenos depois de salvar, explicação sem meta, gramas e % por macro, sem "Restaurar" nas calorias, ingrediente sem fibras, "Criar receita"…
 - **DEC-1954** (2026-12-25): **Quando o cardápio diz "Meta atendida" (rodada r28 do 02).** Cada macro entre 90% e 110% da meta ganha ✓; o selo "Meta atendida" só aparece quando as calorias e todos os macros da meta da pessoa estão nessa faixa. Alternativa recusada: o selo olhar só as calorias, porque diria "atendida" com gordura em 127%
+- **DEC-2047** (2026-12-26): **O PR 812 entra sem o resultado da suíte `app-ios/e2e` e sem a captura iOS `meta-nutricional-dia-a-dia` no portão.** A correção do achado 1 da revisão muda o `UnbalancedSplit` em `MemberSettingsViews.swift`, e por isso o portão passa a contar RF-ALI-MACRO-009 como tocado e a cobrar a capacidade 02/macros-por-membro…
+- **DEC-2049** (2026-12-26): **A exceção da DEC-2040 vale também para o PR 805.** O PR entra com 6 pendências do `RF-SAU-TREINO-001` no iOS: registro a revalidar, casos C01 a C03 sem teste mockado, e a aderência abaixo de 95% em `ios-treinos-plano-plano-semanal-expanded-nativo.png` e `ios-treinos-plano-plano-semanal-large-nativo.png`. As três c…
+- **DEC-2230** (2026-12-26): **O ícone da lista de compras fica nas quatro seções da Alimentação (rodada r32 do 02).** Diário, Cardápio, Receitas e Alimentos mostram o ícone no topo, antes de "Mais ações", em todos os estados e tamanhos de tela. As telas internas não o mostram. "Voltar" na lista leva à seção de origem; por link direto, ao Cardá…
+- **DEC-2240** (2026-12-26): **O PR do iPhone que junta e substitui os PRs 805 e 806 pode entrar sem os casos C05 a C08 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Dona: a thread do login por senha nos apps, que os entrega no terceiro PR do iPhone, logo d…
+- **DEC-2360** (2026-12-27): **O cardápio se monta passo a passo, e o diário mostra os ingredientes (rodadas r33 e r34 do 02).** A pessoa monta o cardápio dia a dia, com sugestões do app, a cobertura do dia à vista e "Copiar do dia anterior"; "Gerar cardápio" vira o atalho. O ingrediente flexível muda no lugar da porção, de metade ao triplo da…
+- **DEC-2364** (2026-12-27): **O Cardápio ganha "Limpar o dia" e "Descartar o cardápio" (rodada r35 do 02).** As duas ficam em "Mais ações", só para membro adulto, na semana atual e nas futuras, com confirmação. Limpar tira as refeições do dia aberto e deixa "Escolher" em cada uma; o aprovado continua aprovado. Descartar apaga o cardápio da sem…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -190,7 +243,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-CARDAPIO-017` | **Ingredientes flexíveis no cardápio:** ao gerar, ajustar ou replicar, depois de calcular as porções (`RN-ALI-CARDAPIO-004`) [sugestão ALI-P-41], o app ajusta a quantidade dos ingredientes flexíveis (`RN-ALI-RECEITA-014`) de cada membro **com meta**, um dia de cada vez. (1) **Só quando precisa:** com as calorias e os macros do dia já na faixa atendida (`RN-ALI-CARDAPIO-005`), nada muda. (2) **O mínimo:** muda só os ingredientes que aproximam o que está fora da faixa, para mais ou para menos, e para assim que o dia entra na faixa; não tira da faixa um macro, nem as calorias, que já estavam nela. (3) **Distribuído no dia:** a mudança é repartida na mesma proporção entre os ingredientes flexíveis que servem, em todas as refeições do dia (o pão do café, o arroz do almoço, o macarrão do jantar); uma refeição só recebe mais que as outras quando as outras chegaram ao limite. (4) **Limites:** entre metade e o dobro da quantidade da receita para a porção do membro [sugestão ALI-P-38]. (5) **Passo:** 5 g ou 5 mL, ou 0,25 unidade, como em `RN-ALI-DIARIO-020`. Os ingredientes não flexíveis ficam na proporção da receita. Se no limite a meta ainda não é atendida, vale o melhor esforço, com o aviso (`RN-ALI-CARDAPIO-007`). Membro sem meta come a quantidade da receita. A cobertura, o instantâneo do aprovado (`RN-ALI-CARDAPIO-010`) e o registro "Comi o planejado" (`RN-ALI-DIARIO-007`) usam as quantidades ajustadas do membro. |
+| `RN-ALI-CARDAPIO-017` | **Ingredientes flexíveis no cardápio:** ao gerar, ajustar ou replicar, depois de calcular as porções das refeições sem ingrediente flexível (`RN-ALI-CARDAPIO-004`, `-019`), o app ajusta a quantidade dos ingredientes flexíveis (`RN-ALI-RECEITA-014`) de cada membro **com meta**, um dia de cada vez. (1) **Só quando precisa:** com as calorias e os macros do dia já na faixa atendida (`RN-ALI-CARDAPIO-005`), nada muda. (2) **O mínimo:** muda só os ingredientes que aproximam o que está fora da faixa, para mais ou para menos, e para assim que o dia entra na faixa; não tira da faixa um macro, nem as calorias, que já estavam nela. (3) **Distribuído no dia:** a mudança é repartida na mesma proporção entre os ingredientes flexíveis que servem, em todas as refeições do dia (o pão do café, o arroz do almoço, o macarrão do jantar); uma refeição só recebe mais que as outras quando as outras chegaram ao limite. (4) **Limites:** entre metade e o **triplo** da quantidade da receita para a porção do membro; antes era o dobro (`ALI-P-38`), e o triplo acompanha a porção, que também ia até 3. (5) **Passo:** 5 g ou 5 mL, ou 0,25 unidade, como em `RN-ALI-DIARIO-020`. Os ingredientes não flexíveis ficam na proporção da receita. Se no limite a meta ainda não é atendida, vale o melhor esforço, com o aviso (`RN-ALI-CARDAPIO-007`). Membro sem meta come a quantidade da receita. A cobertura, o instantâneo do aprovado (`RN-ALI-CARDAPIO-010`) e o registro "Comi o planejado" (`RN-ALI-DIARIO-007`) usam as quantidades ajustadas do membro. |
 | `RN-ALI-CARDAPIO-018` | **Ver e mudar as quantidades ajustadas:** o cartão da refeição mostra a quem está vendo as quantidades **dele** que ficaram diferentes da receita; sem ajuste, o cartão não muda. Ajustar refeição mostra, para cada ingrediente flexível, a quantidade da receita por porção, a de cada membro e o **total a preparar**, a soma de todos [sugestão ALI-P-40]. O membro adulto pode mudar a quantidade de qualquer membro, sem o limite do ajuste automático; a quantidade mudada à mão fica marcada como manual, não é recalculada ao ajustar a refeição e é descartada ao gerar de novo ou trocar a receita, como a porção manual (`RN-ALI-CARDAPIO-004`) [sugestão ALI-P-39]. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
@@ -230,25 +283,25 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-CARDAPIO-014` | `2bbd50fa275f67ce` |
-| Cenário | `Ajuste distribuído no dia` | `54d676b5c5303876` |
+| RF | `RF-ALI-CARDAPIO-014` | `7d31615169a6e1f7` |
+| Cenário | `Ajuste distribuído no dia` | `2e5079303dabbcf8` |
 | Cenário | `Dia que já atende a meta` | `3c389724fb74a8f8` |
 | Cenário | `Diminuir quando passa da meta` | `cb29c016e6613709` |
-| Cenário | `Limite do ajuste` | `b4406d2f11be8419` |
+| Cenário | `Limite do ajuste` | `69f6e193c4f801d1` |
 | Cenário | `Membro sem meta` | `b2b7f9573bad480a` |
-| Cenário | `Mudar uma quantidade à mão` | `63e16b61961eb29d` |
+| Cenário | `Mudar uma quantidade à mão` | `e3dc3635a74d4b67` |
 | Cenário | `Receita sem ingrediente flexível` | `d77a63a4052d3528` |
-| Cenário | `Registrar o que estava no cardápio` | `31f3ff8ac5a3a73a` |
+| Cenário | `Registrar o que estava no cardápio` | `63aab19ec7ec7157` |
 | Cenário | `Só o que precisa muda` | `91245b77673cc1bb` |
-| Cenário | `Ver as próprias quantidades` | `139143eee0571648` |
-| Cenário | `Ver as quantidades de todos e o total a preparar` | `8d04b0163a18655e` |
-| RN | `RN-ALI-CARDAPIO-017` | `3ef32615a20fc815` |
+| Cenário | `Ver as próprias quantidades` | `e90ed37e87b858f8` |
+| Cenário | `Ver as quantidades de todos e o total a preparar` | `dd6c63ca2495c03d` |
+| RN | `RN-ALI-CARDAPIO-017` | `af3c88d65526a713` |
 | RN | `RN-ALI-CARDAPIO-018` | `721f23686c2651bc` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `d973f4eabe4f64a3` |
-| Tela | `alimentacao/Cardapio` | `e7483a7e2f2c5d33` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` |
+| Tela | `alimentacao/Cardapio` | `ba6f6f1012a76ffd` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -259,18 +312,23 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetupGuide` | `90d8ae17502a4a3c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
+| Componente | `Slider` | `6680928fe2752492` |
 | Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -293,3 +351,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ea8f8908→ed6de08a); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (02a8cf1e→cf00d232) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ed6de08a→1bfd1439) |
 | 2026-12-26 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (cf00d232→d973f4ea); Tela `alimentacao/Cardapio` (c3860d37→e7483a7e) |
+| 2026-12-27 | base alterada | Cenário `Ajuste distribuído no dia` (54d676b5→2e507930); Cenário `Limite do ajuste` (b4406d2f→69f6e193); Cenário `Mudar uma quantidade à mão` (63e16b61→e3dc3635); Cenário `Registrar o que estava no cardápio` (31f3ff8a→63aab19e); Cenário `Ver as próprias quantidades` (139143ee→e90ed37e); Cenário `Ver as quantidades de todos e o total a preparar` (8d04b016→dd6c63ca); Componente `EnergySummaryCompact` (novo); Componente `ModuleScene` (novo); Componente `Slider` (novo); Componente `StepProgress` (novo); Fluxo `alimentacao/02-planejar-a-semana` (novo); RF `RF-ALI-CARDAPIO-014` (2bbd50fa→7d316151); RN `RN-ALI-CARDAPIO-017` (3ef32615→af3c88d6); Tela `alimentacao/Cardapio` (e7483a7e→083b905a) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3a8813e2→9fdac01a); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (48ccb430→415ce96b); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (1bfd1439→3e17a70a); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (d973f4ea→e57a82df); Fluxo `alimentacao/02-planejar-a-semana` (3555754e→aada71a3); Tela `alimentacao/Cardapio` (083b905a→ba6f6f10) |

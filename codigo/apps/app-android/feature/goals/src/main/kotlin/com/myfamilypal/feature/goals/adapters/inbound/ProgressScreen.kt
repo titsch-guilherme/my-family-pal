@@ -189,7 +189,7 @@ private fun ProgressHeader(s: HealthSnapshot, member: HealthMember, section: Hea
     val navigator = LocalMfpNavigator.current
     SectionTabs(section, member.id, s.viewerId)
     val visible = HealthAccess.visibleMembers(s)
-    if (visible.isNotEmpty()) {
+    if (visible.size > 1) {
         MemberChips(visible, member.id, s.viewerId) { m ->
             if (m.id != member.id) navigator.navigate(if (m.id == s.viewerId) com.myfamilypal.core.navigation.MfpRoute.Goals else com.myfamilypal.core.navigation.MfpRoute.MemberGoals(m.id))
         }
@@ -467,7 +467,7 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
     val initial = sheet.initial && goal != null
     val sheetTitle = if (initial) stringResource(R.string.progress_start_entry_title, shortDate(entry.date, loc)) else stringResource(R.string.progress_entry_title, shortDate(entry.date, loc))
     MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = sheetTitle, closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
-        if (!sheet.initial) {
+        if (sheet.deletable) {
             HealthDock(
                 stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true,
                 leadingIcon = TrashGlyph, leadingLabel = stringResource(R.string.progress_delete_entry), onLeading = vm::requestDeleteEntry, leadingEnabled = !busy,
@@ -557,7 +557,7 @@ fun MeasurementsRoute(memberId: String?, viewModel: MeasurementsViewModel = hilt
     ) {
         SectionTabs(HealthSection.Measures, member.id, s.viewerId)
         val visible = HealthAccess.visibleMembers(s)
-        if (visible.isNotEmpty()) MemberChips(visible, member.id, s.viewerId) { viewModel.selectMember(it.id) }
+        if (visible.size > 1) MemberChips(visible, member.id, s.viewerId) { viewModel.selectMember(it.id) }
         val latest = viewModel.latest(s)
         val lastAssessment = s.assessments.filter { it.memberId == member.id }.maxByOrNull { it.date }
         BoxedSplit(

@@ -175,6 +175,20 @@ import Testing
         #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
+    @Test("[RF-IDF-AUTH-008] C01 (DIV-1995) a tela da Alimentação que a pessoa abriu por outra seção não abre para a próxima conta",
+          arguments: [Route.intro, .accountBlocked, .familyCreate])
+    func nutritionScreenLeavesWithThePerson(leavingTo: Route) {
+        let r = router()
+        r.go(to: .diaryLogRecipe(recipeId: "receita-x"))
+        r.select(.home)
+        switch leavingTo {
+        case .intro: r.sessionEnded()
+        case .accountBlocked: r.sessionBlocked()
+        default: r.go(to: leavingTo)
+        }
+        #expect(r.nutritionEntry == nil)
+    }
+
     @Test("(DIV-2101) Entrar em outra família por convite refaz a área principal e volta à própria pessoa")
     func familyChanged() async {
         let r = router()
@@ -191,6 +205,23 @@ import Testing
         #expect(r.familyPath.isEmpty && !r.workoutsDeep)
         #expect(DestinationMember.shared.memberId == nil)
         #expect(r.entry == nil && r.selectedTab == .home)
+    }
+
+    @Test("[RF-IDF-AUTH-012] C01 C05 the blocked account takes the place of everything, links included, and leaves only to the intro")
+    func accountBlocked() {
+        let r = router()
+        r.go(to: .family)
+        r.go(to: .invite(token: "t"))
+        r.showingMore = true
+        r.sessionBlocked()
+        #expect(r.entry == .accountBlocked)
+        #expect(r.pendingInviteToken == nil && !r.showingMore && !r.showingAccount && r.familyPath.isEmpty)
+        for route in [Route.invite(token: "t"), .home, .accountStart, .family] { r.go(to: route) }
+        #expect(r.entry == .accountBlocked && r.pendingInviteToken == nil)
+        r.sessionEnded()
+        #expect(r.entry == .intro)
+        r.go(to: .accountStart)
+        #expect(r.entry == .accountStart)
     }
 
     @Test("[RF-APP-NAV-010] C05 current destination inside More: More shows as current")
@@ -222,6 +253,18 @@ import Testing
         #expect(r.section(of: .nutrition) == .foods)
         #expect(r.nutritionEntry == .foodCreate)
         r.go(to: .diary)
+        #expect(r.nutritionEntry == nil)
+    }
+
+    @Test("[RF-ALI-RECEITA-013] C01 Código de barras: a receita abre Alimentos no leitor e volta a Receitas")
+    func ingredientBarcodeOpensFoods() {
+        let r = router()
+        r.go(to: .recipes)
+        r.go(to: .ingredientBarcode)
+        #expect(r.section(of: .nutrition) == .foods)
+        #expect(r.nutritionEntry == .ingredientBarcode)
+        r.go(to: .recipes)
+        #expect(r.section(of: .nutrition) == .recipes)
         #expect(r.nutritionEntry == nil)
     }
 

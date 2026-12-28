@@ -4,10 +4,12 @@ import AdminDeleteUserAccount from '@mfp/contracts/family/admin/commands/AdminDe
 import AdminDemoteMember from '@mfp/contracts/family/admin/commands/AdminDemoteMember.v1.json' with { type: 'json' };
 import AdminEndUserSessions from '@mfp/contracts/family/admin/commands/AdminEndUserSessions.v1.json' with { type: 'json' };
 import AdminExportUserData from '@mfp/contracts/family/admin/commands/AdminExportUserData.v1.json' with { type: 'json' };
+import AdminGrantMemberMcpAccess from '@mfp/contracts/family/admin/commands/AdminGrantMemberMcpAccess.v1.json' with { type: 'json' };
 import AdminPromoteMember from '@mfp/contracts/family/admin/commands/AdminPromoteMember.v1.json' with { type: 'json' };
 import AdminRemoveMember from '@mfp/contracts/family/admin/commands/AdminRemoveMember.v1.json' with { type: 'json' };
 import AdminRevealSensitiveData from '@mfp/contracts/family/admin/commands/AdminRevealSensitiveData.v1.json' with { type: 'json' };
 import AdminRevokeInvite from '@mfp/contracts/family/admin/commands/AdminRevokeInvite.v1.json' with { type: 'json' };
+import AdminRevokeMemberMcpAccess from '@mfp/contracts/family/admin/commands/AdminRevokeMemberMcpAccess.v1.json' with { type: 'json' };
 import AdminUnblockFamily from '@mfp/contracts/family/admin/commands/AdminUnblockFamily.v1.json' with { type: 'json' };
 import AdminUnblockUser from '@mfp/contracts/family/admin/commands/AdminUnblockUser.v1.json' with { type: 'json' };
 import type { AdminApi, AuditSubject } from '@mfp/admin-kit';
@@ -35,6 +37,8 @@ export const registerAdminCommands = (admin: AdminApi, { actions, revealSensitiv
   admin.command(AdminPromoteMember, actions.promoteMember, aboutMember);
   admin.command(AdminDemoteMember, actions.demoteMember, aboutMember);
   admin.command(AdminRemoveMember, actions.removeMember, aboutMember);
+  admin.command(AdminGrantMemberMcpAccess, actions.grantMemberMcpAccess, aboutMember);
+  admin.command(AdminRevokeMemberMcpAccess, actions.revokeMemberMcpAccess, aboutMember);
   admin.command(AdminDeleteUserAccount, actions.deleteUserAccount, aboutUser);
   admin.command(AdminExportUserData, actions.exportUserData, aboutUser);
 };

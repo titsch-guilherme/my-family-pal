@@ -89,6 +89,47 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(state.goals.some((g) => g.memberId === MARINA)).toBe(false);
   });
 
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida', async () => {
+    // The screen reads the goals after the second one is created: both cards show the value it started with.
+    let created: Promise<unknown> | undefined;
+    await renderGoals('/goals', {
+      gateway: (real) => ({
+        listGoals: async (...args) => {
+          await (created ??= real.createGoal({ memberId: 'm-guilherme', type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: 'Chegar a 75 kg', initialValue: 80.5, targetValue: 75 }));
+          return real.listGoals(...args);
+        },
+      }),
+    });
+    expect(await screen.findByText('Chegar a 75 kg')).toBeTruthy();
+    expect(screen.getByText('faltam 2,5 kg')).toBeTruthy();
+    expect(screen.getByText('faltam 5,5 kg')).toBeTruthy();
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida: a partida dele só conta para o que já existia se o serviço diz que conta (DIV-2336)', async () => {
+    // The start of the other goal is the newest entry of the measure, and it is past the target of this one.
+    const card = async (goalIds?: readonly string[]) => {
+      await renderGoals('/goals', {
+        gateway: (real) => ({
+          getProgressHistory: async (query, call) => {
+            const { items, ...rest } = await real.getProgressHistory(query, call);
+            const weight = items.find((e) => e.measureId === 'body-weight')!;
+            const start = { ...weight, entryId: 'e-other-start', value: 77, date: '2026-12-08', createdAt: '2026-12-08T23:00:00Z', isGoalInitial: true, ...(goalIds ? { goalIds } : {}) };
+            return { ...rest, items: [...items, start] };
+          },
+        }),
+      });
+      const text = (await screen.findByText('Chegar a 78 kg')).closest('.mfp-goals-card')!.textContent!;
+      cleanup();
+      return { now: /81,4\s?kg/.test(text), remaining: text.includes('faltam 3,4 kg'), percent: text.includes('58% concluído'), reached: /alvo atingido/i.test(text) };
+    };
+    const own = { now: true, remaining: true, percent: true, reached: false };
+    const other = { now: false, remaining: false, percent: false, reached: true };
+    expect(await card(['g-other'])).toEqual(own);
+    expect(await card(['g-other', 'g-weight'])).toEqual(other);
+    // An older service does not say it: the newest entry of the measure, as before.
+    expect(await card()).toEqual(other);
+  });
+
   it('[RF-SAU-OBJETIVO-002] C05 Dependente com conta vinculada', async () => {
     await renderGoals('/goals', { variant: 'theoViewer' });
     expect(await screen.findByText('Nadar 50 m contínuos')).toBeTruthy();

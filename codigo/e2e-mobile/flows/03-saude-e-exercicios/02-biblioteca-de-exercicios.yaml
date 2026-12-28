@@ -100,9 +100,20 @@ onFlowComplete:
 
 # Exercício base: ilustração, músculos principais e auxiliares no mapa, equipamento, passos e o aviso; sem editar nem
 # excluir, com "Duplicar como exercício da família" (EXERCICIO-002 C01, EXERCICIO-004 C03).
+# No Android, sem os filtros o topo encolhe e a lista fica onde a rolagem parou: a busca pode estar acima da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Buscar por nome"
+          direction: UP
+          timeout: 30000
 - tapOn: "Buscar por nome"
 - inputText: "supino reto"
-- hideKeyboard
+# No iPhone, o comando do Maestro que fecha o teclado toca na tela e pode abrir o exercício vizinho.
+- runFlow: ../../subflows/fechar-teclado.yaml
+- waitForAnimationToEnd
 - tapOn: "Supino reto com barra"
 - extendedWaitUntil:
     visible: "Ilustração do exercício"
@@ -125,7 +136,8 @@ onFlowComplete:
 - tapOn: "supino reto"
 - eraseText: 20
 - inputText: "Subida no caixote"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
+- waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000

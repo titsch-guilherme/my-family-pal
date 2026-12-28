@@ -19,6 +19,12 @@ sealed interface MfpRoute : NavKey {
     /** Introdução e login (RF-IDF-AUTH-002/-003), primeira tela sem sessão. */
     @Serializable data object Intro : MfpRoute
 
+    /** E-mail and password account, without a session (RF-IDF-SENHA-001, -002 and -004). What was typed is not in the route. */
+    @Serializable data object PasswordCreateAccount : MfpRoute
+    @Serializable data object PasswordConfirmEmail : MfpRoute
+    @Serializable data object PasswordForgot : MfpRoute
+    @Serializable data object PasswordNew : MfpRoute
+
     /** "Sua conta está bloqueada" (RF-IDF-AUTH-012), in place of the whole app; only the shell opens it. */
     @Serializable data object AccountBlocked : MfpRoute
 
@@ -28,6 +34,9 @@ sealed interface MfpRoute : NavKey {
 
     /** Perfil da conta (sem família: sair e excluir conta; com família, o perfil de membro). */
     @Serializable data object Account : MfpRoute
+
+    /** "Trocar senha" (RF-IDF-SENHA-007): over the own profile, without the app navigation. */
+    @Serializable data object AccountPassword : MfpRoute
     @Serializable data object Family : MfpRoute
     @Serializable data object FamilyCreate : MfpRoute
     @Serializable data object FamilyAdd : MfpRoute
@@ -136,7 +145,8 @@ sealed interface MfpRoute : NavKey {
         val placement: String? = null,
         val planName: String? = null,
     ) : MfpRoute
-    @Serializable data class ExerciseDetail(val exerciseId: String, val memberId: String? = null) : MfpRoute
+    /** [adding]: opened from the choice of exercises for a workout, so it offers "Adicionar ao treino". */
+    @Serializable data class ExerciseDetail(val exerciseId: String, val memberId: String? = null, val adding: Boolean = false) : MfpRoute
     @Serializable data class ExerciseHistory(val exerciseId: String, val memberId: String? = null) : MfpRoute
     @Serializable data class ExerciseCreate(val name: String? = null, val copyOf: String? = null, val workoutId: String? = null) : MfpRoute
 
@@ -171,11 +181,18 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object Assistant : MfpRoute
 
     /** Aceitar convite (deep link `https://my-family-pal.com/invite/{token}`, ADR-0023). */
-    @Serializable data class Invite(val token: String) : MfpRoute
+    /** `accepts`: the person has just signed in from it, so it is accepted without a second tap (RF-IDF-CONVITE-010). */
+    @Serializable data class Invite(val token: String, val accepts: Boolean = false) : MfpRoute
+
+    /** The entry screen opened from an invite, over it, to sign in with e-mail and password (RF-IDF-SENHA-003 C07). */
+    @Serializable data class InviteSignIn(val token: String, val inviter: String) : MfpRoute
 
     companion object {
         /** Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família). */
-        val bare: Set<MfpRoute> get() = setOf(Intro, AccountBlocked, AccountStart, AccountTerms, FamilyCreate)
-        fun isBare(route: Any?): Boolean = route in bare || route is Invite
+        val bare: Set<MfpRoute> get() = setOf(AccountBlocked, AccountStart, AccountTerms, AccountPassword, FamilyCreate) + signedOut
+
+        /** Screens of who has no session yet: signing out, or opening the app again, does not leave them. */
+        val signedOut: Set<MfpRoute> get() = setOf(Intro, PasswordCreateAccount, PasswordConfirmEmail, PasswordForgot, PasswordNew)
+        fun isBare(route: Any?): Boolean = route in bare || route is Invite || route is InviteSignIn
     }
 }

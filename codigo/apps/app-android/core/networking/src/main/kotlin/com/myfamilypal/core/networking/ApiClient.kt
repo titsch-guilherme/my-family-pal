@@ -41,6 +41,15 @@ class ApiClient(val http: HttpClient) {
             setBody(body)
         }.body<T>()
     }
+
+    /** `POST <path>`: a command whose contract takes no `Idempotency-Key`. */
+    suspend inline fun <reified B : Any, reified T> keylessCommand(path: String, body: B): MfpResult<T> = safeCall {
+        http.post(path) {
+            contentType(ContentType.Application.Json)
+            withoutIdempotencyKey()
+            setBody(body)
+        }.body<T>()
+    }
 }
 
 /** Runs [block] turning network/HTTP/serialization exceptions into [MfpResult.Failure]. */

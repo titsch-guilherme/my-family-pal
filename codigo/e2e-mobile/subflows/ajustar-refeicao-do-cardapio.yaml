@@ -9,14 +9,41 @@ name: "abrir o ajuste de uma refeição do dia no cardápio"
     element: ${REFEICAO}
     direction: DOWN
     centerElement: true
-- scrollUntilVisible:
-    element:
-      text: "Ajustar .*"
-      below: ${REFEICAO}
-    direction: DOWN
-- tapOn:
-    text: "Ajustar .*"
-    below: ${REFEICAO}
-- extendedWaitUntil:
-    visible: ".* · ${REFEICAO}"
-    timeout: 15000
+# No iPhone o botão começa na mesma altura do nome da refeição, e o `below` o pula: pegaria o da refeição seguinte. O nome da
+# receita, logo abaixo do da refeição, diz qual é o botão.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom:
+          text: ".+"
+          below: ${REFEICAO}
+      - evalScript: ${output.receitaDaRefeicao = maestro.copiedText}
+      - tapOn: "Ajustar ${output.receitaDaRefeicao}"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: "Ajustar .*"
+            below: ${REFEICAO}
+          direction: DOWN
+      - tapOn:
+          text: "Ajustar .*"
+          below: ${REFEICAO}
+# No Android o título traz também as calorias da porção.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · ${REFEICAO} · .* kcal por porção"
+          timeout: 15000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · ${REFEICAO}"
+          timeout: 15000

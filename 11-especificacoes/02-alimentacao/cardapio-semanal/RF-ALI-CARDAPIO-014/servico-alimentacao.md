@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-014-servico-alimentacao
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar o ingrediente flexível na receita
 rf: RF-ALI-CARDAPIO-014
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: e61ed5bbf4c0ec1a
-atualizado: 2026-12-26
+base: ae1e6709ae832487
+atualizado: 2026-12-28
 ---
 
 # RF-ALI-CARDAPIO-014 · servico-alimentacao — Ajustar os ingredientes flexíveis à meta de cada membro
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r20 (2026-12-23) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r34 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-38, ALI-P-39, ALI-P-40, ALI-P-41 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-38, ALI-P-39, ALI-P-40, ALI-P-41, ALI-P-59 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -52,7 +52,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-CARDAPIO-017` | **Ingredientes flexíveis no cardápio:** ao gerar, ajustar ou replicar, depois de calcular as porções (`RN-ALI-CARDAPIO-004`) [sugestão ALI-P-41], o app ajusta a quantidade dos ingredientes flexíveis (`RN-ALI-RECEITA-014`) de cada membro **com meta**, um dia de cada vez. (1) **Só quando precisa:** com as calorias e os macros do dia já na faixa atendida (`RN-ALI-CARDAPIO-005`), nada muda. (2) **O mínimo:** muda só os ingredientes que aproximam o que está fora da faixa, para mais ou para menos, e para assim que o dia entra na faixa; não tira da faixa um macro, nem as calorias, que já estavam nela. (3) **Distribuído no dia:** a mudança é repartida na mesma proporção entre os ingredientes flexíveis que servem, em todas as refeições do dia (o pão do café, o arroz do almoço, o macarrão do jantar); uma refeição só recebe mais que as outras quando as outras chegaram ao limite. (4) **Limites:** entre metade e o dobro da quantidade da receita para a porção do membro [sugestão ALI-P-38]. (5) **Passo:** 5 g ou 5 mL, ou 0,25 unidade, como em `RN-ALI-DIARIO-020`. Os ingredientes não flexíveis ficam na proporção da receita. Se no limite a meta ainda não é atendida, vale o melhor esforço, com o aviso (`RN-ALI-CARDAPIO-007`). Membro sem meta come a quantidade da receita. A cobertura, o instantâneo do aprovado (`RN-ALI-CARDAPIO-010`) e o registro "Comi o planejado" (`RN-ALI-DIARIO-007`) usam as quantidades ajustadas do membro. |
+| `RN-ALI-CARDAPIO-017` | **Ingredientes flexíveis no cardápio:** ao gerar, ajustar ou replicar, depois de calcular as porções das refeições sem ingrediente flexível (`RN-ALI-CARDAPIO-004`, `-019`), o app ajusta a quantidade dos ingredientes flexíveis (`RN-ALI-RECEITA-014`) de cada membro **com meta**, um dia de cada vez. (1) **Só quando precisa:** com as calorias e os macros do dia já na faixa atendida (`RN-ALI-CARDAPIO-005`), nada muda. (2) **O mínimo:** muda só os ingredientes que aproximam o que está fora da faixa, para mais ou para menos, e para assim que o dia entra na faixa; não tira da faixa um macro, nem as calorias, que já estavam nela. (3) **Distribuído no dia:** a mudança é repartida na mesma proporção entre os ingredientes flexíveis que servem, em todas as refeições do dia (o pão do café, o arroz do almoço, o macarrão do jantar); uma refeição só recebe mais que as outras quando as outras chegaram ao limite. (4) **Limites:** entre metade e o **triplo** da quantidade da receita para a porção do membro; antes era o dobro (`ALI-P-38`), e o triplo acompanha a porção, que também ia até 3. (5) **Passo:** 5 g ou 5 mL, ou 0,25 unidade, como em `RN-ALI-DIARIO-020`. Os ingredientes não flexíveis ficam na proporção da receita. Se no limite a meta ainda não é atendida, vale o melhor esforço, com o aviso (`RN-ALI-CARDAPIO-007`). Membro sem meta come a quantidade da receita. A cobertura, o instantâneo do aprovado (`RN-ALI-CARDAPIO-010`) e o registro "Comi o planejado" (`RN-ALI-DIARIO-007`) usam as quantidades ajustadas do membro. |
 | `RN-ALI-CARDAPIO-018` | **Ver e mudar as quantidades ajustadas:** o cartão da refeição mostra a quem está vendo as quantidades **dele** que ficaram diferentes da receita; sem ajuste, o cartão não muda. Ajustar refeição mostra, para cada ingrediente flexível, a quantidade da receita por porção, a de cada membro e o **total a preparar**, a soma de todos [sugestão ALI-P-40]. O membro adulto pode mudar a quantidade de qualquer membro, sem o limite do ajuste automático; a quantidade mudada à mão fica marcada como manual, não é recalculada ao ajustar a refeição e é descartada ao gerar de novo ou trocar a receita, como a porção manual (`RN-ALI-CARDAPIO-004`) [sugestão ALI-P-39]. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
@@ -92,24 +92,24 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-CARDAPIO-014` | `2bbd50fa275f67ce` |
-| Cenário | `Ajuste distribuído no dia` | `54d676b5c5303876` |
+| RF | `RF-ALI-CARDAPIO-014` | `7d31615169a6e1f7` |
+| Cenário | `Ajuste distribuído no dia` | `2e5079303dabbcf8` |
 | Cenário | `Dia que já atende a meta` | `3c389724fb74a8f8` |
 | Cenário | `Diminuir quando passa da meta` | `cb29c016e6613709` |
-| Cenário | `Limite do ajuste` | `b4406d2f11be8419` |
+| Cenário | `Limite do ajuste` | `69f6e193c4f801d1` |
 | Cenário | `Membro sem meta` | `b2b7f9573bad480a` |
-| Cenário | `Mudar uma quantidade à mão` | `63e16b61961eb29d` |
+| Cenário | `Mudar uma quantidade à mão` | `e3dc3635a74d4b67` |
 | Cenário | `Receita sem ingrediente flexível` | `d77a63a4052d3528` |
-| Cenário | `Registrar o que estava no cardápio` | `31f3ff8ac5a3a73a` |
+| Cenário | `Registrar o que estava no cardápio` | `63aab19ec7ec7157` |
 | Cenário | `Só o que precisa muda` | `91245b77673cc1bb` |
-| Cenário | `Ver as próprias quantidades` | `139143eee0571648` |
-| Cenário | `Ver as quantidades de todos e o total a preparar` | `8d04b0163a18655e` |
-| RN | `RN-ALI-CARDAPIO-017` | `3ef32615a20fc815` |
+| Cenário | `Ver as próprias quantidades` | `e90ed37e87b858f8` |
+| Cenário | `Ver as quantidades de todos e o total a preparar` | `dd6c63ca2495c03d` |
+| RN | `RN-ALI-CARDAPIO-017` | `af3c88d65526a713` |
 | RN | `RN-ALI-CARDAPIO-018` | `721f23686c2651bc` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `d973f4eabe4f64a3` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -135,3 +135,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | status em implementação → implementada |  |
 | 2026-12-26 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (cf00d232→d973f4ea) |
 | 2026-12-26 | status a atualizar → implementada |  |
+| 2026-12-27 | base alterada; status implementada → a atualizar | Cenário `Ajuste distribuído no dia` (54d676b5→2e507930); Cenário `Limite do ajuste` (b4406d2f→69f6e193); Cenário `Mudar uma quantidade à mão` (63e16b61→e3dc3635); Cenário `Registrar o que estava no cardápio` (31f3ff8a→63aab19e); Cenário `Ver as próprias quantidades` (139143ee→e90ed37e); Cenário `Ver as quantidades de todos e o total a preparar` (8d04b016→dd6c63ca); RF `RF-ALI-CARDAPIO-014` (2bbd50fa→7d316151); RN `RN-ALI-CARDAPIO-017` (3ef32615→af3c88d6) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3a8813e2→9fdac01a); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (48ccb430→415ce96b); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (1bfd1439→3e17a70a); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (d973f4ea→e57a82df) |

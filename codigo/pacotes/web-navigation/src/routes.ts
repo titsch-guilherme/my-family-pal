@@ -72,6 +72,8 @@ export const routes = {
   menu: {
     root: () => '/menu',
     week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
+    /** Making the menu step by step (RF-ALI-CARDAPIO-016): the start, one of its days or `summary`. */
+    plan: (weekStart: string, step?: string) => `/menu/plan?week=${seg(weekStart)}${step ? `&step=${seg(step)}` : ''}`,
     /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
     today: () => '/menu/today',
     /** The family's shopping list (RF-ALI-COMPRAS-001). */
@@ -110,6 +112,8 @@ export const routes = {
     conversations: () => '/assistant/conversations',
     /** What the assistant did on behalf of the person (RF-IA-LIMITES-013). */
     actions: () => '/assistant/actions',
+    /** "Conectar outra IA": the notice, the address of the MCP server and the connected apps (RF-IA-MCP-002, -003, -007). */
+    mcp: () => '/assistant/mcp',
   },
   /** The family's task board (module 08): `?date=` picks the day, `?member=` whose group shows on the phone. */
   tasks: {

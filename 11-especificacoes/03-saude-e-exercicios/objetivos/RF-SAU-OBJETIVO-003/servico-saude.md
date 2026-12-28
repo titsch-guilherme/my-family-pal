@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-003-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-003
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 02890e8f3fdd8697
-atualizado: 2026-12-20
+base: 28b6c9d00fef685f
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-OBJETIVO-003 · servico-saude — Ver andamento do objetivo
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-OBJETIVO-003` | O **valor inicial** é obrigatório e vira o primeiro registro de progresso (data de criação). O **valor atual** é o registro mais recente (`RN-SAU-PROGRESSO-003`). O alvo deve ser diferente do valor inicial; a **direção** (reduzir ou aumentar) é deduzida da comparação entre alvo e valor inicial. |
+| `RN-SAU-OBJETIVO-003` | O **valor inicial** é obrigatório e vira o primeiro registro de progresso (data de criação); quando já há outro objetivo ativo da mesma medida, vale a `RN-SAU-PROGRESSO-008`. O **valor atual** é o registro mais recente (`RN-SAU-PROGRESSO-003`). O alvo deve ser diferente do valor inicial; a **direção** (reduzir ou aumentar) é deduzida da comparação entre alvo e valor inicial. |
 | `RN-SAU-OBJETIVO-004` | **% concluído** = (inicial − atual) ÷ (inicial − alvo), limitado a 0% e 100%, arredondado para inteiro. "Faltam" = |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/regras-de-negocio/README.md).
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Alvo ultrapassado` | `7ee2773531c256a8` |
 | Cenário | `Andamento` | `fad28ff826bf5a76` |
 | Cenário | `Prazo` | `873627fa728f4b2b` |
-| RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` |
+| RN | `RN-SAU-OBJETIVO-003` | `788cf2efa85fa503` |
 | RN | `RN-SAU-OBJETIVO-004` | `ad619b8a4951cfff` |
 | Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `e1bc598566c60c7a` |
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` |
@@ -106,3 +106,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/queries/GetGoal.v1.json` (51b75f6b→1e0768c3); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (1074371f→b97dc54f) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-20 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetGoal.v1.json` (1e0768c3→e1bc5985); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (b97dc54f→7c6b4a38) |
+| 2026-12-28 | base alterada | RN `RN-SAU-OBJETIVO-003` (554f7e1a→788cf2ef) |
+| 2026-12-28 | status a atualizar → implementada |  |

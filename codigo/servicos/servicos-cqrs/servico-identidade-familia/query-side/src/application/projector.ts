@@ -61,6 +61,9 @@ const userView = (u: UserView): UserView => ({
   ...(u.removedFromFamilyName ? { removedFromFamilyName: u.removedFromFamilyName } : {}),
   ...(u.preferences ? { preferences: u.preferences } : {}),
   ...(u.dataExports ? { dataExports: u.dataExports } : {}),
+  ...(u.mcpAccess ? { mcpAccess: u.mcpAccess } : {}),
+  ...(u.mcpNotice ? { mcpNotice: { version: u.mcpNotice.version, acceptedAt: u.mcpNotice.acceptedAt } } : {}),
+  ...(u.mcpAccessHistory ? { mcpAccessHistory: u.mcpAccessHistory } : {}),
   ...(u.sessionsEndedAt ? { sessionsEndedAt: u.sessionsEndedAt } : {}),
   version: u.version,
 });

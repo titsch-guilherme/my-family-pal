@@ -7,8 +7,8 @@ componente_ds: ModuleScene
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/ModuleScene]
 afeta: [web-app]
-base: 4c97f2eb10ad07c4
-atualizado: 2026-12-24
+base: a5036f6cbf734882
+atualizado: 2026-12-27
 ---
 
 # ModuleScene · web-app
@@ -35,8 +35,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Quem depende
 
-- **Telas:** ApresentacaoModulos.
-- **RFs:** RF-ONB-MODULOS-001, RF-ONB-MODULOS-002, RF-ONB-MODULOS-003, RF-ONB-MODULOS-004, RF-ONB-MODULOS-005, RF-ONB-MODULOS-006, RF-ONB-MODULOS-007, RF-ONB-NOVIDADE-001, RF-ONB-NOVIDADE-002, RF-ONB-NOVIDADE-003, RF-ONB-REGISTRO-001, RF-ONB-REGISTRO-002, RF-ONB-REGISTRO-003. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+- **Telas:** ApresentacaoModulos, Cardapio.
+- **RFs:** RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-005, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-009, RF-ALI-CARDAPIO-010, RF-ALI-CARDAPIO-011, RF-ALI-CARDAPIO-012, RF-ALI-CARDAPIO-013, RF-ALI-CARDAPIO-014, RF-ALI-CARDAPIO-015, RF-ALI-CARDAPIO-016, RF-ALI-CARDAPIO-017, RF-ALI-CARDAPIO-018, RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-008, RF-ALI-MACRO-007, RF-ALI-RESTRICAO-004, RF-ONB-MODULOS-001, RF-ONB-MODULOS-002, RF-ONB-MODULOS-003, RF-ONB-MODULOS-004, RF-ONB-MODULOS-005, RF-ONB-MODULOS-006, RF-ONB-MODULOS-007, RF-ONB-NOVIDADE-001, RF-ONB-NOVIDADE-002, RF-ONB-NOVIDADE-003, RF-ONB-REGISTRO-001, RF-ONB-REGISTRO-002, RF-ONB-REGISTRO-003. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
 
 ## 4. Verificação
 
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `ModuleScene` | `f871ffe24ff578ee` |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -62,3 +62,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do componente do design system |
+| 2026-12-27 | base alterada | Componente `ModuleScene` (f871ffe2→77aaa83e) |

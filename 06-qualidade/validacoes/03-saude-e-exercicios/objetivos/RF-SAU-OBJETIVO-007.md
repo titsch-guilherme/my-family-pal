@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-SAU-OBJETIVO-007 Gerenciar os objetivos de um dependente
@@ -19,15 +19,15 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-007` | `8036f1613ad0d814` | E2 |
+| RF | `RF-SAU-OBJETIVO-007` | `79de23e507412df6` | E23 |
 | Cenário | `Responsável cria o objetivo` | `4716d9b8ab771637` | E2 |
 | Cenário | `Aviso de saúde` | `de5037081454e361` | E2 |
-| Cenário | `Dependente com conta vinculada` | `b56e4384eb568b9e` | E2 |
+| Cenário | `Dependente com conta vinculada` | `d7fed07d548e6233` | E23 |
 | RN | `RN-SAU-OBJETIVO-009` | `bd7656dcffddc37a` | E2 |
 | Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` | E2 |
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E18 |
-| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E18 |
-| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` | E18 |
+| Tela | `saude-e-exercicios/Objetivos` | `20b03e47f0d6a97d` | E23 |
+| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E23 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -57,26 +57,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Responsável cria o objetivo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E17 | passou |
-| C01 Responsável cria o objetivo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Responsável cria o objetivo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E18 | passou |
-| C02 Aviso de saúde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E17 | passou |
-| C02 Aviso de saúde | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Aviso de saúde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E18 | passou |
-| C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E17 | passou |
-| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Responsável cria o objetivo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Aviso de saúde | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 Dependente com conta vinculada | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E18 | passou |
-| C01 Responsável cria o objetivo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Aviso de saúde | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Dependente com conta vinculada | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E18 | passou |
-| C03 Dependente com conta vinculada | ios | screenshot (swift-snapshot-testing) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (xcodebuild, simulador) | E16 | passou |
-| C01 Responsável cria o objetivo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Aviso de saúde | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Dependente com conta vinculada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Responsável cria o objetivo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E20 | passou |
+| C01 Responsável cria o objetivo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E22 | passou |
+| C01 Responsável cria o objetivo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E21 | passou |
+| C02 Aviso de saúde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E20 | passou |
+| C02 Aviso de saúde | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E22 | passou |
+| C02 Aviso de saúde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E21 | passou |
+| C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E20 | passou |
+| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E22 | passou |
+| C01 Responsável cria o objetivo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
+| C02 Aviso de saúde | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
+| C03 Dependente com conta vinculada | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
+| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E21 | passou |
+| C01 Responsável cria o objetivo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Aviso de saúde | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Dependente com conta vinculada | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E21 | passou |
+| C03 Dependente com conta vinculada | ios | screenshot (swift-snapshot-testing) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (xcodebuild, simulador) | E23 | passou |
+| C01 Responsável cria o objetivo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Aviso de saúde | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Dependente com conta vinculada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E23 | passou |
 
 ## 2. Execuções
 
@@ -103,6 +104,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-26 | `e51367787` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#821: servico-saude command-side 302 e query-side 179; o serviço não muda no PR |
 | E18 | 2026-12-26 | `e51367787` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#821: web-app goals 128, ui-web 135; capturas web claras da tela refeitas e comparadas com o protótipo; o web não muda no PR |
 | E19 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
+| E20 | 2026-12-27 | `89c3d9073f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 328 e query-side 184, com a r41 |
+| E21 | 2026-12-27 | `89c3d9073f` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#957: web goals 176; capturas de objetivos e medidas refeitas, de 99% a 100% do protótipo |
+| E22 | 2026-12-28 | `3eb90341c9` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#950: app-android unit-jvm 1182 |
+| E23 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
+| E24 | 2026-12-27 | `c1b5444251` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955): jornadas 02 e 60 do módulo 03; neste SHA rodou só a 60, e o resto em `e28cdb0f2d`, com o mesmo código do app |
+| E25 | 2026-12-27 | `0dd9ad649e` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), na árvore do lote com o PR 933 (DEC-2382): jornada 03/60 |
 
 ## 3. RNF verificados junto
 
@@ -125,6 +132,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-25 | só sau: Contrato `codigo/contratos/health/queries/ListGoals.v1.json` falta em and, sau, web; Tela `saude-e-exercicios/Objetivos` falta em and, web; Tela `saude-e-exercicios/Progresso` falta em and, web; Componente `Chip` falta em and, web; Componente `SessionBar` falta em and, web; Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E17 |
 | V9 | 2026-12-25 | só and: Contrato `codigo/contratos/health/queries/ListGoals.v1.json` falta em and, web; Tela `saude-e-exercicios/Objetivos` falta em and, web; Tela `saude-e-exercicios/Progresso` falta em and, web; Componente `Chip` falta em and, web; Componente `SessionBar` falta em and, web; Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E19 |
 | V10 | 2026-12-25 | só web: Contrato `codigo/contratos/health/queries/ListGoals.v1.json` falta em web; Tela `saude-e-exercicios/Objetivos` falta em web; Tela `saude-e-exercicios/Progresso` falta em web; Componente `Chip` falta em web; Componente `SessionBar` falta em web; Componente `Snackbar` falta em web | C01, C02, C03 | — | E18 |
+| V11 | 2026-12-27 | só sau: RF `RF-SAU-OBJETIVO-007` 8036f161→79de23e5; Cenário `Dependente com conta vinculada` b56e4384→d7fed07d; Tela `saude-e-exercicios/Objetivos` d41b5bf0→20b03e47; Tela `saude-e-exercicios/Progresso` 9f43ec4e→9c383552 | C01, C02, C03 | — | E20 |
+| V12 | 2026-12-27 | só web: RF `RF-SAU-OBJETIVO-007` falta em and, ios, web; Cenário `Dependente com conta vinculada` falta em and, ios, web; Tela `saude-e-exercicios/Objetivos` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02, C03 | — | E21 |
+| V13 | 2026-12-28 | só and: RF `RF-SAU-OBJETIVO-007` falta em and, ios; Cenário `Dependente com conta vinculada` falta em and, ios; Tela `saude-e-exercicios/Objetivos` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | C01, C02, C03 | — | E22 |
+| V14 | 2026-12-27 | só ios: RF `RF-SAU-OBJETIVO-007` falta em ios; Cenário `Dependente com conta vinculada` falta em ios; Tela `saude-e-exercicios/Objetivos` falta em ios; Tela `saude-e-exercicios/Progresso` falta em ios | C01, C02, C03 | — | E23 |
 
 ## 5. Critérios retirados
 

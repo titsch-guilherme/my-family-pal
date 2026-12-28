@@ -38,7 +38,8 @@ sealed interface Load<out T> {
 sealed interface HealthMessage {
     data class GoalCreated(val title: String) : HealthMessage
     data class Recorded(val metric: Metric, val remaining: Double?) : HealthMessage
-    data object Saved : HealthMessage
+    data object GoalUpdated : HealthMessage
+    data object EntryDeleted : HealthMessage
 
     /** The command failed: nothing was kept, and the person tries again (DIV-2178). */
     data object NotSaved : HealthMessage
@@ -79,7 +80,12 @@ sealed interface GoalDialog {
     data class Delete(val goalId: String, val understood: Boolean = false) : GoalDialog
 
     /** Health warning before the first goal of a dependent, and before editing one (RN-SAU-OBJETIVO-009). */
-    data class DependentWarning(val memberId: String, val editGoalId: String? = null) : GoalDialog
+    data class DependentWarning(
+        val memberId: String,
+        val editGoalId: String? = null,
+        /** The measure in Medidas whose "Criar objetivo" was tapped: the creation goes on from it (DIV-2298). */
+        val measureId: String? = null,
+    ) : GoalDialog
 }
 
 /**
@@ -110,9 +116,6 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     /** Goal being edited (title, target, deadline), with its form. */
     protected val _edit = MutableStateFlow<Pair<String, GoalForm>?>(null)
     val edit: StateFlow<Pair<String, GoalForm>?> = _edit.asStateFlow()
-
-    /** Dependents whose health warning was already shown in this session (RN-SAU-OBJETIVO-009). */
-    protected val warned = mutableSetOf<String>()
 
     protected val locale: Locale get() = Locale.getDefault()
 
@@ -177,12 +180,14 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     /**
      * Runs a command and rereads the snapshot. With [settled], the reading is repeated a few times, a little longer
      * each time, until what the command wrote shows: the service's read side catches up a moment after the command is
-     * accepted, and against dev the first reading may not have it yet.
+     * accepted, and against dev the first reading may not have it yet. With [leaves], the screen closes on success and keeps
+     * what it was showing: a deleted record would leave it empty while it goes away.
      */
     protected fun <T> act(
         block: suspend () -> MfpResult<T>,
         onFailure: (MfpError) -> Boolean = { false },
         settled: ((HealthSnapshot, T) -> Boolean)? = null,
+        leaves: Boolean = false,
         onSuccess: (T) -> Unit = {},
     ) {
         if (_busy.value) return
@@ -196,7 +201,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
                         if (wait > 0) delay(wait)
                         val r = read()
                         if (r is MfpResult.Success) {
-                            _snapshot.value = shown(r.value)
+                            if (!leaves) _snapshot.value = shown(r.value)
                             if (settled == null || settled(r.value, result.value)) break
                         }
                     }
@@ -248,7 +253,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         val goal = s.goal(goalId) ?: return
         _sheetGoal.value = null
         // The guardian's warning (DEC-643): not for the dependent editing their own goal.
-        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId != s.viewerId && goal.memberId !in warned) {
+        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId != s.viewerId && !useCases.wasWarned(goal.memberId)) {
             _dialog.value = GoalDialog.DependentWarning(goal.memberId, editGoalId = goalId)
             return
         }
@@ -295,7 +300,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             settled = { after, _ -> after.goal(goalId)?.let { it.target == target && it.title == form.title && it.deadline == form.deadline } ?: true },
             onSuccess = {
                 _edit.value = null
-                emit(HealthEffect.Snackbar(HealthMessage.Saved))
+                emit(HealthEffect.Snackbar(HealthMessage.GoalUpdated))
             },
         )
     }
@@ -336,8 +341,11 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         val goal = ready()?.goal(d.goalId) ?: return
         if (GoalRules.deleteConfirmation(goal.entryCount) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
         _dialog.value = null
-        act({ useCases.deleteGoal(d.goalId) }, settled = { after, _ -> after.goal(d.goalId) == null }, onSuccess = { onGoalDeleted(goal) })
+        act({ useCases.deleteGoal(d.goalId) }, settled = { after, _ -> after.goal(d.goalId) == null }, leaves = leavesWithGoal, onSuccess = { onGoalDeleted(goal) })
     }
+
+    /** The screen is about the goal, and closes when the goal is deleted ([onGoalDeleted]). */
+    protected open val leavesWithGoal: Boolean get() = false
 
     protected open fun onGoalDeleted(goal: Goal) = Unit
 
@@ -351,12 +359,12 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     /** "Entendi" on the health warning of a dependent: create or edit goes on (RN-SAU-OBJETIVO-009). */
     fun acceptWarning() {
         val d = _dialog.value as? GoalDialog.DependentWarning ?: return
-        warned += d.memberId
+        useCases.rememberWarned(d.memberId)
         _dialog.value = null
-        if (d.editGoalId != null) startEdit(d.editGoalId, skipWarning = true) else onWarningAccepted(d.memberId)
+        if (d.editGoalId != null) startEdit(d.editGoalId, skipWarning = true) else onWarningAccepted(d.measureId)
     }
 
-    protected open fun onWarningAccepted(memberId: String) = Unit
+    protected open fun onWarningAccepted(measureId: String?) = Unit
 
     /** "Concluir objetivo" from the reached dialog; "Agora não" keeps it active. */
     fun acceptReached() {

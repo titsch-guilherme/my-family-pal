@@ -167,6 +167,7 @@ enum T {
     static var adultReauthTitle: String { pick("Confirme que é você", "Confirm it's you") }
     static var adultReauthBody: String { pick("Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.", "For security, sign in again with your Google account and repeat the deletion right after.") }
     static var adultReauthConfirm: String { pick("Entrar de novo", "Sign in again") }
+    static var adultReauthRefused: String { pick("Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.", "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.") }
     static func adultDeleteFamilyLosingAccess(_ adults: String) -> String { pick("Perdem o acesso: \(adults). Os convites pendentes deixam de funcionar.", "Losing access: \(adults). Pending invites stop working.") }
     static var adultDeleteFamilyPendingInvites: String { pick("Os convites pendentes deixam de funcionar.", "Pending invites stop working.") }
     static func adultDeleteFamilyDeleted(_ dependents: String) -> String { pick("São excluídos: \(dependents), os convites e todos os dados da família.", "Deleted: \(dependents), the invites and all of the family's data.") }

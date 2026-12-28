@@ -3,13 +3,39 @@ import Foundation
 import MFPAuth
 import MFPConfig
 import MFPNavigation
+import MFPNetworking
 import MFPTesting
 import Testing
 @testable import MFPFeatureAccount
 import MFPFeatureAccountFakes
 import MFPAuthFakes
+import ViewInspector
+
+private actor Kept {
+    private(set) var memberId: String?
+    init(_ memberId: String?) { self.memberId = memberId; family = memberId != nil }
+    private(set) var family: Bool
+    func forget() { memberId = nil; family = false }
+    func remember(_ mayOpen: Bool) { family = mayOpen }
+    nonisolated var profile: SavedProfile {
+        SavedProfile(memberId: { await self.memberId }, hasFamily: { await self.family }, remember: { await self.remember($0) }, forget: { await self.forget() })
+    }
+}
+
+/// Answers `status`, or fails before reaching the service.
+private struct Transport: HTTPTransport {
+    let status: Int?
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        guard let status else { throw URLError(.notConnectedToInternet) }
+        return (Data("{}".utf8), HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
+    }
+}
+
+private struct NoNavigator: Navigator { func go(to route: Route) {} }
 
 @MainActor @Suite struct AccountTests {
+    init() { A.portuguese = true }
+
     let noFamily = AccountContext(userId: "u-1", displayName: "Casey Lima", familyName: nil)
 
     private func start(_ context: AccountContext?) async -> Route? {
@@ -173,6 +199,69 @@ import MFPAuthFakes
         #expect(model.next == .intro)
     }
 
+    @Test("[RF-IDF-AUTH-008] C01 sem conexão, o perfil que não abriu ainda deixa sair da conta (DIV-2165)")
+    func signsOutWithoutTheAccount() async throws {
+        let gateway = FakeAccountGateway(context: noFamily), session = FakeSessionProvider()
+        await gateway.setFailNext(AccountError())
+        let model = ProfileModel(useCases: AccountUseCases(gateway: gateway), session: session)
+        await model.refresh()
+        #expect(model.state == .failed)
+        let screen = try ProfileView(model: model, navigator: NoNavigator()).inspect()
+        #expect((try? screen.find(button: "Tentar de novo")) != nil)
+        #expect((try? screen.find(button: "Sair da conta")) != nil)
+        #expect((try? screen.find(button: "Excluir conta")) == nil)
+        await model.signOut()
+        #expect(await session.signOuts == 1)
+        #expect(model.next == .intro)
+    }
+
+    /// The profile's model without a connection or with another failure, over what the device keeps.
+    private func opened(_ error: AccountError?, context: AccountContext? = FakeAccountGateway.seeded, kept: Kept) async -> ProfileModel {
+        let gateway = FakeAccountGateway(context: context)
+        await gateway.setFailNext(error)
+        let model = ProfileModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider(),
+                                 saved: kept.profile)
+        await model.refresh()
+        return model
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 sem conexão, a conta abre o perfil guardado no aparelho (DIV-2166)")
+    func opensTheSavedProfile() async {
+        let model = await opened(AccountError(AccountError.noConnection), kept: Kept("m-guilherme"))
+        #expect(model.next == .familyMember(id: "m-guilherme") && model.state != .failed)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 sem conexão e sem perfil guardado, fica a falha com a saída da conta (DIV-2166)")
+    func nothingSaved() async {
+        let model = await opened(AccountError(AccountError.noConnection), kept: Kept(nil))
+        #expect(model.next == nil && model.state == .failed)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 uma falha que não é de conexão não abre o perfil guardado (DIV-2166)", arguments: [nil, "account-blocked"])
+    func otherFailures(code: String?) async {
+        let model = await opened(AccountError(code), kept: Kept("m-guilherme"))
+        #expect(model.next == nil && model.state == .failed)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 o serviço diz que a conta está sem família e o que o aparelho guardava sai (DIV-2166)")
+    func forgets() async {
+        let kept = Kept("m-guilherme"), model = await opened(nil, context: noFamily, kept: kept)
+        #expect(model.state == .ready(noFamily))
+        #expect(await kept.memberId == nil)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 a leitura que não chega ao serviço é falta de conexão; a recusa dele, não (DIV-2166)")
+    func gatewayTellsThemApart() async throws {
+        func code(_ transport: Transport) async -> String? {
+            do {
+                _ = try await HTTPAccountGateway(client: APIClient(baseURL: URL(string: "https://example.test")!, transport: transport, middlewares: [])).getMyContext()
+                return "none"
+            } catch { return (error as? AccountError)?.code }
+        }
+        #expect(await code(Transport(status: nil)) == AccountError.noConnection)
+        #expect(await code(Transport(status: 500)) != AccountError.noConnection)
+    }
+
     @Test("[RF-IDF-AUTH-010] C02 exclui a conta e sai")
     func deletes() async {
         let gateway = FakeAccountGateway(context: noFamily)
@@ -191,12 +280,19 @@ import MFPAuthFakes
         func signOut() async {}
     }
 
-    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação que falha, como a de outra conta, mostra o aviso; fechar o navegador não muda nada",
-          arguments: [(SignInOutcome.failed, true), (.restricted, true), (.cancelled, false), (.success, false)])
-    func reauthenticationOutcome(outcome: SignInOutcome, warned: Bool) async {
-        let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway()), session: Reauthentication(outcome: outcome))
+    @Test("[RF-IDF-AUTH-010] C08 Google recusado ou de outra conta mostra que a conta não foi excluída; sem rede, o texto de conexão; fechar o navegador não muda nada",
+          arguments: [(SignInOutcome.refused, true, false), (.failed, false, true), (.cancelled, false, false), (.success, false, false)])
+    func reauthenticationOutcome(outcome: SignInOutcome, refused: Bool, failed: Bool) async throws {
+        let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: noFamily)), session: Reauthentication(outcome: outcome))
+        await model.refresh()
         await model.reauthenticate()
-        #expect(model.error == warned)
+        #expect(model.reauthRefused == refused)
+        #expect(model.error == failed)
+        let screen = try ProfileView(model: model, navigator: NoNavigator()).inspect()
+        let refusal = "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil."
+        #expect(((try? screen.find(text: refusal)) != nil) == refused)
+        #expect(((try? screen.find(text: A.profileError)) != nil) == failed)
+        #expect((try? screen.find(button: "Excluir conta")) != nil)
     }
 
     @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")
@@ -217,6 +313,56 @@ import MFPAuthFakes
         #expect(model.failed)
         await model.start()
         #expect(model.next == .familyCreate)
+    }
+
+    private func launched(_ error: AccountError?, context: AccountContext? = FakeAccountGateway.seeded, kept: Kept) async -> AccountStartModel {
+        let gateway = FakeAccountGateway(context: context)
+        await gateway.setFailNext(error)
+        let model = AccountStartModel(useCases: AccountUseCases(gateway: gateway), saved: kept.profile)
+        await model.start()
+        return model
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 com a sessão válida e sem conexão, o app abre com a família guardada no aparelho (DIV-2210)")
+    func opensWithoutAConnection() async {
+        let model = await launched(AccountError(AccountError.noConnection), kept: Kept("m-guilherme"))
+        #expect(model.next == .home && !model.failed)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 sem conexão e sem nada guardado, ou com outra falha, o app pede para tentar de novo (DIV-2210)")
+    func staysOnTheFailure() async {
+        let empty = await launched(AccountError(AccountError.noConnection), kept: Kept(nil))
+        #expect(empty.next == nil && empty.failed)
+        for code in [nil, "account-blocked"] {
+            let refused = await launched(AccountError(code), kept: Kept("m-guilherme"))
+            #expect(refused.next == nil && refused.failed)
+        }
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 basta uma leitura da conta com família para o app abrir depois sem conexão (DIV-2210)")
+    func oneReadingIsEnough() async {
+        let kept = Kept(nil)
+        #expect(await launched(nil, kept: kept).next == .home)
+        #expect(await launched(AccountError(AccountError.noConnection), kept: kept).next == .home)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 com termos novos por aceitar, o app não abre sem conexão com o que estava guardado (DIV-2210)")
+    func newTermsStillToAccept() async {
+        let old = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-guilherme",
+                                 termsAcceptedVersion: "terms-0.0+privacy-0.0")
+        let kept = Kept("m-guilherme")
+        #expect(await launched(nil, context: old, kept: kept).next == .accountTerms)
+        #expect(await launched(AccountError(AccountError.noConnection), context: old, kept: kept).failed)
+        // The account's own screen reads the same context and does not undo it.
+        #expect(await opened(nil, context: old, kept: kept).next == .familyMember(id: "m-guilherme"))
+        #expect(await launched(AccountError(AccountError.noConnection), context: old, kept: kept).failed)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 quem ficou sem família não abre mais com a que estava guardada (DIV-2210)")
+    func launchForgets() async {
+        let kept = Kept("m-guilherme")
+        #expect(await launched(nil, context: noFamily, kept: kept).next == .familyCreate)
+        #expect(await launched(AccountError(AccountError.noConnection), context: noFamily, kept: kept).failed)
     }
 
     @Test("[RF-LND-LEGAL-002] C02 os links do aceite abrem as páginas públicas do mesmo ambiente")

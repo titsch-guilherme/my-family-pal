@@ -1,4 +1,4 @@
-import type { IdempotencyRecord } from '@mfp/service-kit';
+import type { ActorOrigin, IdempotencyRecord } from '@mfp/service-kit';
 import type { Change } from '../domain/draft.ts';
 import type { Family, UserAccount } from '../domain/model.ts';
 
@@ -10,6 +10,7 @@ export interface EventMetadata {
   readonly actorType: 'user' | 'assistant' | 'admin' | 'system';
   /** Account of the person who did it, or for whom the assistant did. */
   readonly actorId?: string | undefined;
+  readonly origin?: ActorOrigin | undefined;
 }
 
 /** State a command read, kept to commit only the differences under optimistic concurrency. */

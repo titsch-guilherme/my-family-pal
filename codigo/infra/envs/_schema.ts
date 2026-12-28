@@ -39,6 +39,13 @@ export interface EnvConfig {
      * client (CIMD) and writes the requested resource as the token audience. The apps go straight to Google.
      */
     readonly loginPages: 'classic' | 'managed';
+    /** Login of the member MCP server (ADR-0084). Absent = the environment has no client of it. Needs the `managed` pages. */
+    readonly memberMcp?: {
+      /** AI clients that may authorize (RN-IA-MCP-003): exact address of the metadata document of each one, up to five, and the name the person reads. */
+      readonly clients: Readonly<Record<string, string>>;
+      /** Callbacks of the client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
+      readonly testClientCallbacks?: readonly string[];
+    };
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
   readonly backoffice?: {
@@ -168,6 +175,14 @@ export const validate = (config: EnvConfig): EnvConfig => {
   // An alarm topic nobody subscribes to would let every critical alarm of prod go unseen (TRV-018).
   if (config.name === 'prod' && !config.observability.alarmEmail) throw new Error('prod needs the alarm e-mail: set MFP_ALARM_EMAIL_PROD.');
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
+  const { memberMcp } = config.auth;
+  if (config.name === 'prod' && memberMcp?.testClientCallbacks) throw new Error('prod never has the test client of the member MCP (RF-IA-MCP-009).');
+  if (memberMcp && config.auth.loginPages !== 'managed') throw new Error('The member MCP needs the managed login pages (DEC-947).');
+  if (memberMcp?.testClientCallbacks && !config.auth.testAccounts) throw new Error('The test client of the member MCP only takes test accounts, which are off.');
+  if (memberMcp && !Object.keys(memberMcp.clients).every((url) => /^https:\/\/[^*]+$/.test(url))) {
+    throw new Error('The member MCP accepts exact https addresses of metadata documents, with no wildcard (RN-IA-MCP-003).');
+  }
+  if (memberMcp && !config.assistant) throw new Error('The member MCP needs the assistant: its record and its pause are there (ADR-0084).');
   if (config.name === 'prod' && config.ciRunners) throw new Error('CI runners stay out of prod (DEC-1652).');
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);

@@ -10,7 +10,8 @@ import type { DailyFood } from './daily-foods.ts';
 import type { FamilyFood, FoodValues, Macros } from './food.ts';
 import type { Targets } from './member-data.ts';
 import type { Ingredient, Recipe } from './recipe.ts';
-import { amountEaten, dishFor, eatenOf, fitToTargets, metDistance, type Adjustable } from './flexible.ts';
+import { amountEaten, amountsForKcal, dishFor, eatenOf, fitDay, metDistance, type Adjustable } from './flexible.ts';
+import { partsOf, partsOfFood, type DishPart } from './entry-ingredients.ts';
 import { buyingMeasure } from './shopping.ts';
 
 export const PLANNED_MEALS: ReadonlyArray<Meal> = ['breakfast', 'lunch', 'afternoon_snack', 'dinner'];
@@ -21,7 +22,8 @@ export const SERVING_MAX = 3;
 export const SERVING_STEP = 0.25;
 /** RN-ALI-CARDAPIO-006: a recipe at most twice a week, unless recipes are lacking. */
 export const MAX_USES = 2;
-export const WARNINGS_MAX = 20;
+/** Contract limit: room for the 35 meals of a week left empty (RN-ALI-CARDAPIO-022) and what else there is to say. */
+export const WARNINGS_MAX = 60;
 /** Warning that a member's target changed after the draft was planned (RN-ALI-MACRO-009): `targets-changed:<memberId>`. */
 const TARGETS_CHANGED = 'targets-changed:';
 
@@ -82,7 +84,9 @@ export interface WeeklyMenu {
   readonly includeLateSnack: boolean;
   readonly meals: ReadonlyArray<MenuMeal>;
   readonly coverage: ReadonlyArray<Coverage>;
-  /** Codes the clients write from the catalog (DEC-104): `no-targets`, `no-recipes:<meal>`, `repeated-recipes`, `restrictions:<allergen:x|diet:y>,...`, `coverage:<memberId>:<date>:<macro>:<percent>`. */
+  /** What each member eats a day outside the menu, for the total of the day; only who has something (RN-ALI-CARDAPIO-016). */
+  readonly dailyTotals?: Readonly<Record<string, Macros>>;
+  /** Codes the clients write from the catalog (DEC-104): `no-targets`, `no-recipes:<meal>`, `repeated-recipes`, `empty-meal:<date>:<meal>`, `restrictions:<allergen:x|diet:y>,...`, `coverage:<memberId>:<date>:<macro>:<percent>`. */
   readonly warnings: ReadonlyArray<string>;
   /** Targets used, frozen when the menu is approved (RN-ALI-CARDAPIO-010). */
   readonly approvedTargets: Readonly<Record<string, Targets>> | null;
@@ -95,6 +99,20 @@ export interface WeeklyMenu {
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedAt: string;
+  readonly version: number;
+}
+
+/**
+ * What is left of a menu the family discarded (RN-ALI-CARDAPIO-025), in the record of its week: nothing of what was planned.
+ * It keeps the version, so the next menu of the week goes on from it and no copy of the old one passes the projection.
+ */
+export interface DiscardedMenu {
+  readonly familyId: string;
+  readonly menuId: string;
+  readonly weekStart: string;
+  readonly status: 'discarded';
+  readonly discardedBy: string;
+  readonly discardedAt: string;
   readonly version: number;
 }
 
@@ -155,7 +173,7 @@ export const effectiveKcal = (t: Targets | null): number | null => {
 export const samePlan = (a: Targets | null | undefined, b: Targets): boolean =>
   !!a && effectiveKcal(a) === effectiveKcal(b) && a.proteinG === b.proteinG && a.carbsG === b.carbsG && a.fatG === b.fatG;
 
-const dailyTotal = (m: MenuMember, key: keyof Macros): number => (m.dailyFoods ?? []).reduce((sum, f) => sum + f.values[key], 0);
+export const dailyTotal = (m: MenuMember, key: keyof Macros): number => (m.dailyFoods ?? []).reduce((sum, f) => sum + f.values[key], 0);
 
 /** RN-ALI-CARDAPIO-016: what is left of a target for the menu's meals. Zero or less gives the minimum serving. */
 const leftForMenu = (m: MenuMember, key: 'kcal' | 'proteinG'): number | null => {
@@ -169,6 +187,8 @@ export type Dish = Pick<Recipe, 'recipeId' | 'name' | 'servings' | 'meals' | 'pr
   readonly food?: PlannedFood;
   /** What one serving takes of each food to buy, when the dish has composite foods (`withOpenComposites`). */
   readonly toBuy?: ReadonlyArray<DishIngredient>;
+  /** The ingredients of one serving of a composite food (RN-ALI-DIARIO-021). */
+  readonly parts?: ReadonlyArray<DishPart>;
 };
 
 /** Warnings a member dismissed on one version of a menu: they come back when it changes (RN-ALI-CARDAPIO-015). */
@@ -197,13 +217,12 @@ export interface FoodMenuMeals {
 export const menuMealsOf = (meals: ReadonlyArray<Meal>): Meal[] => MEALS.filter((m) => meals.includes(m));
 
 /** RN-ALI-ALIMENTO-021: one serving in the default measure, in the marked meals. No preparation time is known. */
-export const dishOfFood = (food: FoodValues & { readonly foodId: string }, meals: ReadonlyArray<Meal>): Dish => ({
-  ...foodSnapshot(food),
-  servings: 1,
-  meals,
-  prepMinutes: null,
-  ingredients: [{ foodId: food.foodId }],
-});
+export const dishOfFood = (food: FoodValues & Pick<FamilyFood, 'composition'> & { readonly foodId: string }, meals: ReadonlyArray<Meal>): Dish => {
+  const snapshot = foodSnapshot(food);
+  const { basis, measureId, quantity } = snapshot.food!;
+  const parts = partsOfFood(food, computeFromBasis(basis, measureId, quantity).baseAmount!);
+  return { ...snapshot, servings: 1, meals, prepMinutes: null, ingredients: [{ foodId: food.foodId }], ...(parts.length > 0 ? { parts } : {}) };
+};
 
 /** RN-ALI-RECEITA-007: a recipe with at least one ingredient and one serving, in the meals it applies to. */
 export const eligible = (recipe: Dish, meal: Meal): boolean => recipe.ingredients.length > 0 && recipe.servings >= 1 && recipe.meals.includes(meal);
@@ -259,6 +278,13 @@ const flexibleIngredients = (r: Dish): FlexibleIngredient[] => {
   });
 };
 
+/** The ingredients that are not flexible, without the nutrients: the menu is one DynamoDB item (`partsOfPlanned`). */
+const otherIngredients = (r: Dish): Pick<RecipeSnapshot, 'otherIngredients'> => {
+  const parts = r.food ? r.parts : partsOf({ servings: r.servings, ingredients: r.ingredients.filter((i) => 'baseAmount' in i) });
+  if (!parts) return {};
+  return { otherIngredients: parts.filter((p) => !p.flexible).map(({ nutrients: _nutrients, flexible: _flexible, ...part }) => part) };
+};
+
 export const snapshotOf = (r: Dish): RecipeSnapshot => ({
   recipeId: r.recipeId,
   name: r.name,
@@ -269,6 +295,7 @@ export const snapshotOf = (r: Dish): RecipeSnapshot => ({
   ...(r.food ? { food: r.food } : {}),
   ...(r.food && !r.toBuy ? {} : { ingredientsPerServing: r.toBuy ?? ingredientsPerServing(r) }),
   ...(r.ingredients.some((i) => 'baseAmount' in i && i.flexible) ? { flexibleIngredients: flexibleIngredients(r) } : {}),
+  ...otherIngredients(r),
 });
 
 /**
@@ -286,13 +313,20 @@ export function autoServing(member: MenuMember, recipe: Pick<RecipeSnapshot, 'pe
   return 1;
 }
 
-/** Servings of a meal: manual ones kept, the others recomputed with the current targets (RN-ALI-CARDAPIO-009). */
+/**
+ * Servings of a meal: manual ones kept, the others recomputed with the current targets (RN-ALI-CARDAPIO-009). A recipe
+ * with a flexible ingredient stays at one serving: what changes is the ingredient (RN-ALI-CARDAPIO-019).
+ */
 export function servingsFor(members: ReadonlyArray<MenuMember>, recipe: RecipeSnapshot, meal: Meal, withLateSnack: boolean, keep: ReadonlyArray<MemberServing> = []): MemberServing[] {
   return members.map((m) => {
     const manual = keep.find((s) => s.memberId === m.memberId && s.manual);
-    return manual ?? { memberId: m.memberId, servings: autoServing(m, recipe, meal, withLateSnack), manual: false };
+    return manual ?? { memberId: m.memberId, servings: recipe.flexibleIngredients?.length ? 1 : autoServing(m, recipe, meal, withLateSnack), manual: false };
   });
 }
+
+/** RN-ALI-CARDAPIO-009: in a swap, the serving, or the flexible ingredients of one serving, keep the calories the member had. */
+const servingForKcal = (recipe: RecipeSnapshot, kcal: number): number =>
+  recipe.flexibleIngredients?.length || recipe.perServing.kcal <= 0 ? 1 : clamp(roundStep(kcal / recipe.perServing.kcal));
 
 /** The amounts set by hand that still make sense: the ingredient is still a flexible one of the dish. */
 const manualAmounts = ({ recipe }: Pick<MenuMeal, 'recipe'>, { ingredientAmounts, manualIngredients }: MemberServing): Record<string, number> =>
@@ -306,24 +340,52 @@ const withAmounts = ({ memberId, servings, manual }: MemberServing, amounts: Rea
   ...(byHand.length > 0 ? { manualIngredients: byHand } : {}),
 });
 
+/** How a day is fitted, besides the flexible ingredients. */
+interface FitOptions {
+  /** The servings of the recipes without a flexible ingredient may move too, when the flexible ones are not enough. */
+  readonly tuneServings?: boolean;
+  /** Where the flexible ingredients of a swapped meal start, by member (RN-ALI-CARDAPIO-009). */
+  readonly from?: { readonly meal: Meal; readonly amounts: ReadonlyMap<string, Readonly<Record<string, number>>> };
+}
+
 /** The meals of one day with the flexible ingredients of a member fitted to the target; the amounts set by hand stay. */
-const fitMemberDay = (meals: ReadonlyArray<MenuMeal>, member: MenuMember): MenuMeal[] => {
+const fitMemberDay = (meals: ReadonlyArray<MenuMeal>, member: MenuMember, { tuneServings = false, from }: FitOptions): MenuMeal[] => {
   const day = meals.map((meal) => {
     const serving = meal.servings.find((s) => s.memberId === member.memberId);
     if (!serving) return { meal, serving, free: [] as Adjustable[] };
     const amounts = manualAmounts(meal, serving);
     const plain = withAmounts(serving, amounts, Object.keys(amounts));
-    const free = (meal.recipe.flexibleIngredients ?? []).filter((i) => !(i.foodId in amounts)).map((ingredient) => ({ ingredient, amount: amountEaten(ingredient, plain) }));
+    const starts = from?.meal === meal.meal && !serving.manual ? from.amounts.get(member.memberId) : undefined;
+    const free = (meal.recipe.flexibleIngredients ?? [])
+      .filter((i) => !(i.foodId in amounts))
+      .map((ingredient): Adjustable => ({ ingredient, amount: amountEaten(ingredient, plain), ...(starts ? { from: starts[ingredient.foodId]! } : {}) }));
     return { meal, serving: plain, free };
   });
-  const total = (key: keyof Macros) => day.reduce((sum, { meal, serving }) => sum + (serving ? eatenOf(meal.recipe, serving)[key] : 0), dailyTotal(member, key));
-  const { targets } = member;
   const free = day.flatMap((d) => d.free);
-  const fitted = targets
-    ? fitToTargets(free, { kcal: total('kcal'), proteinG: total('proteinG'), carbsG: total('carbsG'), fatG: total('fatG') }, { kcal: effectiveKcal(targets), proteinG: targets.proteinG, carbsG: targets.carbsG, fatG: targets.fatG })
-    : free.map((f) => f.amount);
-  const next = new Map(free.map((f, i) => [f, fitted[i]!]));
-  return day.map(({ meal, serving, free: own }) => {
+  const { targets } = member;
+  const goals = targets && { kcal: effectiveKcal(targets), proteinG: targets.proteinG, carbsG: targets.carbsG, fatG: targets.fatG };
+  const fit = (servings: ReadonlyArray<MemberServing | undefined>) => {
+    if (!goals) return { amounts: free.map((f) => f.amount), distance: 0 };
+    const total = (key: keyof Macros) => day.reduce((sum, { meal }, i) => sum + (servings[i] ? eatenOf(meal.recipe, servings[i])[key] : 0), dailyTotal(member, key));
+    return fitDay(free, { kcal: total('kcal'), proteinG: total('proteinG'), carbsG: total('carbsG'), fatG: total('fatG') }, goals);
+  };
+  let servings = day.map((d) => d.serving);
+  let fitted = fit(servings);
+  // RN-ALI-CARDAPIO-019: the servings already count on the flexible ingredients, so they only move when these fall short,
+  // a quarter at a time, the one that helps the day the most first.
+  while (tuneServings && fitted.distance > 0) {
+    const moves = day.flatMap(({ meal, serving }, i) => {
+      if (!serving || serving.manual || meal.recipe.flexibleIngredients?.length) return [];
+      const now = servings[i]!.servings;
+      return [now - SERVING_STEP, now + SERVING_STEP].filter((n) => n >= SERVING_MIN && n <= SERVING_MAX).map((n) => servings.map((s, j) => (j === i ? { ...s!, servings: n } : s)));
+    });
+    const best = moves.map((next) => ({ next, fitted: fit(next) })).reduce<{ next: typeof servings; fitted: typeof fitted } | null>((a, b) => (a && a.fitted.distance <= b.fitted.distance ? a : b), null);
+    if (!best || best.fitted.distance >= fitted.distance) break;
+    ({ next: servings, fitted } = best);
+  }
+  const next = new Map(free.map((f, i) => [f, fitted.amounts[i]!]));
+  return day.map(({ meal, free: own }, i) => {
+    const serving = servings[i];
     if (!serving) return meal;
     const changed = own.filter((f) => next.get(f) !== f.amount).map((f) => [f.ingredient.foodId, next.get(f)!] as const);
     const mine = withAmounts(serving, { ...serving.ingredientAmounts, ...Object.fromEntries(changed) }, serving.manualIngredients ?? []);
@@ -331,12 +393,12 @@ const fitMemberDay = (meals: ReadonlyArray<MenuMeal>, member: MenuMember): MenuM
   });
 };
 
-/** RN-ALI-CARDAPIO-017: the flexible ingredients of these days, one day at a time, for every member. */
-export const fitDays = (meals: ReadonlyArray<MenuMeal>, members: ReadonlyArray<MenuMember>, dates: ReadonlyArray<string>): MenuMeal[] => {
+/** RN-ALI-CARDAPIO-017, -019: the flexible ingredients of these days, one day at a time, for every member. */
+export const fitDays = (meals: ReadonlyArray<MenuMeal>, members: ReadonlyArray<MenuMember>, dates: ReadonlyArray<string>, options: FitOptions = {}): MenuMeal[] => {
   const byDate = new Map<string, MenuMeal[]>();
   for (const meal of meals) byDate.set(meal.date, [...(byDate.get(meal.date) ?? []), meal]);
   return [...byDate].flatMap(([date, day]) =>
-    dates.includes(date) && day.some((m) => m.recipe.flexibleIngredients) ? members.reduce((fitted, member) => fitMemberDay(fitted, member), day) : day,
+    dates.includes(date) && day.some((m) => m.recipe.flexibleIngredients) ? members.reduce((fitted, member) => fitMemberDay(fitted, member, options), day) : day,
   );
 };
 
@@ -371,14 +433,17 @@ export function coverageOf(meals: ReadonlyArray<MenuMeal>, members: ReadonlyArra
   return out;
 }
 
-/** RN-ALI-CARDAPIO-007: per member and day with meals, the macro furthest outside 90-110%. */
+/** RN-ALI-CARDAPIO-007: per member and day with meals, the macro furthest outside 90-110%, or the calories when every macro is met. */
 export function coverageWarnings(coverage: ReadonlyArray<Coverage>, meals: ReadonlyArray<MenuMeal>): string[] {
   const days = new Set(meals.map((m) => m.date));
   const found: Array<{ code: string; distance: number }> = [];
   for (const c of coverage) {
     if (!days.has(c.date)) continue;
     const macros = (['protein', 'carbs', 'fat'] as const).filter((k) => c.percent[k] !== undefined);
-    const checked: Array<readonly [string, number]> = macros.length > 0 ? macros.map((k) => [k, c.percent[k]!] as const) : [['kcal', c.percent.kcal]];
+    const out = macros.filter((k) => metDistance(c.percent[k]!) > 0);
+    // Without a calorie target the calories are 0%, which is not a target missed.
+    const calories: Array<readonly [string, number]> = c.percent.kcal > 0 ? [['kcal', c.percent.kcal]] : [];
+    const checked = out.length > 0 ? out.map((k) => [k, c.percent[k]!] as const) : calories;
     let worst: readonly [string, number] | null = null;
     let distance = 0;
     for (const [k, p] of checked) {
@@ -393,7 +458,7 @@ export function coverageWarnings(coverage: ReadonlyArray<Coverage>, meals: Reado
   return found.sort((a, b) => b.distance - a.distance || a.code.localeCompare(b.code)).map((f) => f.code);
 }
 
-/** Keeps the general warnings first and the coverage ones after, up to 20 (contract limit). */
+/** Keeps the general warnings first and the coverage ones after, up to the contract limit. */
 const limitWarnings = (general: ReadonlyArray<string>, coverage: ReadonlyArray<string>) => [...general, ...coverage].slice(0, WARNINGS_MAX);
 
 const generalWarnings = (warnings: ReadonlyArray<string>) => warnings.filter((w) => !w.startsWith('coverage:'));
@@ -401,7 +466,12 @@ const generalWarnings = (warnings: ReadonlyArray<string>) => warnings.filter((w)
 /** Menu with its coverage and coverage warnings recomputed (the general warnings of the generation stay). */
 export function withCoverage(menu: WeeklyMenu, members: ReadonlyArray<MenuMember>): WeeklyMenu {
   const coverage = coverageOf(menu.meals, members, menu.weekStart);
-  return { ...menu, coverage, warnings: limitWarnings(generalWarnings(menu.warnings), coverageWarnings(coverage, menu.meals)) };
+  const dailyTotals = Object.fromEntries(
+    members.filter((m) => m.dailyFoods?.length).map((m) => [m.memberId, { kcal: dailyTotal(m, 'kcal'), proteinG: dailyTotal(m, 'proteinG'), carbsG: dailyTotal(m, 'carbsG'), fatG: dailyTotal(m, 'fatG') }]),
+  );
+  const filled = new Set(menu.meals.map((m) => `${EMPTY_MEAL}${m.date}:${m.meal}`));
+  const general = generalWarnings(menu.warnings).filter((w) => !filled.has(w));
+  return { ...menu, coverage, dailyTotals, warnings: limitWarnings(general, coverageWarnings(coverage, menu.meals)) };
 }
 
 /**
@@ -448,6 +518,18 @@ const breaks = (recipe: Dish, weekday: Weekday, constraints: ReadonlyArray<MenuC
     return [];
   });
 
+/** What was decided before generating, step by step (RF-ALI-CARDAPIO-016). */
+export interface WeekPlan {
+  /** The dish of each `slotKey`, `null` for a meal that is not planned; the others follow `missing`. */
+  readonly chosen: ReadonlyMap<string, Dish | null>;
+  readonly missing: 'complete' | 'empty';
+  /** The replaced menu: its days that are over stay as they were, unless someone chose for them. */
+  readonly past?: { readonly before: string; readonly meals: ReadonlyArray<MenuMeal> };
+}
+
+/** Warning of a meal left without a choice: it goes when the meal gets a dish (RN-ALI-CARDAPIO-022). */
+const EMPTY_MEAL = 'empty-meal:';
+
 /**
  * RN-ALI-CARDAPIO-003, -006, -007: fills each planned meal of each day with an eligible dish, a recipe or a marked food
  * ("recipe" below stands for both). Order: the meals of the
@@ -463,6 +545,7 @@ export function planMeals(input: {
   readonly constraints?: ReadonlyArray<MenuConstraint> | undefined;
   /** Category of a food of the ingredients (for `exclude_category`). */
   readonly categoryOf?: ((foodId: string) => string | null) | undefined;
+  readonly plan?: WeekPlan | undefined;
 }): { meals: MenuMeal[]; warnings: string[] } {
   const slots = [...PLANNED_MEALS, ...(input.includeLateSnack ? [LATE_SNACK] : [])];
   const withTargets = input.members.filter((m) => effectiveKcal(m.targets) !== null);
@@ -481,6 +564,9 @@ export function planMeals(input: {
   const miss = (i: number, reason: string) => {
     if (!unmet.has(i)) unmet.set(i, reason);
   };
+  const { chosen: decided, missing, past } = input.plan ?? { chosen: new Map<string, Dish | null>(), missing: 'complete' as const, past: undefined };
+  const kept = (date: string) => !!past && date < past.before && !slots.some((meal) => decided.has(`${date}|${meal}`));
+  if (past) meals.push(...past.meals.filter((m) => kept(m.date)));
   // Pins first (RN-IA-CARDAPIO-001): the recipe asked for that day and meal, if everyone can eat it.
   const pins = new Map<string, Dish>();
   constraints.forEach((c, i) => {
@@ -490,19 +576,27 @@ export function planMeals(input: {
     if (!recipe) return miss(i, 'recipe-not-found');
     if (recipe.ingredients.length === 0 || recipe.servings < 1 || !slots.includes(c.meal)) return miss(i, 'recipe-not-eligible');
     if (input.members.some((m) => restrictionWarnings(recipe, m.restrictions).length > 0)) return miss(i, 'restricted');
-    if (pins.has(key)) return miss(i, 'slot-taken');
+    if (pins.has(key) || decided.has(`${weekDays(input.weekStart)[WEEKDAYS.indexOf(c.weekday)]!}|${c.meal}`)) return miss(i, 'slot-taken');
     pins.set(key, recipe);
   });
+  for (const recipe of decided.values()) if (recipe) uses.set(recipe.recipeId, (uses.get(recipe.recipeId) ?? 0) + 1);
   for (const recipe of pins.values()) uses.set(recipe.recipeId, (uses.get(recipe.recipeId) ?? 0) + 1);
   for (const [dayIndex, date] of weekDays(input.weekStart).entries()) {
-    const usedToday = new Set<string>();
+    if (kept(date)) continue;
+    const usedToday = new Set(slots.flatMap((meal) => decided.get(`${date}|${meal}`)?.recipeId ?? []));
     const weekday = WEEKDAYS[dayIndex]!;
     for (const meal of slots) {
-      const pinned = pins.get(`${dayIndex}|${meal}`);
+      const choice = decided.get(`${date}|${meal}`);
+      if (choice === null) continue;
+      const pinned = choice ?? pins.get(`${dayIndex}|${meal}`);
       if (pinned) {
         usedToday.add(pinned.recipeId);
         const recipe = snapshotOf(pinned);
         meals.push({ date, meal, recipe, servings: servingsFor(input.members, recipe, meal, input.includeLateSnack) });
+        continue;
+      }
+      if (missing === 'empty') {
+        warnings.add(`${EMPTY_MEAL}${date}:${meal}`);
         continue;
       }
       const forMeal = byName.filter((r) => eligible(r, meal));
@@ -563,10 +657,13 @@ export function newMenu(input: {
   readonly previousVersion: number;
   readonly constraints?: ReadonlyArray<MenuConstraint> | undefined;
   readonly categoryOf?: ((foodId: string) => string | null) | undefined;
+  readonly plan?: WeekPlan | undefined;
 }): WeeklyMenu {
   if (!input.recipes.some((r) => r.ingredients.length > 0 && r.servings >= 1)) fail('no-recipes', 'The family has no recipe or marked food to plan with.');
   const { meals: planned, warnings } = planMeals(input);
-  const meals = fitDays(planned, input.members, weekDays(input.weekStart));
+  const old = new Set(input.plan?.past?.meals);
+  const toFit = weekDays(input.weekStart).filter((date) => !planned.some((m) => m.date === date && old.has(m)));
+  const meals = fitDays(planned, input.members, toFit, { tuneServings: true });
   const at = input.now.toISOString();
   return withCoverage(
     {
@@ -616,7 +713,7 @@ const touch = (menu: WeeklyMenu, slots: ReadonlyArray<{ date: string; meal: Meal
  */
 export function updateMeal(
   menu: WeeklyMenu,
-  input: { readonly date: string; readonly meal: Meal; readonly recipe?: RecipeSnapshot; readonly servings?: ReadonlyArray<{ memberId: string; servings: number }>; readonly ingredientAmounts?: ReadonlyArray<IngredientAmount> },
+  input: { readonly date: string; readonly meal: Meal; readonly recipe?: RecipeSnapshot; readonly servings?: ReadonlyArray<{ memberId: string; servings: number }>; readonly ingredientAmounts?: ReadonlyArray<IngredientAmount>; readonly recalculate?: ReadonlyArray<string> },
   members: ReadonlyArray<MenuMember>,
   by: string,
   now: Date,
@@ -624,7 +721,8 @@ export function updateMeal(
   inWeek(menu, input.date);
   const current = menu.meals.find((m) => sameSlot(m, input));
   let meals: MenuMeal[];
-  if (!input.recipe && !input.servings && !input.ingredientAmounts) {
+  let from: FitOptions['from'];
+  if (!input.recipe && !input.servings && !input.ingredientAmounts && !input.recalculate) {
     if (!current) fail('meal-not-found', 'The menu has no such meal.', 404);
     meals = menu.meals.filter((m) => m !== current);
   } else {
@@ -634,14 +732,19 @@ export function updateMeal(
       if (!(s.servings >= SERVING_MIN && s.servings <= SERVING_MAX) || roundStep(s.servings) !== s.servings) fail('invalid-servings', 'Servings go from 0.5 to 3 in steps of 0.25.');
       return { memberId: s.memberId, servings: s.servings, manual: true };
     });
-    const keep = [...manual, ...(current?.servings ?? []).filter((s) => s.manual && !manual.some((x) => x.memberId === s.memberId))];
-    // Another recipe drops the amounts set by hand, like generating again does.
-    const same = current?.recipe.recipeId === recipe.recipeId ? current.servings : [];
+    // "Voltar ao calculado" forgets what was set by hand for these members; another recipe, only the amounts of the old one.
+    const kept = (current?.servings ?? []).filter((s) => !input.recalculate?.includes(s.memberId));
+    const swapped = current !== undefined && current.recipe.recipeId !== recipe.recipeId;
+    const same = swapped ? [] : kept;
+    const keep = [...manual, ...kept.filter((s) => s.manual && !manual.some((x) => x.memberId === s.memberId))];
+    const had = swapped ? current.servings.filter((s) => members.some((m) => m.memberId === s.memberId && m.targets)) : [];
     for (const { memberId, foodId } of input.ingredientAmounts ?? []) {
       if (!members.some((m) => m.memberId === memberId)) fail('member-not-found', 'Member not found in this family.', 404);
       if (!recipe.flexibleIngredients?.some((i) => i.foodId === foodId)) fail('ingredient-not-flexible', 'Only the flexible ingredients of the recipe change for each member.');
     }
-    const servings = servingsFor(members, recipe, input.meal, menu.includeLateSnack, keep).map((serving) => {
+    const servings = servingsFor(members, recipe, input.meal, menu.includeLateSnack, keep).map((auto) => {
+      const old = had.find((s) => s.memberId === auto.memberId);
+      const serving = old && !auto.manual ? { ...auto, servings: servingForKcal(recipe, eatenOf(current!.recipe, old).kcal) } : auto;
       const before = same.find((s) => s.memberId === serving.memberId);
       const amounts = {
         ...(before ? manualAmounts({ recipe }, before) : {}),
@@ -649,10 +752,41 @@ export function updateMeal(
       };
       return withAmounts(serving, amounts, Object.keys(amounts));
     });
+    if (current && swapped && recipe.flexibleIngredients?.length) {
+      from = { meal: input.meal, amounts: new Map(had.map((s) => [s.memberId, amountsForKcal(recipe, eatenOf(current.recipe, s).kcal)])) };
+    }
     meals = [...menu.meals.filter((m) => m !== current), { date: input.date, meal: input.meal, recipe, servings }].sort(bySlot);
   }
-  return withCoverage({ ...menu, meals: fitDays(meals, members, [input.date]), ...touch(menu, [input], by, now) }, members);
+  return withCoverage({ ...menu, meals: fitDays(meals, members, [input.date], from ? { from } : {}), ...touch(menu, [input], by, now) }, members);
 }
+
+/**
+ * RF-ALI-CARDAPIO-019 / RN-ALI-CARDAPIO-024: takes every meal of a day out of the menu. The other days stay as they are, and
+ * the day has no warning of an empty meal: it was emptied on purpose.
+ */
+export function clearDay(menu: WeeklyMenu, date: string, members: ReadonlyArray<MenuMember>, by: string, now: Date): { readonly menu: WeeklyMenu; readonly cleared: ReadonlyArray<MenuMeal> } {
+  inWeek(menu, date);
+  const cleared = menu.meals.filter((m) => m.date === date);
+  if (cleared.length === 0) fail('day-already-empty', 'The day has no meals in the menu.');
+  const kept = {
+    ...menu,
+    meals: menu.meals.filter((m) => m.date !== date),
+    warnings: menu.warnings.filter((w) => !w.startsWith(`${EMPTY_MEAL}${date}:`)),
+    ...touch(menu, cleared, by, now),
+  };
+  return { menu: withCoverage(kept, members), cleared };
+}
+
+/** RF-ALI-CARDAPIO-020: the record of the week after the menu is discarded. */
+export const discard = ({ familyId, menuId, weekStart, version }: WeeklyMenu, by: string, now: Date): DiscardedMenu => ({
+  familyId,
+  menuId,
+  weekStart,
+  status: 'discarded',
+  discardedBy: by,
+  discardedAt: now.toISOString(),
+  version: version + 1,
+});
 
 /** RF-ALI-CARDAPIO-010 / RN-ALI-CARDAPIO-012: copies a meal (recipe and servings) to other slots of the same week. */
 export function duplicateMeal(
@@ -681,7 +815,7 @@ export function copyOfWeek(
 ): WeeklyMenu {
   const offset = Math.round((Date.parse(`${input.weekStart}T00:00:00Z`) - Date.parse(`${source.weekStart}T00:00:00Z`)) / 86_400_000);
   const copied = source.meals.map((m): MenuMeal => ({ date: addDays(m.date, offset), meal: m.meal, recipe: m.recipe, servings: servingsFor(input.members, m.recipe, m.meal, source.includeLateSnack) }));
-  const meals = fitDays(copied, input.members, weekDays(input.weekStart));
+  const meals = fitDays(copied, input.members, weekDays(input.weekStart), { tuneServings: true });
   const at = input.now.toISOString();
   return withCoverage(
     {

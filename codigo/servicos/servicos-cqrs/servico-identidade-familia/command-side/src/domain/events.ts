@@ -2,7 +2,7 @@
 // (thin events: ids and enums, no personal data except what the contract carries). The CloudEvent envelope is
 // built by the outbox adapter.
 
-import type { InviteType, MemberKind, MemberRole } from './model.ts';
+import type { InviteType, McpAccessCause, MemberKind, MemberRole } from './model.ts';
 import type { PreferenceField } from './preferences.ts';
 import type { Reveal } from './reveal.ts';
 
@@ -14,6 +14,13 @@ export interface AccountInFamily {
   readonly userId: string;
   readonly familyId?: string | undefined;
   readonly memberId?: string | undefined;
+}
+
+/** The member an access to the MCP is of. */
+interface McpAccessMember {
+  readonly familyId: string;
+  readonly memberId: string;
+  readonly userId: string;
 }
 
 export interface EventDataMap {
@@ -56,6 +63,12 @@ export interface EventDataMap {
   readonly MemberRemoved: { readonly memberId: string; readonly kind: MemberKind };
   readonly MemberLeft: { readonly memberId: string; readonly kind: MemberKind };
   readonly SensitiveDataRevealed: Reveal;
+  readonly McpNoticeAccepted: McpAccessMember & { readonly noticeVersion: number };
+  readonly McpNoticeWithdrawn: McpAccessMember;
+  readonly McpClientConnected: McpAccessMember & { readonly connectionId: string };
+  readonly McpClientDisconnected: McpAccessMember & { readonly connectionId: string; readonly cause: 'member' | 'notice_withdrawn' | 'access_revoked' };
+  readonly MemberMcpAccessGranted: McpAccessMember;
+  readonly MemberMcpAccessRevoked: McpAccessMember & { readonly cause: McpAccessCause };
 }
 
 export type EventName = keyof EventDataMap;
@@ -72,6 +85,8 @@ export interface DomainEvent<N extends EventName = EventName> {
   readonly familyId: string;
   readonly occurredAt: string;
   readonly data: EventDataMap[N];
+  /** A consequence that nobody asked for: it goes out as done by the system, whoever sent the command. */
+  readonly actor?: 'system' | undefined;
 }
 
 export type AnyDomainEvent = { [N in EventName]: DomainEvent<N> }[EventName];

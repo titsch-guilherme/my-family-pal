@@ -170,6 +170,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
         causationId: envelope.idempotency.key,
         actorType: actor.type,
         actorId: actor.userId,
+        origin: actor.origin,
       };
       const aggregate = plan.batchable ? { kind: plan.batchable, id: plan.aggregateId(result) } : undefined;
       await commitChange(deps.repo, { familyId: plan.familyId, meta }, change, envelope.idempotency.recordFor(output), aggregate);
@@ -474,7 +475,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         apply: (work, dir, actor) => {
           const saved = sessions.finishSession(work, dir, actor, body);
           const session = work.get('SESSION', saved.sessionId) as Session;
-          return { sessionId: saved.sessionId, summary: finishSummary(work, session, env.locale, saved.createdWorkoutId) };
+          return { sessionId: saved.sessionId, summary: finishSummary(work, session, env.locale, saved) };
         },
         aggregateId: (r) => r.sessionId,
         result: (r) => r.summary,
