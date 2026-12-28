@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 8f1d14c67bee2a9e
-atualizado: 2026-12-12
+base: 04c2d9c06adf2085
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-PROGRESSO-004 · servico-saude — Excluir registro
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-42 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -83,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-PROGRESSO-004` | `3f537365dfe2928b` |
-| Cenário | `Exclusão confirmada` | `175891a83c7f5a01` |
+| Cenário | `Exclusão confirmada` | `bb38ac2a5954ea84` |
 | Cenário | `Registro inicial` | `4f6490b6d55cabc9` |
 | RN | `RN-SAU-PROGRESSO-004` | `108261bb3b5e35f0` |
 | RN | `RN-SAU-PROGRESSO-006` | `47223a6baba0c5f3` |
@@ -104,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-28 | base alterada; status implementada → a atualizar | Cenário `Exclusão confirmada` (175891a8→bb38ac2a) |
+| 2026-12-28 | status a atualizar → implementada |  |
