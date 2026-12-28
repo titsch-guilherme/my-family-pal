@@ -68,6 +68,25 @@ describe('RF-ALI-DIARIO-005 Registrar uma receita da família', () => {
       await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
     });
 
+    it('[RF-ALI-DIARIO-005] C01 quantidade apagada enquanto a receita chega: não registra a antiga', async () => {
+      let arrive = () => {};
+      const waiting = new Promise<void>((resolve) => (arrive = resolve));
+      const h = await open({
+        getRecipe: async (...args) => waiting.then(() => fake().getRecipe(...args)),
+        getDietaryRestrictions: async () => ({ diet: null, restrictions: [], excludedAllergens: [] }),
+      });
+      log();
+      type('Quanto?', '');
+      arrive();
+      await waitFor(() => expect(h.client.isFetching()).toBe(0));
+      expect(h.calls.logFood).not.toHaveBeenCalled();
+      type('Quanto?', '2');
+      expect(h.calls.logFood).not.toHaveBeenCalled();
+      log();
+      await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
+      expect(h.calls.logFood.mock.calls[0]![1]).toMatchObject({ items: [{ recipeId: CURRY, quantity: 2 }] });
+    });
+
     it.each(['getRecipe', 'getDietaryRestrictions'] as const)('[RF-ALI-DIARIO-005] C01 sem %s, não registra e avisa; quando a leitura volta, pergunta', async (read) => {
       let down = true;
       const real = fake()[read] as (...args: unknown[]) => Promise<never>;

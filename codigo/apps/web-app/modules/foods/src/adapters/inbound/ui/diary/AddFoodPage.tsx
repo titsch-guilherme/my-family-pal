@@ -646,7 +646,10 @@ function HowMuchScreen(props: {
     for (const read of [source, own]) if (!read.data && !read.isFetching) void read.refetch();
   };
   useEffect(() => {
-    if (!asked || source.isFetching || own.isFetching) return;
+    if (!asked) return;
+    // The quantity was cleared while the reads were on their way: there is nothing to log.
+    if (q === null) return setAsked(false);
+    if (source.isFetching || own.isFetching) return;
     setAsked(false);
     // An item deleted meanwhile has nothing to warn about: the service answers for it.
     const deleted = /-not-found$/.test(errorCode(source.error) ?? '');
