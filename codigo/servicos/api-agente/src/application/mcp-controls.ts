@@ -4,7 +4,7 @@ import type { TeamControlsReader } from '../ports/team-controls.ts';
 
 export interface McpControls {
   readonly paused: boolean;
-  /** Confirmation the team requires, by tool (RF-BKO-USOIA-008). Empty until the team has where to set it, as in the assistant. */
+  /** Confirmation the team requires, by tool (ADR-0072, item 3). Empty until the team has where to set it, as in the assistant. */
   readonly levels: Readonly<Record<string, 'none' | 'simple' | 'reinforced'>>;
 }
 
