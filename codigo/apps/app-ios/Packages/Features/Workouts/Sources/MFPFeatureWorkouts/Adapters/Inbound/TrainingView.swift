@@ -414,10 +414,6 @@ public struct TrainingView: View {
                     Button(T.workoutsAddRest) { Task { await model.addRest() } }.buttonStyle(.mfp(.text, fullWidth: false))
                 }
             }
-            if !d.others.isEmpty {
-                FreeWorkoutsBlock(workouts: d.others.map(FreeWorkout.init), now: model.useCases.now, onOpen: { model.open(workoutId: $0) }) { EmptyView() }
-                    .padding(.top, MfpSpace.s1)
-            }
         }
     }
 

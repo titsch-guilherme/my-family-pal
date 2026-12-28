@@ -43,7 +43,8 @@ import ViewInspector
         #expect(m.data?.others.map(\.id) == ["w-legs1"])
         #expect(m.flow.flash == .removedFromPlan(workout: "Pernas 1") && m.tab == .overview)
         let shown = try texts(TrainingView(model: m, sectionNav: AnyView(EmptyView())))
-        #expect(shown.contains("Pernas 1") && !shown.contains("Outros treinos"))
+        // With a plan, the free workouts are only on "Planos de treino" (RF-SAU-TREINO-003 C08, DIV-2440).
+        #expect(!shown.contains("Pernas 1") && !shown.contains("Treinos livres") && shown.contains("Empurrar 1"))
     }
 
     @Test("[RF-SAU-TREINO-017] C02 Tirar do plano semanal")
