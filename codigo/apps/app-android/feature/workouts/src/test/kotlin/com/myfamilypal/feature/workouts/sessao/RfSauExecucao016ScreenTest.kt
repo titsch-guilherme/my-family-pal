@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.session.SessionOverlay
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
@@ -11,6 +12,8 @@ import com.myfamilypal.feature.workouts.fake.SessionSeed
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -79,6 +82,81 @@ class RfSauExecucao016ScreenTest {
         x.advance(20)
         assertEquals(listOf(30, null, null), logged(PLANK))
         assertEquals(RUN, x.current.current)
+    }
+
+    /** The plank and the side plank as a superset: the end of a set of the first takes the screen to the second. */
+    private fun superset() {
+        open(PLANK) { runBlocking { x.w.sessions.toggleSuperset(it, PLANK) } }
+        x.tap("Iniciar contagem")
+        x.advance(17)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 a nota aberta quando a contagem acaba fica no exercicio dela (DIV-2296)`() {
+        superset()
+        compose.runOnIdle { x.vm.openNote(); x.vm.editNote("quadril alto") }
+        x.advance(18)
+        assertEquals(listOf(30, null, null), logged(PLANK))
+        assertEquals(SIDE, x.current.current, "the superset moved on behind the sheet")
+        x.sees("Nota · Prancha", "quadril alto")
+        x.tap("Salvar")
+        assertEquals("quadril alto", x.current.exercises[PLANK].note)
+        assertNull(x.current.exercises[SIDE].note)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 o descanso aberto quando a contagem acaba muda o do exercicio dele (DIV-2296)`() {
+        superset()
+        val before = x.current.exercises.map { it.item.restSeconds }
+        compose.runOnIdle { x.vm.openRest() }
+        x.advance(18)
+        assertEquals(SIDE, x.current.current)
+        compose.runOnIdle { x.vm.changeRest(15) }
+        assertEquals(before.mapIndexed { i, r -> if (i == PLANK) r + 15 else r }, x.current.exercises.map { it.item.restSeconds })
+    }
+
+    /** Only the last set of the plank is still to do, and its clock is about to end. */
+    private fun lastSet() {
+        open(PLANK) { s ->
+            runBlocking {
+                var next = s
+                for (e in listOf(RUN, SIDE)) next = x.w.logAll(next, e)
+                next = x.w.sessions.goTo(next, PLANK)
+                repeat(2) { next = x.w.sessions.skipRest(x.w.sessions.log(next, PLANK, it)) }
+                next
+            }
+        }
+        x.tap("Iniciar contagem")
+        x.advance(17)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 a ultima serie acaba com a nota aberta, e o resumo espera por ela (DIV-2296)`() {
+        lastSet()
+        compose.runOnIdle { x.vm.openNote(); x.vm.editNote("quadril alto") }
+        x.advance(18)
+        assertTrue(x.current.allDone)
+        x.sees("Nota · Prancha", "quadril alto")
+        assertTrue(x.replaced.isEmpty(), "the summary does not take the note away")
+        x.tap("Salvar")
+        assertEquals("quadril alto", x.current.exercises[PLANK].note)
+        assertIs<MfpRoute.WorkoutSummary>(x.replaced.single())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 o historico completo aberto pela folha nao da lugar ao resumo, que abre na volta (DIV-2296)`() {
+        lastSet()
+        compose.runOnIdle { x.vm.openHistory() }
+        x.advance(18)
+        assertTrue(x.current.allDone)
+        compose.runOnIdle { x.vm.fullHistory() }
+        compose.waitForIdle()
+        assertIs<MfpRoute.ExerciseHistory>(x.navigated.single())
+        assertTrue(x.replaced.isEmpty(), "the summary would take the place of the history just opened")
+        // Back from it, the screen of the execution starts again.
+        compose.runOnIdle { x.vm.visible(false); x.vm.visible(true) }
+        compose.waitForIdle()
+        assertIs<MfpRoute.WorkoutSummary>(x.replaced.single())
     }
 
     @Test

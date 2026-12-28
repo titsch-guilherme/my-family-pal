@@ -20,7 +20,7 @@ import Testing
         #expect(food.measures.first?.name == "pacote" && food.measures.first?.baseAmount == 30)
     }
 
-    @Test("[RF-ALI-ALIMENTO-016] C02 Etapas") func rfAliAlimento016C02() async throws {
+    @Test("[RF-ALI-ALIMENTO-016] C02 Cadastro numa página") func rfAliAlimento016C02() async throws {
         let m = await FoodsWorld().form()
         perServing(m)
         // The serving comes first: without it the form does not validate the serving.

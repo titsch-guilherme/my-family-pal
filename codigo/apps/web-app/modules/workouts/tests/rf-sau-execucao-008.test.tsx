@@ -65,6 +65,33 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     expect(fake.state.session.finished[0]!.options).toMatchObject({ updateWorkout: true, useTodayLoadsAsTargets: false });
   });
 
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão', async () => {
+    const fake = await open('/workouts/session/summary?state=resumo', {
+      edit: (f) => {
+        const read = f.library.getWorkout.bind(f.library);
+        f.library.getWorkout = async (...args) => ({ ...(await read(...args)), updatedAt: new Date(Date.now() + 86_400_000).toISOString() });
+      },
+    });
+    await heading('Treino concluído');
+    await waitFor(() => expect(screen.queryByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeNull());
+    expect(screen.queryByRole('checkbox', { name: /Usar as cargas de hoje/ })).toBeNull();
+    await click('Salvar treino');
+    await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
+    expect(fake.state.session.finished[0]!.options).toMatchObject({ updateWorkout: false, useTodayLoadsAsTargets: false });
+    expect(await screen.findByText('Treino salvo. Próximo: Dia 3, Pernas 1.')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: a edição chega com a opção já marcada', async () => {
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    await click(/Atualizar o treino com essas mudanças/, 'checkbox');
+    fake.state.session.changedLater.add(fake.state.session.sessions.get(GUILHERME)!.sessionId);
+    await click('Salvar treino');
+    expect(await screen.findByText('Treino salvo. O treino mudou depois que esta sessão começou. Nada foi atualizado.')).toBeTruthy();
+    expect(fake.state.session.finished).toHaveLength(1);
+    await heading('Treinos');
+  });
+
   it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: treino livre vira treino novo (RN-SAU-EXECUCAO-006)', async () => {
     const fake = await open('/workouts/session/summary', { edit: (f) => f.state.session.sessions.set(GUILHERME, freeToSummarize()) });
     await heading('Treino concluído');

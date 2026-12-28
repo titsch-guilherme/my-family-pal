@@ -351,6 +351,10 @@
         ],
         "description": "Próximo treino do plano ativo depois desta sessão; null sem plano ou sem treino no plano."
       },
+      "workoutUpdated": {
+        "type": "boolean",
+        "description": "O treino recebeu as mudanças ou as cargas pedidas. false quando nada foi pedido, ou quando alguém editou o treino depois que a sessão começou: a sessão é salva e o treino não muda (RN-SAU-EXECUCAO-006)."
+      },
       "createdWorkoutId": {
         "type": [
           "string",

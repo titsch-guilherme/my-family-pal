@@ -170,7 +170,7 @@ class WorkoutUseCases(
 
     suspend fun superset(workoutId: String, exerciseId: String, withAbove: Boolean) = edit(workoutId) { Workouts.makeSuperset(it, exerciseId, withAbove) }
 
-    suspend fun undoSuperset(workoutId: String, group: Int) = edit(workoutId) { Workouts.undoSuperset(it, group) }
+    suspend fun undoSuperset(workoutId: String, exerciseId: String) = edit(workoutId) { Workouts.undoSupersetOf(it, exerciseId) }
 
     suspend fun remove(workoutId: String, exerciseId: String) = edit(workoutId) { Workouts.remove(it, exerciseId) }
 

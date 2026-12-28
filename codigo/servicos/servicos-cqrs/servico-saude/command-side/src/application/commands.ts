@@ -474,7 +474,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         apply: (work, dir, actor) => {
           const saved = sessions.finishSession(work, dir, actor, body);
           const session = work.get('SESSION', saved.sessionId) as Session;
-          return { sessionId: saved.sessionId, summary: finishSummary(work, session, env.locale, saved.createdWorkoutId) };
+          return { sessionId: saved.sessionId, summary: finishSummary(work, session, env.locale, saved) };
         },
         aggregateId: (r) => r.sessionId,
         result: (r) => r.summary,

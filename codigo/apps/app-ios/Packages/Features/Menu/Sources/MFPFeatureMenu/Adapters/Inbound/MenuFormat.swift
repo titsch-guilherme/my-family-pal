@@ -84,6 +84,40 @@ enum MFmt {
         }
     }
 
+    /// Amount of a flexible ingredient without its unit, as its field shows it: "46", or "1,6" in oz. Without the thousands
+    /// separator, which the field would read back as a decimal ("1.250" as 1,25).
+    static func ingredientQuantity(_ value: Double, liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        let us = units.food == .us
+        let shown = us ? UnitConversion.shown(value, liquid ? .floz : .oz) : value.rounded()
+        return shown.formatted(.number.precision(.fractionLength(0...(us ? 1 : 0))).grouping(.never).locale(locale))
+    }
+
+    /// What was typed in the field, kept in g or mL.
+    static func storedIngredient(_ typed: Double, liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> Double {
+        units.food == .us ? UnitConversion.toSi(typed, liquid ? .floz : .oz) : typed
+    }
+
+    /// "46 g", "1,6 oz".
+    static func ingredientAmount(_ value: Double, liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        let unit = units.food == .us ? (liquid ? T.nutritionUnitFlOz : T.nutritionUnitOz) : (liquid ? "mL" : "g")
+        return "\(ingredientQuantity(value, liquid: liquid, units: units)) \(unit)"
+    }
+
+    /// "gramas", "mililitros", "onças".
+    static func ingredientUnitName(liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        if units.food == .us { return liquid ? T.nutritionFluidOunces : T.nutritionOunces }
+        return lower(NutritionNames.universalMeasures.first { $0.id == (liquid ? "milliliter" : "gram") }?.name(pt) ?? (liquid ? "mL" : "g"))
+    }
+
+    /// RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; nil without any.
+    static func ownAmounts(_ ingredients: [FlexibleIngredient], _ memberId: String) -> String? {
+        let own = ingredients.compactMap { i -> String? in
+            guard let mine = i.members.first(where: { $0.memberId == memberId }), mine.adjusted else { return nil }
+            return T.menuAmountOfFood(ingredientAmount(mine.amount, liquid: i.liquid), i.name.prefix(1).lowercased(with: locale) + i.name.dropFirst())
+        }
+        return own.isEmpty ? nil : T.menuOwnAmounts(listText(own))
+    }
+
     static func servingText(_ servings: Double) -> String { num(servings) }
     /// Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app).
     static func servingUnit(_ servings: Double) -> String { (pt ? servings < 2 : servings == 1) ? T.nutritionServing : T.nutritionServings }
@@ -179,11 +213,13 @@ struct WarningView: Equatable, Identifiable {
 }
 
 /// The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
-/// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out. A target changed after
+/// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out, and so are
+/// the ones about someone who left the family, whose name is no longer known (DIV-2121). A target changed after
 /// the draft was generated asks for a new one; a dependent sees only the notice of their own target (RN-ALI-MACRO-009).
 func warningViews(_ codes: [String], context: MenuContext) -> [WarningView] {
     let warnings = codes.compactMap { code in MenuRules.parseWarning(code).map { (code: code, warning: $0) } }
         .filter { context.canEdit || $0.warning == .targetsChanged(memberId: context.memberId) }
+        .filter { w in w.warning.memberId.map { id in context.members.contains { $0.memberId == id } } ?? true }
     var out: [WarningView] = []
     let noTargets = warnings.filter { $0.warning == .noTargets }
     if !noTargets.isEmpty {

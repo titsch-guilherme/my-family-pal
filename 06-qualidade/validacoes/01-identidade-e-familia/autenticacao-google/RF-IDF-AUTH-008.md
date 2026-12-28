@@ -52,6 +52,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Sair da conta | and | mockado (tela no Robolectric Compose) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth008Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Sair da conta | and | E2E (Maestro caixa preta contra dev: sem conexão, e outra conta entra depois) | `codigo/e2e-mobile/flows/01-identidade-e-familia/08-sair-sem-conexao.yaml` | dev | E9 | passou |
 | C01 Sair da conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 Sair da conta não é sair da família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Sair da conta não é sair da família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E4 | passou |
@@ -71,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
 | E8 | 2026-12-27 | `0f73274866` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#897 (branch `claude/sair-sem-conexao-android`), DIV-2165, DIV-2166 e DIV-2210; suíte JVM do app inteira, 3.580 testes, nenhum falhou; capturas `login`, `termos`, `perfil-proprio`, `sair-conta` e `criar-familia` refeitas, todas em 95% ou mais do protótipo. Prova no aparelho na E9 |
 | E9 | 2026-12-27 | `74e5f51939` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#897; jornadas `01/08-sair-sem-conexao` (nova: sai em modo avião e entra com outra conta), `01/01-primeiro-acesso`, `01/07-o-que-o-dependente-com-conta-faz` e `00/01-navegacao-e-dados`, 4 de 4. No mesmo commit, a suíte JVM do app inteira: 3.582 testes, nenhum falhou |
+| E10 | 2026-12-26 | `9899f4db3` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; a conta seguinte não vê o que ficou na memória do app (DIV-1995): Início 59, Receitas 63, Alimentos 201, Cardápio 100 e Família 249. `SignOutCleanupTests` do app Mock ainda por rodar no simulador |
 
 ## 3. RNF verificados junto
 
@@ -93,6 +99,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-26 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E7 |
 | V9 | 2026-12-26 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E7 |
 | V10 | 2026-12-26 | Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | — | C01: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C02: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram | E8 |
+| V11 | 2026-12-26 | Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | — | C01: a DIV-2194 (7bcce1058f) só acrescentou ao protótipo a reautenticação de Excluir conta, com senha ou Google, e o aviso de recusa, e os estados de Sair da conta não mudaram; C02: a DIV-2194 (7bcce1058f) só acrescentou ao protótipo a reautenticação de Excluir conta, com senha ou Google, e o aviso de recusa, e os estados de Sair da conta não mudaram | E10 |
 
 ## 5. Critérios retirados
 

@@ -189,7 +189,7 @@ private fun ProgressHeader(s: HealthSnapshot, member: HealthMember, section: Hea
     val navigator = LocalMfpNavigator.current
     SectionTabs(section, member.id, s.viewerId)
     val visible = HealthAccess.visibleMembers(s)
-    if (visible.isNotEmpty()) {
+    if (visible.size > 1) {
         MemberChips(visible, member.id, s.viewerId) { m ->
             if (m.id != member.id) navigator.navigate(if (m.id == s.viewerId) com.myfamilypal.core.navigation.MfpRoute.Goals else com.myfamilypal.core.navigation.MfpRoute.MemberGoals(m.id))
         }
@@ -557,7 +557,7 @@ fun MeasurementsRoute(memberId: String?, viewModel: MeasurementsViewModel = hilt
     ) {
         SectionTabs(HealthSection.Measures, member.id, s.viewerId)
         val visible = HealthAccess.visibleMembers(s)
-        if (visible.isNotEmpty()) MemberChips(visible, member.id, s.viewerId) { viewModel.selectMember(it.id) }
+        if (visible.size > 1) MemberChips(visible, member.id, s.viewerId) { viewModel.selectMember(it.id) }
         val latest = viewModel.latest(s)
         val lastAssessment = s.assessments.filter { it.memberId == member.id }.maxByOrNull { it.date }
         BoxedSplit(
