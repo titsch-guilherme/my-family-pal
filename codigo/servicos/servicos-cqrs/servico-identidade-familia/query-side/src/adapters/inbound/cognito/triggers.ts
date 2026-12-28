@@ -192,13 +192,29 @@ export interface PreTokenEvent {
   };
 }
 
+/** Login of the member MCP server (ADR-0084). Absent where the environment does not have it. */
+export interface MemberMcpLogin {
+  /** The only scope of its clients, `<address of the server>/use` (DEC-947). */
+  readonly scope: string;
+  /** App client of the E2E (RF-IA-MCP-009); `undefined`: the environment has none. */
+  readonly testClientId: () => Promise<string | undefined>;
+}
+
+/** The test client of the MCP takes test accounts only (RN-IA-MCP-012). */
+export class TestClientOnlyError extends Error {
+  constructor() {
+    super('This client only signs in test accounts.');
+    this.name = 'TestClientOnlyError';
+  }
+}
+
 /**
  * Whether the token goes to an AI client of the member MCP server (ADR-0084). An accepted client is known by the address of
  * its metadata document (CIMD), and an app is never granted the scope of the server: either one is enough, so what Cognito
  * leaves out of an event does not matter.
  */
-const isMcpToken = (event: PreTokenEvent, mcpScope: string | undefined): boolean =>
-  /^https:\/\//.test(event.callerContext?.clientId ?? '') || (mcpScope !== undefined && (event.request.scopes ?? []).includes(mcpScope));
+const isMcpToken = (event: PreTokenEvent, login: MemberMcpLogin | undefined): boolean =>
+  /^https:\/\//.test(event.callerContext?.clientId ?? '') || (login !== undefined && (event.request.scopes ?? []).includes(login.scope));
 
 const allowed = async (allowlist: AllowlistSource, email: string | undefined): Promise<boolean> => {
   const list = await allowlist();
@@ -295,7 +311,7 @@ export const createAccessRecorder =
   };
 
 export const createPreTokenHandler =
-  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled, onAccess: AccessRecorder = async () => {}, mcpScope?: string) =>
+  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled, onAccess: AccessRecorder = async () => {}, mcp?: MemberMcpLogin) =>
   async (event: PreTokenEvent) => {
   const attributes = event.request.userAttributes;
   const userId = attributes.sub;
@@ -310,10 +326,13 @@ export const createPreTokenHandler =
     // Sign-in and refresh of a password-only user end while the flag is off (RN-IDF-SENHA-011); linked users go on.
     throw new PasswordSignInDisabledError();
   }
+  const testClientId = await mcp?.testClientId();
+  const byTestClient = testClientId !== undefined && event.callerContext?.clientId === testClientId;
+  if (byTestClient && !isTestAccount(attributes)) throw new TestClientOnlyError();
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;
   if (user?.block || family?.block) throw new AccountBlockedError();
-  if (isMcpToken(event, mcpScope)) {
+  if (byTestClient || isMcpToken(event, mcp)) {
     // This token stays with an AI client: it only says who the person is, on every renewal too (RN-IA-MCP-003). Without
     // `mfp:uid` the services and the assistant do not take it either.
     event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToSuppress: ['cognito:groups'] } } };

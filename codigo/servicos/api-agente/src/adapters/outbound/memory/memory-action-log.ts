@@ -15,6 +15,10 @@ export class MemoryActionLog implements ActionLog {
     return Promise.resolve();
   }
 
+  writeOnce(record: ActionRecord): Promise<void> {
+    return this.#records.has(record.actionId) ? Promise.resolve() : this.write(record);
+  }
+
   find(userId: string, actionId: string): Promise<ActionRecord | undefined> {
     const record = this.#records.get(actionId);
     return Promise.resolve(record?.userId === userId && record.kind === 'change' ? record : undefined);

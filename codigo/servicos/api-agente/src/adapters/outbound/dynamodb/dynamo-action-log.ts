@@ -31,13 +31,24 @@ export class DynamoActionLog implements ActionLog {
     this.#tableName = tableName;
   }
 
-  async write(record: ActionRecord): Promise<void> {
+  write(record: ActionRecord): Promise<void> {
+    return this.#put(record);
+  }
+
+  async writeOnce(record: ActionRecord): Promise<void> {
+    await this.#put(record, 'attribute_not_exists(PK)').catch((error: unknown) => {
+      const { name, CancellationReasons = [] } = error as { readonly name?: string; readonly CancellationReasons?: ReadonlyArray<{ readonly Code?: string }> };
+      if (name !== 'TransactionCanceledException' || !CancellationReasons.some(({ Code }) => Code === 'ConditionalCheckFailed')) throw error;
+    });
+  }
+
+  async #put(record: ActionRecord, condition?: string): Promise<void> {
     const { actionId, userId, familyId, targetMemberId, kind } = record;
     const ttl = Math.floor(Date.parse(record.occurredAt) / 1000) + RETENTION_SECONDS;
     const scopes: ActionScope[] = [{ userId }, ...(targetMemberId ? [{ familyId, memberId: targetMemberId }] : [])];
     await this.#client.send(
       new TransactWriteCommand({
-        TransactItems: scopes.map((scope) => ({ Put: { TableName: this.#tableName, Item: { PK: keyOf(scope, kind), SK: actionId, ...record, ttl } } })),
+        TransactItems: scopes.map((scope) => ({ Put: { TableName: this.#tableName, Item: { PK: keyOf(scope, kind), SK: actionId, ...record, ttl }, ...(condition ? { ConditionExpression: condition } : {}) } })),
       }),
     );
   }

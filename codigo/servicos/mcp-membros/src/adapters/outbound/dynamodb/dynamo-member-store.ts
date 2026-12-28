@@ -1,4 +1,5 @@
-import { DeleteCommand, GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
+import { DeleteCommand, DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { periodsAt, secondsUntil } from '../../../domain/call-limit.ts';
 import { BURST_MS, FREE_CHANGES, recentChanges } from '../../../domain/confirmation.ts';
 import type { Confirmation, MemberStore } from '../../../ports/member-store.ts';
@@ -7,6 +8,8 @@ import type { Confirmation, MemberStore } from '../../../ports/member-store.ts';
 export interface DocumentClientLike {
   send(command: unknown): Promise<unknown>;
 }
+
+export const createDocumentClient = (): DocumentClientLike => DynamoDBDocumentClient.from(new DynamoDBClient({}));
 
 /** Two at once of the same person: the second one reads again. */
 const ATTEMPTS = 5;

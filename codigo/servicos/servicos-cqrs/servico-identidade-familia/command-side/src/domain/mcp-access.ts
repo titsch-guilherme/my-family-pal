@@ -5,8 +5,8 @@ import type { ClosedMcpConnection, McpAccessCause, McpAccessChange, McpAccessRea
 // Access of one member to the MCP server of the families (ADR-0084, CAP-BKO-MCPMEM). It is off until an operator grants
 // it, and it is kept in the account: whatever takes the person out of the family ends it in the same transaction.
 
-/** Life of a refresh token of the user pool: after it, a connection that was closed can no longer come back. */
-export const CLOSED_CONNECTION_DAYS = 30;
+/** A refresh token of the user pool lives 30 days, and the access token of its last minute 1 hour more: after both, a connection that was closed can no longer come back. */
+export const CLOSED_CONNECTION_DAYS = 31;
 /** As many as the contract of the list shows. */
 const MAX_HISTORY = 100;
 
