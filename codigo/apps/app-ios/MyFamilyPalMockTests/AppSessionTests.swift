@@ -15,7 +15,7 @@ import Testing
     @Test("[RF-IDF-AUTH-010] (DIV-2102) a reautenticação de excluir a conta chega à sessão real, e não vira um login comum")
     func reauthenticationReachesTheRealSession() async {
         let inner = Recorded()
-        let session = AppSession(inner: inner, onEnd: {})
+        let session = AppSession(inner: inner, onEnd: {}, onBlocked: {})
         #expect(await session.reauthenticate() == .success)
         #expect(await inner.calls == ["reauthenticate"])
     }

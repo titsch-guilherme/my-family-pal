@@ -19,6 +19,12 @@ public final class RecipesModule: Sendable {
     /// (RF-ALI-RECEITA-003 C05, RF-ALI-RECEITA-013).
     @MainActor public func useCreatedFood(_ foodId: String) { changes.createdFood = foodId }
 
+    /// The person left the account: the recipe being written and the screens open leave with them (RN-IDF-AUTH-007).
+    @MainActor public func signedOut() {
+        changes.signedOut()
+        flow.stack = []
+    }
+
     /// Food → Receitas; `initial` opens screens over the list (Nova receita from the menu).
     @MainActor public func makeRootView(sectionNav: AnyView? = nil, onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil,
                                         onReadBarcode: (() -> Void)? = nil,

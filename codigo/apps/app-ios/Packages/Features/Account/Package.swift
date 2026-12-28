@@ -14,6 +14,7 @@ let package = Package(
         .package(path: "../../Core"),
         // Tests only: native screenshots for the development audit (ADR-0044)
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
+        .package(url: "https://github.com/nalexn/ViewInspector", exact: "0.10.5"),
     ],
     targets: [
         .target(
@@ -45,6 +46,7 @@ let package = Package(
                 .product(name: "MFPAuthFakes", package: "Core"),
                 .product(name: "MFPTesting", package: "Core"),
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+                .product(name: "ViewInspector", package: "ViewInspector"),
             ]
         ),
     ],

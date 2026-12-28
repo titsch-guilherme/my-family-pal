@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-011
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-IDF-AUTH-011 Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
@@ -53,6 +53,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Nova versão dos termos | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E9 | passou |
 | C03 Nova versão dos termos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E10 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-26 | `118ea2497` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#876 (DIV-2190, DIV-2191 e DIV-2192); web: conta 25, família 217, shell 164; capturas do módulo a partir de 95% do protótipo |
 | E8 | 2026-12-26 | `3f9ea61ee` | Local macOS: Gradle JVM, Roborazzi, lint e `verifyArchitecture` (Android, app inteiro); `swift test` (iPhone, pacote da conta) e capturas no simulador | passou | PR da branch `claude/project-thread-rnd8ug` (DIV-2191); Android 3154 testes; iPhone 32 testes da conta e 4 de captura; 12 capturas novas no Android e 12 no iPhone, a partir de 95% do protótipo |
 | E9 | 2026-12-26 | `f227f8cc07` | Local Linux (nuvem): Vitest (web-app), suíte de teclado e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#899 (DIV-2197); web: conta 49, ui-web 135, teclado 25; capturas `termos`, `termos-nova-versao` e `termos-recusou` em 100% do protótipo |
+| E10 | 2026-12-27 | `d9223c8d0` | Local macOS: `swift test` (iPhone, pacotes da família e da conta) e app Mock no simulador | passou | PR titsch-guilherme/my-family-pal#913; família 259, conta 54 e `PersonChangeTests` 2, nenhum falhou; com termos novos por aceitar, criar ou trocar de família não deixa o app abrir sem conexão |
 
 ## 3. RNF verificados junto
 

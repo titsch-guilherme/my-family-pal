@@ -204,7 +204,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
 private fun Header(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMember) {
     SectionTabs(HealthSection.Goals, member.id, s.viewerId)
     val visible = HealthAccess.visibleMembers(s)
-    if (visible.isNotEmpty()) MemberChips(visible, member.id, s.viewerId) { vm.selectMember(it.id) }
+    if (visible.size > 1) MemberChips(visible, member.id, s.viewerId) { vm.selectMember(it.id) }
 }
 
 @Composable
