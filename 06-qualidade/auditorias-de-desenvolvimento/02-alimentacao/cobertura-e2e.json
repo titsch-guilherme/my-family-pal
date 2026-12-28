@@ -6194,7 +6194,8 @@
       "cenario": "C01",
       "titulo": "Ícone nas quatro seções",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",
@@ -6216,7 +6217,8 @@
       "cenario": "C02",
       "titulo": "Abrir a lista pelo Diário",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",
@@ -6238,7 +6240,8 @@
       "cenario": "C03",
       "titulo": "Voltar para a seção de origem",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",

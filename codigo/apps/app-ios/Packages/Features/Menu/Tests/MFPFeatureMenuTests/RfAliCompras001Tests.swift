@@ -9,8 +9,8 @@ import ViewInspector
 /// RF-ALI-COMPRAS-001: see the family's shopping list (prototype ListaDeCompras). The screen drawn over the in-memory
 /// service, read with ViewInspector.
 @MainActor @Suite struct RfAliCompras001Tests {
-    private func screen(_ w: ShoppingWorld, _ m: ShoppingModel, onBack: @escaping () -> Void = {}) throws -> InspectableView<ViewType.View<ShoppingView>> {
-        try ShoppingView(model: m, snackbar: w.snackbar, onBack: onBack).inspect().find(ShoppingView.self)
+    private func screen(_ w: ShoppingWorld, _ m: ShoppingModel, onViewMenu: @escaping () -> Void = {}) throws -> InspectableView<ViewType.View<ShoppingView>> {
+        try ShoppingView(model: m, snackbar: w.snackbar, onBack: {}, onViewMenu: onViewMenu).inspect().find(ShoppingView.self)
     }
 
     private func has(_ view: InspectableView<ViewType.View<ShoppingView>>, label: String) -> Bool { (try? view.find(viewWithAccessibilityLabel: label)) != nil }
@@ -36,11 +36,11 @@ import ViewInspector
     func c03() async throws {
         let w = ShoppingWorld(.emptyFamily)
         let m = await w.open()
-        var backs = 0
-        let view = try screen(w, m, onBack: { backs += 1 })
+        var menus = 0
+        let view = try screen(w, m, onViewMenu: { menus += 1 })
         #expect(has(view, text: T.shoppingEmptyTitle) && has(view, text: T.shoppingEmptyBody))
         try view.find(button: "Ver cardápio").tap()
-        #expect(backs == 1)
+        #expect(menus == 1)
         try view.find(button: "Adicionar item").tap()
         #expect(m.field == .new)
         #expect(has(try screen(w, m), label: "Novo item"))
