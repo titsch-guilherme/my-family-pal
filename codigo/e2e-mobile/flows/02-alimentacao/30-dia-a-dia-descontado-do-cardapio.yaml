@@ -3,18 +3,17 @@ name: "[RF-ALI-MACRO-013] 30 alimentos do dia a dia descontados do cardápio"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 30 — Os alimentos do dia a dia saem da meta que o cardápio usa (módulo 02, Android). Caixa preta contra dev
+# Jornada 30 — Os alimentos do dia a dia saem da meta que o cardápio usa (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): uma conta de teste vazia define a meta, gera a semana, marca 200 g de whey por dia, gera de novo, aprova,
 # tira o whey e gera outra vez. Nada é simulado. Porte da parte da jornada web 02/16 que a jornada 25 deixa de fora.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-ALI-MACRO-013 · C02 O cardápio desconta da meta; C04 Tirar um alimento
 #
-# O iPhone ainda não tem a tela dos alimentos do dia a dia. Os passos não têm nada só do Android: quando ela chegar,
-# falta a marca `ios` e uma rodada.
 # A quantidade é grande de propósito: a porção anda em degraus, e 786 kcal por dia bastam para o almoço mudar.
 
 - runScript:
@@ -128,11 +127,11 @@ onFlowComplete:
       BUSCA: "whey"
       ALIMENTO: "Whey protein"
       GRAMAS: "200"
-- assertVisible: ".*200 g · 786 kcal.*"
+- assertVisible: ".*200 g.· 786 kcal.*"
 - takeScreenshot: ${PLAT}-e2e-02-30-whey-do-dia-a-dia
 - runFlow: ../../subflows/voltar.yaml
 - scrollUntilVisible:
-    element: ".*1 alimento · 786 kcal por dia.*"
+    element: ".*1 alimento.· 786 kcal por dia.*"
     direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 - runFlow:
@@ -156,13 +155,10 @@ onFlowComplete:
     element: "Alimentos do dia a dia.*"
     direction: DOWN
 - tapOn: "Alimentos do dia a dia.*"
-- extendedWaitUntil:
-    visible: "Tirar Whey protein"
-    timeout: 20000
-- tapOn: "Tirar Whey protein"
-- extendedWaitUntil:
-    notVisible: "Tirar Whey protein"
-    timeout: 20000
+- runFlow:
+    file: ../../subflows/tirar-da-lista.yaml
+    env:
+      ITEM: "Whey protein"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
     visible: "Meta nutricional"

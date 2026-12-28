@@ -2,7 +2,8 @@ appId: ${APP_ID}
 name: "adicionar um ingrediente ao alimento composto"
 ---
 # Do formulário do alimento em "Pelos ingredientes": escolhe o alimento, informa a quantidade na medida dele e confere a linha.
-# env: ALIMENTO (o nome), QUANTO e LINHA (em regex).
+# env: ALIMENTO (o nome), QUANTO e LINHA (em regex). No iPhone a linha é um texto só, com o nome junto, e tem um espaço fixo
+# antes do "·": quem chama escreve "." no lugar desse espaço.
 - scrollUntilVisible:
     element: "Adicionar ingrediente"
     direction: DOWN
@@ -31,5 +32,5 @@ name: "adicionar um ingrediente ao alimento composto"
       VALOR: ${QUANTO}
 - tapOn: "Adicionar"
 - scrollUntilVisible:
-    element: ${LINHA}
+    element: ".*${LINHA}.*"
     direction: DOWN
