@@ -300,7 +300,7 @@ onFlowComplete:
 # O diário mostra os ingredientes do prato, com os quatro de mais calorias e o resto num toque (DIARIO-018 C01 e C02). O
 # peito tem 240 kcal; o creme, 150; o arroz, 117; a manteiga, 105; e a cebola, 12.
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Lanche da tarde"
 - assertVisible:
@@ -375,7 +375,7 @@ onFlowComplete:
     notVisible: "Copiar para o lanche da tarde de hoje"
     timeout: 20000
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Lanche da tarde"
 - runFlow:
@@ -393,7 +393,7 @@ onFlowComplete:
 
 # Remover o prato leva os ingredientes junto, e "Desfazer" traz tudo (DIARIO-018 C07).
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Lanche da tarde"
 - tapOn:
@@ -436,7 +436,7 @@ onFlowComplete:
     timeout: 20000
 - runFlow: ../../subflows/ver-diario.yaml
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Lanche da noite"
 - runFlow:
@@ -495,7 +495,7 @@ onFlowComplete:
     timeout: 20000
 - runFlow: ../../subflows/ver-diario.yaml
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Café da manhã"
 - assertVisible:
@@ -533,7 +533,7 @@ onFlowComplete:
 # "Comi o planejado" traz a barra do arroz na quantidade do cardápio. Mudar o arroz, tirar o creme e dobrar a manteiga
 # muda só este registro (DIARIO-019 C01, C09 e C10).
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Almoço"
 - tapOn:
@@ -601,7 +601,7 @@ onFlowComplete:
     visible: "Almoço registrado: Prato da casa, .*"
     timeout: 20000
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Almoço"
 - runFlow:
@@ -626,7 +626,7 @@ onFlowComplete:
 
 # Registro rápido: dois toques, com as quantidades do cardápio, que não mudou com o almoço (DIARIO-019 C08).
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Jantar"
 - runFlow:
@@ -637,7 +637,7 @@ onFlowComplete:
     visible: "Jantar registrado: Prato da casa, .*"
     timeout: 20000
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Jantar"
 - assertVisible:
@@ -653,7 +653,7 @@ onFlowComplete:
 # Alterar depois de registrar: as mesmas barras, com o que foi registrado, e o creme volta com a quantidade da receita
 # (DIARIO-019 C06 e C12).
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Almoço"
 - tapOn:
@@ -698,7 +698,7 @@ onFlowComplete:
     notVisible: "Alterar registro"
     timeout: 20000
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Almoço"
 - runFlow:
@@ -760,7 +760,7 @@ onFlowComplete:
     visible: "Resumo do dia"
     timeout: 20000
 - runFlow:
-    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    file: ../../subflows/mostrar-refeicao-com-prato.yaml
     env:
       REFEICAO: "Almoço"
 - runFlow:
