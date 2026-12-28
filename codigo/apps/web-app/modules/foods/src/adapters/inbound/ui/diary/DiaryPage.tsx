@@ -30,11 +30,13 @@ import { authorName } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { BackIcon, CartIcon, MoreIcon } from '../icons.tsx';
+import { isChanged } from '../../../../domain/dish.ts';
+import { FoodsError } from '../../../../domain/foods-gateway.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
 import { PlannedMealSheet } from './PlannedMealSheet.tsx';
-import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
+import { dayTitle, entryIngredients, entryMeta, kcal, macroLines, macroPercent, mealName, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
 import { MemberChips } from './MemberChips.tsx';
 
 /** Calendar of the plan notice (prototype Diario `futuro`). */
@@ -48,12 +50,14 @@ const NextIcon = () => (
   </svg>
 );
 
-/** The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-102). */
+/** The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-102), with what was changed in the ingredients. */
 export function relogItem(e: DiaryEntry): LogItem | null {
   if (e.kind === 'quick') return { kind: 'quick', quickName: e.name, quick: e.values };
   if (!e.sourceId) return null;
-  if (e.kind === 'food') return { kind: 'food', foodId: e.sourceId, ...(e.measureId ? { measureId: e.measureId } : {}), ...(e.quantity !== undefined ? { quantity: e.quantity } : {}) };
-  return { kind: 'recipe', recipeId: e.sourceId, quantity: e.quantity ?? 1 };
+  const changed = (e.ingredients ?? []).filter(isChanged).map((i) => ({ foodId: i.foodId, amount: i.amount }));
+  const ingredients = changed.length > 0 ? { ingredientAmounts: changed } : {};
+  if (e.kind === 'food') return { kind: 'food', foodId: e.sourceId, ...(e.measureId ? { measureId: e.measureId } : {}), ...(e.quantity !== undefined ? { quantity: e.quantity } : {}), ...ingredients };
+  return { kind: 'recipe', recipeId: e.sourceId, quantity: e.quantity ?? 1, ...ingredients };
 }
 
 export function DaySummary({ diary, params }: { readonly diary: FoodDiary; readonly params: DiaryParams }) {
@@ -257,13 +261,21 @@ export function DiaryPage() {
     });
     if (!done) return;
     const again = relogItem(entry);
+    const log = (item: LogItem) => gateway.logFood(context.familyId, { memberId, date, meal: entry.meal, items: [item] });
+    const restore = (item: LogItem) =>
+      log(item).catch((e: unknown) => {
+        // The recipe no longer has an ingredient that was changed: the dish comes back as the recipe is now.
+        if (!(e instanceof FoodsError) || e.code !== 'ingredient-not-in-dish') throw e;
+        const { ingredientAmounts: _changed, ...asRecipe } = item;
+        return log(asRecipe);
+      });
     snackbar({
       text: t.diary.itemRemoved,
       ...(again
         ? {
             action: {
               label: t.nutrition.undo,
-              onAction: () => void action.run(() => gateway.logFood(context.familyId, { memberId, date, meal: entry.meal, items: [again] })).then((r) => r && snackbar({ text: t.diary.entryRestored })),
+              onAction: () => void action.run(() => restore(again)).then((r) => r && snackbar({ text: t.diary.entryRestored })),
             },
           }
         : {}),
@@ -301,9 +313,9 @@ export function DiaryPage() {
           ),
           kcal: `${kcal(p.kcal)} kcal`,
         }))
-      : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
-    // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-    const plan = !future && canLog && !entries.some((e) => e.kind === 'planned' || e.fromMenu) ? planned[0] : undefined;
+      : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', '), ...entryIngredients(e) }));
+    // RF-ALI-DIARIO-006, DEC-2363: "Comi o planejado" only while the meal has no record at all; it is back when the last one is removed.
+    const plan = !future && canLog && entries.length === 0 ? planned[0] : undefined;
     return (
       <MealLog
         key={meal}
@@ -462,7 +474,7 @@ export function DiaryPage() {
           {moreSheet}
           {itemSheet}
           {copyTo ? <CopyMealSheet familyId={context.familyId} memberId={memberId} toDate={date} toMeal={copyTo} today={today} onClose={() => setCopyTo(null)} /> : null}
-          {plannedOpen ? <PlannedMealSheet context={context} memberId={memberId} date={date} meal={plannedOpen} planned={(d.plannedMeals ?? []).filter((p) => p.meal === plannedOpen)} onClose={() => setPlannedOpen(null)} /> : null}
+          {plannedOpen ? <PlannedMealSheet context={context} memberId={memberId} date={date} meal={plannedOpen} planned={(d.plannedMeals ?? []).filter((p) => p.meal === plannedOpen)} diary={d} memberName={params.self ? null : memberLabel} onClose={() => setPlannedOpen(null)} /> : null}
         </>
       }
     >

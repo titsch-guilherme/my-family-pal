@@ -1,5 +1,6 @@
 // The assistant of one family, in its record: the use of the month, the cap that applies and the pauses
 // (RF-BKO-USOIA-003, -005 and -007).
+import type { TwoStepActions } from './confirmed-action.ts';
 import type { Pause } from './controls.ts';
 import type { ReasonKind, UsageSettings } from './settings.ts';
 import type { MonthSummary } from './usage.ts';
@@ -64,29 +65,8 @@ export type FamilyAction = { readonly familyId: string; readonly familyName: str
   | ({ readonly type: 'resume' } & PauseTarget)
 );
 
-export interface PreparedAction {
-  readonly confirmationId: string;
-  readonly expiresAt: Date;
-  readonly signInNeeded: boolean;
-}
-
-/** Port: the assistant of one family. `prepare` and `execute` reject with `SettingsRefusal`. */
-export interface FamilyAssistant {
+/** Port: the assistant of one family. */
+export interface FamilyAssistant extends TwoStepActions<FamilyAction> {
   /** `null` when nobody of the family used the assistant this month. */
   month(family: Pick<OpenFamily, 'familyId' | 'reason'>, options?: { readonly signal?: AbortSignal }): Promise<FamilyMonth | null>;
-  prepare(action: FamilyAction): Promise<PreparedAction>;
-  execute(action: FamilyAction, confirmationId: string): Promise<void>;
-}
-
-export interface PendingFamilyAction {
-  readonly action: FamilyAction;
-  readonly confirmationId: string;
-  readonly expiresAt: Date;
-}
-
-/** Port: the confirmed action, kept while the operator signs in again in the managed login, which leaves the page. */
-export interface PendingFamilyActionStore {
-  save(pending: PendingFamilyAction): void;
-  /** Reads and forgets it. */
-  take(): PendingFamilyAction | null;
 }

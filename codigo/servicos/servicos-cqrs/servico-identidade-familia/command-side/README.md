@@ -50,7 +50,7 @@ Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in
 | `FAMILY#<familyId>` | `MEMBER#<memberId>` | membro (GSI1 `USER#<userId>` / `FAMILY#<familyId>`) |
 | `FAMILY#<familyId>` | `INVITE#<inviteId>` | convite (token só como hash) |
 | `FAMILY#<familyId>` ou `USER#<userId>` | `EVENT#<ulid>` | outbox (TTL 90 dias) |
-| `USER#<userId>` | `META` | conta (`familyId`, `memberId`, `version`, `block?`, `sessionsEndedAt?`) |
+| `USER#<userId>` | `META` | conta (`familyId`, `memberId`, `version`, `block?`, `sessionsEndedAt?`, `mcpAccess?`, `mcpAccessHistory?`, `mcpClosedConnections?`) |
 | `INVITETOKEN#<hash>` / `INVITEREF#<inviteId>` | `REF` | onde está o convite (leitura forte, sem GSI) |
 | `IDEMP#<userId>#<key>` | `IDEMP` | idempotência (TTL 24 h) |
 
@@ -58,6 +58,7 @@ Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in
 
 `AdminBlockUser`, `AdminUnblockUser`, `AdminBlockFamily`, `AdminUnblockFamily`, `AdminEndUserSessions`, `AdminRevokeInvite`, `AdminPromoteMember`, `AdminDemoteMember`, `AdminRemoveMember`, `AdminDeleteUserAccount` e `AdminExportUserData` (RF-BKO-ACAO, contratos em `family/admin`) respondem na API de gestão, com o login dos operadores (ADR-0061). O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel, motivo e as duas etapas e escreve a trilha; `application/admin-actions.ts` aplica as regras de `domain/operator-rules.ts`, na prévia e na execução.
 
+- `mcpAccess { grantId, grantedAt, grantedBy, clients[] }` é a liberação do MCP para membros (ADR-0084): sem o campo, não há acesso. As regras estão em `src/domain/mcp-access.ts`. Retirar, sair, ser removido, excluir a conta ou ser bloqueado apaga o campo na mesma gravação e guarda em `mcpClosedConnections` os logins que caíram, por 30 dias. `mcpAccessHistory` é o que o painel mostra (até 100 mudanças) e some quando a pessoa deixa a família.
 - `block { since, by, reasonCategory }` fica na conta ou na família. `sessionsEndedAt` diz até quando as sessões abertas foram encerradas; a ficha não mostra as anteriores.
 - As sessões são encerradas no user pool (`AdminUserGlobalSignOut`) **antes** da gravação: se o Cognito falhar, nada muda. O token de acesso já emitido vale até vencer (1 hora), e por isso cada serviço também confere o bloqueio.
 - Convite, papel e remoção usam as mesmas regras dos commands das famílias (`setRole`, `takeOut` e `cancelInvite`, em `domain/rules.ts`) e emitem os mesmos eventos, com `actortype: admin`. O operador ainda não deixa a família sem um administrador que possa entrar: administrador bloqueado não conta (`last-admin`). Remover e excluir conta pedem passkey recente (`401 reauth_required`).

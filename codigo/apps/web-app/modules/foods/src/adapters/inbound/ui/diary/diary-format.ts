@@ -1,12 +1,13 @@
 // Words and numbers of the diary screens in the UI language: meal names, the day title, an entry's line, the
 // restriction warnings (the service sends codes) and the summary values (RN-ALI-DIARIO-003).
 
-import { uiLocale } from '@mfp/web-navigation';
+import { uiLocale, withoutThousands } from '@mfp/web-navigation';
 import { effectiveKcal, type DiaryEntry, type FoodDiary, type Meal, type PlannedMeal, type Targets } from '../../../../domain/diary.ts';
+import { listedIngredients, valuesOf, type DishIngredient } from '../../../../domain/dish.ts';
 import { round2, type Macros } from '../../../../domain/food.ts';
 import { MEASURE_KINDS, UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { allergenName, amount, dietName, lower, num } from '../format.ts';
-import { foodUnitLabel, plainMeasureBase, shownAmount } from '../food-units.ts';
+import { foodSystem, foodUnitLabel, MAX_QUANTITY, plainMeasureBase, plainMeasureName, shownAmount, storedAmount } from '../food-units.ts';
 import { pluralOf, takesPlural } from '../measure-plural.ts';
 import { t } from '../texts.ts';
 
@@ -146,3 +147,49 @@ export function macroLines(targets: Targets | null, totals: Macros): MacroLine[]
 }
 
 export const macroPercent = (m: MacroLine) => (m.target > 0 ? (m.consumed / m.target) * 100 : 0);
+
+/** A food in the middle of a sentence: "creme de leite". Only the first letter, which may be the only one that is not a name. */
+export const lowerFirst = (name: string) => name.charAt(0).toLocaleLowerCase(lang()) + name.slice(1);
+
+/* ------------------------------------------------------------------------------- ingredients of a dish */
+
+type Measured = Pick<DishIngredient, 'unit' | 'measure'>;
+const inMeasure = (value: number, measure: NonNullable<Measured['measure']>) => round2(value / measure.baseAmount);
+/** Whole grams, as the recipe writes them; one decimal in a pinch ("1,5 g") and in ounces. */
+const ingredientDigits = (value: number) => (foodSystem() === 'us' || value < 10 ? 1 : 0);
+
+/** The number of an amount, as its field shows it: "80", "1,5". */
+export const ingredientNumber = (value: number, { unit, measure }: Measured): string =>
+  measure
+    ? new Intl.NumberFormat(lang(), { maximumFractionDigits: 2, useGrouping: false }).format(inMeasure(value, measure))
+    : new Intl.NumberFormat(lang(), { maximumFractionDigits: ingredientDigits(value), useGrouping: false }).format(shownAmount(value, unit));
+/** The unit of an amount: "g", "fatias". */
+export const ingredientUnit = (value: number, { unit, measure }: Measured): string => (measure ? measureLabel(measure.measureName, inMeasure(value, measure)) : foodUnitLabel(unit));
+/** "80 g", "1,6 oz", or "2 fatias" when the recipe uses the food's own measure. */
+export const ingredientText = (value: number, of: Measured): string => `${ingredientNumber(value, of)} ${ingredientUnit(value, of)}`;
+/** Spoken with the field: "gramas", "fatias". */
+export const ingredientUnitName = ({ unit, measure }: Measured): string =>
+  measure ? measureLabel(measure.measureName, 2) : plainMeasureName(unit, lower(UNIVERSAL_MEASURES.find((m) => m.id === (unit === 'mL' ? 'milliliter' : 'gram'))![lang()]));
+/** What was typed, in g or mL; null when it cannot be read. */
+export function typedIngredient(text: string, { unit, measure }: Measured): number | null {
+  const n = Number(withoutThousands(text).replace(',', '.'));
+  if (text.trim() === '' || !Number.isFinite(n) || n < 0) return null;
+  const kept = measure ? round2(n * measure.baseAmount) : storedAmount(n, unit);
+  return kept <= MAX_QUANTITY ? kept : null;
+}
+
+/** The ingredients under a dish of the diary (RF-ALI-DIARIO-018); nothing in an entry from before the list. */
+export function entryIngredients(entry: Pick<DiaryEntry, 'ingredients'>) {
+  if (!entry.ingredients) return {};
+  const { list, shown } = listedIngredients(entry.ingredients);
+  const more = list.length - shown;
+  return {
+    ingredients: {
+      label: t.recipes.ingredients,
+      items: list.map((i) => ({ id: i.foodId, name: i.name, amount: ingredientText(i.amount, i), kcal: t.menu.kcalAmount(kcal(valuesOf(i).kcal)) })),
+      shown,
+      more: more === 1 ? t.diary.moreIngredient : t.diary.moreIngredients(String(more)),
+      less: t.menu.fewerWarnings,
+    },
+  };
+}

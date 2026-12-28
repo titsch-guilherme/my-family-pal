@@ -50,6 +50,30 @@ export interface AccessView {
   readonly loginProviders?: ReadonlyArray<LoginProvider> | undefined;
 }
 
+/** Access of the account to the MCP server of the families, as the command side stores it (ADR-0084). */
+export interface McpAccessView {
+  readonly grantId: string;
+  readonly grantedAt: string;
+  readonly grantedBy: string;
+  readonly clients: ReadonlyArray<{ readonly connectionId: string; readonly name: string; readonly connectedAt: string }>;
+}
+
+export interface McpAccessChangeView {
+  readonly at: string;
+  readonly change: 'granted' | 'revoked';
+  readonly cause: 'operator' | 'member-left' | 'member-removed' | 'account-deleted' | 'user-blocked';
+  readonly by: string | null;
+  readonly reason: { readonly category: string; readonly text: string } | null;
+  readonly channel: 'web' | 'api' | 'mcp' | null;
+}
+
+/** Last call a client connected to the MCP server made for the account. */
+export interface McpUseView {
+  readonly userId: string;
+  readonly connectionId: string;
+  readonly lastUsedAt: string;
+}
+
 export interface FamilyView {
   readonly familyId: string;
   readonly name: string;
@@ -91,6 +115,10 @@ export interface UserView {
   readonly sessionsEndedAt?: string | undefined;
   /** Copies of the data the holder asked for (RF-BKO-ACAO-007). */
   readonly dataExports?: ReadonlyArray<DataExportView> | undefined;
+  readonly mcpAccess?: McpAccessView | undefined;
+  readonly mcpNotice?: { readonly version: number; readonly acceptedAt: string } | undefined;
+  /** Newest last; only the backoffice shows it (RF-BKO-MCPMEM-003). */
+  readonly mcpAccessHistory?: ReadonlyArray<McpAccessChangeView> | undefined;
   readonly version: number;
 }
 

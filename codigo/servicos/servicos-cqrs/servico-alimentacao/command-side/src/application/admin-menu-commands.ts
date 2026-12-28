@@ -76,7 +76,7 @@ const refuseUnknownRecipe = (error: unknown): never => {
   throw error;
 };
 
-/** The marks of a food of the menu (RF-ALI-ALIMENTO-019), which only the effect needs: the family's command does not read them. */
+/** The marks of a food of the menu (RF-ALI-ALIMENTO-019), which the effect needs even when the family's command does not read them. */
 const readMarks = async ({ store }: MenuDeps, { familyId, recipeId }: UpdateMenuMealBody): Promise<void> => {
   if (recipeId) await store.get<FoodMenuMeals>(familyId, 'foodmeals', recipeId);
 };

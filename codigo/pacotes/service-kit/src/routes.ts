@@ -194,3 +194,30 @@ export const registerQuery = <TQuery, TResult>(app: FastifyInstance, def: QueryD
     },
   });
 };
+
+/** A query whose parameters do not fit a query string (ADR-0092): the same contract, with `params` in the body. */
+export interface PostQueryDefinition<TQuery, TResult> extends RouteIdentity {
+  readonly bodySchema: JsonSchema;
+  readonly handler: (context: QueryContext<TQuery>) => Promise<TResult>;
+}
+
+/** `POST /api/<slug>/v<major>/queries/<Name>`: a query by POST. It writes nothing, so it takes no `Idempotency-Key`. */
+export const registerPostQuery = <TQuery, TResult>(app: FastifyInstance, def: PostQueryDefinition<TQuery, TResult>): void => {
+  app.route({
+    method: 'POST',
+    url: queryRoutePath(def),
+    schema: { body: def.bodySchema },
+    onRequest: (request, _reply, done) => {
+      request.operation = def.name;
+      done();
+    },
+    preValidation: async (request) => {
+      requireActor(request);
+    },
+    handler: async (request, reply) => {
+      const actor = requireActor(request);
+      const result = await def.handler({ actor, query: request.body as TQuery, ctx: request.ctx, request });
+      return reply.status(200).send(result);
+    },
+  });
+};

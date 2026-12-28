@@ -162,6 +162,12 @@ onFlowComplete:
     element: "(.*, )?1 exercício.· .*"
     direction: DOWN
 - waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "(.*, )?1 exercício.· .*"
 - repeat:
     times: 3
     while:

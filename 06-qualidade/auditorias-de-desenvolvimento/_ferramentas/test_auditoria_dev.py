@@ -179,6 +179,24 @@ class DeferredCasesTest(unittest.TestCase):
         self.assertEqual(ad.adiar_casos(check, [web], [self.deferral()]), [web])
         self.assertFalse(ad.adiamento_limitado(self.deferral()))
 
+    def test_a_deferral_of_the_journey_still_charges_the_screen_test(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        screen, journey = ({**self.missing("C02", "app-ios"), "camada": layer} for layer in ("mockado", "e2e"))
+        entry = self.deferral(casos=["C02"], componentes=["app-ios"], camadas=["e2e"])
+        self.assertEqual(ad.adiar_casos(check, [screen, journey], [entry]), [screen])
+        self.assertEqual(check["status"], ad.AVISO)
+
+    def test_a_layer_is_only_accepted_in_the_cases_check(self):
+        ad.carregar_modulos()
+        good = self.deferral(camadas=["e2e"])
+        cfg = {"adiamentos": [self.deferral(camadas=["jornada"]), {**self.deferral(camadas=["e2e"]), "verificacoes": ["casos", "criterios"]}, good]}
+        with mock.patch.object(ad, "config", return_value=cfg), \
+                mock.patch.object(ad, "decisoes_registradas", return_value={"DEC-901"}):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(regras["adiamentos"], {RF_A: [good]})
+        self.assertEqual(len(regras["erros"]), 2)
+        self.assertTrue(ad.adiamento_limitado(good))
+
 
 class DeferralScopeTest(unittest.TestCase):
     """A base, design or visual deferral that names components covers only them: an iPhone-only decision
@@ -650,6 +668,17 @@ class OtherPlatformScriptTest(unittest.TestCase):
         self.assertEqual(self.changed(self.BASE.replace("  - and\n", "  - and\n  - ios\n")), ["ios"])
         self.assertEqual(self.changed("# note\n" + self.BASE), [])
         self.assertEqual(self.changed(self.BASE.replace("- back", "- hideKeyboard")), ["and", "ios"])
+
+    def test_splitting_a_step_expires_only_the_platform_that_runs_something_else(self):
+        block = "- runFlow:\n    when:\n      platform: {}\n    commands:\n      - {}\n"
+        split = lambda android, ios: self.BASE.replace("- back\n", block.format("Android", android) + block.format("iOS", ios))
+        self.assertEqual(self.changed(split("hideKeyboard", "back")), ["and"])
+        self.assertEqual(self.changed(split("back", "hideKeyboard")), ["ios"])
+        self.assertEqual(self.changed(split("back", "back")), [])
+        self.assertEqual(self.changed(split("hideKeyboard", "scroll")), ["and", "ios"])
+        # A line outside the blocks still runs on both, and one more condition may skip the step.
+        self.assertEqual(self.changed(split("back", "back") + "- scroll\n"), ["and", "ios"])
+        self.assertEqual(self.changed(split("back", "back").replace("platform: Android\n", "platform: Android\n      visible: \"A\"\n")), ["and"])
 
     def test_a_script_that_is_gone_counts_on_both(self):
         self.assertEqual(self.changed(None), ["and", "ios"])
@@ -1546,6 +1575,86 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
             self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
+    def lose_the_device(self, falhas: list[str], reinicia=True, jornadas="01-a,02-b,03-c"):
+        """Runs `testes` over a fake Maestro: each run writes the next XML of `falhas`. Returns (journeys of each run, result, log)."""
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a", "02-b": "b", "03-c": "c"}), \
+                mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.object(ad, "reiniciar_simulador", return_value=reinicia) as reinicio, \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            for i, corpo in enumerate(falhas, 1):
+                Path(pasta, f"{i}.xml").write_text(f"<testsuite>{corpo}</testsuite>", encoding="utf-8")
+            comando = f'echo "$MFP_JORNADAS" >> {pasta}/runs; cp {pasta}/$(wc -l < {pasta}/runs | tr -d " ").xml "{{saida}}"; ! grep -q failure "{{saida}}"'
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": comando}
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=jornadas))
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+            casos = {c["nome"]: c["status"] for c in ad.casos_junit(str(resultado))}
+            saiu = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["codigo_saida"]
+            log = [(x["jornada"], x["resultado"]) for x in map(json.loads, Path(pasta, "shots", ad.TENTATIVAS).read_text(encoding="utf-8").splitlines())]
+            return Path(pasta, "runs").read_text(encoding="utf-8").splitlines(), casos, saiu, log, reinicio.call_count
+
+    LOST = '<testcase name="a"/><testcase name="b"><failure>maestro.DeviceUnreachableException: Device became unreachable during viewHierarchy</failure></testcase>'
+
+    def test_a_lost_simulator_is_restarted_and_only_what_is_missing_runs_once_more(self):
+        for jornadas in ("01-a,02-b,03-c", None):
+            rodadas, casos, saiu, log, _ = self.lose_the_device([self.LOST, '<testcase name="b"/><testcase name="c"/>'], jornadas=jornadas)
+            self.assertEqual(rodadas, [jornadas or "", "02-b,03-c"])
+            self.assertEqual((casos, saiu), ({"a": "passou", "b": "passou", "c": "passou"}, 0))
+            self.assertEqual(log, [("a", "passou"), ("b", "falhou"), ("c", "sem resultado"), ("b", "passou"), ("c", "passou")])
+
+    def test_the_restart_touches_only_that_simulator_and_turns_its_keyboard_back_on(self):
+        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as run:
+            self.assertTrue(ad.reiniciar_simulador("UDID"))
+        comandos = [c.args[0] for c in run.call_args_list]
+        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", "spawn", "spawn"])
+        self.assertTrue(all(c[3] == "UDID" for c in comandos))
+        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[2:]))
+
+        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as run:
+            self.assertFalse(ad.reiniciar_simulador("UDID"))   # não ligou: não mexe no teclado
+            self.assertFalse(ad.reiniciar_simulador(""))
+        self.assertEqual(run.call_count, 2)
+
+    def test_a_simulator_lost_twice_or_not_restarted_stays_failed(self):
+        rodadas, casos, saiu, _, reinicios = self.lose_the_device([self.LOST, self.LOST.replace('<testcase name="a"/>', "")])
+        self.assertEqual((len(rodadas), reinicios, casos["b"], saiu), (2, 1, "falhou", 1))
+        self.assertEqual(len(self.lose_the_device([self.LOST], reinicia=False)[0]), 1)
+
+    def test_an_unknown_error_counts_as_the_lost_simulator_only_after_the_loss(self):
+        caso = '<testcase name="{}" timestamp="2026-12-27T17:0{}:00"><failure>{}</failure></testcase>'
+        perda, desconhecido, real = "Device became unreachable during touch", "Unknown error", "Element not found: Salvar"
+        titulos = {"01-a": "a", "02-b": "b", "03-c": "c"}
+        with tempfile.TemporaryDirectory() as pasta:
+            xml = Path(pasta, "s.xml")
+            for (a, b, c), esperado in (((desconhecido, perda, desconhecido), ["02-b", "03-c"]), ((perda, real, desconhecido), ["01-a", "03-c"]),
+                                        ((desconhecido, real, desconhecido), [])):
+                casos = [caso.format("c", 3, c), caso.format("a", 1, a), caso.format("b", 2, b)]   # the file is not always in order
+                xml.write_text(f"<testsuite>{''.join(casos)}</testsuite>", encoding="utf-8")
+                self.assertEqual(ad.jornadas_a_retomar(str(xml), "", titulos), esperado)
+
+    def test_an_unknown_error_after_a_journey_that_passed_is_not_the_lost_simulator(self):
+        caso = '<testcase name="{}" timestamp="2026-12-27T17:0{}:00">{}</testcase>'
+        with tempfile.TemporaryDirectory() as pasta:
+            xml = Path(pasta, "s.xml")
+            xml.write_text("<testsuite>" + caso.format("a", 1, "<failure>Device became unreachable</failure>") + caso.format("b", 2, "")
+                           + caso.format("c", 3, "<failure>Unknown error</failure>") + "</testsuite>", encoding="utf-8")
+            self.assertEqual(ad.jornadas_a_retomar(str(xml), "", {"01-a": "a", "02-b": "b", "03-c": "c"}), ["01-a"])
+
+    def test_without_a_junit_the_journey_that_really_failed_is_not_repeated(self):
+        titulos = {"01-a": "jornada a", "02-b": "jornada b", "03-c": "jornada c"}
+        texto = "[Passed] jornada a (10s)\n[Failed] jornada b (20s) (Element not found: Salvar)\n{}Device became unreachable during touch"
+        for queda in ("", "[Failed] jornada c (3s) (", "[Failed] jornada c (3s) (Unknown error)\n"):
+            self.assertEqual(ad.jornadas_a_retomar("/nao/existe.xml", texto.format(queda), titulos), ["01-a", "03-c"])
+        self.assertEqual(ad.jornadas_a_retomar("/nao/existe.xml", "[Failed] jornada b (20s) (Element not found)", titulos), [])
+
+    def test_a_journey_that_really_fails_is_never_repeated(self):
+        falha = '<testcase name="a"/><testcase name="b"><failure>Element not found: Salvar</failure></testcase>'
+        rodadas, casos, _, _, reinicios = self.lose_the_device([falha])
+        self.assertEqual((len(rodadas), casos["b"], reinicios), (1, "falhou", 0))
+
 
 class PastaImagensTest(unittest.TestCase):
     """Audit images live outside the repository, one folder per worktree (DEC-602)."""
@@ -1620,6 +1729,41 @@ class OutroServicoTest(unittest.TestCase):
             erros = ad.dados_do_modulo("05-x", ctx)["erros"]
         self.assertEqual(len(erros), 1)
         self.assertIn("role", erros[0])
+
+
+class NomesDosTestesSwiftTest(unittest.TestCase):
+    """DIV-2071: two suites may use the same function name; each result keeps the title of its own suite."""
+
+    SUITE = '@Suite("x")\nstruct {s} {{\n    @Test("[{rf}] C0{n} Dependente", arguments: [Erro(.rede)])\n    @MainActor func dependent() async throws {{}}\n}}\n'
+    XML = ('<testsuites><testsuite name="s"><testcase classname="PTests.ATests" name="dependent()"/><testcase classname="PTests.BTests" name="dependent()">'
+           '<failure message="x"/></testcase><testcase classname="PTests.CTests" name="dependent()"/></testsuite></testsuites>')
+
+    def test_same_function_name_in_two_suites(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
+            testes = os.path.join(tmp, "codigo/apps/app-ios/Packages/P/Tests/PTests")
+            xml = os.path.join(tmp, ad.PASTA, "03-b", ad.LOCAL, "testes")
+            os.makedirs(testes)
+            os.makedirs(xml)
+            for s, rf, n in (("ATests", "RF-SAU-A-001", 1), ("BTests", "RF-SAU-B-002", 2)):
+                with open(os.path.join(testes, f"{s}.swift"), "w", encoding="utf-8") as f:
+                    f.write(self.SUITE.format(s=s, rf=rf, n=n))
+            with open(os.path.join(xml, "app-ios__p.xml"), "w", encoding="utf-8") as f:
+                f.write(self.XML)
+            por_rf = ad.carregar_testes("03-b")["por_rf"]
+        achado = {rf: [(c["criterios"], c["status"]) for c in comps["app-ios"]] for rf, comps in por_rf.items()}
+        # the result of a suite without that title in the repository (CTests) proves nothing
+        self.assertEqual(achado, {"RF-SAU-A-001": [(["C01"], "passou")], "RF-SAU-B-002": [(["C02"], "falhou")]})
+
+    def test_same_suite_and_function_in_two_packages(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ad, "R", tmp):
+            for alvo, rf, n in (("HomeTests", "RF-INI-A-001", 1), ("GoalsTests", "RF-SAU-B-002", 2)):
+                pasta = os.path.join(tmp, "codigo/apps/app-ios/Packages", alvo, "Tests", alvo)
+                os.makedirs(pasta)
+                with open(os.path.join(pasta, "SameTests.swift"), "w", encoding="utf-8") as f:
+                    f.write(self.SUITE.format(s="SameTests", rf=rf, n=n))
+            nomes = ad.nomes_swift()
+        self.assertEqual(nomes, {("HomeTests.SameTests", "dependent"): "[RF-INI-A-001] C01 Dependente",
+                                 ("GoalsTests.SameTests", "dependent"): "[RF-SAU-B-002] C02 Dependente"})
 
 
 if __name__ == "__main__":

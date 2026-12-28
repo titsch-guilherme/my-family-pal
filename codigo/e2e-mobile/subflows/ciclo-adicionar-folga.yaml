@@ -6,6 +6,12 @@ name: "pôr uma folga no fim do ciclo"
 - scrollUntilVisible:
     element: "Adicionar folga"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar folga"
 - tapOn: "Adicionar folga"
 - runFlow:
     file: plano-reler-ate-ver.yaml

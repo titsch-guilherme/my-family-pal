@@ -3,6 +3,7 @@ import { diaryCommands } from '../application/diary-commands.ts';
 import { foodCommands } from '../application/food-commands.ts';
 import { memberCommands } from '../application/member-commands.ts';
 import { menuCommands } from '../application/menu-commands.ts';
+import { menuPreview } from '../application/menu-preview.ts';
 import { appRecipeCommands, recipeCommands } from '../application/recipe-commands.ts';
 import { shoppingCommands } from '../application/shopping-commands.ts';
 import type { BaseFood } from '../domain/food.ts';
@@ -69,6 +70,6 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
     idempotencyStore,
-    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...appRecipeCommands(deps), ...menuCommands(deps), ...shoppingCommands(deps) },
+    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...appRecipeCommands(deps), ...menuCommands(deps), ...menuPreview(deps), ...shoppingCommands(deps) },
   };
 };
