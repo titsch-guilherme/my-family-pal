@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-010
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-EXECUCAO-010 Sessão guiada de um dependente
@@ -56,9 +56,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sessões simultâneas na família | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Sessões simultâneas na família | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao010Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Sessões simultâneas na família | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-010.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Responsável conduz | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Dependente com conta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Sessões simultâneas na família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Responsável conduz | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Dependente com conta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C03 Sessões simultâneas na família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C01 Responsável conduz | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Dependente com conta | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C03 Sessões simultâneas na família | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
 | C01 Responsável conduz | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Dependente com conta | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Sessões simultâneas na família | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
@@ -79,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 | E9 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E11 | 2026-12-28 | `e00f401ca9` | Local (swift test, macOS) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); app-ios: Workouts 593, com os três testes de tela novos |
 
 ## 3. RNF verificados junto
 

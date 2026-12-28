@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: []
 rf: RF-SAU-EXECUCAO-014
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-EXECUCAO-014 Escolher o som do fim do descanso
@@ -51,7 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 A escolha vale em todos os aparelhos | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C03 A escolha vale em todos os aparelhos | and | mockado (conta em memória) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/preferences/MemberPreferencesSyncTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C03 A escolha vale em todos os aparelhos | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MemberPreferencesStoreTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C03 A escolha vale em todos os aparelhos | ios | mockado (preferências da conta, serviço em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 A escolha vale em todos os aparelhos | ios | mockado (preferências da conta, serviço em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 A escolha vale em todos os aparelhos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Som desligado na execução | id-fam | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C04 Som desligado na execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E5 | passou |
@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-26 | `23d6be6926` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836): app-android unit-jvm 923 no 03, 1455 no 00 e 3034 no 01; o som para quando o descanso é pulado, ajustado ou pausado, e vai até o sinal final quando ele acaba (DIV-2097) |
 | E5 | 2026-12-26 | `dacca72917` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836): app-android unit-jvm 923 no 03, 1457 no 00 e 3036 no 01; a escolha de outro aparelho vale aqui, e a feita aqui fica até a leitura mostrá-la; 28 capturas de Preferências |
 | E6 | 2026-12-26 | `a839b5f83` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 837](https://github.com/titsch-guilherme/my-family-pal/pull/837); app-ios: Core 132, Família 250, Workouts 273, capturas do 01 133 e do 03 94 |
+| E7 | 2026-12-28 | `e00f401ca9` | Local (swift test, macOS) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); app-ios: Core 177; a escolha feita aqui fica até a leitura do serviço mostrá-la (DIV-2443) |
 
 ## 3. RNF verificados junto
 
