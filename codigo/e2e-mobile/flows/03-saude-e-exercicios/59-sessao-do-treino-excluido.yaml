@@ -91,21 +91,9 @@ onFlowComplete:
     visible: "Barra fixa"
     timeout: 20000
 - tapOn: "Barra fixa"
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - extendedWaitUntil:
-          visible: "Adicionar ao treino"
-          timeout: 20000
-# No iPhone, como no web, "Adicionar ao treino" só aparece para quem abriu a biblioteca para escolher.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: "Registro"
-          timeout: 20000
+- extendedWaitUntil:
+    visible: "Duplicar como exercício da família"
+    timeout: 20000
 - scrollUntilVisible:
     element: "Ver histórico"
     direction: DOWN
