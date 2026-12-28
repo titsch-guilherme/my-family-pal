@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-004-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-004
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 755cd5fad22891ab
-atualizado: 2026-12-23
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXECUCAO-004 · servico-saude — Timer de descanso
@@ -122,3 +122,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Cenário `Som nos últimos 3 segundos` (0f32fd5d→37b608fc); RN `RN-SAU-EXECUCAO-013` (0ed508fb→19e87315) |
 | 2026-12-23 | base alterada | Cenário `Som nos últimos 3 segundos` (37b608fc→0f32fd5d) |
 | 2026-12-23 | base alterada | Cenário `Som nos últimos 3 segundos` (0f32fd5d→37b608fc) |
+| 2026-12-28 | status a atualizar → implementada |  |
