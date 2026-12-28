@@ -178,19 +178,21 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     versionedCommands: (): number => session.versionedCommands?.() ?? 0,
 
     /**
-     * Whether "Usar as cargas de hoje como alvo" has something to take (RN-SAU-EXECUCAO-006): a load done today that is
-     * not the target of the workout. True when the workout cannot be read: the person decides.
+     * What the workout says of the options of the summary (RN-SAU-EXECUCAO-006). `loadsDiffer`: a load done today is not
+     * its target. `edited`: somebody edited it after the session started, so nothing is offered. When the workout cannot
+     * be read, the person decides, and the service still refuses to undo an edit.
      */
-    async loadsDiffer(s: ActiveSession, call?: Call): Promise<boolean> {
-      if (!s.workoutId) return false;
+    async workoutNow(s: ActiveSession, call?: Call): Promise<{ readonly loadsDiffer: boolean; readonly edited: boolean }> {
+      if (!s.workoutId) return { loadsDiffer: false, edited: false };
       try {
-        const { exercises } = await library.getWorkout(s.workoutId, call);
-        return s.exercises.some((e) => {
+        const { exercises, updatedAt } = await library.getWorkout(s.workoutId, call);
+        const loadsDiffer = s.exercises.some((e) => {
           const target = exercises.find((w) => w.exerciseId === e.exerciseId);
           return e.sets.some((x, i) => x.completedAt && x.loadKg !== undefined && x.loadKg !== target?.sets[i]?.loadKg);
         });
+        return { loadsDiffer, edited: Date.parse(updatedAt) > Date.parse(s.startedAt) };
       } catch {
-        return true;
+        return { loadsDiffer: true, edited: false };
       }
     },
 
