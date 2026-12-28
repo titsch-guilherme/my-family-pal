@@ -50,6 +50,7 @@ test('[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJ
   test.setTimeout(300_000);
   page.setDefaultTimeout(30_000);
   const account = await accounts.create('Bruno Teste');
+  let firstGoal = '';
 
   await test.step('pré-voo: conta vazia com a família criada', async () => {
     await openSignIn(page, env);
@@ -85,6 +86,7 @@ test('[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJ
     await expect(goal(page, /^Chegar a 78 kg/)).toContainText(`Peso · prazo ${deadline.replace(/ \d{4}$/, '')}`, SETTLED);
     await goal(page, /^Chegar a 78 kg/).click();
     await expect(title(page, 'Chegar a 78 kg')).toBeVisible();
+    firstGoal = page.url();
     const due = main(page).locator('dl').getByText('Prazo', { exact: true }).locator('xpath=following-sibling::dd');
     await expect(due.first()).toHaveText(deadline.replace(/ \d{4}$/, ''));
     await expect(due.nth(1)).toHaveText(`faltam ${days} dias`);
@@ -184,7 +186,8 @@ test('[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJ
       await expect(goal(page, new RegExp(`^Chegar a ${target} kg`))).toBeVisible(SETTLED);
     };
     const first = async () => {
-      await goal(page, /^Chegar a 78 kg/).click();
+      // Its card offers to complete the goal, which is past the target: the address opens the goal itself.
+      await page.goto(firstGoal);
       await expect(stat(page, 'Atual')).toHaveText('77,0 kg', SETTLED);
       // 86, 85, 84 and 77.5 from the steps above, and the 77 of the second goal.
       await expect(entries(page)).toHaveCount(5);
