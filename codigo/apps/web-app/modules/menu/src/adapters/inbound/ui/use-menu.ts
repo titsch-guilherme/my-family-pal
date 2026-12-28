@@ -2,18 +2,21 @@
 // the module's cache now and once more shortly after, because the read side is eventually consistent).
 
 import { isHttpError } from '@mfp/web-networking';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
-import { isDate, localDate, mondayOf, type MenuContext, type WeeklyMenu } from '../../../domain/menu.ts';
+import { isDate, localDate, mondayOf, type Meal, type MenuContext, type WeeklyMenu } from '../../../domain/menu.ts';
+import { choicesToSend, type PlanDraft } from '../../../domain/plan.ts';
 import { MenuError } from '../../../domain/menu-gateway.ts';
 
 export const menuKeys = {
   all: ['menu'] as const,
   context: ['menu', 'context'] as const,
   week: (familyId: string, weekStart: string) => ['menu', familyId, 'week', weekStart] as const,
-  recipes: (familyId: string) => ['menu', familyId, 'recipes'] as const,
+  dishes: (familyId: string) => ['menu', familyId, 'dishes'] as const,
+  preview: (familyId: string, input: string) => ['menu', familyId, 'preview', input] as const,
+  targets: (familyId: string, memberId: string) => ['menu', familyId, 'targets', memberId] as const,
   recipe: (familyId: string, recipeId: string) => ['menu', familyId, 'recipe', recipeId] as const,
   food: (familyId: string, foodId: string) => ['menu', familyId, 'food', foodId] as const,
   restrictions: (familyId: string, memberId: string) => ['menu', familyId, 'restrictions', memberId] as const,
@@ -168,10 +171,40 @@ export function useWeeklyMenu(context: MenuContext | null | undefined, weekStart
   return { ...query, data } as typeof query;
 }
 
-export function useRecipeOptions(context: MenuContext | null | undefined, enabled = true) {
+/** Everything the family can put in a meal: the recipes and the foods marked for the menu ("Ver todas"). */
+export function useDishes(context: MenuContext | null | undefined, enabled = true) {
   const gateway = useMenuGateway();
+  const today = localDate(useNow()());
   const familyId = context?.familyId ?? '';
-  return useQuery({ queryKey: menuKeys.recipes(familyId), queryFn: ({ signal }) => gateway.listRecipes(familyId, { signal }), enabled: !!familyId && enabled, staleTime: 60_000 });
+  return useQuery({
+    queryKey: menuKeys.dishes(familyId),
+    queryFn: async ({ signal }) => (await gateway.previewDay(familyId, { date: today, choices: [], listDishes: true }, { signal })).dishes ?? [],
+    enabled: !!familyId && enabled,
+    staleTime: 60_000,
+  });
+}
+
+/** Days of the plan as the service would make them (RN-ALI-CARDAPIO-021); while one is calculated again, it stays as it was. */
+export function usePlanPreview(context: MenuContext, plan: PlanDraft, days: ReadonlyArray<string>, asked: ReadonlyArray<{ readonly date: string; readonly suggestFor?: Meal }>) {
+  const gateway = useMenuGateway();
+  const { familyId } = context;
+  const choices = choicesToSend(plan, days);
+  const includeLateSnack = plan.meals.includes('late_snack');
+  const results = useQueries({
+    queries: asked.map((input) => ({
+      queryKey: menuKeys.preview(familyId, JSON.stringify({ ...input, choices, includeLateSnack })),
+      queryFn: async ({ signal }: { signal: AbortSignal }) => ({ ...(await gateway.previewDay(familyId, { ...input, choices, includeLateSnack }, { signal })), suggestedFor: input.suggestFor }),
+      placeholderData: keepPreviousData,
+      staleTime: 60_000,
+    })),
+  });
+  return results.map((r) => ({ ...r, code: r.error ? (errorCode(r.error) ?? 'network') : undefined }));
+}
+
+/** The target of the member, to tell how much of the day is left; null without one. */
+export function useTargets(context: MenuContext, memberId: string) {
+  const gateway = useMenuGateway();
+  return useQuery({ queryKey: menuKeys.targets(context.familyId, memberId), queryFn: ({ signal }) => gateway.getTargets(context.familyId, memberId, { signal }), staleTime: 60_000 });
 }
 
 /** Allergens and diets of the dish: a recipe, or a food of the menu (RF-ALI-ALIMENTO-019 C05). */
@@ -201,11 +234,13 @@ export function useMenuAction() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
   const run = useCallback(
-    async <T>(action: () => Promise<T>): Promise<{ ok: true; value: T } | { ok: false; code: string }> => {
+    /** `reads`: nothing was saved, so there is nothing to read again. */
+    async <T>(action: () => Promise<T>, { reads = false }: { readonly reads?: boolean } = {}): Promise<{ ok: true; value: T } | { ok: false; code: string }> => {
       setBusy(true);
       setError(undefined);
       try {
         const value = await action();
+        if (reads) return { ok: true, value };
         await client.invalidateQueries({ queryKey: menuKeys.all });
         // The projection may take a few seconds (a menu generated with restrictions): read again at 1,5 s and 4 s.
         for (const ms of [1500, 4000]) setTimeout(() => void client.invalidateQueries({ queryKey: menuKeys.all }), ms);

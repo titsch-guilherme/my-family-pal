@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { click, mealNames, NEXT_WEEK, renderMenu } from './harness.tsx';
+import { dishName } from './adjust-steps.ts';
+import { click, NEXT_WEEK, renderMenu } from './harness.tsx';
 import { stateWithDraft } from './menu-steps.ts';
 
 describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
@@ -30,8 +31,8 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     const confirm = await screen.findByRole('alertdialog', { name: 'Usar “Frango ao curry com arroz” no jantar?' });
     expect(confirm.textContent).toContain('Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme');
     expect(confirm.textContent).toContain('Não combina com a dieta vegetariana de Marina');
-    expect(mealNames()).toEqual(['Omelete de legumes']);
+    expect(dishName()).toBe('Omelete de legumes');
     fireEvent.click(within(confirm).getByRole('button', { name: 'Usar mesmo assim' }));
-    await waitFor(() => expect(mealNames()).toEqual(['Frango ao curry com arroz']));
+    await waitFor(() => expect(dishName()).toBe('Frango ao curry com arroz'));
   });
 });

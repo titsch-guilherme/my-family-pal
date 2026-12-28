@@ -1,21 +1,24 @@
-// Adjust a meal of the menu (prototype Cardapio, states refeicao and duplicarRefeicao): swap the recipe, change each
-// member's serving and flexible ingredients, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -010, -014
-// and RF-ALI-RESTRICAO-004 C04.
+// Adjust a meal of the menu (prototype Cardapio, states refeicao, refeicaoFlexivel, trocarReceita and duplicarRefeicao):
+// change the serving and the flexible ingredients of one person at a time, seeing the effect on their day, swap the dish,
+// repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -010, -014, -015, -019 and RF-ALI-RESTRICAO-004 C04.
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, SelectField, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { isDate, isPastWeek, MEALS, mondayOf, parseServing, servingOf, weekDays, type FlexibleIngredient, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
+import { dayWith, isManual, portionOf, samePortion, valuesOf, type Portion } from '../../../domain/adjust.ts';
+import { isDate, isPastWeek, MEALS, mondayOf, servesMeal, weekDays, type DayTotal, type Dish, type Macros, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
+import { DishSheet } from './dish-sheet.tsx';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, ingredientAmount, ingredientQuantity, ingredientUnitName, kcalText, listText, mealInText, mealName, memberName, nameOf, restrictionName, servingText, typedIngredient, weekdayInText } from './format.ts';
+import { allergenName, dayLong, dietName, foodPortion, kcalText, mealInText, mealName, memberName, restrictionName, weekdayInText } from './format.ts';
 import { SearchIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
-import { FamilyMealCard, useMemberUnits } from './menu-view.tsx';
+import { useMemberUnits } from './menu-view.tsx';
 import { t } from './texts.ts';
-import { useDishInfo, useMenuAction, useMenuContext, useRememberSavedServings, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
+import { useDishes, useDishInfo, useMenuAction, useMenuContext, useRememberSavedServings, useRestrictions, useTargets, useWeekParams, useWeeklyMenu } from './use-menu.ts';
 
 /** RN-ALI-RESTRICAO-006: "Contém leite: atenção à intolerância à lactose de Guilherme", per member who eats the meal. */
 export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions: ReadonlyArray<MemberRestrictions>, context: MenuContext, diets = true): string[] {
@@ -55,67 +58,177 @@ export function MealPage() {
     );
   }
   const current = menu.data?.meals.find((m) => m.date === date && m.meal === meal);
-  if (context.isError || menu.isError || !context.data || !menu.data || !current || !context.data.canEdit || isPastWeek(weekStart, today)) {
+  if (context.isError || menu.isError || !context.data || !menu.data || !context.data.canEdit || isPastWeek(weekStart, today)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <EmptyState role="alert" tone="alimentacao" title={context.isError || menu.isError ? t.common.loadError : t.menu.mealNotFound} />
       </Screen>
     );
   }
-  return <MealEditor key={`${date}:${meal}:${current.recipeId}`} context={context.data} menuId={menu.data.menuId} meal={current} today={today} back={back} />;
+  if (!current) return <EmptyMeal key={`${date}:${meal}`} context={context.data} menuId={menu.data.menuId} slot={{ date, meal }} back={back} />;
+  return <MealEditor key={`${date}:${meal}:${current.recipeId}`} context={context.data} menu={menu.data} meal={current} today={today} back={back} />;
 }
 
-function MealEditor({ context, menuId, meal, today, back }: { readonly context: MenuContext; readonly menuId: string; readonly meal: MenuMeal; readonly today: string; readonly back: string }) {
+/**
+ * A recipe picked for a meal: one of other meals or with a restriction of someone at the table asks first
+ * (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
+ */
+function useRecipePick(context: MenuContext, meal: Meal, restrictions: ReadonlyArray<MemberRestrictions>, onPicked: (recipeId: string) => void) {
+  const gateway = useMenuGateway();
+  const [confirm, setConfirm] = useState<{ readonly dish: Dish; readonly reasons: string[] } | null>(null);
+  const pick = async (r: Dish) => {
+    // Only a dish that conflicts needs its details, for "Contém leite (creme de leite)".
+    const info = r.warnings.length === 0 ? undefined : await (r.itemKind === 'food' ? gateway.getFood : gateway.getRecipe)(context.familyId, r.recipeId).catch(() => undefined);
+    const reasons = [
+      ...(r.meals.length > 0 && !servesMeal(r, meal) ? [t.menu.incompatibleMeal(r.meals.map(mealInText).join(', '), mealInText(meal))] : []),
+      ...restrictionWarnings(info, restrictions, context),
+    ];
+    if (reasons.length > 0) setConfirm({ dish: r, reasons });
+    else onPicked(r.recipeId);
+  };
+  const dialog = (
+    <Dialog
+      open={confirm !== null}
+      title={confirm ? t.menu.incompatibleTitle(confirm.dish.name, mealInText(meal)) : ''}
+      body={confirm?.reasons.join(' ')}
+      onClose={() => setConfirm(null)}
+      actions={
+        <>
+          <Button variant="text" onClick={() => setConfirm(null)}>
+            {t.common.cancel}
+          </Button>
+          <Button
+            onClick={() => {
+              onPicked(confirm!.dish.recipeId);
+              setConfirm(null);
+            }}
+          >
+            {t.menu.useAnyway}
+          </Button>
+        </>
+      }
+    />
+  );
+  return { pick, dialog };
+}
+
+/** A meal without a dish (RF-ALI-CARDAPIO-019 C03): the recipe picked goes into the menu, with the amounts of each member. */
+function EmptyMeal({ context, menuId, slot, back }: { readonly context: MenuContext; readonly menuId: string; readonly slot: { readonly date: string; readonly meal: Meal }; readonly back: string }) {
   const navigate = useNavigate();
   const gateway = useMenuGateway();
   const snackbar = useSnackbar();
   const action = useMenuAction();
+  const dishes = useDishes(context);
+  const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
+  const [open, setOpen] = useState(true);
+  const { pick, dialog } = useRecipePick(context, slot.meal, restrictions.data ?? [], (recipeId) => void choose(recipeId));
+  const choose = async (recipeId: string) => {
+    const done = await action.run(() => gateway.updateMeal(context.familyId, menuId, { ...slot, recipeId }));
+    if (!done.ok) return;
+    snackbar({ text: t.menu.mealSaved });
+    void navigate(back);
+  };
+  return (
+    <Screen centered gap={4} topBar={<MenuBar title={t.menu.adjustMeal} back={back} />}>
+      <div className="mfp-nutri-stack">
+        <p className="mfp-nutri-note">{`${dayLong(slot.date)} · ${mealName(slot.meal)}`}</p>
+        {action.error ? (
+          <Banner tone="danger" role="alert">
+            {commandErrorText(action.error)}
+          </Banner>
+        ) : null}
+        <EmptyState tone="alimentacao" title={t.menu.noMeal} actions={<Button busy={action.busy} onClick={() => setOpen(true)}>{t.menu.chooseRecipe}</Button>} />
+      </div>
+      <DishSheet
+        title={t.menu.chooseRecipe}
+        open={open}
+        meal={slot.meal}
+        dishes={dishes.data ?? []}
+        loading={dishes.isPending}
+        onClose={() => setOpen(false)}
+        onPick={(r) => {
+          setOpen(false);
+          void pick(r);
+        }}
+      />
+      {dialog}
+    </Screen>
+  );
+}
+
+/** A change of the dish, or "Voltar ao calculado", as the service would leave the meal and everyone's day. */
+interface Recalculated {
+  readonly recipeId?: string | undefined;
+  readonly recalculate: ReadonlyArray<string>;
+  readonly meal: MenuMeal;
+  readonly dayTotals: ReadonlyArray<DayTotal>;
+}
+
+const NOTHING: Macros = { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 };
+
+function MealEditor({ context, menu, meal, today, back }: { readonly context: MenuContext; readonly menu: WeeklyMenu; readonly meal: MenuMeal; readonly today: string; readonly back: string }) {
+  const navigate = useNavigate();
+  const gateway = useMenuGateway();
+  const snackbar = useSnackbar();
+  const action = useMenuAction();
+  const preview = useMenuAction();
   const remember = useRememberSavedServings();
   // The amounts are shown and typed in the member's units, which may arrive after the page opened.
   useMemberUnits();
-  const [recipeId, setRecipeId] = useState(meal.recipeId);
-  const served = () => Object.fromEntries(context.members.map((m) => [m.memberId, servingText(servingOf(meal, m.memberId))]));
-  const [texts, setTexts] = useState<Record<string, string>>(served);
-  // What was typed for the flexible ingredients, by `amountKey`; the others show what the menu has.
-  const [amountTexts, setAmountTexts] = useState<Record<string, string>>({});
-  // The menu is read again after a save (the projection lags, DIV-207): a newer serving replaces the field only where
-  // the person has not typed, so a late read never overwrites what was typed (revisão do PR 310).
-  const seeded = useRef<Record<string, string>>(texts);
-  const fresh = served();
-  const freshKey = JSON.stringify(fresh);
-  useEffect(() => {
-    const before = seeded.current;
-    seeded.current = fresh;
-    // By the members of now: one who came in a later read (a new family's list lags) starts with the serving of the menu.
-    setTexts((now) => Object.fromEntries(Object.entries(fresh).map(([id, text]) => [id, now[id] === undefined || now[id] === before[id] ? text : now[id]])));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `freshKey` is the content of `fresh`
-  }, [freshKey]);
+  const { menuId } = menu;
+  const [recalculated, setRecalculated] = useState<Recalculated | null>(null);
+  /** What was changed, by member: whoever was not touched shows what the menu has, also when it is read again (DIV-207). */
+  const [edits, setEdits] = useState<Readonly<Record<string, Portion>>>({});
+  const [selected, setSelected] = useState(context.memberId);
   const [sheet, setSheet] = useState<'swap' | 'repeat' | null>(null);
-  const [confirm, setConfirm] = useState<{ readonly recipe: RecipeOption; readonly reasons: string[] } | null>(null);
-  const recipes = useRecipeOptions(context, sheet === 'swap' || recipeId !== meal.recipeId);
-  const recipe = useDishInfo(context, recipeId, meal.itemKind === 'food' && recipeId === meal.recipeId);
-  const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
-  const chosen = recipes.data?.find((r) => r.recipeId === recipeId);
-  const shown: MenuMeal = recipeId === meal.recipeId || !chosen ? meal : { ...meal, itemKind: 'recipe', serving: undefined, flexibleIngredients: undefined, recipeId, recipeName: chosen.name, perServing: { ...meal.perServing, kcal: chosen.kcal } };
+  const member = context.members.find((m) => m.memberId === selected) ?? context.members[0]!;
+  const shown = recalculated?.meal ?? meal;
+  const swapped = shown.recipeId !== meal.recipeId;
 
-  const parsed = Object.fromEntries(Object.entries(texts).map(([id, text]) => [id, parseServing(text)]));
-  const flexible = shown.flexibleIngredients ?? [];
-  const amounts = flexible.flatMap((i) =>
-    i.members.flatMap(({ memberId, amount }) => {
-      const text = amountTexts[amountKey(i, memberId)];
-      if (text === undefined || text === ingredientQuantity(amount, i.unit)) return [];
-      return [{ memberId, foodId: i.foodId, amount: typedIngredient(text, i.unit) }];
-    }),
-  );
-  const changedAmounts = amounts.filter((a) => a.amount !== null) as Array<{ memberId: string; foodId: string; amount: number }>;
-  const invalid = Object.values(parsed).some((v) => v === null) || changedAmounts.length < amounts.length;
-  const changed = context.members
-    .filter((m) => parsed[m.memberId] !== null && parsed[m.memberId] !== servingOf(meal, m.memberId))
-    .map((m) => ({ memberId: m.memberId, servings: parsed[m.memberId]! }));
+  const dishes = useDishes(context, sheet === 'swap');
+  const dish = useDishInfo(context, shown.recipeId, shown.itemKind === 'food');
+  const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
+  const targets = useTargets(context, member.memberId);
+  const { pick, dialog } = useRecipePick(context, meal.meal, restrictions.data ?? [], (recipeId) => void ask({ recipeId, recalculate: [] }, []));
+
+  /** Asks the service how the meal would be; `keep` are the members whose changes still count. */
+  const ask = async (change: Pick<Recalculated, 'recipeId' | 'recalculate'>, keep: ReadonlyArray<string>) => {
+    const { recipeId, recalculate } = change;
+    const adjust = { meal: meal.meal, ...(recipeId ? { recipeId } : {}), ...(recalculate.length > 0 ? { recalculate } : {}) };
+    const done = await preview.run(() => gateway.previewDay(context.familyId, { date: meal.date, choices: [], adjust }), { reads: true });
+    if (!done.ok || !done.value.adjusted) return;
+    setRecalculated({ ...change, ...done.value.adjusted });
+    setEdits((now) => Object.fromEntries(Object.entries(now).filter(([id]) => keep.includes(id))));
+  };
+
+  const calculated = (memberId: string) => portionOf(shown, memberId);
+  const portionFor = (memberId: string) => edits[memberId] ?? calculated(memberId);
+  const portion = portionFor(member.memberId);
+  const isEdited = (memberId: string) => !samePortion(portionFor(memberId), calculated(memberId));
+  const dayOf = (totals: ReadonlyArray<DayTotal> | undefined, memberId: string) => totals?.find((x) => x.memberId === memberId && x.date === meal.date)?.values;
+  // Without the total of the day (a menu read from an older version), the meal alone still shows what changes.
+  const before = dayOf(menu.dayTotals, member.memberId) ?? valuesOf(meal, portionOf(meal, member.memberId));
+  const base = dayOf(recalculated?.dayTotals ?? menu.dayTotals, member.memberId) ?? (recalculated ? NOTHING : before);
+  const now = dayWith(base, shown, calculated(member.memberId), portion);
+
+  /** RF-ALI-CARDAPIO-015 C06: what is not saved yet is undone here; what is saved, the service calculates again. */
+  const backToCalculated = () => {
+    const others = context.members.map((m) => m.memberId).filter((id) => id !== member.memberId);
+    if (isManual(shown, member.memberId)) void ask({ recipeId: recalculated?.recipeId, recalculate: [...(recalculated?.recalculate ?? []), member.memberId] }, others);
+    else setEdits((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== member.memberId)));
+  };
 
   const save = async () => {
-    if (invalid) return;
-    if (changed.length === 0 && changedAmounts.length === 0 && recipeId === meal.recipeId) {
+    const edited = context.members.map((m) => m.memberId).filter(isEdited);
+    const servings = edited.filter((id) => portionFor(id).servings !== calculated(id).servings).map((id) => ({ memberId: id, servings: portionFor(id).servings }));
+    // With another serving, the flexible ingredients go as they are on screen: the service does not choose others for them.
+    const ingredientAmounts = edited.flatMap((id) =>
+      Object.entries(portionFor(id).amounts)
+        .filter(([foodId, amount]) => portionFor(id).servings !== calculated(id).servings || amount !== calculated(id).amounts[foodId])
+        .map(([foodId, amount]) => ({ memberId: id, foodId, amount })),
+    );
+    const recalculate = recalculated?.recalculate ?? [];
+    if (edited.length === 0 && recalculate.length === 0 && !swapped) {
       void navigate(back);
       return;
     }
@@ -123,13 +236,14 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       gateway.updateMeal(context.familyId, menuId, {
         date: meal.date,
         meal: meal.meal,
-        ...(recipeId !== meal.recipeId ? { recipeId } : {}),
-        ...(changed.length ? { servings: changed } : {}),
-        ...(changedAmounts.length ? { ingredientAmounts: changedAmounts } : {}),
+        ...(swapped ? { recipeId: shown.recipeId } : {}),
+        ...(servings.length ? { servings } : {}),
+        ...(ingredientAmounts.length ? { ingredientAmounts } : {}),
+        ...(recalculate.length ? { recalculate } : {}),
       }),
     );
     if (done.ok) {
-      if (changed.length || recipeId !== meal.recipeId) remember(context.familyId, menuId, meal, changed, recipeId !== meal.recipeId);
+      if (servings.length || swapped || recalculate.length) remember(context.familyId, menuId, meal, servings, swapped || recalculate.length > 0);
       snackbar({ text: t.menu.mealSaved });
       void navigate(back);
     }
@@ -150,21 +264,14 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
     }
   };
 
-  /** A recipe of other meals or with a restriction of someone at the table asks first (RF-ALI-CARDAPIO-004 C03,
-   * RF-ALI-RESTRICAO-004 C04). */
-  const pick = async (r: RecipeOption) => {
-    setSheet(null);
-    const info = await gateway.getRecipe(context.familyId, r.recipeId).catch(() => undefined);
-    const reasons = [
-      ...(r.meals.length > 0 && !r.meals.includes(meal.meal) ? [t.menu.incompatibleMeal(r.meals.map(mealInText).join(', '), mealInText(meal.meal))] : []),
-      ...restrictionWarnings(info, restrictions.data ?? [], context),
-    ];
-    if (reasons.length > 0) setConfirm({ recipe: r, reasons });
-    else setRecipeId(r.recipeId);
-  };
   // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
   // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
-  const warnings = restrictionWarnings(recipe.data, restrictions.data ?? [], context, false);
+  const warnings = restrictionWarnings(dish.data, restrictions.data ?? [], context, false);
+  const perServing = shown.serving ? t.menu.foodPerServing(foodPortion(shown.serving), kcalText(shown.perServing.kcal)) : t.nutrition.kcalPerServing(kcalText(shown.perServing.kcal));
+  const hasFlexible = (shown.flexibleIngredients ?? []).length > 0;
+  const automatic = !hasFlexible && !!targets.data && !isEdited(member.memberId) && !isManual(shown, member.memberId);
+  const servingNote = automatic ? (swapped ? t.menu.servingSuggested : t.menu.servingCalculated) : undefined;
+  const error = action.error ?? preview.error;
   return (
     <Screen
       centered
@@ -173,7 +280,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       dock={
         <ActionDock>
           <div className="mfp-nutri-dock">
-            <Button busy={action.busy} disabled={invalid} onClick={() => void save()}>
+            <Button busy={action.busy} disabled={preview.busy} onClick={() => void save()}>
               {t.menu.save}
             </Button>
           </div>
@@ -181,41 +288,31 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       }
     >
       <div className="mfp-nutri-stack">
-        <p className="mfp-nutri-note">{`${dayLong(meal.date)} · ${mealName(meal.meal)}`}</p>
-        {action.error ? (
+        <div>
+          <h2 className="mfp-menu-dish">{shown.recipeName}</h2>
+          <p className="mfp-nutri-note">{`${dayLong(meal.date)} · ${mealName(meal.meal)} · ${perServing}`}</p>
+        </div>
+        {error ? (
           <Banner tone="danger" role="alert">
-            {commandErrorText(action.error)}
+            {commandErrorText(error)}
           </Banner>
         ) : null}
-        <FamilyMealCard meal={shown} context={context} />
         {warnings.map((w) => (
           <Banner key={w} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
             {w}
           </Banner>
         ))}
-        <section className="mfp-nutri-panel" aria-label={t.menu.servings}>
-          <h2>{t.menu.servings}</h2>
-          <div className="mfp-nutri-fields">
-            {context.members.map((m) => {
-              const manual = meal.servings.find((s) => s.memberId === m.memberId)?.manual;
-              return (
-                <Field
-                  key={m.memberId}
-                  label={nameOf(m, context.memberId)}
-                  inputMode="decimal"
-                  value={texts[m.memberId] ?? ''}
-                  help={manual ? t.menu.manualServing : undefined}
-                  error={parsed[m.memberId] === null ? t.menu.servingsHint : undefined}
-                  onChange={(e) => setTexts((s) => ({ ...s, [m.memberId]: e.target.value }))}
-                />
-              );
-            })}
-          </div>
-          <p className="mfp-nutri-note">{t.menu.servingsHint}</p>
+        <PeopleChips context={context} selected={member.memberId} onSelect={setSelected} />
+        <DayImpact key={member.memberId} date={meal.date} member={member} me={context.memberId} before={before} now={now} targets={targets.data ?? null} swapped={swapped} />
+        <section className="mfp-nutri-panel mfp-menu-bars" aria-label={t.diary.quantity}>
+          <h3>{t.diary.quantity}</h3>
+          <AmountBars context={context} meal={shown} portion={portion} portionFor={portionFor} servingNote={servingNote} onChange={(next) => setEdits((all) => ({ ...all, [member.memberId]: next }))} />
+          {isEdited(member.memberId) || isManual(shown, member.memberId) ? (
+            <Button variant="text" size="sm" busy={preview.busy} onClick={backToCalculated}>
+              {t.menu.backToCalculated}
+            </Button>
+          ) : null}
         </section>
-        {flexible.length > 0 ? (
-          <FlexiblePanel context={context} ingredients={flexible} texts={amountTexts} onChange={(key, text) => setAmountTexts((s) => ({ ...s, [key]: text }))} />
-        ) : null}
         <ul className="mfp-list">
           <li>
             <ListItem as="button" title={t.menu.swapRecipe} onClick={() => setSheet('swap')} />
@@ -228,112 +325,21 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
           </li>
         </ul>
       </div>
-      <SwapSheet
+      <DishSheet
+        title={t.menu.chooseRecipe}
         open={sheet === 'swap'}
         meal={meal.meal}
-        recipes={recipes.data ?? []}
-        loading={recipes.isPending}
+        dishes={dishes.data ?? []}
+        loading={dishes.isPending}
         onClose={() => setSheet(null)}
-        onPick={(r) => void pick(r)}
+        onPick={(r) => {
+          setSheet(null);
+          void pick(r);
+        }}
       />
-      <Dialog
-        open={confirm !== null}
-        title={confirm ? t.menu.incompatibleTitle(confirm.recipe.name, mealInText(meal.meal)) : ''}
-        body={confirm?.reasons.join(' ')}
-        onClose={() => setConfirm(null)}
-        actions={
-          <>
-            <Button variant="text" onClick={() => setConfirm(null)}>
-              {t.common.cancel}
-            </Button>
-            <Button
-              onClick={() => {
-                setRecipeId(confirm!.recipe.recipeId);
-                setConfirm(null);
-              }}
-            >
-              {t.menu.useAnyway}
-            </Button>
-          </>
-        }
-      />
+      {dialog}
       {sheet === 'repeat' ? <RepeatMealSheet meal={meal} today={today} busy={action.busy} onClose={() => setSheet(null)} onRepeat={(dates, into) => void repeat(dates, into)} /> : null}
     </Screen>
-  );
-}
-
-/** With the unit, so what was typed in grams is never read as ounces when the units change. */
-const amountKey = ({ foodId, unit }: FlexibleIngredient, memberId: string) => `${foodId}:${memberId}:${ingredientUnitName(unit)}`;
-
-/** "Ingredientes flexíveis": the recipe's amount, each member's and how much to prepare (RN-ALI-CARDAPIO-018). */
-function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredients: ReadonlyArray<FlexibleIngredient>; readonly texts: Readonly<Record<string, string>>; readonly onChange: (key: string, text: string) => void }) {
-  const { context, texts } = props;
-  const units = [...new Set(props.ingredients.map((i) => ingredientUnitName(i.unit)))];
-  return (
-    <section className="mfp-nutri-panel" aria-label={t.menu.flexibleIngredients}>
-      <h2>{t.menu.flexibleIngredients}</h2>
-      <p className="mfp-nutri-note">{t.menu.flexibleHint(listText(units))}</p>
-      {props.ingredients.map((i) => {
-        // What was not typed keeps its exact amount: 46.25 g shows as 46 and still adds up as 46.25.
-        const eaten = i.members.map((m) => {
-          const shown = ingredientQuantity(m.amount, i.unit);
-          const text = texts[amountKey(i, m.memberId)] ?? shown;
-          return { ...m, text, amount: text === shown ? m.amount : typedIngredient(text, i.unit) };
-        });
-        return (
-          <div key={i.foodId} className="mfp-nutri-stack">
-            <div>
-              <h3>{i.name}</h3>
-              <p className="mfp-nutri-note">{t.menu.flexibleInRecipe(ingredientAmount(i.amountPerServing, i.unit))}</p>
-            </div>
-            <div className="mfp-nutri-members">
-              {eaten.map((m) => {
-                const name = memberName(context.members, m.memberId, context.memberId);
-                // Who left the family has no field; the total stays what the menu, and so the shopping list, asks for (DIV-2121).
-                if (name === null) return null;
-                return (
-                  <Field
-                    key={m.memberId}
-                    label={name}
-                    aria-label={t.menu.flexibleFor(i.name, name, ingredientUnitName(i.unit))}
-                    inputMode="decimal"
-                    value={m.text}
-                    help={m.manual ? t.menu.manualServing : undefined}
-                    error={m.amount === null ? t.menu.flexibleInvalid : undefined}
-                    onChange={(e) => props.onChange(amountKey(i, m.memberId), e.target.value)}
-                  />
-                );
-              })}
-            </div>
-            <p className="mfp-nutri-note">{t.menu.flexibleTotal(ingredientAmount(eaten.reduce((sum, m) => sum + (m.amount ?? 0), 0), i.unit))}</p>
-          </div>
-        );
-      })}
-    </section>
-  );
-}
-
-/** "Trocar a receita": any family recipe, the meal's own first (DEC-104 item 5). */
-function SwapSheet(props: { readonly open: boolean; readonly meal: Meal; readonly recipes: ReadonlyArray<RecipeOption>; readonly loading: boolean; readonly onClose: () => void; readonly onPick: (recipe: RecipeOption) => void }) {
-  const [text, setText] = useState('');
-  const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
-  const q = norm(text.trim());
-  const items = props.recipes
-    .filter((r) => q.length < 2 || norm(r.name).includes(q))
-    .slice()
-    .sort((a, b) => Number(b.meals.includes(props.meal)) - Number(a.meals.includes(props.meal)) || a.name.localeCompare(b.name));
-  return (
-    <Sheet open={props.open} title={t.menu.chooseRecipe} onClose={props.onClose} closeLabel={t.common.close}>
-      <Field type="search" label={t.menu.searchRecipes} hideLabel placeholder={t.menu.searchRecipes} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
-      {props.loading ? <Loading shape="list" what={t.nav.recipes} /> : null}
-      <ul className="mfp-list">
-        {items.map((r) => (
-          <li key={r.recipeId}>
-            <ListItem as="button" title={r.name} meta={[r.meals.map(mealName).join(', '), t.nutrition.kcalPerServing(kcalText(r.kcal))].filter(Boolean).join(' · ')} onClick={() => props.onPick(r)} />
-          </li>
-        ))}
-      </ul>
-    </Sheet>
   );
 }
 
