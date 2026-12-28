@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PEOPLE, THEO, assessment, cloudEvent, entry, goal, makeHarness, type Harness } from './helpers.ts';
 
 interface GoalView { goalId: string; createdAt: string; statusChangedAt: string; title: string; currentValue: number; targetValue: number; percentComplete: number; remaining: number; targetReached: boolean; direction: string; deadline: string | null; status: string; entryCount: number }
-interface HistoryItem { entryId: string; value: number; date: string; source: string; isGoalInitial: boolean; createdBy: string; createdAt: string; editedBy: string | null; editedAt: string | null; note?: string }
+interface HistoryItem { entryId: string; value: number; date: string; source: string; isGoalInitial: boolean; goalIds?: string[]; createdBy: string; createdAt: string; editedBy: string | null; editedAt: string | null; note?: string }
 
 const weightGoal = async (h: Harness, values: Array<[number, string]> = [], memberId = 'guilherme', extra = {}) => {
   await h.save(goal('G1', memberId, { deadline: '2027-06-30', ...extra }), entry('G1-E0', memberId, 86, '2026-10-01', { source: 'goal_initial', goalIds: ['G1'] }));
@@ -151,6 +151,22 @@ describe('RF-SAU-PROGRESSO (leitura)', () => {
     expect(await flags({ goalId: 'G1' })).toEqual([['G1-E0', true, false], ['G2-E0', false, true]]);
     expect((await flags({ goalId: 'G2' })).at(-1)).toEqual(['G2-E0', true, false]);
     expect(await flags({ measureId: 'body-weight' })).toEqual([['G1-E0', true, false], ['G2-E0', true, false]]);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida: o histórico do membro diz para quais objetivos cada registro conta (DIV-2336)', async () => {
+    const h = await makeHarness();
+    await weightGoal(h, [[82.4, '2026-12-07']]);
+    // G2 nasceu com o valor do último registro, então a partida dele não conta para G1, nem depois de corrigida para 81.
+    await h.save(
+      goal('G2', 'guilherme', { initialValue: 81, targetValue: 75 }),
+      entry('G2-E0', 'guilherme', 81, '2026-12-08', { source: 'goal_initial', goalIds: ['G2'], editedBy: 'guilherme', editedAt: '2026-12-08T11:15:00.000Z' }),
+      entry('H1', 'guilherme', 180, '2026-12-08', { measureId: 'height', unit: 'cm', goalIds: [] }),
+    );
+    const goalIds = async (query: Record<string, string>) => (await history(h, query)).items.map((i) => [i.entryId, i.goalIds]);
+    expect((await getGoal(h)).currentValue).toBe(82.4);
+    expect(new Map((await goalIds({})) as [string, string[]][])).toEqual(new Map([['G1-E0', ['G1']], ['G1-E1', ['G1']], ['G2-E0', ['G2']], ['H1', []]]));
+    expect(await goalIds({ measureId: 'body-weight' })).toEqual([['G1-E0', ['G1']], ['G1-E1', ['G1']], ['G2-E0', ['G2']]]);
+    expect((await history(h, { goalId: 'G1' })).items.some((i) => 'goalIds' in i)).toBe(false);
   });
 
   it('[RF-SAU-PROGRESSO-002] C03 Poucos dados', async () => {
