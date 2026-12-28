@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { assertFeatureModule } from '@mfp/web-navigation/react';
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { HttpError } from '@mfp/web-networking';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import familyModule from '../src/module.tsx';
@@ -290,6 +290,43 @@ describe('RF-IDF-FAMILIA-002 Tela Família', () => {
     });
     expect(await screen.findByText('Você controla tudo', undefined, { timeout: 4000 })).toBeTruthy();
     expect(screen.queryByText('Não foi possível carregar os membros')).toBeNull();
+  });
+
+  // DIV-2491: the profile reads the family, the members and the invites too.
+  it.each(['getFamily', 'listMembers', 'listPendingInvites'] as const)('[RF-IDF-FAMILIA-002] C03 perfil aberto com %s falhando (500) oferece nova tentativa em vez de carregar para sempre', async (read) => {
+    let busy = true;
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    const failing = (...args: never[]) =>
+      busy ? Promise.reject(new HttpError({ kind: 'http', status: 500, correlationId: 'c' })) : (real[read] as (...a: never[]) => Promise<never>)(...args);
+    await renderFamily('/family/members/m-lia1', { state, gateway: { [read]: failing } });
+    await waitFor(() => expect(screen.getAllByText('Não foi possível carregar os membros').length).toBeGreaterThan(0));
+    await waitFor(() => expect(screen.queryByText('Carregando')).toBeNull());
+    expect(screen.queryByText('Membro não encontrado')).toBeNull();
+    busy = false;
+    for (const retry of await screen.findAllByRole('button', { name: 'Tentar de novo' })) fireEvent.click(retry);
+    expect(await screen.findByText('Você controla tudo')).toBeTruthy();
+  });
+
+  it.each(['getMyContext', 'getFamily', 'listMembers', 'listPendingInvites', 'getMemberProfile'] as const)('[RF-IDF-FAMILIA-002] C03 a releitura de %s que falha (500) mantém o perfil na tela', async (read) => {
+    let busy = false;
+    let refused = 0;
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    const failing = (...args: never[]) => {
+      if (!busy) return (real[read] as (...a: never[]) => Promise<never>)(...args);
+      refused += 1;
+      return Promise.reject(new HttpError({ kind: 'http', status: 500, correlationId: 'c' }));
+    };
+    await renderFamily('/family/members/m-lia1', { state, gateway: { [read]: failing } });
+    expect(await screen.findByText('Você controla tudo')).toBeTruthy();
+    busy = true;
+    // Coming back to the tab reads everything again.
+    window.dispatchEvent(new Event('visibilitychange'));
+    await waitFor(() => expect(refused).toBeGreaterThan(0));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+    expect(screen.getByText('Você controla tudo')).toBeTruthy();
+    expect(screen.queryByText('Membro não encontrado')).toBeNull();
   });
 
   it('[RF-IDF-FAMILIA-002] C03 perfil de quem não está mais na família (404) diz "Membro não encontrado"', async () => {
