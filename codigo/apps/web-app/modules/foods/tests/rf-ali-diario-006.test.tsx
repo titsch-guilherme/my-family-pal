@@ -64,6 +64,25 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     expect(within(await meal('Jantar')).getByRole('button', { name: 'Comi o planejado' })).toBeTruthy();
   });
 
+  it('[RF-ALI-DIARIO-006] DEC-2363: a refeição com qualquer registro não mostra "Comi o planejado"; sem o último registro, ele volta', async () => {
+    const h = await renderFoods('/diary/add?meal=dinner');
+    fireEvent.click(await screen.findByRole('button', { name: 'Calorias rápidas' }));
+    await screen.findByRole('heading', { name: 'Calorias rápidas', level: 1 });
+    fireEvent.change(screen.getByRole('textbox', { name: /^Descrição/ }), { target: { value: 'Sopa na casa da avó' } });
+    fireEvent.change(screen.getByRole('textbox', { name: /^Calorias/ }), { target: { value: '250' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Registrar' }));
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
+    cleanup();
+    await renderFoods('/diary', { state: h.state });
+    const dinner = await meal('Jantar');
+    const soup = await within(dinner).findByRole('button', { name: /^Sopa na casa da avó/ });
+    expect(within(dinner).queryByRole('button', { name: 'Comi o planejado' })).toBeNull();
+    expect(dinner.textContent).not.toContain('No cardápio:');
+    fireEvent.click(soup);
+    fireEvent.click(await screen.findByRole('button', { name: 'Remover' }));
+    await waitFor(async () => expect(within(await meal('Jantar')).getByRole('button', { name: 'Comi o planejado' })).toBeTruthy());
+  });
+
   it('[RF-ALI-DIARIO-006] C04 Membro sem meta: o registro usa 1 porção', async () => {
     const h = await renderFoods('/diary?member=lia');
     const sheet = await openSheet();
