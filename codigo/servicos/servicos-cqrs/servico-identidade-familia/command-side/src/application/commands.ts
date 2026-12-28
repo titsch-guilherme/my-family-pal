@@ -93,6 +93,7 @@ export const run = async <R>(deps: Pick<CommandDeps, 'repo' | 'clock' | 'ids'>, 
           causationId: envelope.idempotency.key,
           actorType: actor.type,
           actorId: actor.userId,
+          origin: actor.origin,
         },
         idempotency: envelope.idempotency.recordFor(plan.stored ? plan.stored(output) : output),
       });
@@ -180,8 +181,8 @@ export const createCommandHandlers = (deps: CommandDeps) => {
 
   /** What the person does with their own access to the MCP: on a screen of the app, and never through an assistant (ADR-0084). */
   const ownMcp = (envelope: CommandEnvelope, apply: (draft: Draft, userId: string) => void) => {
-    const { userId, type } = envelope.actor;
-    if (type !== 'user') throw new ForbiddenError('The MCP access is managed by the user themself.', 'user-required');
+    const { userId, type, origin } = envelope.actor;
+    if (type !== 'user' || origin) throw new ForbiddenError('The MCP access is managed by the user themself.', 'user-required');
     return run(deps, envelope, { apply: (draft) => apply(draft, userId), output: () => ({ aggregateId: userId, result: {} }) });
   };
 
