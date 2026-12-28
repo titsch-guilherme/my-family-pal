@@ -252,6 +252,30 @@ fun MfpSlider(
     }
 }
 
+/**
+ * The amount of the slider on its own, for a list where the bar does not fit ("Outros ingredientes" of a dish). Zero counts
+ * only when the field loses the focus: it may be the start of "0,5".
+ */
+@Composable
+fun MfpAmountField(
+    value: Double,
+    format: (Double) -> String,
+    parse: (String) -> Double?,
+    unit: String,
+    label: String,
+    onValueChange: (Double) -> Unit,
+    enabled: Boolean = true,
+) {
+    var draft by remember { mutableStateOf<TextFieldValue?>(null) }
+    NumberField(draft, format(value), unit, label, enabled) { typed ->
+        val amount = (typed ?: draft)?.text?.let(parse)
+        // Leaving the field with what it showed changes nothing: the text is the amount rounded.
+        val untouched = typed?.text == format(value)
+        draft = typed
+        if (amount != null && !untouched && amount != value && (if (typed == null) amount == 0.0 else amount > 0)) onValueChange(amount)
+    }
+}
+
 /** `mfp-slider__value`: the number and its unit in a 32 dp box, wide enough for three digits and the comma. */
 @Composable
 private fun NumberField(draft: TextFieldValue?, shown: String, unit: String, name: String, enabled: Boolean, onDraft: (TextFieldValue?) -> Unit) {

@@ -5,14 +5,15 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Meal
-import kotlinx.coroutines.CompletableDeferred
-import org.robolectric.shadows.ShadowDialog
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.CompletableDeferred
+import org.robolectric.shadows.ShadowDialog
 
 /** RF-APP-TELA-002 in the food diary: each sheet that sends stays open until the service answers. */
 class RfAppTela002Test : FoodsScreenTest() {
@@ -30,8 +31,8 @@ class RfAppTela002Test : FoodsScreenTest() {
         override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> =
             later { real.logFood(familyId, memberId, date, meal, items) }
 
-        override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?): MfpResult<Unit> =
-            later { real.updateDiaryEntry(familyId, entryId, meal, measureId, quantity) }
+        override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>): MfpResult<Unit> =
+            later { real.updateDiaryEntry(familyId, entryId, meal, measureId, quantity, ingredientAmounts) }
 
         override suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult> =
             later { real.copyDiaryMeal(familyId, memberId, fromDate, fromMeal, toDate, toMeal) }

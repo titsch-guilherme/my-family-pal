@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "levar um item ao meio da tela, no iPhone"
+---
+# No iPhone um item conta como visível mesmo atrás da barra do app, do resumo do dia preso no topo ou do botão fixo no pé da
+# tela, e o toque cairia neles. No Android não faz nada. env: ALVO (em regex).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: ${ALVO}
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd

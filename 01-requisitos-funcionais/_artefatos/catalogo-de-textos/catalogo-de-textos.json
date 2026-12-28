@@ -10537,6 +10537,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10549,6 +10550,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10557,6 +10559,7 @@
       "en-US": "Other ingredients",
       "pt-BR": "Outros ingredientes",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10565,6 +10568,7 @@
       "en-US": "Missing one? Take it out or change the amount.",
       "pt-BR": "Faltou algum? Tire ou mude a quantidade.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10576,6 +10580,7 @@
         "names"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10587,6 +10592,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10598,6 +10604,7 @@
         "names"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10606,6 +10613,7 @@
       "en-US": "Not used",
       "pt-BR": "Não usei",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10617,6 +10625,7 @@
         "food"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10625,6 +10634,7 @@
       "en-US": "Changes only this entry. The menu and the recipe stay as they are.",
       "pt-BR": "Muda só este registro. O cardápio e a receita ficam como estão.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10633,6 +10643,7 @@
       "en-US": "Back to the recipe",
       "pt-BR": "Voltar à receita",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10641,6 +10652,7 @@
       "en-US": "At least one ingredient stays in the dish.",
       "pt-BR": "Fica pelo menos um ingrediente no prato.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10649,6 +10661,7 @@
       "en-US": "At least one ingredient stays. To not log the dish, uncheck it.",
       "pt-BR": "Fica pelo menos um ingrediente. Para não registrar o prato, desmarque o prato.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10657,6 +10670,7 @@
       "en-US": "1 more ingredient",
       "pt-BR": "Mais 1 ingrediente",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -10668,6 +10682,7 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
@@ -15836,6 +15851,7 @@
       "en-US": "Show less",
       "pt-BR": "Mostrar menos",
       "destinos": [
+        "android:foods",
         "android:menu",
         "ios:menu",
         "web:menu",
@@ -15875,6 +15891,7 @@
       "en-US": "Flexible ingredients",
       "pt-BR": "Ingredientes flexíveis",
       "destinos": [
+        "android:foods",
         "web:foods",
         "ios:menu",
         "web:menu"
@@ -16052,6 +16069,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods"
       ]
@@ -16064,6 +16082,7 @@
         "reference"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods"
       ]
@@ -16076,6 +16095,7 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods"
       ]
@@ -16084,6 +16104,7 @@
       "en-US": "Left out",
       "pt-BR": "Não entra",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods"
       ]
@@ -16095,6 +16116,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods"
       ]
