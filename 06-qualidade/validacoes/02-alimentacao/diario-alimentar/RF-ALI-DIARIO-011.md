@@ -75,6 +75,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Responsável registra para o dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Dependente com conta vê só o próprio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C04 Outro adulto da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/Div2123MemberListTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Responsável registra para o dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Responsável registra para o dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MembersNotReadTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Responsável registra para o dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario011Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C04 Outro adulto da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/WhoLeftTheFamilyTest.kt` | Local (JVM, Gradle) | E4 | passou |
 
 ## 2. Execuções
 
@@ -85,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-26 | `7c3d82465` | Local (swift test, macOS) | passou | branch `local/alimentos-729`, PR a abrir; a lista de membros que não carrega (DIV-2123): Foods 239 |
+| E4 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 
