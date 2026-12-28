@@ -1,5 +1,6 @@
 #if canImport(UIKit)
 import Foundation
+import MFPAuth
 import MFPConfig
 import MFPDesignSystem
 import MFPNavigation
