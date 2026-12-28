@@ -200,10 +200,12 @@ fun MfpBadge(
     module: MfpModule? = null,
     large: Boolean = false,
     icon: ImageVector? = null,
+    /** Beside a small line, as in the coverage of a day: 1 dp above and below. */
+    dense: Boolean = false,
 ) {
     val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
     Row(
-        modifier.background(bg, RoundedCornerShape(if (large) 16.dp else 12.dp)).padding(horizontal = if (large) 16.dp else 10.dp, vertical = if (large) 10.dp else 4.dp),
+        modifier.background(bg, RoundedCornerShape(if (large) 16.dp else 12.dp)).padding(horizontal = if (large) 16.dp else 10.dp, vertical = if (large) 10.dp else if (dense) 1.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -313,6 +315,10 @@ fun MfpListItem(
     titleColor: Color = Color.Unspecified,
     /** `false` dims the item and its [onClick] does nothing (mfp-list-item:disabled). */
     enabled: Boolean = true,
+    /** Above the title: the seal of the best option of a list. */
+    seal: (@Composable () -> Unit)? = null,
+    /** Below the line: what to know before choosing it. */
+    notice: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
@@ -337,9 +343,11 @@ fun MfpListItem(
     ) {
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            seal?.invoke()
             if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) titleColor else c.textDisabled, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+            notice?.invoke()
         }
         if (trailing != null || chevron) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -394,6 +402,7 @@ fun MfpProgressBar(
     large: Boolean = false,
     module: MfpModule? = null,
     showLabel: Boolean = value != null,
+    height: Dp = if (large) 12.dp else 8.dp,
 ) {
     val c = MfpTheme.colors
     val fill = when (module) {
@@ -401,7 +410,6 @@ fun MfpProgressBar(
         MfpModule.Assistente -> c.moduleAssistenteFg
         MfpModule.Alimentacao, null -> c.progressFill
     }
-    val height = if (large) 12.dp else 8.dp
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (value == null) {
             LinearProgressIndicator(

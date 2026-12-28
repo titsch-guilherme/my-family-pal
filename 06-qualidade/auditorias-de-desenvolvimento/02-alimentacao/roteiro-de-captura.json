@@ -2704,7 +2704,8 @@
    "tela": "Cardapio",
    "estado": "gerando",
    "rfs": [
-    "RF-ALI-CARDAPIO-002"
+    "RF-ALI-CARDAPIO-002",
+    "RF-ALI-CARDAPIO-018"
    ],
    "criterios": [
     "C01"
@@ -2739,6 +2740,38 @@
     ]
    },
    "como_chegar": "Cardapio, estado `gerando` do protótipo: Gerando"
+  },
+  {
+   "id": "cardapio-gerando-demorado",
+   "tela": "Cardapio",
+   "estado": "gerandoDemorado",
+   "rfs": [
+    "RF-ALI-CARDAPIO-018"
+   ],
+   "criterios": [
+    "C04"
+   ],
+   "descricao": "Gerando há mais de 15 segundos",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `gerandoDemorado` do protótipo: Gerando há mais de 15 segundos"
+  },
+  {
+   "id": "cardapio-gerando-movimento-reduzido",
+   "tela": "Cardapio",
+   "estado": "gerandoMovimentoReduzido",
+   "rfs": [
+    "RF-ALI-CARDAPIO-018"
+   ],
+   "criterios": [
+    "C06"
+   ],
+   "descricao": "Gerando com o movimento reduzido: a cena parada",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `gerandoMovimentoReduzido` do protótipo: Gerando com o movimento reduzido: a cena parada"
   },
   {
    "id": "cardapio-rascunho",
@@ -3133,6 +3166,199 @@
     "and"
    ],
    "como_chegar": "Cardapio, estado `trocarReceita` do protótipo: Ajustar refeição com outra receita: a porção sugerida e a barra dela"
+  },
+  {
+   "id": "cardapio-montar-continuar",
+   "tela": "Cardapio",
+   "estado": "montarContinuar",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C11"
+   ],
+   "descricao": "Montagem parada no meio: continuar ou descartar",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarContinuar` do protótipo: Montagem parada no meio: continuar ou descartar"
+  },
+  {
+   "id": "cardapio-montar-inicio",
+   "tela": "Cardapio",
+   "estado": "montarInicio",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Passo a passo: semana e refeições para planejar",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarInicio` do protótipo: Passo a passo: semana e refeições para planejar"
+  },
+  {
+   "id": "cardapio-montar-dia",
+   "tela": "Cardapio",
+   "estado": "montarDia",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C03",
+    "C05"
+   ],
+   "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarDia` do protótipo: Passo a passo: escolher as refeições do dia, com sugestões e a cobertura"
+  },
+  {
+   "id": "cardapio-montar-todas",
+   "tela": "Cardapio",
+   "estado": "montarTodas",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarTodas` do protótipo: Passo a passo: todas as receitas, com aviso de restrição"
+  },
+  {
+   "id": "cardapio-montar-dia-pronto",
+   "tela": "Cardapio",
+   "estado": "montarDiaPronto",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C04"
+   ],
+   "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarDiaPronto` do protótipo: Passo a passo: dia pronto, com a quantidade de cada um"
+  },
+  {
+   "id": "cardapio-montar-repetir",
+   "tela": "Cardapio",
+   "estado": "montarRepetir",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C06"
+   ],
+   "descricao": "Passo a passo: repetir uma refeição em outros dias",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarRepetir` do protótipo: Passo a passo: repetir uma refeição em outros dias"
+  },
+  {
+   "id": "cardapio-montar-copiar",
+   "tela": "Cardapio",
+   "estado": "montarCopiar",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C14"
+   ],
+   "descricao": "Passo a passo: copiar do dia anterior",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarCopiar` do protótipo: Passo a passo: copiar do dia anterior"
+  },
+  {
+   "id": "cardapio-montar-copiar-primeiro",
+   "tela": "Cardapio",
+   "estado": "montarCopiarPrimeiro",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C15"
+   ],
+   "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarCopiarPrimeiro` do protótipo: Passo a passo: no primeiro dia, copiar do cardápio da semana anterior"
+  },
+  {
+   "id": "cardapio-montar-copiado",
+   "tela": "Cardapio",
+   "estado": "montarCopiado",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C14"
+   ],
+   "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarCopiado` do protótipo: Passo a passo: o jantar de segunda copiado no almoço de terça"
+  },
+  {
+   "id": "cardapio-montar-completando",
+   "tela": "Cardapio",
+   "estado": "montarCompletando",
+   "rfs": [
+    "RF-ALI-CARDAPIO-018"
+   ],
+   "criterios": [
+    "C08"
+   ],
+   "descricao": "Passo a passo: completando com o app, com a mesma cena",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarCompletando` do protótipo: Passo a passo: completando com o app, com a mesma cena"
+  },
+  {
+   "id": "cardapio-montar-resumo",
+   "tela": "Cardapio",
+   "estado": "montarResumo",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C08"
+   ],
+   "descricao": "Passo a passo: resumo da semana",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarResumo` do protótipo: Passo a passo: resumo da semana"
+  },
+  {
+   "id": "cardapio-montar-substituir",
+   "tela": "Cardapio",
+   "estado": "montarSubstituir",
+   "rfs": [
+    "RF-ALI-CARDAPIO-016"
+   ],
+   "criterios": [
+    "C09"
+   ],
+   "descricao": "Passo a passo: a semana já tem cardápio",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `montarSubstituir` do protótipo: Passo a passo: a semana já tem cardápio"
   },
   {
    "id": "cardapio-duplicar-refeicao",
