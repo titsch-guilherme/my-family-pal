@@ -1,0 +1,772 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-018][RF-ALI-DIARIO-019] 35 os ingredientes do prato no diário"
+tags:
+  - 02-alimentacao
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 35 — Os ingredientes de cada prato no diário, e o ajuste deles ao registrar (módulo 02, Android e iPhone).
+# Caixa preta contra dev (ADR-0066): uma conta de teste vazia. Nada é simulado. Os alimentos são da família, com
+# calorias redondas, para as contas serem conhecidas.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-018 · C01, C02, C03, C05 e C07
+#   RF-ALI-DIARIO-019 · C01, C02, C03, C04, C06, C08, C09, C10, C11 e C12
+
+# Pré-voo: conta de teste vazia; entra, cria a família com a dependente Lia, sem meta, e define a própria meta.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow:
+    file: ../../subflows/comecar-familia.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+      CARBOIDRATO: "240"
+      PROTEINA: "100"
+      GORDURA: "60"
+
+# Os alimentos: cinco para a receita e três para o alimento composto.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Alimentos"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Arroz da casa"
+      KCAL: "130"
+      CARBOIDRATO: "28"
+      PROTEINA: "3"
+      GORDURA: "0"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Peito da casa"
+      KCAL: "160"
+      CARBOIDRATO: "0"
+      PROTEINA: "40"
+      GORDURA: "0"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Creme da casa"
+      KCAL: "200"
+      CARBOIDRATO: "5"
+      PROTEINA: "0"
+      GORDURA: "20"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Manteiga da casa"
+      KCAL: "700"
+      CARBOIDRATO: "0"
+      PROTEINA: "0"
+      GORDURA: "78"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Cebola da casa"
+      KCAL: "40"
+      CARBOIDRATO: "10"
+      PROTEINA: "0"
+      GORDURA: "0"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Café coado"
+      KCAL: "2"
+      CARBOIDRATO: "0"
+      PROTEINA: "0,3"
+      GORDURA: "0"
+      LIQUIDO: "sim"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Leite integral"
+      KCAL: "62"
+      CARBOIDRATO: "4,7"
+      PROTEINA: "3,2"
+      GORDURA: "3,3"
+      LIQUIDO: "sim"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Açúcar"
+      KCAL: "387"
+      CARBOIDRATO: "97"
+      PROTEINA: "0"
+      GORDURA: "0"
+
+# "Café com leite": 150 mL de café, 50 mL de leite e 10 g de açúcar, 73 kcal por xícara.
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Café com leite"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Pelos ingredientes"
+    direction: DOWN
+- tapOn: "Pelos ingredientes"
+- runFlow:
+    file: ../../subflows/ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Café coado"
+      QUANTO: "150"
+      LINHA: "150 mL.· 3 kcal"
+- runFlow:
+    file: ../../subflows/ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Leite integral"
+      QUANTO: "50"
+      LINHA: "50 mL.· 31 kcal"
+- runFlow:
+    file: ../../subflows/ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Açúcar"
+      QUANTO: "10"
+      LINHA: "10 g.· 39 kcal"
+- scrollUntilVisible:
+    element: "Nome da porção"
+    direction: DOWN
+    centerElement: true
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção"
+- inputText: "1 xícara"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+
+# "Prato da casa" rende 1 porção: 100 g de arroz, flexível, 100 g de peito, 50 g de creme, 10 g de manteiga e 20 g de
+# cebola. São 130 + 160 + 100 + 70 + 8 = 468 kcal.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Receitas"
+- extendedWaitUntil:
+    visible: "Criar receita"
+    timeout: 20000
+- tapOn: "Criar receita"
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Prato da casa"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Almoço e jantar"
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
+- inputText: "1"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/ingrediente-da-casa.yaml
+    env:
+      ALIMENTO: "Arroz da casa"
+      GRAMAS: "100"
+- runFlow:
+    file: ../../subflows/ingrediente-da-casa.yaml
+    env:
+      ALIMENTO: "Peito da casa"
+      GRAMAS: "100"
+- runFlow:
+    file: ../../subflows/ingrediente-da-casa.yaml
+    env:
+      ALIMENTO: "Creme da casa"
+      GRAMAS: "50"
+- runFlow:
+    file: ../../subflows/ingrediente-da-casa.yaml
+    env:
+      ALIMENTO: "Manteiga da casa"
+      GRAMAS: "10"
+- runFlow:
+    file: ../../subflows/ingrediente-da-casa.yaml
+    env:
+      ALIMENTO: "Cebola da casa"
+      GRAMAS: "20"
+- tapOn: "Salvar receita"
+- extendedWaitUntil:
+    visible: "1 porção · Para Almoço e jantar"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/marcar-ingrediente-flexivel.yaml
+    env:
+      INGREDIENTE: "Arroz da casa"
+      ANTES: "false"
+      DEPOIS: "true"
+- runFlow: ../../subflows/voltar.yaml
+
+# Registrar a receita fora do cardápio, no lanche de ontem: a barra do arroz abre na quantidade da receita (DIARIO-019
+# C02).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- tapOn: "Dia anterior"
+- extendedWaitUntil:
+    visible: "Ontem, .*"
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "prato da"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Escolher Prato da casa"
+    timeout: 20000
+- tapOn: "Prato da casa(, .*)?"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+- assertTrue: ${output.quantidade == 100}
+- assertVisible: "Na receita: 100 g"
+- takeScreenshot: ${PLAT}-e2e-02-35-receita-flexivel
+
+# Em 0 o arroz não entra; em 60 g ele volta, e com 1,5 porção tudo é multiplicado (DIARIO-019 C03 e C04).
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Arroz da casa, em gramas"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+      VALOR: "0"
+- scrollUntilVisible:
+    element: "Não entra"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Arroz da casa, em gramas"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+      VALOR: "60"
+- scrollUntilVisible:
+    element: "78 kcal"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Quanto\\?(, .+)?"
+    direction: UP
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "1,5"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+- assertTrue: ${output.quantidade == 90}
+- scrollUntilVisible:
+    element: "Registrar"
+    direction: DOWN
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Prato da casa registrado n[oa] .*"
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+
+# O diário mostra os ingredientes do prato, com os quatro de mais calorias e o resto num toque (DIARIO-018 C01 e C02). O
+# peito tem 240 kcal; o creme, 150; o arroz, 117; a manteiga, 105; e a cebola, 12.
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- assertVisible:
+    text: "(.*, )?1,5 porção(, .*)?"
+    below: "Lanche da tarde"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Peito da casa"
+      QUANTIDADE: "150 g"
+      KCAL: "240 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Creme da casa"
+      QUANTIDADE: "75 g"
+      KCAL: "150 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Arroz da casa"
+      QUANTIDADE: "90 g"
+      KCAL: "117 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Manteiga da casa"
+      QUANTIDADE: "15 g"
+      KCAL: "105 kcal"
+- scrollUntilVisible:
+    element: "(.*: )?Mais 1 ingrediente"
+    direction: DOWN
+    centerElement: true
+- assertNotVisible: "(.*, )?Cebola da casa(, .*)?"
+- tapOn: "(.*: )?Mais 1 ingrediente"
+- extendedWaitUntil:
+    visible: "(.*: )?Mostrar menos"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Cebola da casa"
+      QUANTIDADE: "30 g"
+      KCAL: "12 kcal"
+- takeScreenshot: ${PLAT}-e2e-02-35-ingredientes-abertos
+- tapOn: "(.*: )?Mostrar menos"
+- extendedWaitUntil:
+    visible: "(.*: )?Mais 1 ingrediente"
+    timeout: 10000
+
+# Copiar o lanche de ontem para hoje traz o prato com os mesmos ingredientes e quantidades (DIARIO-018 C07).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Hoje"
+- extendedWaitUntil:
+    visible: "Hoje, .*"
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- tapOn:
+    text: "Copiar de outro dia"
+    below: "Lanche da tarde"
+- extendedWaitUntil:
+    visible: "Copiar para o lanche da tarde de hoje"
+    timeout: 15000
+- tapOn: "Ontem .*"
+- extendedWaitUntil:
+    notVisible: "Copiar para o lanche da tarde de hoje"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Peito da casa"
+      QUANTIDADE: "150 g"
+      KCAL: "240 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Arroz da casa"
+      QUANTIDADE: "90 g"
+      KCAL: "117 kcal"
+
+# Remover o prato leva os ingredientes junto, e "Desfazer" traz tudo (DIARIO-018 C07).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- tapOn:
+    text: "Prato da casa(, .*)?"
+    below: "Lanche da tarde"
+- extendedWaitUntil:
+    visible: "Remover"
+    timeout: 10000
+- tapOn: "Remover"
+- extendedWaitUntil:
+    visible: "Item removido\\."
+    timeout: 15000
+- assertNotVisible: "(.*, )?Peito da casa(, .*)?"
+- tapOn: "Desfazer"
+- extendedWaitUntil:
+    visible: "(.*, )?Peito da casa(, .*)?"
+    timeout: 20000
+
+# O alimento composto entra com a lista dele (DIARIO-018 C03).
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "café com"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Café com leite(, .*)?"
+    direction: DOWN
+- tapOn: "Café com leite(, .*)?"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Registrar"
+    direction: DOWN
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Café com leite registrado no lanche da noite\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Açúcar"
+      QUANTIDADE: "10 g"
+      KCAL: "39 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Leite integral"
+      QUANTIDADE: "50 mL"
+      KCAL: "31 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Café coado"
+      QUANTIDADE: "150 mL"
+      KCAL: "3 kcal"
+
+# Sem o açúcar são 34 kcal, só neste registro (DIARIO-019 C11).
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "café com"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Café com leite(, .*)?"
+    direction: DOWN
+- tapOn: "Café com leite(, .*)?"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Ingredientes(, .*)?"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Ingredientes(, .*)?"
+- scrollUntilVisible:
+    element: "Açúcar(, .*)?"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Açúcar(, .*)?"
+- scrollUntilVisible:
+    element: "(.*, )?Sem açúcar(, .*)?"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Registrar"
+    direction: DOWN
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Café com leite registrado no café da manhã\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- assertVisible:
+    text: "(.*, )?34 kcal(, .*)?"
+    below: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Leite integral"
+      QUANTIDADE: "50 mL"
+      KCAL: "31 kcal"
+- scrollUntilVisible:
+    element: "Almoço"
+    direction: DOWN
+- assertNotVisible:
+    text: "(.*, )?Açúcar(, .*)?"
+    below: "Café da manhã"
+    above: "Almoço"
+
+# O cardápio de hoje, aprovado, tem o prato no almoço e no jantar.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- runFlow: ../../subflows/gerar-o-cardapio.yaml
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+
+# "Comi o planejado" traz a barra do arroz na quantidade do cardápio. Mudar o arroz, tirar o creme e dobrar a manteiga
+# muda só este registro (DIARIO-019 C01, C09 e C10).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn:
+    text: "Comi o planejado"
+    below: "Almoço"
+- extendedWaitUntil:
+    visible: "Registrar almoço"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+- evalScript: ${output.noCardapio = output.quantidade}
+- scrollUntilVisible:
+    element: "(.*, )?Do cardápio · .* kcal"
+    direction: UP
+- copyTextFrom: "(.*, )?Do cardápio · .* kcal"
+- evalScript: ${output.kcalAntes = Number(maestro.copiedText.replace(/.* · /, '').replace(/\D/g, ''))}
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Arroz da casa, em gramas"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+      VALOR: "20"
+- scrollUntilVisible:
+    element: "26 kcal"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "(.*, )?Do cardápio · .* kcal"
+    direction: UP
+- copyTextFrom: "(.*, )?Do cardápio · .* kcal"
+- evalScript: ${output.kcalDepois = Number(maestro.copiedText.replace(/.* · /, '').replace(/\D/g, ''))}
+- assertTrue: ${Math.abs(output.kcalAntes - output.kcalDepois - (output.noCardapio - 20) * 1.3) <= 2}
+- scrollUntilVisible:
+    element: "Outros ingredientes(, .*)?"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Outros ingredientes(, .*)?"
+- scrollUntilVisible:
+    element: "Creme da casa(, .*)?"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Creme da casa(, .*)?"
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Quantidade de manteiga da casa"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Quantidade de manteiga da casa"
+      VALOR: "20"
+- scrollUntilVisible:
+    element: "(.*, )?Sem creme da casa(, .*|\\. .*)?"
+    direction: UP
+- takeScreenshot: ${PLAT}-e2e-02-35-outros-ingredientes
+- scrollUntilVisible:
+    element: "Registrar tudo"
+    direction: DOWN
+- tapOn: "Registrar tudo"
+- extendedWaitUntil:
+    visible: "Almoço registrado: Prato da casa, .*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Manteiga da casa"
+      QUANTIDADE: "20 g"
+      KCAL: "140 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Arroz da casa"
+      QUANTIDADE: "20 g"
+      KCAL: "26 kcal"
+- scrollUntilVisible:
+    element: "Lanche da tarde"
+    direction: DOWN
+- assertNotVisible:
+    text: "(.*, )?Creme da casa(, .*)?"
+    below: "Almoço"
+    above: "Lanche da tarde"
+
+# Registro rápido: dois toques, com as quantidades do cardápio, que não mudou com o almoço (DIARIO-019 C08).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/comi-o-planejado.yaml
+    env:
+      REFEICAO: "Jantar"
+- extendedWaitUntil:
+    visible: "Jantar registrado: Prato da casa, .*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "(.*, )?.* · do cardápio(, .*)?"
+    below: "Jantar"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Creme da casa"
+      QUANTIDADE: "50 g"
+      KCAL: "100 kcal"
+
+# Alterar depois de registrar: as mesmas barras, com o que foi registrado, e o creme volta com a quantidade da receita
+# (DIARIO-019 C06 e C12).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn:
+    text: "Prato da casa(, .*)?"
+    below: "Almoço"
+- tapOn: "Alterar quantidade.*"
+- extendedWaitUntil:
+    visible: "Alterar registro"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+- assertTrue: ${output.quantidade == 20}
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Arroz da casa, em gramas"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Arroz da casa, em gramas"
+      VALOR: "75"
+- scrollUntilVisible:
+    element: "Outros ingredientes(, .*)?"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Outros ingredientes(, .*)?"
+- scrollUntilVisible:
+    element: "Creme da casa(, .*)?"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Creme da casa(, .*)?"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Quantidade de creme da casa"
+- assertTrue: ${output.quantidade == 50}
+- takeScreenshot: ${PLAT}-e2e-02-35-alterar
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Alterar registro"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Creme da casa"
+      QUANTIDADE: "50 g"
+      KCAL: "100 kcal"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Arroz da casa"
+      QUANTIDADE: "75 g"
+      KCAL: "98 kcal"
+
+# A receita muda depois: o que já foi registrado fica como estava (DIARIO-018 C05).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Receitas"
+- scrollUntilVisible:
+    element: "Prato da casa"
+    direction: DOWN
+- tapOn: "Prato da casa"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- tapOn: "Mais ações"
+- tapOn: "Editar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Creme da casa"
+    direction: DOWN
+- tapOn: "Creme da casa(, .*)?"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "90"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-ingrediente.yaml
+    env:
+      NOME: "Creme da casa"
+      QUANTIDADE: "50 g"
+      KCAL: "100 kcal"
