@@ -1,0 +1,184 @@
+import MFPDesignSystem
+import SwiftUI
+
+// The parts of "Ajustar refeição" (prototype Cardapio, states refeicao, refeicaoFlexivel and trocarReceita): who is being
+// adjusted, the effect on that person's day and one bar for each thing that can change. RF-ALI-CARDAPIO-015.
+
+struct PeopleChips: View {
+    let context: MenuContext, selected: String
+    let onSelect: (String) -> Void
+    var body: some View {
+        MfpCluster(spacing: MfpSpace.s2) {
+            ForEach(context.members, id: \.memberId) { m in
+                MfpChip(MFmt.memberName(context, m.memberId, me: context.memberId), selected: m.memberId == selected, check: false) { onSelect(m.memberId) } leading: {
+                    MfpMiniAvatar(m.displayName, tone: toneOf(context, m.memberId))
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.menuAdjustFor)
+    }
+}
+
+/// The day of who is being adjusted, before and after (RN-ALI-CARDAPIO-020 a).
+struct DayImpactTexts: Equatable {
+    struct MacroRow: Equatable { let kind: MfpMacroBar.Kind, short: String, name: String, percent: Int, coverage: CoverageRow.Macro, spoken: String }
+
+    /// "Sábado, seu dia" or "Sábado, dia de Marina".
+    let title: String
+    /// Nil without a target of calories: `total` takes its place.
+    let kcal: (progress: Double, over: Bool, label: String, left: String, ofTarget: String)?
+    /// "1.940 kcal no dia".
+    let total: String
+    /// "Antes 1.948 kcal, agora 2.020 kcal (+72)", or how to see it.
+    let change: String
+    let changed: Bool
+    let macros: [MacroRow]
+    /// "Sem meta: só o total do dia.".
+    let note: String?
+
+    @MainActor init(_ s: MenuMealModel.State, _ a: MealAdjustment, date: MenuDay) {
+        let before = a.before(s.memberId), now = a.now(s.memberId), targets = s.targets?[s.memberId]
+        let day = MFmt.weekdayName(date), kcal = now.kcal.rounded(), was = before.kcal.rounded()
+        title = s.memberId == s.context.memberId ? T.menuYourDay(day) : T.menuDayOfMember(day, s.member.displayName)
+        total = T.menuDayTotalKcal(MFmt.kcal(kcal))
+        changed = kcal != was
+        change = kcal != was ? T.menuKcalChange(MFmt.kcal(was), MFmt.kcal(kcal), MFmt.signed(kcal - was)) : a.swapped ? T.menuSameKcal : T.menuDragToSee
+        if let goal = targets?.kcal, goal > 0 {
+            let left = goal - kcal
+            self.kcal = (kcal / goal, left < 0, left < 0 ? T.diaryAbove : T.diaryRemaining, left < 0 ? "+\(MFmt.kcal(-left))" : MFmt.kcal(left),
+                         T.diaryKcalOf(MFmt.kcal(kcal), MFmt.kcal(goal)))
+        } else {
+            self.kcal = nil
+        }
+        let rows: [(MfpMacroBar.Kind, String, String, Double, Double?, (String) -> String)] = [
+            (.protein, "P", T.nutritionProtein, now.proteinG, targets?.proteinG, T.menuProteinCoverage),
+            (.carbs, "C", T.nutritionCarbs, now.carbsG, targets?.carbsG, T.menuCarbsCoverage),
+            (.fat, "G", T.nutritionFat, now.fatG, targets?.fatG, T.menuFatCoverage),
+        ]
+        macros = rows.compactMap { kind, short, name, value, target, coverage in
+            guard let target, target > 0 else { return nil }
+            let percent = Int((value / target * 100).rounded())
+            return MacroRow(kind: kind, short: short, name: name, percent: percent,
+                            coverage: .init(text: coverage(String(percent)), met: MenuRules.isMet(Double(percent))),
+                            spoken: T.diaryMacroOf(name, MFmt.kcal(value), MFmt.kcal(target)))
+        }
+        // While the targets are read, nothing is said about not having one.
+        note = s.targets != nil && targets == nil ? T.menuNoTargetTotal : nil
+    }
+
+    static func == (a: Self, b: Self) -> Bool {
+        a.title == b.title && a.total == b.total && a.change == b.change && a.macros == b.macros && a.note == b.note
+            && a.kcal.map { [$0.label, $0.left, $0.ofTarget] } == b.kcal.map { [$0.label, $0.left, $0.ofTarget] }
+    }
+}
+
+struct DayImpact: View {
+    let impact: DayImpactTexts
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            Text(impact.title).font(MfpFont.sans(14, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+            if let k = impact.kcal {
+                MfpEnergySummaryCompact(label: T.menuDayImpact, progress: k.progress,
+                                        main: AttributedString("\(k.label) ") + MfpEnergySummaryCompact.strong(k.left) + AttributedString(" kcal"),
+                                        ringLabel: k.ofTarget, sub: k.ofTarget, over: k.over,
+                                        macros: impact.macros.map { MfpEnergyMacro($0.kind, label: $0.name, text: $0.coverage.text, percent: $0.percent, description: $0.spoken, short: $0.short) })
+                    .inCard()
+            } else {
+                DishTitle(impact.total)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(impact.change).font(MfpFont.sans(13, .footnote, .bold)).monospacedDigit().foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !impact.macros.isEmpty {
+                    MfpCluster(spacing: MfpSpace.s3) {
+                        ForEach(impact.macros, id: \.short) { m in
+                            MetText(text: m.coverage.text, met: m.coverage.met).mfpLineHeight(1.4, size: 13)
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel(spokenMacros([m.coverage]))
+                        }
+                    }
+                }
+                if let note = impact.note { Note(note) }
+            }
+        }
+        .padding(MfpSpace.s3)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: MfpRadius.lg).fill(MfpColor.bgSurface).shadow(color: .black.opacity(0.12), radius: 4, y: 3)
+        }
+        .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.menuDayImpact)
+        // VoiceOver hears the end of the drag, not each step.
+        .task(id: impact.change) {
+            guard impact.changed else { return }
+            try? await Task.sleep(for: .milliseconds(600))
+            if !Task.isCancelled { AccessibilityNotification.Announcement(impact.change).post() }
+        }
+    }
+}
+
+/// `position: sticky; top: 0`: stays in sight at the top of the scroll while what comes after goes under it. With the
+/// accessibility text sizes it would take the whole screen, so it scrolls.
+struct SticksToTop: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    func body(content: Content) -> some View {
+        let sticks = !typeSize.isAccessibilitySize
+        content
+            .visualEffect { view, geo in view.offset(y: sticks ? max(0, -geo.frame(in: .scrollView).minY) : 0) }
+            .zIndex(1)
+    }
+}
+
+/// What the bar of a flexible ingredient says (RN-ALI-CARDAPIO-020 b).
+struct AmountBarTexts: Equatable {
+    let scale: MfpSliderScale
+    let value: Double
+    let unit: String, valueText: String, numberLabel: String, reference: String, note: String
+    /// Nil in a menu from before the values of each ingredient were kept.
+    let effect: String?
+
+    init(_ i: FlexibleIngredient, _ context: MenuContext, _ meal: MenuMeal, _ portion: Portion, portionFor: (String) -> Portion) {
+        let amount = portion.amounts[i.foodId] ?? 0
+        let bar = BarScale(i, servings: portion.servings)
+        let amountOf = { (id: String) in portionFor(id).amounts[i.foodId] ?? 0 }
+        let prepare = meal.toPrepare(i, context.members, amountOf: amountOf)
+        let mark = MFmt.amountText(bar.mark, i)
+        scale = MfpSliderScale(min: bar.min, max: bar.max, step: bar.step, mark: bar.mark)
+        value = amount
+        unit = MFmt.amountUnit(amount, i)
+        valueText = T.menuBarValue(MFmt.amountText(amount, i), mark)
+        numberLabel = T.menuFoodInUnit(i.name, MFmt.amountUnitName(i))
+        reference = T.menuInRecipe(mark)
+        note = T.menuToPrepare(MFmt.amountText(prepare.total, i),
+                               prepare.eaters.map { "\(MFmt.memberName(context, $0.memberId, me: context.memberId)) \(MFmt.amountNumber(amountOf($0.memberId), i))" }.joined(separator: " · "))
+        effect = amount == 0 ? T.menuNotIncluded : meal.values(of: i.foodId, amount).map { T.menuKcalAmount(MFmt.kcal($0.kcal)) }
+    }
+}
+
+/// A bar for each flexible ingredient and one for the serving.
+struct AmountBars: View {
+    let context: MenuContext, meal: MenuMeal, portion: Portion
+    /// Everyone's portion, for what there is to prepare.
+    let portionFor: (String) -> Portion
+    let servingNote: String?
+    let onChange: (Portion) -> Void
+
+    var body: some View {
+        ForEach(meal.flexible, id: \.foodId) { i in
+            let t = AmountBarTexts(i, context, meal, portion, portionFor: portionFor)
+            MfpSlider(i.name, value: t.value, scale: t.scale, valueText: t.valueText, format: { MFmt.amountNumber($0, i) }, parse: { MFmt.typedAmount($0, i) },
+                      unit: t.unit, numberLabel: t.numberLabel, reference: t.reference, effect: t.effect, note: t.note) { onChange(portion.with(i.foodId, $0)) }
+        }
+        let serving = BarScale.serving
+        MfpSlider(T.menuPortion, value: portion.servings, scale: MfpSliderScale(min: serving.min, max: serving.max, step: serving.step, mark: serving.mark),
+                  valueText: T.menuBarValue(MFmt.portionText(portion.servings), MFmt.portionText(1)), format: MFmt.servingText, parse: MenuRules.parseServing,
+                  unit: MFmt.servingUnit(portion.servings), numberLabel: T.menuFoodInUnit(T.menuPortion, MFmt.servingUnit(2)),
+                  reference: T.menuInRecipe(MFmt.portionText(1)), effect: T.menuKcalAmount(MFmt.kcal(meal.values(portion).kcal)), note: servingNote) {
+            onChange(portion.with(servings: $0))
+        }
+        if !meal.flexible.isEmpty { Note(T.menuOthersFollow) }
+    }
+}

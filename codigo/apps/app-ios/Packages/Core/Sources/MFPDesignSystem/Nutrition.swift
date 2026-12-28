@@ -461,6 +461,7 @@ public struct MfpEnergySummaryCompact: View {
     let sub: String?
     let over: Bool
     let macros: [MfpEnergyMacro]
+    private var plain = false
 
     public init(label: String, progress: Double, main: AttributedString, ringLabel: String? = nil, sub: String? = nil, over: Bool = false,
                 macros: [MfpEnergyMacro] = []) {
@@ -469,6 +470,9 @@ public struct MfpEnergySummaryCompact: View {
 
     /// Width of the grid (the content box), for the macros' `minmax(88px, 34%)`.
     @State private var gridWidth: CGFloat = 324
+
+    /// Without its own card, inside another one (prototype Cardapio, `sx-impact`).
+    public func inCard() -> Self { var c = self; c.plain = true; return c }
 
     /// The strong part of the main line ("Restam **953** kcal"): Fraunces 20.
     public static func strong(_ text: String) -> AttributedString {
@@ -504,9 +508,9 @@ public struct MfpEnergySummaryCompact: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
-        .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-        .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+        .padding(.horizontal, plain ? 0 : MfpSpace.s3).padding(.vertical, plain ? 0 : 10)
+        .background { if !plain { RoundedRectangle(cornerRadius: MfpRadius.lg).fill(MfpColor.bgSurface) } }
+        .overlay { if !plain { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) } }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }

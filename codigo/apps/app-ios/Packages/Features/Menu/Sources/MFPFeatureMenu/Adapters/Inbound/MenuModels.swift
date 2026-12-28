@@ -17,6 +17,7 @@ public enum MenuNotice: Equatable, Sendable {
     case generated(MenuDay), approved(MenuDay), weekRepeated(MenuDay)
     case mealSaved, mealCleared
     case mealRepeated(Int)
+    case dayCleared(MenuDay), discarded(MenuDay), planCreated(MenuDay)
 }
 
 /// A refused command: the problem+json `code`, or `network`.
@@ -33,6 +34,9 @@ public struct ActionError: Equatable, Sendable {
 public enum MenuScreen: Hashable, Sendable {
     /// Adjust a meal (prototype Cardapio, `refeicao`).
     case meal(MenuDay, Meal)
+    /// "Montar passo a passo" of a week (prototype Cardapio, `montarInicio` to `montarResumo`); `resume`: straight to the
+    /// first day still to choose.
+    case plan(MenuDay, resume: Bool)
     /// Today's and tomorrow's meals (prototype Cardapio, `hoje`).
     case today
     /// The family's shopping list (prototype ListaDeCompras).
@@ -98,11 +102,21 @@ private let pastWeeksOffered = 4
 
 // MARK: - Week
 
-/// The family's weekly menu (prototype Cardapio): week navigation, day chips, coverage, meals, generate, approve and
-/// repeat a week. RF-ALI-CARDAPIO-001, -002, -003, -005, -006, -008, -009, -012 and RF-ALI-RESTRICAO-004.
+/// The family's weekly menu (prototype Cardapio): week navigation, day chips, coverage, meals, generate, approve,
+/// repeat a week, clear a day and discard the menu. RF-ALI-CARDAPIO-001, -002, -003, -005, -006, -008, -009, -012, -018 to
+/// -020 and RF-ALI-RESTRICAO-004.
 @Observable @MainActor
 public final class MenuWeekModel: MenuCommandModel {
     public enum Sheet: Hashable, Sendable { case generate, repeatWeek, more }
+    /// What is about to be taken out, and waits for the confirmation.
+    public enum Removal: Hashable, Sendable { case day, week }
+
+    /// The menu being generated, on screen until its phrases are over (RN-ALI-CARDAPIO-023); `failed` keeps what to try again.
+    public struct Generation: Equatable, Sendable {
+        public enum Phase: Sendable { case running, ready, failed }
+        public let weekStart: MenuDay, replaceExisting: Bool, includeLateSnack: Bool
+        public var phase = Phase.running
+    }
 
     public struct State: Equatable, Sendable {
         public var context: MenuContext
@@ -110,25 +124,29 @@ public final class MenuWeekModel: MenuCommandModel {
         public var weekStart: MenuDay
         public var day: MenuDay
         public var menu: Load<WeeklyMenu?>
-        public var generating = false
+        public var generation: Generation?
+        /// What whoever is using the app left in the middle, on this device (RN-ALI-CARDAPIO-022).
+        public var plan: PlanDraft?
         /// The first-use guide, read when the week has no menu and the member can edit (RF-ALI-CARDAPIO-013).
         public var guide: MenuGuide?
+        public var generating: Bool { generation.map { $0.weekStart == weekStart && $0.phase != .failed } ?? false }
+        /// The stopped plan to continue; one without any choice is not worth a banner.
+        public var stoppedPlan: PlanDraft? { canEdit ? plan.flatMap { $0.choices.isEmpty ? nil : $0 } : nil }
         public var past: Bool { MenuRules.isPastWeek(weekStart, today: today) }
         public var canEdit: Bool { context.canEdit && !past }
         /// "Repetir esta semana" on a past week copies it into the week of today.
         public var repeatTarget: MenuDay { past ? MenuRules.mondayOf(today) : weekStart }
     }
 
-    /// What the generate sheet and the "gerando" panel show: the recipes and the restrictions the generator works with.
-    public struct Extras: Equatable, Sendable { public let recipes: Int; public let restrictions: [MemberRestrictions] }
-
     public private(set) var state: Load<State> = .loading
-    public private(set) var extras: Extras?
+    /// What the generator respects, for the note of the generate sheet.
+    public private(set) var restrictions: [MemberRestrictions]?
     public private(set) var pastWeeks: Load<[WeeklyMenu]> = .loading
     /// The source week waiting for "Substituir?" after `menu-exists` (DEC-104 item 1).
     public private(set) var replace: MenuDay?
     public var sheet: Sheet?
     public var approveOpen = false
+    public var removing: Removal?
     /// The warning stack opens unfolded (the screen opens folded; previews and captures of the state `avisos` open it).
     public var warningsOpen = false
     /// The week is read from a view that lags a moment behind the command: read again after it, as the web-app (DIV-1176).
@@ -180,10 +198,11 @@ public final class MenuWeekModel: MenuCommandModel {
         do { result = .ready(try await useCases.week(s.context, weekStart)) } catch { result = .failed(asMenuError(error)) }
         // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
         var guide: MenuGuide?
+        let plan = s.context.canEdit ? await useCases.plan(s.context, weekStart) : nil
         if case .ready(nil) = result, s.context.canEdit { guide = try? await useCases.guide(s.context) }
         guard let now = current, now.weekStart == weekStart else { return }
-        if case .failed = result, case .ready = now.menu { return } // a failed second read keeps the week on screen
-        update { $0.menu = result; $0.guide = guide }
+        if case .failed = result, case .ready = now.menu { return update { $0.plan = plan } } // a failed second read keeps the week on screen
+        update { $0.menu = result; $0.guide = guide; $0.plan = plan }
     }
 
     func reloadWeek() async {
@@ -211,17 +230,19 @@ public final class MenuWeekModel: MenuCommandModel {
         guard let s = current else { return }
         let monday = MenuRules.mondayOf(weekStart)
         let d = day.flatMap { MenuRules.mondayOf($0) == monday ? $0 : nil } ?? (MenuRules.mondayOf(s.today) == monday ? s.today : monday)
-        update { $0.weekStart = monday; $0.day = d; if monday != s.weekStart { $0.menu = .loading } }
+        update {
+            $0.weekStart = monday; $0.day = d
+            if monday != s.weekStart { $0.menu = .loading; $0.plan = nil }
+            if monday != s.weekStart, $0.generation?.phase != .running { $0.generation = nil }
+        }
         if monday != s.weekStart { await fetch(monday) }
     }
 
     public func selectDay(_ day: MenuDay) { update { $0.day = day } }
 
-    /// Recipes and restrictions for the generate sheet's note and the "gerando" panel.
-    public func loadExtras() async {
-        guard let s = current, extras == nil else { return }
-        let recipes = (try? await useCases.recipes(s.context))?.count ?? 0
-        extras = Extras(recipes: recipes, restrictions: await useCases.restrictions(s.context))
+    public func loadRestrictions() async {
+        guard let s = current, restrictions == nil else { return }
+        restrictions = await useCases.restrictions(s.context)
     }
 
     public func loadPastWeeks() async {
@@ -239,18 +260,68 @@ public final class MenuWeekModel: MenuCommandModel {
         await loadPastWeeks()
     }
 
+    /// The message comes back at once only when another week is on screen; else the panel ends first (`finishGeneration`).
     @discardableResult
     public func generate(replaceExisting: Bool, includeLateSnack: Bool) async -> MenuNotice? {
-        guard let s = current else { return nil }
+        guard let s = current, !busy else { return nil }
         sheet = nil
-        update { $0.generating = true }
-        async let extrasLoaded: Void = loadExtras()
-        let ok = await run { _ = try await useCases.generate(s.context, s.weekStart, replaceExisting: replaceExisting, includeLateSnack: includeLateSnack) }
-        await extrasLoaded
-        if ok { await fetch(s.weekStart) }
-        update { $0.generating = false }
-        if ok { rereadSoon() }
-        return ok ? .generated(s.weekStart) : nil
+        let weekStart = s.weekStart
+        update { $0.generation = Generation(weekStart: weekStart, replaceExisting: replaceExisting, includeLateSnack: includeLateSnack) }
+        let ok = await run { _ = try await useCases.generate(s.context, weekStart, replaceExisting: replaceExisting, includeLateSnack: includeLateSnack) }
+        guard ok else {
+            update { $0.generation?.phase = .failed }
+            return nil
+        }
+        rereadSoon()
+        guard current?.weekStart == weekStart else {
+            update { $0.generation = nil }
+            return .generated(weekStart)
+        }
+        await fetch(weekStart)
+        update { $0.generation?.phase = .ready }
+        return nil
+    }
+
+    /// "Tentar novamente" after a generation that failed.
+    public func generateAgain() async -> MenuNotice? {
+        guard let g = current?.generation else { return nil }
+        return await generate(replaceExisting: g.replaceExisting, includeLateSnack: g.includeLateSnack)
+    }
+
+    /// The phrases are over: the week takes the place of the panel.
+    public func finishGeneration() -> MenuNotice? {
+        guard let g = current?.generation, g.phase == .ready else { return nil }
+        update { $0.generation = nil }
+        return .generated(g.weekStart)
+    }
+
+    /// RF-ALI-CARDAPIO-019: every meal of the open day.
+    @discardableResult
+    public func clearDay() async -> MenuNotice? {
+        guard let s = current, let menu else { return nil }
+        return await remove(.dayCleared(s.day)) { try await useCases.clearDay(s.context, menuId: menu.menuId, date: s.day) }
+    }
+
+    /// RF-ALI-CARDAPIO-020: the menu of the open week, for the whole family.
+    @discardableResult
+    public func discard() async -> MenuNotice? {
+        guard let s = current, let menu else { return nil }
+        return await remove(.discarded(s.weekStart)) { try await useCases.discard(s.context, menuId: menu.menuId) }
+    }
+
+    private func remove(_ notice: MenuNotice, _ block: () async throws -> Void) async -> MenuNotice? {
+        let ok = await run(block)
+        removing = nil
+        guard ok else { return nil }
+        await reloadWeek()
+        rereadSoon()
+        return notice
+    }
+
+    public func discardPlan() async {
+        guard let s = current else { return }
+        update { $0.plan = nil }
+        await useCases.forgetPlan(s.context, s.weekStart)
     }
 
     /// "Dispensar" (RF-ALI-CARDAPIO-013 C06): the guide leaves for this member; the empty week stays.
@@ -303,9 +374,10 @@ public final class MenuWeekModel: MenuCommandModel {
 
 // MARK: - Meal
 
-/// Adjust a meal of the menu (prototype Cardapio, states refeicao and duplicarRefeicao): swap the recipe, change each
-/// member's serving and flexible ingredients, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -005 C02, -010, -014,
-/// RF-ALI-RESTRICAO-004 C04.
+/// Adjust a meal of the menu (prototype Cardapio, states refeicao, refeicaoFlexivel, trocarReceita and duplicarRefeicao):
+/// change the serving and the flexible ingredients of one person at a time, seeing the effect on their day, swap the dish,
+/// repeat it on other days or leave it empty; an empty meal receives a dish. RF-ALI-CARDAPIO-004, -005 C02, -010, -014,
+/// -015, -019 C03 and RF-ALI-RESTRICAO-004 C04.
 @Observable @MainActor
 public final class MenuMealModel: MenuCommandModel {
     public enum Sheet: Hashable, Sendable { case swap, repeatMeal }
@@ -314,63 +386,38 @@ public final class MenuMealModel: MenuCommandModel {
         public var context: MenuContext
         public var today: MenuDay
         public var menuId: String
-        public var meal: MenuMeal
-        public var recipeId: String
-        public var shown: MenuMeal
-        public var texts: [String: String]
+        /// nil: the menu has no dish for this meal.
+        public var adjustment: MealAdjustment?
+        /// Who is being adjusted.
+        public var memberId: String
+        /// By member; nil while they are read.
+        public var targets: [String: MacroTargets]?
+        /// Of the dish on screen.
         public var info: RecipeInfo?
         public var restrictions: [MemberRestrictions] = []
-        /// What was typed for the flexible ingredients, by `amountKey`; the others show what the menu has.
-        public var amountTexts: [String: String] = [:]
-        public var parsed: [String: Double?] { texts.mapValues(MenuRules.parseServing) }
 
-        /// With the unit, so what was typed in grams is never read as ounces when the units change.
-        static func amountKey(_ i: FlexibleIngredient, _ memberId: String) -> String { "\(i.foodId):\(memberId):\(MFmt.ingredientUnitName(liquid: i.liquid))" }
-
-        func amountText(_ i: FlexibleIngredient, _ share: FlexibleIngredient.Share) -> String {
-            amountTexts[Self.amountKey(i, share.memberId)] ?? MFmt.ingredientQuantity(share.amount, liquid: i.liquid)
-        }
-
-        /// In g or mL; nil when what was typed is not an amount. What was not changed keeps its exact value: 46.25 g shows
-        /// as 46 and still adds up as 46.25.
-        func amount(_ i: FlexibleIngredient, _ share: FlexibleIngredient.Share) -> Double? {
-            let text = amountText(i, share)
-            if text == MFmt.ingredientQuantity(share.amount, liquid: i.liquid) { return share.amount }
-            // The limit is what the service stores, in g or mL: 400 oz fits the field and does not fit it.
-            return MenuRules.parseAmount(text, portuguese: MFmt.pt).map { MFmt.storedIngredient($0, liquid: i.liquid) }
-                .flatMap { $0 <= MenuRules.amountMax ? $0 : nil }
-        }
-
-        private var amounts: [(share: FlexibleIngredient.Share, foodId: String, typed: Double?)] {
-            shown.flexible.flatMap { i in i.members.map { (share: $0, foodId: i.foodId, typed: amount(i, $0)) } }
-        }
-
-        public var changedAmounts: [IngredientAmount] {
-            amounts.compactMap { a in a.typed.flatMap { $0 == a.share.amount ? nil : IngredientAmount(a.share.memberId, a.foodId, $0) } }
-        }
-
-        public var invalid: Bool { parsed.values.contains { $0 == nil } || amounts.contains { $0.typed == nil } }
-        public var changed: Bool {
-            recipeId != meal.recipeId || !changedAmounts.isEmpty
-                || context.members.contains { m in (parsed[m.memberId] ?? nil).map { $0 != MenuRules.servingOf(meal, m.memberId) } == true }
-        }
+        public var shown: MenuMeal? { adjustment?.shown }
+        public var member: Member { context.members.first { $0.memberId == memberId } ?? context.members[0] }
+        /// "Voltar ao calculado" has something to undo.
+        public var canGoBack: Bool { adjustment.map { $0.isEdited(memberId) || $0.shown.isManual(memberId) } ?? false }
     }
 
-    /// A recipe that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
+    /// A dish that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
     public struct Confirm: Equatable, Sendable {
-        public let recipe: RecipeOption
+        public let dish: Dish
         public let otherMeals: [Meal]?
         public let conflicts: [Conflict]
     }
 
     public let date: MenuDay
     public let mealSlot: Meal
-    /// `.ready(nil)`: the meal is not in the menu, the week is past or the user cannot edit.
+    /// `.ready(nil)`: the week has no menu, is past or the user cannot edit.
     public private(set) var state: Load<State?> = .loading
-    public private(set) var recipes: Load<[RecipeOption]> = .loading
+    public private(set) var dishes: Load<[Dish]> = .loading
+    /// The service is calculating how the meal would be; nothing is saved yet.
+    public private(set) var previewing = false
     public var confirm: Confirm?
     public var sheet: Sheet?
-    public var searchText = ""
     /// The meal that receives the copy and the days ticked in "Repetir em outros dias".
     public var repeatInto: Meal
     public var repeatDays: [MenuDay] = []
@@ -402,104 +449,112 @@ public final class MenuMealModel: MenuCommandModel {
             let ctx: MenuContext
             do { ctx = try await useCases.context() } catch let e as MenuError where e == .noFamily { state = .ready(nil); return }
             let today = useCases.today()
-            let menu = try await useCases.week(ctx, date)
-            guard let menu, let meal = menu.meals.first(where: { $0.date == date && $0.meal == mealSlot }), ctx.canEdit,
-                  !MenuRules.isPastWeek(menu.weekStart, today: today) else { state = .ready(nil); return }
-            let texts = Dictionary(uniqueKeysWithValues: ctx.members.map { ($0.memberId, MFmt.servingText(MenuRules.servingOf(meal, $0.memberId))) })
-            state = .ready(State(context: ctx, today: today, menuId: menu.menuId, meal: meal, recipeId: meal.recipeId, shown: meal, texts: texts))
-            let info = try? await useCases.dish(ctx, meal)
+            guard let menu = try await useCases.week(ctx, date), ctx.canEdit, !MenuRules.isPastWeek(menu.weekStart, today: today) else { state = .ready(nil); return }
+            let meal = menu.meals.first { $0.date == date && $0.meal == mealSlot }
+            state = .ready(State(context: ctx, today: today, menuId: menu.menuId, adjustment: meal.map { MealAdjustment($0, dayTotals: menu.dayTotals) },
+                                 memberId: ctx.memberId))
+            // An empty meal opens the list at once; the dishes come after the restrictions, which a choice is checked against.
+            if meal == nil { sheet = .swap }
             let restrictions = await useCases.restrictions(ctx)
-            update { s in
-                if info?.recipeId == s.recipeId { s.info = info }
-                s.restrictions = restrictions
-            }
+            update { $0.restrictions = restrictions }
+            if meal == nil { await loadDishes() }
+            await loadInfo()
+            let targets = await useCases.targets(ctx)
+            update { $0.targets = targets }
         } catch {
             state = .failed(asMenuError(error))
         }
     }
 
-    public func setServing(_ memberId: String, _ text: String) { update { $0.texts[memberId] = text } }
+    /// The allergens of the dish on screen.
+    private func loadInfo() async {
+        guard let s = current, let shown = s.shown, s.info?.recipeId != shown.recipeId else { return }
+        update { $0.info = nil }
+        let info = try? await useCases.info(s.context, shown.recipeId, food: shown.serving != nil)
+        update { if $0.shown?.recipeId == info?.recipeId { $0.info = info } }
+    }
 
-    public func setAmount(_ ingredient: FlexibleIngredient, _ memberId: String, _ text: String) {
-        update { $0.amountTexts[State.amountKey(ingredient, memberId)] = text }
+    public func select(_ memberId: String) { update { $0.memberId = memberId } }
+
+    public func set(_ portion: Portion) { update { $0.adjustment?.set($0.memberId, portion) } }
+
+    /// RF-ALI-CARDAPIO-015 C06: what is not saved yet is undone here; what is saved, the service calculates again.
+    public func backToCalculated() async {
+        guard let s = current, let adjustment = s.adjustment else { return }
+        if let input = adjustment.recalculateInput(s.memberId) {
+            await ask(input, keep: s.context.members.map(\.memberId).filter { $0 != s.memberId })
+        } else {
+            update { $0.adjustment?.undo($0.memberId) }
+        }
+    }
+
+    /// Asks the service how the meal would be; `keep` are the members whose changes still count.
+    private func ask(_ input: PreviewInput.Adjust, keep: [String]) async {
+        guard let s = current, !previewing, !busy else { return }
+        previewing = true
+        error = nil
+        defer { previewing = false }
+        do {
+            guard let adjusted = try await useCases.preview(s.context, PreviewInput(date: date, adjust: input)).adjusted else { throw MenuError(.network) }
+            update { $0.adjustment?.apply(input, adjusted, keep: keep) }
+        } catch {
+            self.error = ActionError(error)
+        }
     }
 
     public func openSwap() async {
         sheet = .swap
-        searchText = ""
-        await loadRecipes()
+        await loadDishes()
     }
 
-    public func loadRecipes() async {
-        guard let s = current, recipes.value == nil else { return }
-        recipes = .loading
-        do { recipes = .ready(try await useCases.recipes(s.context)) } catch { recipes = .failed(asMenuError(error)) }
+    public func loadDishes() async {
+        guard let s = current, dishes.value == nil else { return }
+        dishes = .loading
+        do { dishes = .ready(try await useCases.dishes(s.context)) } catch { dishes = .failed(asMenuError(error)) }
     }
 
-    /// The swap list: any family recipe, the meal's own first (DEC-104 item 5), filtered by name from 2 characters.
-    public var recipeOptions: [RecipeOption] {
-        let q = Self.norm(searchText.trimmingCharacters(in: .whitespaces))
-        return (recipes.value ?? [])
-            .filter { q.count < 2 || Self.norm($0.name).contains(q) }
-            .sorted { a, b in
-                let am = a.meals.contains(mealSlot), bm = b.meals.contains(mealSlot)
-                return am != bm ? am : a.name.compare(b.name, locale: MFmt.locale) == .orderedAscending
-            }
-    }
-
-    static func norm(_ s: String) -> String { s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) }
-
-    /// A recipe of other meals or with a restriction of someone at the table asks first.
-    public func pick(_ recipe: RecipeOption) async {
-        guard let s = current else { return }
+    /// A dish of other meals or with a restriction of someone at the table asks first. True: it was saved, and the screen is over.
+    public func pick(_ dish: Dish) async -> Bool {
+        guard let s = current else { return false }
         sheet = nil
-        let info = try? await useCases.recipe(s.context, recipe.recipeId)
-        let other = !recipe.meals.isEmpty && !recipe.meals.contains(s.meal.meal) ? recipe.meals : nil
+        // Only a dish that conflicts needs its details, for "Contém leite (creme de leite)".
+        let info = dish.warnings.isEmpty ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
+        let other = !dish.meals.isEmpty && !dish.serves(mealSlot) ? dish.meals : nil
         let conflicts = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
-        if other != nil || !conflicts.isEmpty { confirm = Confirm(recipe: recipe, otherMeals: other, conflicts: conflicts) } else { use(recipe, info) }
+        if other == nil, conflicts.isEmpty { return await use(dish) }
+        confirm = Confirm(dish: dish, otherMeals: other, conflicts: conflicts)
+        return false
     }
 
-    public func confirmPick() async {
-        guard let c = confirm, let s = current else { return }
+    public func confirmPick() async -> Bool {
+        guard let c = confirm else { return false }
         confirm = nil
-        use(c.recipe, try? await useCases.recipe(s.context, c.recipe.recipeId))
+        return await use(c.dish)
     }
 
     public func cancelPick() { confirm = nil }
 
-    private func use(_ recipe: RecipeOption, _ info: RecipeInfo?) {
-        update { s in
-            if recipe.recipeId == s.meal.recipeId {
-                s.shown = s.meal
-            } else {
-                var shown = s.meal
-                shown.recipeId = recipe.recipeId
-                shown.recipeName = recipe.name
-                shown.perServing.kcal = recipe.kcal
-                shown.flexible = []
-                shown.serving = nil  // the options are recipes
-                s.shown = shown
-            }
-            s.recipeId = recipe.recipeId
-            s.info = info
-        }
+    private func use(_ dish: Dish) async -> Bool {
+        guard let s = current else { return false }
+        guard let adjustment = s.adjustment else { return await update(MealChange(Slot(date, mealSlot), recipeId: dish.recipeId), .mealSaved) }
+        if dish.recipeId == adjustment.meal.recipeId { update { $0.adjustment?.reset() } } else { await ask(adjustment.swapInput(dish.recipeId), keep: []) }
+        await loadInfo()
+        return false
     }
 
     /// Saves and goes back; `changes` carries "Refeição salva." to the week. Unchanged, it only goes back (as the web).
     public func save() async -> Bool {
-        guard let s = current, !s.invalid else { return false }
-        guard s.changed else { return true }
-        let servings = s.parsed.compactMapValues { $0 }
-        let amounts = s.changedAmounts
-        let ok = await run { try await useCases.saveMeal(s.context, menuId: s.menuId, meal: s.meal, recipeId: s.recipeId, servings: servings, amounts: amounts) }
-        if ok { changes.changed(.mealSaved) }
-        return ok
+        guard let s = current, let adjustment = s.adjustment, !previewing else { return false }
+        guard let change = adjustment.change(s.context.members) else { return true }
+        return await update(change, .mealSaved)
     }
 
-    public func clear() async -> Bool {
+    public func clear() async -> Bool { await update(MealChange(Slot(date, mealSlot)), .mealCleared) }
+
+    private func update(_ change: MealChange, _ notice: MenuNotice) async -> Bool {
         guard let s = current else { return false }
-        let ok = await run { try await useCases.clearMeal(s.context, menuId: s.menuId, meal: s.meal) }
-        if ok { changes.changed(.mealCleared) }
+        let ok = await run { try await useCases.update(s.context, menuId: s.menuId, change) }
+        if ok { changes.changed(notice) }
         return ok
     }
 
@@ -512,8 +567,7 @@ public final class MenuMealModel: MenuCommandModel {
     /// The days of the week that can receive the copy (RF-ALI-CARDAPIO-010; prototype Cardapio, `duplicarRefeicao`, as the
     /// web): into another meal, the same day also counts.
     public var repeatOptions: [MenuDay] {
-        guard let s = current else { return [] }
-        return MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { $0 != s.meal.date || repeatInto != s.meal.meal }
+        MenuRules.weekDays(MenuRules.mondayOf(date)).filter { $0 != date || repeatInto != mealSlot }
     }
 
     public func toggleRepeatDay(_ day: MenuDay) {
@@ -525,9 +579,9 @@ public final class MenuMealModel: MenuCommandModel {
 
     @discardableResult
     public func repeatMeal() async -> MenuNotice? {
-        guard let s = current, !pickedDays.isEmpty else { return nil }
+        guard let s = current, let meal = s.adjustment?.meal, !pickedDays.isEmpty else { return nil }
         let dates = pickedDays, into = repeatInto
-        let ok = await run { try await useCases.repeatMeal(s.context, menuId: s.menuId, meal: s.meal, into: into, dates: dates) }
+        let ok = await run { try await useCases.repeatMeal(s.context, menuId: s.menuId, meal: meal, into: into, dates: dates) }
         guard ok else { return nil }
         sheet = nil
         repeatDays = []
@@ -561,5 +615,14 @@ public final class MenuTodayModel {
         } catch {
             state = .failed(asMenuError(error))
         }
+    }
+}
+
+/// Any dish of the family, the meal's own first (DEC-104 item 5), filtered by name from 2 characters.
+func dishOptions(_ dishes: [Dish], for meal: Meal, search: String) -> [Dish] {
+    func norm(_ s: String) -> String { s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) }
+    let q = norm(search.trimmingCharacters(in: .whitespaces))
+    return dishes.filter { q.count < 2 || norm($0.name).contains(q) }.sorted { a, b in
+        a.serves(meal) != b.serves(meal) ? a.serves(meal) : a.name.compare(b.name, locale: MFmt.locale) == .orderedAscending
     }
 }
