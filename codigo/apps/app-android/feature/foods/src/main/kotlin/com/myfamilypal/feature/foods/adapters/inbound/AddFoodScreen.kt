@@ -141,11 +141,13 @@ internal fun AddFoodScreen(
     }
 
     // "Quanto?" of one item is a screen of its own (prototype AdicionarAlimento: detalhe, liquido, receita).
+    val asking by vm.asking.collectAsStateWithLifecycle()
     val open = detail
     if (s != null && open != null && scan == null) {
         val item = s.current(open)
         val closeDetail = {
             detail = null
+            vm.cancelRegister()
             vm.clearError()
         }
         BackHandler { closeDetail() }
@@ -157,7 +159,7 @@ internal fun AddFoodScreen(
             mealName = DiaryFormat.mealName(res, s.meal),
             memberName = s.memberName,
             foundCode = s.found?.takeIf { it.first == item.id && item.kind == ItemKind.Food }?.second,
-            excluded = s.excluded,
+            excluded = s.excluded.orEmpty(),
             restrictions = s.restrictions,
             favorite = s.isFavorite(item.key),
             busy = busy,
@@ -168,7 +170,10 @@ internal fun AddFoodScreen(
                 vm.choose(it)
                 detail = null
             },
+            asking = asking?.takeIf { it.key == item.key },
+            onRegister = vm::register,
             onLog = { vm.log(listOf(it)) },
+            onCancel = vm::cancelRegister,
             onClose = closeDetail,
         )
         return
@@ -435,7 +440,11 @@ private fun HowMuchScreen(
     snackbar: SnackbarHostState,
     onFavorite: (Boolean) -> Unit,
     onChoose: (Chosen) -> Unit,
+    /** The item whose restriction waits for the person's answer. */
+    asking: Chosen?,
+    onRegister: (Chosen) -> Unit,
     onLog: (Chosen) -> Unit,
+    onCancel: () -> Unit,
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
@@ -450,7 +459,6 @@ private fun HowMuchScreen(
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
     val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(item.quantity, item.measureId ?: item.measureName))
     var quantity by remember(item.key, FoodUnits.us) { mutableStateOf(initialText) }
-    var confirm by remember { mutableStateOf(false) }
     val chosenMeasureId = measureId.ifEmpty { initialMeasure }
     val measure = measures.firstOrNull { it.measureId == chosenMeasureId }
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
@@ -469,7 +477,7 @@ private fun HowMuchScreen(
     }
     val adjusted = ingredientAmounts.isNotEmpty()
     val values = if (dish != null && q != null && adjusted) dish.values else Chosen.scale(unitValues, q ?: 0.0)
-    val conflicts = (food?.allergens ?: item.allergens).filter { it in excluded }
+    val conflicts = (food?.allergens ?: recipe?.allergens ?: item.allergens).filter { it in excluded }
     val conflictNames = FoodsFormat.lower(FoodsFormat.joinNames(conflicts.map(FoodsFormat::allergenName)))
     val liquid = food?.liquid ?: false
     fun next() = item.copy(
@@ -520,12 +528,12 @@ private fun HowMuchScreen(
                 if (mfpCompactWindow()) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         choose()
-                        MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), large = true, enabled = q != null, busy = busy)
+                        MfpButton(stringResource(R.string.nutrition_log), { onRegister(next()) }, Modifier.weight(1f), large = true, enabled = q != null, busy = busy)
                     }
                 } else {
                     // Wider, as the prototype at expanded: Escolher at its own width, Registrar 280 dp on the right.
                     choose()
-                    MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, large = true, enabled = q != null, busy = busy)
+                    MfpButton(stringResource(R.string.nutrition_log), { onRegister(next()) }, large = true, enabled = q != null, busy = busy)
                 }
             }
         },
@@ -617,18 +625,15 @@ private fun HowMuchScreen(
         }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     }
-    if (confirm) {
+    if (asking != null) {
         MfpDialog(
             // Prototype AdicionarAlimento `aviso`: the warning as the title, the question below.
             title = warnings.joinToString(" "),
             body = stringResource(R.string.add_food_restriction_confirm, item.name, conflictNames),
             confirm = stringResource(R.string.nutrition_log),
             dismiss = stringResource(R.string.common_cancel),
-            onConfirm = {
-                confirm = false
-                onLog(next())
-            },
-            onDismiss = { confirm = false },
+            onConfirm = { onLog(asking) },
+            onDismiss = onCancel,
         )
     }
 }
