@@ -31,9 +31,8 @@ describe('DIV-2121 Quantidades de quem saiu da família em "Ajustar refeição"'
     }));
     state.menus = { ...state.menus, '2026-12-07': { ...week, meals } };
     await renderMenu('/menu/meal?date=2026-12-12&meal=lunch', { state });
-    const panel = within(await screen.findByRole('region', { name: 'Ingredientes flexíveis' }));
-    expect(panel.getAllByRole('textbox', { name: /^Arroz branco cru/ }).map((f) => f.getAttribute('aria-label'))).toEqual(['Arroz branco cru para Você, em gramas', 'Arroz branco cru para Marina, em gramas']);
-    expect(panel.getByText('Preparar 166 g no total')).toBeTruthy();
+    const panel = within(await screen.findByRole('region', { name: 'Quantidade' }));
+    expect(panel.getByText('Preparar 186 g no total: Você 80 · Marina 60')).toBeTruthy();
     expect(document.body.innerHTML).not.toContain(GONE);
   });
 });

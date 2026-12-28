@@ -7,8 +7,8 @@ rf: RF-BKO-API-002
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 933ea142ece5138e
-atualizado: 2026-12-24
+base: c872fb87e5078351
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-API-002 · servico-alimentacao — Consultar usuários, famílias e dados dos membros pela API
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Revelado` | `08437572d6bfce5c` |
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `ff9af9b99ce8adbe` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `da78677dcc2e77ba` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `789752d2b8b95d4b` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminSearchAccounts.v1.json` | `97160decc8285c16` |
 | Contrato | `codigo/contratos/health/admin/queries/AdminGetMemberData.v1.json` | `dbfbbd88f5ab1e26` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetMemberData.v1.json` | `169321dfc90a749b` |
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` (57b38496→ff9af9b9); Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (23a22c71→a5cd8503); Contrato `codigo/contratos/family/admin/queries/AdminSearchAccounts.v1.json` (47b3e193→97160dec) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (a5cd8503→da78677d) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (da78677d→789752d2) |

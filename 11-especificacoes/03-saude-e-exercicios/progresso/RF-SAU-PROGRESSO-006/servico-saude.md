@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: f7bb6e479e5e741f
-atualizado: 2026-12-13
+base: 5da802af731a2d24
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-PROGRESSO-006 · servico-saude — Registrar progresso de um dependente e do próprio dependente com conta
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r14 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-41 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -81,8 +82,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-PROGRESSO-006` | `0fd503f6a2a0d38b` |
-| Cenário | `Dependente com conta registra o próprio` | `7855553fcdab4008` |
+| RF | `RF-SAU-PROGRESSO-006` | `a3da1cc359acefc7` |
+| Cenário | `Dependente com conta registra o próprio` | `d28fcbda3013e2bc` |
 | Cenário | `Dependente não registra de outro` | `a868b5e1566101fb` |
 | Cenário | `Quem não é da família` | `a9ef3b4a9cd2b345` |
 | Cenário | `Responsável registra` | `bfe0864e925ee34f` |
@@ -106,3 +107,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Adulto sem relação` (removido); Cenário `Quem não é da família` (novo) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-28 | base alterada; status implementada → a atualizar | Cenário `Dependente com conta registra o próprio` (7855553f→d28fcbda); RF `RF-SAU-PROGRESSO-006` (0fd503f6→a3da1cc3) |
+| 2026-12-28 | status a atualizar → implementada |  |
