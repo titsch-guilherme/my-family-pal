@@ -720,7 +720,7 @@
     "TEXTO:summary.bringToWorkout": "d3afa5f4911939dd",
     "TEXTO:summary.saveNewAction": "a5432b2324aa45af",
     "TEXTO:summary.updateAction": "6c1747640cfb7fff",
-    "TEXTO:summary.workoutChanged": "33871c2e0871354f",
+    "TEXTO:summary.workoutChanged": "e3b8217394b3590a",
     "TEXTO:summary.workoutUpdated": "e21eca8b033c29fc",
     "TEXTO:exercises.logTypeCountdown": "824792b6a814466a",
     "TEXTO:exercises.logTypeCountdownHint": "2ad2a1295025443a",
@@ -755,9 +755,9 @@
     "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
     "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0",
     "TEXTO:exercises.deleteOnlyExercise": "6eb6561895bbe1a7",
-    "TEXTO:goals.updated": "af87287d91ecf117",
-    "TEXTO:progress.entryDeleted": "b72a18611d45169e",
-    "TEXTO:summary.workoutEdited": "e020322dfffe8d61"
+    "TEXTO:goals.updated": "a784e06b525994e0",
+    "TEXTO:progress.entryDeleted": "bc7bf05ab6bb986e",
+    "TEXTO:summary.workoutEdited": "5631d632902ad795"
   },
   "mudancas": [
     {
@@ -9930,6 +9930,42 @@
       "sha": "063cc85b6c",
       "de": "17e3ff6063a73260",
       "para": "e59a94652200c4ef"
+    },
+    {
+      "item": "TEXTO:goals.updated",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-28T01:16:14",
+      "sha": "cacf7ecbfe",
+      "de": "af87287d91ecf117",
+      "para": "a784e06b525994e0"
+    },
+    {
+      "item": "TEXTO:progress.entryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-28T01:16:17",
+      "sha": "cacf7ecbfe",
+      "de": "b72a18611d45169e",
+      "para": "bc7bf05ab6bb986e"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-28T01:16:19",
+      "sha": "cacf7ecbfe",
+      "de": "33871c2e0871354f",
+      "para": "e3b8217394b3590a"
+    },
+    {
+      "item": "TEXTO:summary.workoutEdited",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-28T01:16:21",
+      "sha": "cacf7ecbfe",
+      "de": "e020322dfffe8d61",
+      "para": "5631d632902ad795"
     }
   ]
 }
