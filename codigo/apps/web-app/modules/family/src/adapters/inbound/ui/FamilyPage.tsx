@@ -118,9 +118,10 @@ export function FamilyPage() {
     );
   }
   // Read again with the family on screen, a failure that passes (the service busy) keeps it: only a refusal (403, 404)
-  // or a first read that failed takes the screen (DIV-2491).
-  const contextRefused = context.error ? [403, 404].includes(httpStatus(context.error) ?? 0) : false;
-  if (context.error && (!context.data || contextRefused)) {
+  // or a first read that failed takes the screen (DIV-2491). The refusal can come from the family or its members while
+  // the context is the read that fails: who was removed does not keep seeing the family.
+  const refused = [context, summary, members].some((read) => [403, 404].includes(httpStatus(read.error) ?? 0));
+  if (context.error && (!context.data || refused)) {
     return <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void context.refetch()}>{t.common.retry}</Button>} />;
   }
   if (!viewer || !familyId) return <Navigate to={routes.family.create()} replace />;

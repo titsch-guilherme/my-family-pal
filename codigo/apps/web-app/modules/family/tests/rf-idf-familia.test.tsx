@@ -329,6 +329,24 @@ describe('RF-IDF-FAMILIA-002 Tela Família', () => {
     expect(screen.queryByText('Membro não encontrado')).toBeNull();
   });
 
+  it.each(['/family', '/family/members/m-lia1'])('[RF-IDF-FAMILIA-002] C03 quem saiu da família não continua vendo os dados dela quando o contexto falha (500) e as outras leituras são recusadas (403): %s', async (path) => {
+    let removed = false;
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    const answering = (read: 'getMyContext' | 'getFamily' | 'listMembers' | 'getMemberProfile', status: number) =>
+      (...args: never[]) => (removed ? Promise.reject(new HttpError({ kind: 'http', status, correlationId: 'c' })) : (real[read] as (...a: never[]) => Promise<never>)(...args));
+    await renderFamily(path, {
+      state,
+      gateway: { getMyContext: answering('getMyContext', 500), getFamily: answering('getFamily', 403), listMembers: answering('listMembers', 403), getMemberProfile: answering('getMemberProfile', 500) },
+    });
+    expect((await screen.findAllByText(/^Lia/)).length).toBeGreaterThan(0);
+    removed = true;
+    window.dispatchEvent(new Event('visibilitychange'));
+    expect(await screen.findByText('Não foi possível carregar os membros')).toBeTruthy();
+    expect(screen.queryAllByText(/^Lia/)).toHaveLength(0);
+    expect(screen.queryByText('Você controla tudo')).toBeNull();
+  });
+
   it('[RF-IDF-FAMILIA-002] C03 perfil de quem não está mais na família (404) diz "Membro não encontrado"', async () => {
     await renderFamily('/family/members/m-nao-existe');
     expect((await screen.findByRole('alert')).textContent).toContain('Membro não encontrado');
