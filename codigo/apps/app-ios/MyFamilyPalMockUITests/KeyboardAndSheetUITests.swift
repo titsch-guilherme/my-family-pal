@@ -81,9 +81,14 @@ import XCTest
         XCTAssertLessThanOrEqual(name.frame.maxY, keyboardTop() + 1)
         let action = app.buttons["Compartilhar convite"].firstMatch
         scroll(to: action)
-        // Dragging the form closes the keyboard, and the action goes back to its fixed place.
+        settle()  // dragging the form closes the keyboard, and the action goes back to its fixed place
         XCTAssertTrue(hittable(action))
-        XCTAssertLessThanOrEqual(action.frame.maxY, app.keyboards.firstMatch.exists ? keyboardTop() + 1 : app.frame.maxY)
+        XCTAssertTrue(app.frame.contains(action.frame), "a ação inteira na tela: \(action.frame)")
+        if app.keyboards.firstMatch.exists { XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop() + 1) }
+        // Nothing over it takes the touch: the first tap opens the share sheet, which covers the form.
+        action.tap()
+        let covered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == false"), object: action)
+        XCTAssertEqual(XCTWaiter().wait(for: [covered], timeout: 5), .completed, "o toque na ação não abriu o compartilhamento")
     }
 
     /// In the sheet of the sets. The set of the running workout gets its fields with stage B of module 03.
