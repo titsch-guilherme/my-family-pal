@@ -3,6 +3,7 @@ name: "[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-005][RF-SAU-EXERCICIO-006][RF-SAU
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -170,10 +171,10 @@ onFlowComplete:
     visible: ".*2 recordes.*"
     timeout: 15000
 - scrollUntilVisible:
-    element: "65 kg × 12"
+    element: "(Corrigir a série ., )?65 kg × 12.*"
     direction: DOWN
     centerElement: true
-- assertVisible: "62,5 kg × 12"
+- assertVisible: "(Corrigir a série ., )?62,5 kg × 12.*"
 - assertVisible:
     text: "Recorde"
     index: 1

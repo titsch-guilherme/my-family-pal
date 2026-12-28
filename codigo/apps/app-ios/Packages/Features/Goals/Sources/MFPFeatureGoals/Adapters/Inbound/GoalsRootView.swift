@@ -31,6 +31,8 @@ public struct GoalsRootView: View {
     @State private var progress: ProgressModel?
     @State private var form: GoalFormModel?
     @State private var assessment: AssessmentModel?
+    /// Form of a goal of a dependent waiting for the health notice to be read.
+    @State private var afterNotice: GoalsScreen?
 
     public init(useCases: GoalsUseCases, section: Section, session: GoalsSession = GoalsSession(), sectionNav: AnyView,
                 onDepthChange: @escaping (Bool) -> Void = { _ in }, creating: Bool = false, onCreating: @escaping () -> Void = {}) {
@@ -46,7 +48,7 @@ public struct GoalsRootView: View {
             .onChange(of: stack) { _, s in onDepthChange(!s.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !stack.isEmpty { stack = [] } }
             // The member left the family: the inner screens were theirs, and the section shows "Você" (DIV-2116).
-            .onChange(of: session.departures) { _, _ in list.closeOpen(); if !stack.isEmpty { stack = [] } }
+            .onChange(of: session.departures) { _, _ in list.closeOpen(); afterNotice = nil; if !stack.isEmpty { stack = [] } }
             .onAppear { prepare(); onDepthChange(!stack.isEmpty) }
             // "Criar objetivo" of the Home (RF-INI-PASSOS-004 C04).
             .onChange(of: creating, initial: true) { _, asked in
@@ -59,9 +61,17 @@ public struct GoalsRootView: View {
             .mfpDialog(item: Binding(get: { section == .measurements ? list.deleting : nil }, set: { list.deleting = $0 })) { g in
                 goalDeleteDialog(g, model: list) { prepare() }
             }
+            .mfpDialog(isPresented: Binding(get: { afterNotice != nil }, set: { if !$0 { afterNotice = nil } })) {
+                let form = afterNotice
+                goalsHealthNotice(progress?.data ?? list.data, session: session, close: { afterNotice = nil }, go: { if let form { push(form) } })
+            }
     }
 
     private func push(_ s: GoalsScreen) { stack.append(s) }
+    /// Opens the form of a goal; for a dependent, the guardian reads the health notice first.
+    private func openForm(_ s: GoalsScreen) {
+        if session.needsHealthNotice(progress?.data ?? list.data) { afterNotice = s } else { push(s) }
+    }
     private func pop() { _ = stack.popLast() }
 
     /// Depois de salvar: da lista, volta a ela (com o aviso "Objetivo criado", estado `criado`); do progresso de uma
@@ -113,7 +123,7 @@ public struct GoalsRootView: View {
         case nil:
             if section == .goals {
                 GoalsListView(model: list, sectionNav: sectionNav, onOpen: { push(.goal($0.goalId)) }, onCreate: { push(.create(nil)) },
-                              onEdit: { push(.edit($0.goalId)) })
+                              onEdit: { openForm(.edit($0.goalId)) })
             } else {
                 MeasuresView(model: measures, sectionNav: sectionNav, onOpen: { push(.measure($0)) }, onAssessment: { push(.assessment) },
                              onRecord: { push(.measure(.bodyWeight)) })
@@ -121,10 +131,10 @@ public struct GoalsRootView: View {
         case .goal, .measure:
             if let progress {
                 ProgressDetailView(model: progress, sectionNav: sectionNav, onBack: pop, onMore: { _ in },
-                                   onCreateGoal: { push(.create($0)) }) { action, g in
+                                   onCreateGoal: { openForm(.create($0)) }) { action, g in
                     if section == .measurements, let d = progress.data { list.act(on: d) }
                     switch action {
-                    case .edit: push(.edit(g.goalId))
+                    case .edit: openForm(.edit(g.goalId))
                     case .complete: Task { if await list.complete(g) { pop() } }
                     case .archive: Task { if await list.archive(g) { pop() } }
                     case .reactivate: Task { if await list.reactivate(g) { await progress.refresh() } }

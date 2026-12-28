@@ -193,7 +193,8 @@ struct HealthPage<Content: View, Dock: View>: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     sectionNav
-                    if let data { MemberChips(data: data, select: select) }
+                    // With one person there is nothing to choose, as in Treinos (RN-SAU-OBJETIVO-008).
+                    if let data, data.members.count > 1 { MemberChips(data: data, select: select) }
                     VStack(alignment: .leading, spacing: spacing) { content() }
                         .frame(maxWidth: form && regular ? 560 : .infinity, alignment: .leading)
                         .frame(maxWidth: .infinity)

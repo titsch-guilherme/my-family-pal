@@ -30,7 +30,8 @@
       "cenario": "C01",
       "titulo": "Iniciar o próximo dia do plano",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "57-nota-descanso-e-correcao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -53,7 +54,8 @@
       "cenario": "C02",
       "titulo": "Iniciar outro treino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "57-nota-descanso-e-correcao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -76,7 +78,8 @@
       "cenario": "C03",
       "titulo": "Treino livre",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "50-treino-livre-pausa-e-app-fechado"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -99,7 +102,8 @@
       "cenario": "C04",
       "titulo": "Já há uma sessão em andamento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "54-corrigir-anotar-e-sessao-aberta"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -218,7 +222,8 @@
       "cenario": "C03",
       "titulo": "Ajustar antes de registrar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -265,7 +270,8 @@
       "cenario": "C05",
       "titulo": "Registrar pelo check da linha",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -312,7 +318,8 @@
       "cenario": "C07",
       "titulo": "Corrigir série já registrada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "54-corrigir-anotar-e-sessao-aberta"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -375,7 +382,8 @@
       "cenario": "C11",
       "titulo": "Carga com duas casas decimais",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "53-trocar-na-sessao-e-atualizar-o-treino"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -398,7 +406,8 @@
       "cenario": "C01",
       "titulo": "Acrescentar série",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "49-superset-e-navegacao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-003",
@@ -445,7 +454,8 @@
       "cenario": "C03",
       "titulo": "O treino não muda sozinho",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXECUCAO-003",
@@ -644,7 +654,8 @@
       "cenario": "C03",
       "titulo": "Adicionar exercício na hora",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "49-superset-e-navegacao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -691,7 +702,8 @@
       "cenario": "C05",
       "titulo": "Deslizar entre exercícios",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "49-superset-e-navegacao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -714,7 +726,8 @@
       "cenario": "C06",
       "titulo": "Exercício com registro e não concluído",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "49-superset-e-navegacao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -737,7 +750,8 @@
       "cenario": "C07",
       "titulo": "Mudar o superset na sessão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "49-superset-e-navegacao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -760,7 +774,8 @@
       "cenario": "C08",
       "titulo": "Ver o detalhe do exercício",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "49-superset-e-navegacao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -783,7 +798,8 @@
       "cenario": "C09",
       "titulo": "Trocar com séries já feitas",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "40-trocar-com-series-feitas-ios"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -806,7 +822,8 @@
       "cenario": "C11",
       "titulo": "Voltar ao exercício trocado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "40-trocar-com-series-feitas-ios"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -829,7 +846,8 @@
       "cenario": "C01",
       "titulo": "Nota do exercício",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "54-corrigir-anotar-e-sessao-aberta"
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -900,7 +918,8 @@
       "cenario": "C02",
       "titulo": "Recordes em destaque",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -947,7 +966,8 @@
       "cenario": "C04",
       "titulo": "Volume com halteres",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "53-trocar-na-sessao-e-atualizar-o-treino"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -1018,7 +1038,8 @@
       "cenario": "C01",
       "titulo": "Salvar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "47-seguir-o-ciclo-e-excluir-treino"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -1041,7 +1062,8 @@
       "cenario": "C02",
       "titulo": "Atualizar o treino com as mudanças",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "53-trocar-na-sessao-e-atualizar-o-treino"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -1088,7 +1110,8 @@
       "cenario": "C04",
       "titulo": "Descartar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "57-nota-descanso-e-correcao-na-sessao"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -1135,7 +1158,8 @@
       "cenario": "C01",
       "titulo": "App fechado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "50-treino-livre-pausa-e-app-fechado"
     },
     {
       "rf": "RF-SAU-EXECUCAO-009",
@@ -1158,7 +1182,8 @@
       "cenario": "C01",
       "titulo": "Responsável conduz",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "61-responsavel-conduz-o-treino"
     },
     {
       "rf": "RF-SAU-EXECUCAO-010",
@@ -1204,7 +1229,8 @@
       "cenario": "C01",
       "titulo": "Pausar o treino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "50-treino-livre-pausa-e-app-fechado"
     },
     {
       "rf": "RF-SAU-EXECUCAO-011",
@@ -1227,7 +1253,8 @@
       "cenario": "C02",
       "titulo": "Retomar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "50-treino-livre-pausa-e-app-fechado"
     },
     {
       "rf": "RF-SAU-EXECUCAO-011",
@@ -1250,7 +1277,8 @@
       "cenario": "C04",
       "titulo": "Histórico insuficiente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXECUCAO-012",
@@ -1273,7 +1301,8 @@
       "cenario": "C02",
       "titulo": "Registrar em libras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-carga-em-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-013",
@@ -1296,7 +1325,8 @@
       "cenario": "C03",
       "titulo": "A escolha vale em todos os aparelhos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "38-som-do-fim-do-descanso"
     },
     {
       "rf": "RF-SAU-EXECUCAO-014",
@@ -1319,7 +1349,8 @@
       "cenario": "C01",
       "titulo": "Cartão Continuar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "41-treino-em-andamento"
     },
     {
       "rf": "RF-SAU-EXECUCAO-015",
@@ -1654,7 +1685,8 @@
       "cenario": "C01",
       "titulo": "Buscar por nome",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "51-exercicio-da-familia"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1701,7 +1733,8 @@
       "cenario": "C03",
       "titulo": "Busca no idioma do app",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "69-busca-de-exercicio-em-ingles-ios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1772,7 +1805,8 @@
       "cenario": "C07",
       "titulo": "Filtros recolhidos (pedido de 2026-12-15, EXR-01)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1819,7 +1853,8 @@
       "cenario": "C02",
       "titulo": "Atalho para o histórico",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXERCICIO-002",
@@ -1865,7 +1900,8 @@
       "cenario": "C01",
       "titulo": "Criar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "51-exercicio-da-familia"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",
@@ -1888,7 +1924,8 @@
       "cenario": "C02",
       "titulo": "Campos mínimos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "68-criar-exercicio-da-familia"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",
@@ -1919,7 +1956,8 @@
       "cenario": "C04",
       "titulo": "Atalho na busca (pedido de 2026-12-15, EXR-02)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "68-criar-exercicio-da-familia"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",
@@ -2037,7 +2075,8 @@
       "cenario": "C01",
       "titulo": "Histórico",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXERCICIO-005",
@@ -2060,7 +2099,8 @@
       "cenario": "C02",
       "titulo": "Durante a execução",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXERCICIO-005",
@@ -2083,7 +2123,8 @@
       "cenario": "C03",
       "titulo": "Histórico de outro membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "63-objetivos-e-historico-de-outro-adulto"
     },
     {
       "rf": "RF-SAU-EXERCICIO-005",
@@ -2106,7 +2147,8 @@
       "cenario": "C01",
       "titulo": "Recorde na sessão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -2129,7 +2171,8 @@
       "cenario": "C02",
       "titulo": "Lista de recordes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -2152,7 +2195,8 @@
       "cenario": "C03",
       "titulo": "Primeira vez não é recorde",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -2269,7 +2313,8 @@
       "cenario": "C03",
       "titulo": "Outro adulto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "63-objetivos-e-historico-de-outro-adulto"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -2340,7 +2385,8 @@
       "cenario": "C03",
       "titulo": "Desempenho",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -2387,7 +2433,8 @@
       "cenario": "C05",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -2720,7 +2767,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2791,7 +2839,8 @@
       "cenario": "C03",
       "titulo": "Valor inválido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2862,7 +2911,8 @@
       "cenario": "C01",
       "titulo": "Gráfico",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -2885,7 +2935,8 @@
       "cenario": "C02",
       "titulo": "Lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -2956,7 +3007,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-003",
@@ -3075,7 +3127,8 @@
       "cenario": "C03",
       "titulo": "Com objetivo ativo da mesma medida",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -3098,7 +3151,8 @@
       "cenario": "C01",
       "titulo": "Responsável registra",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3121,7 +3175,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta registra o próprio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3144,7 +3199,8 @@
       "cenario": "C03",
       "titulo": "Dependente não registra de outro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3167,7 +3223,8 @@
       "cenario": "C04",
       "titulo": "Quem não é da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "60-dependente-com-conta-nos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -3477,7 +3534,8 @@
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-001",
@@ -3596,7 +3654,8 @@
       "cenario": "C02",
       "titulo": "Exercício por duração",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "52-ajustar-o-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3734,7 +3793,8 @@
       "cenario": "C01",
       "titulo": "Atualizar carga",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "52-ajustar-o-treino"
     },
     {
       "rf": "RF-SAU-TREINO-004",
@@ -3849,7 +3909,8 @@
       "cenario": "C01",
       "titulo": "Registrar sessão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3872,7 +3933,8 @@
       "cenario": "C02",
       "titulo": "Sessão com ajustes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "48-recordes-e-historico"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3964,7 +4026,8 @@
       "cenario": "C01",
       "titulo": "Responsável",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-008",
@@ -3987,7 +4050,8 @@
       "cenario": "C02",
       "titulo": "Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "55-treinos-entre-adultos"
     },
     {
       "rf": "RF-SAU-TREINO-008",
@@ -4079,7 +4143,8 @@
       "cenario": "C04",
       "titulo": "Próximo treino pula a folga",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "47-seguir-o-ciclo-e-excluir-treino"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -4102,7 +4167,8 @@
       "cenario": "C06",
       "titulo": "Volta ao início",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "47-seguir-o-ciclo-e-excluir-treino"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -4289,7 +4355,8 @@
       "cenario": "C02",
       "titulo": "Reordenar sem arrastar (acessibilidade)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "42-reordenar-exercicios"
     },
     {
       "rf": "RF-SAU-TREINO-012",
@@ -4312,7 +4379,8 @@
       "cenario": "C03",
       "titulo": "Superset se move junto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "42-reordenar-exercicios"
     },
     {
       "rf": "RF-SAU-TREINO-012",
@@ -4383,7 +4451,8 @@
       "cenario": "C03",
       "titulo": "Descanso do superset",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "49-superset-e-navegacao-na-sessao"
     },
     {
       "rf": "RF-SAU-TREINO-013",
@@ -4406,7 +4475,8 @@
       "cenario": "C01",
       "titulo": "Sugestões de troca",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "52-ajustar-o-treino"
     },
     {
       "rf": "RF-SAU-TREINO-014",
@@ -4453,7 +4523,8 @@
       "cenario": "C01",
       "titulo": "Descanso padrão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "52-ajustar-o-treino"
     },
     {
       "rf": "RF-SAU-TREINO-015",
@@ -4476,7 +4547,8 @@
       "cenario": "C02",
       "titulo": "Duração estimada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "52-ajustar-o-treino"
     },
     {
       "rf": "RF-SAU-TREINO-015",
@@ -4522,7 +4594,8 @@
       "cenario": "C02",
       "titulo": "Copiar para um dependente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-016",
@@ -4545,7 +4618,8 @@
       "cenario": "C03",
       "titulo": "Cópia independente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "45-treinos-do-dependente-e-copias"
     },
     {
       "rf": "RF-SAU-TREINO-016",

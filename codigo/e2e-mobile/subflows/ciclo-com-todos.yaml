@@ -17,6 +17,17 @@ name: "criar um plano por estrutura com todos os treinos da conta"
     env:
       CAMPO: "Nome"
       TEXTO: ${PLANO}
+# No iPhone o toque no rótulo não abre o teclado neste diálogo, e o texto se perderia: o toque é no campo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: tocar-campo.yaml
+          env:
+            CAMPO: "Nome"
+      - eraseText: 80
+      - inputText: ${PLANO}
 - runFlow:
     file: salvar-dialogo.yaml
     env:

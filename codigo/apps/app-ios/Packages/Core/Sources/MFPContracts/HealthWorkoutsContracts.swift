@@ -380,8 +380,10 @@ public struct FinishWorkoutSessionAccepted: Codable, Equatable, Sendable {
 public struct FinishWorkoutSessionResultDTO: Codable, Equatable, Sendable {
     public let nextWorkoutId: String?
     public let createdWorkoutId: String?
-    public init(nextWorkoutId: String?, createdWorkoutId: String?) {
-        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId
+    /// `false`: the workout changed after the session started, and what was asked was not taken to it. Absent in an older service.
+    public let workoutUpdated: Bool?
+    public init(nextWorkoutId: String?, createdWorkoutId: String?, workoutUpdated: Bool? = nil) {
+        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId; self.workoutUpdated = workoutUpdated
     }
 }
 

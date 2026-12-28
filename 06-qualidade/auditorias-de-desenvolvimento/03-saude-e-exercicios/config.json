@@ -295,18 +295,6 @@
       "aderencia": 0.944,
       "regioes": [],
       "regra": "o protótipo deixa o próximo no Dia 2, contra o próprio aviso (DIV-2150)"
-    },
-    {
-      "arquivo": "ios-execucao-treino-cronometro-compact-nativo.png",
-      "tela": "ExecucaoTreino",
-      "estado": "cronometro",
-      "tamanho": "compact",
-      "tema": "claro",
-      "decisao": "DEC-2102",
-      "prototipo_hash": null,
-      "aderencia": 0.9432,
-      "regioes": [],
-      "regra": "o protótipo mostra \"Remover série\" num exercício com uma série só, que os três apps escondem (DIV-2107), mais a métrica da fonte DM Sans no iOS"
     }
   ],
   "telas_por_plataforma": [],
