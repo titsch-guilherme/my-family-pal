@@ -47,20 +47,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Lista | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Lista | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C01 Lista | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Lista | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Lista | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Desconectar | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C02 Desconectar | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Desconectar | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Desconectar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C02 Desconectar | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C03 Nenhum cliente | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Nenhum cliente | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Nenhum cliente | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Acesso retirado pela equipe | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Acesso retirado pela equipe | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C04 Acesso retirado pela equipe | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Acesso retirado pela equipe | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Acesso retirado pela equipe | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
 ## 2. Execuções
@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 | E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E3 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
 
 ## 3. RNF verificados junto
 
@@ -95,3 +96,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - Só o servidor. A conferência do acesso, a pausa, as exigências da equipe e o registro das ações são simulados nos testes: os adaptadores de verdade vêm nos próximos PRs, e o servidor não é publicado antes deles.
 - O E2E em `dev` do `mcp-mem` ainda não existe: depende do cliente de teste do `RF-IA-MCP-009`.
+- Web: a tela é provada com o serviço simulado. As jornadas contra `dev` esperam o serviço responder `GetMyMcpAccess`.

@@ -13,10 +13,11 @@ import './assistant.css';
 
 const TONES: Readonly<Record<AssistantAction['outcome'], BadgeTone>> = { done: 'success', declined: 'warning', failed: 'danger', cancelled: 'neutral' };
 
-function lineOf({ occurredAt, target, requestedBy, confirmation }: AssistantAction): string {
+function lineOf({ occurredAt, target, requestedBy, confirmation, client }: AssistantAction): string {
   const parts = [target && t.assistant.for(target.displayName), moment(occurredAt), requestedBy && t.assistant.actions.requestedBy(requestedBy)];
   // Someone else's request was confirmed by who asked, not by who reads the list.
   if (confirmation === 'confirmed' && !requestedBy) parts.push(t.assistant.actions.confirmedByYou);
+  if (client) parts.push(t.assistant.actions.viaClient(client.name));
   return parts.filter(Boolean).join(' · ');
 }
 
