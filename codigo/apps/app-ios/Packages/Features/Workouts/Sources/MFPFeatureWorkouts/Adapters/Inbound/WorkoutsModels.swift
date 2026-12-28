@@ -21,6 +21,8 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case removed(exercise: String, day: Int)
     /// "Plano copiado para Marina. …"
     case copied(member: String)
+    /// "Escolha ao menos um exercício.": the last exercise does not leave the workout (RN-SAU-TREINO-004).
+    case needsExercise
     /// "Treino salvo. Próximo: Dia 3, Pernas 1."
     case saved(nextDay: Int?, nextName: String?)
     /// "Treino salvo. O treino mudou depois que esta sessão começou. Nada foi atualizado."
@@ -579,8 +581,9 @@ public final class TrainingModel {
         actionError = nil
         defer { endTurn() }
         do { try await block() } catch {
-            actionError = asWorkoutsError(error)
-            flow.flash = .failed
+            let e = asWorkoutsError(error)
+            actionError = e
+            flow.flash = e.code == WorkoutsUseCases.noExercises ? .needsExercise : .failed
             return false
         }
         changes += 1

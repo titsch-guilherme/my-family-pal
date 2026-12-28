@@ -346,9 +346,8 @@ import UIKit
         return (m, training)
     }
 
-    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil,
-                                  tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases) async throws {
-        try await Captura.gravar(id, tamanhos: tamanhos) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
+    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil) async throws {
+        try await Captura.gravar(id) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-TREINO-003] biblioteca-exercicios-lista")
@@ -396,8 +395,7 @@ import UIKit
             await m.toggle(equipment: .dumbbellPair)
             m.filtersOpen = true
         }
-        // Compact only, as on the web and Android: the list behind the sheet is empty in the prototype (DIV-2117).
-        try await gravarBiblioteca("biblioteca-exercicios-filtros", m, t, tamanhos: [.compact])
+        try await gravarBiblioteca("biblioteca-exercicios-filtros", m, t)
     }
 
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")

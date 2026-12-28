@@ -935,6 +935,7 @@ public struct TrainingView: View {
         case .removedFromPlan(let name): snackbar.show(MfpSnackbarMessage(T.workoutsRemovedFromPlan(name)))
         case .archived(let name): snackbar.show(MfpSnackbarMessage(T.workoutsArchived(name)))
         case .notSaved: snackbar.show(MfpSnackbarMessage(T.workoutsSaveFailed, error: true))
+        case .needsExercise: snackbar.show(MfpSnackbarMessage(T.workoutsNeedOneExercise, error: true))
         case .failed: snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true))
         }
     }
