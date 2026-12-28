@@ -180,11 +180,11 @@ PLAT = {
     "mcp-membros": {
         "raiz": "codigo/servicos/mcp-membros",
         "modulo": "src",
-        "camadas": "src/{{domain,application,adapters/inbound,adapters/outbound,generated}}",
+        "camadas": "src/{{domain,ports,application,adapters/inbound,adapters/outbound,main}}",
         "teste": "tests/{arquivo}.test.ts",
         "niveis": "unidade (liberação, confirmação, limites) e servidor com os serviços simulados (token, erros, paridade das ferramentas geradas)",
-        "verificar": "`pnpm --filter <pacote do mcp-membros> run \"/^(typecheck|test|lint)$/\"` (a criar com o código)",
-        "onde": "CI (a criar com o código) · dev (cliente de IA real, manual)",
+        "verificar": "`pnpm --filter @mfp/mcp-membros run \"/^(typecheck|test)$/\"` (em `codigo/`)",
+        "onde": "CI ci-mcp-membros · dev (cliente de IA real, manual)",
         "pr": ".github/pull_request_template.md",
     },
     "mcp-backoffice": {

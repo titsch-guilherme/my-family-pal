@@ -1,0 +1,46 @@
+---
+id: CODIGO-SERVICOS-MCP-MEMBROS
+status: proposto
+deriva_de: [04-componentes/mcp-membros, ADR-0084, ADR-0033]
+afeta: [mcp-membros]
+atualizado: 2026-12-28
+---
+
+# mcp-membros
+
+Código do servidor MCP para membros liberados. Ficha: [`04-componentes/mcp-membros`](../../../04-componentes/mcp-membros/README.md). Arquitetura: [`03-arquitetura/02-por-componente/mcp-membros`](../../../03-arquitetura/02-por-componente/mcp-membros/README.md).
+
+Pacote `@mfp/mcp-membros`: Fastify com o SDK oficial do MCP (`@modelcontextprotocol/server`), sem estado entre requisições.
+
+**Ainda não é publicado.** Faltam a conferência real do acesso, a pausa do assistente, o emissor do token derivado e o registro das ações. Por isso não há entrada de Lambda: só a composição local e a dos testes.
+
+| Pasta | O que tem |
+|---|---|
+| `src/domain` | Os erros com o próximo passo, a confirmação, o limite de chamadas, as páginas de 100 itens e onde fica no app o que só se faz lá |
+| `src/ports` | O que o servidor pede para fora: quem é a pessoa, se tem acesso, o que a equipe exige, o token derivado, o que guarda e o registro |
+| `src/application` | A conferência feita em toda chamada, a lista conforme o papel, a prévia e a chamada de uma ferramenta |
+| `src/adapters/inbound/http` | Rota `/mcp`, metadados do recurso protegido e o servidor MCP |
+| `src/adapters/outbound` | Validação do token da pessoa, ferramentas do assistente e tabela do servidor |
+| `tests` | Cliente MCP oficial com serviços simulados e com os serviços reais em memória, paridade com os contratos, tokens recusados, tabela e arquitetura |
+
+## Ferramentas
+
+São as do assistente, por `@mfp/api-agente/tools` (`DEC-2451`). Contrato novo com `x-assistant.exposed`: rode `pnpm --filter @mfp/api-agente generate:tools`, e ele entra nos dois. O teste de paridade falha sem isso.
+
+## Comandos
+
+```sh
+pnpm --filter @mfp/mcp-membros run "/^(typecheck|test)$/"
+```
+
+Local: `pnpm --filter @mfp/mcp-membros dev`, com `API_BASE_URL` apontando para os serviços locais. O token é o id de uma pessoa deles, como `Bearer guilherme`.
+
+## Variáveis
+
+| Variável | Uso |
+|---|---|
+| `RESOURCE_URL` | Endereço público do servidor, que é também a audiência do token |
+| `API_BASE_URL` | Origem de `/api`, a única que recebe o token derivado |
+| `USER_POOL_ID` | Pool das famílias |
+| `MCP_CLIENTS` | JSON com o endereço do documento de cada cliente aceito e o nome dele |
+| `PSEUDONYM_SECRET` | Segredo do `actor_hash` dos logs |
