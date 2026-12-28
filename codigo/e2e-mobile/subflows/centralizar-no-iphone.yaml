@@ -11,3 +11,4 @@ name: "levar um item ao meio da tela, no iPhone"
           element: ${ALVO}
           direction: DOWN
           centerElement: true
+      - waitForAnimationToEnd

@@ -207,6 +207,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
