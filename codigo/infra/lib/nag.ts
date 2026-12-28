@@ -161,6 +161,14 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
           'actions use userpool/* in the account.',
       },
     ],
+    PreToken: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason:
+          'The pre token trigger cannot name its user pool either (circular dependency): it only reads app clients, and ' +
+          'only of the pools with the tag of the families\' one.',
+      },
+    ],
   },
   'svc-identidade-familia': { AdminCommand: EXPORT_OBJECTS, AdminQuery: EXPORT_OBJECTS },
   'svc-saude': { DataExport: EXPORT_OBJECTS },

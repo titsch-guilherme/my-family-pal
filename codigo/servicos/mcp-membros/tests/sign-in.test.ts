@@ -186,9 +186,12 @@ describe('what the person reads of a client (RF-IA-MCP-010)', () => {
     let now = 0;
     let answer = (): Promise<unknown> => Promise.resolve({ UserPoolClient: { ClientName: 'Claude', CallbackURLs: ['https://claude.ai/callback'] } });
     const asked: unknown[] = [];
-    const found = new CognitoAiClients({ send: ((command: { readonly input: unknown }) => (asked.push(command.input), answer())) as never }, POOL, () => now);
+    const used: string[] = [];
+    const found = new CognitoAiClients({ send: ((command: { readonly input: unknown }) => (asked.push(command.input), answer())) as never }, POOL, { mark: async (clientId, at) => void used.push(`${clientId} ${at.getTime()}`) }, () => now);
     for (let times = 0; times < 3; times += 1) expect(await found.find(CLAUDE)).toEqual({ name: 'Claude', site: 'claude.ai' });
     expect(asked).toEqual([{ UserPoolId: POOL, ClientId: CLAUDE }]);
+    // What keeps the client in the pool (ADR-0093).
+    expect(used).toEqual([`${CLAUDE} 0`]);
     now = 11 * 60_000;
     answer = () => Promise.reject(new ResourceNotFoundException({ message: 'gone', $metadata: {} }));
     expect(await found.find(CLAUDE)).toBeUndefined();

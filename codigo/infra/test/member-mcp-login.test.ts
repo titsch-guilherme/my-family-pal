@@ -70,8 +70,23 @@ describe('login of the member MCP server', () => {
   });
 
   it('prod has it as dev, and only with the managed pages (DEC-947)', () => {
-    expect(prodConfig.auth.memberMcp).toEqual({});
+    expect(prodConfig.auth.memberMcp).toEqual({ registrationsPerAddress: 20 });
     expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, loginPages: 'classic' } })).toThrow(/managed login/);
+  });
+
+  it('prod limits who registers clients by address, and nothing else of the login (ADR-0093)', () => {
+    const { identity } = synth(prodConfig);
+    const [acl] = Object.values(identity.findResources('AWS::WAFv2::WebACL')) as [{ Properties: { DefaultAction: unknown; Rules: Array<{ Statement: unknown; Action: unknown }> } }];
+    expect(acl.Properties.DefaultAction).toEqual({ Allow: {} });
+    expect(acl.Properties.Rules).toHaveLength(1);
+    expect(acl.Properties.Rules[0]).toMatchObject({
+      Action: { Block: { CustomResponse: { ResponseCode: 429 } } },
+      Statement: { RateBasedStatement: { Limit: 20, EvaluationWindowSec: 600, AggregateKeyType: 'IP', ScopeDownStatement: { ByteMatchStatement: { SearchString: '/oauth2/register' } } } },
+    });
+    identity.resourceCountIs('AWS::WAFv2::WebACLAssociation', 1);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: {} } })).toThrow(/registrationsPerAddress/);
+    // It is paid: only prod has it.
+    synth(devConfig).identity.resourceCountIs('AWS::WAFv2::WebACL', 0);
   });
 
   it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: a client apart, with password only, that the trigger and the server know', () => {
