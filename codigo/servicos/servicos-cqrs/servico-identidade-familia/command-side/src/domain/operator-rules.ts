@@ -1,6 +1,7 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import type { Draft } from './draft.ts';
 import type { AccountInFamily } from './events.ts';
+import { endMcpAccess } from './mcp-access.ts';
 import { activeAdults, admins, isAdmin, type Block, type DataExport, type Family, type Member, type MemberRole, type UserAccount } from './model.ts';
 import { cancelInvite, eraseAccount, inviteOf, memberOf, setRole, takeOut } from './rules.ts';
 
@@ -40,7 +41,8 @@ export const endSessions = (d: Draft, userId: string): void => {
 export const blockUser = (d: Draft, userId: string, author: BlockAuthor): void => {
   const user = accountOf(d, userId);
   if (user.block) throw alreadyBlocked();
-  d.putUser({ ...user, block: { since: d.now, ...author }, sessionsEndedAt: d.now });
+  endMcpAccess(d, userId, 'user-blocked');
+  d.putUser({ ...accountOf(d, userId), block: { since: d.now, ...author }, sessionsEndedAt: d.now });
   d.emitUser('UserBlocked', whereabouts(user), userId);
 };
 
