@@ -26,7 +26,7 @@ import org.junit.Test
 /**
  * ADR-0078: right after "Criar família" the service still answers the account without the family. Every module waits for
  * the version of the account that the command wrote; without it Treinos and Objetivos showed "Não foi possível carregar",
- * and the food modules an account without a family.
+ * and the food modules an account without a family (DIV-2346).
  */
 class AccountVersionInEveryModuleTest {
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
