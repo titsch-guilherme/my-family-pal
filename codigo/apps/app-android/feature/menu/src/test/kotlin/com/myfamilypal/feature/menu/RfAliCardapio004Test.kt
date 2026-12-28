@@ -39,7 +39,8 @@ class RfAliCardapio004Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-004) C02 Ajustar porção manualmente - a porção fica marcada como manual`() {
         val s = screens(MenuWorld().withDraft())
         s.meal(wed, Meal.Dinner)
-        s.type("Marina", "1,5")
+        s.click("Marina")
+        s.type("Porção, em porções", "1,5")
         s.click("Salvar")
         assertEquals(MenuServing("marina", 1.5, manual = true), s.world.meal(wed, Meal.Dinner)!!.servings.first { it.memberId == "marina" })
         assertEquals(MenuServing("guilherme", 1.0, manual = false), s.world.meal(wed, Meal.Dinner)!!.servings.first { it.memberId == "guilherme" })
