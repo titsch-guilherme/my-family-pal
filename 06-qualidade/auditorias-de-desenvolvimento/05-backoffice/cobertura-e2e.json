@@ -270,35 +270,40 @@
       "cenario": "C01",
       "titulo": "Liberar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-liberar-o-mcp-a-um-membro"
     },
     {
       "rf": "RF-BKO-MCPMEM-001",
       "cenario": "C02",
       "titulo": "Só aquele membro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-liberar-o-mcp-a-um-membro"
     },
     {
       "rf": "RF-BKO-MCPMEM-001",
       "cenario": "C05",
       "titulo": "Suporte não libera",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-liberar-o-mcp-a-um-membro"
     },
     {
       "rf": "RF-BKO-MCPMEM-002",
       "cenario": "C01",
       "titulo": "Retirar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-liberar-o-mcp-a-um-membro"
     },
     {
       "rf": "RF-BKO-MCPMEM-003",
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-liberar-o-mcp-a-um-membro"
     },
     {
       "rf": "RF-BKO-ACAO-001",
