@@ -136,6 +136,13 @@ onFlowComplete:
     direction: DOWN
 - assertVisible: "(.*\\D)?73(\\D.*)?"
 - takeScreenshot: ${PLAT}-e2e-02-18-soma-dos-ingredientes
+# O teclado do simulador pode voltar sozinho e ficar por cima das refeições: o toque nelas viraria letra no nome da porção.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "Lanches"
     direction: DOWN
@@ -149,6 +156,16 @@ onFlowComplete:
             ALVO: "Lanches"
 - tapOn: "Café da manhã"
 - tapOn: "Lanches"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          text: "Café da manhã"
+          checked: true
+      - assertVisible:
+          text: "Lanches"
+          checked: true
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -165,6 +182,14 @@ onFlowComplete:
     timeout: 15000
 - assertVisible: "73"
 - takeScreenshot: ${PLAT}-e2e-02-18-medida-padrao
+# O alimento ficou gravado com as duas refeições. No Android, quem prova é o cardápio, no fim da jornada.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "(.*, )?Café da manhã.· Lanches"
+          direction: DOWN
 - runFlow: ../../subflows/voltar.yaml
 
 # A busca do diário por "café" traz o composto com a medida dele, e o registro entra com 73 kcal (ALIMENTO-018 C02).
