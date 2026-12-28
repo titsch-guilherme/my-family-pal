@@ -171,7 +171,10 @@ export function useWeeklyMenu(context: MenuContext | null | undefined, weekStart
   return { ...query, data } as typeof query;
 }
 
-/** Everything the family can put in a meal: the recipes and the foods marked for the menu ("Ver todas"). */
+/**
+ * Everything the family can put in a meal: the recipes and the foods marked for the menu ("Ver todas"). Read on every
+ * open: a diet or an allergy set in another screen changes the warnings of each dish.
+ */
 export function useDishes(context: MenuContext | null | undefined, enabled = true) {
   const gateway = useMenuGateway();
   const today = localDate(useNow()());
@@ -180,7 +183,7 @@ export function useDishes(context: MenuContext | null | undefined, enabled = tru
     queryKey: menuKeys.dishes(familyId),
     queryFn: async ({ signal }) => (await gateway.previewDay(familyId, { date: today, choices: [], listDishes: true }, { signal })).dishes ?? [],
     enabled: !!familyId && enabled,
-    staleTime: 60_000,
+    staleTime: 0,
   });
 }
 
@@ -241,6 +244,7 @@ export function useRestrictions(context: MenuContext | null | undefined, memberI
     queryKey: [...menuKeys.restrictions(familyId, memberIds.join(','))],
     queryFn: async ({ signal }) => (await Promise.all(memberIds.map((m) => gateway.getRestrictions(familyId, m, { signal }).catch(() => null)))).filter((r) => r !== null),
     enabled: !!familyId && memberIds.length > 0,
+    staleTime: 0,
   });
 }
 

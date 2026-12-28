@@ -77,8 +77,10 @@ function useRecipePick(context: MenuContext, meal: Meal, restrictions: ReadonlyA
   const gateway = useMenuGateway();
   const [confirm, setConfirm] = useState<{ readonly dish: Dish; readonly reasons: string[] } | null>(null);
   const pick = async (r: Dish) => {
-    // Only a dish that conflicts needs its details, for "Contém leite (creme de leite)".
-    const info = r.warnings.length === 0 ? undefined : await (r.itemKind === 'food' ? gateway.getFood : gateway.getRecipe)(context.familyId, r.recipeId).catch(() => undefined);
+    // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a restriction
+    // that was just set: only a family without any skips them.
+    const restricted = restrictions.some((x) => x.diet || x.excludedAllergens.length > 0);
+    const info = r.warnings.length === 0 && !restricted ? undefined : await (r.itemKind === 'food' ? gateway.getFood : gateway.getRecipe)(context.familyId, r.recipeId).catch(() => undefined);
     // Without the details, the conflict that the list already tells still asks first.
     const conflicts = info || r.warnings.length === 0 ? restrictionWarnings(info, restrictions, context) : [dishNotice({ ...r, meals: [] }, meal, context.members, restrictions)!];
     const reasons = [
