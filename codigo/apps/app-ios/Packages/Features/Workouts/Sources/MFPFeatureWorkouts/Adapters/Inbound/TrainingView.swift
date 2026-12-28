@@ -603,7 +603,7 @@ public struct TrainingView: View {
                         superset(id, group)
                     }
                 }
-                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, onMove: move, onHold: { id in
+                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, ids: w.items.map(\.id), onMove: move, onHold: { id in
                     if let item = w.items.first(where: { $0.id == id }) { open(item) }
                 }))
             }
@@ -1208,10 +1208,11 @@ private struct DragItemModifier: ViewModifier {
     let index: Int
     let count: Int
     let enabled: Bool
+    var ids: [String] = []
     let onMove: (Int, Int) -> Void
     var onHold: (String) -> Void = { _ in }
 
     func body(content: Content) -> some View {
-        if enabled { content.dragItem(order, index: index, count: count, onMove: onMove, onHold: onHold) } else { content }
+        if enabled { content.dragItem(order, index: index, count: count, ids: ids, onMove: onMove, onHold: onHold) } else { content }
     }
 }
