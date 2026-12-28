@@ -166,7 +166,25 @@ data class DiaryEntryDto(
     val baseUnit: String? = null,
     /** Logged with "Comi o planejado", also when swapped for a food (RN-ALI-DIARIO-020). */
     val fromMenu: Boolean = false,
+    /** Of a recipe or composite food, kept with the entry (RN-ALI-DIARIO-021). */
+    val ingredients: List<DishIngredientDto>? = null,
 )
+
+/** What one ingredient of a dish is for the portion: [recipeAmount] in the recipe, [amount] eaten or planned, in [unit]. */
+@Serializable
+data class DishIngredientDto(
+    val foodId: String,
+    val name: String,
+    val unit: String,
+    val measure: IngredientMeasureDto? = null,
+    val flexible: Boolean = false,
+    val recipeAmount: Double,
+    val amount: Double,
+    val recipeValues: MacrosDto,
+)
+
+/** An ingredient changed or taken out (0) in one entry; the others follow the recipe (RN-ALI-DIARIO-022). */
+@Serializable data class DishAmountDto(val foodId: String, val amount: Double)
 
 @Serializable data class PercentDto(val carbs: Int, val protein: Int, val fat: Int)
 
@@ -188,7 +206,7 @@ data class TargetsDto(
 @Serializable data class FoodServingDto(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val baseUnit: String)
 
 /** `itemKind` `food`: [recipeId] is the food's id and [serving] what one serving is (RF-ALI-ALIMENTO-019). */
-@Serializable data class PlannedMealDto(val meal: String, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double, val itemKind: String? = null, val serving: FoodServingDto? = null)
+@Serializable data class PlannedMealDto(val meal: String, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double, val itemKind: String? = null, val serving: FoodServingDto? = null, val ingredients: List<DishIngredientDto>? = null)
 
 @Serializable
 data class FoodDiaryDto(
@@ -221,13 +239,13 @@ data class QuickItemDto(
 
 @Serializable data class RecentAndFavoritesDto(val recent: List<QuickItemDto> = emptyList(), val favorites: List<QuickItemDto> = emptyList())
 
-@Serializable data class LogItemDto(val kind: String, val foodId: String? = null, val recipeId: String? = null, val measureId: String? = null, val quantity: Double? = null, val quickName: String? = null, val quick: MacrosDto? = null)
+@Serializable data class LogItemDto(val kind: String, val foodId: String? = null, val recipeId: String? = null, val measureId: String? = null, val quantity: Double? = null, val quickName: String? = null, val quick: MacrosDto? = null, val ingredientAmounts: List<DishAmountDto>? = null)
 @Serializable data class LogFoodBody(val familyId: String, val memberId: String, val date: String, val meal: String, val items: List<LogItemDto>, val locale: String? = null)
 @Serializable data class EntryIdsResult(val entryIds: List<String> = emptyList(), val warnings: List<String> = emptyList())
-@Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null)
+@Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null, val ingredientAmounts: List<DishAmountDto>? = null)
 @Serializable data class DiaryEntryRefBody(val familyId: String, val entryId: String)
 /** `servings` changes the planned portion; `replacement` logs another food or recipe in its place (RN-ALI-DIARIO-020). */
-@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String, val servings: Double? = null, val replacement: LogItemDto? = null, val locale: String? = null)
+@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String, val servings: Double? = null, val replacement: LogItemDto? = null, val ingredientAmounts: List<DishAmountDto>? = null, val locale: String? = null)
 @Serializable data class CopyDiaryMealBody(val familyId: String, val memberId: String, val fromDate: String, val fromMeal: String, val toDate: String, val toMeal: String)
 @Serializable data class SetFavoriteItemBody(val familyId: String, val memberId: String, val itemKind: String, val itemId: String, val favorite: Boolean)
 
@@ -315,7 +333,7 @@ fun TargetsDto.toWire(): JsonObject = buildJsonObject {
 
 // ---------------------------------------------------------------------------------------------- recipes
 
-@Serializable data class RecipeItemDto(val recipeId: String, val name: String, val perServing: MacrosDto, val servings: Int? = null, val meals: List<String>? = null, val prepMinutes: Int? = null, val allergens: List<String>? = null)
+@Serializable data class RecipeItemDto(val recipeId: String, val name: String, val perServing: MacrosDto, val servings: Int? = null, val meals: List<String>? = null, val prepMinutes: Int? = null, val allergens: List<String>? = null, val ingredients: List<RecipeIngredientDto>? = null)
 @Serializable data class RecipePageDto(val items: List<RecipeItemDto> = emptyList(), val nextCursor: String? = null)
 
 @Serializable
