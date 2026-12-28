@@ -85,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Registrar peso em libras | ios | mockado (modelos + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
 | C03 Medidas em polegadas | ios | mockado (modelos + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
 | C05 Criar objetivo em libras | ios | mockado (modelos + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Registrar peso em libras | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/62-peso-em-libras.yaml` | dev (emulador Android) | E5 | passou |
 | C02 Registrar peso em libras | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/62-peso-em-libras.yaml` | dev (simulador de iPhone) | E4 | passou |
 
 ## 2. Execuções
@@ -97,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-19 | `39aa33f38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#375 |
 | E3 | 2026-12-25 | `51a8c5bc` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#750; peso e medida digitados antes de a unidade chegar (DIV-2001): goals 126, ui-web 135, teclado 16 |
 | E4 | 2026-12-27 | `d3c131ad28` | dev (Maestro, simulador de iPhone) | passou | [PR 987](https://github.com/titsch-guilherme/my-family-pal/pull/987): jornada 03/62; app Dev do lote `83621a4a` (DEC-2435), com o código de Saúde da `main` mais a ligação com o Início |
+| E5 | 2026-12-28 | `9c0349fa7c` | dev (Maestro, emulador Android) | passou | [PR 987](https://github.com/titsch-guilherme/my-family-pal/pull/987): jornada 03/62 com o roteiro desse commit; app Dev de `bfd18e1b2f` (PR 988), que só difere da `main` no cardápio e em componentes de alimentação |
 
 ## 3. RNF verificados junto
 
