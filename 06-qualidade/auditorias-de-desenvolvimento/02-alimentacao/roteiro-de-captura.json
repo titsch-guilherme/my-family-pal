@@ -573,7 +573,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=afternoon_snack&recipe=receita-frango-ao-curry-com-arroz",
+    "rota": "diary/add?meal=afternoon_snack&recipe=receita-frango-ao-curry-com-arroz&persona=sem-flexivel",
     "tamanhos": [
      "compact",
      "medium",
@@ -3883,11 +3883,13 @@
    "tela": "Diario",
    "estado": "registrarPlanejado",
    "rfs": [
-    "RF-ALI-DIARIO-006"
+    "RF-ALI-DIARIO-006",
+    "RF-ALI-DIARIO-019"
    ],
    "criterios": [
-    "C01",
-    "C02"
+    "RF-ALI-DIARIO-006:C01",
+    "RF-ALI-DIARIO-006:C02",
+    "RF-ALI-DIARIO-019:C05"
    ],
    "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
    "plataformas": [

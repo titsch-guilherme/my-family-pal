@@ -62,7 +62,7 @@ export const FAKE_MEMBERS = [
  * `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target
  * (MetaNutricional, `sem`); `alreadyInFamily`: the family already copied "Arroz branco cozido" (RF-ALI-ALIMENTO-004 C02).
  */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch' | 'noFlexible';
 
 /** The family's copy of a base item, as CMD-AddFoodToFamilyCatalog writes it. */
 const copyOfBase = (baseFoodId: string): FakeFood[] => {
@@ -97,6 +97,8 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
   if (persona === 'staleTarget') diary.health['guilherme']!.weights = structuredClone(STALE_WEIGHTS);
   // Nothing logged today by the person (RF-ALI-DIARIO-001 C04, "Dia vazio").
   if (persona === 'emptyDay') diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12'));
+  // No recipe has a flexible ingredient (prototype AdicionarAlimento, state `receita`).
+  if (persona === 'noFlexible') diary.flexibleRecipes = false;
   // Only the breakfast is logged, and the menu has a lunch with flexible ingredients (RF-ALI-DIARIO-019 C01).
   if (persona === 'beforeLunch') {
     diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12' && e.meal !== 'breakfast')).map((e) => (e.entryId === 'registro-003' ? compositeCoffee(e) : e));

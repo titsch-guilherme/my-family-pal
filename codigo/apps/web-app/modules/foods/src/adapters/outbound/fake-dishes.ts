@@ -42,11 +42,11 @@ const rounded = (n: number, places: number) => Math.round(n * 10 ** places) / 10
 const macros = (m: Macros): Macros => ({ kcal: rounded(m.kcal, 1), proteinG: rounded(m.proteinG, 1), carbsG: rounded(m.carbsG, 1), fatG: rounded(m.fatG, 1) });
 
 /** QRY-GetRecipe: the ingredients of the whole recipe. */
-export const recipeIngredients = (recipeId: string, servings: number): { ingredients?: readonly FakeIngredient[] } => {
+export const recipeIngredients = (recipeId: string, servings: number, withFlexible = true): { ingredients?: readonly FakeIngredient[] } => {
   const one = PER_SERVING[recipeId];
   if (!one) return {};
   const all = (n: number) => rounded(n * servings, 2);
-  return { ingredients: one.map((i) => ({ ...i, quantity: all(i.quantity), baseAmount: all(i.baseAmount), values: { kcal: all(i.values.kcal), proteinG: all(i.values.proteinG), carbsG: all(i.values.carbsG), fatG: all(i.values.fatG) } })) };
+  return { ingredients: one.map((i) => ({ ...i, flexible: withFlexible && i.flexible, quantity: all(i.quantity), baseAmount: all(i.baseAmount), values: { kcal: all(i.values.kcal), proteinG: all(i.values.proteinG), carbsG: all(i.values.carbsG), fatG: all(i.values.fatG) } })) };
 };
 
 const recipeDish = (recipeId: string, servings: number): Dish | null => {

@@ -64,7 +64,7 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     expect(within(await meal('Jantar')).getByRole('button', { name: 'Comi o planejado' })).toBeTruthy();
   });
 
-  it('[RF-ALI-DIARIO-006] DEC-2363: a refeição com qualquer registro não mostra "Comi o planejado"; sem o último registro, ele volta', async () => {
+  it('[RF-ALI-DIARIO-006] C06 Refeição que já tem registro: a refeição com qualquer registro não mostra "Comi o planejado"; sem o último registro, ele volta', async () => {
     const h = await renderFoods('/diary/add?meal=dinner');
     fireEvent.click(await screen.findByRole('button', { name: 'Calorias rápidas' }));
     await screen.findByRole('heading', { name: 'Calorias rápidas', level: 1 });

@@ -56,6 +56,8 @@ export interface FakeDiaryState {
   planned: Record<string, Record<string, PlannedMeal[]>>;
   /** The family uses the late-night snack in the menu (RN-ALI-CARDAPIO-003). */
   lateSnack: boolean;
+  /** Whether the recipes keep their flexible ingredients. */
+  flexibleRecipes?: boolean;
   /** The health area's data the suggested target reads (DEC-744). */
   health: Record<string, FakeHealth>;
   nextId: number;
@@ -560,7 +562,7 @@ export function fakeDiaryMethods(
       await wait();
       const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === recipeId);
       if (!recipe) throw new FoodsError('recipe-not-found');
-      return { ...recipe, ...recipeIngredients(recipeId, recipe.servings) };
+      return { ...recipe, ...recipeIngredients(recipeId, recipe.servings, state.flexibleRecipes) };
     },
     async getDietaryRestrictions(_familyId, memberId) {
       await wait();
