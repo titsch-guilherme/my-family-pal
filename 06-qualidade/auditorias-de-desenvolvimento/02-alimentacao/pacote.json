@@ -650,7 +650,7 @@
     "TEXTO:menu.flexibleFor": "ef4436f7f597d8ec",
     "TEXTO:menu.flexibleHint": "265aa7581a2d185e",
     "TEXTO:menu.flexibleInRecipe": "522399085721f168",
-    "TEXTO:menu.flexibleIngredients": "147854de06048a0e",
+    "TEXTO:menu.flexibleIngredients": "f693b972dc524dd5",
     "TEXTO:menu.flexibleInvalid": "aff8ed15960f0a95",
     "TEXTO:menu.flexibleTotal": "097e08a55b06ff4d",
     "TEXTO:menu.ownAmounts": "868a68bd8c777159",
@@ -674,11 +674,11 @@
     "TEXTO:diary.plannedForYou": "f5af1f8d6f11b5f4",
     "TEXTO:diary.uncheckDishInstead": "8da9e6ebb74ea0e0",
     "TEXTO:diary.withoutIngredients": "38c028056d8d869e",
-    "TEXTO:menu.barValue": "21902652a38ac1e3",
-    "TEXTO:menu.foodInUnit": "4e4ba461f3989e0b",
-    "TEXTO:menu.inRecipe": "bbb7313adb257fab",
-    "TEXTO:menu.kcalAmount": "b723711f82ac5a2c",
-    "TEXTO:menu.notIncluded": "cf55ecb697352bfc",
+    "TEXTO:menu.barValue": "741889bebd360858",
+    "TEXTO:menu.foodInUnit": "3e7fbcd13911c3ab",
+    "TEXTO:menu.inRecipe": "11f31cfab2583e34",
+    "TEXTO:menu.kcalAmount": "17c81c5bc2866664",
+    "TEXTO:menu.notIncluded": "b572f815ac686660",
     "TEXTO:menu.adjustFor": "e43f255ef0f22e33",
     "TEXTO:menu.backToCalculated": "c183191eb0bc5038",
     "TEXTO:menu.chooseMeal": "6b6791bce345c3c8",
@@ -14458,6 +14458,60 @@
       "sha": "645b67a1c1",
       "de": "e9feaba6f331de63",
       "para": "1660eec92bbc49a0"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:36",
+      "sha": "c07dde3fcf",
+      "de": "21902652a38ac1e3",
+      "para": "741889bebd360858"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:36",
+      "sha": "c07dde3fcf",
+      "de": "147854de06048a0e",
+      "para": "f693b972dc524dd5"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "4e4ba461f3989e0b",
+      "para": "3e7fbcd13911c3ab"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "bbb7313adb257fab",
+      "para": "11f31cfab2583e34"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "b723711f82ac5a2c",
+      "para": "17c81c5bc2866664"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "cf55ecb697352bfc",
+      "para": "b572f815ac686660"
     }
   ]
 }
