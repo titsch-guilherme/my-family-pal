@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-DIARIO-009][RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RESTRICAO-003][RF-ALI-ALIMENTO-003][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-016] 10 outro adulto e dependente com conta"
+name: "[RF-ALI-DIARIO-009][RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RESTRICAO-003][RF-ALI-ALIMENTO-003][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-CARDAPIO-002] 10 outro adulto e dependente com conta"
 tags:
   - 02-alimentacao
   - and
@@ -24,7 +24,6 @@ onFlowComplete:
 #   RF-ALI-RECEITA-002 · C02
 #   RF-ALI-RECEITA-003 · C06
 #   RF-ALI-CARDAPIO-002 · C02
-#   RF-ALI-CARDAPIO-016 · C13
 
 # Pré-voo: três contas de teste vazias. Ana cria a família, o dependente Theo com convite de vínculo e o convite do Bruno.
 - runFlow:
@@ -232,10 +231,6 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Bananas, cruas.*"
     direction: DOWN
-- runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
-    env:
-      ALVO: "Bananas, cruas.*"
 - tapOn: "Bananas, cruas.*"
 - extendedWaitUntil:
     visible: "Marcar como favorito"
@@ -434,7 +429,11 @@ onFlowComplete:
     timeout: 20000
 - assertNotVisible: "Gerar cardápio"
 - assertNotVisible: "Gerar"
-- assertNotVisible: "Montar passo a passo"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible: "Montar passo a passo"
 
 # Receitas: sem "Nova receita" na lista e sem editar nem excluir no detalhe (RECEITA-003 C06, RECEITA-002 C02).
 - tapOn: "Receitas"

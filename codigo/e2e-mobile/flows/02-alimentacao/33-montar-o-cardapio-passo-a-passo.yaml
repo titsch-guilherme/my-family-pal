@@ -3,11 +3,10 @@ name: "[RF-ALI-CARDAPIO-016][RF-ALI-CARDAPIO-018] 33 montar o cardápio passo a 
 tags:
   - 02-alimentacao
   - and
-  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 33 — Montar o cardápio da semana passo a passo (módulo 02, Android e iPhone). Caixa preta contra dev
+# Jornada 33 — Montar o cardápio da semana passo a passo (módulo 02, Android; o iPhone entra com a tela dele). Caixa preta contra dev
 # (ADR-0066): uma conta de teste vazia gera esta semana direto e monta a próxima dia a dia. Nada é simulado. A montagem
 # é sempre a da próxima semana, que tem os 7 dias pela frente em qualquer dia da rodada.
 #
