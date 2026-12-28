@@ -154,8 +154,10 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
             val created = knownFamily?.let { family - it }.orEmpty()
             knownFamily = family
             val previous = (_state.value as? Load.Ready)?.value
+            // Chosen in the detail; one left by a choice that is over is dropped.
+            val picked = listOfNotNull(exercises.takePickedInDetail())
             _state.value = Load.Ready(
-                previous?.copy(data = data, workout = workout, dayNumber = day, selected = previous.selected + created, query = if (created.isEmpty()) previous.query else "")
+                previous?.copy(data = data, workout = workout, dayNumber = day, selected = (previous.selected + created + picked).distinct(), query = if (created.isEmpty()) previous.query else "")
                     ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, newName = route.newName,
                         placement = PlanPlacement.of(route.placement), planName = route.planName).let { ui -> if (mode == LibraryMode.Swap) ui.copy(swapChoice = ui.rows.firstOrNull()?.id) else ui },
             )
@@ -184,7 +186,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         val s = (_state.value as? Load.Ready)?.value ?: return
         when (s.mode) {
             LibraryMode.Swap -> edit { it.copy(swapChoice = exercise.id) }
-            else -> effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseDetail(exercise.id, s.data.memberId)))
+            else -> effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseDetail(exercise.id, s.data.memberId, adding = s.mode == LibraryMode.Pick)))
         }
     }
 
@@ -250,7 +252,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
 data class VideoSheetUi(val link: String = "", val invalid: Boolean = false, val failed: Boolean = false)
 
 @HiltViewModel
-class ExerciseDetailViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
+class ExerciseDetailViewModel @Inject constructor(private val exercises: ExerciseUseCases) : ViewModel() {
     private val _state = MutableStateFlow<Load<ExerciseOverview>>(Load.Loading)
     val state: StateFlow<Load<ExerciseOverview>> = _state
     private val effects = Channel<HealthEffect>(Channel.BUFFERED)
@@ -351,21 +353,10 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         }
     }
 
-    /** The workout as it was when adding to it failed: the next touch adds to this one, and not twice. */
-    private var addingTo: Workout? = null
-
-    /** "Adicionar ao treino": to the member's next workout of the plan (or the first workout), then back. */
+    /** "Adicionar ao treino": back to the choice of exercises, with this one chosen (FL-SAU-EXERCICIO-01 A1). */
     fun addToWorkout() {
-        val exercise = ready?.exercise ?: return
-        viewModelScope.launch {
-            val target = addingTo ?: run {
-                val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
-                overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
-            }
-            val added = workouts.addExercises(target.id, listOf(exercise.id), seen = target) is MfpResult.Success
-            addingTo = target.takeUnless { added }
-            effects.send(if (added) HealthEffect.Back else HealthEffect.NotSaved)
-        }
+        exercises.pickedInDetail(ready?.exercise?.id ?: return)
+        effects.trySend(HealthEffect.Back)
     }
 }
 

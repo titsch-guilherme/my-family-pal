@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-006-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-006
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
 base: f69161d71a2e9483
-atualizado: 2026-12-22
+atualizado: 2026-12-28
 ---
 
 # RF-IA-MCP-006 · web-app — O que foi feito por MCP aparece em "Ações do assistente"
@@ -230,3 +230,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `Badge` (novo); Componente `EmptyState` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `TopBar` (novo); Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (b9f489c8→465dea11); RF `RF-IA-MCP-006` (0f628870→86b93b03); Tela `assistente-ia/AcoesDoAssistente` (novo) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (465dea11→012e076c) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (012e076c→465dea11) |
+| 2026-12-28 | status a fazer → implementada |  |

@@ -12,11 +12,23 @@ export interface OpenFamily {
   readonly members: readonly { readonly memberId: string; readonly name: string; readonly userId: string | null; readonly dependent: boolean }[];
 }
 
+/** The person whose record is open, for a card another module puts there. */
+export interface OpenUser {
+  readonly userId: string;
+  readonly name: string;
+  readonly dependent: boolean;
+  readonly blocked: boolean;
+  /** Why the record was opened. */
+  readonly reason: Reason;
+}
+
 export interface UsersFamiliesHost {
   /** The operator only reads: no action and no sensitive data (matrix in the README of the module 05). */
   readonly readOnly: boolean;
   /** The assistant card of the family record, from the module of the assistant usage; nothing is drawn without it. */
   readonly assistantCard?: ((family: OpenFamily) => ReactNode) | undefined;
+  /** The access to the MCP, in the record of a person in a family, from the same module. */
+  readonly mcpAccessCard?: ((user: OpenUser) => ReactNode) | undefined;
 }
 
 interface HostContext extends UsersFamiliesHost {

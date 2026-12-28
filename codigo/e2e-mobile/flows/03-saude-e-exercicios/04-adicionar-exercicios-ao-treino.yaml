@@ -47,10 +47,9 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "supino reto"
-- extendedWaitUntil:
-    visible: "Escolher Supino reto com barra"
-    timeout: 20000
-- tapOn: "Escolher Supino reto com barra"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env: { EXERCICIO: "Supino reto com barra" }
 - tapOn: "Adicionar 1.*"
 - extendedWaitUntil:
     visible: ".*1 exercício.*"
@@ -68,25 +67,22 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Buscar por nome"
 - inputText: "prancha"
-- extendedWaitUntil:
-    visible: "Escolher Prancha"
-    timeout: 20000
-- tapOn: "Escolher Prancha"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env: { EXERCICIO: "Prancha" }
 - tapOn: "prancha"
 - eraseText: 20
 - inputText: "remada curvada"
-- extendedWaitUntil:
-    visible: "Escolher Remada curvada com barra"
-    timeout: 20000
-- tapOn: "Escolher Remada curvada com barra"
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env: { EXERCICIO: "Remada curvada com barra" }
 - tapOn: "remada curvada"
 - eraseText: 20
 - inputText: "agachamento livre"
-- extendedWaitUntil:
-    visible: "Escolher Agachamento livre"
-    timeout: 20000
-- tapOn: "Escolher Agachamento livre"
-- hideKeyboard
+- runFlow:
+    file: ../../subflows/marcar-exercicio.yaml
+    env: { EXERCICIO: "Agachamento livre" }
+- runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Adicionar 3.*"
 # O Android volta à lista de treinos; o iPhone fica no treino.
 - runFlow:

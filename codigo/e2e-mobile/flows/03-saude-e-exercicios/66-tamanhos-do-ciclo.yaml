@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-010] 66 tamanhos do ciclo"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 66 — Tamanhos do ciclo (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta vazia monta, com os
+# Jornada 66 — Tamanhos do ciclo (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta vazia monta, com os
 # mesmos treinos, os três ciclos do exemplo do requisito: "A B C folga A B C folga" (8), "A B C D folga A B C D folga"
 # (10) e "A B C D E" (5). Nada é simulado.
 #
@@ -30,6 +31,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Novo treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Novo treino"
 - tapOn: "Novo treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino.yaml
@@ -40,6 +47,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Novo treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Novo treino"
 - tapOn: "Novo treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino.yaml
@@ -84,6 +97,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Novo treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Novo treino"
 - tapOn: "Novo treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino.yaml
@@ -129,6 +148,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Novo treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Novo treino"
 - tapOn: "Novo treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino.yaml

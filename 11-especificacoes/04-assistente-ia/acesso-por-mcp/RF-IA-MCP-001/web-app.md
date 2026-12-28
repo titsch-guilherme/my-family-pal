@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-001-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-001
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
 base: 334b609c59a1f067
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # RF-IA-MCP-001 · web-app — Só o membro liberado usa o MCP
@@ -260,3 +260,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo); Tela `assistente-ia/ConexaoMcp` (08c5e4ca→554e6741) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/ConexaoMcp` (554e6741→b9562efc) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/ConexaoMcp` (b9562efc→5252676f) |
+| 2026-12-28 | status a fazer → implementada |  |

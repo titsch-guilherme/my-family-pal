@@ -103,4 +103,23 @@ class RfSauObjetivo002Test {
         val other = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 75 kg", 81.4, 75.0, null))
         assertIs<com.myfamilypal.core.common.MfpError.Forbidden>(other.error())
     }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C06 Outro objetivo da mesma medida`() = runTest(main.dispatcher) {
+        val w = World()
+        val before = w.state.entries.size
+        val other = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 76 kg", 81.0, 76.0, null)).ok()
+        assertEquals(before + 1, w.state.entries.size)
+        val history = w.snapshot().history("guilherme", FakeState.WEIGHT)
+        assertEquals(listOf(81.0, 81.0), listOf("g-weight", other).map { GoalRules.current(w.goal(it), history) })
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C06 Outro objetivo da mesma medida - the value of the latest entry is not recorded again`() = runTest(main.dispatcher) {
+        val w = World()
+        val before = w.state.entries.toList()
+        val other = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 76 kg", 81.4, 76.0, null)).ok()
+        assertEquals(before, w.state.entries.toList())
+        assertEquals(81.4, before.single { it.id == w.goal(other).initialEntryId }.value)
+    }
 }

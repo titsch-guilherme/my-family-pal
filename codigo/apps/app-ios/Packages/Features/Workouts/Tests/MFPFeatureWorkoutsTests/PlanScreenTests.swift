@@ -240,7 +240,11 @@ private let planStructures: [(String, Int)] = [("A B C folga A B C folga", 8), (
         await m.select(member: World.t)
         let copy = try #require(m.data?.workouts.first { $0.name == "Pernas 1" })
         #expect(copy.items.flatMap(\.sets).allSatisfy { $0.loadKg == nil })
-        #expect(try texts(screen(m)).contains("Pernas 1"))
+        // Theo follows a plan, so the copy is a free workout: it is on "Planos de treino" (RF-SAU-TREINO-003 C08, DIV-2440).
+        m.flow.push(.plans)
+        let plans = PlansModel(training: m)
+        await plans.refresh()
+        #expect(try texts(PlansView(model: plans, onBack: {})).contains("Pernas 1"))
     }
 
     @Test("[RF-SAU-TREINO-016] C03 Cópia independente na tela")

@@ -9,16 +9,10 @@ name: "digitar a carga e registrar a série atual"
     when:
       true: ${typeof REPS !== 'undefined'}
     commands:
+      - runFlow: esperar-teclado.yaml
       - tapOn: "Repetições da série ${SERIE}"
       - eraseText: 4
       - inputText: ${REPS}
-# No iPhone o teclado numérico sobe depois de digitar e leva o botão junto: espera a tecla de apagar e o fim da animação.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: "Delete"
-          timeout: 5000
-      - waitForAnimationToEnd
+# O botão que registra fica acima do teclado: espera o teclado parar no lugar.
+- runFlow: esperar-teclado.yaml
 - tapOn: "Registrar série"

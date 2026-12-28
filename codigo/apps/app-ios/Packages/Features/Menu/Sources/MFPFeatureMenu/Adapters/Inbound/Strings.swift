@@ -206,6 +206,11 @@ enum T {
     static func menuWeekOf(_ range: String) -> String { pick("Semana de \(range)", "Week of \(range)") }
     static func menuOwnAmounts(_ amounts: String) -> String { pick("Para você: \(amounts)", "For you: \(amounts)") }
     static func menuAmountOfFood(_ amount: String, _ food: String) -> String { pick("\(amount) de \(food)", "\(amount) of \(food)") }
+    static func menuInRecipe(_ amount: String) -> String { pick("Na receita: \(amount)", "In the recipe: \(amount)") }
+    static func menuBarValue(_ amount: String, _ reference: String) -> String { pick("\(amount), na receita: \(reference)", "\(amount), in the recipe: \(reference)") }
+    static func menuFoodInUnit(_ food: String, _ unit: String) -> String { pick("\(food), em \(unit)", "\(food), in \(unit)") }
+    static var menuNotIncluded: String { pick("Não entra", "Left out") }
+    static func menuKcalAmount(_ kcal: String) -> String { pick("\(kcal) kcal", "\(kcal) kcal") }
     static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
     static var shoppingViewList: String { pick("Ver lista", "View list") }
     static var shoppingViewMenu: String { pick("Ver cardápio", "View menu") }
@@ -257,11 +262,6 @@ enum T {
     static var menuDragToSee: String { pick("Arraste para ver o dia mudar.", "Drag to see the day change.") }
     static var menuSameKcal: String { pick("Sem mudança nas calorias do dia.", "No change in the day's calories.") }
     static var menuNoTargetTotal: String { pick("Sem meta: só o total do dia.", "No target: only the day's total.") }
-    static func menuInRecipe(_ amount: String) -> String { pick("Na receita: \(amount)", "In the recipe: \(amount)") }
-    static func menuBarValue(_ amount: String, _ reference: String) -> String { pick("\(amount), na receita: \(reference)", "\(amount), in the recipe: \(reference)") }
-    static func menuFoodInUnit(_ food: String, _ unit: String) -> String { pick("\(food), em \(unit)", "\(food), in \(unit)") }
-    static var menuNotIncluded: String { pick("Não entra", "Left out") }
-    static func menuKcalAmount(_ kcal: String) -> String { pick("\(kcal) kcal", "\(kcal) kcal") }
     static func menuToPrepare(_ amount: String, _ people: String) -> String { pick("Preparar \(amount) no total: \(people)", "Prepare \(amount) in total: \(people)") }
     static var menuOthersFollow: String { pick("Os outros ingredientes seguem a porção.", "The other ingredients follow the serving.") }
     static var menuBackToCalculated: String { pick("Voltar ao calculado", "Back to calculated") }

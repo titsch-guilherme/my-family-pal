@@ -17,6 +17,14 @@ export interface Actor {
   /** Todas as pertenças `familyId -> papel` presentes no token. */
   readonly memberships: Readonly<Record<string, FamilyRole>>;
   readonly type: ActorType;
+  /** Channel that acts for the person, from a signed claim: only the token of the MCP server of the members has it (ADR-0084). */
+  readonly origin?: ActorOrigin | undefined;
+}
+
+export interface ActorOrigin {
+  readonly via: 'mcp';
+  /** Name of the AI client, such as `Claude`. */
+  readonly client: string;
 }
 
 /** Contexto de correlação da requisição (W3C Trace Context + X-Correlation-Id). */
