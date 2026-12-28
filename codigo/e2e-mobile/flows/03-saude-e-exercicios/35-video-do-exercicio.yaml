@@ -63,6 +63,14 @@ onFlowComplete:
     below: "Filtros"
 
 # Adicionar: o detalhe mostra o link e quem o adicionou (EXERCICIO-007 C01).
+# No Android o detalhe abre vazio e chega inteiro, com o cartão do vídeo no alto: rolar antes disso passa do botão.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Vídeo da família"
+          timeout: 20000
 - scrollUntilVisible:
     element: "Adicionar vídeo"
     direction: DOWN
