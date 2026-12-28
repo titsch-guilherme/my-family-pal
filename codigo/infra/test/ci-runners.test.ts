@@ -116,6 +116,6 @@ describe('stack', () => {
   });
 
   it('never exists in prod', () => {
-    expect(() => validate({ ...config, name: 'prod', data: { retainOnDelete: true, deletionProtection: true, pointInTimeRecovery: true }, auth: { ...config.auth, restrictToAllowlist: false, testAccounts: false }, observability: { ...config.observability, alarmEmail: 'a@example.com' } })).toThrow('CI runners');
+    expect(() => validate({ ...config, name: 'prod', data: { retainOnDelete: true, deletionProtection: true, pointInTimeRecovery: true }, auth: { ...config.auth, restrictToAllowlist: false, testAccounts: false, memberMcp: undefined }, observability: { ...config.observability, alarmEmail: 'a@example.com' } })).toThrow('CI runners');
   });
 });
