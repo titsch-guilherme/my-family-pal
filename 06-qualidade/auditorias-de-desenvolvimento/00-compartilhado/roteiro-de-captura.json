@@ -424,6 +424,12 @@
             "pausa": 800
           },
           {
+            "clicar": "Mais"
+          },
+          {
+            "pausa": 500
+          },
+          {
             "clicar": {
               "texto": "Família",
               "exato": false
