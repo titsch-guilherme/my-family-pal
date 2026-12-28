@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-28T06:06:59",
-  "sha": "5d7c18490",
+  "gerado_em": "2026-12-28T12:06:08",
+  "sha": "e0bd7acdb",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -429,12 +429,12 @@
             "nome": "operator without a passkey > [RF-BKO-ACESSO-002] C01 Configuração obrigatória: no tool answers before the passkey exists",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.022079424",
+            "tempo": "0.03218292",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -850,12 +850,12 @@
         {
           "componente": "web-admin-app",
           "caminho": "11-especificacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-003/web-admin-app.md",
-          "status": "a fazer",
+          "status": "implementada",
           "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-003.md",
-      "status_teste": "em andamento",
+      "status_teste": "verificado em dev",
       "execucoes": [
         {
           "id": "E1",
@@ -880,6 +880,14 @@
           "onde": "dev (Playwright, deploy de `7ef8f29bb`)",
           "resultado": "passou",
           "evidencia": "PR da jornada do cliente MCP: `04-cliente-mcp`, com o cliente oficial do MCP e o Cognito real; cobre C01, C02 e C04"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-28",
+          "sha": "84a06b742c61cc12425d003aec51c46caa195752",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#999: todos os casos fora do E2E (painel, serviço e servidor MCP), sem mudança de código deles desde então; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -894,26 +902,26 @@
             "nome": "rules of the tools > [RF-BKO-MCP-007] C02 [RF-BKO-ACESSO-003] C03 C04 asks for a new sign-in when the API no longer takes the one it has",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000429117",
+            "tempo": "0.000432801",
             "criterios": [
               "C02",
               "C03",
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-ACESSO-003] C01 gives each client a token of its own, for the same operator",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.002423137",
+            "tempo": "0.002947557",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -1024,7 +1032,7 @@
               "nivel": "unitário",
               "teste": "`codigo/servicos/mcp-backoffice/tests/sign-in.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -1078,7 +1086,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/account.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -1087,7 +1095,7 @@
               "nivel": "unitário",
               "teste": "`codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -1096,7 +1104,7 @@
               "nivel": "unitário",
               "teste": "`codigo/servicos/mcp-backoffice/tests/domain.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -1117,7 +1125,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/account.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -1126,7 +1134,7 @@
               "nivel": "unitário",
               "teste": "`codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -1135,7 +1143,7 @@
               "nivel": "unitário",
               "teste": "`codigo/servicos/mcp-backoffice/tests/domain.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -1166,8 +1174,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Backoffice: a fazer"
+          "status": "ok",
+          "detalhe": "2 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -1184,14 +1192,14 @@
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "verificado em dev"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -1214,22 +1222,13 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "aviso",
-          "detalhe": "7/8 caso × componente com teste na camada; faltam: C03 E2E × admin"
+          "status": "ok",
+          "detalhe": "8/8 caso × componente com teste na camada"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "casos_faltas": [
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "admin",
-          "componente": "web-admin-app",
-          "titulo": "Sessão vencida em todos os canais",
-          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
-        }
-      ],
+      "casos_faltas": [],
       "casos_tabela": [
         {
           "caso": "C01",
@@ -1265,16 +1264,16 @@
           "caso": "C03",
           "titulo": "Sessão vencida em todos os canais",
           "camadas": {
+            "unitário": [
+              [
+                "mcp",
+                true
+              ]
+            ],
             "mockado": [
               [
                 "admin",
                 true
-              ]
-            ],
-            "e2e": [
-              [
-                "admin",
-                false
               ]
             ]
           }
@@ -1304,7 +1303,7 @@
           }
         }
       ],
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-BKO-ACESSO-004",
@@ -1406,25 +1405,25 @@
             "nome": "rules of the tools > [RF-BKO-ACESSO-004] C01 sends the operator to the passkey when the API holds the deletion of an account",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000926685",
+            "tempo": "0.000946062",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 gives the link of the page where the operator approves, and acts once it is approved",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.012750961",
+            "tempo": "0.013691657",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -2437,37 +2436,37 @@
             "nome": "rules of the tools > [RF-BKO-ACESSO-006] C03 does not ask a deactivated operator to sign in again, which would not help",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000428902",
+            "tempo": "0.000516377",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "rules of the tools > [RF-BKO-ACESSO-006] C02 C05 offers the tools of the operators only to a platform administrator, and at once when the role changes",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000370632",
+            "tempo": "0.00047603",
             "criterios": [
               "C02",
               "C05"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "rules of the tools > [RF-BKO-ACESSO-006] C04 tells the operator why the last administrator cannot leave",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000218381",
+            "tempo": "0.000297506",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -3625,12 +3624,12 @@
             "nome": "passkeys of the operator > [RF-BKO-ACESSO-008] C01 Trocar a passkey: only the dashboard lists and removes them, even for a platform administrator",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.480949357",
+            "tempo": "0.549822276",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -5059,36 +5058,36 @@
             "nome": "[RF-BKO-MCPMEM-001] grant from the MCP > [RF-BKO-MCPMEM-001] C01 Liberar: previews, waits for the passkey in the dashboard, and only then grants",
             "classe": "tests/member-mcp-access.test.ts",
             "status": "passou",
-            "tempo": "0.222344598",
+            "tempo": "0.238445421",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant from the MCP > [RF-BKO-MCPMEM-001] C04 Dependente: passes on why the service refused",
             "classe": "tests/member-mcp-access.test.ts",
             "status": "passou",
-            "tempo": "0.02266767",
+            "tempo": "0.027014413",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-BKO-MCPMEM-001] grant from the MCP > [RF-BKO-MCPMEM-001] C05 Suporte não libera: sees who has it, without the tools that change it",
             "classe": "tests/member-mcp-access.test.ts",
             "status": "passou",
-            "tempo": "0.141824269",
+            "tempo": "0.157569194",
             "criterios": [
               "C05"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -5894,12 +5893,12 @@
             "nome": "[RF-BKO-MCPMEM-002] revoke from the MCP > [RF-BKO-MCPMEM-002] C01 Retirar: two steps, and says how many clients it disconnected",
             "classe": "tests/member-mcp-access.test.ts",
             "status": "passou",
-            "tempo": "0.016947285",
+            "tempo": "0.027753645",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -6421,12 +6420,12 @@
             "nome": "[RF-BKO-MCPMEM-003] list from the MCP > [RF-BKO-MCPMEM-003] C01 Lista: who has it, and the cursor of the next page",
             "classe": "tests/member-mcp-access.test.ts",
             "status": "passou",
-            "tempo": "0.013668303",
+            "tempo": "0.013777865",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -11892,7 +11891,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` fd0f63d3→701da4c4; Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` 655a1034→fe427389; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` deaebdea→04ea1911 → critérios C01, C02, C03, C04"
+        "a revalidar: Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` fd0f63d3→535fbaf8; Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` 655a1034→94a18085; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` deaebdea→04ea1911 → critérios C01, C02, C03, C04"
       ],
       "testes": {},
       "capturas": [],
@@ -12114,7 +12113,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` fd0f63d3→701da4c4; Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` 655a1034→fe427389; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` deaebdea→04ea1911 → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` fd0f63d3→535fbaf8; Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` 655a1034→94a18085; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` deaebdea→04ea1911 → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -12132,7 +12131,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` fd0f63d3→701da4c4; Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` 655a1034→fe427389; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` deaebdea→04ea1911"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` fd0f63d3→535fbaf8; Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` 655a1034→94a18085; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` deaebdea→04ea1911"
         },
         {
           "chave": "execucao",
@@ -18076,12 +18075,9 @@
       "titulo": "Conectar um cliente MCP com o login do operador",
       "capacidade": "servidor-mcp",
       "componentes": [
-        "mcp-backoffice",
-        "web-admin-app"
+        "mcp-backoffice"
       ],
-      "plataformas_ui": [
-        "web"
-      ],
+      "plataformas_ui": [],
       "telas": [
         "Entrar"
       ],
@@ -18089,18 +18085,12 @@
         {
           "componente": "mcp-backoffice",
           "caminho": "11-especificacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-001/mcp-backoffice.md",
-          "status": "a atualizar",
-          "prontidao": "pronta"
-        },
-        {
-          "componente": "web-admin-app",
-          "caminho": "11-especificacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-001/web-admin-app.md",
-          "status": "a fazer",
+          "status": "implementada",
           "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-001.md",
-      "status_teste": "em andamento",
+      "status_teste": "verificado em dev",
       "execucoes": [
         {
           "id": "E1",
@@ -18117,6 +18107,14 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#599; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-28",
+          "sha": "b69c94c73660a509118879e69ca6a7d64377d813",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR que fecha o RF-BKO-MCP-001: 110 testes do `mcp-backoffice`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -18131,144 +18129,144 @@
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C01 publishes where to sign in, without a token",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.093281065",
+            "tempo": "0.108731223",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C01 takes the token of the operator",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.049206288",
+            "tempo": "0.055004029",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C02 answers 401 with the address of the metadata",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.005426596",
+            "tempo": "0.007270936",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C03 refuses a client that is not registered",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.009223231",
+            "tempo": "0.010290206",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token of the families’ pool",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.011958371",
+            "tempo": "0.009894877",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token issued to another server",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.007025515",
+            "tempo": "0.012530889",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token without an audience, as the panel’s",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.007956184",
+            "tempo": "0.006497283",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token without the scope",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.007663555",
+            "tempo": "0.008145091",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token with a longer scope that only looks like it",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006581251",
+            "tempo": "0.008354072",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token expired",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006517749",
+            "tempo": "0.010642346",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token of identity",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006731093",
+            "tempo": "0.010320596",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-001] C04 refuses a token with a forged signature",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.006859385",
+            "tempo": "0.01722714",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ]
@@ -18286,14 +18284,12 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/mcp-backoffice/tests/sign-in.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "web-admin-app"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -18306,14 +18302,12 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/mcp-backoffice/tests/sign-in.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "web-admin-app"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -18326,7 +18320,7 @@
               "nivel": "unitário",
               "teste": "`codigo/servicos/mcp-backoffice/tests/sign-in.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             },
             {
@@ -18335,14 +18329,12 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/mcp-backoffice/tests/sign-in.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "web-admin-app"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -18355,7 +18347,7 @@
               "nivel": "unitário",
               "teste": "`codigo/servicos/mcp-backoffice/tests/sign-in.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             },
             {
@@ -18364,14 +18356,12 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/mcp-backoffice/tests/sign-in.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "web-admin-app"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -18385,8 +18375,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "MCP: a atualizar; Backoffice: a fazer"
+          "status": "ok",
+          "detalhe": "1 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -18397,97 +18387,55 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "6/10 linhas critério × componente; sem linha no registro: C01 × Backoffice, C02 × Backoffice, C03 × Backoffice, C04 × Backoffice (`auditoria_dev.py ligar`)"
+          "status": "ok",
+          "detalhe": "6/6 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "verificado em dev"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Backoffice"
+          "status": "ok",
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "falha",
-          "detalhe": "0 captura(s); faltam: Entrar (Web)"
+          "status": "na",
+          "detalhe": "0 captura(s)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
+          "status": "na",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         },
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "aviso",
-          "detalhe": "6/8 caso × componente com teste na camada; faltam: C01 Mockado × admin, C03 Screenshot × admin"
+          "status": "ok",
+          "detalhe": "6/6 caso × componente com teste na camada"
         }
       ],
-      "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Conectar",
-          "componente": "web-admin-app"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Sem token",
-          "componente": "web-admin-app"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Cliente não cadastrado",
-          "componente": "web-admin-app"
-        },
-        {
-          "cenario": "C04",
-          "titulo": "Token de outro lugar",
-          "componente": "web-admin-app"
-        }
-      ],
+      "sem_linha": [],
       "adiamento": null,
-      "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "admin",
-          "componente": "web-admin-app",
-          "titulo": "Conectar",
-          "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "screenshot",
-          "abrev": "admin",
-          "componente": "web-admin-app",
-          "titulo": "Cliente não cadastrado",
-          "motivo": ""
-        }
-      ],
+      "casos_faltas": [],
       "casos_tabela": [
         {
           "caso": "C01",
           "titulo": "Conectar",
           "camadas": {
             "mockado": [
-              [
-                "admin",
-                false
-              ],
               [
                 "mcp",
                 true
@@ -18522,12 +18470,6 @@
                 "mcp",
                 true
               ]
-            ],
-            "screenshot": [
-              [
-                "admin",
-                false
-              ]
             ]
           }
         },
@@ -18550,7 +18492,7 @@
           }
         }
       ],
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-BKO-MCP-002",
@@ -18601,72 +18543,72 @@
             "nome": "two steps > [RF-BKO-MCP-002] C03 calls the same route as the panel, with the token of the operator",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.013762185",
+            "tempo": "0.010517694",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "parity with the management API > [RF-BKO-MCP-002] C01 has one tool for each administrative operation of the contracts folder",
             "classe": "tests/parity.test.ts",
             "status": "passou",
-            "tempo": "0.022504248",
+            "tempo": "0.02417099",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "parity with the management API > [RF-BKO-MCP-002] C02 fails when the generated list is behind the contracts (pnpm generate:tools)",
             "classe": "tests/parity.test.ts",
             "status": "passou",
-            "tempo": "0.003602587",
+            "tempo": "0.00894213",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "parity with the management API > [RF-BKO-MCP-002] C02 refuses a contract without a tool name",
             "classe": "tests/parity.test.ts",
             "status": "passou",
-            "tempo": "0.001093544",
+            "tempo": "0.00105025",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "parity with the management API > [RF-BKO-MCP-002] C01 takes the parameters of the contract, and never lets the model choose the step",
             "classe": "tests/parity.test.ts",
             "status": "passou",
-            "tempo": "0.01422477",
+            "tempo": "0.010703648",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "parity with the management API > [RF-BKO-MCP-002] C01 gives the approved sample answers as the API sent them",
             "classe": "tests/parity.test.ts",
             "status": "passou",
-            "tempo": "0.602408021",
+            "tempo": "0.67628547",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -18931,72 +18873,72 @@
             "nome": "rules of the tools > [RF-BKO-MCP-003] C03 stops showing a tool when the role that has it is gone",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.002072479",
+            "tempo": "0.002351574",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "tools with the official client (legacy protocol) > [RF-BKO-MCP-003] C01 lists the tools of the role",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.19038899",
+            "tempo": "0.227080229",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "tools with the official client (modern protocol) > [RF-BKO-MCP-003] C01 lists the tools of the role",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.045505931",
+            "tempo": "0.048504498",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "roles > [RF-BKO-MCP-003] C02 sends a tool of another role to the API, which refuses it",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.014742645",
+            "tempo": "0.020093151",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "roles > [RF-BKO-MCP-003] C03 follows the roles the operator has now, with the same token",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.090245751",
+            "tempo": "0.086329765",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in of a client > [RF-BKO-MCP-003] C01 lists the tools although the token has no groups",
             "classe": "tests/sign-in.test.ts",
             "status": "passou",
-            "tempo": "0.102697933",
+            "tempo": "0.12345344",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -19276,97 +19218,97 @@
             "nome": "rules of the tools > [RF-BKO-MCP-004] C02 calls every bad confirmation `confirmation_invalid`, and only in a tool of two steps",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.00160203",
+            "tempo": "0.001857087",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "tools with the official client (legacy protocol) > [RF-BKO-MCP-004] C04 answers a reading at once",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.030961282",
+            "tempo": "0.038573707",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "tools with the official client (modern protocol) > [RF-BKO-MCP-004] C04 answers a reading at once",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.018807724",
+            "tempo": "0.015429845",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-BKO-MCP-004] C01 gives a preview first and only acts with its confirmation",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.013430941",
+            "tempo": "0.015425784",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-BKO-MCP-004] C02 asks for a new preview when the API answers confirmation_mismatch",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.015718985",
+            "tempo": "0.011073012",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-BKO-MCP-004] C02 asks for a new preview when the API answers idempotency-key-reuse",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.009050121",
+            "tempo": "0.010651391",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-BKO-MCP-004] C01 never writes without a confirmation, whatever the model sends as the step",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.186004345",
+            "tempo": "0.229096779",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "two steps > [RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 gives the link of the page where the operator approves, and acts once it is approved",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.012750961",
+            "tempo": "0.013691657",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -19950,60 +19892,60 @@
             "nome": "rules of the tools > [RF-BKO-MCP-005] C01 asks for the reason before it calls the API",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000258592",
+            "tempo": "0.000261949",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "reason and hidden data > [RF-BKO-MCP-005] C01 explains how to give the reason",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.020117745",
+            "tempo": "0.010067024",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "reason and hidden data > [RF-BKO-MCP-005] C01 keeps the reason and the search term out of the URL",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.010482339",
+            "tempo": "0.010572308",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "reason and hidden data > [RF-BKO-MCP-005] C02 returns hidden data as hidden",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.011874752",
+            "tempo": "0.008928542",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "reason and hidden data > [RF-BKO-MCP-005] C03 reveals the data of a member only after the confirmation, for everyone who reads as the operator",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.01521648",
+            "tempo": "0.014991071",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ]
@@ -20235,60 +20177,60 @@
             "nome": "rules of the tools > [RF-BKO-MCP-006] C02 finds the files of an answer, and nothing else that has an address",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000265285",
+            "tempo": "0.00026685",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "batches and long answers > [RF-BKO-MCP-006] C01 takes 5,000 lines and returns the batch to follow",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.032814937",
+            "tempo": "0.043123368",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "batches and long answers > [RF-BKO-MCP-006] C02 gives the report as a resource and only the summary in the text",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.012419963",
+            "tempo": "0.025694577",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "batches and long answers > [RF-BKO-MCP-006] C03 returns the page and passes the cursor on",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.010539122",
+            "tempo": "0.009992105",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "parity with the management API > [RF-BKO-MCP-006] C03 has a page of at most 100 items and a cursor in every answer that goes on",
             "classe": "tests/parity.test.ts",
             "status": "passou",
-            "tempo": "0.001079406",
+            "tempo": "0.001460379",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ]
@@ -20549,50 +20491,50 @@
             "nome": "rules of the tools > [RF-BKO-MCP-007] C02 [RF-BKO-ACESSO-003] C03 C04 asks for a new sign-in when the API no longer takes the one it has",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000429117",
+            "tempo": "0.000432801",
             "criterios": [
               "C02",
               "C03",
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "transport > [RF-BKO-MCP-007] C02 Desconectar: asks the client to sign in again when the API no longer takes the token (call)",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.004896605",
+            "tempo": "0.006912122",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "transport > [RF-BKO-MCP-007] C02 Desconectar: asks the client to sign in again when the API no longer takes the token (list)",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.003996798",
+            "tempo": "0.00526931",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "transport > [RF-BKO-MCP-007] C03 Desconectar de outro operador: stops at once for an operator who was deactivated",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.007389311",
+            "tempo": "0.010320543",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -21191,84 +21133,84 @@
             "nome": "rules of the tools > [RF-BKO-MCP-008] C01 keeps the code and the message of a rule of the domain",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000542455",
+            "tempo": "0.000672545",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "rules of the tools > [RF-BKO-MCP-008] C02 counts the calls of the last second, by operator",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000423015",
+            "tempo": "0.000599125",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "rules of the tools > [RF-BKO-MCP-008] C03 returns the text of a family as data, next to the notice",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000327577",
+            "tempo": "0.000414027",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "errors and limits > [RF-BKO-MCP-008] C01 passes on the code and the message of the service",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.009177015",
+            "tempo": "0.014191191",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "errors and limits > [RF-BKO-MCP-008] C02 says how long to wait when the API is at its limit",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.035269635",
+            "tempo": "0.030913511",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "errors and limits > [RF-BKO-MCP-008] C02 stops an operator at 20 calls in a second, and not the others",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.054969382",
+            "tempo": "0.050638786",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "errors and limits > [RF-BKO-MCP-008] C03 marks the texts of the families as content, and acts on none",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.00728634",
+            "tempo": "0.010477639",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ]
@@ -21547,24 +21489,24 @@
             "nome": "rules of the tools > [RF-BKO-AUDIT-001] C04 Falha também é registrada: an action of another role still reaches the API, which records it, and the code comes back",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.001832287",
+            "tempo": "0.00203269",
             "criterios": [
               "C04"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "what the API needs for the trail > [RF-BKO-AUDIT-001] C02 Leitura pelo MCP: sends the reason and the token of the operator, from which the API reads the channel and the client",
             "classe": "tests/mcp.test.ts",
             "status": "passou",
-            "tempo": "0.013399234",
+            "tempo": "0.030990863",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -22821,12 +22763,12 @@
             "nome": "rules of the tools > [RF-BKO-AUDIT-003] C01 has no tool that changes or deletes the trail: only the search and the export",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000399729",
+            "tempo": "0.000506461",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -23161,48 +23103,48 @@
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-001] C01 Tela de parâmetros: reads the cap, the limits and the exceptions as the API gives them",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.004270685",
+            "tempo": "0.004237743",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-001] C02 Leitura não pode alterar: the support reads and is offered no change",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.00098822",
+            "tempo": "0.000927839",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "rules of the tools > [RF-BKO-USOIA-001] C01 Tela de parâmetros: gives the values in force, with who changed them and the exceptions",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000839596",
+            "tempo": "0.000918881",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "rules of the tools > [RF-BKO-USOIA-001] C02 Leitura não pode alterar: the reading role sees the values and no tool that changes them",
             "classe": "tests/domain.test.ts",
             "status": "passou",
-            "tempo": "0.000296801",
+            "tempo": "0.000416438",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -24181,24 +24123,24 @@
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-003] C01 Exceção com prazo",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.003353653",
+            "tempo": "0.003062416",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-003] C02 Fim da exceção: the last day is optional, and the exceptions in force come from the API at each reading",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.001231747",
+            "tempo": "0.001294523",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -24766,36 +24708,36 @@
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-004] C01 Ajustar um limite",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.001840924",
+            "tempo": "0.001170203",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-004] C02 Faixa permitida: passes on the range the API gives",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.000428046",
+            "tempo": "0.000542449",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-004] C03 Erro de permissão continua sem repetição: one request, and nothing that asks for another",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.000713613",
+            "tempo": "0.000703632",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -25318,36 +25260,36 @@
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-005] C01 Na ficha da família: asks for the usage of one family",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.000421068",
+            "tempo": "0.000457843",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-005] C02 Famílias perto do teto: keeps the order of the API and goes on with the cursor",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.000947846",
+            "tempo": "0.00042528",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-005] C03 Sem conteúdo de conversa: the answer has no field for a message, a photo or a conversation",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.000567685",
+            "tempo": "0.000731487",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -25865,12 +25807,12 @@
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-006] C02 Voltar ao valor anterior: the history gives the value, and going back is a change like any other",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.001173361",
+            "tempo": "0.000786176",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -26198,36 +26140,36 @@
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-007] C01 Pausar uma família com prazo",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.000965391",
+            "tempo": "0.000847589",
             "criterios": [
               "C01"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-007] C02 Pausar só uma pessoa",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.000930822",
+            "tempo": "0.000705574",
             "criterios": [
               "C02"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           },
           {
             "nome": "usage of the assistant in the MCP > [RF-BKO-USOIA-007] C03 Retomar antes do prazo",
             "classe": "tests/assistant-usage.test.ts",
             "status": "passou",
-            "tempo": "0.001395539",
+            "tempo": "0.001026581",
             "criterios": [
               "C03"
             ],
             "suite": "mcp-backoffice",
-            "sha": "84a06b742",
+            "sha": "b69c94c73",
             "sha_publicado": ""
           }
         ],
@@ -31594,12 +31536,12 @@
   ],
   "resumo": {
     "total": 63,
-    "completos": 11,
+    "completos": 13,
     "adiados": 0,
-    "parciais": 48,
+    "parciais": 46,
     "nao_iniciados": 4,
     "cenarios": 222,
-    "cenarios_ok": 127,
+    "cenarios_ok": 131,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
@@ -31611,9 +31553,9 @@
       },
       "specs": {
         "rotulo": "Specs implementadas em todos os componentes",
-        "ok": 14,
+        "ok": 16,
         "aviso": 14,
-        "falha": 35,
+        "falha": 33,
         "na": 0,
         "adiado": 0
       },
@@ -31627,32 +31569,32 @@
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 36,
-        "aviso": 22,
+        "ok": 37,
+        "aviso": 21,
         "falha": 0,
         "na": 4,
         "adiado": 1
       },
       "status_teste": {
         "rotulo": "Status de teste `automatizado` ou acima",
-        "ok": 16,
-        "aviso": 43,
+        "ok": 18,
+        "aviso": 41,
         "falha": 4,
         "na": 0,
         "adiado": 0
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 13,
-        "aviso": 43,
+        "ok": 15,
+        "aviso": 41,
         "falha": 3,
         "na": 4,
         "adiado": 0
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 25,
-        "aviso": 30,
+        "ok": 26,
+        "aviso": 29,
         "falha": 8,
         "na": 0,
         "adiado": 0
@@ -31661,22 +31603,22 @@
         "rotulo": "Capturas de cada tela do RF em cada plataforma",
         "ok": 37,
         "aviso": 0,
-        "falha": 20,
-        "na": 5,
+        "falha": 19,
+        "na": 6,
         "adiado": 1
       },
       "design": {
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
         "ok": 38,
         "aviso": 0,
-        "falha": 20,
-        "na": 5,
+        "falha": 19,
+        "na": 6,
         "adiado": 0
       },
       "casos": {
         "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-        "ok": 21,
-        "aviso": 38,
+        "ok": 23,
+        "aviso": 36,
         "falha": 4,
         "na": 0,
         "adiado": 0
@@ -31692,8 +31634,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 110,
-      "sha": "84a06b742",
-      "data": "2026-12-28T05:29:47",
+      "sha": "b69c94c73",
+      "data": "2026-12-28T12:04:33",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/.claude/worktrees/mcp-journey/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/mcp-backoffice__mcp-backoffice.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -40592,27 +40534,27 @@
   "capacidades": [
     {
       "id": "05/acesso-de-operadores",
-      "completos": 0,
+      "completos": 1,
       "total": 9,
-      "faltam": 59
+      "faltam": 54
     },
     {
       "id": "05/acesso-mcp-de-membros",
       "completos": 3,
       "total": 3,
-      "faltam": 0
+      "faltam": 2
     },
     {
       "id": "05/acoes-de-familia",
       "completos": 0,
       "total": 9,
-      "faltam": 185
+      "faltam": 187
     },
     {
       "id": "05/api-de-gestao",
       "completos": 0,
       "total": 9,
-      "faltam": 125
+      "faltam": 127
     },
     {
       "id": "05/gestao-de-catalogo-base",
@@ -40622,15 +40564,15 @@
     },
     {
       "id": "05/servidor-mcp",
-      "completos": 7,
+      "completos": 8,
       "total": 8,
-      "faltam": 15
+      "faltam": 0
     },
     {
       "id": "05/trilha-de-auditoria",
       "completos": 1,
       "total": 3,
-      "faltam": 18
+      "faltam": 20
     },
     {
       "id": "05/uso-do-assistente",
@@ -40642,7 +40584,7 @@
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 72
+      "faltam": 74
     }
   ]
 }
