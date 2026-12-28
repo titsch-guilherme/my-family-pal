@@ -5512,3 +5512,251 @@ export const TOOL_DEFINITIONS: readonly ToolDefinition[] = [
     }
   }
 ];
+
+/** Made at once, by a channel that has no card to propose them (RN-IA-MCP-005). The assistant never gets these. */
+export const CREATION_DEFINITIONS: readonly ToolDefinition[] = [
+  {
+    "name": "create_recipe",
+    "service": "nutrition",
+    "kind": "command",
+    "operation": "CreateRecipe",
+    "description": "Cria uma receita da família com ingredientes do catálogo em medidas do alimento, porções e refeições em que se aplica.",
+    "adultsOnly": true,
+    "systemParams": [
+      "familyId",
+      "locale"
+    ],
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 120 caracteres, sem espaços nas pontas."
+        },
+        "servings": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "meals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "afternoon_snack",
+              "dinner",
+              "late_snack"
+            ],
+            "description": "Refeição (café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+          },
+          "minItems": 1,
+          "maxItems": 5,
+          "description": "Refeições em que a receita se aplica: a interface agrupa em Café da manhã (breakfast), Almoço e jantar (lunch, dinner) e Lanches (afternoon_snack, late_snack)."
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "foodId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+              },
+              "measureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+              },
+              "quantity": {
+                "type": "number",
+                "maximum": 10000,
+                "multipleOf": 0.01,
+                "exclusiveMinimum": 0,
+                "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+              },
+              "flexible": {
+                "type": "boolean",
+                "description": "O cardápio pode mudar a quantidade deste ingrediente para chegar à meta de cada membro. Ausente: não. Só vale para alimento com calorias; nos outros é ignorado."
+              }
+            },
+            "required": [
+              "foodId",
+              "measureId",
+              "quantity"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 60
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "prepMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600,
+          "description": "Tempo de preparo em minutos."
+        }
+      },
+      "required": [
+        "name",
+        "servings",
+        "meals",
+        "ingredients"
+      ]
+    }
+  },
+  {
+    "name": "log_food",
+    "service": "nutrition",
+    "kind": "command",
+    "operation": "LogFood",
+    "description": "Registra um ou vários itens (até 20) numa refeição do diário de um dia (hoje ou passado), com os valores congelados.",
+    "adultsOnly": false,
+    "systemParams": [
+      "familyId",
+      "locale"
+    ],
+    "defaultsToSelf": true,
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Target member. Leave out for the person of the chat."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        },
+        "meal": {
+          "type": "string",
+          "enum": [
+            "breakfast",
+            "lunch",
+            "afternoon_snack",
+            "dinner",
+            "late_snack"
+          ],
+          "description": "Refeição (café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "food",
+                  "recipe",
+                  "quick"
+                ]
+              },
+              "foodId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+              },
+              "recipeId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "measureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+              },
+              "quantity": {
+                "type": "number",
+                "maximum": 10000,
+                "multipleOf": 0.01,
+                "exclusiveMinimum": 0,
+                "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+              },
+              "quickName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "quick": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "proteinG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "carbsG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "fatG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "description": "Calorias e macros."
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "description": "Item a registrar: alimento (com medida e quantidade), receita (porções) ou calorias rápidas."
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "date",
+        "meal",
+        "items"
+      ]
+    }
+  }
+];

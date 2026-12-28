@@ -1,3 +1,4 @@
+import type { Locale } from '../../../domain/message-request.ts';
 import type { UnitChoice } from '../../../domain/units.ts';
 import type { Caller } from '../../../ports/caller.ts';
 import type { DependentsReader, MemberContext, MemberContextReader } from '../../../ports/member-context.ts';
@@ -18,6 +19,7 @@ interface MyContext {
 /** Same, of `QRY-GetMyPreferences`. */
 interface MyPreferences {
   readonly units?: { readonly value: UnitChoice | null };
+  readonly language?: { readonly value: Locale | null };
 }
 
 /** Same, of `QRY-ListFamilyMembers`. */
@@ -39,9 +41,11 @@ export class HttpMemberContextReader implements DependentsReader, MemberContextR
     preferred.catch(() => undefined);
     const context = (await this.#services.query(caller, 'family', 'GetMyContext')) as MyContext | undefined;
     if (!context?.family) return undefined;
-    const units = ((await preferred) as MyPreferences | undefined)?.units?.value;
+    const preferences = (await preferred) as MyPreferences | undefined;
+    const units = preferences?.units?.value;
+    const language = preferences?.language?.value;
     const { familyId, name, memberId, kind, role } = context.family;
-    return { familyId, familyName: name, memberId, displayName: context.displayName, role: kind === 'dependent' ? 'dependent' : (role ?? 'member'), ...(units ? { units } : {}) };
+    return { familyId, familyName: name, memberId, displayName: context.displayName, role: kind === 'dependent' ? 'dependent' : (role ?? 'member'), ...(units ? { units } : {}), ...(language ? { language } : {}) };
   }
 
   async dependentsOf(caller: Caller, { familyId }: MemberContext): Promise<readonly string[]> {

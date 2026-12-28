@@ -1,3 +1,4 @@
+import type { Locale } from '../domain/message-request.ts';
 import type { ChatRole } from '../domain/suggestions.ts';
 import type { UnitChoice } from '../domain/units.ts';
 import type { Caller } from './caller.ts';
@@ -10,6 +11,8 @@ export interface MemberContext {
   readonly role: ChatRole;
   /** Absent: never chosen, so the language of the app decides (`unitsOf`). */
   readonly units?: UnitChoice;
+  /** Of the app, when it was chosen there. Only a channel that does not send one reads it. */
+  readonly language?: Locale;
 }
 
 /** Family and role of the person of the chat, read fresh from the family service (QRY-GetMyContext), with the units of the account (QRY-GetMyPreferences). */

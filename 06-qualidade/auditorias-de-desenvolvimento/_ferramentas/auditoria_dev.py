@@ -117,7 +117,7 @@ TIPOS_IMAGENS = ("midia", "design")  # capturas e vídeos; protótipos e mapas d
 PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "web-admin-app": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
-               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente", "mcp-backoffice": "MCP"}
+               "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente", "mcp-membros": "MCP", "mcp-backoffice": "MCP"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
 DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"

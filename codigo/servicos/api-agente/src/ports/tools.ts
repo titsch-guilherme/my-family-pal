@@ -44,6 +44,8 @@ export interface ToolContext {
   readonly now: Date;
   /** Local date of the person (YYYY-MM-DD). */
   readonly today: string;
+  /** The channel has no cards: a query gives the answer of its service, as the contract has it. */
+  readonly withoutCards?: true;
   /** The workout on the screen of the person, when there is one. */
   readonly workout?: WorkoutContext;
 }
