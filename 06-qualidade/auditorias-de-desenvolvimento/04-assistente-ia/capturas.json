@@ -9211,9 +9211,9 @@
       "tema": "claro",
       "descricao": "Como conectar, nenhum app",
       "roteiro": "conexao-mcp-conectar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:35",
       "origem": "playwright"
     },
     {
@@ -9234,9 +9234,9 @@
       "tema": "claro",
       "descricao": "Como conectar, nenhum app",
       "roteiro": "conexao-mcp-conectar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:41",
       "origem": "playwright"
     },
     {
@@ -9257,9 +9257,9 @@
       "tema": "claro",
       "descricao": "Como conectar, nenhum app",
       "roteiro": "conexao-mcp-conectar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:44",
       "origem": "playwright"
     },
     {
@@ -9280,9 +9280,9 @@
       "tema": "claro",
       "descricao": "Como conectar, nenhum app",
       "roteiro": "conexao-mcp-conectar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:38",
       "origem": "playwright"
     },
     {
@@ -9301,9 +9301,9 @@
       "tema": "claro",
       "descricao": "Endereço copiado",
       "roteiro": "conexao-mcp-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:48",
       "origem": "playwright"
     },
     {
@@ -9322,9 +9322,9 @@
       "tema": "claro",
       "descricao": "Endereço copiado",
       "roteiro": "conexao-mcp-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:57",
       "origem": "playwright"
     },
     {
@@ -9343,9 +9343,9 @@
       "tema": "claro",
       "descricao": "Endereço copiado",
       "roteiro": "conexao-mcp-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:01:01",
       "origem": "playwright"
     },
     {
@@ -9364,9 +9364,9 @@
       "tema": "claro",
       "descricao": "Endereço copiado",
       "roteiro": "conexao-mcp-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:41:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:52",
       "origem": "playwright"
     },
     {
@@ -9982,9 +9982,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada para o MCP vê a entrada",
       "roteiro": "historico-conversas-comMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:10",
       "origem": "playwright"
     },
     {
@@ -10004,9 +10004,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada para o MCP vê a entrada",
       "roteiro": "historico-conversas-comMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:17",
       "origem": "playwright"
     },
     {
@@ -10026,9 +10026,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada para o MCP vê a entrada",
       "roteiro": "historico-conversas-comMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:20",
       "origem": "playwright"
     },
     {
@@ -10048,9 +10048,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada para o MCP vê a entrada",
       "roteiro": "historico-conversas-comMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:14",
       "origem": "playwright"
     },
     {
@@ -10249,9 +10249,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada, nenhuma conversa guardada",
       "roteiro": "historico-conversas-vaziaComMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:23",
       "origem": "playwright"
     },
     {
@@ -10270,9 +10270,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada, nenhuma conversa guardada",
       "roteiro": "historico-conversas-vaziaComMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:29",
       "origem": "playwright"
     },
     {
@@ -10291,9 +10291,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada, nenhuma conversa guardada",
       "roteiro": "historico-conversas-vaziaComMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:32",
       "origem": "playwright"
     },
     {
@@ -10312,9 +10312,9 @@
       "tema": "claro",
       "descricao": "Pessoa liberada, nenhuma conversa guardada",
       "roteiro": "historico-conversas-vaziaComMcp",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
-      "sha": "18fe53f4e4",
-      "capturado_em": "2026-12-28T02:40:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9060)",
+      "sha": "3404acfd7b",
+      "capturado_em": "2026-12-28T04:00:26",
       "origem": "playwright"
     }
   ]
