@@ -9,6 +9,7 @@
 //   sign-in with the e-mail of a confirmed password user is linked to it (RN-IDF-SENHA-009);
 // - pre token generation v2: adds `mfp:uid`, `mfp:memberships` and `mfp:guardian_of` (plus the Google profile the
 //   command side reads) to the access token, from this service's own read model. Fail closed: an error fails the login.
+//   The token of an AI client connected to the member MCP server gets none of it (RN-IA-MCP-003).
 import { randomUUID } from 'node:crypto';
 import { isTestAccountEmail, TEST_ACCOUNT_EMAIL_DOMAIN } from '@mfp/contracts';
 import type { FamilyView, LoginProvider, UserView } from '../../../domain/views.ts';
@@ -182,14 +183,37 @@ export interface PreTokenEvent {
   readonly triggerSource: string;
   readonly userName?: string;
   readonly callerContext?: { readonly clientId?: string };
-  readonly request: { readonly userAttributes: UserAttributes };
+  readonly request: { readonly userAttributes: UserAttributes; readonly scopes?: ReadonlyArray<string> };
   response: {
     claimsAndScopeOverrideDetails?: {
-      accessTokenGeneration?: { claimsToAddOrOverride?: Record<string, string>; scopesToAdd?: string[] };
+      accessTokenGeneration?: { claimsToAddOrOverride?: Record<string, string>; claimsToSuppress?: string[]; scopesToAdd?: string[] };
       idTokenGeneration?: { claimsToAddOrOverride?: Record<string, string> };
     };
   };
 }
+
+/** Login of the member MCP server (ADR-0084). Absent where the environment does not have it. */
+export interface MemberMcpLogin {
+  /** The only scope of its clients, `<address of the server>/use` (DEC-947). */
+  readonly scope: string;
+  /** App client of the E2E, only in dev (RF-IA-MCP-009); `undefined` = the environment has none. */
+  readonly testClientId: () => Promise<string | undefined>;
+}
+
+/** The test client of the MCP takes test accounts only (RN-IA-MCP-012). */
+export class TestClientOnlyError extends Error {
+  constructor() {
+    super('This client only signs in test accounts.');
+    this.name = 'TestClientOnlyError';
+  }
+}
+
+/**
+ * Whether the token goes to an AI client. An accepted client is known by the address of its metadata document (CIMD), and
+ * the scope is never granted to an app: either one is enough, so what Cognito leaves out of an event does not matter.
+ */
+const isMcpToken = (event: PreTokenEvent, login: MemberMcpLogin | undefined): boolean =>
+  /^https:\/\//.test(event.callerContext?.clientId ?? '') || (login !== undefined && (event.request.scopes ?? []).includes(login.scope));
 
 const allowed = async (allowlist: AllowlistSource, email: string | undefined): Promise<boolean> => {
   const list = await allowlist();
@@ -286,7 +310,7 @@ export const createAccessRecorder =
   };
 
 export const createPreTokenHandler =
-  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled, onAccess: AccessRecorder = async () => {}) =>
+  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled, onAccess: AccessRecorder = async () => {}, mcp?: MemberMcpLogin) =>
   async (event: PreTokenEvent) => {
   const attributes = event.request.userAttributes;
   const userId = attributes.sub;
@@ -304,6 +328,12 @@ export const createPreTokenHandler =
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;
   if (user?.block || family?.block) throw new AccountBlockedError();
+  if (isMcpToken(event, mcp)) {
+    if (!isTestAccount(attributes) && event.callerContext?.clientId === (await mcp?.testClientId())) throw new TestClientOnlyError();
+    // This token stays with an AI client: `sub` is all it says about the person, on every renewal too (RN-IA-MCP-003).
+    event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToSuppress: ['cognito:groups'] } } };
+    return event;
+  }
   const { memberships, guardianOf } = familyClaims(user, family);
   const clientId = event.callerContext?.clientId;
   // Only of a registered account: nothing would erase the record of one that does not exist.

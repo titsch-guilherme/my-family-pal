@@ -18,6 +18,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import type { FlagsAccess } from './flags-stack.ts';
 import { serviceDist } from './paths.ts';
+import { MemberMcpLogin, memberMcpScope, memberMcpTestClientParameter } from './member-mcp-login.ts';
 import { retainInProd } from './removal.ts';
 
 export interface IdentityStackProps extends StackProps {
@@ -130,6 +131,16 @@ export class IdentityStack extends Stack {
       props.timelineTable.grant(preToken, 'dynamodb:PutItem', 'dynamodb:ConditionCheckItem');
     }
     props.key.grantEncrypt(preToken);
+    const { memberMcp } = config.auth;
+    if (memberMcp) {
+      preToken.addEnvironment('MCP_SCOPE', memberMcpScope(config));
+      if (memberMcp.testClientCallbacks) {
+        // By name: the parameter holds an app client of the pool this function is a trigger of.
+        const parameterName = memberMcpTestClientParameter(config);
+        preToken.addEnvironment('MCP_TEST_CLIENT_PARAMETER', parameterName);
+        ssm.StringParameter.fromStringParameterName(this, 'PreTokenMcpTestClient', parameterName).grantRead(preToken);
+      }
+    }
     // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).
     const preAuthentication = triggerFunction('PreAuth', 'index.preAuthentication');
     const customMessage = triggerFunction('CustomMessage', 'index.customMessage');
@@ -223,6 +234,8 @@ export class IdentityStack extends Stack {
       android: client('android', config.auth.callbacks.android, config.auth.logouts.android),
       ios: client('ios', config.auth.callbacks.ios, config.auth.logouts.ios),
     };
+
+    if (memberMcp) new MemberMcpLogin(this, 'MemberMcp', { config, memberMcp, userPool: this.userPool, google });
 
     new CfnOutput(this, 'UserPoolId', { value: this.userPool.userPoolId });
     new CfnOutput(this, 'Issuer', { value: this.userPool.userPoolProviderUrl });

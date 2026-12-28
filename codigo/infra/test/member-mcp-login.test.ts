@@ -1,0 +1,97 @@
+// Login of the member MCP server (ADR-0084, DEC-947, RF-IA-MCP-002, RF-IA-MCP-009): which AI clients may authorize, what they
+// can ask for, and what prod never has.
+import { App } from 'aws-cdk-lib';
+import { HttpUrlIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
+import { Match, Template } from 'aws-cdk-lib/assertions';
+import { describe, expect, it } from 'vitest';
+import { validate, type EnvConfig } from '../envs/_schema.ts';
+import { dev } from '../envs/dev.ts';
+import { prod } from '../envs/prod.ts';
+import { ApiStack } from '../lib/api-stack.ts';
+import { DataStack } from '../lib/data-stack.ts';
+import { FlagsStack } from '../lib/flags-stack.ts';
+import { IdentityStack } from '../lib/identity-stack.ts';
+import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
+
+const ACCOUNT = '111111111111';
+const MCP = 'https://dev.my-family-pal.com/mcp';
+const devConfig: EnvConfig = { ...dev, account: ACCOUNT };
+const prodConfig: EnvConfig = { ...prod, account: ACCOUNT, apexZone: { name: 'my-family-pal.com', writerRoleArn: `arn:aws:iam::${ACCOUNT}:role/mfp-dns-prod-writer` } };
+const memberMcp = dev.auth.memberMcp!;
+
+const synth = (config: EnvConfig) => {
+  const env = { account: ACCOUNT, region: config.region };
+  const app = new App();
+  const data = new DataStack(app, 'data', config, { env });
+  const flags = new FlagsStack(app, 'flags', config, { env });
+  const svcData = new IdentidadeFamiliaDataStack(app, 'svc-data', config, data.key, { env });
+  const identity = new IdentityStack(app, 'identity', config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags });
+  const api = new ApiStack(app, 'api', config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) });
+  // The authorizer only exists in the template with a route that uses it.
+  api.api.addRoutes({ path: '/api/probe', integration: new HttpUrlIntegration('Probe', 'https://example.com'), authorizer: api.authorizer });
+  return { identity: Template.fromStack(identity), api: Template.fromStack(api) };
+};
+
+/** Logical id of the app client with this name. */
+const clientId = (template: Template, name: string): string => {
+  const [id, ...others] = Object.keys(template.findResources('AWS::Cognito::UserPoolClient', { Properties: { ClientName: name } }));
+  expect(others).toHaveLength(0);
+  return id as string;
+};
+
+describe('login of the member MCP server', () => {
+  it('[RF-IA-MCP-002] Cliente fora da lista: only the documents of the Claude clients are accepted, with no wildcard', () => {
+    const { identity } = synth(devConfig);
+    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 1);
+    identity.hasResourceProperties('AWS::Cognito::CIMDPolicy', {
+      ClientId: { Ref: clientId(identity, 'mcp-members') },
+      URLPatterns: ['https://claude.ai/oauth/mcp-oauth-client-metadata', 'https://claude.ai/oauth/claude-code-client-metadata'],
+    });
+    const accepting = (clientDocuments: string[]) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { ...memberMcp, clientDocuments } } });
+    expect(accepting(['https://claude.ai/oauth/*'])).toThrow(/no wildcard/);
+    expect(accepting(['http://claude.ai/oauth/x'])).toThrow(/https/);
+  });
+
+  it('[RF-IA-MCP-002] Conta de e-mail e senha: members sign in with Google only, and the token only opens this server', () => {
+    const { identity } = synth(devConfig);
+    identity.hasResourceProperties('AWS::Cognito::UserPoolResourceServer', { Identifier: MCP, Scopes: [Match.objectLike({ ScopeName: 'use' })] });
+    identity.hasResourceProperties('AWS::Cognito::UserPoolClient', {
+      ClientName: 'mcp-members',
+      SupportedIdentityProviders: ['Google'],
+      ExplicitAuthFlows: ['ALLOW_REFRESH_TOKEN_AUTH'],
+      AllowedOAuthFlows: ['code'],
+      AllowedOAuthScopes: [{ 'Fn::Join': ['', [Match.anyValue(), '/use']] }],
+      GenerateSecret: false,
+    });
+  });
+
+  it('[RF-IA-MCP-002] O token do cliente não abre o resto: the authorizer of /api only accepts the three apps', () => {
+    const { api } = synth(devConfig);
+    const [authorizer] = Object.values(api.findResources('AWS::ApiGatewayV2::Authorizer')) as [{ Properties: { JwtConfiguration: { Audience: unknown[] } } }];
+    expect(authorizer.Properties.JwtConfiguration.Audience).toHaveLength(3);
+    expect(JSON.stringify(authorizer)).not.toMatch(/mcp/i);
+  });
+
+  it('[RF-IA-MCP-009] Pessoa de verdade não entra pelo cliente de teste: a client apart, known by the trigger', () => {
+    const { identity } = synth(devConfig);
+    identity.hasResourceProperties('AWS::Cognito::UserPoolClient', { ClientName: 'mcp-e2e', SupportedIdentityProviders: ['COGNITO'], CallbackURLs: ['http://localhost:4180/callback'] });
+    identity.hasResourceProperties('AWS::SSM::Parameter', { Name: '/mfp/dev/auth/mcp-test-client-id', Value: { Ref: clientId(identity, 'mcp-e2e') } });
+    identity.hasResourceProperties('AWS::Lambda::Function', {
+      FunctionName: 'mfp-dev-identidade-familia-pretoken',
+      Environment: { Variables: Match.objectLike({ MCP_SCOPE: `${MCP}/use`, MCP_TEST_CLIENT_PARAMETER: '/mfp/dev/auth/mcp-test-client-id' }) },
+    });
+  });
+
+  it('[RF-IA-MCP-009] Prod não tem a entrada de teste: the synth fails if someone turns it on', () => {
+    const { identity } = synth(prodConfig);
+    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
+    identity.resourceCountIs('AWS::Cognito::UserPoolClient', 3);
+    const managed = { ...prodConfig.auth, loginPages: 'managed' as const };
+    expect(() => validate({ ...prodConfig, auth: { ...managed, memberMcp } })).toThrow(/never has the test client/);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: { clientDocuments: memberMcp.clientDocuments } } })).toThrow(/managed login/);
+    // Members only, once the owner approves the managed pages (DEC-947): still no test client.
+    const released = synth(validate({ ...prodConfig, auth: { ...managed, memberMcp: { clientDocuments: memberMcp.clientDocuments } } })).identity;
+    released.resourceCountIs('AWS::Cognito::UserPoolClient', 4);
+    released.resourceCountIs('AWS::SSM::Parameter', 0);
+  });
+});

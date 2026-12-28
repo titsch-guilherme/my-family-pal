@@ -23,6 +23,11 @@ export const dev: EnvConfig = {
     // Codes of e-mail and password sign-in by the Cognito default sender (only invited e-mails sign up here).
     codeEmail: 'cognito',
     loginPages: 'managed',
+    memberMcp: {
+      // claude.ai, Desktop and mobile; and Claude Code.
+      clientDocuments: ['https://claude.ai/oauth/mcp-oauth-client-metadata', 'https://claude.ai/oauth/claude-code-client-metadata'],
+      testClientCallbacks: ['http://localhost:4180/callback'],
+    },
     callbacks: {
       // Local web-app against dev (ADR-0035 profile `--against dev`) plus the environment's own origin.
       web: [`${origin}/app/auth/callback`, `${preview}/app/auth/callback`, 'http://localhost:4000/app/auth/callback'],

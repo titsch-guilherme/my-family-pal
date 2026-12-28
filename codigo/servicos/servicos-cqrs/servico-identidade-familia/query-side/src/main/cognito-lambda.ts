@@ -9,6 +9,7 @@ import {
   createPreSignUpHandler,
   createPreTokenHandler,
   type AllowlistSource,
+  type MemberMcpLogin,
 } from '../adapters/inbound/cognito/triggers.ts';
 import { CognitoUserDirectory } from '../adapters/outbound/cognito/cognito-user-directory.ts';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
@@ -40,6 +41,23 @@ const ssmAllowlist = (name: string | undefined): AllowlistSource => {
   };
 };
 
+/** Login of the member MCP server. The pool triggers this function, so the id of its test client comes from a parameter. */
+const memberMcpLogin = (scope: string | undefined, testClientParameter: string | undefined): MemberMcpLogin | undefined => {
+  if (!scope) return undefined;
+  let cached: string | undefined;
+  return {
+    scope,
+    testClientId: async () => {
+      if (!testClientParameter || cached) return cached;
+      const { SSMClient, GetParameterCommand } = await import('@aws-sdk/client-ssm');
+      const out = await new SSMClient({}).send(new GetParameterCommand({ Name: testClientParameter }));
+      cached = out.Parameter?.Value;
+      if (!cached) throw new Error('missing test client of the member MCP');
+      return cached;
+    },
+  };
+};
+
 /** The signing key, read once from Secrets Manager; without the variable no self sign-up is accepted. */
 const signingKey = (secretId: string | undefined) => (secretId ? () => createSecretReader()(secretId) : undefined);
 
@@ -64,6 +82,13 @@ export const preSignUp = createPreSignUpHandler(allowlist, testAccounts, {
   verifySignUp: signUpVerifier(signingKey(process.env.SIGN_UP_KEY_SECRET_ID)),
   directory: new CognitoUserDirectory(),
 });
-export const preTokenGeneration = createPreTokenHandler(container.views, allowlist, testAccounts, passwordSignIn, recordAccess);
+export const preTokenGeneration = createPreTokenHandler(
+  container.views,
+  allowlist,
+  testAccounts,
+  passwordSignIn,
+  recordAccess,
+  memberMcpLogin(process.env.MCP_SCOPE, process.env.MCP_TEST_CLIENT_PARAMETER),
+);
 export const preAuthentication = createPreAuthenticationHandler(testAccounts, passwordSignIn);
 export const customMessage = createCustomMessageHandler(passwordSignIn, codeRequestVerifier(signingKey(process.env.SIGN_UP_KEY_SECRET_ID)));
