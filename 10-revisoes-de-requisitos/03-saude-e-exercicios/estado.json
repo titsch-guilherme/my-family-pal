@@ -782,14 +782,14 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "74642d7f8267e7ab",
+      "hash": "055145cdb1055049",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
         "RF-SAU-EXERCICIO-001": "5d32be0ec39cfe88",
         "RF-SAU-EXERCICIO-002": "a0828110329d5c99",
         "RF-SAU-EXERCICIO-003": "79070c32a631fb4f",
-        "RF-SAU-EXERCICIO-004": "4676a530b5f4d9a4",
+        "RF-SAU-EXERCICIO-004": "1611cf3fa6848c78",
         "RF-SAU-EXERCICIO-005": "caac341e93b06e53",
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
         "RF-SAU-EXERCICIO-007": "240e757c9fe73de2",
@@ -983,6 +983,20 @@
           "hash": "74642d7f8267e7ab",
           "hash_anterior": "6ad25502223cb33e",
           "feedback": "correção mecânica (DEC-054: vale a decisão do responsável já registrada (DEC-1320 a DEC-1325)); DIV-1320"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o estado filtro da mesma tela, aprovado",
+          "divergencias": [
+            "DIV-2117"
+          ],
+          "hash": "055145cdb1055049",
+          "hash_anterior": "74642d7f8267e7ab",
+          "feedback": "correção mecânica (DEC-054: vale o estado filtro da mesma tela, aprovado); DIV-2117"
         }
       ]
     },
@@ -1363,7 +1377,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ae9fbef8a43ad6fe",
+      "hash": "7ef133d312f366b2",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -1589,6 +1603,20 @@
           "hash": "ae9fbef8a43ad6fe",
           "hash_anterior": "caa361d93bcd7176",
           "feedback": "correção mecânica (DEC-003: valem os cenários aprovados de RF-SAU-TREINO-003, -006 e -010); DIV-533"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-27",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF-SAU-TREINO-007 C04, aprovado",
+          "divergencias": [
+            "DIV-2150"
+          ],
+          "hash": "7ef133d312f366b2",
+          "hash_anterior": "ae9fbef8a43ad6fe",
+          "feedback": "correção mecânica (DEC-054: vale o RF-SAU-TREINO-007 C04, aprovado); DIV-2150"
         }
       ]
     },
