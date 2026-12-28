@@ -46,6 +46,8 @@ class Caso<S>(
     val abas: Boolean = false,
     /** Keeps the focus in the capture: a field of the shopping list saves and closes when it is left. */
     val comFoco: Boolean = false,
+    /** Clock time between the last step and the capture, for what moves. */
+    val espera: Long = 2_000,
     val roteiro: S.() -> Unit,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
@@ -116,7 +118,7 @@ object Moldura {
         compose.mainClock.autoAdvance = false
         if (!v.caso.comFoco) compose.runOnIdle { foco?.clearFocus() }
         repeat(4) {
-            compose.mainClock.advanceTimeBy(500)
+            compose.mainClock.advanceTimeBy(v.caso.espera / 4)
             ShadowLooper.idleMainLooper()
         }
         captureScreenRoboImage("build/outputs/roborazzi/${v.arquivo}.png")

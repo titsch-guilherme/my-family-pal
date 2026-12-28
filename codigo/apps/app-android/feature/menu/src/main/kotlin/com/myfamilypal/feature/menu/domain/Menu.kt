@@ -164,6 +164,9 @@ sealed interface MenuWarning {
     /** The member's target changed after the draft was planned (RN-ALI-MACRO-009). */
     data class TargetChanged(val memberId: String) : MenuWarning
     data class NoRecipes(val meal: Meal) : MenuWarning
+
+    /** A meal the step by step left without a choice (RN-ALI-CARDAPIO-022). */
+    data class EmptyMeal(val date: LocalDate, val meal: Meal) : MenuWarning
     data object RepeatedRecipes : MenuWarning
     data class Restrictions(val codes: List<String>) : MenuWarning
     data class Low(val memberId: String, val date: LocalDate, val macro: String, val percent: Double) : MenuWarning
@@ -201,6 +204,11 @@ object MenuRules {
         code.startsWith("targets-changed:") -> code.removePrefix("targets-changed:").takeIf { it.isNotEmpty() }?.let { MenuWarning.TargetChanged(it) }
         code == "repeated-recipes" -> MenuWarning.RepeatedRecipes
         code.startsWith("no-recipes:") -> Meal.of(code.removePrefix("no-recipes:"))?.let { MenuWarning.NoRecipes(it) }
+        code.startsWith("empty-meal:") -> {
+            val (date, meal) = code.removePrefix("empty-meal:").split(':', limit = 2).let { it[0] to it.getOrNull(1) }
+            val day = runCatching { LocalDate.parse(date) }.getOrNull()
+            if (day == null) null else Meal.of(meal)?.let { MenuWarning.EmptyMeal(day, it) }
+        }
         code.startsWith("restrictions:") -> MenuWarning.Restrictions(code.removePrefix("restrictions:").split(',').filter { it.isNotEmpty() })
         code.startsWith("coverage:") -> {
             val parts = code.split(':')

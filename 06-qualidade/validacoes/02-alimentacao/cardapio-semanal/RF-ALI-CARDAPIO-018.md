@@ -73,8 +73,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Falha ao gerar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-018.test.tsx` | Local (Vitest) | E1 | passou |
 | C06 Movimento reduzido | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-018.test.tsx` | Local (Vitest) | E1 | passou |
 | C07 Leitor de tela | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-018.test.tsx` | Local (Vitest) | E1 | passou |
-| C08 Completar com o app |  |  |  |  |  |  |
 | C08 Completar com o app | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-018.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Cena e frases enquanto gera | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 O cardápio fica pronto | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Pronto antes da terceira frase | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Demora maior que o normal | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Falha ao gerar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C06 Movimento reduzido | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C07 Leitor de tela | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C08 Completar com o app | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
 
 ## 2. Execuções
 
@@ -83,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `d43c4e6079e8b29904f056e577f0f3f1f7198f3a` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1007: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
