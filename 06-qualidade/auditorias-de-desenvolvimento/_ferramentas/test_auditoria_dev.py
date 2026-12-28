@@ -1606,6 +1606,21 @@ class TestesExecutarTest(unittest.TestCase):
                 xml.write_text(f"<testsuite>{''.join(casos)}</testsuite>", encoding="utf-8")
                 self.assertEqual(ad.jornadas_a_retomar(str(xml), "", titulos), esperado)
 
+    def test_an_unknown_error_after_a_journey_that_passed_is_not_the_lost_simulator(self):
+        caso = '<testcase name="{}" timestamp="2026-12-27T17:0{}:00">{}</testcase>'
+        with tempfile.TemporaryDirectory() as pasta:
+            xml = Path(pasta, "s.xml")
+            xml.write_text("<testsuite>" + caso.format("a", 1, "<failure>Device became unreachable</failure>") + caso.format("b", 2, "")
+                           + caso.format("c", 3, "<failure>Unknown error</failure>") + "</testsuite>", encoding="utf-8")
+            self.assertEqual(ad.jornadas_a_retomar(str(xml), "", {"01-a": "a", "02-b": "b", "03-c": "c"}), ["01-a"])
+
+    def test_without_a_junit_the_journey_that_really_failed_is_not_repeated(self):
+        titulos = {"01-a": "jornada a", "02-b": "jornada b", "03-c": "jornada c"}
+        texto = "[Passed] jornada a (10s)\n[Failed] jornada b (20s) (Element not found: Salvar)\n{}Device became unreachable during touch"
+        for queda in ("", "[Failed] jornada c (3s) (", "[Failed] jornada c (3s) (Unknown error)\n"):
+            self.assertEqual(ad.jornadas_a_retomar("/nao/existe.xml", texto.format(queda), titulos), ["01-a", "03-c"])
+        self.assertEqual(ad.jornadas_a_retomar("/nao/existe.xml", "[Failed] jornada b (20s) (Element not found)", titulos), [])
+
     def test_a_journey_that_really_fails_is_never_repeated(self):
         falha = '<testcase name="a"/><testcase name="b"><failure>Element not found: Salvar</failure></testcase>'
         rodadas, casos, _, _, reinicios = self.lose_the_device([falha])

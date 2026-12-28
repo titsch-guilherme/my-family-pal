@@ -342,21 +342,27 @@ def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[st
 
     `saida`: o que o comando escreveu; `titulos`: {jornada: título} das que a rodada pediu. Sem perda do aparelho, nada:
     jornada que falhou por outro motivo nunca é repetida sozinha. As que vêm depois da queda param em segundos com
-    "Unknown error" (03/57 e 03/61, 2026-12-27): só nesse lugar, isso também é a perda.
+    "Unknown error" (03/57 e 03/61, 2026-12-27): só nesse lugar, isso também é a perda. Jornada que passou depois da queda
+    mostra que o simulador voltou, e o "Unknown error" seguinte já é dela. Quando o Maestro sai sem escrever o JUnit, a que o
+    texto dele dá como `[Failed]` por outro motivo também não é repetida: fica sem resultado, e o portão cobra.
     """
     try:
         casos = {tc.get("name", ""): tc for tc in ET.parse(xml).getroot().iter("testcase")}
     except (ET.ParseError, FileNotFoundError):
         casos = {}
 
-    caidas = set()
+    caidas, sem_aparelho = set(), False
     for n, tc in sorted(casos.items(), key=lambda c: c[1].get("timestamp") or ""):
         motivo = " ".join(f"{f.get('message') or ''} {f.text or ''}" for f in (*tc.findall("failure"), *tc.findall("error")))
-        if APARELHO_PERDIDO.search(motivo) or (caidas and "Unknown error" in motivo):
+        if APARELHO_PERDIDO.search(motivo) or (sem_aparelho and "Unknown error" in motivo):
             caidas.add(n)
+            sem_aparelho = True
+        elif not motivo:
+            sem_aparelho = False
     if not caidas and (casos or not APARELHO_PERDIDO.search(saida)):
         return []
-    return [j for j, t in titulos.items() if t in caidas or t not in casos]
+    falhas = [l for l in saida.splitlines() if "[Failed]" in l and not APARELHO_PERDIDO.search(l) and "Unknown error" not in l]
+    return [j for j, t in titulos.items() if t in caidas or (t not in casos and not any(t in l for l in falhas))]
 
 
 def reiniciar_simulador(udid: str) -> bool:
