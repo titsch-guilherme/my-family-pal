@@ -170,7 +170,11 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       ),
     acceptMcpNotice: (noticeVersion) => changeMcp('AcceptMcpNotice', { noticeVersion }),
     withdrawMcpNotice: () => changeMcp('WithdrawMcpNotice', {}),
-    disconnectMcpClient: (connectionId) => changeMcp('DisconnectMcpClient', { connectionId }),
+    disconnectMcpClient: (connectionId) =>
+      changeMcp('DisconnectMcpClient', { connectionId }).catch((error: unknown) => {
+        // Already gone, from another device or by the team: it is what the person asked for.
+        if (!isProblem(error, 'mcp-client-not-found')) throw error;
+      }),
 
     async *send({ text, photo, dictated, ...request }, { onUploaded, ...options } = {}) {
       const attachmentId = photo && (await sendPhoto(photo, options.signal));

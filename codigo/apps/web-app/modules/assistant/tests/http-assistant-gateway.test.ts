@@ -221,4 +221,13 @@ describe('HTTP gateway of the assistant', () => {
     ]);
     expect(requests.filter(({ method }) => method === 'POST').every(({ idempotencyKey }) => idempotencyKey)).toBe(true);
   });
+
+  it('takes an app that is already disconnected as disconnected, and nothing else', async () => {
+    const refused = (status: number, code: string) =>
+      gatewayOver({
+        request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status, problem: { type: 'about:blank', title: 'No', status, code } })),
+      } as unknown as StreamingHttpClient);
+    await expect(refused(404, 'mcp-client-not-found').disconnectMcpClient('m1')).resolves.toBeUndefined();
+    await expect(refused(409, 'mcp-access-not-granted').disconnectMcpClient('m1')).rejects.toBeInstanceOf(HttpError);
+  });
 });
