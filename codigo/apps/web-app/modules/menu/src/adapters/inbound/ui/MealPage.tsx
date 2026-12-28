@@ -73,19 +73,29 @@ export function MealPage() {
  * A recipe picked for a meal: one of other meals or with a restriction of someone at the table asks first
  * (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
  */
-function useRecipePick(context: MenuContext, meal: Meal, restrictions: ReadonlyArray<MemberRestrictions>, onPicked: (recipeId: string) => void) {
+function useRecipePick(context: MenuContext, meal: Meal, dishes: ReturnType<typeof useDishes>, restrictions: ReturnType<typeof useRestrictions>, onPicked: (recipeId: string) => void) {
   const gateway = useMenuGateway();
   const [confirm, setConfirm] = useState<{ readonly dish: Dish; readonly reasons: string[] } | null>(null);
-  const pick = async (r: Dish) => {
-    // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a restriction
-    // that was just set: only a family without any skips them.
-    const restricted = restrictions.some((x) => x.diet || x.excludedAllergens.length > 0);
+  const pick = async (picked: Dish) => {
+    const known = (list: ReadonlyArray<MemberRestrictions> | undefined) => context.members.every((m) => list?.some((x) => x.memberId === m.memberId));
+    // What was not read yet, or failed, is read again: a member whose restrictions are not known is not a member without any.
+    const own = (restrictions.isFetching || !known(restrictions.data) ? (await restrictions.refetch({ cancelRefetch: false })).data : restrictions.data) ?? [];
+    // The service already says in the list which restrictions the dish conflicts with, whoever they are of.
+    const list = dishes.isFetching || !known(own) ? (await dishes.refetch({ cancelRefetch: false })).data : dishes.data;
+    const r = list?.find((d) => d.recipeId === picked.recipeId) ?? picked;
+    const restricted = !known(own) || own.some((x) => x.diet || x.excludedAllergens.length > 0);
+    // The details tell what conflicts, as in "Contém leite (creme de leite)": only a family without restrictions skips them.
     const info = r.warnings.length === 0 && !restricted ? undefined : await (r.itemKind === 'food' ? gateway.getFood : gateway.getRecipe)(context.familyId, r.recipeId).catch(() => undefined);
-    // Without the details, the conflict that the list already tells still asks first.
-    const conflicts = info || r.warnings.length === 0 ? restrictionWarnings(info, restrictions, context) : [dishNotice({ ...r, meals: [] }, meal, context.members, restrictions)!];
+    // A conflict of the list that the details do not explain still asks first.
+    const explained = (code: string) => {
+      const [kind, id = ''] = code.split(':');
+      return !!info && own.some((x) => context.members.some((m) => m.memberId === x.memberId) && (kind === 'diet' ? x.diet === id && info.notForDiets.includes(id) : x.excludedAllergens.includes(id) && info.allergens.includes(id)));
+    };
+    const others = dishNotice({ warnings: r.warnings.filter((code) => !explained(code)), meals: [] }, meal, context.members, own);
     const reasons = [
       ...(r.meals.length > 0 && !servesMeal(r, meal) ? [t.menu.incompatibleMeal(r.meals.map(mealInText).join(', '), mealInText(meal))] : []),
-      ...conflicts,
+      ...restrictionWarnings(info, own, context),
+      ...(others ? [others] : []),
     ];
     if (reasons.length > 0) setConfirm({ dish: r, reasons });
     else onPicked(r.recipeId);
@@ -125,7 +135,7 @@ function EmptyMeal({ context, menuId, slot, back }: { readonly context: MenuCont
   const dishes = useDishes(context);
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
   const [open, setOpen] = useState(true);
-  const { pick, dialog } = useRecipePick(context, slot.meal, restrictions.data ?? [], (recipeId) => void choose(recipeId));
+  const { pick, dialog } = useRecipePick(context, slot.meal, dishes, restrictions, (recipeId) => void choose(recipeId));
   const choose = async (recipeId: string) => {
     const done = await action.run(() => gateway.updateMeal(context.familyId, menuId, { ...slot, recipeId }));
     if (!done.ok) return;
@@ -193,7 +203,7 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   const dish = useDishInfo(context, shown.recipeId, shown.itemKind === 'food');
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
   const targets = useTargets(context, member.memberId);
-  const { pick, dialog } = useRecipePick(context, meal.meal, restrictions.data ?? [], (recipeId) => void ask({ recipeId, recalculate: [] }, []));
+  const { pick, dialog } = useRecipePick(context, meal.meal, dishes, restrictions, (recipeId) => void ask({ recipeId, recalculate: [] }, []));
 
   /** Asks the service how the meal would be; `keep` are the members whose changes still count. */
   const ask = async (change: Pick<Recalculated, 'recipeId' | 'recalculate'>, keep: ReadonlyArray<string>) => {

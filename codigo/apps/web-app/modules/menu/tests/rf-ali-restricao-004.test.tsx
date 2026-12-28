@@ -62,4 +62,59 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     expect(confirm.textContent).toContain('Marina');
     expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
   });
+
+  const members = async () => {
+    const state = await stateWithDraft();
+    const fake = createFakeMenuGateway(state);
+    const context = (await fake.getContext())!;
+    return { state, fake, idOf: (name: string) => context.members.find((m) => m.displayName.startsWith(name))!.memberId };
+  };
+  const pickCurry = async (trigger = 'Trocar a receita') => {
+    await click(trigger);
+    fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Frango ao curry com arroz/ }));
+  };
+  const question = () => screen.findByRole('alertdialog', { name: 'Usar “Frango ao curry com arroz” no jantar?' });
+  const DINNER = `/menu/meal?week=${NEXT_WEEK}&date=2026-12-16&meal=dinner`;
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem as restrições de ninguém, o que a lista sabe do prato ainda pede confirmação', async () => {
+    const { state } = await members();
+    const h = await renderMenu(DINNER, { state, gateway: { getRestrictions: () => Promise.reject(new Error('unavailable')) } });
+    await pickCurry();
+    const confirm = await question();
+    expect(confirm.textContent).toMatch(/leite/i);
+    expect(confirm.textContent).toMatch(/vegetariana/i);
+    expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem as restrições de uma pessoa só, o conflito dela continua na pergunta', async () => {
+    const { state, fake, idOf } = await members();
+    const marina = idOf('Marina');
+    await renderMenu(DINNER, { state, gateway: { getRestrictions: (familyId, memberId, call) => (memberId === marina ? Promise.reject(new Error('unavailable')) : fake.getRestrictions(familyId, memberId, call)) } });
+    await pickCurry();
+    const confirm = await question();
+    expect(confirm.textContent).toContain('atenção à intolerância à lactose de Guilherme');
+    expect(confirm.textContent).toMatch(/vegetariana/i);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: a escolha feita antes de as restrições carregarem espera por elas', async () => {
+    const { state, fake } = await members();
+    let release = () => {};
+    const loaded = new Promise<void>((resolve) => (release = resolve));
+    const h = await renderMenu(DINNER, { state, gateway: { getRestrictions: (familyId, memberId, call) => loaded.then(() => fake.getRestrictions(familyId, memberId, call)) } });
+    await pickCurry();
+    expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
+    release();
+    expect((await question()).textContent).toContain('Não combina com a dieta vegetariana de Marina');
+    expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: "Escolher" na refeição vazia também pergunta sem as restrições', async () => {
+    const { state } = await members();
+    const menu = state.menus[NEXT_WEEK]!;
+    state.menus[NEXT_WEEK] = { ...menu, meals: menu.meals.filter((m) => !(m.date === '2026-12-16' && m.meal === 'dinner')) };
+    const h = await renderMenu(DINNER, { state, gateway: { getRestrictions: () => Promise.reject(new Error('unavailable')) } });
+    await pickCurry('Escolher a receita');
+    expect((await question()).textContent).toMatch(/leite/i);
+    expect(h.calls.updateMeal).not.toHaveBeenCalled();
+  });
 });
