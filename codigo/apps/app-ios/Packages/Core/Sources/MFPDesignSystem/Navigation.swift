@@ -455,19 +455,52 @@ extension View {
     /// Swiping the content sideways moves to the next or the previous page of a sequence (the diary's day, the menu's
     /// week; RF-ALI-DIARIO-002 C06, RF-ALI-CARDAPIO-008 C03, DEC-526): right to left is `onNext`, left to right
     /// `onPrevious`. Only a clearly horizontal drag counts, so vertical scrolling and the rows' taps stay as they were;
-    /// the arrows remain for who does not swipe.
+    /// the arrows remain for who does not swipe. The drag takes the touch from the row under the finger: lifting it over
+    /// a meal does not open the meal.
     public func mfpSwipePages(onPrevious: (() -> Void)?, onNext: (() -> Void)?) -> some View {
-        simultaneousGesture(
-            DragGesture(minimumDistance: 24, coordinateSpace: .local).onEnded { v in
-                switch MfpSwipe.page(v.translation) {
-                case .next: onNext?()
-                case .previous: onPrevious?()
-                case nil: break
-                }
+        #if os(iOS)
+        gesture(MfpSidewaysPan { t in
+            switch MfpSwipe.page(t) {
+            case .next: onNext?()
+            case .previous: onPrevious?()
+            case nil: break
             }
-        )
+        })
+        #else
+        self
+        #endif
     }
 }
+
+#if os(iOS)
+/// A pan that only begins sideways. As a recognizer of its own it cancels the touch of the button under the finger, which
+/// a simultaneous `DragGesture` does not, and leaves every other direction to the scroll view.
+private struct MfpSidewaysPan: UIGestureRecognizerRepresentable {
+    let onEnded: (CGSize) -> Void
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else { return true }
+            let v = pan.velocity(in: pan.view)
+            return abs(v.x) > abs(v.y) * 1.5
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        guard recognizer.state == .ended else { return }
+        let t = recognizer.translation(in: recognizer.view)
+        onEnded(CGSize(width: t.x, height: t.y))
+    }
+}
+#endif
 
 /// The page a sideways drag asks for (`mfpSwipePages`): at least 60 pt across and clearly more across than down.
 public enum MfpSwipe: Equatable, Sendable {

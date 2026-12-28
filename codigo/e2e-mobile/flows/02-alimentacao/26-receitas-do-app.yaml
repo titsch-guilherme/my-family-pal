@@ -3,10 +3,11 @@ name: "[RF-ALI-RECEITA-010] 26 receitas do app"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 26 — As receitas do app (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
+# Jornada 26 — As receitas do app (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
 # família, chega às receitas que o deploy carregou pela tela Receitas vazia, filtra, lê uma e a adiciona à família. Nada é
 # simulado. Porte da jornada web 02/17.
 #
