@@ -34,15 +34,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Regra do app | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C01 Regra do app | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C02 Limite de chamadas | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C02 Limite de chamadas | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C03 Texto dos dados não é instrução | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C03 Texto dos dados não é instrução | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C04 Resposta longa | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C04 Resposta longa | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C05 Não gasta o teto do assistente | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C01 Regra do app | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C01 Regra do app | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Limite de chamadas | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Limite de chamadas | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C03 Texto dos dados não é instrução | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C03 Texto dos dados não é instrução | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C04 Resposta longa | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C04 Resposta longa | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C05 Não gasta o teto do assistente | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
 
 ## 2. Execuções
 
@@ -50,7 +50,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 
 ## 3. RNF verificados junto
 

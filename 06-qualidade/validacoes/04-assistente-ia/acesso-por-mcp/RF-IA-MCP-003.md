@@ -51,8 +51,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Aviso | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C02 Sem aceite não funciona | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
-| C02 Sem aceite não funciona | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C02 Sem aceite não funciona | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Sem aceite não funciona | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C03 Aceite registrado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -61,7 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Voltar atrás | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C04 Voltar atrás | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C04 Voltar atrás | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C04 Voltar atrás | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -75,7 +75,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 
 ## 3. RNF verificados junto
 
