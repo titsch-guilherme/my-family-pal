@@ -14001,14 +14001,14 @@
       "ssim": 0.9996,
       "layout": 1,
       "cor": 0.999,
-      "conteudo": 0.6471,
+      "conteudo": 0.6469,
       "aderencia": 0.9996,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "229ad04f18",
-      "comparado_em": "2026-12-26T15:45:28"
+      "sha": "2cde7b2646",
+      "comparado_em": "2026-12-28T07:48:58"
     },
     {
       "arquivo": "web-dependente-remover-compact.png",
@@ -16576,15 +16576,15 @@
       "diff_img": "diff-web-preferencias-som-descanso-compact.png",
       "ssim": 0.9997,
       "layout": 1,
-      "cor": 0.9996,
-      "conteudo": 0.5998,
+      "cor": 0.9997,
+      "conteudo": 0.6002,
       "aderencia": 0.9998,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "229ad04f18",
-      "comparado_em": "2026-12-26T15:47:20"
+      "sha": "2cde7b2646",
+      "comparado_em": "2026-12-28T07:48:59"
     },
     {
       "arquivo": "web-preferencias-treinos-compact.png",
@@ -16599,15 +16599,15 @@
       "diff_img": "diff-web-preferencias-treinos-compact.png",
       "ssim": 0.9995,
       "layout": 1,
-      "cor": 0.9996,
-      "conteudo": 0.6588,
+      "cor": 0.9998,
+      "conteudo": 0.659,
       "aderencia": 0.9997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "229ad04f18",
-      "comparado_em": "2026-12-26T15:47:21"
+      "sha": "2cde7b2646",
+      "comparado_em": "2026-12-28T07:49:00"
     },
     {
       "arquivo": "web-preferencias-treinos-erro-compact.png",
@@ -16622,15 +16622,15 @@
       "diff_img": "diff-web-preferencias-treinos-erro-compact.png",
       "ssim": 0.9965,
       "layout": 1,
-      "cor": 0.9997,
-      "conteudo": 0.6667,
+      "cor": 0.9998,
+      "conteudo": 0.6669,
       "aderencia": 0.9982,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "229ad04f18",
-      "comparado_em": "2026-12-26T15:47:22"
+      "sha": "2cde7b2646",
+      "comparado_em": "2026-12-28T07:49:02"
     },
     {
       "arquivo": "web-preferencias-unidades-compact.png",
