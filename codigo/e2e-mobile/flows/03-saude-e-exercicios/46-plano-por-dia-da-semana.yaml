@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-006][RF-SAU-TREINO-010] 46 plano por dia da semana"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 46 — Plano por dia da semana (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta vazia cria um
+# Jornada 46 — Plano por dia da semana (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta vazia cria um
 # plano por estrutura e três treinos, muda o plano para os dias da semana com A na segunda, B na quarta e C na sexta e,
 # depois, deixa hoje de folga e o treino B para amanhã às 18:00. Nada é simulado.
 #
@@ -202,6 +203,10 @@ onFlowComplete:
     env:
       CAMPO: "Horário de ${output.amanha}"
 - inputText: "18:00"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - waitForAnimationToEnd
 - runFlow:

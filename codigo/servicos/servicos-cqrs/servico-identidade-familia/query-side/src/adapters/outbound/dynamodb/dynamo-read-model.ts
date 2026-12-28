@@ -7,7 +7,7 @@ import type { DocumentClientLike } from './document-client.ts';
 //   FAMILY#<familyId>   VIEW   family document (members, invites, version)
 //   USER#<userId>       VIEW   account document (current family pointer)
 //   USER#<userId>       ACCESS#<clientId>   last use of each app client (written by the pre token trigger, not projected)
-//   USER#<userId>       MCPUSE#<connectionId>   last use of each client of the MCP (written by its server, not projected)
+//   USER#<userId>       MCPUSE#<connectionId>   last use of each client of the MCP (written by the MCP gate of the command side, not projected)
 //   PREVIEW#<hash>      VIEW   public invite preview (only while the invite is open)
 
 const familyKey = (familyId: string) => ({ PK: `FAMILY#${familyId}`, SK: 'VIEW' });
@@ -132,6 +132,17 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory, A
     // The account goes last: a retry after a failure in the middle still finds it and finishes.
     for (const { PK, SK } of own?.Items ?? []) if (SK !== userKey(userId).SK) await this.#delete({ PK, SK });
     await this.#delete(userKey(userId));
+  }
+
+  async listMcpUses(userId: string) {
+    const out = (await this.#client.send(
+      new QueryCommand({
+        TableName: this.#table,
+        KeyConditionExpression: 'PK = :pk AND begins_with(SK, :use)',
+        ExpressionAttributeValues: { ':pk': userKey(userId).PK, ':use': MCP_USE },
+      }),
+    )) as { Items?: McpUseView[] } | undefined;
+    return (out?.Items ?? []).map(({ connectionId, lastUsedAt }) => ({ userId, connectionId, lastUsedAt }));
   }
 
   getPreview(tokenHash: string) {

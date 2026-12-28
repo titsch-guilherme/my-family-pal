@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-MCP-003-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-003
@@ -8,7 +8,7 @@ componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia]
 base: 77e20cadb3675f71
-atualizado: 2026-12-22
+atualizado: 2026-12-28
 ---
 
 # RF-IA-MCP-003 · servico-identidade-familia — Aviso e aceite antes de conectar
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | RF `RF-IA-MCP-003` (e4497d10→e3228999) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/family/commands/AcceptMcpNotice.v1.json` (novo); Contrato `codigo/contratos/family/commands/WithdrawMcpNotice.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo) |
+| 2026-12-28 | status a fazer → em implementação |  |

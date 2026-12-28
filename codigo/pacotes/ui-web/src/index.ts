@@ -156,6 +156,7 @@ export {
 } from './overlays.tsx';
 export { PasswordDialog, type PasswordDialogProps } from './password-dialog.tsx';
 export { ModuleScene, type ModuleSceneName, type ModuleSceneProps } from './module-scene.tsx';
+export { Slider, snapToBar, type SliderProps } from './slider.tsx';
 export { BrandArt, BrandLogo, BrandSymbol, EntryForm, EntryScreen, type EntryFormProps, type EntryScreenProps } from './brand.tsx';
 export {
   Chip,

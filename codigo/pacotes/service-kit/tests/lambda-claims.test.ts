@@ -49,6 +49,18 @@ describe('claims do autorizador JWT (API Gateway HTTP API) via @fastify/aws-lamb
     expect(actor.familyId).toBeUndefined();
   });
 
+  it('reads what the authorizer of the MCP server verified, and with which AI client (ADR-0084 §8)', async () => {
+    const { handler } = build();
+    const event = eventFor({});
+    const behind = (authorizer: object) => ({ ...event, requestContext: { ...event.requestContext, authorizer } }) as unknown as APIGatewayProxyEventV2;
+    const lambda = { 'mfp:uid': 'u-1', 'mfp:memberships': 'fam-1:member', 'mfp:mcp-client': 'Claude' };
+    const byMcp = (await handler(behind({ lambda }), context)) as { body: string };
+    expect(JSON.parse(byMcp.body)).toMatchObject({ userId: 'u-1', familyId: 'fam-1', roles: ['member'], type: 'user', origin: { via: 'mcp', client: 'Claude' } });
+    const byApp = (await handler(eventFor({ 'mfp:uid': 'u-1' }, { 'mfp:mcp-client': 'Claude' }), context)) as { body: string };
+    expect(JSON.parse(byApp.body)).not.toHaveProperty('origin');
+    expect(await handler(behind({ lambda: null }), context)).toMatchObject({ statusCode: 401 });
+  });
+
   it('active family from the X-Family-Id header (checked against the memberships) or single membership', async () => {
     const { handler } = build();
     const active = (await handler(

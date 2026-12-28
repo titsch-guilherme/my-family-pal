@@ -1,7 +1,7 @@
 // API pública de @mfp/service-kit (ADR-0033).
 export { createServiceApp, type ServiceAppOptions } from './app.ts';
 export { LAMBDA_OPTIONS } from './lambda.ts';
-export type { Actor, ActorType, FamilyRole, LocalIdentity, RequestContext, ServiceApp, ServiceInfo, ServiceSide } from './context.ts';
+export type { Actor, ActorOrigin, ActorType, FamilyRole, LocalIdentity, RequestContext, ServiceApp, ServiceInfo, ServiceSide } from './context.ts';
 export { assertFamilyAdmin, assertFamilyMember, roleInFamily } from './authz.ts';
 export {
   ConflictError,
@@ -38,7 +38,7 @@ export {
   type WorkerLogger,
   type WorkerOptions,
 } from './worker.ts';
-export { CLAIM_MEMBERSHIPS, CLAIM_UID, FAMILY_HEADER, buildActor, parseMemberships } from './plugins/auth-context.ts';
+export { CLAIM_MCP_CLIENT, CLAIM_MEMBERSHIPS, CLAIM_UID, FAMILY_HEADER, buildActor, parseMemberships } from './plugins/auth-context.ts';
 export { PROBLEM_CONTENT_TYPE, buildProblem, sendProblem, type ServiceProblem } from './plugins/error-handler.ts';
 export {
   commandResponse,

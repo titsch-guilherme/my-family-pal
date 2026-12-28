@@ -621,6 +621,8 @@ const handlersOf = (deps: QueryDeps) => {
             assessmentId: e.assessmentId,
             isGoalInitial: q.goalId ? e.id === initialOf : initials.has(e.id),
             ...(initials.has(e.id) && q.goalId && e.id !== initialOf ? { isOtherGoalInitial: true } : {}),
+            // Decided when the entry was written: a client cannot tell from the values, which may be corrected (DIV-2336).
+            ...(q.goalId ? {} : { goalIds: e.goalIds }),
             createdBy: authorOf(e.createdBy),
             createdAt: e.createdAt,
             editedBy: e.editedBy && authorOf(e.editedBy),

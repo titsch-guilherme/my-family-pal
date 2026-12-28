@@ -3,6 +3,7 @@ name: "[RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-TR
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -93,9 +94,17 @@ onFlowComplete:
     text: "[0-9]+:[0-9]{2} de treino"
 - evalScript: ${output.relogio = maestro.copiedText}
 # O nome ocupa a linha toda na leitura de tela, mas o toque vale só sobre o texto, à esquerda.
-- tapOn:
-    text: "Rosca direta"
-    point: "15%,50%"
+# Um toque com o descanso ainda subindo se perde: toca de novo enquanto a execução estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Pular descanso"
+    commands:
+      - tapOn:
+          text: "Rosca direta"
+          point: "15%,50%"
+      - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Ilustração do exercício"
     timeout: 20000
@@ -184,6 +193,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Encolhimento com halteres.*"
     timeout: 20000
+# O teclado cobre a lista desta folha, e o toque no resultado cairia na sugestão de palavra.
+- runFlow: ../../subflows/fechar-teclado.yaml
 - waitForAnimationToEnd
 - tapOn: "Encolhimento com halteres.*"
 - extendedWaitUntil:
