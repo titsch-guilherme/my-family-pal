@@ -848,6 +848,7 @@
       "en-US": "Back",
       "pt-BR": "Voltar",
       "destinos": [
+        "android:account",
         "android:family",
         "ios:family",
         "web:family",
@@ -1487,7 +1488,6 @@
       "en-US": "E-mail",
       "pt-BR": "E-mail",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1496,7 +1496,6 @@
       "en-US": "Password",
       "pt-BR": "Senha",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1505,7 +1504,6 @@
       "en-US": "Sign in with e-mail",
       "pt-BR": "Entrar com e-mail",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1514,7 +1512,6 @@
       "en-US": "Incorrect e-mail or password.",
       "pt-BR": "E-mail ou senha incorretos.",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1523,7 +1520,6 @@
       "en-US": "Test accounts only in this environment.",
       "pt-BR": "Só para contas de teste neste ambiente.",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -23654,7 +23650,6 @@
         "No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos."
       ],
       "destinos": [
-        "android:family",
         "ios:family"
       ]
     },
@@ -23668,6 +23663,7 @@
         "No seu perfil, na tela Família, toque em Excluir conta e confirme com a sua senha ou entrando de novo com Google. A conta e os seus dados na família são excluídos."
       ],
       "destinos": [
+        "android:family",
         "web:family"
       ],
       "nota": "O mesmo FAQ, para o app que já confirma \"Excluir conta\" com a senha atual (RF-IDF-AUTH-010, DIV-2194). Android e iPhone passam para este texto no PR que levar a senha a eles, e o último tira about.faqAccountAnswers (RN-IDF-SOBRE-007)."
@@ -24212,6 +24208,7 @@
       "pt-BR": "Senha trocada. Saímos da sua conta nos outros aparelhos.",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"
@@ -24222,6 +24219,7 @@
       "pt-BR": "Trocar senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"
@@ -24339,6 +24337,7 @@
       "pt-BR": "Entrar com e-mail e aceitar",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:family"

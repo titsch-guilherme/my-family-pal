@@ -1,5 +1,9 @@
 package com.myfamilypal.feature.foods
 
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryFormat
+import com.myfamilypal.feature.foods.adapters.inbound.FoodsFormat
+import com.myfamilypal.feature.foods.domain.Measure
+import org.robolectric.RuntimeEnvironment
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -28,6 +32,8 @@ class RfAliAlimento010Test : FoodsScreenTest() {
         s.click("Medida")
         s.clickLast("colher de sopa (15 mL)", substring = true)
         s.type("Quanto?", "2")
+        // The line reads the measure in the language of the app, in the plural (DIV-2033).
+        s.exists("2 colheres de sopa · 30 mL", substring = true)
         s.clickLast("Registrar")
         val entry = s.logged().last()
         assertEquals("tablespoon", entry.measureName)
@@ -48,5 +54,17 @@ class RfAliAlimento010Test : FoodsScreenTest() {
         assertEquals("pote pequeno", added.name)
         assertEquals(45.0, added.baseAmount)
         s.exists("1 pote pequeno")
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-010) a medida sem nome é porção no alimento e em Quanto (DIV-2224)`() {
+        val res = RuntimeEnvironment.getApplication().resources
+        val portion = Measure("medida-1", "serving", baseAmount = 50.0)
+        assertEquals("porção", FoodsFormat.measureName(res, portion))
+        assertEquals("porção", FoodsFormat.defaultMeasureName(res, "serving"))
+        assertEquals("porção (50 g)", DiaryFormat.measureOption(res, portion, liquid = false))
+        s.measures("alimento-granola-caseira")
+        s.click("Medida")
+        s.absent("porção padrão", substring = true)
     }
 }

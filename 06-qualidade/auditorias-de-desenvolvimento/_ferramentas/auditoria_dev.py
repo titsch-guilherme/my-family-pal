@@ -287,6 +287,16 @@ def cmd_testes(a) -> None:
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
+            if titulos and na_pasta(s["pasta"], JORNADAS_MOBILE):   # antes da junção: só o que rodou agora
+                for x in marcar_avisos(saida, pasta_saida):
+                    print(f"  AVISO: {x}")
+                try:
+                    n = registrar_tentativas(saida, meta, s["componente"], {titulos[j] for j in pedidas or titulos})
+                    print(f"  tentativas registradas: {n} em {os.path.join(raiz_imagens(), TENTATIVAS)}")
+                    if (onde := guardar_falha(saida, pasta_saida, meta, s["componente"])):
+                        print(f"  falha guardada em {onde}")
+                except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
+                    print(f"  AVISO: tentativas não registradas ({e})")
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)
@@ -333,6 +343,11 @@ def juntar_junit(arquivos: list[str], saida: str) -> None:
     ET.ElementTree(raiz_xml).write(saida, encoding="utf-8", xml_declaration=True)
 
 
+def avisos_do_caso(tc) -> list[str]:
+    """Os avisos que `marcar_avisos` pôs na jornada."""
+    return [l[len("AVISO: "):] for s in tc.findall("system-out") for l in (s.text or "").splitlines() if l.startswith("AVISO: ")]
+
+
 def casos_junit(arq: str) -> list[dict]:
     try:
         r = ET.parse(arq).getroot()
@@ -348,7 +363,8 @@ def casos_junit(arq: str) -> list[dict]:
             st = "passou"
         nome = tc.get("name", "")
         classe = tc.get("classname", "")
-        out.append({"nome": nome, "classe": classe, "status": st, "tempo": tc.get("time", "")})
+        avisos = avisos_do_caso(tc)
+        out.append({"nome": nome, "classe": classe, "status": st, "tempo": tc.get("time", ""), **({"avisos": avisos} if avisos else {})})
     return out
 
 
@@ -2018,6 +2034,97 @@ def jornadas_sem_resultado(mod: str, s: dict, arq: str) -> list[str]:
     return [j for j, titulo in jornadas_da_suite(mod, s).items() if titulo not in nomes]
 
 
+# Os adaptadores simulados de cada app: fora do app de dev, mas dentro do que a suíte `mock` do Maestro abre.
+# A sessão simulada mora no núcleo: a `01/01-primeiro-acesso`, que cobre o código comum, abre o app de dev e não passa por ela.
+SIMULADOS = {"and": (f"{RAIZ_COMP['app-android']}/app/src/mock", f"{RAIZ_COMP['app-android']}/core/auth/fake/src/main"),
+             "ios": (f"{RAIZ_COMP['app-ios']}/MyFamilyPalMock", f"{RAIZ_COMP['app-ios']}/Packages/Core/Sources/MFPAuthFakes")}
+TENTATIVAS = "tentativas-das-jornadas.jsonl"   # na pasta das imagens, fora do repositório: sobrevive à worktree
+
+
+FALHAS, FALHAS_GUARDADAS = "falhas-das-jornadas", 40   # rodadas com falha que ficam em cada Mac
+
+
+def guardar_falha(xml: str, pasta: str, meta: dict, comp: str) -> str:
+    """Copia o JUnit, as capturas e os registros de uma rodada que falhou para fora da worktree; devolve a pasta, ou "".
+
+    A rodada seguinte apaga a pasta da suíte (DEC-2384). Os vídeos não vão, e só ficam as últimas `FALHAS_GUARDADAS`.
+    """
+    if not meta["codigo_saida"] and not resumo_junit([xml])["falhou"]:
+        return ""
+    raiz_f = os.path.join(raiz_imagens(), FALHAS)
+    destino = os.path.join(raiz_f, f"{re.sub(r'[^0-9T]', '', meta['data'])}-{comp}-{meta['sha'][:9]}-{os.getpid()}")
+    if os.path.isdir(pasta):
+        shutil.copytree(pasta, destino, ignore=shutil.ignore_patterns("*.mp4", "*.mov"))
+    os.makedirs(destino, exist_ok=True)
+    if os.path.exists(xml):
+        shutil.copy2(xml, os.path.join(destino, "resultado.xml"))
+    for velha in sorted(os.listdir(raiz_f))[:-FALHAS_GUARDADAS]:
+        shutil.rmtree(os.path.join(raiz_f, velha), ignore_errors=True)
+    return destino
+
+
+# A jornada que seguiu por um contorno grava a captura `aviso-<nome>-<campo>`: passou, mas não prova o caso do contorno.
+AVISOS_DA_JORNADA = {"sem-teclado": "seguiu sem o teclado do simulador no campo {campo}: esta rodada não prova a ação acima do teclado "
+                                    "(RF-APP-TELA-001 C02), que no iPhone fica com o KeyboardAndSheetUITests (DEC-2385)"}
+
+
+def marcar_avisos(xml: str, pasta: str) -> list[str]:
+    """Põe no JUnit (`system-out` da jornada) os avisos que a rodada deixou em `pasta`, para irem com o resultado (DEC-2385)."""
+    achados: dict[str, set[str]] = {}
+    for p in sorted(Path(pasta).rglob("aviso-*.png")):
+        nome = next((n for n in AVISOS_DA_JORNADA if p.stem.startswith(f"aviso-{n}")), None)
+        if nome:   # <pasta>/<data>/<nome do fluxo>/takeScreenshot/<captura>.png
+            fluxo = p.parent.parent.name if p.parent.name == "takeScreenshot" else p.parent.name
+            achados.setdefault(fluxo, set()).add(AVISOS_DA_JORNADA[nome].format(campo=p.stem[len(f"aviso-{nome}-"):] or "?"))
+    if not achados or not casos_junit(xml):
+        return []
+    chave, arvore, out = (lambda s: re.sub(r"[\W_]", "", s)), ET.parse(xml), []
+    casos = list(arvore.getroot().iter("testcase"))
+    for fluxo, avisos in achados.items():
+        dele = [tc for tc in casos if chave(tc.get("name", "")) == chave(fluxo)] or casos   # sem saber de qual é, vale para todas
+        for tc in dele:
+            ET.SubElement(tc, "system-out").text = "\n".join(f"AVISO: {a}" for a in sorted(avisos))
+            out += [f"{tc.get('name', '')}: {a}" for a in sorted(avisos)]
+    arvore.write(xml, encoding="utf-8", xml_declaration=True)
+    return out
+
+
+def avisos_das_jornadas(jornadas: list[tuple[str, str]], resultados=None) -> list[str]:
+    """Os avisos guardados com o resultado das jornadas pedidas: (componente, módulo)."""
+    resultados = resultados or carregar_testes
+    return [f"jornada {c['nome']} em {ROTULO_COMP[comp]}: {a}" for comp, mod in jornadas
+            for c in resultados(mod)["casos_de_jornada"].get(comp, []) for a in c.get("avisos", [])]
+
+
+def registrar_tentativas(xml: str, meta: dict, comp: str, titulos: set[str]) -> int:
+    """Acrescenta uma linha por jornada rodada, com o resultado, o tempo e o motivo da falha (DEC-2384); devolve quantas.
+
+    `titulos`: as jornadas que a rodada pediu. A que não chegou ao XML entra como `sem resultado`. O tempo do build vem de
+    `MFP_BUILD_S` (segundos), que quem compilou o app põe no ambiente; sem ele, fica nulo.
+    """
+    aparelho = os.environ.get({"app-android": "MFP_ANDROID_DEVICE", "app-ios": "MFP_IOS_DEVICE"}[comp], "")
+    build = os.environ.get("MFP_BUILD_S", "")
+    base = {"data": meta["data"], "sha": meta["sha"], "componente": comp, "maquina": os.uname().nodename, "aparelho": aparelho,
+            "carga": round(os.getloadavg()[0], 1), "build_s": int(build) if build.isdigit() else None}
+    try:
+        casos = list(ET.parse(xml).getroot().iter("testcase"))
+    except (ET.ParseError, FileNotFoundError):
+        casos = []
+    linhas = []
+    for tc in casos:
+        falha = next((f for f in (tc.find("failure"), tc.find("error")) if f is not None), None)
+        motivo = "" if falha is None else (falha.get("message") or falha.text or "sem mensagem").strip()[:300]
+        linhas.append({**base, "jornada": tc.get("name", ""), "resultado": "passou" if falha is None else "falhou",
+                       "tempo_s": float(tc.get("time") or 0), "motivo": motivo, "avisos": avisos_do_caso(tc)})
+    for t in sorted(titulos - {l["jornada"] for l in linhas}):
+        linhas.append({**base, "jornada": t, "resultado": "sem resultado", "tempo_s": 0.0, "avisos": [], "motivo": f"o comando saiu com {meta['codigo_saida']}"})
+    destino = os.path.join(raiz_imagens(), TENTATIVAS)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with open(destino, "a", encoding="utf-8") as f:   # uma escrita só: threads do mesmo Mac gravam no mesmo arquivo
+        f.write("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in linhas))
+    return len(linhas)
+
+
 def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, pedidas: set[str]) -> dict:
     """Junta em `arq` a rodada de algumas jornadas ao resultado anterior da suíte e devolve o `meta.json` do conjunto.
 
@@ -2059,6 +2166,28 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
             "jornadas": shas, **({"saida_de": sorted(de)} if de else {})}
 
 
+def suite_mock_mudou(sha: str, s: dict) -> bool | None:
+    """Se algo que a suíte da variante `mock` do Maestro usa mudou depois de `sha`; None nas outras suítes (DEC-2380).
+
+    Ela roda `maestro test flows/<pasta>` direto. Conta o que a plataforma dela executa (roteiros, subflows e scripts, com o
+    `config.yaml`), os adaptadores simulados do app e os módulos de cliente que citam os RFs dos títulos ou desenham as
+    seções abertas. Sem módulo conhecido, conta o app inteiro.
+    """
+    m = re.search(r"\bmaestro\b.*\btest (flows/[\w-]+)", s.get("comando", "")) if s.get("pasta") == JORNADAS_MOBILE else None
+    plat = PLATAFORMAS_UI.get(s["componente"])
+    if not m or plat not in SIMULADOS:
+        return None
+    jp, cob = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), _ferramenta("cobertura_e2e", COBERTURA_E2E_PY)
+    fluxos = [f for f in sorted(Path(R, JORNADAS_MOBILE, m[1]).resolve().glob("*.yaml")) if cob.plataformas_da_jornada(f, plat)]
+    if not fluxos:
+        return None
+    arqs = frozenset().union(*(jp.percurso(f, plat)[0] for f in fluxos))
+    rfs = {rf for f in fluxos for nome in cob.nomes_da_jornada(f) for rf in re.findall(r"\[(RF-[A-Z0-9-]+)\]", nome)}
+    area = modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma).union(*(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
+    dela = {f"{JORNADAS_MOBILE}/config.yaml", *(os.path.relpath(a, Path(R).resolve()) for a in arqs)}
+    return _app_mudou(sha, tuple(sorted(dela | (area or set(RAIZ_PLAT[plat])))), plat=plat) or mudou_desde(sha, SIMULADOS[plat])
+
+
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
     """(o que impede a suíte de valer como prova, se ela falhou).
 
@@ -2078,8 +2207,10 @@ def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
         out.append(f"suíte {rot} ({mod[:2]}): o comando falhou (saída {saida}), embora nenhum dos {tot['total']} teste(s) do resultado tenha falhado")
     if tot["total"] and (faltam := jornadas_sem_resultado(mod, s, arq)):
         out.append(f"suíte {rot} ({mod[:2]}): resultado parcial, sem {len(faltam)} jornada(s): {', '.join(faltam)}")
-    if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
-        out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
+    velha = suite_mock_mudou(meta.get("sha", ""), s)
+    if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]) if velha is None else velha:
+        o_que = "a pasta mudou" if velha is None else "um roteiro dela ou o código das telas dela mudou"
+        out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; {o_que} depois)")
     return out, bool(tot["falhou"] or saida)
 
 
@@ -2194,16 +2325,129 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
     return list(dict.fromkeys(out))
 
 
-def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], base: str, resultados, pastas) -> list[str]:
-    """Bloqueios das jornadas do Maestro que o PR precisa passar numa plataforma (DEC-2020).
+PRIMEIRO_ACESSO = ("01-identidade-e-familia", "01-primeiro-acesso")   # a jornada curta que prova o código comum do app (DEC-2380)
 
-    `escolhidas`: {(módulo, jornada): motivos}, do `jornadas_do_pr.py`. O resultado vale enquanto o próprio PR não muda, depois
-    dele, a jornada, um subflow ou script por que ela passa ou o módulo de cliente do RF que a trouxe. O que veio da `main`
-    não o envelhece (como nas capturas, DEC-731). `resultados(módulo)`: o `carregar_testes`; `pastas(módulo, rf)`: `pastas_do_rf`.
+
+# A seção do app (ou o botão que só ela tem) e o módulo de cliente que a desenha: a jornada que toca nela depende dele, mesmo que o RF seja de outro.
+SECOES = {"Cardápio": "menu", "Lista de compras": "menu", "Receitas": "recipes", "Alimentos": "foods", "Diário": "foods",
+          "Treinos": "workouts", "Objetivos": "goals",
+          "Novo treino": "workouts", "Iniciar este treino": "workouts", "Criar: Criar um objetivo": "goals"}   # quem chega pela aba "Saúde" ou pelo Início
+ABRE_SECAO = re.compile(r"""(?:tapOn:\s*(?:\n\s*text:\s*)?|SECAO:\s*)["'](%s)["']\s*$""" % "|".join(SECOES), re.M)
+
+
+def codigo_do_app(f: str) -> bool:
+    """Se o arquivo entra no app que a jornada abre. Teste, variante `mock`, script e documento não o mudam."""
+    if na_pasta(f, RAIZ_COMP["app-android"]) and re.search(r"\.gradle\.kts$|\.versions\.toml$|/gradle\.properties$", f):
+        return True   # dependência e configuração da compilação
+    if na_pasta(f, RAIZ_COMP["app-android"]):
+        return bool(re.search(r"/src/(main|dev|debug|live)/", f))
+    if na_pasta(f, RAIZ_COMP["app-ios"]):
+        return not re.search(r"Tests/|/MyFamilyPalMock/|/scripts/|\.md$", f)
+    return True
+
+
+LOTE = "Lote de jornadas:"   # começo do assunto de cada merge da branch em que os PRs de um lote rodam juntos (DEC-2382)
+
+
+@functools.lru_cache(maxsize=None)
+def pontas_do_lote(sha: str) -> tuple[str, ...]:
+    """O SHA da rodada e, quando ele é de um lote, também cada merge do lote, cada PR que entrou nele e a `main` de partida."""
+    pontas = [sha]
+    while pontas[-1]:
+        pais, _, assunto = git("log", "-1", "--format=%P%x09%s", pontas[-1]).partition("\t")
+        if not assunto.startswith(LOTE) or len(pais.split()) != 2:
+            break
+        primeiro, pr = pais.split()
+        pontas += [pr, primeiro]
+    return tuple(pontas)
+
+
+@functools.lru_cache(maxsize=None)
+def _igual_na_plataforma(ref: str, f: str, plat: str) -> bool:
+    """Se o roteiro `f` executa em `plat` o mesmo que em `ref`: só mudou comentário, ou o que é da outra plataforma.
+
+    Ficam de fora os blocos com `when: platform` da outra e a etiqueta dela. Arquivo novo, apagado ou que não é YAML do
+    Maestro conta como mudado.
+    """
+    if not (na_pasta(f, JORNADAS_MOBILE) and f.endswith(".yaml") and "/" in f[len(JORNADAS_MOBILE) + 1:] and os.path.isfile(os.path.join(R, f))):
+        return False
+    antes = git("show", f"{ref}:{f}")
+    if not antes:
+        return False
+    jp, outra = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), {"and": "ios", "ios": "and"}[plat]
+
+    def executa(texto: str) -> list[str]:
+        linhas = [l.rstrip() for l in jp.linhas_da_plataforma(texto, plat)]
+        corpo = next((i for i, l in enumerate(linhas) if l.startswith("---")), 0)
+        return [l for i, l in enumerate(linhas) if i >= corpo or not re.fullmatch(rf"\s*-\s*{outra}", l)]
+
+    return executa(antes) == executa(rr.ler(f))
+
+
+def jornadas_alteradas(alterados, base: str, plat: str) -> set[str]:
+    """Os arquivos de `codigo/e2e-mobile` que o PR muda no que a plataforma executa, relativos à pasta."""
+    return {os.path.relpath(f, JORNADAS_MOBILE) for f in alterados if na_pasta(f, JORNADAS_MOBILE) and not _igual_na_plataforma(base, f, plat)}
+
+
+@functools.lru_cache(maxsize=None)
+def _app_mudou(sha: str, pastas: tuple, fora: tuple = (), plat: str = "") -> bool:
+    """Se o app ou o roteiro mudou nas `pastas` depois de `sha`, pelo PR ou pela `main`. SHA que o git não acha conta como mudado.
+
+    Na rodada de um lote (DEC-2382), cada PR entra sem o código dos outros: só conta o arquivo que não está como em nenhuma
+    das `pontas_do_lote`. Com `plat`, o roteiro que mudou só para a outra plataforma também não conta.
+    """
+    if not sha:
+        return True
+    onde = [*pastas, *(f":(exclude){p}" for p in fora)]
+    mudados = []
+    for p in pontas_do_lote(sha):
+        fs = _arquivos_mudados(p, onde)
+        mudados.append(fs if fs is None or not plat else {f for f in fs if not _igual_na_plataforma(p, f, plat)})
+    return None in mudados or any(codigo_do_app(f) for f in set.intersection(*mudados))
+
+
+def muda_codigo_comum(alterados, plat: str) -> bool:
+    """Se algum dos arquivos é código do app da plataforma fora dos módulos de cliente (sessão, navegação, rede...)."""
+    raiz, modulos = RAIZ_PLAT[plat][0], os.path.dirname(MODULOS_PLAT[plat])
+    return any(na_pasta(f, raiz) and not na_pasta(f, modulos) and codigo_do_app(f) for f in alterados)
+
+
+@functools.lru_cache(maxsize=None)
+def modulos_que_citam(plat: str) -> dict[str, set[str]]:
+    """RF → pastas dos módulos de cliente cujo código o cita: a tela de um RF pode morar em mais de um módulo."""
+    out: dict[str, set[str]] = {}
+    raiz = os.path.dirname(MODULOS_PLAT[plat])
+    for l in git("grep", "-Eo", "RF-[A-Z]+-[A-Z]+-[0-9]{3}", "--", raiz).splitlines():
+        arq, _, rf = l.rpartition(":")
+        if codigo_do_app(arq):
+            out.setdefault(rf, set()).add("/".join(arq.split("/")[:raiz.count("/") + 2]))
+    return out
+
+
+def modulos_das_secoes(arquivos, plat: str, linhas) -> set[str]:
+    """As pastas dos módulos cujas seções a jornada abre. `linhas(texto, plat)`: as do roteiro que a plataforma executa."""
+    nomes = {SECOES[n] for a in arquivos if a.suffix != ".js"
+             for n in ABRE_SECAO.findall("\n".join(linhas(a.read_text(encoding="utf-8"), plat)))}
+    return {MODULOS_PLAT[plat].format(m=m, M=m.capitalize()) for m in nomes}
+
+
+def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], resultados, pastas) -> list[str]:
+    """Bloqueios das jornadas do Maestro que o PR precisa passar numa plataforma (DEC-2020, DEC-2380).
+
+    `escolhidas`: {(módulo, jornada): motivos}, do `jornadas_do_pr.py`. `matriz`: as linhas do `cobertura-e2e.json`, com
+    `modulo`. O resultado vale enquanto não muda, no PR nem na `main`, a jornada, um subflow ou script por que ela passa ou
+    um módulo das telas dela: o dos RFs que ela cobre (pela matriz ou pelo título), os que citam esses RFs no código e os das
+    seções que ela abre. Entrar, convidar e trocar de conta são preparo e não contam. Jornada só de RF sem módulo próprio (ex.: a navegação) vence com o código
+    comum do app, e a que não tem dono conhecido, com o app inteiro. Nas outras, o código comum que mudou depois da rodada pede só a `PRIMEIRO_ACESSO`, que vence com ele.
+    `resultados(módulo)`: o `carregar_testes`; `pastas(módulo, rf)`: `pastas_do_rf`, em que o código comum vem com `fora`.
     """
     jp, cob = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), _ferramenta("cobertura_e2e", COBERTURA_E2E_PY)
     comp, out = COMP_DA_JORNADA[plat][0], []
-    for (mod, jornada), motivos in escolhidas.items():
+    app = tuple(RAIZ_PLAT[plat])
+    comum = (app, (os.path.dirname(MODULOS_PLAT[plat]),))
+
+    def confere(mod: str, jornada: str, motivos: list[str]) -> bool:
+        """Junta em `out` o que falta nela; True se vale, mas o código comum mudou depois da rodada."""
         arq = Path(R, JORNADAS_MOBILE, "flows", mod, f"{jornada}.yaml").resolve()
         titulo = (cob.nomes_da_jornada(arq) or [jornada])[0]
         casos = [c for c in resultados(mod)["casos_de_jornada"].get(comp, []) if c["nome"] == titulo]
@@ -2211,30 +2455,46 @@ def falta_das_jornadas(plat: str, escolhidas: dict, matriz: list[dict], base: st
         porque = f" — {'; '.join(motivos)}"
         if not casos:
             out.append(f"{rot}: sem resultado{porque}")
-            continue
+            return False
         if any(c["status"] != "passou" for c in casos):
             out.append(f"{rot}: não passou{porque}")
         arqs = jp.percurso(arq, plat)[0]
         dela = [*(os.path.relpath(a, Path(R).resolve()) for a in arqs),
                 *(f"{JORNADAS_MOBILE}/{p}" for p in jp.pecas_implicitas(arqs, plat))]   # rodar.sh, config.yaml: ninguém os cita
-        rfs = [m for m in motivos if any(l["rf"] == m for l in matriz)]
-        codigo = [(dela, [])] + [pastas(mod, rf) for rf in rfs]
-        if any(_mudou_no_pr(c["sha"], base, tuple(sorted(ps)), tuple(sorted(fora))) for c in casos for ps, fora in codigo):
-            out.append(f"{rot}: o PR mudou a jornada ou a tela depois da rodada{porque}")
+        rfs = {l["rf"] for l in matriz if l["plataforma"] == plat and l["situacao"] == "coberto"
+               and (l["modulo"], l.get("jornada")) == (mod, jornada)} | set(re.findall(r"\[(RF-[A-Z0-9-]+)\]", titulo))
+        onde = [pastas(mod, rf) for rf in sorted(rfs)]
+        dos_rfs = {p for ps, fora in onde if not fora for p in ps}
+        area = dos_rfs.union(modulos_das_secoes(arqs, plat, jp.linhas_da_plataforma), *(modulos_que_citam(plat).get(rf, ()) for rf in rfs))
+        vence_com_comum = not area or (mod, jornada) == PRIMEIRO_ACESSO or (not dos_rfs and any(rf.startswith("RF-APP-") for rf in rfs))
+        codigo = [(tuple(sorted({*dela, *area})), ()), *([comum] if vence_com_comum else [])]
+        if not area and not any(rf.startswith("RF-APP-") for rf in rfs):
+            codigo.append((app, ()))   # ninguém disse em que módulo ela mora (nem RF, nem seção): conta o app inteiro
+        if any(_app_mudou(c["sha"], *x, plat=plat) for c in casos for x in codigo):
+            out.append(f"{rot}: a jornada ou o código da área dela mudou depois da rodada{porque}")
+            return False
+        return not vence_com_comum and any(_app_mudou(c["sha"], *comum) for c in casos)
+
+    pedem = [f"{mod[:2]}/{j}" for (mod, j), motivos in escolhidas.items() if confere(mod, j, motivos)]
+    if pedem and PRIMEIRO_ACESSO not in escolhidas:
+        confere(*PRIMEIRO_ACESSO, [f"o código comum do app mudou depois da rodada de {', '.join(pedem)}"])
     return out
 
 
-def jornadas_do_portao(base: str, alterados: set[str], tocados: set[str], mapa: dict[str, str]) -> list[str]:
+def jornadas_do_portao(alterados: set[str], tocados: set[str], mapa: dict[str, str]) -> list[str]:
     """Os bloqueios de `falta_das_jornadas` no Android e no iOS, para o PR da worktree."""
     jp, out = _ferramenta("jornadas_do_pr", JORNADAS_DO_PR_PY), []
     matriz = jp.matriz_completa()
-    das_jornadas = {os.path.relpath(f, JORNADAS_MOBILE) for f in alterados if na_pasta(f, JORNADAS_MOBILE)}
     resultados = functools.lru_cache(maxsize=None)(carregar_testes)
+
+    def pastas(mod: str, rf: str, plat: str) -> tuple[list[str], list[str]]:
+        dono, _, cap = mapa.get(rf, "").partition("/")
+        return pastas_do_rf(dono or mod, rf, cap, plat)
+
     for plat in ("and", "ios"):
         muda_app = any(na_pasta(f, x) for f in alterados for x in RAIZ_PLAT[plat])
-        js, _ = jp.escolher(Path(R, JORNADAS_MOBILE), plat, das_jornadas, tocados, matriz, muda_app)
-        out += falta_das_jornadas(plat, js, matriz, base, resultados,
-                                  lambda mod, rf, plat=plat: pastas_do_rf(mod, rf, mapa.get(rf, "").partition("/")[2], plat))
+        js, _ = jp.escolher(Path(R, JORNADAS_MOBILE), plat, jornadas_alteradas(alterados, BASE_DO_PR or "", plat), tocados, matriz, muda_app, muda_codigo_comum(alterados, plat))
+        out += falta_das_jornadas(plat, js, matriz, resultados, functools.partial(pastas, plat=plat))
     return out
 
 
@@ -2401,6 +2661,8 @@ def qualidade_da_capacidade(mod: str, cap: str, d: dict, cfg: dict, sem_classe: 
         bloqueios, avisos = bloqueios + b, avisos + w
         if r["veredito"] == "adiado":
             avisos.append(f"{r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
+    # DEC-2385: a jornada que seguiu por um contorno passou, mas não prova o caso dele
+    avisos += [x for x in avisos_das_jornadas([(COMP_DA_JORNADA[p][0], mod) for p in ("and", "ios")]) if any(r["id"] in x for r in rfs)]
     bloqueios += [f"fechamento — {f[:260]}" for f in o_que_falta({"rfs": rfs})]
     return {"capacidade": f"{mod}/{cap}", "total": len(rfs), "completos": sum(r["veredito"] == "completo" for r in rfs),
             "adiados": sum(r["veredito"] == "adiado" for r in rfs), "bloqueios": list(dict.fromkeys(bloqueios)), "avisos": avisos}
@@ -2527,7 +2789,8 @@ def portao_de_codigo(a) -> None:
     plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in alterados for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
-    bloqueios += jornadas_do_portao(base, alterados, tocados, mapa)
+    bloqueios += jornadas_do_portao(alterados, tocados, mapa)
+    avisos += avisos_das_jornadas([(COMP_DA_JORNADA[p][0], m) for p in ("and", "ios") for m in mods])
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
     # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
     for rid in sorted(val.rfs_mudados(base)):

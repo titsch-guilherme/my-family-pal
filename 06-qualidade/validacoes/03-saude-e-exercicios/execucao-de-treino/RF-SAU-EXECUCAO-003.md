@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão
@@ -24,10 +24,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Remover série` | `da8c9b0f2cf1b73b` | E18 |
 | Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | E2 |
 | RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E18 |
-| RN | `RN-SAU-EXECUCAO-006` | `39b6ba4396569e47` | E21 |
+| RN | `RN-SAU-EXECUCAO-006` | `7ad015706cd0ac3e` | E22 |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E21 |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `2e7190b65ee6a863` | E22 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `bf699a3a9f545954` | E21 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E22 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E22 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E19 |
@@ -125,6 +125,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V15 | 2026-12-26 | só sau, web: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` dd2b310f→2e7190b6 | C01, C02, C03 | — | E22 |
 | V16 | 2026-12-26 | só and: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em and, ios | — | C01: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C02: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C03: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia | E22 |
 | V17 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios | — | C01: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C02: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia; C03: o cenário não mudou, nem o código deste app, e o contrato ganhou só um campo opcional, que este app ainda não envia | E22 |
+| V18 | 2026-12-27 | RN `RN-SAU-EXECUCAO-006` 39b6ba43→7ad01570; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` 2e7190b6→7c1d7161; Tela `saude-e-exercicios/ExecucaoTreino` bf699a3a→25a27224 | — | C01: a RN só muda quando o resumo oferece Atualizar o treino, o protótipo só esconde Remover série com uma série só, como os apps já fazem, e o campo replaced do contrato é opcional; C02: a RN só muda quando o resumo oferece Atualizar o treino, o protótipo só esconde Remover série com uma série só, como os apps já fazem, e o campo replaced do contrato é opcional; C03: as opções seguem desmarcadas, então o treino continua sem mudar sozinho, e a tela e o contrato não mexem nisso | E22 |
 
 ## 5. Critérios retirados
 
