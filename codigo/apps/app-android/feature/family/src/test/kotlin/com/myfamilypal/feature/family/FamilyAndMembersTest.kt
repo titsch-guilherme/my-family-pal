@@ -559,6 +559,30 @@ class FamilyAndMembersTest {
     }
 
     @Test
+    fun `(RF-IDF-FAMILIA-002) C03 o perfil recusado nao volta do aparelho quando a leitura seguinte falha de passagem`() = runTest(main.dispatcher) {
+        for (refusal in listOf(MfpError.NotFound("member-not-found"), MfpError.Forbidden("not-a-family-member"))) {
+            val w = World()
+            var error: MfpError? = null
+            fun open(id: String) = MemberViewModel(FamilyUseCases(failingAt(w) { if (it == "profile") error else null }), w.session, w.data).also { it.load(id) }
+            open("m-marina1")
+            advanceUntilIdle()
+            val vm = open("m-lia1")
+            advanceUntilIdle()
+            error = refusal
+            vm.refresh()
+            advanceUntilIdle()
+            error = MfpError.Server(429)
+            val again = open("m-lia1")
+            advanceUntilIdle()
+            assertEquals(error, (again.state.value as Load.Failed).error)
+            // Only the refused profile leaves: the others still open from the device.
+            val other = open("m-marina1")
+            advanceUntilIdle()
+            assertEquals("m-marina1", content(other).member.memberId)
+        }
+    }
+
+    @Test
     fun `(RF-IDF-FAMILIA-005) C01 a falha passageira logo depois do comando nao para as leituras`() = runTest(main.dispatcher) {
         val w = World()
         var failures = 0

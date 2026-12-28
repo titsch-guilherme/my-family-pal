@@ -579,8 +579,12 @@ class MemberViewModel @Inject constructor(
     /**
      * A failure that passes (no connection, 429, 5xx) keeps the profile on screen, with the notice and the time of its
      * data (RF-APP-DADOS-003, APP-P-10); the error takes the screen when there is no profile yet or the member is gone.
+     * A profile that was refused also leaves the device: opened again while the service is busy, it would come back.
      */
-    private fun readFailed(error: MfpError) {
+    private suspend fun readFailed(error: MfpError) {
+        if (error.memberIsGone) env?.snapshots?.let { stored ->
+            stored.read()?.takeIf { memberId in it.profiles }?.let { stored.write(it.copy(profiles = it.profiles - memberId.orEmpty())) }
+        }
         if (_state.value !is Load.Ready || error.memberIsGone) _state.value = Load.Failed(error) else _refreshFailed.value = true
     }
 
