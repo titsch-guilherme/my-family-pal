@@ -2,7 +2,7 @@
 // servico-identidade-familia (QRY-GetMyContext, QRY-ListFamilyMembers), over @mfp/web-networking.
 
 import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
-import { command, createCreationKeys, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
+import { command, createCreationKeys, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import type { Call, HealthGateway } from '../../domain/health-gateway.ts';
 import type { BodyAssessmentSummary, Goal, HealthProfile, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
 import { withTimeZone } from './health-http-client.ts';
@@ -73,7 +73,7 @@ export function createHttpHealthGateway(client: HttpClient): HealthGateway {
     }
   };
   async function household(call?: Call): Promise<Household> {
-    const context = await get<MyContext>('family', 'GetMyContext', {}, call);
+    const context = await readMyContext<MyContext>(client, call?.signal);
     if (!context.family) throw Object.assign(new Error('no_family'), { status: 404 });
     const id = context.family.familyId;
     familyId = id;
