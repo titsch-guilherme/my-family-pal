@@ -53,19 +53,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Refeição da janela atual | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Refeição da janela atual | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C01 Refeição da janela atual | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Refeição da janela atual | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C02 Troca de janela | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Troca de janela | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C02 Troca de janela | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C03 Jantar até as 22h | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Jantar até as 22h | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Jantar até as 22h | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 Jantar até as 22h | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C04 Refeição da janela que não está no cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C04 Refeição da janela que não está no cardápio | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C04 Refeição da janela que não está no cardápio | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C04 Refeição da janela que não está no cardápio | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C07 Cardápio ainda em rascunho | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C07 Cardápio ainda em rascunho | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
 | C07 Cardápio ainda em rascunho | ios | — | N/A — o painel substituiu a tela `Inicio` no iPhone (INI-P-25, DEC-319) | — | — | — |
@@ -91,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `ed7001fd25` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E11 | 2026-12-26 | `215938f155` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E12 | 2026-12-26 | `783ffa472f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E13 | 2026-12-27 | `951ce7b6a5` | Local (swift test, macOS) | passou | branch `claude/project-thread-b7bvto`, PR a abrir; Home 141 e Core 172 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
