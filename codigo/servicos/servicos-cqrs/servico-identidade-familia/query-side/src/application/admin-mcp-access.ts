@@ -7,6 +7,8 @@ export const MCP_ACCESS_PAGE = 100;
 
 export interface ListMemberMcpAccess {
   readonly memberId?: string | undefined;
+  /** The record of a person knows their account, not the member. */
+  readonly userId?: string | undefined;
   readonly cursor?: string | undefined;
 }
 
@@ -54,7 +56,7 @@ const itemOf = ({ user, family, memberId, name }: Account, uses: ReadonlyArray<M
  */
 export const createAdminMcpAccess =
   (directory: Pick<AccountDirectory, 'listAccounts' | 'getUser'>) =>
-  async ({ memberId, cursor }: ListMemberMcpAccess) => {
+  async ({ memberId, userId, cursor }: ListMemberMcpAccess) => {
     const after = cursor ? positionOf(cursor) : undefined;
     const { families, users, mcpUses } = await directory.listAccounts();
     const byId = new Map(families.map((family) => [family.familyId, family]));
@@ -64,8 +66,8 @@ export const createAdminMcpAccess =
       return family && member ? [{ user, family, memberId: member.memberId, name: member.displayName }] : [];
     });
 
-    if (memberId) {
-      const account = accounts.find((a) => a.memberId === memberId);
+    if (memberId || userId) {
+      const account = accounts.find((a) => (!memberId || a.memberId === memberId) && (!userId || a.user.userId === userId));
       if (!account) return { items: [], nextCursor: null };
       const history = (await directory.getUser(account.user.userId))?.mcpAccessHistory ?? [];
       return { items: [{ ...itemOf(account, mcpUses), history: [...history].reverse() }], nextCursor: null };

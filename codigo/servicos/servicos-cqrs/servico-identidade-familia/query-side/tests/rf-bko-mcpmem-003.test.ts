@@ -102,6 +102,12 @@ describe('[RF-BKO-MCPMEM-003] who has access to the MCP', () => {
     }]);
     expect(trail.records.at(-1)).toMatchObject({ target: { type: 'member', id: ids.marinaId, label: 'Marina' }, familyId: ids.familyId });
     expect((await list({ memberId: ids.guilhermeId })).body.items).toMatchObject([{ status: 'not_granted', history: [] }]);
+    const byAccount = await list({ userId: PEOPLE.marina.userId });
+    expect(byAccount.body).toEqual(body);
+    expect(trail.records.at(-1)).toMatchObject({ target: { type: 'member', id: ids.marinaId, label: 'Marina' }, familyId: ids.familyId });
+    expect((await list({ userId: PEOPLE.marina.userId, memberId: ids.guilhermeId })).body.items).toEqual([]);
+    expect((await list({ userId: 'nobody' })).body.items).toEqual([]);
+    expect(trail.records.at(-1)).toMatchObject({ target: { type: 'user', id: 'nobody' } });
     // A dependent has no account to grant it to.
     expect((await list({ memberId: ids.liaId })).body).toEqual({ items: [], nextCursor: null });
   });
