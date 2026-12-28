@@ -33478,8 +33478,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "df2055b3cb",
-      "comparado_em": "2026-12-27T01:28:12"
+      "sha": "358e612534",
+      "comparado_em": "2026-12-28T00:35:03"
     },
     {
       "arquivo": "web-objetivos-alvo-atingido-compact-escuro.png",
@@ -33984,8 +33984,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "df2055b3cb",
-      "comparado_em": "2026-12-27T01:28:18"
+      "sha": "358e612534",
+      "comparado_em": "2026-12-28T00:35:04"
     },
     {
       "arquivo": "web-objetivos-excluir-compact-escuro.png",
@@ -34812,8 +34812,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ccfc001d75",
-      "comparado_em": "2026-12-26T06:39:47"
+      "sha": "358e612534",
+      "comparado_em": "2026-12-28T00:35:06"
     },
     {
       "arquivo": "web-progresso-medidas-expanded-escuro.png",
@@ -34858,8 +34858,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ccfc001d75",
-      "comparado_em": "2026-12-26T06:39:48"
+      "sha": "358e612534",
+      "comparado_em": "2026-12-28T00:35:07"
     },
     {
       "arquivo": "web-progresso-medidas-large-escuro.png",
@@ -34904,8 +34904,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ccfc001d75",
-      "comparado_em": "2026-12-26T06:39:50"
+      "sha": "358e612534",
+      "comparado_em": "2026-12-28T00:35:09"
     },
     {
       "arquivo": "web-progresso-medidas-medium-escuro.png",
@@ -34944,14 +34944,14 @@
       "ssim": 0.9941,
       "layout": 1,
       "cor": 0.9992,
-      "conteudo": 0.4804,
+      "conteudo": 0.4805,
       "aderencia": 0.9969,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ccfc001d75",
-      "comparado_em": "2026-12-26T06:39:51"
+      "sha": "358e612534",
+      "comparado_em": "2026-12-28T00:35:10"
     },
     {
       "arquivo": "web-progresso-objetivo-compact-escuro.png",
@@ -35219,15 +35219,15 @@
       "diff_img": "diff-web-progresso-sem-objetivo-compact.png",
       "ssim": 0.9741,
       "layout": 1,
-      "cor": 0.9998,
+      "cor": 0.9999,
       "conteudo": 0.5957,
       "aderencia": 0.987,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ccfc001d75",
-      "comparado_em": "2026-12-26T06:39:55"
+      "sha": "358e612534",
+      "comparado_em": "2026-12-28T00:35:12"
     },
     {
       "arquivo": "web-progresso-tabela-compact-escuro.png",

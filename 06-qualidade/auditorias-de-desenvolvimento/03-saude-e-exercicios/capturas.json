@@ -31590,9 +31590,9 @@
       "tema": "claro",
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23322)",
-      "sha": "df2055b3cb",
-      "capturado_em": "2026-12-27T01:27:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "358e612534",
+      "capturado_em": "2026-12-28T00:34:39",
       "origem": "playwright"
     },
     {
@@ -32062,9 +32062,9 @@
       "tema": "claro",
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23322)",
-      "sha": "df2055b3cb",
-      "capturado_em": "2026-12-27T01:27:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "358e612534",
+      "capturado_em": "2026-12-28T00:34:43",
       "origem": "playwright"
     },
     {
@@ -32816,9 +32816,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "ccfc001d75",
-      "capturado_em": "2026-12-26T06:38:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "358e612534",
+      "capturado_em": "2026-12-28T00:34:46",
       "origem": "playwright"
     },
     {
@@ -32856,9 +32856,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "ccfc001d75",
-      "capturado_em": "2026-12-26T06:38:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "358e612534",
+      "capturado_em": "2026-12-28T00:34:53",
       "origem": "playwright"
     },
     {
@@ -32896,9 +32896,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "ccfc001d75",
-      "capturado_em": "2026-12-26T06:38:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "358e612534",
+      "capturado_em": "2026-12-28T00:34:57",
       "origem": "playwright"
     },
     {
@@ -32936,9 +32936,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "ccfc001d75",
-      "capturado_em": "2026-12-26T06:38:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "358e612534",
+      "capturado_em": "2026-12-28T00:34:49",
       "origem": "playwright"
     },
     {
@@ -33194,9 +33194,9 @@
       "tema": "claro",
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 12784)",
-      "sha": "ccfc001d75",
-      "capturado_em": "2026-12-26T06:38:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "358e612534",
+      "capturado_em": "2026-12-28T00:35:00",
       "origem": "playwright"
     },
     {
