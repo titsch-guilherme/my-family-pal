@@ -871,7 +871,9 @@
       "cenario": "C02",
       "titulo": "Nota geral",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "A nota geral salva só aparece no resumo do treino salvo, que no iPhone ligado a dev só abre pelo assistente, ainda não disponível (DEC-2434)."
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -1591,7 +1593,9 @@
       "cenario": "C01",
       "titulo": "Abrir o resumo do treino salvo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "No iPhone ligado a dev, o resumo de um treino salvo só abre pelo assistente, que ainda não está disponível (DEC-2434)."
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1615,7 +1619,9 @@
       "cenario": "C02",
       "titulo": "Levar as mudanças para o treino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "No iPhone ligado a dev, o resumo de um treino salvo só abre pelo assistente, que ainda não está disponível (DEC-2434)."
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1639,7 +1645,9 @@
       "cenario": "C03",
       "titulo": "Usar as cargas de hoje",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "No iPhone ligado a dev, o resumo de um treino salvo só abre pelo assistente, que ainda não está disponível (DEC-2434)."
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1663,7 +1671,9 @@
       "cenario": "C08",
       "titulo": "Resumo de um dependente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "No iPhone ligado a dev, o resumo de um treino salvo só abre pelo assistente, que ainda não está disponível (DEC-2434)."
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -2007,7 +2017,9 @@
       "cenario": "C01",
       "titulo": "Editar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "A jornada 09 confere o nome novo nos treinos; o nome antigo na sessão só aparece no resumo do treino salvo, que no iPhone ligado a dev só abre pelo assistente, ainda não disponível (DEC-2434)."
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -2030,7 +2042,8 @@
       "cenario": "C02",
       "titulo": "Excluir em uso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-editar-e-excluir-exercicio"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -2453,14 +2466,16 @@
       "cenario": "C06",
       "titulo": "Outro objetivo da mesma medida",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
       "cenario": "C06",
       "titulo": "Outro objetivo da mesma medida",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "58-desempenho-e-historico-do-objetivo"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -3515,7 +3530,8 @@
       "cenario": "C02",
       "titulo": "Registrar peso em libras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "62-peso-em-libras"
     },
     {
       "rf": "RF-SAU-PROGRESSO-009",
@@ -3777,7 +3793,8 @@
       "cenario": "C08",
       "titulo": "Treino livre",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "67-registro-rapido-e-treino-livre-ios"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3992,7 +4009,8 @@
       "cenario": "C04",
       "titulo": "Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "67-registro-rapido-e-treino-livre-ios"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -4015,7 +4033,8 @@
       "cenario": "C05",
       "titulo": "Registro rápido de um dia anterior",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "67-registro-rapido-e-treino-livre-ios"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -4206,7 +4225,8 @@
       "cenario": "C07",
       "titulo": "Reordenar o ciclo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "47-seguir-o-ciclo-e-excluir-treino"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -4349,7 +4369,8 @@
       "cenario": "C01",
       "titulo": "Arrastar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "52-ajustar-o-treino"
     },
     {
       "rf": "RF-SAU-TREINO-012",

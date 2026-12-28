@@ -22,7 +22,29 @@ enum class Meal(val wire: String) {
     }
 }
 
-data class Macros(val kcal: Double, val proteinG: Double, val carbsG: Double, val fatG: Double)
+data class Macros(val kcal: Double, val proteinG: Double, val carbsG: Double, val fatG: Double) {
+    /** [other] times [factor] on top of this. */
+    fun plus(other: Macros, factor: Double = 1.0) =
+        Macros(kcal + other.kcal * factor, proteinG + other.proteinG * factor, carbsG + other.carbsG * factor, fatG + other.fatG * factor)
+
+    companion object {
+        val NONE = Macros(0.0, 0.0, 0.0, 0.0)
+    }
+}
+
+/** The food's own measure the recipe uses ("fatia"), worth [baseAmount] g or mL. */
+data class IngredientMeasure(val measureId: String, val measureName: String, val baseAmount: Double)
+
+/** An ingredient of one serving of the dish, with what that amount is worth (RN-ALI-CARDAPIO-020). */
+data class MenuIngredient(
+    val foodId: String,
+    val name: String,
+    val liquid: Boolean,
+    val measure: IngredientMeasure?,
+    val flexible: Boolean,
+    val amountPerServing: Double,
+    val values: Macros,
+)
 
 /** A member's serving in a meal; [manual] when set by hand (RF-ALI-CARDAPIO-004 C02). */
 data class MenuServing(val memberId: String, val servings: Double, val manual: Boolean = false)
@@ -38,6 +60,8 @@ data class MenuMeal(
     val serving: FoodServing? = null,
     /** Empty when the recipe has none. */
     val flexibleIngredients: List<FlexibleIngredient> = emptyList(),
+    /** Empty for a simple food and in the menus made before the list existed. */
+    val ingredients: List<MenuIngredient> = emptyList(),
 ) {
     val isFood get() = serving != null
 }
@@ -51,6 +75,7 @@ data class FlexibleIngredient(
     val amountPerServing: Double,
     val members: List<FlexibleAmount>,
     val totalAmount: Double,
+    val measure: IngredientMeasure? = null,
 )
 
 /** What a member eats of an ingredient: [adjusted] when it is not what the recipe gives for their servings, [manual] when set by hand. */
@@ -68,6 +93,12 @@ data class Coverage(val memberId: String, val date: LocalDate, val kcal: Double,
     val hasKcalTarget get() = kcal > 0 || listOf(protein, carbs, fat).let { m -> m.all { it == null } || m.none { it == null } }
 }
 
+/** What the menu gives a member in a day, with or without a target (RN-ALI-CARDAPIO-020). */
+data class DayTotal(val memberId: String, val date: LocalDate, val values: Macros)
+
+/** The member's daily target; what it does not have is null (RN-ALI-MACRO-002). */
+data class MacroTargets(val kcal: Double? = null, val proteinG: Double? = null, val carbsG: Double? = null, val fatG: Double? = null)
+
 enum class MenuStatus { Draft, Approved }
 
 data class WeeklyMenu(
@@ -78,6 +109,7 @@ data class WeeklyMenu(
     val meals: List<MenuMeal> = emptyList(),
     val coverage: List<Coverage> = emptyList(),
     val warnings: List<String> = emptyList(),
+    val dayTotals: List<DayTotal> = emptyList(),
 )
 
 data class Member(val memberId: String, val displayName: String, val dependent: Boolean)
@@ -85,8 +117,22 @@ data class Member(val memberId: String, val displayName: String, val dependent: 
 /** Adults generate, adjust and approve; dependents only view (RN-ALI-CARDAPIO-013). [members] in the family's order. */
 data class MenuContext(val familyId: String, val memberId: String, val canEdit: Boolean, val members: List<Member>)
 
-/** A family recipe in the swap list. */
+/** A family recipe, for how many there are to generate from. */
 data class RecipeOption(val recipeId: String, val name: String, val meals: List<Meal>, val kcal: Double)
+
+/** What the family can put in a meal, a recipe or a food marked for the menu (RN-ALI-CARDAPIO-021). */
+data class Dish(
+    val recipeId: String,
+    val isFood: Boolean,
+    val name: String,
+    val meals: List<Meal>,
+    val perServing: Macros,
+    /** Restrictions of who eats: `allergen:<x>` or `diet:<y>` (RN-ALI-RESTRICAO-004). */
+    val warnings: List<String> = emptyList(),
+) {
+    /** A snack also serves the late one. */
+    fun serves(meal: Meal) = meal in meals || (meal == Meal.LateSnack && Meal.AfternoonSnack in meals)
+}
 
 /** What the adjust screen needs of the recipe in the meal (RN-ALI-RESTRICAO-006). */
 data class RecipeInfo(
@@ -199,6 +245,33 @@ object MenuRules {
     sealed interface Conflict {
         data class Allergen(val allergen: String, val sources: List<String>, val restriction: String?, val memberId: String) : Conflict
         data class Diet(val diet: String, val memberId: String) : Conflict
+
+        /** The code the service sent of a restriction whose member is not known: the restrictions could not be read. */
+        data class Unnamed(val code: String) : Conflict
+    }
+
+    /**
+     * What to ask about before a dish goes into a meal (RF-ALI-RESTRICAO-004 C04). The service already says in the list that it
+     * conflicts: what the details and the restrictions read do not explain, because one of them did not load, is asked with that alone.
+     */
+    fun conflicts(dish: Dish, recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
+        val explained = conflicts(recipe, restrictions, restrictionOf)
+        val codes = explained.map {
+            when (it) {
+                is Conflict.Allergen -> "allergen:${it.allergen}"
+                is Conflict.Diet -> "diet:${it.diet}"
+                is Conflict.Unnamed -> it.code
+            }
+        }
+        return explained + (dish.warnings - codes.toSet()).flatMap { code ->
+            val id = code.substringAfter(':')
+            val named = if (code.startsWith("diet:")) {
+                restrictions.filter { it.diet == id }.map { Conflict.Diet(id, it.memberId) }
+            } else {
+                restrictions.filter { id in it.excludedAllergens }.map { Conflict.Allergen(id, emptyList(), restrictionOf(id, it.restrictions), it.memberId) }
+            }
+            named.ifEmpty { listOf(Conflict.Unnamed(code)) }
+        }
     }
 
     fun conflicts(recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
