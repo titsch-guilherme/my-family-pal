@@ -32,13 +32,9 @@ name: "trocar a receita da refeição aberta e salvar"
     visible: "Trocar a receita"
     timeout: 15000
 - runFlow:
-    when:
-      platform: Android
-    commands:
-      - runFlow:
-          file: esperar-calculo-no-android.yaml
-          env:
-            RECEITA: ${RECEITA}
+    file: esperar-calculo-da-refeicao.yaml
+    env:
+      RECEITA: ${RECEITA}
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."

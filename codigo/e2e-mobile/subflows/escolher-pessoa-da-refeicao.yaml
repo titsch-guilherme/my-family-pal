@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "escolher de quem é a quantidade em Ajustar refeição"
+---
+# As pessoas ficam no topo da tela. No iPhone o impacto no dia fica preso no alto e pode cobri-las, e para o Maestro elas contam
+# como visíveis mesmo assim: dois arrastos para baixo levam a tela ao começo.
+# env: PESSOA (o nome no seletor, ou "Você").
+- scrollUntilVisible:
+    element: ${PESSOA}
+    direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          direction: DOWN
+      - swipe:
+          direction: DOWN
+      - waitForAnimationToEnd
+- tapOn: ${PESSOA}
+- waitForAnimationToEnd
