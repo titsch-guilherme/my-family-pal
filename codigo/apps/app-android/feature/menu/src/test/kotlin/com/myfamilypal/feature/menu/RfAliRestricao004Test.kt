@@ -1,6 +1,11 @@
 package com.myfamilypal.feature.menu
 
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.domain.RecipeInfo
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_RECIPES
 import java.time.LocalDate
 import kotlin.test.Test
@@ -44,5 +49,41 @@ class RfAliRestricao004Test : MenuScreenTest() {
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
         s.click("Usar mesmo assim")
         assertEquals(listOf("Frango ao curry com arroz"), s.mealNames())
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 sem os detalhes da receita, a troca também avisa e pede confirmação`() {
+        val s = swappingWithout(restrictions = false)
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Contém leite: atenção à intolerância à lactose de Guilherme", substring = true)
+        s.exists("Não combina com a dieta vegetariana de Marina", substring = true)
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+        s.click("Usar mesmo assim")
+        assertEquals(listOf("Frango ao curry com arroz"), s.mealNames())
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 sem as restrições da família, a troca pergunta com o que a lista de receitas já diz`() {
+        val s = swappingWithout(restrictions = true)
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Leite.", substring = true)
+        s.click("Cancelar")
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+    }
+
+    /** The dinner being swapped for the curry while the service does not give the recipe nor, with [restrictions], who has which. */
+    private fun swappingWithout(restrictions: Boolean): MenuScreens {
+        val world = MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeInfo> = MfpResult.Failure(MfpError.Network())
+                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
+                    if (restrictions) MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
+            }
+        }
+        val s = screens(world.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        return s
     }
 }
