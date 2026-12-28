@@ -217,3 +217,48 @@ describe('RF-IDF-TESTE-004: apagar e expurgar contas de teste', () => {
     expect(h.directory.accounts.has(recent.email)).toBe(true);
   });
 });
+
+describe('RF-IA-MCP-009: liberar o MCP para uma conta de teste por API', () => {
+  const withFamily = async () => {
+    const h = await harness();
+    const account = await h.create();
+    await h.as(account.userId, account.email, 'RegisterUserAccount', { termsVersion: TERMS });
+    const { familyId } = await h.as(account.userId, account.email, 'CreateFamily', { name: 'Família de Teste' });
+    const set = (granted: boolean) => h.post('SetTestAccountMcpAccess', { email: account.email, granted });
+    return { ...h, account, familyId, set, user: () => h.repo.getUser(account.userId) };
+  };
+
+  it('[RF-IA-MCP-009] C01 Liberar uma conta de teste: the record says it was the test, and the notice is still to accept', async () => {
+    const h = await withFamily();
+    expect(await h.set(true)).toMatchObject({ status: 200, body: { result: { granted: true } } });
+    const granted = await h.user();
+    expect(granted).toMatchObject({ mcpAccess: { grantedBy: 'Teste E2E', clients: [] }, mcpAccessHistory: [{ change: 'granted', by: 'Teste E2E', reason: { category: 'other', text: 'Teste E2E' }, channel: 'api' }] });
+    expect(granted?.mcpNotice).toBeUndefined();
+    // Asking again is the same access.
+    expect((await h.set(true)).status).toBe(200);
+    expect((await h.user())?.mcpAccess?.grantId).toBe(granted?.mcpAccess?.grantId);
+    expect((await h.set(false)).status).toBe(200);
+    expect((await h.set(false)).status).toBe(200);
+    expect(await h.user()).toMatchObject({ mcpAccessHistory: [{ change: 'granted' }, { change: 'revoked', by: 'Teste E2E' }] });
+    expect((await h.user())?.mcpAccess).toBeUndefined();
+  });
+
+  it('[RF-IA-MCP-009] C01 Liberar uma conta de teste: without a family there is no access, as for a member', async () => {
+    const h = await harness();
+    const account = await h.create();
+    await h.as(account.userId, account.email, 'RegisterUserAccount', { termsVersion: TERMS });
+    expect((await h.post('SetTestAccountMcpAccess', { email: account.email, granted: true })).status).toBe(404);
+  });
+
+  it('[RF-IA-MCP-009] C02 Só conta de teste: needs the key and the reserved domain', async () => {
+    const h = await withFamily();
+    expect((await h.post('SetTestAccountMcpAccess', { email: h.account.email, granted: true }, null)).status).toBe(401);
+    expect((await h.post('SetTestAccountMcpAccess', { email: 'gui@example.com', granted: true })).status).toBeGreaterThanOrEqual(400);
+    expect((await h.user())?.mcpAccess).toBeUndefined();
+  });
+
+  it('[RF-IA-MCP-009] C04 Prod não tem a entrada de teste: without the test accounts, there is no such route', async () => {
+    const h = await harness({ configured: false });
+    expect((await h.post('SetTestAccountMcpAccess', { email: 'e2e-0123456789ab@e2e.my-family-pal.test', granted: true })).status).toBe(404);
+  });
+});

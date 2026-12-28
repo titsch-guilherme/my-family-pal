@@ -62,6 +62,14 @@ describe('who comes in by the MCP', () => {
     expect(await gate(signIn('J2', PEOPLE.marina.userId))).toEqual({ state: 'not_granted' });
   });
 
+  it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: the access of a member is not worth there', async () => {
+    const { gate, signIn, ready, account } = await setup();
+    await ready();
+    expect(await gate({ ...signIn(), testAccountsOnly: true })).toEqual({ state: 'not_granted' });
+    expect(account()?.mcpAccess?.clients).toEqual([]);
+    expect(await gate(signIn())).toMatchObject({ state: 'granted' });
+  });
+
   it('[RF-IA-MCP-001] C03 O administrador da família não libera: no command of the app grants it', async () => {
     const { h, ids, account } = await setup();
     for (const name of ['AdminGrantMemberMcpAccess', 'GrantMemberMcpAccess']) expect((await h.send(PEOPLE.guilherme, name, { familyId: ids.familyId, memberId: ids.marinaId })).status, name).toBeGreaterThanOrEqual(400);

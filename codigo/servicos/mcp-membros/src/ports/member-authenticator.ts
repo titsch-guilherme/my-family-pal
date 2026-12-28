@@ -7,6 +7,8 @@ export interface Connection {
   readonly connectionId: string;
   /** When the person signed in for this connection. */
   readonly signedInAt: Date;
+  /** It came by the client of the E2E: nobody but a test account gets in (RN-IA-MCP-012). */
+  readonly testAccountsOnly?: true;
 }
 
 export interface MemberAuthenticator {

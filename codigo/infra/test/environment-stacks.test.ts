@@ -93,6 +93,7 @@ const PUBLIC_ROUTES = {
     'POST /api/backoffice/v1/commands/DeleteTestOperator',
     'POST /api/family/v1/commands/CreateTestAccount',
     'POST /api/family/v1/commands/DeleteTestAccount',
+    'POST /api/family/v1/commands/SetTestAccountMcpAccess',
   ],
 };
 

@@ -29,6 +29,7 @@ export const dev: EnvConfig = {
         'https://claude.ai/oauth/mcp-oauth-client-metadata': 'Claude',
         'https://claude.ai/oauth/claude-code-client-metadata': 'Claude Code',
       },
+      testClientCallbacks: ['http://localhost:4180/callback'],
     },
     callbacks: {
       // Local web-app against dev (ADR-0035 profile `--against dev`) plus the environment's own origin.

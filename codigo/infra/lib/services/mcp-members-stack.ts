@@ -12,9 +12,10 @@ import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
-import { MEMBER_MCP_PATHS, memberMcpUrl } from '../member-mcp-login.ts';
+import { MEMBER_MCP_PATHS, memberMcpTestClientParameter, memberMcpUrl } from '../member-mcp-login.ts';
 import { mcpMembersDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { MEMBER_MCP_SOURCE } from './agente-stack.ts';
@@ -71,6 +72,7 @@ export class McpMembersStack extends Stack {
         API_BASE_URL: servicesApi.apiEndpoint,
         USER_POOL_ID: props.userPool.userPoolId,
         MCP_CLIENTS: JSON.stringify(props.memberMcp.clients),
+        ...(props.memberMcp.testClientCallbacks ? { TEST_CLIENT_ID: ssm.StringParameter.valueForStringParameter(this, memberMcpTestClientParameter(config)) } : {}),
         TABLE_NAME: table.tableName,
         EVENT_BUS_NAME: props.bus.eventBusName,
         ACCESS_FUNCTION: props.identity.gate.functionName,

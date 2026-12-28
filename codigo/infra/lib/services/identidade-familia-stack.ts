@@ -364,7 +364,7 @@ export class IdentidadeFamiliaStack extends Stack {
 
     if (testAccounts) {
       // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.
-      for (const name of ['CreateTestAccount', 'DeleteTestAccount']) {
+      for (const name of ['CreateTestAccount', 'DeleteTestAccount', ...(config.auth.memberMcp ? ['SetTestAccountMcpAccess'] : [])]) {
         props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
       }
       // Daily purge of test accounts older than 24 h (RN-IDF-TESTE-011).

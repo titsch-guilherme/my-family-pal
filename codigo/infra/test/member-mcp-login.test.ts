@@ -84,6 +84,19 @@ describe('login of the member MCP server', () => {
     const { identity } = synth(prodConfig);
     identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
     identity.resourceCountIs('AWS::Cognito::UserPoolClient', 3);
-    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp } })).toThrow(/managed login/);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: { clients: memberMcp.clients } } })).toThrow(/managed login/);
+  });
+
+  it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: a client apart, with password only, that the trigger and the server know', () => {
+    const { identity } = synth(devConfig);
+    identity.hasResourceProperties('AWS::Cognito::UserPoolClient', { ClientName: 'mcp-e2e', SupportedIdentityProviders: ['COGNITO'], CallbackURLs: ['http://localhost:4180/callback'], AllowedOAuthFlows: ['code'], GenerateSecret: false });
+    identity.hasResourceProperties('AWS::SSM::Parameter', { Name: '/mfp/dev/auth/mcp-test-client-id', Value: { Ref: clientId(identity, 'mcp-e2e') } });
+    identity.hasResourceProperties('AWS::Lambda::Function', { FunctionName: 'mfp-dev-identidade-familia-pretoken', Environment: { Variables: Match.objectLike({ MCP_TEST_CLIENT_PARAMETER: '/mfp/dev/auth/mcp-test-client-id' }) } });
+  });
+
+  it('[RF-IA-MCP-009] C04 Prod não tem a entrada de teste: the synth fails if someone turns it on', () => {
+    expect(JSON.stringify(synth(prodConfig).identity.toJSON())).not.toMatch(/mcp-e2e|mcp-test-client/);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, loginPages: 'managed', memberMcp } })).toThrow(/RF-IA-MCP-009/);
+    expect(() => validate({ ...devConfig, auth: { ...devConfig.auth, testAccounts: false } })).toThrow(/test accounts, which are off/);
   });
 });

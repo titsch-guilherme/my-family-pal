@@ -47,4 +47,5 @@ Local: `pnpm --filter @mfp/mcp-membros dev`, com `API_BASE_URL` apontando para o
 | `ACCESS_FUNCTION`, `TOKENS_FUNCTION`, `CONTROLS_FUNCTION` | Funções sem rota que ele pergunta: `mcp-gate` e `mcp-token` do serviço de família, `mcp-controls` do `api-agente` |
 | `USER_POOL_ID` | Pool das famílias |
 | `MCP_CLIENTS` | JSON com o endereço do documento de cada cliente aceito e o nome dele |
+| `TEST_CLIENT_ID` | Cliente do E2E, que só aceita conta de teste; só em `dev` (RF-IA-MCP-009) |
 | `PSEUDONYM_SECRET` | Segredo do `actor_hash` dos logs |
