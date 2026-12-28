@@ -13,10 +13,11 @@ name: "criar um plano por estrutura com o primeiro treino"
     timeout: 10000
 - waitForAnimationToEnd
 - runFlow:
-    file: preencher.yaml
+    file: tocar-campo.yaml
     env:
       CAMPO: "Nome"
-      TEXTO: ${PLANO}
+- eraseText: 80
+- inputText: ${PLANO}
 - runFlow:
     file: salvar-dialogo.yaml
     env:

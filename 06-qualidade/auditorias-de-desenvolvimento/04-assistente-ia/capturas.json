@@ -102,6 +102,98 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-acoes-do-assistente-mcp-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "mcp",
+      "rfs": [
+        "RF-IA-MCP-006"
+      ],
+      "criterios": [
+        "RF-IA-MCP-006:C01",
+        "RF-IA-MCP-006:C03",
+        "RF-IA-MCP-006:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ações pedidas pelo Claude",
+      "roteiro": "acoes-do-assistente-mcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-mcp-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "mcp",
+      "rfs": [
+        "RF-IA-MCP-006"
+      ],
+      "criterios": [
+        "RF-IA-MCP-006:C01",
+        "RF-IA-MCP-006:C03",
+        "RF-IA-MCP-006:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ações pedidas pelo Claude",
+      "roteiro": "acoes-do-assistente-mcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-mcp-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "mcp",
+      "rfs": [
+        "RF-IA-MCP-006"
+      ],
+      "criterios": [
+        "RF-IA-MCP-006:C01",
+        "RF-IA-MCP-006:C03",
+        "RF-IA-MCP-006:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ações pedidas pelo Claude",
+      "roteiro": "acoes-do-assistente-mcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-acoes-do-assistente-mcp-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AcoesDoAssistente",
+      "estado": "mcp",
+      "rfs": [
+        "RF-IA-MCP-006"
+      ],
+      "criterios": [
+        "RF-IA-MCP-006:C01",
+        "RF-IA-MCP-006:C03",
+        "RF-IA-MCP-006:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ações pedidas pelo Claude",
+      "roteiro": "acoes-do-assistente-mcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:47",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-acoes-do-assistente-membro-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -8766,6 +8858,862 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-conexao-mcp-aceiteRetirado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aceiteRetirado",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aceite retirado",
+      "roteiro": "conexao-mcp-aceiteRetirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-aceiteRetirado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aceiteRetirado",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Aceite retirado",
+      "roteiro": "conexao-mcp-aceiteRetirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:43:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-aceiteRetirado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aceiteRetirado",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Aceite retirado",
+      "roteiro": "conexao-mcp-aceiteRetirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:43:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-aceiteRetirado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aceiteRetirado",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Aceite retirado",
+      "roteiro": "conexao-mcp-aceiteRetirado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-aviso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aviso",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aviso antes de conectar",
+      "roteiro": "conexao-mcp-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-aviso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aviso",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Aviso antes de conectar",
+      "roteiro": "conexao-mcp-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-aviso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aviso",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Aviso antes de conectar",
+      "roteiro": "conexao-mcp-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-aviso-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "aviso",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Aviso antes de conectar",
+      "roteiro": "conexao-mcp-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-avisoNovo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "avisoNovo",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Texto do aviso mudou",
+      "roteiro": "conexao-mcp-avisoNovo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-avisoNovo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "avisoNovo",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Texto do aviso mudou",
+      "roteiro": "conexao-mcp-avisoNovo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-avisoNovo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "avisoNovo",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Texto do aviso mudou",
+      "roteiro": "conexao-mcp-avisoNovo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-avisoNovo-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "avisoNovo",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Texto do aviso mudou",
+      "roteiro": "conexao-mcp-avisoNovo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Um app conectado",
+      "roteiro": "conexao-mcp-conectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Um app conectado",
+      "roteiro": "conexao-mcp-conectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Um app conectado",
+      "roteiro": "conexao-mcp-conectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Um app conectado",
+      "roteiro": "conexao-mcp-conectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectar",
+      "rfs": [
+        "RF-IA-MCP-002",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Como conectar, nenhum app",
+      "roteiro": "conexao-mcp-conectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectar",
+      "rfs": [
+        "RF-IA-MCP-002",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-007:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Como conectar, nenhum app",
+      "roteiro": "conexao-mcp-conectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectar",
+      "rfs": [
+        "RF-IA-MCP-002",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-007:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Como conectar, nenhum app",
+      "roteiro": "conexao-mcp-conectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-conectar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "conectar",
+      "rfs": [
+        "RF-IA-MCP-002",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-007:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Como conectar, nenhum app",
+      "roteiro": "conexao-mcp-conectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-copiado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Endereço copiado",
+      "roteiro": "conexao-mcp-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-copiado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Endereço copiado",
+      "roteiro": "conexao-mcp-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-copiado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Endereço copiado",
+      "roteiro": "conexao-mcp-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-copiado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Endereço copiado",
+      "roteiro": "conexao-mcp-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:41:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "App desconectado",
+      "roteiro": "conexao-mcp-desconectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "App desconectado",
+      "roteiro": "conexao-mcp-desconectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "App desconectado",
+      "roteiro": "conexao-mcp-desconectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectado",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "App desconectado",
+      "roteiro": "conexao-mcp-desconectado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectar",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação para desconectar",
+      "roteiro": "conexao-mcp-desconectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectar",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação para desconectar",
+      "roteiro": "conexao-mcp-desconectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectar",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmação para desconectar",
+      "roteiro": "conexao-mcp-desconectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-desconectar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "desconectar",
+      "rfs": [
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-007:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação para desconectar",
+      "roteiro": "conexao-mcp-desconectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-retirarAceite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "retirarAceite",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação para retirar o aceite",
+      "roteiro": "conexao-mcp-retirarAceite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-retirarAceite-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "retirarAceite",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação para retirar o aceite",
+      "roteiro": "conexao-mcp-retirarAceite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-retirarAceite-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "retirarAceite",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmação para retirar o aceite",
+      "roteiro": "conexao-mcp-retirarAceite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-retirarAceite-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "retirarAceite",
+      "rfs": [
+        "RF-IA-MCP-003"
+      ],
+      "criterios": [
+        "RF-IA-MCP-003:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação para retirar o aceite",
+      "roteiro": "conexao-mcp-retirarAceite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:42:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-semAcesso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "semAcesso",
+      "rfs": [
+        "RF-IA-MCP-001",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-001:C04",
+        "RF-IA-MCP-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Acesso retirado pela equipe",
+      "roteiro": "conexao-mcp-semAcesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:43:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-semAcesso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "semAcesso",
+      "rfs": [
+        "RF-IA-MCP-001",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-001:C04",
+        "RF-IA-MCP-007:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Acesso retirado pela equipe",
+      "roteiro": "conexao-mcp-semAcesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:43:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-semAcesso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "semAcesso",
+      "rfs": [
+        "RF-IA-MCP-001",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-001:C04",
+        "RF-IA-MCP-007:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Acesso retirado pela equipe",
+      "roteiro": "conexao-mcp-semAcesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:43:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conexao-mcp-semAcesso-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConexaoMcp",
+      "estado": "semAcesso",
+      "rfs": [
+        "RF-IA-MCP-001",
+        "RF-IA-MCP-007"
+      ],
+      "criterios": [
+        "RF-IA-MCP-001:C04",
+        "RF-IA-MCP-007:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Acesso retirado pela equipe",
+      "roteiro": "conexao-mcp-semAcesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:43:14",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-historico-conversas-apagada-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -9018,6 +9966,94 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-historico-conversas-comMcp-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "comMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pessoa liberada para o MCP vê a entrada",
+      "roteiro": "historico-conversas-comMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-comMcp-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "comMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-002:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Pessoa liberada para o MCP vê a entrada",
+      "roteiro": "historico-conversas-comMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-comMcp-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "comMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-002:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Pessoa liberada para o MCP vê a entrada",
+      "roteiro": "historico-conversas-comMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-comMcp-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "comMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02",
+        "RF-IA-MCP-002:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Pessoa liberada para o MCP vê a entrada",
+      "roteiro": "historico-conversas-comMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:22",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-historico-conversas-lista-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -9195,6 +10231,90 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23539)",
       "sha": "364cf20cb",
       "capturado_em": "2026-12-24T18:19:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vaziaComMcp-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vaziaComMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pessoa liberada, nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vaziaComMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vaziaComMcp-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vaziaComMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Pessoa liberada, nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vaziaComMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vaziaComMcp-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vaziaComMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Pessoa liberada, nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vaziaComMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-historico-conversas-vaziaComMcp-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "HistoricoConversas",
+      "estado": "vaziaComMcp",
+      "rfs": [
+        "RF-IA-MCP-002"
+      ],
+      "criterios": [
+        "RF-IA-MCP-002:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Pessoa liberada, nenhuma conversa guardada",
+      "roteiro": "historico-conversas-vaziaComMcp",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3497)",
+      "sha": "18fe53f4e4",
+      "capturado_em": "2026-12-28T02:40:35",
       "origem": "playwright"
     }
   ]

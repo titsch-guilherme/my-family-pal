@@ -179,6 +179,24 @@ class DeferredCasesTest(unittest.TestCase):
         self.assertEqual(ad.adiar_casos(check, [web], [self.deferral()]), [web])
         self.assertFalse(ad.adiamento_limitado(self.deferral()))
 
+    def test_a_deferral_of_the_journey_still_charges_the_screen_test(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        screen, journey = ({**self.missing("C02", "app-ios"), "camada": layer} for layer in ("mockado", "e2e"))
+        entry = self.deferral(casos=["C02"], componentes=["app-ios"], camadas=["e2e"])
+        self.assertEqual(ad.adiar_casos(check, [screen, journey], [entry]), [screen])
+        self.assertEqual(check["status"], ad.AVISO)
+
+    def test_a_layer_is_only_accepted_in_the_cases_check(self):
+        ad.carregar_modulos()
+        good = self.deferral(camadas=["e2e"])
+        cfg = {"adiamentos": [self.deferral(camadas=["jornada"]), {**self.deferral(camadas=["e2e"]), "verificacoes": ["casos", "criterios"]}, good]}
+        with mock.patch.object(ad, "config", return_value=cfg), \
+                mock.patch.object(ad, "decisoes_registradas", return_value={"DEC-901"}):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(regras["adiamentos"], {RF_A: [good]})
+        self.assertEqual(len(regras["erros"]), 2)
+        self.assertTrue(ad.adiamento_limitado(good))
+
 
 class DeferralScopeTest(unittest.TestCase):
     """A base, design or visual deferral that names components covers only them: an iPhone-only decision
@@ -650,6 +668,17 @@ class OtherPlatformScriptTest(unittest.TestCase):
         self.assertEqual(self.changed(self.BASE.replace("  - and\n", "  - and\n  - ios\n")), ["ios"])
         self.assertEqual(self.changed("# note\n" + self.BASE), [])
         self.assertEqual(self.changed(self.BASE.replace("- back", "- hideKeyboard")), ["and", "ios"])
+
+    def test_splitting_a_step_expires_only_the_platform_that_runs_something_else(self):
+        block = "- runFlow:\n    when:\n      platform: {}\n    commands:\n      - {}\n"
+        split = lambda android, ios: self.BASE.replace("- back\n", block.format("Android", android) + block.format("iOS", ios))
+        self.assertEqual(self.changed(split("hideKeyboard", "back")), ["and"])
+        self.assertEqual(self.changed(split("back", "hideKeyboard")), ["ios"])
+        self.assertEqual(self.changed(split("back", "back")), [])
+        self.assertEqual(self.changed(split("hideKeyboard", "scroll")), ["and", "ios"])
+        # A line outside the blocks still runs on both, and one more condition may skip the step.
+        self.assertEqual(self.changed(split("back", "back") + "- scroll\n"), ["and", "ios"])
+        self.assertEqual(self.changed(split("back", "back").replace("platform: Android\n", "platform: Android\n      visible: \"A\"\n")), ["and"])
 
     def test_a_script_that_is_gone_counts_on_both(self):
         self.assertEqual(self.changed(None), ["and", "ios"])

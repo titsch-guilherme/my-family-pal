@@ -26,7 +26,14 @@ body:has(.mfp-workout-coach:not(.mfp-workout-coach--strip)) .mfp-tab-bar { displ
 .ast-delete-all { align-self: flex-start; color: var(--mfp-danger-fg); }
 .ast-resolved { font: 500 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 /* Internal screens without the TabBar: the snackbar sits 24 px from the bottom, as `mfp-snackbar-host--no-tabbar` (DEC-1050). */
-body:has(.ast-list) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
+body:has(.ast-list, .ast-steps) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
+
+/* Conectar outra IA (approved prototype assistente-ia/ConexaoMcp). */
+.ast-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: var(--mfp-space-2); font: 400 15px/1.5 var(--mfp-font-sans); }
+.ast-section { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.ast-section > h2 { margin: 0; }
+.ast-address { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--mfp-space-3); }
+.ast-address > .mfp-field { flex: 1 1 240px; min-width: 0; }
 
 /* Photo of the message, over the field and in the conversation. */
 .ast-attach { display: flex; align-items: center; gap: var(--mfp-space-2); padding-inline: var(--mfp-space-2); }
