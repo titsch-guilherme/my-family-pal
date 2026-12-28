@@ -74,4 +74,21 @@ describe('readMyContext (ADR-0078)', () => {
     expect(await readMyContext<Context>(setup.http)).toEqual(inFamily);
     expect(setup.asked).toEqual([undefined, 2]);
   });
+
+  it('[RF-APP-DADOS-006] once the account is known, the first read already carries the version', async () => {
+    const { http, asked, written } = client([alone, inFamily]);
+    await readMyContext<Context>(http);
+    written.record([{ aggregateId: 'u-1', version: 2 }]);
+    expect(await readMyContext<Context>(http)).toEqual(inFamily);
+    expect(asked).toEqual([undefined, 2]);
+  });
+
+  it('[RF-APP-DADOS-006] another account signed in on the same client waits for its own version', async () => {
+    const other: Context = { userId: 'u-2', family: null };
+    const { http, asked, written } = client([alone, other, other, { ...other, family: 'f-2' }]);
+    await readMyContext<Context>(http);
+    written.record([{ aggregateId: 'u-1', version: 2 }, { aggregateId: 'u-2', version: 5 }]);
+    expect(await readMyContext<Context>(http)).toEqual({ userId: 'u-2', family: 'f-2' });
+    expect(asked).toEqual([undefined, 2, undefined, 5]);
+  });
 });

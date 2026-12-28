@@ -5,7 +5,7 @@
 import type { ServiceSlug } from '@mfp/contracts';
 import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
 import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
-import { query, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
+import { query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { Call, HomeGateway, MyContext } from '../../domain/home-gateway.ts';
 import type { WeekMenu } from '../../domain/meals.ts';
 import type { OwnGoal, OwnPlan, OwnTargets } from '../../domain/own-home.ts';
@@ -36,17 +36,12 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
     );
   };
 
-  /** A read of the family service: waits for the version this session wrote of the family, or of the own account. */
+  /** A read of the family service: waits for the version this session wrote of the family. */
   const getFamily = <T>(aggregateId: string | undefined, name: string, params: QueryParams, call?: Call) =>
     written.read(aggregateId, (minVersion) => get<T>('family', name, { ...params, ...(minVersion === undefined ? {} : { minVersion }) }, call), call?.signal);
-  let me: string | undefined;
 
   return {
-    async myContext(call) {
-      const context = await getFamily<MyContext>(me, 'GetMyContext', {}, call);
-      me = context.userId;
-      return context;
-    },
+    myContext: (call) => readMyContext<MyContext>(http, call?.signal),
     async failedInvites(familyId, call) {
       const page = await getFamily<Page<{ inviteId: string; invitedName: string; targetMemberId: string; state: 'open' | 'expired' }>>(familyId, 'ListPendingInvites', { familyId }, call);
       return page.items.filter((i) => i.state === 'expired').map(({ inviteId, invitedName, targetMemberId }) => ({ inviteId, invitedName, targetMemberId }));
