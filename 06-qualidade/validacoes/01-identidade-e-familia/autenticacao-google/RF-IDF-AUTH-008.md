@@ -79,7 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-27 | `74e5f51939` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#897; jornadas `01/08-sair-sem-conexao` (nova: sai em modo avião e entra com outra conta), `01/01-primeiro-acesso`, `01/07-o-que-o-dependente-com-conta-faz` e `00/01-navegacao-e-dados`, 4 de 4. No mesmo commit, a suíte JVM do app inteira: 3.582 testes, nenhum falhou |
 | E10 | 2026-12-26 | `9899f4db3` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; a conta seguinte não vê o que ficou na memória do app (DIV-1995): Início 59, Receitas 63, Alimentos 201, Cardápio 100 e Família 249. `SignOutCleanupTests` do app Mock ainda por rodar no simulador |
 | E11 | 2026-12-28 | `ed9bccdb0` | Local Linux (nuvem): Vitest (web-app) | passou | PR da branch `claude/project-thread-uzxwnb`, DIV-2500; web: shell 220, conta 49, família 230, web-auth 72, web-runtime 7, e os outros módulos sem falha |
-| E12 | 2026-12-28 | `84fa02eb3` | Local Linux (nuvem): Vitest (web-app) e Chromium com o build de produção e API simulada | passou | titsch-guilherme/my-family-pal#1009, DIV-2500 e DIV-2501, com o caso de duas abas; web: shell 223, conta 49, família 230, web-auth 75, web-runtime 7, e os outros módulos sem falha |
+| E12 | 2026-12-28 | `84fa02eb3` | Local Linux (nuvem): Vitest (web-app) e Chromium com o build de produção e API simulada | passou | PR titsch-guilherme/my-family-pal#1009, DIV-2500 e DIV-2501, com o caso de duas abas; web: shell 223, conta 49, família 230, web-auth 75, web-runtime 7, e os outros módulos sem falha |
 
 ## 3. RNF verificados junto
 
