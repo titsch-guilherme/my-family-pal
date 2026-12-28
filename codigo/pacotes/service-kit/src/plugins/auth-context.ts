@@ -5,13 +5,20 @@ export const FAMILY_HEADER = 'x-family-id';
 
 export const CLAIM_UID = 'mfp:uid';
 export const CLAIM_MEMBERSHIPS = 'mfp:memberships';
+/** Name of the AI client. Only the authorizer of the MCP server of the members gives it (ADR-0084 §8). */
+export const CLAIM_MCP_CLIENT = 'mfp:mcp-client';
 
 export const ROLES: ReadonlySet<string> = new Set<FamilyRole>(['admin', 'member', 'dependent']);
 
 interface LambdaBinding {
   readonly event?: {
     readonly requestContext?: {
-      readonly authorizer?: { readonly jwt?: { readonly claims?: Readonly<Record<string, unknown>> } };
+      readonly authorizer?: {
+        /** Of the user pool. */
+        readonly jwt?: { readonly claims?: Readonly<Record<string, unknown>> };
+        /** Of the API of the MCP server, whose authorizer is a function: what it verified, by the same names. */
+        readonly lambda?: Readonly<Record<string, unknown>> | null;
+      };
     };
   };
 }
@@ -56,7 +63,9 @@ const header = (value: string | string[] | undefined): string | undefined =>
 const fromClaims = (claims: Readonly<Record<string, unknown>> | undefined, family: string | undefined): Actor | undefined => {
   const uid = claims?.[CLAIM_UID];
   if (typeof uid !== 'string' || uid.length === 0) return undefined;
-  return buildActor(uid, parseMemberships(claims?.[CLAIM_MEMBERSHIPS]), family);
+  const actor = buildActor(uid, parseMemberships(claims?.[CLAIM_MEMBERSHIPS]), family);
+  const client = claims?.[CLAIM_MCP_CLIENT];
+  return typeof client === 'string' && client.length > 0 ? { ...actor, origin: { via: 'mcp', client } } : actor;
 };
 
 export interface AuthContextOptions {
@@ -66,7 +75,7 @@ export interface AuthContextOptions {
 
 /**
  * Fills `request.actor` from the claims of the API Gateway HTTP API JWT authorizer
- * (`requestContext.authorizer.jwt.claims`, exposed by `@fastify/aws-lambda` in `request.awsLambda`)
+ * (`requestContext.authorizer.jwt.claims`, or `.lambda` in the API of the MCP server; exposed by `@fastify/aws-lambda` in `request.awsLambda`)
  * or, only in local/test runs, from the `localIdentity` of `@mfp/service-kit/local`. Authentication is enforced
  * by the route helpers (`registerCommand`/`registerQuery`); routes such as `/health` stay public.
  */
@@ -74,13 +83,15 @@ export const installAuthContext = (app: FastifyInstance, options: AuthContextOpt
   app.addHook('onRequest', (request, _reply, done) => {
     const family = header(request.headers[FAMILY_HEADER]);
     const lambda = (request as unknown as { awsLambda?: LambdaBinding }).awsLambda;
-    let actor = fromClaims(lambda?.event?.requestContext?.authorizer?.jwt?.claims, family);
+    const authorizer = lambda?.event?.requestContext?.authorizer;
+    let actor = fromClaims(authorizer?.jwt?.claims ?? authorizer?.lambda ?? undefined, family);
     if (!actor && options.localIdentity) actor = options.localIdentity.actor(request, family);
     request.actor = actor;
     if (actor) {
       request.log = request.log.child({
         actor_hash: app.mfp.pseudonymize(actor.userId),
         ...(actor.familyId ? { family_hash: app.mfp.pseudonymize(actor.familyId) } : {}),
+        ...(actor.origin ? { actor_via: actor.origin.via, actor_client: actor.origin.client } : {}),
       });
     }
     done();
