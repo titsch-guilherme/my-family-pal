@@ -108,14 +108,30 @@ describe('granting the access', () => {
     expect(calls).toHaveLength(1);
 
     cleanup();
-    await openRecord(answer, { path: '/families/users/usr_g?confirmed=conf-1' });
+    // The reason of the record crossed the sign-in too: nothing is asked again (RN-BKO-VISAO-002).
+    await open('/families/users/usr_g?confirmed=conf-1', signedIn(answer, 'platform-admin'), createDevSessionProvider());
     expect(await screen.findByText('MCP liberado para Guilherme.')).toBeTruthy();
+    expect(sessionStorage.getItem('mfp.admin.kept-reason')).toBeNull();
     expect((await card()).textContent).toMatch(/MCP liberadoLiberado em\d\d\/\d\d\/\d{4}, \d\d:\d\dPorRafaMotivocaso 4821Último usoainda não usouClientes conectadosnenhum/);
     const body = { familyId: 'fam_g', memberId: 'm_g', reason: REASON };
     expect(calls).toEqual([
       { name: 'AdminGrantMemberMcpAccess', body: { ...body, dryRun: true }, key: expect.any(String) },
       { name: 'AdminGrantMemberMcpAccess', body: { ...body, confirmationId: 'conf-1' }, key: 'conf-1' },
     ]);
+  });
+
+  it('[RF-BKO-VISAO-002] C02 asks for the reason again when another operator comes back from the sign-in', async () => {
+    const { answer } = api({ passkeyAsked: true });
+    const session = createDevSessionProvider();
+    const signIn = vi.spyOn(session, 'signIn').mockResolvedValue(undefined);
+    await openRecord(answer, { session });
+    await press('Liberar MCP');
+    await confirmIn('Liberar o MCP para Guilherme?');
+    await waitFor(() => expect(signIn).toHaveBeenCalled());
+    cleanup();
+    await open('/families/users/usr_g', (url, init) => (url.includes('AdminGetMyOperator') ? operator(['platform-admin'], { operatorId: 'op_2' }) : answer(url, init)), createDevSessionProvider());
+    expect(await screen.findByRole('dialog', { name: 'Por que abrir esta ficha?' })).toBeTruthy();
+    expect(sessionStorage.getItem('mfp.admin.kept-reason')).toBeNull();
   });
 
   it('[RF-BKO-MCPMEM-001] C01 Liberar: shows the change even while the list of the service is still behind', async () => {

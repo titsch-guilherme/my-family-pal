@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACESSO-008
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [servico-backoffice, web-admin-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-ACESSO-008 — Recuperar o acesso quando perde a passkey
@@ -18,7 +18,7 @@ Requisito: [RF-BKO-ACESSO-008](../../../../01-requisitos-funcionais/05-backoffic
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | implementada | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | implementada | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

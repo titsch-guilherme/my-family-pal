@@ -60,6 +60,29 @@ class ExerciseScreenTest {
         assertEquals(MfpRoute.ExerciseHistory(PULLOVER, GUILHERME), x.navigated.single())
     }
 
+    /** FL-SAU-EXERCICIO-01: A2 only looks; "Adicionar ao treino" is of A1, who is choosing. */
+    @Test
+    fun `DIV-2309 so consultando, o detalhe nao oferece adicionar ao treino`() {
+        x.open(MfpRoute.ExerciseLibrary(memberId = GUILHERME))
+        x.tap(name)
+        assertEquals(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), x.navigated.single())
+        x.follow()
+        x.sees("Duplicar como exercício da família")
+        x.doesNotSee("Adicionar ao treino")
+    }
+
+    @Test
+    fun `DIV-2309 escolhendo, Adicionar ao treino volta sem gravar`() {
+        val before = world.store.workouts.values.map { w -> w.exercises.map { it.exerciseId } }
+        x.open(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = PULL1, memberId = GUILHERME))
+        x.tap(name)
+        assertEquals(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME, adding = true), x.navigated.single())
+        x.follow()
+        x.tap("Adicionar ao treino")
+        assertEquals(1, x.backs)
+        assertEquals("the library writes, not the detail", before, world.store.workouts.values.map { w -> w.exercises.map { it.exerciseId } })
+    }
+
     @Test
     fun `(RF-SAU-EXERCICIO-002) C03 Como o tempo e contado na tela`() {
         x.detail("plank", GUILHERME)

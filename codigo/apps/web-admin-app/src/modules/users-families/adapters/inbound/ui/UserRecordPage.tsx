@@ -30,7 +30,7 @@ const languageName = (locale: string | null): string => {
 function Record({ user, reason }: { readonly user: UserRecord; readonly reason: Reason }) {
   const [tab, open] = useState<'record' | 'timeline'>('record');
   const tabs = useId();
-  const { mcpAccessCard } = useUsersFamiliesHost();
+  const { mcpAccessCard, keepReason } = useUsersFamiliesHost();
   const now = new Date();
   const [latest] = user.sessions;
   const { family, block } = user;
@@ -97,7 +97,7 @@ function Record({ user, reason }: { readonly user: UserRecord; readonly reason: 
             ) : null}
           </div>
           {family && mcpAccessCard ? (
-            <div className="admin-record__column">{mcpAccessCard({ userId: user.id, name: user.name, dependent: family.role === 'dependent', blocked: user.status === 'blocked', reason })}</div>
+            <div className="admin-record__column">{mcpAccessCard({ userId: user.id, name: user.name, dependent: family.role === 'dependent', blocked: user.status === 'blocked', reason, keepReason: () => keepReason(user.id) })}</div>
           ) : null}
         </div>
       )}

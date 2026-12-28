@@ -7,8 +7,8 @@ rf: RF-BKO-API-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: dbe5b58bc72566ec
-atualizado: 2026-12-25
+base: 23c48d0ff8c68857
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-API-003 · servico-identidade-familia — Gerir o cardápio de uma família pela API
@@ -92,9 +92,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` |
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` | `fd0f63d36552496c` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` | `deaebdea95f61deb` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` | `655a1034b365cb3c` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` | `701da4c40f8ce2df` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` | `04ea1911938470dd` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` | `fe42738911308afe` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -111,3 +111,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` (77d6b23d→ea794166); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (71983af8→1b48096b) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (1b48096b→604bb16f) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` (f3ef6a45→fd0f63d3); Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` (ea794166→deaebdea); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (604bb16f→655a1034) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` (fd0f63d3→701da4c4); Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` (deaebdea→04ea1911); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (655a1034→fe427389) |

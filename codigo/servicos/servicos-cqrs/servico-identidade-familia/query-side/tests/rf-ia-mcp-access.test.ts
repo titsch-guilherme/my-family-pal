@@ -57,6 +57,17 @@ describe('the access of the person to the MCP', () => {
     expect(await mine()).toEqual({ ...base, notice: { currentVersion: 1 } });
   });
 
+  it('each change says the version to wait for on the next read (ADR-0078)', async () => {
+    const { h, change } = await setup();
+    await change('Grant');
+    await h.sync();
+    const { body } = await h.commands.send(PEOPLE.guilherme, 'AcceptMcpNotice', { noticeVersion: 1 });
+    const { version } = (body as unknown as { versions: Array<{ version: number }> }).versions[0]!;
+    expect(await h.get(PEOPLE.guilherme, 'GetMyMcpAccess', { minVersion: version })).toMatchObject({ status: 409, body: { code: 'projection-behind' } });
+    await h.sync();
+    expect(await h.read(PEOPLE.guilherme, 'GetMyMcpAccess', { minVersion: version })).toMatchObject({ notice: { acceptedVersion: 1 } });
+  });
+
   it('the clients, newest first, with the last use of each one, and without the ones whose login is over', async () => {
     const { h, clock, call, later, change, mine } = await setup();
     await change('Grant');

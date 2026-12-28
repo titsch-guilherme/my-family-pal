@@ -406,6 +406,7 @@ class HttpHealthGateway(
         editedAt = editedAt?.let(Instant::parse),
         assessmentId = assessmentId,
         source = if (source == "estimated_from_skinfolds") EntrySource.EstimatedFromSkinfolds else EntrySource.Manual,
+        startsGoal = isGoalInitial == true || isOtherGoalInitial == true,
     )
 
     private fun HealthProfileDto.toDomain() = HealthProfile(
@@ -508,6 +509,7 @@ internal data class ProgressEntryDto(
     val source: String = "manual",
     val assessmentId: String? = null,
     val isGoalInitial: Boolean? = null,
+    val isOtherGoalInitial: Boolean? = null,
     val createdBy: String,
     val editedBy: String? = null,
     val createdAt: String? = null,

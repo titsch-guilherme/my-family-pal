@@ -4,6 +4,7 @@ import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/err
 import { Draft, type Change } from '../domain/draft.ts';
 import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
 import type { PreferencesUpdate } from '../domain/preferences.ts';
+import { grantMcpAccess, revokeMcpAccess, type McpAccessAuthor } from '../domain/mcp-access.ts';
 import { acceptMcpNotice, disconnectMcpClient, withdrawMcpNotice } from '../domain/mcp-connections.ts';
 import * as rules from '../domain/rules.ts';
 import { inviteLinkUrl, sealInviteLink } from './invite-link-replay.ts';
@@ -116,6 +117,9 @@ export const versionsOf = (change: Change): AggregateVersion[] => [
   ...(change.otherFamilies ?? []).flatMap(({ after }) => (after ? [{ aggregateId: after.familyId, version: after.version }] : [])),
   ...change.users.map((user) => ({ aggregateId: user.userId, version: user.version })),
 ];
+
+/** Who the record of the access names when a test asked for it (RF-IA-MCP-009). */
+const E2E_AUTHOR: McpAccessAuthor = { by: 'Teste E2E', reason: { category: 'other', text: 'Teste E2E' }, channel: 'api' };
 
 const withVersions = (output: CommandOutput, change: Change): CommandOutput => {
   const versions = versionsOf(change);
@@ -263,6 +267,19 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         allowSystem: true,
         apply: (draft) => rules.deleteUserAccount(draft, userId, Math.floor(draft.ctx.now.getTime() / 1000)),
         output: (result) => ({ aggregateId: userId, result }),
+      }),
+
+    /** Of CMD-SetTestAccountMcpAccess (RN-IA-MCP-012): the rules of the operators' grant. The caller checks the reserved domain. */
+    setTestAccountMcpAccess: (envelope: CommandEnvelope, userId: string, granted: boolean) =>
+      run(deps, envelope, {
+        subject: userId,
+        allowSystem: true,
+        apply: (draft) => {
+          const { memberId, mcpAccess } = draft.requireUser(userId);
+          if (granted === (mcpAccess !== undefined)) return;
+          (granted ? grantMcpAccess : revokeMcpAccess)(draft, memberId ?? '', E2E_AUTHOR);
+        },
+        output: () => ({ aggregateId: userId, result: {} }),
       }),
 
     createFamily: (envelope: CommandEnvelope, body: { name: string }) =>
