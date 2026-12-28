@@ -418,7 +418,8 @@ onFlowComplete:
     visible: "Mais ações"
     timeout: 15000
 
-# O cardápio sem semana gerada não oferece "Gerar cardápio" ao Theo (CARDAPIO-002 C02).
+# O cardápio sem semana gerada não oferece "Gerar cardápio" nem "Montar passo a passo" ao Theo (CARDAPIO-002 C02,
+# CARDAPIO-016 C13).
 - scrollUntilVisible:
     element: "Cardápio"
     direction: UP
@@ -428,6 +429,11 @@ onFlowComplete:
     timeout: 20000
 - assertNotVisible: "Gerar cardápio"
 - assertNotVisible: "Gerar"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible: "Montar passo a passo"
 
 # Receitas: sem "Nova receita" na lista e sem editar nem excluir no detalhe (RECEITA-003 C06, RECEITA-002 C02).
 - tapOn: "Receitas"

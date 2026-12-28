@@ -11,6 +11,7 @@ import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGuide
 import com.myfamilypal.feature.menu.domain.MenuMeal
+import com.myfamilypal.feature.menu.domain.MenuPlan
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -45,6 +46,8 @@ sealed interface MenuNotice {
     data class Generated(val weekStart: LocalDate) : MenuNotice
     data class Approved(val weekStart: LocalDate) : MenuNotice
     data class WeekRepeated(val weekStart: LocalDate) : MenuNotice
+    /** The draft made step by step. */
+    data class Planned(val weekStart: LocalDate) : MenuNotice
     data object MealSaved : MenuNotice
     data object MealCleared : MenuNotice
     data class MealRepeated(val days: Int) : MenuNotice
@@ -70,11 +73,16 @@ class MenuChanges @Inject constructor() {
 
     fun take(): MenuNotice? = notice.also { notice = null }
 
+    /** The week the menu opens at when the step by step closes: it can go to another one. */
+    private var week: LocalDate? = null
+    fun openWeek(weekStart: LocalDate) { week = weekStart }
+    fun takeWeek(): LocalDate? = week.also { week = null }
+
     /** A message not shown yet is the account's (DIV-2212). */
-    fun signedOut() { notice = null }
+    fun signedOut() { notice = null; week = null }
 }
 
-private fun errorCode(error: MfpError) = if (error is MfpError.Network) "network" else error.code ?: "unknown"
+internal fun errorCode(error: MfpError) = if (error is MfpError.Network) "network" else error.code ?: "unknown"
 
 abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected val changes: MenuChanges) : ViewModel() {
     private val _effects = Channel<MenuEffect>(Channel.BUFFERED)
@@ -142,9 +150,16 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val weekStart: LocalDate,
         val day: LocalDate,
         val menu: Load<WeeklyMenu?>,
+        /** The scene of the wait is on screen: from the request until the member sees the menu (RF-ALI-CARDAPIO-018). */
         val generating: Boolean = false,
+        /** The week of the menu that has arrived; [generating] goes on until the scene ends. */
+        val generated: LocalDate? = null,
+        /** The generation that failed, for "Tentar de novo" (RF-ALI-CARDAPIO-018 C05). */
+        val failedGeneration: Generation? = null,
         /** The first-use guide, read when the week has no menu and the member can edit (RF-ALI-CARDAPIO-013). */
         val guide: MenuGuide? = null,
+        /** What was started step by step and not created yet (RF-ALI-CARDAPIO-016 C11). */
+        val plan: MenuPlan? = null,
         /** Warnings just closed, hidden while the service saves it (RF-ALI-CARDAPIO-009 C05). */
         val closing: Set<String> = emptySet(),
         /** Code of a refused "Fechar aviso": the warning is back on screen. */
@@ -157,7 +172,10 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val repeatTarget: LocalDate get() = if (past) MenuRules.mondayOf(today) else weekStart
     }
 
-    /** What the generate sheet and the "gerando" panel show: the recipes and the restrictions the generator works with. */
+    /** What was asked of the generator. */
+    data class Generation(val weekStart: LocalDate, val replaceExisting: Boolean, val includeLateSnack: Boolean)
+
+    /** What the generate sheet shows: the recipes and the restrictions the generator works with. */
     data class Extras(val recipes: Int, val restrictions: List<MemberRestrictions>)
 
     private val _state = MutableStateFlow<Load<State>>(Load.Loading)
@@ -200,6 +218,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
      * the steps of the guide (RF-ALI-CARDAPIO-013 C03), a member's target or restrictions. The week on screen stays meanwhile, and stays if it fails.
      */
     fun shown() {
+        changes.takeWeek()?.let { goWeek(it) }
         val s = current()?.takeIf { it.menu is Load.Ready } ?: return
         viewModelScope.launch { fetch(s.weekStart) }
         rereadSoon() // the coverage of a new target is recalculated a moment later (DIV-1312)
@@ -210,10 +229,11 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val r = useCases.week(s.context, weekStart)
         // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
         val guide = if (r is MfpResult.Success && r.value == null && s.context.canEdit) (useCases.guide(s.context) as? MfpResult.Success)?.value else null
+        val plan = if (s.context.canEdit) useCases.plan(s.context, weekStart) else null
         val now = current() ?: return
         if (now.weekStart != weekStart) return
         if (r is MfpResult.Failure && now.menu is Load.Ready) return // a failed second read keeps the week on screen
-        _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }, guide = guide))
+        _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }, guide = guide, plan = plan))
     }
 
     private fun reloadWeek() {
@@ -242,7 +262,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val s = current() ?: return
         val monday = MenuRules.mondayOf(weekStart)
         val d = day?.takeIf { MenuRules.mondayOf(it) == monday } ?: if (MenuRules.mondayOf(s.today) == monday) s.today else monday
-        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading, dismissError = if (monday == s.weekStart) s.dismissError else null))
+        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading, plan = if (monday == s.weekStart) s.plan else null, dismissError = if (monday == s.weekStart) s.dismissError else null))
         if (monday != s.weekStart) viewModelScope.launch { fetch(monday) }
     }
 
@@ -251,7 +271,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         _state.value = Load.Ready(s.copy(day = day))
     }
 
-    /** Recipes and restrictions for the generate sheet's note and the "gerando" panel. */
+    /** Recipes and restrictions for the generate sheet's note. */
     fun loadExtras() {
         val s = current() ?: return
         if (_extras.value != null) return
@@ -273,18 +293,54 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     fun generate(replaceExisting: Boolean, includeLateSnack: Boolean) {
         val s = current() ?: return
-        loadExtras()
-        _state.value = Load.Ready(s.copy(generating = true))
+        generate(s, Generation(s.weekStart, replaceExisting, includeLateSnack))
+    }
+
+    fun retryGeneration() {
+        val s = current() ?: return
+        generate(s, s.failedGeneration ?: return)
+    }
+
+    private fun generate(s: State, asked: Generation) {
+        if (busy.value) return
+        _state.value = Load.Ready(s.copy(generating = true, generated = null, failedGeneration = null))
         run(
-            { useCases.generate(s.context, s.weekStart, replaceExisting, includeLateSnack) },
-            onError = { current()?.let { _state.value = Load.Ready(it.copy(generating = false)) } },
+            { useCases.generate(s.context, asked.weekStart, asked.replaceExisting, asked.includeLateSnack) },
+            onError = { current()?.let { _state.value = Load.Ready(it.copy(generating = false, failedGeneration = asked)) } },
         ) {
             viewModelScope.launch {
-                fetch(s.weekStart)
-                current()?.let { _state.value = Load.Ready(it.copy(generating = false)) }
-                emit(MenuEffect.Snackbar(MenuNotice.Generated(s.weekStart)))
+                fetch(asked.weekStart)
+                // The view lags behind the command: the scene goes on instead of opening an empty week (DIV-1176).
+                for (wait in REREAD_DELAYS_MS) {
+                    if (current()?.menu != Load.Ready(null)) break
+                    delay(wait)
+                    fetch(asked.weekStart)
+                }
+                current()?.let { _state.value = Load.Ready(it.copy(generated = asked.weekStart)) }
                 rereadSoon()
             }
+        }
+    }
+
+    /** The scene of the wait ended, on its own or by "Ver agora": the menu opens. */
+    fun showGenerated() {
+        val s = current() ?: return
+        val weekStart = s.generated ?: return
+        _state.value = Load.Ready(s.copy(generating = false, generated = null))
+        emit(MenuEffect.Snackbar(MenuNotice.Generated(weekStart)))
+    }
+
+    fun planWeek(resume: Boolean = false) {
+        val s = current() ?: return
+        emit(MenuEffect.Navigate(MfpRoute.MenuPlan(s.weekStart.toString(), resume)))
+    }
+
+    /** "Descartar": the plan is only on this device. */
+    fun discardPlan() {
+        val s = current() ?: return
+        viewModelScope.launch {
+            useCases.forgetPlan(s.context, s.weekStart)
+            current()?.let { if (it.weekStart == s.weekStart) _state.value = Load.Ready(it.copy(plan = null)) }
         }
     }
 

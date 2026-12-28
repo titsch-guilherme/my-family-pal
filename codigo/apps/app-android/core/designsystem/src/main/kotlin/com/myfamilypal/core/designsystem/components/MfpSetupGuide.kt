@@ -82,7 +82,7 @@ fun MfpSetupGuide(
             }
             if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.3.sp), color = c.textSecondary)
             tabs?.invoke()
-            Column(Modifier.padding(bottom = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val progress = progressText(done, total)
                 MfpProgressBar(progress, value = if (total == 0) 0f else done.toFloat() / total, showLabel = false)
                 Text(
