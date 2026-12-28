@@ -155,6 +155,16 @@ object Workouts {
         return if (joined.count { it.supersetGroup == group } > SUPERSET_MAX) null else joined
     }
 
+    /**
+     * Undoes the superset that [exerciseId] is in. Null when the exercise is no longer in the workout. The number of a
+     * group is not kept between reads (the service numbers them in order of appearance), so it does not say which
+     * superset was tapped (DIV-2297).
+     */
+    fun undoSupersetOf(exercises: List<WorkoutExercise>, exerciseId: String): List<WorkoutExercise>? {
+        val exercise = exercises.firstOrNull { it.id == exerciseId } ?: return null
+        return exercise.supersetGroup?.let { undoSuperset(exercises, it) } ?: exercises
+    }
+
     /** Undoing a superset keeps the order (RN-SAU-TREINO-013). */
     fun undoSuperset(exercises: List<WorkoutExercise>, group: Int): List<WorkoutExercise> =
         exercises.map { if (it.supersetGroup == group) it.copy(supersetGroup = null) else it }
