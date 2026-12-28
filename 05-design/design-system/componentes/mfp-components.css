@@ -251,6 +251,9 @@
   font: 400 16px/1.4 var(--mfp-font-sans); /* 16px evita zoom automático no iOS */
   transition: border-color var(--mfp-duration-fast) var(--mfp-easing-standard);
 }
+/* Texto no meio do campo (DEC-2400): com 22,4 px de linha (16 × 1,4) a sobra é fracionada, e o navegador arredonda a
+   linha de base até 1 px para cima. Linha inteira e ímpar só nos campos de uma linha; o textarea segue em 1,4. */
+input.mfp-field__input, select.mfp-field__input { line-height: 23px; }
 textarea.mfp-field__input { min-height: 96px; padding: 12px 14px; resize: vertical; }
 select.mfp-field__input { appearance: none; -webkit-appearance: none; padding-right: 44px; }
 .mfp-field__input::placeholder { color: var(--mfp-text-secondary); }
@@ -274,7 +277,8 @@ select.mfp-field__input { appearance: none; -webkit-appearance: none; padding-ri
 .mfp-sheet .mfp-field__input[readonly] { background: transparent; border-color: var(--mfp-border-default); }
 .mfp-field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--mfp-space-3); }
 /* Unidade de medida dentro do campo (texto real, traduzido e anunciado junto do rótulo) */
-.mfp-field__unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 500 16px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); pointer-events: none; }
+/* A mesma caixa e a mesma linha do campo: a linha de base da unidade coincide com a do número. */
+.mfp-field__unit { position: absolute; right: 14px; top: 0; bottom: 0; display: flex; align-items: center; font: 500 16px/23px var(--mfp-font-sans); color: var(--mfp-text-secondary); pointer-events: none; }
 .mfp-field--unit .mfp-field__input { padding-right: 56px; text-align: end; font-variant-numeric: tabular-nums; }
 .mfp-field__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mfp-space-2); }
 
@@ -1320,7 +1324,7 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--mfp-size-control-md);
   padding: 0 14px; box-sizing: border-box; text-align: left; cursor: pointer;
   border: 1.5px solid var(--mfp-border-control); border-radius: var(--mfp-radius-md);
-  background: var(--mfp-bg-surface); color: var(--mfp-text-primary); font: 400 16px/1.4 var(--mfp-font-sans);
+  background: var(--mfp-bg-surface); color: var(--mfp-text-primary); font: 400 16px/23px var(--mfp-font-sans);
 }
 .mfp-date-field__button:hover { border-color: var(--mfp-text-secondary); }
 .mfp-date-field__button:focus-visible, .mfp-date-field__button[aria-expanded="true"] { outline: 2px solid var(--mfp-border-focus); outline-offset: 1px; border-color: var(--mfp-border-focus); }
