@@ -201,6 +201,16 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         reloadOnChanges { reloadWeek() }
     }
 
+    /** What is about to be taken out, and waits for the confirmation. */
+    enum class Removal { Day, Week }
+
+    /** Here and not saved with the screen: a new process opens on the week of today, and the question would name another menu. */
+    private val _removing = MutableStateFlow<Removal?>(null)
+    val removing: StateFlow<Removal?> = _removing.asStateFlow()
+
+    fun askRemoval(what: Removal) { _removing.value = what }
+    fun cancelRemoval() { _removing.value = null }
+
     fun retry() = load()
 
     private fun load() {
@@ -326,7 +336,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                     delay(wait)
                     fetch(asked.weekStart)
                 }
-                val now = current() ?: return@launch
+                val now = current()?.takeIf { it.generatingWeek == asked.weekStart } ?: return@launch // another week is being generated
                 _state.value = Load.Ready(now.copy(generated = asked.weekStart))
                 // Looking at another week, there is no scene to finish.
                 if (!now.generating) showGenerated()
@@ -401,21 +411,29 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 
     /** RF-ALI-CARDAPIO-019: every meal of the open day leaves the menu. */
-    fun clearDay(onDone: () -> Unit) {
+    fun clearDay() {
         val s = current() ?: return
-        remove(s, onDone, MenuNotice.DayCleared(s.day)) { useCases.clearDay(s.context, it, s.day) }
+        remove(s, MenuNotice.DayCleared(s.day)) { useCases.clearDay(s.context, it, s.day) }
     }
 
     /** RF-ALI-CARDAPIO-020: the menu of the open week, for the whole family. */
-    fun discardMenu(onDone: () -> Unit) {
+    fun discardMenu() {
         val s = current() ?: return
-        remove(s, onDone, MenuNotice.Discarded(s.weekStart)) { useCases.discardMenu(s.context, it) }
+        remove(s, MenuNotice.Discarded(s.weekStart)) { useCases.discardMenu(s.context, it) }
     }
 
-    private fun remove(s: State, onDone: () -> Unit, notice: MenuNotice, command: suspend (menuId: String) -> MfpResult<Unit>) {
-        val menu = (s.menu as? Load.Ready)?.value ?: return
-        run({ command(menu.menuId) }, onError = { onDone() }) {
-            onDone()
+    private fun remove(s: State, notice: MenuNotice, command: suspend (menuId: String) -> MfpResult<Unit>) {
+        val menu = (s.menu as? Load.Ready)?.value ?: return cancelRemoval()
+        run(
+            { command(menu.menuId) },
+            onError = {
+                cancelRemoval()
+                // Someone may have changed or discarded the menu, or the answer was lost after it was: the week tells. Without
+                // connection the read fails too, and the menu stays on screen (RF-ALI-CARDAPIO-020 C06).
+                reloadWeek()
+            },
+        ) {
+            cancelRemoval()
             reloadWeek()
             rereadSoon()
             emit(MenuEffect.Snackbar(notice))

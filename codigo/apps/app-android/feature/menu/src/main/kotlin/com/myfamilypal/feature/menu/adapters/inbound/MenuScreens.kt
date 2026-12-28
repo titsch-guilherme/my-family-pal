@@ -59,6 +59,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.R
+import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel.Removal
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGuide
 import com.myfamilypal.feature.menu.domain.MenuGuideStep
@@ -73,9 +74,6 @@ import java.time.LocalDate
 // aprovado, duplicarSemana, semanaPassada, maisAcoes, limparDia, diaLimpo, descartar and descartado) and today's menu (state hoje), as the web's WeekPage and TodayPage.
 
 private enum class WeekSheet { Generate, Repeat, More }
-
-/** What is about to be taken out, and waits for the confirmation. */
-private enum class Removal { Day, Week }
 
 @Composable
 fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
@@ -106,7 +104,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
     val replace by vm.replace.collectAsStateWithLifecycle()
     var sheet by rememberSaveable { mutableStateOf<WeekSheet?>(null) }
     var approveOpen by rememberSaveable { mutableStateOf(false) }
-    var removing by rememberSaveable { mutableStateOf<Removal?>(null) }
+    val removing by vm.removing.collectAsStateWithLifecycle()
     // While the scene of the wait is on, the week shows neither the menu before nor the one that arrived.
     val menu = (s?.menu as? Load.Ready)?.value?.takeIf { !s.generating }
     val actions = @Composable {
@@ -220,14 +218,17 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
                         null,
                         stringResource(R.string.menu_clear_named_day, MenuFormat.dayInText(res, s.day)),
                         meta = if (mealsToday == 1) stringResource(R.string.menu_clear_day_hint_one) else stringResource(R.string.menu_clear_day_hint, mealsToday.toString()),
-                    ) { sheet = null; removing = Removal.Day }
+                    ) { sheet = null; vm.askRemoval(Removal.Day) }
                 }
-                SheetAction(null, stringResource(R.string.menu_discard_menu), meta = stringResource(R.string.menu_discard_menu_hint, MenuFormat.weekRangeShort(res, s.weekStart)), danger = true) { sheet = null; removing = Removal.Week }
+                SheetAction(null, stringResource(R.string.menu_discard_menu), meta = stringResource(R.string.menu_discard_menu_hint, MenuFormat.weekRangeShort(res, s.weekStart)), danger = true) { sheet = null; vm.askRemoval(Removal.Week) }
             }
         }
         null -> Unit
     }
-    removing?.let { what ->
+    // The menu, or the meals of the day, left while the question was open: there is nothing to take out.
+    val gone = menu == null || (removing == Removal.Day && mealsToday == 0)
+    LaunchedEffect(gone, removing) { if (gone) vm.cancelRemoval() }
+    removing?.takeIf { !gone }?.let { what ->
         val day = what == Removal.Day
         MfpDialog(
             title = if (day) stringResource(R.string.menu_clear_day_title, MenuFormat.dayInText(res, s.day)) else stringResource(R.string.menu_discard_title, MenuFormat.weekRangeShort(res, s.weekStart)),
@@ -240,8 +241,8 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
             dismiss = stringResource(R.string.common_cancel),
             danger = true,
             busy = busy,
-            onConfirm = { if (day) vm.clearDay { removing = null } else vm.discardMenu { removing = null } },
-            onDismiss = { removing = null },
+            onConfirm = { if (day) vm.clearDay() else vm.discardMenu() },
+            onDismiss = vm::cancelRemoval,
         )
     }
     if (approveOpen) {
@@ -372,6 +373,8 @@ private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekV
 private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel, onClose: () -> Unit, onPlan: () -> Unit, onGenerate: (Boolean, Boolean) -> Unit) {
     val res = LocalContext.current.resources
     val extras by vm.extras.collectAsStateWithLifecycle()
+    // Another week is still being generated: one command at a time.
+    val busy by vm.busy.collectAsStateWithLifecycle()
     var lateSnack by rememberSaveable { mutableStateOf(menu?.includeLateSnack ?: false) }
     // Approved prototype r11 (DEC-337): "Substituir" starts checked; the warning plus Gerar is the simple confirmation.
     var replaceIt by rememberSaveable { mutableStateOf(true) }
@@ -392,7 +395,7 @@ private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: Men
                     description = stringResource(if (draft) R.string.menu_replace_draft_hint else R.string.menu_replace_approved_hint),
                 )
             }
-            MfpButton(stringResource(R.string.menu_generate_action), { onGenerate(exists && replaceIt, lateSnack) }, Modifier.fillMaxWidth(), enabled = !exists || replaceIt)
+            MfpButton(stringResource(R.string.menu_generate_action), { onGenerate(exists && replaceIt, lateSnack) }, Modifier.fillMaxWidth(), enabled = !exists || replaceIt, busy = busy)
             MfpButton(stringResource(R.string.menu_plan_start), onPlan, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
         }
     }
@@ -402,6 +405,7 @@ private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: Men
 private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: (LocalDate) -> Unit) {
     val res = LocalContext.current.resources
     val weeks by vm.pastWeeks.collectAsStateWithLifecycle()
+    val busy by vm.busy.collectAsStateWithLifecycle()
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.menu_repeat_which_week), closeLabel = stringResource(R.string.common_close)) {
         when (val w = weeks) {
             Load.Loading -> MenuLoading(MenuShape.List, modifier = Modifier.padding(horizontal = 16.dp))
@@ -417,6 +421,7 @@ private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: 
                         MfpListItem(
                             title = MenuFormat.weekRangeShort(res, m.weekStart),
                             meta = "$status · ${stringResource(R.string.menu_meals_count, m.meals.size.toString())}",
+                            enabled = !busy,
                             onClick = { onPick(m.weekStart) },
                         )
                     }
