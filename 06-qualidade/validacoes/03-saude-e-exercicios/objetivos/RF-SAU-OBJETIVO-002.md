@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-002
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-27
 ---
 
@@ -78,11 +78,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Alvo igual ao valor atual | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C05 Dependente com conta vinculada | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C05 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E16 | passou |
-| C01 Objetivo de peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E18 | passou |
-| C02 Medida corporal | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E18 | passou |
-| C03 Desempenho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E18 | passou |
-| C04 Alvo igual ao valor atual | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E18 | passou |
-| C05 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C01 Objetivo de peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C01 Objetivo de peso | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Medida corporal | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Medida corporal | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C03 Desempenho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C03 Desempenho | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C04 Alvo igual ao valor atual | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C04 Alvo igual ao valor atual | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C05 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C05 Dependente com conta vinculada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C06 Outro objetivo da mesma medida | sau | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C06 Outro objetivo da mesma medida | and | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C06 Outro objetivo da mesma medida | ios | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
+| C06 Outro objetivo da mesma medida | web | — | N/A — o teste vem com o código da r41 (DEC-2410) | — | — | pendente |
 
 ## 2. Execuções
 
@@ -108,6 +117,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-27 | `df2055b3cb` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#906; suítes inteiras no web: workouts 485, goals 170, teclado 25; o app avisa quando o comando falha e mantém o que foi digitado (DIV-2180, DIV-2085); 31 capturas refeitas, ≥ 98,7% |
 | E17 | 2026-12-27 | `18495538bf` | CI ci-app-android (JVM, na `main`) | passou | [run 52036698685](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52036698685), todos os módulos, já com o PR 894; o app Android não mudou depois |
 | E18 | 2026-12-26 | `d42ec084b` | Local (swift test, macOS) | passou | [PR 794](https://github.com/titsch-guilherme/my-family-pal/pull/794): pacote Goals, 105 testes; o pacote não mudou depois; no Core mudaram sessão, navegação e componentes da alimentação, e a suíte não foi repetida |
+| E19 | 2026-12-26 | `e51367787` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 165, core 134, snapshots 94; 328 capturas da tela refeitas e comparadas com o protótipo |
+| E20 | 2026-12-26 | `e51367787` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#821: servico-saude command-side 302 e query-side 179; o serviço não muda no PR |
+| E21 | 2026-12-26 | `e51367787` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#821: web-app goals 128, ui-web 135; capturas web claras da tela refeitas e comparadas com o protótipo; o web não muda no PR |
+| E22 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
 
 ## 3. RNF verificados junto
 

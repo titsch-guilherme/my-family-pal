@@ -49,25 +49,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Pedir o código | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C01 Pedir o código | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C01 Pedir o código | and |  |  |  |  |  |
 | C01 Pedir o código | ios |  |  |  |  |  |
 | C02 Resposta igual exista ou não a conta | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C02 Resposta igual exista ou não a conta | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C02 Resposta igual exista ou não a conta | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C02 Resposta igual exista ou não a conta | and |  |  |  |  |  |
 | C02 Resposta igual exista ou não a conta | ios |  |  |  |  |  |
 | C03 Definir a nova senha | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C03 Definir a nova senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C03 Definir a nova senha | and |  |  |  |  |  |
 | C03 Definir a nova senha | ios |  |  |  |  |  |
 | C04 Código errado ou vencido | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C04 Código errado ou vencido | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
-| C04 Código errado ou vencido | and |  |  |  |  |  |
 | C04 Código errado ou vencido | ios |  |  |  |  |  |
 | C05 Conta bloqueada por tentativas | infra |  |  |  |  |  |
 | C05 Conta bloqueada por tentativas | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
+| C05 Conta bloqueada por tentativas | and | — | N/A — comportamento do Cognito, conferido em dev; o app só mostra a mensagem da recusa | — | — | — |
 | C06 Conta ainda não confirmada | infra |  |  |  |  |  |
 | C06 Conta ainda não confirmada | web | — | N/A — comportamento do Cognito, conferido em dev; o web só mostra a mensagem da recusa | — | — | — |
+| C06 Conta ainda não confirmada | and | — | N/A — comportamento do Cognito, conferido em dev; o app só mostra a mensagem da recusa | — | — | — |
+| C01 Pedir o código | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordViewModelsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Resposta igual exista ou não a conta | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordScreensTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Definir a nova senha | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordViewModelsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Código errado ou vencido | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/PasswordViewModelsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
 | E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
+| E3 | 2026-12-27 | `95e039a527` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#940; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 

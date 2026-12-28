@@ -525,7 +525,7 @@ private fun HowMuchScreen(
     } else if (measure != null) {
         stringResource(
             R.string.foods_measure_with_amount,
-            stringResource(R.string.foods_measure_line, FoodsFormat.num(q ?: 0.0, 2), FoodsFormat.measureName(measure)),
+            stringResource(R.string.foods_measure_line, FoodsFormat.num(q ?: 0.0, 2), DiaryFormat.measureLabel(res, measure.name ?: measure.kind, q ?: 0.0)),
             FoodsFormat.amount(res, measure.baseAmount * (q ?: 0.0), liquid),
         )
     } else {

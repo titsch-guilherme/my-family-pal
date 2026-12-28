@@ -82,6 +82,18 @@ public final class AppRouter: Navigator {
     /// seção), não ao trocar de destino, para não descartar a tela em uso (RN-APP-NAV-004).
     public private(set) var nutritionEntries = 0
 
+    /// The saved workout whose summary was asked for, and the destination that asked: "Voltar" returns there.
+    public private(set) var savedWorkout: String?
+    private var savedWorkoutOrigin: Tab?
+
+    /// The summary left the screen; with `back`, the person returns to where they opened it (the conversation).
+    public func closeSavedWorkout(back: Bool) {
+        guard savedWorkout != nil else { return }
+        savedWorkout = nil
+        if back, let origin = savedWorkoutOrigin, available.contains(origin) { selectedTab = origin }
+        savedWorkoutOrigin = nil
+    }
+
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
     public var atRoot: Bool {
         switch selectedTab {
@@ -94,7 +106,16 @@ public final class AppRouter: Navigator {
     }
 
     /// RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto; o rail e a gaveta ficam sempre.
-    public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && atRoot && !keyboardOpen }
+    public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && onMainScreen(keyboardOpen: keyboardOpen) }
+
+    /// Tela principal, em qualquer forma da navegação, com o teclado fechado.
+    private func onMainScreen(keyboardOpen: Bool) -> Bool { atRoot && !keyboardOpen }
+
+    /// Onde o cartão do treino em andamento aparece (RF-SAU-EXECUCAO-015 C01 e C02): nas telas principais, menos em
+    /// Treinos, que já mostra o treino no próprio aviso.
+    public func showsSessionBar(keyboardOpen: Bool) -> Bool {
+        onMainScreen(keyboardOpen: keyboardOpen) && !(selectedTab == .health && section(of: .health) == .workouts)
+    }
 
     public func go(to route: Route) {
         // Blocked account: links and screens still finishing their work do not take its screen away.
@@ -107,6 +128,7 @@ public final class AppRouter: Navigator {
             // The main area is left behind (signed out, or no family any more): its stacks pointed at screens of the
             // previous family and must not come back when the person enters again.
             familyPath = []
+            nutritionEntry = nil
             selectedTab = .home
             if route == .accountBlocked {
                 pendingInviteToken = nil
@@ -141,15 +163,20 @@ public final class AppRouter: Navigator {
             sections[.nutrition] = route
             // A seção pedida de novo, com uma tela de entrada aberta, volta à raiz dela.
             if nutritionEntry != nil { nutritionEntry = nil; nutritionEntries += 1 }
-        case .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets:
+        case .diaryLogRecipe, .foodCreate, .ingredientBarcode, .recipeCreate, .recipesOfGroup, .memberTargets:
             selectedTab = .nutrition
             sections[.nutrition] = switch route {
-            case .foodCreate: .foods
+            case .foodCreate, .ingredientBarcode: .foods
             case .recipeCreate, .recipesOfGroup: .recipes
             default: .diary
             }
             nutritionEntry = route
             nutritionEntries += 1
+        case .savedWorkoutSummary(let id):
+            if savedWorkout == nil { savedWorkoutOrigin = selectedTab }
+            savedWorkout = id
+            selectedTab = .health
+            sections[.health] = .workouts
         case .workouts, .goals, .measurements:
             selectedTab = .health
             sections[.health] = route
@@ -198,6 +225,7 @@ public final class AppRouter: Navigator {
 
     private func leaveSession(to route: Route) {
         familyPath = []
+        savedWorkout = nil; savedWorkoutOrigin = nil
         preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
         DestinationBadges.shared.clearAll()

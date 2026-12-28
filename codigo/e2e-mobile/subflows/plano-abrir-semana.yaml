@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "abrir a folha Por dia da semana"
+---
+# Do plano por estrutura: "Ações do plano de treino" → "Por dia da semana", até a folha pedir o treino de cada dia.
+- scrollUntilVisible:
+    element: "Ações do plano de treino"
+    direction: UP
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: "Por dia da semana"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Por dia da semana"
+- extendedWaitUntil:
+    visible: "Segunda: .*|Horário de Segunda"
+    timeout: 10000
+- waitForAnimationToEnd

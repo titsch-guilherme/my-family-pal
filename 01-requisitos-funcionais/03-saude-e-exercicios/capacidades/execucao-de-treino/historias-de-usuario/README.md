@@ -3,7 +3,7 @@ id: HU-SAU-EXECUCAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-24
+atualizado: 2026-12-27
 ---
 
 # historias-de-usuario — execucao-de-treino
@@ -438,6 +438,12 @@ Cenário: Voltar depois de salvar
   Dado que o usuário salvou o treino
   Quando toca em "voltar"
   Então não reabre a execução nem o resumo desse treino
+
+Cenário: O treino mudou durante a sessão
+  Dado que alguém editou o "Puxar 1" depois que a sessão começou
+  Quando o usuário chega ao resumo
+  Então o resumo não mostra as opções de atualizar o treino, e "Salvar treino" guarda só a sessão
+  E, se a edição chegar com uma opção já marcada, a sessão é salva, o treino não muda e o app avisa que ele não foi atualizado
 ```
 
 **Casos de teste**
@@ -450,6 +456,7 @@ Cenário: Voltar depois de salvar
 | C04 Descartar | sau | and, ios, web | — | and, ios, web |
 | C05 Sem séries | sau | and, ios, web | — | — |
 | C06 Voltar depois de salvar | — | and, ios, web | — | and, ios, web |
+| C07 O treino mudou durante a sessão | sau | and, ios, web | — | — |
 
 ### RF-SAU-EXECUCAO-009 — Retomar sessão interrompida
 
@@ -847,9 +854,9 @@ Cenário: Nada a levar
   Então o resumo não mostra as opções nem "Atualizar treino"
 
 Cenário: O treino mudou depois
-  Dado que alguém editou o "Puxar 1" depois da sessão
+  Dado que alguém editou o "Puxar 1" depois que a sessão começou, durante ou depois do treino
   Então o resumo não mostra as opções
-  E, se a edição chegar com o resumo já aberto, "Atualizar treino" não muda nada e o app mostra "O treino mudou depois desta sessão. Nada foi atualizado."
+  E, se a edição chegar com o resumo já aberto, "Atualizar treino" não muda nada e o app mostra "O treino mudou depois que esta sessão começou. Nada foi atualizado."
 
 Cenário: Treino livre
   Dado que a sessão salva era um treino livre

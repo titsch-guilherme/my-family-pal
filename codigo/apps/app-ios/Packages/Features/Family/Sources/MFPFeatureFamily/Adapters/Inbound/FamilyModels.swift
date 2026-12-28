@@ -785,6 +785,8 @@ public final class CreateFamilyModel: FamilyActionModel {
     public var name = ""
     private let session: any SessionProvider
     private var created = false
+    /// New terms still to accept at the last reading: the app does not open without a connection before them (RF-IDF-AUTH-011 C03).
+    private var termsPending = false
 
     init(useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, env: FamilyDataEnvironment? = nil) {
         self.session = session
@@ -820,6 +822,7 @@ public final class CreateFamilyModel: FamilyActionModel {
                 return
             }
             if awaited { newAccountRead() }
+            termsPending = context.termsPending
             // RF-IDF-FAMILIA-008: who has just left sees "Criar sua família", even while the context still names the family.
             if let family = context.family, !created, !flash.hasJustLeft(family.familyId) { next = .home; return }
             if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }
@@ -834,7 +837,7 @@ public final class CreateFamilyModel: FamilyActionModel {
         guard FamilyRules.isValidName(name) else { return }
         created = true
         if await act({ try await useCases.createFamily(name: name) }) != nil {
-            await env?.rememberFamily(true)  // the read model may take a while to have it (DIV-2210)
+            await env?.rememberFamily(!termsPending)  // the read model may take a while to have it (DIV-2210)
             flash.familyCreated()
             flash.leftFamily = nil
             next = .home
@@ -868,6 +871,8 @@ public final class InviteModel: FamilyActionModel {
     private let cache: (any CacheStore)?
     private var mustSwitch = false
     private var autoAccept = false
+    /// New terms still to accept at the last reading: the app does not open without a connection before them (RF-IDF-AUTH-011 C03).
+    private var termsPending = false
 
     init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, cache: (any CacheStore)? = nil) {
         self.token = token
@@ -882,6 +887,7 @@ public final class InviteModel: FamilyActionModel {
         guard await session.currentSession() != nil else { state = .signedOut(preview); return }
         let context: MyContext?
         do { context = try await useCases.gateway.getMyContext() } catch { state = .networkError; return }
+        termsPending = context?.termsPending ?? false
         guard let current = context?.family else {
             state = .ready(preview, registered: context != nil)
             if autoAccept { autoAccept = false; await accept() }
@@ -922,7 +928,7 @@ public final class InviteModel: FamilyActionModel {
     /// What the device has is of the family before this one, the shopping list too (also when someone else took the person out).
     private func entered() async {
         await cache?.removeAll()
-        await cache?.set(Data([1]), forKey: FamilyDataEnvironment.inFamilyKey)
+        await cache?.set(Data([termsPending ? 0 : 1]), forKey: FamilyDataEnvironment.inFamilyKey)
         accepted = true
     }
 

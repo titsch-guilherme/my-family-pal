@@ -1,5 +1,6 @@
 package com.myfamilypal.core.auth
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,7 +25,7 @@ class CognitoSessionProvider(
     private val store: TokenStore,
     private val browser: BrowserLauncher,
     private val now: () -> Long = System::currentTimeMillis,
-    /** Password flow of E2E test accounts (ADR-0066); `null` in every build but dev: the sign-in is then refused here. */
+    /** E-mail and password flow (ADR-0071); `null` refuses it here, before any call. */
     private val passwords: PasswordAuthApi? = null,
 ) : SessionProvider, PasswordSignIn {
 
@@ -69,6 +70,8 @@ class CognitoSessionProvider(
             val description = query["error_description"].orEmpty()
             return when {
                 AccountBlockedException.isRefusal(description) -> refuseBlocked(reauthenticate)
+                // Cancelled at Google too: whoever was reauthenticating is told that nothing was deleted (RF-IDF-AUTH-010 C08).
+                reauthenticate -> SignInOutcome.Refused
                 description.contains("not invited", ignoreCase = true) -> SignInOutcome.Restricted
                 error == "access_denied" -> SignInOutcome.Cancelled
                 else -> SignInOutcome.Failed
@@ -83,7 +86,7 @@ class CognitoSessionProvider(
         }
         if (accepted) return SignInOutcome.Success
         response.refreshToken?.let { endpoint.revoke(it) }
-        return SignInOutcome.Failed
+        return SignInOutcome.Refused
     }
 
     /**
@@ -96,13 +99,60 @@ class CognitoSessionProvider(
         return Claims.session(current).userId == Claims.session(accessToken).userId || Claims.subject(current) == Claims.subject(accessToken)
     }
 
-    /** RF-IDF-TESTE-002: same session and claims as the Google sign-in; one outcome for every refusal. */
-    override suspend fun signInWithPassword(email: String, password: String): SignInOutcome {
-        val api = passwords ?: return SignInOutcome.Failed
-        val response = runCatching { api.signIn(email, password) }
-            .getOrElse { return if (it is AccountBlockedException) refuseBlocked() else SignInOutcome.Failed } ?: return SignInOutcome.Failed
+    /** RF-IDF-SENHA-003: same session and claims as the Google sign-in. */
+    override suspend fun signInWithPassword(email: String, password: String): PasswordOutcome {
+        val api = passwords ?: return PasswordOutcome.Refused(PasswordRefusal.Failed)
+        val response = try {
+            api.signIn(email, password)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: AccountBlockedException) {
+            refuseBlocked()
+            return PasswordOutcome.Blocked
+        } catch (e: Exception) {
+            return PasswordOutcome.Refused(reasonOf(e))
+        }
         mutex.withLock { apply(response, previousRefresh = null, viaApi = true) }
-        return SignInOutcome.Success
+        return PasswordOutcome.Success
+    }
+
+    override suspend fun confirmSignUp(email: String, code: String): PasswordRefusal? {
+        val api = passwords ?: return PasswordRefusal.Failed
+        return try {
+            api.confirmSignUp(email, code)
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Already confirmed, or no such account: the same answer as a wrong code, which tells nothing.
+            reasonOf(e).let { if (it == PasswordRefusal.WrongCredentials) PasswordRefusal.CodeMismatch else it }
+        }
+    }
+
+    private fun reasonOf(error: Exception): PasswordRefusal = (error as? PasswordRefusedException)?.reason ?: PasswordRefusal.Failed
+
+    /** RF-IDF-AUTH-010 C05 and C06: a refusal never ends the session, not even the one of a blocked account (DIV-2143). */
+    override suspend fun confirmPassword(password: String): PasswordConfirmation {
+        val api = passwords ?: return PasswordConfirmation.Failed
+        val email = state.value?.email ?: return PasswordConfirmation.Failed
+        val response = try {
+            api.signIn(email, password)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: AccountBlockedException) {
+            return PasswordConfirmation.Refused
+        } catch (e: Exception) {
+            return when (reasonOf(e)) {
+                PasswordRefusal.WrongCredentials -> PasswordConfirmation.Wrong
+                PasswordRefusal.TooManyAttempts -> PasswordConfirmation.TooManyAttempts
+                else -> PasswordConfirmation.Failed
+            }
+        }
+        val accepted = mutex.withLock {
+            // Signed out while the answer was on its way: nothing to confirm any more.
+            (tokens != null && isCurrentAccount(response.accessToken)).also { if (it) apply(response, previousRefresh = null, viaApi = true) }
+        }
+        return if (accepted) PasswordConfirmation.Confirmed else PasswordConfirmation.Refused
     }
 
     override suspend fun accessToken(): String? = mutex.withLock {
@@ -132,12 +182,12 @@ class CognitoSessionProvider(
 
     /**
      * Blocked account at the sign-in. In a [reauthentication] the refusal does not say whose account is blocked, and it may
-     * be another one: it is a failure and the live session goes on (DIV-2143). If the block is of the current account, the
+     * be another one: it is refused and the live session goes on (DIV-2143). If the block is of the current account, the
      * next service request tells it ([block]).
      */
     private suspend fun refuseBlocked(reauthentication: Boolean = false): SignInOutcome {
         val refresh = mutex.withLock {
-            if (reauthentication && tokens != null) return SignInOutcome.Failed
+            if (reauthentication && tokens != null) return SignInOutcome.Refused
             tokens?.refreshToken.also { clear(blocked = true) }
         }
         refresh?.let { endpoint.revoke(it) }

@@ -125,10 +125,17 @@ public final class FoodsChanges {
 @Observable @MainActor
 public final class FoodsFlow {
     public var stack: [FoodsScreen] = [] { didSet { if stack.isEmpty { asked = false } } }
-    /// Another section opened the form and waits for the food. Leaving it for the catalog ends the request (DIV-1305).
+    /// Another section opened the form or the reader and waits for the food. Leaving it for the catalog ends the request (DIV-1305).
     var asked = false
-    /// Closing the form now goes back to the section that asked.
-    var answersRequest: Bool { asked && stack == [.create(barcode: nil)] }
+    /// Closing the screen now goes back to the section that asked: the form or the reader it opened, or the form with the code
+    /// that took the reader's place (RF-ALI-RECEITA-013 C03).
+    var answersRequest: Bool {
+        guard asked, stack.count == 1 else { return false }
+        return switch stack[0] {
+        case .create, .barcode: true
+        default: false
+        }
+    }
     public init(stack: [FoodsScreen] = []) { self.stack = stack }
     public var screen: FoodsScreen? { stack.last }
     public func push(_ s: FoodsScreen) { stack.append(s) }
@@ -136,7 +143,8 @@ public final class FoodsFlow {
     /// Pops only while `s` is still on top: a save that ends after the person went back closes nothing else (review of PR 402).
     public func pop(_ s: FoodsScreen) { if stack.last == s { pop() } }
     /// Swaps the screen on top (the reader gives way to the food found or the form with the code).
-    public func replace(_ s: FoodsScreen) { pop(); push(s) }
+    /// In one change: an empty stack in between would end the request of who opened the reader.
+    public func replace(_ s: FoodsScreen) { stack = stack.dropLast() + [s] }
     /// Back to the screen under this one that says, and lets choose, whose data it is: Meta, Dieta e alergias, or the diary.
     public func popToMemberChoice() {
         guard let i = stack.lastIndex(where: { $0 == .targets || $0 == .restrictions }) else { return stack = [] }
@@ -476,12 +484,14 @@ public final class FoodFormModel: FoodsCommandModel {
     public let foodId: String?
     /// "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01).
     public let barcode: String?
+    /// Opened with the code of an ingredient: a product nobody has is registered by its label (RN-ALI-ALIMENTO-024).
+    let byLabel: Bool
     public private(set) var state: Load<Content> = .loading
     /// "Adicionar ingrediente" (RF-ALI-ALIMENTO-018), while it is open over the form.
     public private(set) var picker: FoodPickerModel?
 
-    public init(foodId: String?, barcode: String? = nil, useCases: FoodsUseCases, changes: FoodsChanges) {
-        self.foodId = foodId; self.barcode = barcode
+    public init(foodId: String?, barcode: String? = nil, byLabel: Bool = false, useCases: FoodsUseCases, changes: FoodsChanges) {
+        self.foodId = foodId; self.barcode = barcode; self.byLabel = byLabel
         super.init(useCases: useCases, changes: changes)
     }
 
@@ -493,7 +503,8 @@ public final class FoodFormModel: FoodsCommandModel {
             let context = try await useCases.context()
             guard context.canEdit else { state = .failed(FoodsError(.forbidden, "adult-required")); return }
             guard let foodId else {
-                let form = FoodForm(barcode: barcode ?? "")
+                var form = FoodForm(barcode: barcode ?? "")
+                form.perServing = byLabel
                 state = .ready(Content(context: context, foodId: nil, initial: form, form: form))
                 return
             }
@@ -543,7 +554,8 @@ public final class FoodFormModel: FoodsCommandModel {
     /// The food being edited is not offered as its own ingredient (RN-ALI-ALIMENTO-020).
     public func pickIngredient() {
         guard let c = content else { return }
-        picker = FoodPickerModel(context: c.context, exclude: c.foodId, taken: Set(c.form.ingredients.map(\.foodId)), useCases: useCases) { [weak self] ingredient in
+        picker = FoodPickerModel(context: c.context, exclude: c.foodId, taken: Set(c.form.ingredients.map(\.foodId)), useCases: useCases,
+                                 changes: changes) { [weak self] ingredient in
             if let ingredient { self?.edit { $0.ingredients.append(ingredient) } }
             self?.picker = nil
         }

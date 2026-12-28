@@ -83,6 +83,12 @@ class MfpNavState(start: MfpRoute) {
             stack.removeAll { MfpDestination.sectionOf(it) == section }
             stack.add(route)
         } else if (stack.lastOrNull() != route) {
+            // Going on with the workout in progress: the execution or the summary left open below shows the same session,
+            // and two of them at once would each write its own version of it (RF-SAU-EXECUCAO-015). The Home asks for it by
+            // its workout, which opens the session in progress all the same (DIV-2179).
+            if (route is MfpRoute.WorkoutSession && route.exercise == null && !route.free) {
+                stack.removeAll { it is MfpRoute.WorkoutSession || it is MfpRoute.WorkoutSummary }
+            }
             stack.remove(route)
             stack.add(route)
         }
@@ -165,9 +171,19 @@ class MfpNavState(start: MfpRoute) {
 
     /** Starts everything over on a route (login, logout, switching family). */
     fun reset(route: MfpRoute) {
+        val fromInvite = entry.lastOrNull { it is MfpRoute.InviteSignIn } as? MfpRoute.InviteSignIn
         entry.clear()
         stacks.values.forEach { it.clear() }
         current = MfpDestination.Home
-        navigate(route)
+        when {
+            // Signed in from an invite: back to it, which registers the account and leads to the app (RF-IDF-SENHA-003 C07).
+            fromInvite != null && route == MfpRoute.AccountStart -> navigate(MfpRoute.Invite(fromInvite.token, accepts = true))
+            // The e-mail and password screens start over: still from the invite.
+            fromInvite != null && route == MfpRoute.Intro -> {
+                navigate(MfpRoute.Invite(fromInvite.token))
+                navigate(fromInvite)
+            }
+            else -> navigate(route)
+        }
     }
 }

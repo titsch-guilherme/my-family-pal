@@ -43,6 +43,8 @@ class RfAliAlimento021Test : FoodsScreenTest() {
     fun `(RF-ALI-ALIMENTO-021) C01 Panela dividida em porções`() {
         s.form()
         s.pot()
+        // As the prototype writes the salt (DIV-2032).
+        s.exists("2 colheres de chá", substring = true)
         s.type("Rende (porções)", "5")
         s.exists("1 porção (122,64 g)")
         s.exists("173")

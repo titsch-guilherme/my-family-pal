@@ -327,6 +327,11 @@ func coverageRows(_ context: MenuContext, _ coverage: [Coverage], date: MenuDay)
     }
 }
 
+/// What VoiceOver reads for the macros, as on Android: "Atendido Prot. 95% · Carb. 82% · Gord. 127%".
+func spokenMacros(_ macros: [CoverageRow.Macro]) -> String {
+    macros.map { $0.met ? "\(T.menuMacroMet) \($0.text)" : $0.text }.joined(separator: " · ")
+}
+
 struct CoveragePanel: View {
     let rows: [CoverageRow]
     let title: String
@@ -385,7 +390,7 @@ private struct CoverageMacros: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(macros.map { $0.met ? "\(T.menuMacroMet), \($0.text)" : $0.text }.joined(separator: " · "))
+        .accessibilityLabel(spokenMacros(macros))
     }
 }
 

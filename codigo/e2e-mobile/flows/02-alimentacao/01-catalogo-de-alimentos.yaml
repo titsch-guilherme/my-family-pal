@@ -243,7 +243,7 @@ onFlowComplete:
     visible: "Medidas do .*"
     timeout: 15000
 # O campo diz a medida escolhida: no Android junto do rótulo, no iPhone como valor.
-- tapOn: "Medida: .*|porção padrão"
+- tapOn: "Medida: .*|porção"
 - tapOn: "fatia"
 # Medida com quantidade zero é recusada, e nada é gravado (ALIMENTO-004 C03).
 - runFlow:
@@ -573,6 +573,18 @@ onFlowComplete:
       CAMPO: "Gordura, g"
       VALOR: "5"
       NOVO: "sim"
+# O passo anterior já fechou o teclado, e no Android fechar de novo vira "voltar" e fecha o formulário: o toque no campo o
+# reabre. No iPhone fechar é só um gesto de rolagem.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Gordura, g"
+          direction: DOWN
+      - tapOn:
+          text: "Gordura, g"
+          point: "87%,50%"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “porção = 40 g”."

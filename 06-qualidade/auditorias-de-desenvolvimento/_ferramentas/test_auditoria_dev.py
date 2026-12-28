@@ -455,24 +455,37 @@ class SuiteStateTest(unittest.TestCase):
 
 
 class JourneysOfThePrTest(unittest.TestCase):
-    """DEC-2020: each journey the change picks needs a passing run that the pull request did not outdate."""
+    """DEC-2020, DEC-2380: each journey the change picks needs a passing run, valid until its script or its area changes."""
 
-    MOD, SCREEN = "03-a", "codigo/apps/app-android/feature/a"
+    MOD, SCREEN, APP = "03-a", "codigo/apps/app-android/feature/a", "codigo/apps/app-android"
+    FIRST = "/".join(ad.PRIMEIRO_ACESSO)
 
-    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back"):
+    def owed(self, status="passou", mudou=(), motivos=(RF_A,), nome=f"[{RF_A}] 01 x", passo="- back", tela=True, primeira=None, linhas=None, titulo=f"[{RF_A}] 01 x", citam=None):
+        """`mudou`: files changed after the run "abc"; `primeira`: the sha of the 01/01 run, where nothing changed after "new"."""
         with tempfile.TemporaryDirectory() as raiz:
-            fluxo = Path(raiz, "codigo/e2e-mobile/flows/03-a/01-x.yaml")
-            sub = Path(raiz, "codigo/e2e-mobile/subflows/s.yaml")
-            for p, texto in ((fluxo, f'appId: x\nname: "[{RF_A}] 01 x"\ntags:\n  - and\n---\n- runFlow: ../../subflows/s.yaml\n'),
-                             (sub, f"appId: x\n---\n{passo}\n")):
+            for f, texto in (("flows/03-a/01-x.yaml", f'appId: x\nname: "{titulo}"\ntags:\n  - and\n---\n- runFlow: ../../subflows/s.yaml\n'),
+                             (f"flows/{self.FIRST}.yaml", 'appId: x\nname: "01 first"\ntags:\n  - and\n---\n- back\n'),
+                             ("subflows/s.yaml", f"appId: x\n---\n{passo}\n")):
+                p = Path(raiz, "codigo/e2e-mobile", f)
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(texto, encoding="utf-8")
-            casos = [{"nome": nome, "status": status, "sha": "abc"}] if status else []
+            casos = {self.MOD: [{"nome": nome, "status": status, "sha": "abc"}] if status else [],
+                     ad.PRIMEIRO_ACESSO[0]: [{"nome": "01 first", "status": "passou", "sha": primeira}] if primeira else []}
             ferramentas = {"jornadas_do_pr": jornadas_do_pr, "cobertura_e2e": cobertura_e2e}
+
+            def changed(sha, pastas):
+                dentro = [p for p in pastas if not p.startswith(":(exclude)")]
+                fora = [p.removeprefix(":(exclude)") for p in pastas if p.startswith(":(exclude)")]
+                return {f for f in mudou if sha != "new" and any(ad.na_pasta(f, p) for p in dentro) and not any(ad.na_pasta(f, p) for p in fora)}
+
+            matriz = [{"rf": RF_A, "modulo": self.MOD, "jornada": "01-x", "plataforma": "and", "situacao": "coberto"}] if linhas is None else linhas
+            pastas = ([self.SCREEN], []) if tela else ([self.APP], [f"{self.APP}/feature"])
+            ad._app_mudou.cache_clear()
+            self.addCleanup(ad._app_mudou.cache_clear)
             with mock.patch.object(ad, "R", raiz), mock.patch.object(ad, "_ferramenta", lambda n, _: ferramentas[n]), \
-                    mock.patch.object(ad, "_mudou_no_pr", lambda sha, base, pastas, fora=(): bool(set(pastas) & set(mudou))):
-                return ad.falta_das_jornadas("and", {(self.MOD, "01-x"): list(motivos)}, [{"rf": RF_A}], "base",
-                                             lambda mod: {"casos_de_jornada": {"app-android": casos}}, lambda mod, rf: ([self.SCREEN], []))
+                    mock.patch.object(ad, "_arquivos_mudados", changed), mock.patch.object(ad, "modulos_que_citam", lambda plat: citam or {}):
+                return ad.falta_das_jornadas("and", {(self.MOD, "01-x"): list(motivos)}, matriz,
+                                             lambda mod: {"casos_de_jornada": {"app-android": casos[mod]}}, lambda mod, rf: pastas)
 
     def test_a_passing_run_is_enough(self):
         self.assertEqual(self.owed(), [])
@@ -482,18 +495,248 @@ class JourneysOfThePrTest(unittest.TestCase):
         self.assertIn("não passou", self.owed(status="falhou")[0])
         self.assertIn("sem resultado", self.owed(nome="another journey")[0])
 
-    def test_what_the_pull_request_changes_after_the_run_outdates_it(self):
-        for f in ("codigo/e2e-mobile/flows/03-a/01-x.yaml", "codigo/e2e-mobile/subflows/s.yaml", self.SCREEN,
+    def test_a_change_in_the_script_or_in_the_area_after_the_run_outdates_it(self):
+        for f in ("codigo/e2e-mobile/flows/03-a/01-x.yaml", "codigo/e2e-mobile/subflows/s.yaml", f"{self.SCREEN}/src/main/A.kt",
                   "codigo/e2e-mobile/scripts/rodar.sh", "codigo/e2e-mobile/config.yaml"):
             self.assertIn("depois da rodada", self.owed(mudou=[f])[0], f)
+
+    def test_another_area_a_test_or_a_document_does_not_outdate_it(self):
+        for f in (f"{self.APP}/feature/b/src/main/B.kt", f"{self.SCREEN}/src/test/ATest.kt", f"{self.SCREEN}/README.md",
+                  f"{self.APP}/core/common/src/test/CTest.kt", "codigo/e2e-mobile/flows/03-a/02-y.yaml"):
+            self.assertEqual(self.owed(mudou=[f]), [], f)
+
+    def test_the_screens_of_other_modules_count_too(self):
+        menu, recipes = f"{self.APP}/feature/menu/src/main/M.kt", f"{self.APP}/feature/recipes/src/main/R.kt"
+        for passo in ('- tapOn: "Cardápio"', '- tapOn:\n    text: "Cardápio"\n    index: -1',
+                      '- runFlow:\n    file: t.yaml\n    env:\n      SECAO: "Cardápio"'):
+            self.assertIn("depois da rodada", self.owed(mudou=[menu], passo=passo)[0], passo)
+            self.assertEqual(self.owed(mudou=[recipes], passo=passo), [], passo)
+        ios = '- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - tapOn: "Cardápio"'
+        for passo in ('- assertVisible: "Cardápio"', ios):
+            self.assertEqual(self.owed(mudou=[menu], passo=passo), [], passo)
+        self.assertIn("depois da rodada", self.owed(mudou=[recipes], citam={RF_A: {f"{self.APP}/feature/recipes"}})[0])
+
+    def test_the_real_journeys_count_the_modules_they_read(self):
+        ad.modulos_que_citam.cache_clear()
+        e2e = Path(ad.raiz(), ad.JORNADAS_MOBILE)
+        for plat, jornada, modulo in (("and", "17-", "menu"), ("ios", "17-", "menu"), ("and", "28-", "menu"), ("and", "30-", "menu"), ("and", "05-", "recipes"),
+                                      ("and", "../01-identidade-e-familia/08-", "workouts"), ("and", "../07-inicio/01-", "workouts"), ("and", "../07-inicio/01-", "goals")):
+            pasta, _, prefixo = jornada.rpartition("/")
+            arq = next((e2e / "flows/02-alimentacao" / pasta).glob(f"{prefixo}*.yaml")).resolve()
+            abre = ad.modulos_das_secoes(jornadas_do_pr.percurso(arq, plat)[0], plat, jornadas_do_pr.linhas_da_plataforma)
+            self.assertIn(ad.MODULOS_PLAT[plat].format(m=modulo, M=modulo.capitalize()), abre, jornada)
+        for plat in ("and", "ios"):
+            for m in ad.SECOES.values():
+                self.assertTrue(Path(ad.raiz(), ad.MODULOS_PLAT[plat].format(m=m, M=m.capitalize())).is_dir(), (plat, m))
+
+    def test_the_area_counts_even_when_only_a_subflow_picked_the_journey(self):
+        self.assertIn("depois da rodada", self.owed(mudou=[f"{self.SCREEN}/src/main/A.kt"], motivos=["passa por `subflows/s.yaml`"])[0])
+
+    def test_common_code_asks_only_for_the_first_access_journey(self):
+        core = f"{self.APP}/core/common/src/main/C.kt"
+        falta = self.owed(mudou=[core])
+        self.assertEqual(len(falta), 1)
+        self.assertIn("jornada 01/01-primeiro-acesso em Android: sem resultado", falta[0])
+        self.assertIn("03/01-x", falta[0])
+        self.assertEqual(self.owed(mudou=[core], primeira="new"), [])
+        self.assertIn("depois da rodada", self.owed(mudou=[core], primeira="abc")[0])
+
+    def test_a_journey_without_a_module_of_its_own_is_outdated_by_common_code(self):
+        nav = "[RF-APP-NAV-001] 01 x"
+        x = {"tela": False, "linhas": [], "titulo": nav, "nome": nav}
+        falta = self.owed(mudou=[f"{self.APP}/core/navigation/src/main/N.kt"], **x)
+        self.assertEqual(len(falta), 1)
+        self.assertIn("jornada 03/01-x", falta[0])
+        self.assertEqual(self.owed(mudou=[f"{self.SCREEN}/src/main/A.kt"], **x), [])
+
+    def test_a_journey_whose_module_nobody_declared_is_outdated_by_the_whole_app(self):
+        for x in ({"tela": False}, {"linhas": [], "titulo": "01 x", "nome": "01 x"}):
+            for f in (f"{self.SCREEN}/src/main/A.kt", f"{self.APP}/core/navigation/src/main/N.kt"):
+                self.assertIn("jornada 03/01-x", self.owed(mudou=[f], **x)[0])
+
+    def test_the_title_gives_the_area_when_the_matrix_does_not_know_the_journey(self):
+        self.assertIn("depois da rodada", self.owed(mudou=[f"{self.SCREEN}/src/main/A.kt"], linhas=[])[0])
 
     def test_the_invite_link_script_only_counts_for_a_journey_that_opens_a_link(self):
         script = "codigo/e2e-mobile/scripts/link-do-convite.sh"
         self.assertEqual(self.owed(mudou=[script]), [])
         self.assertIn("depois da rodada", self.owed(mudou=[script], passo="- openLink: x")[0])
 
-    def test_the_screen_only_counts_when_an_rf_picked_the_journey(self):
-        self.assertEqual(self.owed(mudou=[self.SCREEN], motivos=["passa por `subflows/s.yaml`"]), [])
+    def test_common_code_is_the_app_outside_the_client_modules(self):
+        for f, comum in ((f"{self.APP}/core/navigation/src/main/N.kt", True), (f"{self.SCREEN}/src/main/A.kt", False),
+                         (f"{self.APP}/core/navigation/src/test/N.kt", False), ("codigo/apps/app-ios/MyFamilyPal/App.swift", False)):
+            self.assertEqual(ad.muda_codigo_comum([f], "and"), comum, f)
+
+    def test_what_enters_the_app(self):
+        for f, entra in ((f"{self.APP}/app/src/dev/D.kt", True), (f"{self.APP}/gradle/libs.versions.toml", True), (f"{self.SCREEN}/build.gradle.kts", True), (f"{self.APP}/app/src/mock/M.kt", False), (f"{self.APP}/app/src/testDev/T.kt", False),
+                         ("codigo/apps/app-ios/Packages/Core/Sources/MFPCommon/A.swift", True), ("codigo/apps/app-ios/Packages/Core/Tests/A.swift", False),
+                         ("codigo/apps/app-ios/MyFamilyPalMock/M.swift", False), ("codigo/apps/app-ios/scripts/verify.sh", False)):
+            self.assertEqual(ad.codigo_do_app(f), entra, f)
+
+
+class BatchOfPullRequestsTest(unittest.TestCase):
+    """DEC-2382: up to four pull requests run together, and each one enters alone with that evidence."""
+
+    def test_only_what_no_tip_of_the_batch_had_outdates_the_run(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            def g(*args):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+
+            def commit(nome, texto):
+                Path(raiz, nome).write_text(texto, encoding="utf-8")
+                g("add", "-A")
+                g("commit", "-qm", f"change {nome}")
+
+            g("init", "-qb", "main")
+            Path(raiz, "a").mkdir()
+            commit("a/base.txt", "0")
+            for pr in ("one", "two"):
+                g("checkout", "-qb", pr, "main")
+                commit(f"a/{pr}.txt", pr)
+            g("checkout", "-qb", "batch", "main")
+            for pr in ("one", "two"):
+                g("merge", "-q", "--no-ff", "-m", f"{ad.LOTE} {pr}", pr)
+            batch = g("rev-parse", "HEAD")
+
+            def outdated():
+                for f in (ad._app_mudou, ad.pontas_do_lote):
+                    f.cache_clear()
+                    self.addCleanup(f.cache_clear)
+                with mock.patch.object(ad, "R", raiz):
+                    return ad._app_mudou(batch, ("a",))
+
+            g("checkout", "-q", "one")
+            self.assertFalse(outdated())
+            g("checkout", "-q", "main")
+            g("merge", "-q", "--no-ff", "-m", "one enters", "one")
+            g("checkout", "-q", "two")
+            g("merge", "-q", "-m", "bring main", "main")
+            self.assertFalse(outdated())
+            commit("a/two.txt", "fixed after the run")
+            self.assertTrue(outdated())
+
+
+class OtherPlatformScriptTest(unittest.TestCase):
+    """DEC-2380: a script changed only for the iPhone owes and expires nothing on Android."""
+    F = f"{ad.JORNADAS_MOBILE}/flows/03-a/01-x.yaml"
+    BASE = "name: x\ntags:\n  - and\n---\n- back\n- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - tapOn: \"A\"\n"
+
+    def changed(self, texto):
+        with tempfile.TemporaryDirectory() as raiz:
+            g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=raiz, check=True, capture_output=True, text=True).stdout.strip()
+            p = Path(raiz, self.F)
+            p.parent.mkdir(parents=True)
+            p.write_text(self.BASE, encoding="utf-8")
+            g("init", "-qb", "main")
+            g("add", "-A")
+            g("commit", "-qm", "base")
+            sha = g("rev-parse", "HEAD")
+            p.unlink() if texto is None else p.write_text(texto, encoding="utf-8")
+            jp = ad._ferramenta("jornadas_do_pr", ad.JORNADAS_DO_PR_PY)
+            out = []
+            with mock.patch.object(ad, "R", raiz), mock.patch.object(ad.rr, "ler", lambda f: Path(raiz, f).read_text(encoding="utf-8")), \
+                    mock.patch.object(ad, "_ferramenta", lambda *_: jp):
+                for plat in ("and", "ios"):
+                    for f in (ad._app_mudou, ad._igual_na_plataforma, ad.pontas_do_lote):
+                        f.cache_clear()
+                        self.addCleanup(f.cache_clear)
+                    vence = ad._app_mudou(sha, (self.F,), plat=plat)
+                    self.assertEqual(vence, bool(ad.jornadas_alteradas({self.F}, sha, plat)))
+                    out += [plat] if vence else []
+            return out
+
+    def test_only_the_platform_that_runs_the_change_counts_it(self):
+        self.assertEqual(self.changed(self.BASE.replace('"A"', '"B"')), ["ios"])
+        self.assertEqual(self.changed(self.BASE.replace("  - and\n", "  - and\n  - ios\n")), ["ios"])
+        self.assertEqual(self.changed("# note\n" + self.BASE), [])
+        self.assertEqual(self.changed(self.BASE.replace("- back", "- hideKeyboard")), ["and", "ios"])
+
+    def test_a_script_that_is_gone_counts_on_both(self):
+        self.assertEqual(self.changed(None), ["and", "ios"])
+
+
+class AttemptLogTest(unittest.TestCase):
+    """DEC-2384: every attempt of a journey is kept, with the reason of the failure."""
+
+    def test_each_run_adds_one_line_per_journey_that_was_asked(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.dict(os.environ, {"MFP_ANDROID_DEVICE": "emulator-5554", "MFP_BUILD_S": "95"}):
+            xml = os.path.join(pasta, "s.xml")
+            Path(xml).write_text('<testsuites><testsuite><testcase name="a" time="61.5"/><testcase name="b" time="9"><failure>Element not found: Salvar'
+                                 '</failure></testcase></testsuite></testsuites>', encoding="utf-8")
+            meta = {"sha": "abc", "data": "d", "codigo_saida": 1}
+            self.assertEqual(ad.registrar_tentativas(xml, meta, "app-android", {"a", "b", "c"}), 3)
+            self.assertEqual(ad.registrar_tentativas(os.path.join(pasta, "none.xml"), meta, "app-android", {"a"}), 1)
+            linhas = [json.loads(l) for l in Path(pasta, "shots", ad.TENTATIVAS).read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([(l["jornada"], l["resultado"], l["tempo_s"], l["motivo"]) for l in linhas],
+                         [("a", "passou", 61.5, ""), ("b", "falhou", 9.0, "Element not found: Salvar"),
+                          ("c", "sem resultado", 0.0, "o comando saiu com 1"), ("a", "sem resultado", 0.0, "o comando saiu com 1")])
+        self.assertEqual({(l["aparelho"], l["build_s"], l["sha"]) for l in linhas}, {("emulator-5554", 95, "abc")})
+
+
+class KeptFailureTest(unittest.TestCase):
+    """DEC-2384: running a journey again does not erase the proof of why it failed before."""
+
+    def test_only_a_failed_run_is_kept_and_the_oldest_go(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "shots")), \
+                mock.patch.object(ad, "FALHAS_GUARDADAS", 2):
+            saida, xml = Path(pasta, "out"), os.path.join(pasta, "s.xml")
+            saida.mkdir()
+            for f in ("tela.png", "video.mp4"):
+                (saida / f).write_bytes(b"x")
+
+            def keep(corpo, saiu, hora):
+                Path(xml).write_text(f"<testsuites><testsuite><testcase name='a'>{corpo}</testcase></testsuite></testsuites>", encoding="utf-8")
+                return ad.guardar_falha(xml, str(saida), {"sha": "abcdef0123", "data": f"2026-12-27T21:0{hora}:00", "codigo_saida": saiu}, "app-ios")
+
+            self.assertEqual(keep("", 0, 0), "")
+            ficou = [keep("<failure/>", 1, h) for h in (1, 2, 3)]
+            self.assertEqual(sorted(os.listdir(ficou[2])), ["resultado.xml", "tela.png"])
+            self.assertEqual([os.path.isdir(f) for f in ficou], [False, True, True])
+
+
+class JourneyWarningTest(unittest.TestCase):
+    """DEC-2385: a journey that went on without the keyboard says so in its result, not only in the log."""
+    XML = '<testsuites><testsuite><testcase name="[RF-A] 01 x: y" time="1"/><testcase name="b" time="2"/></testsuite></testsuites>'
+
+    def mark(self, pasta, *capturas):
+        xml = os.path.join(pasta, "s.xml")
+        Path(xml).write_text(self.XML, encoding="utf-8")
+        for c in capturas:
+            p = Path(pasta, "out/2026/[RF-A] 01 x_ y/takeScreenshot", c)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"")
+        return xml, ad.marcar_avisos(xml, os.path.join(pasta, "out"))
+
+    def test_the_warning_goes_with_the_result_of_that_journey(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            xml, avisos = self.mark(pasta, "aviso-sem-teclado-Nome.png", "ios-tela.png")
+            a, b = ad.casos_junit(xml)
+            self.assertEqual((len(avisos), a["status"], b.get("avisos")), (1, "passou", None))
+            self.assertIn("RF-APP-TELA-001 C02", a["avisos"][0])
+            self.assertIn("campo Nome", a["avisos"][0])
+            meta = {"sha": "abc", "data": "d", "codigo_saida": 0}   # it stays when another journey runs alone afterwards
+            antes = (Path(xml).read_text(encoding="utf-8"), meta)
+            Path(xml).write_text('<testsuites><testsuite><testcase name="b"/></testsuite></testsuites>', encoding="utf-8")
+            ad.juntar_rodada_parcial(antes, xml, meta, {"b"})
+            casos = ad.casos_junit(xml)
+        self.assertEqual([len(c.get("avisos", [])) for c in casos], [1, 0])
+        lidos = ad.avisos_das_jornadas([("app-ios", "00")], lambda mod: {"casos_de_jornada": {"app-ios": casos}})
+        self.assertEqual(len(lidos), 1)
+
+    def test_the_quality_gate_shows_it_in_the_capability_of_the_journey(self):
+        casos = {"casos_de_jornada": {"app-ios": [{"nome": "[RF-A] 01 x", "status": "passou", "avisos": ["sem teclado"]}]}}
+        rf = lambda rid, cap: {"id": rid, "capacidade": cap, "componentes": [], "telas": [], "veredito": "completo"}
+        with mock.patch.object(ad, "carregar_testes", return_value=casos), mock.patch.object(ad, "estado_do_modulo", return_value=([], [])), \
+                mock.patch.object(ad, "cobrar_rf", return_value=([], [])), mock.patch.object(ad, "o_que_falta", return_value=[]):
+            avisos = [ad.qualidade_da_capacidade("00", cap, {"rfs": [rf("RF-A", "a"), rf("RF-B", "b")]}, {"suites": []}, [])["avisos"] for cap in "ab"]
+        self.assertEqual([len(x) for x in avisos], [1, 0])
+        self.assertIn("sem teclado", avisos[0][0])
+
+    def test_a_run_with_the_keyboard_has_no_warning(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            xml, avisos = self.mark(pasta, "ios-tela.png")
+            self.assertEqual((avisos, Path(xml).read_text(encoding="utf-8")), ([], self.XML))
 
 
 class PartialRunTest(unittest.TestCase):
@@ -742,6 +985,59 @@ class SuitesDeJornadaTest(unittest.TestCase):
         self.assertEqual([s["componente"] for s in self.suites(fluxo, [declarada])], ["app-ios"])
 
 
+class MockMaestroSuiteTest(unittest.TestCase):
+    """The old Maestro suites of the `mock` app expire only with what they run and the screens they open (DEC-2380)."""
+    E2E, AND, IOS = "codigo/e2e-mobile", "codigo/apps/app-android", "codigo/apps/app-ios"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        self.suites = {s["componente"]: s for s in ad.config("03-saude-e-exercicios")["suites"] if s["nome"] == "maestro"}
+
+    def expires(self, comp, arquivo):
+        def mudados(ref, pastas):
+            fora = [p.removeprefix(":(exclude)") for p in pastas if p.startswith(":(exclude)")]
+            return {arquivo} if any(ad.na_pasta(arquivo, p) for p in pastas) and not any(ad.na_pasta(arquivo, p) for p in fora) else set()
+        with mock.patch.object(ad, "_arquivos_mudados", mudados), mock.patch.object(ad, "pontas_do_lote", lambda sha: (sha,)), \
+                mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(mudados(sha, list(pastas)))):
+            ad._app_mudou.cache_clear()
+            try:
+                return ad.suite_mock_mudou("abc", self.suites[comp])
+            finally:
+                ad._app_mudou.cache_clear()
+
+    def test_what_the_suite_does_not_run_does_not_expire_it(self):
+        for arq in ("flows/03-saude-e-exercicios/01-novo.yaml", "flows/02-alimentacao/32-x.yaml", "scripts/rodar.sh", "README.md",
+                    "subflows/entrar-conta-de-teste.yaml", "flows/saude-e-exercicios/01-montar-plano.yaml"):   # the last one is iPhone only
+            self.assertFalse(self.expires("app-android", f"{self.E2E}/{arq}"), arq)
+        for arq in ("feature/foods/src/main/A.kt", "feature/workouts/src/test/A.kt", "app/src/main/A.kt"):
+            self.assertFalse(self.expires("app-android", f"{self.AND}/{arq}"), arq)
+
+    def test_what_the_suite_runs_expires_it(self):
+        for arq in ("flows/saude-e-exercicios/fazer-treino-guiado.yaml", "subflows/entrar.yaml", "config.yaml"):
+            self.assertTrue(self.expires("app-android", f"{self.E2E}/{arq}"), arq)
+        for arq in ("feature/workouts/src/main/A.kt", "app/src/mock/kotlin/A.kt", "core/auth/fake/src/main/A.kt"):
+            self.assertTrue(self.expires("app-android", f"{self.AND}/{arq}"), arq)
+        for arq in ("Packages/Features/Workouts/Sources/A.swift", "MyFamilyPalMock/MockDependencies.swift",
+                    "Packages/Core/Sources/MFPAuthFakes/InMemorySessionProvider.swift"):
+            self.assertTrue(self.expires("app-ios", f"{self.IOS}/{arq}"), arq)
+
+    def test_a_subflow_inside_a_subflow_counts_only_where_the_platform_runs_it(self):
+        dentro, fora = f"{self.E2E}/subflows/entrar.yaml", f"{self.E2E}/subflows/abrir-treinos.yaml"
+        self.assertTrue(self.expires("app-ios", dentro))    # through abrir-treinos.yaml, which only the iPhone flows call
+        self.assertTrue(self.expires("app-ios", fora))
+        self.assertFalse(self.expires("app-android", fora))
+
+    def test_the_simulated_adapters_are_where_the_tool_looks(self):
+        """`mudou_desde` skips a folder that does not exist: a renamed one would stop expiring the suite in silence."""
+        for pasta in (p for pastas in ad.SIMULADOS.values() for p in pastas):
+            self.assertTrue(os.path.isdir(os.path.join(ad.R, pasta)), pasta)
+
+    def test_the_other_suites_keep_their_own_rule(self):
+        self.assertIsNone(ad.suite_mock_mudou("abc", {"componente": "app-android", "pasta": self.AND, "comando": "./gradlew test"}))
+        self.assertIsNone(ad.suite_mock_mudou("abc", {"componente": "app-android", "pasta": self.E2E, "comando": "sh scripts/rodar.sh and 03-x"}))
+
+
 class CobrarRfTest(unittest.TestCase):
     """What one RF owes: only in the components the PR changes, and the missing E2E case waits for the quality gate."""
 
@@ -831,6 +1127,80 @@ class CobrarRfTest(unittest.TestCase):
         self.assertEqual(len(self.cobrar(com_e2e=True, testes=testes)[0]), 1)
         testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-android": [{"nome": "07 x", "status": "falhou", "suite": "e2e"}]}
         self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
+
+
+class CapturasDeOutrosModulosTest(unittest.TestCase):
+    """DIV-2088: the screen of another module that shows an RF of this one is captured there and proves it here."""
+
+    RID, TELA = "RF-SAU-X-001", "Preferencias"
+    ITEM = {"id": "pref", "tela": TELA, "rfs": [RID], "plataformas": ["web"], "criterios": [f"{RID}:C01"]}
+    CAP = {"arquivo": "web-pref.png", "tipo": "imagem", "plataforma": "web", "roteiro": "pref", "tela": TELA, "rfs": [RID], "sha": "x", "origem": "x"}
+    CMP = {"arquivo": "web-pref.png", "plataforma": "web", "tela": TELA, "aderencia": 0.9}
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def juntar(self, mod="03-b", minima=0.95, **trocas):
+        arquivos = {"01-a/roteiro-de-captura.json": {"capturas": [self.ITEM, {**self.ITEM, "id": "outro", "rfs": ["RF-IDF-X-001"]}]},
+                    "01-a/capturas.json": {"capturas": [self.CAP, {**self.CAP, "arquivo": "web-outro.png", "rfs": ["RF-IDF-X-001"]}]},
+                    "01-a/aderencia-design.json": {"comparacoes": [self.CMP, {**self.CMP, "arquivo": "web-outro.png"}]},
+                    "01-a/config.json": {"aderencia_minima": minima},
+                    "03-b/capturas.json": {"capturas": [{**self.CAP, "arquivo": "web-propria.png"}]}, **trocas}
+        ler = lambda p, padrao=None: json.loads(json.dumps(arquivos.get(p.removeprefix(f"{ad.PASTA}/"), padrao)))
+        with mock.patch.object(ad, "ler_json", side_effect=ler), mock.patch.object(ad.rr, "listar_dirs", return_value=["01-a", "03-b"]), \
+                mock.patch.object(ad, "suites_de_jornada", return_value=[]):
+            return ad.capturas_de_outros_modulos(mod, {self.RID})
+
+    def cobrar(self, de_fora, proprias=(), velha=False, **rf):
+        d = {"modulo": "03-b", "rfs": [], "aderencia": {"comparacoes": [*de_fora["comparacoes"]], "limiar": 0.95},
+             "roteiro": de_fora["roteiro"], "capturas": [*proprias, *de_fora["capturas"]]}
+        r = {"id": self.RID, "componentes": ["web-app"], "plataformas_ui": ["web"], "a_revalidar": None,
+             "testes": {"web-app": [{"nome": "t", "status": "passou"}]}, "sem_linha": [], "cenarios": [], "casos_faltas": [],
+             "checks": [{"chave": k, "status": ad.OK, "detalhe": ""} for k in ("registro", "base", "criterios", "execucao", "casos")]}
+        with mock.patch.object(ad, "captura_velha", return_value=velha), mock.patch.object(ad, "modulos_de_outras_telas", return_value=[]):
+            return ad.cobrar_rf({**r, **rf}, d, ["web-app"], {"web"}, False)[0]
+
+    def test_only_what_cites_the_rf_comes_with_its_module(self):
+        out = self.juntar()
+        self.assertEqual([(i["id"], i["modulo"]) for i in out["roteiro"]], [("pref", "01-a")])
+        self.assertEqual([ad.chave_captura(c) for c in out["capturas"]], [("01-a", "web-pref.png")])
+        self.assertEqual([(ad.chave_captura(c), c["status"]) for c in out["comparacoes"]], [(("01-a", "web-pref.png"), "abaixo")])
+
+    def test_the_module_itself_is_not_read_twice(self):
+        self.assertEqual(self.juntar(mod="01-a")["roteiro"], [])
+
+    def test_the_gate_uses_the_adherence_and_the_minimum_of_the_module_that_keeps_the_capture(self):
+        self.assertIn("aderência 90% ao protótipo (mínimo 95%)", self.cobrar(self.juntar())[0])
+        self.assertEqual(self.cobrar(self.juntar(minima=0.85)), [])
+
+    def test_a_capture_of_this_module_with_the_same_item_name_does_not_stand_in(self):
+        sem = self.juntar(**{"01-a/capturas.json": {"capturas": []}})
+        self.assertEqual(self.cobrar(sem, proprias=[self.CAP]), [f"{self.RID}: falta captura `pref` (Web)"])
+
+    def test_the_capture_to_redo_is_listed_in_the_module_that_keeps_it(self):
+        ad.A_REFAZER.clear()
+        self.addCleanup(ad.A_REFAZER.clear)
+        self.assertIn("é de antes da última mudança", self.cobrar(self.juntar(), velha=True)[0])
+        self.assertEqual(ad.A_REFAZER, {("01-a", "web"): {"pref"}})
+
+    def test_a_change_in_the_module_that_draws_the_screen_ages_the_capture(self):
+        d = {"modulo": "03-saude-e-exercicios", "rfs": [{"id": self.RID, "capacidade": "treinos"}]}
+        item = {**self.ITEM, "modulo": "01-identidade-e-familia"}
+        for plat, pasta in (("web", "codigo/apps/web-app/modules/family"), ("ios", None), ("and", None)):
+            fora = ad.modulos_de_outras_telas(item, plat, d)
+            propria = pasta or ad.MODULOS_PLAT[plat].format(m="family", M="Family")
+            self.assertIn(propria, ad.modulos_de_outras_telas(self.ITEM, plat, d))
+            self.assertNotIn(propria, fora)
+            self.assertTrue(fora)
+
+    def test_the_audit_of_health_finds_the_preferences_captures(self):
+        """The real case: RF-SAU-EXECUCAO-014 and RF-SAU-TREINO-019, whose screens are captured in module 01."""
+        rfs = {r["id"]: r for r in ad.coletar("03-saude-e-exercicios")["rfs"]}
+        for rid in ("RF-SAU-EXECUCAO-014", "RF-SAU-TREINO-019"):
+            visual = next(c for c in rfs[rid]["checks"] if c["chave"] == "visual")
+            self.assertEqual(visual["status"], ad.OK, visual["detalhe"])
+            self.assertTrue(rfs[rid]["design"])
 
 
 class CapturaVelhaTest(unittest.TestCase):
@@ -1111,6 +1481,14 @@ class PortaoTest(unittest.TestCase):
             ad.portao_de_codigo(SimpleNamespace(alvo="03"))
         self.assertIn("gate 03 --fechamento", str(e.exception))
 
+    def test_counting_the_capability_leaves_the_captures_of_other_rfs_out_of_the_pr_list(self):
+        def cobra(*_):
+            ad.A_REFAZER.setdefault(("01-x", "ios"), set()).add("de-outro-rf")
+            return {"completos": 0}
+        with mock.patch.dict(ad.A_REFAZER, {("01-x", "ios"): {"do-pr"}}, clear=True), mock.patch.object(ad, "qualidade_da_capacidade", cobra):
+            self.assertEqual(ad.contagem_da_capacidade("01-x", "c", {}, {}, []), {"completos": 0})
+            self.assertEqual(ad.A_REFAZER, {("01-x", "ios"): {"do-pr"}})
+
     def test_every_rf_has_one_capability(self):
         ad.R = ad.raiz()
         ad.carregar_modulos()
@@ -1151,6 +1529,22 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual({c["nome"] for c in ad.casos_junit(str(resultado))}, {"a", "b"})
             meta = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))
             self.assertEqual((meta["jornadas"]["a"]["sha"], meta["jornadas"]["b"]["sha"]), ("old", "new"))
+
+    def test_a_run_is_kept_even_when_its_attempts_cannot_be_logged(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a"}), \
+                mock.patch.object(ad, "raiz_imagens", return_value=os.path.join(pasta, "file", "shots")), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, "file").touch()   # a file where the folder should be: the log cannot be written
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE,
+                     "comando": """echo '<testsuite><testcase name="a"/></testsuite>' > "{saida}\""""}
+            with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas="01-a"))
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+            self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
+            self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
 
 class PastaImagensTest(unittest.TestCase):

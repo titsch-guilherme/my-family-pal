@@ -1,0 +1,65 @@
+appId: ${APP_ID}
+name: "trocar as unidades do app e voltar aos Treinos"
+---
+# Pelo próprio perfil, em Preferências. No Android as opções abrem numa tela; no iPhone, numa folha.
+# env: NOME (de quem usa o app), OPCAO (regex da opção) e RESUMO (regex de como a linha Unidades fica).
+- runFlow:
+    file: abrir-proprio-perfil.yaml
+    env:
+      NOME: ${NOME}
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Unidades"
+    timeout: 15000
+- waitForAnimationToEnd
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: ${OPCAO}
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: ${OPCAO}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: ${RESUMO}
+    timeout: 15000
+- waitForAnimationToEnd
+# De Preferências ao perfil e do perfil à Família, onde a barra de navegação está na tela.
+- runFlow: voltar.yaml
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow: voltar.yaml
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000
+- tapOn:
+    text: "Saúde"
+    index: -1
+# A área volta na seção em que a pessoa estava (Objetivos, por exemplo).
+- extendedWaitUntil:
+    visible: "Treinos"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible: "Biblioteca de exercícios"
+    commands:
+      - tapOn: "Treinos"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+- waitForAnimationToEnd

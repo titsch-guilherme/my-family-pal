@@ -34,14 +34,14 @@ import Testing
         let w = FoodsWorld()
         let m = await w.form()
         perServing(m)
-        m.edit { $0.servingAmount = "40"; $0.carbsG = "32"; $0.proteinG = "1"; $0.fatG = "5" }
+        m.edit { $0.servingAmount = "30"; $0.kcal = "130"; $0.carbsG = "24"; $0.proteinG = "0,3"; $0.fatG = "3,6" }
         #expect(await m.save() == nil)
         let food = try #require(await w.state().family.first { $0.name == "Biscoito de polvilho" })
         let measure = try #require(food.measures.first)
-        #expect(measure.kind == "serving" && measure.baseAmount == 40 && measure.name == nil)
+        #expect(measure.name == nil && measure.kind == "serving" && measure.baseAmount == 30)
     }
 
-    @Test("[RF-ALI-ALIMENTO-016] Porção sem quantidade é recusada") func servingWithoutAmount() async throws {
+    @Test("[RF-ALI-ALIMENTO-016] C02 Porção do rótulo sem quantidade é recusada") func servingWithoutAmount() async throws {
         let w = FoodsWorld()
         let m = await w.form()
         perServing(m)

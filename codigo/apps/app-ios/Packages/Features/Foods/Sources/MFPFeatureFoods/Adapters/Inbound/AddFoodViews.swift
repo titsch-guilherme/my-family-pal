@@ -567,18 +567,20 @@ private struct CameraReader<Model: BarcodeScanning>: View {
     @State private var access: CameraAccess?
     @State private var torch = false
     @State private var dark = false
+    /// Once offered it stays, as on Android, so the button does not come and go with the light.
+    @State private var offered = false
 
     var body: some View {
         switch access ?? reader.access {
         case .granted:
             MfpScannerFrame(label: T.addFoodScannerLabel, hint: dark && !torch ? T.addFoodLowLight : T.addFoodScanHint) {
-                reader.viewfinder(torch: torch, onRead: { raw, format in Task { await model.scanned(raw, format: format) } }, onLowLight: { dark = $0 })
+                reader.viewfinder(torch: torch, onRead: { raw, format in Task { await model.scanned(raw, format: format) } }, onLowLight: { dark = $0; if $0 { offered = true } })
             } actions: {
                 // The flashlight is offered when it is dark, never turned on by itself (RF-ALI-DIARIO-004 C02, ADR-0048 item 5).
-                if dark || torch {
-                    MfpButton(torch ? T.addFoodFlashlightOff : T.addFoodFlashlight, variant: .outline, glyph: FoodGlyph.flash, fullWidth: false) { torch.toggle() }
+                if offered {
+                    MfpButton(torch ? T.addFoodFlashlightOff : T.addFoodFlashlight, variant: .outline, glyph: FoodGlyph.flash) { torch.toggle() }
                 }
-                MfpButton(T.addFoodTypeCode, variant: .outline, glyph: FoodGlyph.keypad, fullWidth: false) { model.typeCode() }
+                MfpButton(T.addFoodTypeCode, variant: .outline, glyph: FoodGlyph.keypad) { model.typeCode() }
             }
         case .notAsked:
             MfpEmptyState(T.addFoodCameraTitle, message: T.addFoodCameraBody, glyph: FoodGlyph.barcode) {

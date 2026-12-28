@@ -87,10 +87,13 @@ public struct MfpBanner<Actions: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             if let onDismiss {
-                Button(action: onDismiss) { Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)) }
-                    .buttonStyle(.plain).foregroundStyle(tone.foreground)
-                    .frame(width: 44, height: 44).padding(.top, -12).padding(.trailing, -10)
-                    .accessibilityLabel(dismissLabel)
+                // The 44 pt are part of the button: around it, they take the space but only the cross takes the touch.
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).frame(width: 44, height: 44).contentShape(.rect)
+                }
+                .buttonStyle(.plain).foregroundStyle(tone.foreground)
+                .accessibilityLabel(dismissLabel)
+                .padding(.top, -12).padding(.trailing, -10)
             }
         }
         .padding(.top, 14).padding(.bottom, tight ? 15 : 14)
@@ -190,7 +193,7 @@ public struct MfpEmptyState<Actions: View>: View {
 
 /// Tipos de entrada do Field: números usam teclado numérico e a unidade aparece dentro do campo.
 /// `password`: hidden characters, no autofill (sign-in of E2E test accounts in the Dev build, ADR-0066).
-public enum MfpFieldKind: Sendable { case text, name, integer, decimal, email, longText, password }
+public enum MfpFieldKind: Sendable { case text, name, integer, decimal, time, email, longText, password }
 
 /// Mensagem abaixo do campo: ajuda em `text-secondary`, ou erro em `danger-fg` com ícone.
 public struct MfpFieldMessage: View {
@@ -228,18 +231,22 @@ public struct MfpField: View {
     let readOnly: Bool
     /// What VoiceOver says instead of the label, when the short one depends on what is around it ("Marina").
     let spokenLabel: String?
+    let startsSelected: Bool
     let onSubmit: (() -> Void)?
+    @State private var selection: TextSelection?
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var enabled
     @Environment(\.mfpSheetControl) private var sheet
 
+    /// `startsSelected`: the field opens focused with its text selected, so typing replaces a suggestion.
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
-                maxLength: Int? = nil, readOnly: Bool = false, spokenLabel: String? = nil, onSubmit: (() -> Void)? = nil) {
+                maxLength: Int? = nil, readOnly: Bool = false, spokenLabel: String? = nil, startsSelected: Bool = false,
+                onSubmit: (() -> Void)? = nil) {
         self.spokenLabel = spokenLabel
         self.label = label; self._text = text; self.help = help; self.error = error; self.placeholder = placeholder
         self.optionalLabel = optionalLabel; self.kind = kind; self.unit = unit; self.systemImage = systemImage
-        self.maxLength = maxLength; self.readOnly = readOnly; self.onSubmit = onSubmit
+        self.maxLength = maxLength; self.readOnly = readOnly; self.startsSelected = startsSelected; self.onSubmit = onSubmit
     }
 
     private var border: Color {
@@ -262,6 +269,12 @@ public struct MfpField: View {
                 Group {
                     if kind == .password {
                         SecureField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) })
+                    } else if startsSelected {
+                        TextField("", text: $text, selection: $selection, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) })
+                            .task {
+                                focused = true
+                                if !text.isEmpty { selection = TextSelection(range: text.startIndex..<text.endIndex) }
+                            }
                     } else {
                         TextField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) }, axis: kind == .longText ? .vertical : .horizontal)
                     }
@@ -318,6 +331,7 @@ public struct MfpField: View {
         switch kind {
         case .integer: .numberPad
         case .decimal: .decimalPad
+        case .time: .numbersAndPunctuation
         case .email: .emailAddress
         default: .default
         }
@@ -528,14 +542,20 @@ public final class MfpSnackbarCenter {
     public private(set) var current: MfpSnackbarMessage?
     private var action: (() -> Void)?
     private var timer: Task<Void, Never>?
+    /// What tells VoiceOver about a message; the tests listen here.
+    static var announce: (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
 
     public init() {}
+
+    /// A screen that opens with `message` already in place. Showing the same message when the screen appears tells VoiceOver
+    /// about it and starts its time; nothing is told for a screen that is built and never appears.
+    public init(arriving message: MfpSnackbarMessage?) { current = message }
 
     public func show(_ message: MfpSnackbarMessage, action: (() -> Void)? = nil) {
         timer?.cancel()
         current = message
         self.action = action
-        AccessibilityNotification.Announcement(message.text).post()
+        Self.announce(message.text)
         let sticky = message.actionLabel != nil && (message.error || Self.voiceOverRunning)
         guard !sticky else { return }
         let seconds: Double = message.actionLabel == nil ? 4 : 10
@@ -588,8 +608,8 @@ struct MfpSnackbarView: View {
                     .padding(.horizontal, MfpSpace.s3).frame(minHeight: 44)
             }
             if message.error && message.actionLabel != nil {
-                Button { center.dismiss() } label: { Image(systemName: "xmark") }
-                    .frame(width: 44, height: 44).accessibilityLabel("Fechar")
+                Button { center.dismiss() } label: { Image(systemName: "xmark").frame(width: 44, height: 44).contentShape(.rect) }
+                    .accessibilityLabel("Fechar")
             }
         }
         .foregroundStyle(MfpColor.textInverse)

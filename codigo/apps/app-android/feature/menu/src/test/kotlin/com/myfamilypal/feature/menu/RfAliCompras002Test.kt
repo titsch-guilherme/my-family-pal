@@ -48,6 +48,7 @@ class RfAliCompras002Test : MenuScreenTest() {
         fun shown(value: Double, liquid: Boolean = false, measure: ShoppingMeasure? = null) = MenuFormat.shoppingAmount(res, ShoppingAmount(value, liquid, measure), us = false)
         fun measure(quantity: Double, name: String) = shown(100.0, measure = ShoppingMeasure(quantity, "m", name))
         assertEquals("440 g", shown(435.01))
+        assertEquals("2 porções", measure(1.2, "serving"))
         assertEquals("440 g", shown(440.0))
         assertEquals("5 g", shown(0.4))
         assertEquals("1 kg", shown(998.0))
@@ -56,5 +57,8 @@ class RfAliCompras002Test : MenuScreenTest() {
         assertEquals("1 grande", measure(1.0, "large"))
         assertEquals("3 unidades", measure(2.1, "unit"))
         assertEquals("2 caixinhas", measure(1.2, "caixinha"))
+        // An abbreviation stays as written (DIV-2035).
+        assertEquals("2 un", measure(2.0, "un"))
+        assertEquals("2 ovos", measure(2.0, "ovo"))
     }
 }

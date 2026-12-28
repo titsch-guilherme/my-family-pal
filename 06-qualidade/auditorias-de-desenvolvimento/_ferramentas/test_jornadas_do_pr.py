@@ -56,6 +56,13 @@ class ChoiceTest(unittest.TestCase):
     def test_only_on_the_platform_the_pull_request_changes(self):
         self.assertEqual(self.choose(tocados=[RF], muda_app=False), ([], []))
 
+    def test_common_code_brings_the_first_access_journey(self):
+        mod, nome = jp.ad.PRIMEIRO_ACESSO
+        self.write(f"flows/{mod}/{nome}.yaml", fluxo("- back\n", "and"))
+        for plat, muda, esperado in (("and", True, [nome]), ("and", False, []), ("ios", True, [])):
+            js, _ = jp.escolher(self.e2e, plat, set(), set(), [], True, muda)
+            self.assertEqual([j for _, j in js], esperado)
+
     def test_a_touched_rf_without_a_journey_is_named(self):
         self.assertEqual(self.choose(tocados=[RF], situacao="a-cobrir"), ([], [RF]))
 

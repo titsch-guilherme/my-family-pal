@@ -22,14 +22,20 @@ import Testing
         module.changes.createdFood = nil
         #expect(await open().current?.form.name == "Bolo da Marina")
         module.useCreatedFood("food-1")
+        // Reading a barcode when the session ended (RF-ALI-RECEITA-013).
+        written.openSearch()
+        written.setSearchText("coco")
+        written.readBarcode()
 
         module.signedOut()
         let next = await open()
         #expect(next.current?.form == RecipeForm())
-        #expect(next.step != .quantity(foodId: "food-1", editing: nil))
+        #expect(next.step == .form && next.searchText.isEmpty)
         #expect(module.flow.stack.isEmpty && module.changes.take() == nil)
         // A form of the previous account still on its way out writes nothing back.
         written.change { $0.name = "Bolo da Marina" }
-        #expect(await open().current?.form == RecipeForm())
+        written.readBarcode()
+        let last = await open()
+        #expect(last.current?.form == RecipeForm() && last.step == .form)
     }
 }

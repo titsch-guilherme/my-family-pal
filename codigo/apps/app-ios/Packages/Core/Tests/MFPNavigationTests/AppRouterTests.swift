@@ -98,6 +98,20 @@ import Testing
         #expect(r.nutritionEntries == stack + 1)
     }
 
+    @Test("[RF-SAU-EXECUCAO-017] C01 \"Abrir resumo\" opens the saved workout in Treinos, and back returns to the assistant")
+    func savedWorkoutSummary() {
+        let r = router()
+        r.go(to: .assistant)
+        r.go(to: .savedWorkoutSummary(sessionId: "s-1"))
+        #expect(r.selectedTab == .health && r.section(of: .health) == .workouts && r.savedWorkout == "s-1")
+        r.closeSavedWorkout(back: true)
+        #expect(r.selectedTab == .assistant && r.savedWorkout == nil)
+        // Closed by another way, the person stays where they are.
+        r.go(to: .savedWorkoutSummary(sessionId: "s-2"))
+        r.closeSavedWorkout(back: false)
+        #expect(r.selectedTab == .health && r.savedWorkout == nil)
+    }
+
     @Test("[RF-APP-NAV-005] C01 entry screens without navigation")
     func entryHidesNavigation() {
         let r = router()
@@ -159,6 +173,20 @@ import Testing
         r.saveNavigationOrder([.home, .assistant, .nutrition, .health, .family]) // Guilherme
         r.sessionEnded() // he signs out; Jessica signs in on the same device
         #expect(r.navigationOrder == Tab.defaultOrder)
+    }
+
+    @Test("[RF-IDF-AUTH-008] C01 (DIV-1995) a tela da Alimentação que a pessoa abriu por outra seção não abre para a próxima conta",
+          arguments: [Route.intro, .accountBlocked, .familyCreate])
+    func nutritionScreenLeavesWithThePerson(leavingTo: Route) {
+        let r = router()
+        r.go(to: .diaryLogRecipe(recipeId: "receita-x"))
+        r.select(.home)
+        switch leavingTo {
+        case .intro: r.sessionEnded()
+        case .accountBlocked: r.sessionBlocked()
+        default: r.go(to: leavingTo)
+        }
+        #expect(r.nutritionEntry == nil)
     }
 
     @Test("(DIV-2101) Entrar em outra família por convite refaz a área principal e volta à própria pessoa")
@@ -228,6 +256,18 @@ import Testing
         #expect(r.nutritionEntry == nil)
     }
 
+    @Test("[RF-ALI-RECEITA-013] C01 Código de barras: a receita abre Alimentos no leitor e volta a Receitas")
+    func ingredientBarcodeOpensFoods() {
+        let r = router()
+        r.go(to: .recipes)
+        r.go(to: .ingredientBarcode)
+        #expect(r.section(of: .nutrition) == .foods)
+        #expect(r.nutritionEntry == .ingredientBarcode)
+        r.go(to: .recipes)
+        #expect(r.section(of: .nutrition) == .recipes)
+        #expect(r.nutritionEntry == nil)
+    }
+
     @Test("[RF-ALI-CARDAPIO-002] C03 Nova receita: o cardápio sem receitas abre Receitas no cadastro")
     func newRecipeOpensRecipes() {
         let r = router()
@@ -260,5 +300,29 @@ import Testing
         r.go(to: .familyPreferences)
         #expect(r.selectedTab == .family && r.familyPath == [.familyPreferences])
         #expect(Tab.of(.familyPreferences) == .family)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-015] C01 the card shows on the main screens, whatever the form of the navigation")
+    func sessionBarOnMainScreens() {
+        let r = router()
+        for route in [Route.home, .diary, .menu, .goals, .measurements, .assistant, .family] {
+            r.go(to: route)
+            #expect(r.showsSessionBar(keyboardOpen: false), "\(route)")
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-015] C02 not in Treinos, on inner screens or with the keyboard open")
+    func sessionBarHidden() {
+        let r = router()
+        #expect(!r.showsSessionBar(keyboardOpen: true))
+        r.go(to: .workouts)
+        #expect(!r.showsSessionBar(keyboardOpen: false))
+        r.workoutsDeep = true
+        #expect(!r.showsSessionBar(keyboardOpen: false))
+        r.go(to: .familyMember(id: "m-lia1"))
+        #expect(!r.showsSessionBar(keyboardOpen: false))
+        r.go(to: .goals)
+        r.goalsDeep = true
+        #expect(!r.showsSessionBar(keyboardOpen: false))
     }
 }

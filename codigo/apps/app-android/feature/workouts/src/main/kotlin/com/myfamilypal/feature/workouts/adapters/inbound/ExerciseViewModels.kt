@@ -41,12 +41,17 @@ sealed interface Load<out T> {
     data class Failed(val error: MfpError) : Load<Nothing>
 }
 
+/** A read that failed and is tried again shows the loading meanwhile, not the error. */
+internal fun <T> MutableStateFlow<Load<T>>.leaveFailure() = update { if (it is Load.Failed) Load.Loading else it }
+
 /** One-shot outcomes for the screen: go somewhere, go back, or show a snackbar. */
 sealed interface HealthEffect {
     data class Navigate(val route: MfpRoute) : HealthEffect
     data object Back : HealthEffect
     /** The command failed and nothing changed: the screen says so and stays, to try again. */
     data object NotSaved : HealthEffect
+    /** The exercise was not deleted: it is the only one of a workout, which has to change first (RF-SAU-EXERCICIO-004 C04). */
+    data class OnlyExercise(val name: String) : HealthEffect
 }
 
 /** Group chips of the library (RF-SAU-EXERCICIO-001): "Todos" plus the prototype's groups. */
@@ -134,6 +139,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
     private var knownFamily: Set<String>? = null
 
     fun load(route: MfpRoute.ExerciseLibrary) {
+        _state.leaveFailure()
         viewModelScope.launch {
             val data = when (val r = exercises.library(route.memberId)) {
                 is MfpResult.Success -> r.value
@@ -187,6 +193,9 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseCreate(name = s.query.trim().ifEmpty { null }, workoutId = s.workout?.id)))
     }
 
+    /** The workout as it was when adding to it failed: coming back from an exercise reads it again, maybe already with what was chosen (DIV-2099). */
+    private var addingTo: Workout? = null
+
     /**
      * "Adicionar 2 ao Dia 3": the chosen exercises go to the end of the workout (RF-SAU-EXERCICIO-001 C05). Without a
      * workout ("Novo treino"), they make a new one with the name and the place chosen before; [defaultName] when there is none.
@@ -196,7 +205,8 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         val workout = s.workout
         viewModelScope.launch {
             edit { it.copy(busy = true, failure = null) }
-            val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, s.newName ?: defaultName, s.selected, s.placement, s.planName)
+            val result = if (workout != null) workouts.addExercises(workout.id, s.selected, seen = addingTo ?: workout) else workouts.create(s.data.memberId, s.newName ?: defaultName, s.selected, s.placement, s.planName)
+            addingTo = if (result is MfpResult.Failure) addingTo ?: workout else null
             when (result) {
                 is MfpResult.Success -> {
                     if (workout != null) (result.value as? Workout)?.let(workouts::changedFromLibrary)
@@ -214,16 +224,22 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
     /** "Trocar": the chosen exercise takes the place of the one of the workout (RF-SAU-TREINO-014). */
     fun swap() { (_state.value as? Load.Ready)?.value?.swapChoice?.let(::swapTo) }
 
+    /** The swap was sent, and it was not refused: another touch must not go back twice. */
+    private var swapSent = false
+
     private fun swapTo(exerciseId: String) {
         val s = (_state.value as? Load.Ready)?.value ?: return
         val workout = s.workout ?: return
         val old = s.swapping ?: return
+        if (swapSent) return
+        swapSent = true
         viewModelScope.launch {
             val result = workouts.swap(workout.id, old.id, exerciseId)
+            swapSent = result is MfpResult.Success
             if (result is MfpResult.Success) {
                 workouts.changedFromLibrary(result.value)
                 effects.send(HealthEffect.Back)
-            }
+            } else effects.send(HealthEffect.NotSaved)
         }
     }
 }
@@ -254,6 +270,7 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     private var memberId: String? = null
 
     fun load(exerciseId: String, memberId: String?) {
+        _state.leaveFailure()
         this.memberId = memberId
         viewModelScope.launch {
             _state.value = when (val r = exercises.overview(exerciseId, memberId)) {
@@ -282,10 +299,25 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
 
     fun dismissDelete() { deleting.value = null }
 
+    /** The deletion was sent, and it was not refused: another touch must neither send it again nor go back twice. */
+    private var deleteSent = false
+
     fun confirmDelete() {
-        val id = ready?.exercise?.id ?: return
+        val exercise = ready?.exercise ?: return
+        if (deleteSent) return
+        deleteSent = true
         viewModelScope.launch {
-            if (exercises.delete(id) is MfpResult.Success) { deleting.value = null; effects.send(HealthEffect.Back) }
+            val r = exercises.delete(exercise.id)
+            deleteSent = r is MfpResult.Success
+            // The notice sits under the confirmation: it closes either way, and the member asks again (DIV-2180).
+            deleting.value = null
+            effects.send(
+                when {
+                    r !is MfpResult.Failure -> HealthEffect.Back
+                    r.error.code == ExerciseUseCases.ONLY_EXERCISE_OF_WORKOUT -> HealthEffect.OnlyExercise(exercise.name)
+                    else -> HealthEffect.NotSaved
+                },
+            )
         }
     }
 
@@ -319,13 +351,20 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         }
     }
 
+    /** The workout as it was when adding to it failed: the next touch adds to this one, and not twice. */
+    private var addingTo: Workout? = null
+
     /** "Adicionar ao treino": to the member's next workout of the plan (or the first workout), then back. */
     fun addToWorkout() {
         val exercise = ready?.exercise ?: return
         viewModelScope.launch {
-            val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
-            val target = overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
-            effects.send(if (workouts.addExercises(target.id, listOf(exercise.id)) is MfpResult.Success) HealthEffect.Back else HealthEffect.NotSaved)
+            val target = addingTo ?: run {
+                val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
+                overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
+            }
+            val added = workouts.addExercises(target.id, listOf(exercise.id), seen = target) is MfpResult.Success
+            addingTo = target.takeUnless { added }
+            effects.send(if (added) HealthEffect.Back else HealthEffect.NotSaved)
         }
     }
 }
@@ -341,6 +380,7 @@ class ExerciseHistoryViewModel @Inject constructor(private val exercises: Exerci
     val metric = MutableStateFlow(HistoryMetric.OneRepMax)
 
     fun load(exerciseId: String, memberId: String?) {
+        _state.leaveFailure()
         viewModelScope.launch {
             _state.value = when (val r = exercises.progress(exerciseId, memberId)) {
                 is MfpResult.Success -> Load.Ready(r.value)
@@ -374,6 +414,8 @@ data class ExerciseForm(
     /** A save was tried: the fields that are missing are highlighted until they are filled in. */
     val checked: Boolean = false,
     val busy: Boolean = false,
+    /** The library could not be read, and there is no form without it. */
+    val failed: Boolean = false,
 ) {
     val nameInvalid: Boolean get() = checked && name.trim().length !in 1..ExerciseSearch.NAME_MAX
     val logTypeMissing: Boolean get() = checked && logType == null
@@ -387,8 +429,10 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
     val effect = effects.receiveAsFlow()
 
     fun load(name: String?, copyOf: String?, workoutId: String? = null) {
+        _state.update { it.copy(failed = false) }
         viewModelScope.launch {
-            val data = (exercises.library(null) as? MfpResult.Success)?.value ?: return@launch
+            val data = (exercises.library(null) as? MfpResult.Success)?.value
+                ?: return@launch _state.update { it.copy(failed = it.vocabulary == null) }
             val vocabulary = data.catalog.vocabulary
             val source = copyOf?.let { id -> data.catalog.exercises.firstOrNull { it.id == id } }
             // The four groups most used as primary in the library, then "Mais…" for the whole list.

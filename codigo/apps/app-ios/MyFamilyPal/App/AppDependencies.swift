@@ -62,6 +62,8 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
+    /// The workout in progress, above the navigation of the main screens (RF-SAU-EXECUCAO-015).
+    let sessionBar: SessionBarModel
     /// The Home's state, kept while the app runs (the Home keeps its data between destinations).
     @ObservationIgnored private(set) lazy var homeModel: HomeModel = home.makeModel(preferences: router.preferences, connectivity: connectivity)
     /// Modules the Home reads and shows here: those of the destinations this variant has (ADR-0051, DEC-330).
@@ -133,6 +135,7 @@ final class AppDependencies {
         recipes = built.recipes
         menu = built.menu
         workouts = built.workouts
+        sessionBar = built.workouts.makeSessionBarModel()
         cleanup.workouts = built.workouts
         goals = built.goals
         assistant = built.assistant
@@ -146,10 +149,12 @@ final class AppDependencies {
         }
         // Another family on the same account (DIV-2101): neither the modules nor the device keep the previous one (ADR-0038).
         router.onFamilyChange = { [weak self] in
+            // Only an accepted invite gets here, and it has just kept whether the app may open without a connection
+            // (not with new terms to accept, RF-IDF-AUTH-011 C03): erasing the rest does not take that (DIV-2210).
+            let mayOpen = await self?.family.hasSavedFamily() ?? false
             await cache.removeAll()
             guard let self else { return }
-            // Only an accepted invite gets here, and the line above took what it had kept (DIV-2210).
-            await family.rememberFamily(true)
+            await family.rememberFamily(mayOpen)
             await leftMainArea()
             Task { await self.family.refreshBadge() }
         }

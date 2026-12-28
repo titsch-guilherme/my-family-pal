@@ -137,7 +137,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
         }
         val family = me.family ?: return MfpResult.Success(null)
         val dependent = family.kind == "dependent"
-        // Names only decorate "cadastrado por" and the member chips; the screens work without them.
+        // The own screens work without the list; opening another member's needs it, so its failure goes along (DIV-2123).
         val page = versions.read(family.familyId) { minVersion ->
             api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100").withMinVersion(minVersion))
         }
@@ -150,6 +150,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
                 canEdit = !dependent && family.role != null,
                 memberNames = members.associate { it.memberId to it.displayName },
                 members = active.map { FamilyMember(it.memberId, it.displayName, it.kind == "dependent") },
+                membersError = (page as? MfpResult.Failure)?.error,
             ),
         )
     }

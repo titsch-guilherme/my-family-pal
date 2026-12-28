@@ -1,4 +1,5 @@
 import Foundation
+import MFPFeatureFamilyFakes
 import MFPNetworking
 import MFPStorage
 import Testing
@@ -204,6 +205,27 @@ struct DataWorld {
         await opened.w.gateway.setAcceptedTerms("terms-0.0+privacy-0.0", at: "2026-12-08T14:00:00Z")
         await opened.list().refresh()
         #expect(!(await opened.env.hasFamily()))
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 com termos novos por aceitar, criar ou trocar de família não deixa o app abrir sem conexão", arguments: [true, false])
+    func enteredWithNewTerms(pending: Bool) async throws {
+        let created = DataWorld(w: World("u-casey"))
+        if pending { await created.w.gateway.setAcceptedTerms("terms-0.0+privacy-0.0", at: "2026-12-08T14:00:00Z") }
+        let create = CreateFamilyModel(useCases: created.w.useCases, flash: created.w.flash, session: created.w.session, env: created.env)
+        await create.refresh()
+        create.name = "Família nova"
+        await create.create()
+        #expect(create.next == .home)
+        #expect(await created.env.hasFamily() == !pending)
+
+        // The mark of the family before this one does not stay either.
+        await created.env.rememberFamily(true)
+        let invite = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: created.w.useCases, flash: created.w.flash,
+                                 session: created.w.session, cache: created.cache)
+        await invite.refresh()
+        await invite.switchAndAccept()
+        #expect(invite.accepted)
+        #expect(await created.env.hasFamily() == !pending)
     }
 
     // MARK: RF-APP-DADOS-004

@@ -104,7 +104,8 @@ internal fun NewWorkoutSheet(o: PlanOverlay.NewWorkout, overview: WorkoutsOvervi
         // tp-form: 8 more below the last action.
         Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             MfpButton(stringResource(R.string.workouts_choose_exercises), vm::chooseExercises, large = true, modifier = Modifier.fillMaxWidth())
-            if (o.existing) MfpButton(stringResource(R.string.workouts_use_existing_workout), vm::useExisting, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())
+            // A full cycle has no place for it either, as the text above says (DIV-2176).
+            if (o.existing && !o.full) MfpButton(stringResource(R.string.workouts_use_existing_workout), vm::useExisting, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.key
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.offset
@@ -133,6 +134,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
                     if (r == SnackbarResult.ActionPerformed) viewModel.undoRemove()
                 }
                 PlanNotice.NotSaved -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.common_network)))
+                PlanNotice.NeedsExercise -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_need_one_exercise)))
                 is PlanNotice.Copied -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_workout_plan_copied, n.targetName)))
                 is PlanNotice.RemovedFromPlan -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_removed_from_plan, n.name)))
                 is PlanNotice.Archived -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_archived, n.planName)))
@@ -155,6 +157,10 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
     // Another member's workouts (a dependent or another adult): "Saúde · Theo".
     val other = o?.member?.takeIf { it.id != o.viewer.memberId }
     val weekly = o?.plan?.model == PlanModel.Weekly
+    // On a phone the day covers the overview, so back returns to it before leaving Treinos (RF-APP-NAV-009 C04, DIV-2177).
+    BackHandler(enabled = ui?.dayTab == true && !wide) { viewModel.showDay(false) }
+    // The workout on screen. Back in the overview the last one opened is still kept, but the button is not its own (DIV-2294).
+    val shown = ui?.day?.takeIf { if (ui.workoutId != null) ui.dayTab || wide && o?.plan != null else ui.dayTab && !wide }
     HealthFrame(
         title = stringResource(R.string.nav_workouts_section),
         overline = if (other != null) stringResource(R.string.health_overline_member, other.name) else stringResource(R.string.workouts_title),
@@ -163,14 +169,14 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         snackbarAboveDock = true,
         scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.Weekly || it is PlanOverlay.WorkoutActions || it is PlanOverlay.CopyFrom || it is PlanOverlay.NewWorkout || it is PlanOverlay.AddToPlan || it is PlanOverlay.LogDone },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
-        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && (o.nextDay?.workout != null || (ui.workoutId != null && ui.day != null))) ({
+        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && (o.nextDay?.workout != null || shown != null)) ({
             val text = when {
-                ui.workoutId != null || (ui.dayTab && !wide) -> stringResource(R.string.workouts_start_this)
+                shown != null -> stringResource(R.string.workouts_start_this)
                 weekly -> stringResource(R.string.workouts_start)
                 else -> stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
             }
             MfpActionDock(withTabBar = true) {
-                MfpButton(text, { if (ui.workoutId != null || (ui.dayTab && !wide)) viewModel.start() else viewModel.start(o.nextDay?.workout?.id) }, large = true)
+                MfpButton(text, { if (shown != null) viewModel.start(shown.id) else viewModel.start(o.nextDay?.workout?.id) }, large = true)
             }
         }) else if (ui != null && ui.ongoingHere && ui.dayTab && ui.overlay == null) ({
             MfpActionDock(withTabBar = true) { MfpButton(stringResource(R.string.workouts_continue_workout), viewModel::continueSession, large = true) }
@@ -179,7 +185,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         SectionNav()
         when (val s = state) {
             Load.Loading -> MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
-            is Load.Failed -> MfpEmptyState(stringResource(R.string.workouts_error), tone = MfpTone.Danger)
+            is Load.Failed -> LoadFailed(viewModel::retry)
             is Load.Ready -> PlanBody(s.value, viewModel, wide)
         }
     }
@@ -418,7 +424,8 @@ private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel)
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MfpButton(stringResource(R.string.workouts_add_workout), { vm.openNewWorkout(word) }, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add)
-        MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
+        // In a week, a day without a workout already is the rest; a full cycle takes no more days (DIV-2176).
+        if (o.plan.model == PlanModel.Cycle && count < Plans.CYCLE_MAX) MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
     }
 }
 
@@ -831,6 +838,10 @@ private fun ActionsSheet(e: WorkoutExercise, ui: PlanUi, vm: WorkoutsPlanViewMod
     }
 }
 
+/** The general error over the button of a sheet that stays open: the snackbar of the screen is behind it (DIV-2173). */
+@Composable
+private fun NotSavedInSheet() = Text(stringResource(R.string.common_network), style = bodySm(), color = MfpTheme.colors.dangerFg, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+
 @Composable
 private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val c = MfpTheme.colors
@@ -844,7 +855,10 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         actionsGap = 12.dp,
         unsaved = vm.setsChanged(o, e),
         busy = o.saving,
-        actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving) },
+        actions = {
+            if (o.failed) NotSavedInSheet()
+            MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving)
+        },
     ) {
         Column {
             MfpSetTableHead(
@@ -960,7 +974,11 @@ private fun WeeklySheet(o: PlanOverlay.Weekly, ui: PlanUi, vm: WorkoutsPlanViewM
     PlanSheet(
         vm::close,
         stringResource(R.string.workouts_plan_by_weekday),
-        actions = { MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth()) },
+        busy = o.saving,
+        actions = {
+            if (o.failed) NotSavedInSheet()
+            MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth(), busy = o.saving)
+        },
     ) {
         java.time.DayOfWeek.entries.forEach { d ->
             val day = weekdayLong(d)

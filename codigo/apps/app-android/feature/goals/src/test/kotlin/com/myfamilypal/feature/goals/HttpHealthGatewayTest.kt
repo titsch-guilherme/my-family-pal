@@ -48,6 +48,7 @@ import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Collections
 
 /**
  * The HTTP adapter of the health service (B1 of the PR 68 review): every command body is checked against the JSON
@@ -61,7 +62,8 @@ class HttpHealthGatewayTest {
     /** Captured health requests: the name of the contract and its body or parameters. */
     private class Call(val request: HttpRequestData, val name: String, val body: JsonElement?)
 
-    private val calls = mutableListOf<Call>()
+    /** Synchronized: the snapshot asks for every member at once and the mock engine answers on several threads. */
+    private val calls: MutableList<Call> = Collections.synchronizedList(mutableListOf())
     private var commandAnswer: () -> Pair<String, HttpStatusCode> = { """{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""" to HttpStatusCode.OK }
 
     private var context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
@@ -288,6 +290,46 @@ class HttpHealthGatewayTest {
         assertEquals(LocalDate.of(2026, 10, 6), s.goal("g-1")!!.initialDate)
         assertEquals("e-0", s.goal("g-0")!!.initialEntryId)
         assertEquals(LocalDate.of(2026, 8, 1), s.goal("g-0")!!.initialDate)
+    }
+
+    @Test
+    fun `DIV-2099 what is sent again after a lost answer goes with the same key and body, so nothing is made twice`() = runTest {
+        val g = gateway()
+        val answered = commandAnswer
+        val day = LocalDate.of(2026, 12, 13)
+        val creations = mapOf<String, suspend () -> MfpResult<String>>(
+            "CreateGoal" to { g.createGoal(CreateGoalCommand("m-gui", GoalType.BodyWeight, CatalogMetric("body-weight"), "Chegar a 78 kg", 86.0, 78.0, null)) },
+            "RecordProgress" to { g.recordProgress(RecordProgressCommand("m-gui", CatalogMetric("body-weight"), 80.9, day)) },
+            "RecordBodyAssessment" to { g.recordAssessment(RecordAssessmentCommand("m-gui", null, day, mapOf("body-weight" to 81.4))) },
+        )
+        for ((name, create) in creations) {
+            fun sent() = calls.filter { it.name == name }
+            fun keys() = sent().map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] }.toSet()
+            commandAnswer = { throw java.io.IOException("the answer was lost") }
+            assertIs<MfpResult.Failure>(create())
+            commandAnswer = answered
+            create().ok()
+            assertEquals(1, keys().size, "$name again is the same creation")
+            assertEquals(1, sent().map { it.body }.toSet().size, "$name again has the same body")
+            create().ok()
+            assertEquals(2, keys().size, "$name after an answer is a new creation")
+        }
+    }
+
+    @Test
+    fun `DIV-2099 the profile saved again before the assessment does not make it another one`() = runTest {
+        val g = gateway()
+        val answered = commandAnswer
+        suspend fun save(assessmentAnswered: Boolean): MfpResult<String> {
+            g.updateHealthProfile(UpdateHealthProfileCommand("m-gui", sex = Sex.Male)).ok()
+            if (!assessmentAnswered) commandAnswer = { throw java.io.IOException("the answer was lost") }
+            return g.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).also { commandAnswer = answered }
+        }
+        assertIs<MfpResult.Failure>(save(assessmentAnswered = false))
+        save(assessmentAnswered = true).ok()
+        val sent = calls.filter { it.name == "RecordBodyAssessment" }
+        assertEquals(2, sent.size)
+        assertEquals(1, sent.map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] to it.body }.toSet().size)
     }
 
     @Test

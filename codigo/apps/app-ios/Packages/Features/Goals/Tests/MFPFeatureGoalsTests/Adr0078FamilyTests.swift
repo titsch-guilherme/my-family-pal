@@ -11,4 +11,18 @@ import Testing
         #expect(try await HTTPGoalsGateway(client: client).members("f-1").map(\.displayName) == ["Guilherme", "Leo"])
         #expect(await service.asked == ["2", "2"])
     }
+
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: Objetivos e Medidas abrem na família nova logo depois de aceitar o convite (DIV-2108)")
+    func waitsForTheAccount() async throws {
+        let (client, service) = await AccountBehindTransport.client()
+        #expect(try await HTTPGoalsGateway(client: client).viewer().familyId == "f-1")
+        #expect(await service.asked == [nil, "5"])
+    }
+
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: sem mudança na conta, Objetivos e Medidas lê a pessoa uma vez só")
+    func readsTheAccountOnce() async throws {
+        let (client, service) = await AccountBehindTransport.client(accepted: nil)
+        _ = try await HTTPGoalsGateway(client: client).viewer()
+        #expect(await service.asked == [nil])
+    }
 }
