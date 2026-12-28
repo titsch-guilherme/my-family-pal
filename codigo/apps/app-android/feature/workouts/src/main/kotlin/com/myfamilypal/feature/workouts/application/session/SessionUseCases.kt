@@ -61,7 +61,20 @@ sealed interface StartResult {
 data class SessionContext(val session: WorkoutSession, val member: HealthMember, val loggedBy: HealthMember, val guardian: Boolean)
 
 /** After saving: whether it went to the service and the next day of the plan ("Próximo: Dia 3, Pernas 1"). */
-data class SavedOutcome(val synced: Boolean, val nextDay: Int?, val nextWorkout: String?)
+data class SavedOutcome(
+    val synced: Boolean,
+    val nextDay: Int?,
+    val nextWorkout: String?,
+    /** An option was checked, but the workout changed after the session started: it stayed as it was (RF-SAU-EXECUCAO-008 C07). */
+    val workoutChanged: Boolean = false,
+)
+
+/** What the summary may take to the workout: [open] is false in a free workout and when the workout changed after the session started. */
+data class WorkoutOffer(val open: Boolean, val loadsDiffer: Boolean) {
+    companion object {
+        val Nothing = WorkoutOffer(open = false, loadsDiffer = false)
+    }
+}
 
 /** The day the plan stays on when the session is discarded ("o plano continua no Dia 2"). */
 data class PlanPosition(val day: Int?, val workoutName: String?)
@@ -247,17 +260,22 @@ class SessionUseCases(
     }
 
     /**
-     * Whether "Usar as cargas de hoje como alvo" has something to take (RN-SAU-EXECUCAO-006): a load done today that is
-     * not the target of the workout. True when the workout cannot be read: the person decides.
+     * What the summary offers to take to the workout (RN-SAU-EXECUCAO-006): the loads count when one done today is not the
+     * target of the workout. Everything when the workout cannot be read: the person decides, and the service refuses a stale one.
      */
-    suspend fun loadsDiffer(s: WorkoutSession): Boolean {
-        if (s.workoutId == null) return false
-        val workout = workoutExercises(s) ?: return true
-        return s.exercises.any { e ->
+    suspend fun offer(s: WorkoutSession): WorkoutOffer {
+        if (s.workoutId == null) return WorkoutOffer.Nothing
+        val workout = (workouts.get(s.workoutId) as? MfpResult.Success)?.value ?: return WorkoutOffer(open = true, loadsDiffer = true)
+        // An edit made during the session is not undone by it (RN-SAU-EXECUCAO-006).
+        if (workout.updatedAt?.isAfter(s.startedAt) == true) return WorkoutOffer.Nothing
+        return WorkoutOffer(open = true, loadsDiffer = loadsDiffer(s, workout.exercises))
+    }
+
+    private fun loadsDiffer(s: WorkoutSession, workout: List<WorkoutExercise>): Boolean =
+        s.exercises.any { e ->
             val target = workout.firstOrNull { it.exerciseId == e.item.exerciseId }
             e.sets.withIndex().any { (i, set) -> set.done && set.loadKg != null && set.loadKg != target?.sets?.getOrNull(i)?.loadKg }
         }
-    }
 
     /** The history already read for the exercise, null when it was not: logging never waits for the network (the records follow it). */
     private fun knownHistory(s: WorkoutSession, exercise: Int): List<ExerciseSession>? =
@@ -388,6 +406,7 @@ class SessionUseCases(
             is MfpResult.Failure -> return r
         }
         // "Próximo: Dia 3, Pernas 1": the day after the one done, read from the plan the service moves on by itself.
+        val asked = s.workoutId != null && (options.updateWorkout || options.useTodayLoads)
         var nextDay: Int? = null
         var nextName: String? = null
         if (s.workoutId != null) {
@@ -401,7 +420,7 @@ class SessionUseCases(
                 }
             }
         }
-        return MfpResult.Success(SavedOutcome(receipt.synced, nextDay, nextName))
+        return MfpResult.Success(SavedOutcome(receipt.synced, nextDay, nextName, workoutChanged = asked && receipt.workoutUpdated == false))
     }
 
     /** "Descartar" with its simple confirmation (RN-SAU-EXECUCAO-008): nothing is kept and the plan does not move. */

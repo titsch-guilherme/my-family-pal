@@ -1,4 +1,4 @@
-import type { IdempotencyRecord } from '@mfp/service-kit';
+import type { ActorOrigin, IdempotencyRecord } from '@mfp/service-kit';
 import type { DomainEvent, RecordKind } from '../domain/events.ts';
 
 /** Correlation data that goes with the events of a command. */
@@ -9,6 +9,7 @@ export interface EventMetadata {
   readonly actorType: 'user' | 'assistant' | 'admin' | 'system';
   /** Account of the person who did it, or for whom the assistant did. */
   readonly actorId?: string | undefined;
+  readonly origin?: ActorOrigin | undefined;
 }
 
 /** A record of the write model: one aggregate (`FAMILY#<familyId>` / `<KIND>#<id>`) with its version. */

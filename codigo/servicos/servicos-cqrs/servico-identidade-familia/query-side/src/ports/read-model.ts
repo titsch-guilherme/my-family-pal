@@ -38,6 +38,8 @@ export interface ReadModelRepository {
   getUser(userId: string): Promise<UserView | undefined>;
   putUserIfNewer(view: UserView): Promise<'applied' | 'skipped'>;
   deleteUser(userId: string): Promise<void>;
+  /** Written by the MCP gate of the command side, not projected. */
+  listMcpUses(userId: string): Promise<ReadonlyArray<McpUseView>>;
   getPreview(tokenHash: string): Promise<InvitePreviewView | undefined>;
   putPreview(view: InvitePreviewView): Promise<void>;
   deletePreview(tokenHash: string): Promise<void>;

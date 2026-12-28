@@ -1,4 +1,4 @@
-import type { IdempotencyRecord } from '@mfp/service-kit';
+import type { ActorOrigin, IdempotencyRecord } from '@mfp/service-kit';
 import type { DocKind, DocMap, FamilyDirectory } from '../domain/model.ts';
 import type { Change } from '../domain/work.ts';
 
@@ -10,6 +10,7 @@ export interface EventMetadata {
   readonly actorType: 'user' | 'assistant' | 'admin' | 'system';
   /** Account of the person who did it, or for whom the assistant did. */
   readonly actorId?: string | undefined;
+  readonly origin?: ActorOrigin | undefined;
 }
 
 export interface Commit {

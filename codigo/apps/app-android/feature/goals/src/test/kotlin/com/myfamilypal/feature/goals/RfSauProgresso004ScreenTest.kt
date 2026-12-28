@@ -1,9 +1,12 @@
 package com.myfamilypal.feature.goals
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.feature.goals.domain.CreateGoalCommand
+import com.myfamilypal.feature.goals.domain.GoalType
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,6 +36,7 @@ class RfSauProgresso004ScreenTest {
         app.sees("81,6 kg", "55% concluído")
         app.seesLabel("a 81,6 kg em 1 dez; alvo 78,0 kg")
         app.doesNotSee("81,4 kg")
+        app.sees("Registro excluído.")
     }
 
     @Test
@@ -55,6 +59,17 @@ class RfSauProgresso004ScreenTest {
         app.tap("86,0 kg")
         app.sees("Partida do objetivo · 6 out")
         app.seesPart("para apagá-lo, exclua o objetivo")
+        assertFalse(app.hasControl("Excluir registro"))
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-004) C02 Registro inicial - the start of another goal of the measure is corrected, not deleted`() {
+        val app = HealthScreens(compose)
+        runBlocking { app.world.gateway.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 76 kg", 81.0, 76.0, null)) }
+        app.goal("g-weight")
+        app.tap("81,0 kg")
+        app.sees("Salvar")
+        app.doesNotSee("Partida do objetivo")
         assertFalse(app.hasControl("Excluir registro"))
     }
 }

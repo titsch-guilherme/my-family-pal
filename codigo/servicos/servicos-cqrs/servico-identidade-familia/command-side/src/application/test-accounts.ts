@@ -1,7 +1,8 @@
-// Use cases of the E2E test accounts (ADR-0066): CMD-CreateTestAccount, CMD-DeleteTestAccount and the daily purge.
+// Use cases of the E2E test accounts (ADR-0066): CMD-CreateTestAccount, CMD-DeleteTestAccount,
+// CMD-SetTestAccountMcpAccess and the daily purge.
 // They only exist where the composition root wires them (never in prod) and they only touch the reserved domain.
 import { TEST_ACCOUNT_EMAIL_DOMAIN, TEST_ACCOUNT_EMAIL_PREFIX, isTestAccountEmail } from '@mfp/contracts';
-import { DomainError, ForbiddenError, ValidationError } from '@mfp/service-kit/errors';
+import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import type { Clock, IdGenerator } from '../ports/identity-repository.ts';
 import type { TestAccountDirectory, TestAccountEntry, TestAccountFlag } from '../ports/test-accounts.ts';
 
@@ -20,6 +21,8 @@ export interface TestAccountDeps {
    * window (RN-IDF-TESTE-010). `false` when the account had no data (never registered, or already deleted).
    */
   readonly deleteAccountData: (userId: string) => Promise<boolean>;
+  /** Gives or takes the access to the MCP server by the rules of the operators (RN-IA-MCP-012). */
+  readonly setMcpAccess: (userId: string, granted: boolean) => Promise<void>;
 }
 
 export interface PurgeResult {
@@ -63,6 +66,18 @@ export const createTestAccountHandlers = (deps: TestAccountDeps) => {
       if (!entry) return { deleted: false };
       await remove(entry);
       return { deleted: true };
+    },
+
+    /** RF-IA-MCP-009: idempotent; only the reserved domain. */
+    setMcpAccess: async (body: { email: string; granted: boolean }): Promise<{ granted: boolean }> => {
+      await requireEnabled();
+      if (!isTestAccountEmail(body.email)) {
+        throw new ValidationError('Only test accounts get the access here.', [{ pointer: '/email', detail: 'not a test account' }]);
+      }
+      const entry = await deps.directory.find(body.email);
+      if (!entry) throw new NotFoundError('Test account not found.', 'test-account-not-found');
+      await deps.setMcpAccess(entry.userId, body.granted);
+      return { granted: body.granted };
     },
 
     /**
