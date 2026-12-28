@@ -10,3 +10,4 @@ resumo: O Início do iPhone passa a ser o painel de widgets (RF-INI-PAINEL-001 a
 - **DIV-2380:** os textos da tela `Inicio` saem do iPhone, e a tela deixa de ser cobrada nas três plataformas, como a DEC-319 previa. A auditoria passou a aceitar `plataformas: []` para uma tela que outra substituiu em todas.
 - **Casos trocados:** os testes de atalhos do iPhone citavam C01 e C02 de `RF-INI-ATALHO-003`, e C02 e C03 de `RF-INI-ATALHO-002`, um no lugar do outro.
 - **DIV-2051:** a leitura da conta de novo, uma vez por versão, vem do PR 913, e não deste.
+- **2026-12-28:** `main` trazida duas vezes (PR 941 e PR 913). Na segunda junção, a saída da família passou a apagar também o Início guardado no aparelho (`DIV-1998`), e o alvo de 48 pt do avatar foi para dentro do botão (`DIV-2391`, parte do Início). O defeito da `DIV-2053` não existe no painel, que relê a cada abertura; há teste do caso inteiro. PR único pela `DEC-2432`.
