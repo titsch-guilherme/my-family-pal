@@ -6781,8 +6781,7 @@
       "cenario": "C01",
       "titulo": "Marcar um alimento do dia a dia",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "25-alimentos-do-dia-a-dia"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -6829,8 +6828,7 @@
       "cenario": "C03",
       "titulo": "Membro sem meta",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "25-alimentos-do-dia-a-dia"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-MACRO-013",
