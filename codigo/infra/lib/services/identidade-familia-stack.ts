@@ -247,7 +247,9 @@ export class IdentidadeFamiliaStack extends Stack {
         removalPolicy: RemovalPolicy.DESTROY,
       });
       const token = fn('McpToken', serviceDist(SERVICE, 'command-side', 'mcp-token'), 'index.handler', { TABLE_NAME: props.writeTable.tableName, MCP_TOKEN_KEY_ID: tokenKey.keyArn });
-      props.writeTable.grantReadData(token);
+      // The person and the family by their keys, and no scan nor stream of the table.
+      props.writeTable.grant(token, 'dynamodb:GetItem', 'dynamodb:Query');
+      props.key.grantDecrypt(token);
       token.addToRolePolicy(new iam.PolicyStatement({ actions: ['kms:Sign'], resources: [tokenKey.keyArn] }));
       const authorizer = fn('McpAuthorizer', serviceDist(SERVICE, 'command-side', 'mcp-authorizer'), 'index.handler', { MCP_TOKEN_KEY_ID: tokenKey.keyArn });
       authorizer.addToRolePolicy(new iam.PolicyStatement({ actions: ['kms:GetPublicKey'], resources: [tokenKey.keyArn] }));

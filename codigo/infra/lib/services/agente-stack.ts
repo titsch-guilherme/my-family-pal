@@ -163,7 +163,7 @@ export class AgenteStack extends Stack {
       // What an AI client did goes to the same log as what the assistant did (RF-IA-MCP-006).
       const actionsOf = fn('McpActions', agentDist('mcp-actions'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);
       actionsOf.addToRolePolicy(
-        new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [props.table.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*#ACTIONS', 'FAMILY#*#ACTIONS'] } } }),
+        new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [props.table.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*#ACTIONS', 'FAMILY#*#ACTIONS', 'USER#*#LOOKUPS', 'FAMILY#*#LOOKUPS'] } } }),
       );
       props.key.grantEncryptDecrypt(actionsOf);
       pseudonym.grantRead(actionsOf);

@@ -371,6 +371,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(key.Properties).toMatchObject({ KeySpec: 'RSA_2048', KeyUsage: 'SIGN_VERIFY' });
     const uses = statements(stack).filter((s) => JSON.stringify(s.Resource).includes(keyId)).map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s)]);
     expect(uses.sort()).toEqual([['McpAuthorizer', ['kms:GetPublicKey']], ['McpToken', ['kms:Sign']]]);
+    expect(statements(stack).filter((s) => s.id.startsWith('McpTokenServiceRole') && actions(s).some((a) => a.startsWith('dynamodb:'))).map(actions)).toEqual([['dynamodb:GetItem', 'dynamodb:Query']]);
     // Of what this service has, the gate only adds the last use of a client to the read table.
     const gate = statements(stack).filter((s) => s.id.startsWith('McpGate') && JSON.stringify(s.Resource).includes('ReadTable'));
     expect(gate.map((s) => [actions(s), s.Condition])).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*'] } }]]);
@@ -383,7 +384,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const queue = ofType(stack, 'AWS::SQS::Queue').find(([id]) => id.startsWith('McpActionsQueue'))!;
     expect(queue[1].Properties).toHaveProperty('RedrivePolicy');
     const partitions = (id: string) => statements(stack).filter((s) => s.id.startsWith(id) && actions(s).some((a) => a.startsWith('dynamodb:'))).map((s) => [actions(s), s.Condition]);
-    expect(partitions('McpActionsServiceRole')).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*#ACTIONS', 'FAMILY#*#ACTIONS'] } }]]);
+    // The changes, and the lookups of the data of someone else: DynamoActionLog keeps each kind in its own partitions.
+    expect(partitions('McpActionsServiceRole')).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*#ACTIONS', 'FAMILY#*#ACTIONS', 'USER#*#LOOKUPS', 'FAMILY#*#LOOKUPS'] } }]]);
     expect(partitions('McpControlsServiceRole')).toEqual([[['dynamodb:GetItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['SETTINGS*'] } }]]);
   });
 
