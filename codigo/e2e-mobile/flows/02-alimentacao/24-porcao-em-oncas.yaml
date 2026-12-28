@@ -3,10 +3,11 @@ name: "[RF-ALI-ALIMENTO-011] 24 porção em onças"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 24 — A porção de quem usa as unidades imperiais (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma
+# Jornada 24 — A porção de quem usa as unidades imperiais (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma
 # conta de teste vazia. Nada é simulado. Porte do fim da jornada web 20. Precisa do app com as unidades nas telas de
 # alimentos (DIV-336).
 #
@@ -77,11 +78,23 @@ onFlowComplete:
     visible: "Unidades"
     timeout: 15000
 - tapOn: "Unidades"
-- waitForAnimationToEnd
-- tapOn: "Imperial \\(EUA\\)"
-- runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
-    visible: "Imperial \\(EUA\\) \\(lb, in, oz\\)"
+    visible: "Imperial \\(EUA\\).*"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Imperial \\(EUA\\).*"
+# No Android as opções abrem numa tela; no iPhone, numa folha.
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/voltar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: ".*Imperial \\(EUA\\) \\(lb, in, oz\\).*"
     timeout: 10000
 - runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow:
@@ -126,7 +139,7 @@ onFlowComplete:
     timeout: 15000
 - runFlow:
     when:
-      notVisible: "Medida: onças.*"
+      notVisible: "Medida: onças.*|onças"
     commands:
       - tapOn: "Medida.*"
       - extendedWaitUntil:
