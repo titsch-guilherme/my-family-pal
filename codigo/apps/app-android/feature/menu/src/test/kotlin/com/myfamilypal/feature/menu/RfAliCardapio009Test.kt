@@ -77,6 +77,14 @@ class RfAliCardapio009Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-009) C04 o aviso sobre quem saiu da família não aparece (DIV-2121)`() {
+        val res = ApplicationProvider.getApplicationContext<android.content.Context>().resources
+        val members = listOf(Member("g", "Guilherme", dependent = false))
+        val codes = listOf("targets-changed:m", "coverage:m:2026-12-14:fat:70", "targets-changed:g", "coverage:g:2026-12-14:kcal:80", "repeated-recipes")
+        assertEquals(listOf("targets-changed:g", "coverage:g:kcal", "repeated"), MenuFormat.warningViews(res, codes, members, "g").map { it.key })
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-009) C05 Dispensar um aviso`() {
         val w = MenuWorld().withDraft()
         val s = screens(w)

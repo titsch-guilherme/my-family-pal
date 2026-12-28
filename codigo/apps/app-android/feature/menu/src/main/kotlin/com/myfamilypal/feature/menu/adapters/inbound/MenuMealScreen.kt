@@ -178,8 +178,8 @@ private fun FlexiblePanel(s: MenuMealViewModel.State, us: Boolean, onChange: (fo
                     PanelHeading(i.name)
                     Note(stringResource(R.string.menu_flexible_in_recipe, MenuFormat.ingredientAmount(res, i.amountPerServing, i.liquid, us)))
                 }
-                // mfp-nutri-members: one short field per member, three to a row.
-                i.members.chunked(MEMBERS_PER_ROW).forEach { row ->
+                // mfp-nutri-members: one short field per member, three to a row. Who left the family has none (DIV-2121).
+                i.members.filter { a -> s.context.members.any { it.memberId == a.memberId } }.chunked(MEMBERS_PER_ROW).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         row.forEach { m ->
                             val name = MenuFormat.memberName(res, s.context.members, m.memberId, s.context.memberId)

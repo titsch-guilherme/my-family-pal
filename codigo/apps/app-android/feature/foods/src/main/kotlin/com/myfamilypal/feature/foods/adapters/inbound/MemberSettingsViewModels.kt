@@ -30,8 +30,8 @@ data class MemberData<T>(val context: FoodsContext, val memberId: String, val da
     val memberName get() = member?.displayName ?: context.memberNames[memberId].orEmpty()
     val dependent get() = member?.dependent == true
 
-    /** "você" for the user, else the member's name (history and "Última alteração"). */
-    fun who(id: String, you: String) = if (id == context.memberId) you else context.memberNames[id] ?: id
+    /** "você" for the user, else the member's name (history and "Última alteração"); none when they left the family. */
+    fun who(id: String, you: String): String? = if (id == context.memberId) you else context.authorName(id)
 }
 
 /** Loads one member's data and reloads it when another screen changes it. */
@@ -43,14 +43,22 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
     private var asked: String? = null
     private var loaded = false
 
+    /** The screen has no member selector: without its member it closes, never turning into the user's own (DIV-2148). */
+    private var onlyThisMember = false
+    private var left = false
+
     protected abstract suspend fun fetch(context: FoodsContext, memberId: String): MfpResult<T>
 
     init {
         reloadOnChanges { if (loaded) refresh() }
     }
 
-    /** Runs again when the person comes back to the screen: the member picked in the chips stays. */
-    fun load(memberId: String) {
+    /**
+     * Runs again when the person comes back to the screen: the member picked in the chips stays. [onlyThisMember]: the screen
+     * does not let choose whose data it is.
+     */
+    fun load(memberId: String, onlyThisMember: Boolean = false) {
+        this.onlyThisMember = onlyThisMember
         if (opened == memberId && loaded) return
         if (opened != memberId) asked = memberId
         opened = memberId
@@ -64,6 +72,13 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
     }
 
     fun takeNotice() = changes.take()
+
+    /** Back to the screen below, once. */
+    protected fun leave() {
+        if (left) return
+        left = true
+        emit(FoodsEffect.Back)
+    }
 
     protected fun current() = (state.value as? Load.Ready)?.value
 
@@ -85,7 +100,22 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
                 return@launch
             }
             val ctx = (r as MfpResult.Success).value
-            val member = diary.memberOf(ctx, wanted)
+            val member = when (val m = diary.memberOf(ctx, wanted)) {
+                is MfpResult.Failure -> {
+                    if (wanted == asked) _state.value = Load.Failed(m.error)
+                    return@launch
+                }
+                is MfpResult.Success -> m.value
+            }
+            if (onlyThisMember && diary.left(ctx, wanted, member)) {
+                // They left the family with the screen open: what is typed in it would be saved to the user (DIV-2148).
+                if (wanted == asked && !left) {
+                    leave()
+                    // The screens below read the family again too.
+                    changes.changed()
+                }
+                return@launch
+            }
             val d = fetch(ctx, member)
             // Another member was picked meanwhile: this answer is late.
             if (wanted != asked) return@launch
@@ -124,7 +154,7 @@ class TargetsViewModel @Inject constructor(diary: DiaryUseCases, useCases: Foods
         val s = current() ?: return
         run({ diary.gateway.setMemberMacroTargets(s.context.familyId, s.memberId, input) }) {
             changes.changed(FoodsNotice.TargetsSaved)
-            emit(FoodsEffect.Back)
+            leave()
         }
     }
 
@@ -195,7 +225,7 @@ class RestrictionsViewModel @Inject constructor(
         val s = current() ?: return
         run({ diary.gateway.setDietaryRestrictions(s.context.familyId, s.memberId, diet, restrictions) }) {
             changes.changed(FoodsNotice.RestrictionsSaved)
-            emit(FoodsEffect.Back)
+            leave()
         }
     }
 }
