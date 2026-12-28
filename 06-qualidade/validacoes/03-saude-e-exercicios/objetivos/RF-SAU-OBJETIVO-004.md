@@ -97,7 +97,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-27 | `07e0b0a1c1` | Local macOS: swift test e xcodebuild (simulador); dev (iPhone 18 Pro Max, simulador) | passou | PR titsch-guilherme/my-family-pal#919: app-ios goals 192, core 158, core-simulador 32, snapshots 130; 16 capturas da edição refeitas e comparadas com o protótipo; jornadas E2E 03/02, 03/03, 03/05 e 03/08 contra dev, com a 05 mudando o alvo duas vezes seguidas (DIV-2331) |
 | E24 | 2026-12-27 | `89c3d9073f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 328 e query-side 184, com a r41 |
 | E25 | 2026-12-27 | `89c3d9073f` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#957: web goals 176; capturas de objetivos e medidas refeitas, de 99% a 100% do protótipo |
-| E26 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR da r41 no Android (`claude/r41-saude-android`): app-android unit-jvm 1192 |
+| E26 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#960: app-android unit-jvm 1192 |
 
 ## 3. RNF verificados junto
 
