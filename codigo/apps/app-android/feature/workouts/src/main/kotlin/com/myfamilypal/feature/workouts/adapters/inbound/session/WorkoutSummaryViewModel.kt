@@ -8,6 +8,7 @@ import com.myfamilypal.feature.workouts.application.session.PlanPosition
 import com.myfamilypal.feature.workouts.application.session.SavedOutcome
 import com.myfamilypal.feature.workouts.application.session.SessionContext
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
+import com.myfamilypal.feature.workouts.application.session.WorkoutOffer
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
 import com.myfamilypal.feature.workouts.domain.session.SessionChanges
@@ -47,11 +48,15 @@ data class SummaryUi(
     val showAll: Boolean = false,
     /** The set being corrected under its table (RF-SAU-EXECUCAO-007 C06). */
     val editing: SummaryEdit? = null,
-    /** A load of today is not the target of the workout: "Usar as cargas de hoje como alvo" has something to take. */
-    val loadsDiffer: Boolean = false,
+    /** What the workout can still take; nothing until it is read. */
+    val offer: WorkoutOffer = WorkoutOffer.Nothing,
 ) {
     val session: WorkoutSession get() = context.session
     val changes: SessionChanges get() = SessionChanges.of(session)
+    /** "Atualizar o treino com essas mudanças" has something to take, and the workout did not change since the session started. */
+    val offersChanges: Boolean get() = offer.open && changes.any
+    /** The same for "Usar as cargas de hoje como alvo". */
+    val offersLoads: Boolean get() = offer.open && offer.loadsDiffer
     /** The set being corrected is a time, not repetitions. */
     fun isTime(x: SummaryEdit): Boolean = session.exercises[x.exercise].let { it.isTime(it.sets[x.set]) }
 }
@@ -114,7 +119,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         _state.value = SummaryLoad.Ready(
             SummaryUi(ctx, summary, s.startedAt.atZone(sessions.clock.zone).toLocalDate(), PlanPosition(null, null), catalog = null, note = s.note.orEmpty(), dialog = dialog),
         )
-        viewModelScope.launch { readLoads() }
+        viewModelScope.launch { readOffer() }
         syncTicker()
         // The day of the plan and the catalog arrive with the summary already on screen (RN-APP-DADOS-007).
         viewModelScope.launch {
@@ -159,14 +164,14 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         val now = sessions.followInSummary(seen, grace)
         if (now != seen) {
             edit { it.copy(context = it.context.copy(session = now), summary = SessionRules.summary(now, sessions.clock.instant())) }
-            if (now.doneSets != seen.doneSets) readLoads()
+            if (now.doneSets != seen.doneSets) readOffer()
         }
         return now
     }
 
-    private suspend fun readLoads() {
-        val differ = sessions.loadsDiffer(ui?.session ?: return)
-        edit { it.copy(loadsDiffer = differ) }
+    private suspend fun readOffer() {
+        val offer = sessions.offer(ui?.session ?: return)
+        edit { it.copy(offer = offer) }
     }
 
     private fun edit(change: (SummaryUi) -> SummaryUi) = _state.update { s -> if (s is SummaryLoad.Ready) SummaryLoad.Ready(change(s.ui)) else s }
@@ -216,7 +221,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
                 val next = sessions.correctInSummary(follow() ?: u.session, e.exercise, e.set, reps, load)
                 edit { it.copy(context = it.context.copy(session = next), summary = SessionRules.summary(next, sessions.clock.instant()), editing = null) }
             }
-            readLoads()
+            readOffer()
         }
     }
 
@@ -250,7 +255,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
                 if (u.note != s.note.orEmpty()) sessions.sessionNote(s, u.note) else s
             }
             // Only what the screen offers: a correction may have taken the difference away.
-            val options = u.options.copy(updateWorkout = u.options.updateWorkout && u.changes.any, useTodayLoads = u.options.useTodayLoads && u.loadsDiffer)
+            val options = u.options.copy(updateWorkout = u.options.updateWorkout && u.offersChanges, useTodayLoads = u.options.useTodayLoads && u.offersLoads)
             when (val r = sessions.save(noted, options)) {
                 is MfpResult.Success -> {
                     edit { it.copy(busy = false, saved = r.value) }

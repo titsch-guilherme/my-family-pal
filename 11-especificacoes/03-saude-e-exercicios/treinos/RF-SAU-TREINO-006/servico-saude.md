@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-006-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 79039c818ec2c867
-atualizado: 2026-12-20
+base: 521b420b7b2ede81
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-TREINO-006 · servico-saude — Plano semanal de treinos
@@ -94,7 +94,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` |
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `47967893383123f2` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `0e14380ce99876bb` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -114,3 +114,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | RN `RN-SAU-TREINO-010` (063a3319→1642deef) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (605ca1d8→47967893) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (47967893→0e14380c) |
+| 2026-12-28 | status a atualizar → implementada |  |

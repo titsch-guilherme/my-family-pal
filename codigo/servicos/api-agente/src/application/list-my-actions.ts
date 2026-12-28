@@ -18,7 +18,7 @@ export interface ListMyActionsDeps {
 }
 
 const viewOf = (userId: string, memberId: string | undefined, record: ActionRecord) => {
-  const { actionId, occurredAt, tool, summary, outcome, confirmation, targetMemberId, targetName, undoneAt } = record;
+  const { actionId, occurredAt, tool, summary, outcome, confirmation, targetMemberId, targetName, undoneAt, client } = record;
   return {
     actionId,
     occurredAt,
@@ -27,6 +27,7 @@ const viewOf = (userId: string, memberId: string | undefined, record: ActionReco
     outcome,
     confirmation,
     ...(undoneAt ? { undone: true } : {}),
+    ...(client ? { client } : {}),
     ...(targetMemberId && targetName && targetMemberId !== memberId ? { target: { memberId: targetMemberId, displayName: targetName } } : {}),
     ...(record.userId === userId ? {} : { requestedBy: record.requestedBy }),
   };

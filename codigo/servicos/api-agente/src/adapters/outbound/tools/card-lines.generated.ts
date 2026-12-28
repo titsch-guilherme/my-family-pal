@@ -328,6 +328,14 @@ export const TEXTS = {
       "Copiar refeição de outro dia"
     ]
   },
+  "diary.dietWarning": {
+    "en-US": [
+      "Doesn't fit {member}'s {diet} diet"
+    ],
+    "pt-BR": [
+      "Não combina com a dieta {diet} de {member}"
+    ]
+  },
   "diary.editEntry": {
     "en-US": [
       "Edit entry"
@@ -712,6 +720,46 @@ export const TEXTS = {
       "Aprovar o cardápio de {range}?"
     ]
   },
+  "menu.clearDayBody": {
+    "en-US": [
+      "The {count} meals of this day leave the family's menu. What is already in the diary stays there."
+    ],
+    "pt-BR": [
+      "As {count} refeições desse dia saem do cardápio da família. O que já está no diário continua lá."
+    ]
+  },
+  "menu.clearDayBodyOne": {
+    "en-US": [
+      "The meal of this day leaves the family's menu. What is already in the diary stays there."
+    ],
+    "pt-BR": [
+      "A refeição desse dia sai do cardápio da família. O que já está no diário continua lá."
+    ]
+  },
+  "menu.clearDayTitle": {
+    "en-US": [
+      "Clear {day}?"
+    ],
+    "pt-BR": [
+      "Limpar {day}?"
+    ]
+  },
+  "menu.discardBody": {
+    "en-US": [
+      "It goes away for the whole family and cannot be undone. The diary and what was already bought stay."
+    ],
+    "pt-BR": [
+      "Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam."
+    ]
+  },
+  "menu.discardTitle": {
+    "en-US": [
+      "Discard the menu for {range}?"
+    ],
+    "pt-BR": [
+      "Descartar o cardápio de {range}?"
+    ]
+  },
   "menu.generate": {
     "en-US": [
       "Generate menu"
@@ -726,6 +774,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Incluir o lanche da noite"
+    ]
+  },
+  "menu.incompatibleMeal": {
+    "en-US": [
+      "The recipe is for {meals}: the category does not match {meal}."
+    ],
+    "pt-BR": [
+      "A receita é de {meals}: a categoria não combina com o {meal}."
     ]
   },
   "menu.rangeSameMonth": {
@@ -918,6 +974,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Proteína"
+    ]
+  },
+  "nutrition.restrictionWarning": {
+    "en-US": [
+      "Contains {allergen}: mind {member}'s {restriction}"
+    ],
+    "pt-BR": [
+      "Contém {allergen}: atenção à {restriction} de {member}"
     ]
   },
   "nutrition.serving": {
@@ -2114,6 +2178,45 @@ export const RESTRICTIONS: Readonly<Record<string, { readonly 'en-US': string; r
     "en-US": "Sesame allergy",
     "pt-BR": "Alergia a gergelim"
   }
+};
+
+/** The allergens that each restriction leaves out. */
+export const RESTRICTION_ALLERGENS: Readonly<Record<string, readonly string[]>> = {
+  "allergy-milk": [
+    "milk"
+  ],
+  "lactose-intolerance": [
+    "milk"
+  ],
+  "allergy-egg": [
+    "egg"
+  ],
+  "allergy-fish": [
+    "fish"
+  ],
+  "allergy-shellfish": [
+    "crustacean-shellfish",
+    "mollusks"
+  ],
+  "allergy-tree-nuts": [
+    "tree-nuts"
+  ],
+  "allergy-peanut": [
+    "peanut"
+  ],
+  "allergy-wheat": [
+    "wheat"
+  ],
+  "gluten-intolerance": [
+    "wheat",
+    "gluten-cereals"
+  ],
+  "allergy-soy": [
+    "soy"
+  ],
+  "allergy-sesame": [
+    "sesame"
+  ]
 };
 
 /** What a food can be marked with. */

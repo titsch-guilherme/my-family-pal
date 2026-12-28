@@ -7,8 +7,8 @@ rf: RF-BKO-VISAO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-saude]
-base: cf8fa09325752c08
-atualizado: 2026-12-24
+base: 134009cde8559787
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-VISAO-002 · servico-saude — Ficha do usuário
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Papel sem acesso` | `a4e7e57f972371a8` |
 | RN | `RN-BKO-VISAO-002` | `c961b19fc4887b60` |
 | RN | `RN-BKO-VISAO-003` | `daf4271f44dde39e` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `da78677dcc2e77ba` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` | `789752d2b8b95d4b` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (23a22c71→a5cd8503) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (a5cd8503→da78677d) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (da78677d→789752d2) |

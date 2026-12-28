@@ -5,18 +5,21 @@ export const VISIBLE_DAYS = 90;
 
 export type ActionOutcome = 'done' | 'declined' | 'failed' | 'cancelled';
 
-/** What the assistant did, tried or had refused (RN-IA-LIMITES-010). It never holds a health value or text of the conversation. */
+/** What the assistant, or an AI client by the MCP, did, tried or had refused (RN-IA-LIMITES-010, RN-IA-MCP-008). It never holds a health value or text of the conversation. */
 export interface ActionRecord {
   /** ULID, or the one of the confirmed action and the position in it: time order. Same as in the result card. */
   readonly actionId: string;
-  readonly channel: 'assistant';
+  readonly channel: 'assistant' | 'mcp';
   readonly kind: 'change' | 'lookup';
   /** UTC, ISO 8601. */
   readonly occurredAt: string;
   readonly userId: string;
   readonly requestedBy: string;
   readonly familyId: string;
-  readonly conversationId: string;
+  /** Only of the assistant: an AI client has its conversation somewhere else. */
+  readonly conversationId?: string;
+  /** Only of the MCP: the AI client that asked. */
+  readonly client?: { readonly name: string };
   readonly tool: string;
   /** Whose data it is about. A dependent is always the target of their own actions. */
   readonly targetMemberId?: string;

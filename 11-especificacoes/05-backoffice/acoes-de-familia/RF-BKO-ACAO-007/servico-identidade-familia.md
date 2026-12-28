@@ -7,8 +7,8 @@ rf: RF-BKO-ACAO-007
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: a91c3875c396e5ad
-atualizado: 2026-12-24
+base: cf006cd06de40232
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-ACAO-007 · servico-identidade-familia — Exportar os dados de um usuário a pedido do titular
@@ -71,7 +71,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/acoes-de-familia/RF-BKO-ACAO-007.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-ACAO-007 --componentes id-fam,admin`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-ACAO-007.md](../../../../06-qualidade/validacoes/05-backoffice/acoes-de-familia/RF-BKO-ACAO-007.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-ACAO-007 --componentes id-fam,admin`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Suporte não exporta` | `ecae42c43afbd21f` |
 | RN | `RN-BKO-ACAO-005` | `b304a608f5d008cb` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminExportUserData.v1.json` | `4eeb70f8dc74b4e2` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` | `e8dc587e704c1cd3` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` | `6da6b7d27ba3e213` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → implementada | Claude (nuvem) |
+| 2026-12-28 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` (e8dc587e→6da6b7d2) |
+| 2026-12-28 | status a atualizar → implementada |  |

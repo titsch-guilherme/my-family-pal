@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-016-servico-saude
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Adicionar exercícios por tempo no treino
 rf: RF-SAU-EXECUCAO-016
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 4aa2889678ab57b6
-atualizado: 2026-12-24
+base: 5aa8d5df73fb6ceb
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXECUCAO-016 · servico-saude — Marcar a série por tempo com cronômetro ou contagem regressiva
@@ -107,7 +107,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Um relógio de série por vez` | `01d107b6e3909769` |
 | RN | `RN-SAU-EXECUCAO-017` | `a497252437f7464b` |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
 | Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` |
 <!-- gerado:fim -->
 
@@ -125,3 +125,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (ce8dce4a→198b3c57) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (5de7f3d7→5af23863); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (fb45a089→dd2b310f); Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (198b3c57→2a82bee5) |
 | 2026-12-24 | status a fazer → em implementação | Adicionar exercícios por tempo no treino |
+| 2026-12-28 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (dd2b310f→7c1d7161) |
+| 2026-12-28 | status a atualizar → implementada |  |

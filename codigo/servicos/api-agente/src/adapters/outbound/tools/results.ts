@@ -6,6 +6,7 @@ import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { FAMILY_RESULTS } from './family.ts';
 import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
+import { logFood } from './food-log.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
@@ -121,22 +122,6 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
 };
 
 /** Only of a channel without proposal cards (RN-IA-MCP-005): the assistant proposes it. */
-const logFood: DescribeDirect = async (args, context, read) => {
-  const memberId = String(args.memberId);
-  const whose = await targetOf(read, context, memberId);
-  if (isRefusal(whose)) return whose;
-  const date = String(args.date);
-  const meal = mealLabel(args.meal as Meal, context.locale);
-  return {
-    title: 'recipes.logToDiary',
-    value: joined(meal, dateLabel(date, context)),
-    record: `${textOf('recipes.logToDiary', context.locale)}: ${joined(meal, dayLabel(date, context))}`,
-    ...whose,
-    result: { title: meal, meta: dateLabel(date, context), link: { destination: 'nutrition.diary', entityId: memberId } },
-  };
-};
-
-/** The same, of a recipe. */
 const createRecipe: DescribeDirect = ({ name }) => ({
   title: 'recipes.newRecipeTitle',
   value: String(name),

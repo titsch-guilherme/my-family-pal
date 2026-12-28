@@ -105,23 +105,31 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         return (await provider.reauthenticate(), store, endpoint, provider)
     }
 
-    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticar com outra conta falha: a sessão continua a mesma e o token recebido é revogado")
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticar com outra conta é recusado: a sessão continua a mesma e o token recebido é revogado")
     func reauthenticationWithAnotherAccount() async {
         let (outcome, store, endpoint, provider) = await reauthenticated(#"{"sub":"s-leo","mfp:uid":"u-leo","exp":4102444800}"#)
-        #expect(outcome == .failed)
+        #expect(outcome == .refused)
         #expect(await provider.currentSession()?.userId == "u-ana")
         #expect(store.value?.refreshToken == "r-ana")
         #expect(endpoint.revoked == ["r-new"])
     }
 
-    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação recusada pelo serviço de login, como a de uma conta bloqueada, falha e mantém a sessão atual")
+    @Test("[RF-IDF-AUTH-010] C08 na reautenticação, recusa no Google (também o Cancelar da tela dele) não é o mesmo que falha; a sessão continua")
     func refusedReauthenticationKeepsTheSession() async {
         let current = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
-        for query in ["code=abc", "error=invalid_request&error_description=PreAuthentication%20failed%20account-blocked"] {
+        let answers: [(String, any TokenEndpoint, SignInOutcome)] = [
+            ("error=access_denied", FakeEndpoint(nil), .refused),
+            ("error=invalid_request&error_description=PreAuthentication%20failed%20account-blocked", FakeEndpoint(nil), .refused),
+            ("error=invalid_request&error_description=This%20Google%20account%20was%20not%20invited", FakeEndpoint(nil), .refused),
+            // Who signed in is not known: no network in the exchange, or a code that Cognito did not take.
+            ("code=abc", NoNetwork(), .failed),
+            ("code=abc", FakeEndpoint(nil), .failed),
+        ]
+        for (query, endpoint, outcome) in answers {
             let store = MemoryStore(current)
             let browser = FakeBrowser { login in URL(string: "com.myfamilypal.app.dev:/oauth2redirect?\(query)&state=\(state(login))") }
-            let provider = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: store, authenticator: browser)
-            #expect(await provider.reauthenticate() == .failed)
+            let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: browser)
+            #expect(await provider.reauthenticate() == outcome, "\(query)")
             #expect(await provider.currentSession()?.userId == "u-ana")
             #expect(store.value?.refreshToken == "r-ana")
         }
@@ -134,6 +142,16 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(outcome == .success)
         #expect(store.value?.refreshToken == "r-new")
         #expect(endpoint.revoked.isEmpty)
+    }
+
+    @Test("[RF-IDF-AUTH-010] C08 fechar o navegador na reautenticação não é recusa; no login comum, o Cancelar do Google continua cancelamento")
+    func closingTheBrowserIsNotARefusal() async {
+        let live = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
+        let closed = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: MemoryStore(live), authenticator: FakeBrowser { _ in nil })
+        #expect(await closed.reauthenticate() == .cancelled)
+        let browser = FakeBrowser { login in URL(string: "com.myfamilypal.app.dev:/oauth2redirect?error=access_denied&state=\(state(login))") }
+        let plain = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: MemoryStore(), authenticator: browser)
+        #expect(await plain.signIn() == .cancelled)
     }
 
     @Test func cancelAndNotInvited() async {
@@ -377,12 +395,12 @@ private final class FakePasswordAPI: PasswordAuthAPI, @unchecked Sendable {
         #expect(await session.currentSession()?.userId == "u-1")
     }
 
-    @Test("[RF-IDF-AUTH-012] a reauthentication refused by the block fails and keeps the session: the account may be another one (DIV-2143)")
+    @Test("[RF-IDF-AUTH-012] a reauthentication refused by the block keeps the session: the account may be another one (DIV-2143)")
     func blockedReauthentication() async {
         for (endpoint, reply) in [(FakeEndpoint(nil), refusal), (BlockedEndpoint(), "code=abc")] as [(any TokenEndpoint, String)] {
             let store = MemoryStore(live)
             let session = provider(endpoint, store, browser(reply))
-            #expect(await session.reauthenticate() == .failed)
+            #expect(await session.reauthenticate() == .refused)
             #expect(await !session.isBlocked())
             #expect(await session.currentSession()?.userId == "u-1")
             #expect(store.value == live)

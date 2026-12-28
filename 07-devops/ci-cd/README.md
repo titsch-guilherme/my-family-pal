@@ -32,7 +32,7 @@ flowchart LR
 | Gatilho | Workflow | O que roda |
 |---|---|---|
 | Pull request para `main` | `ci-<componente>.yml` | Um job só, `resultado` (check obrigatório), olha os caminhos que mudaram e roda as verificações do componente (`DEC-1691` e `DEC-1692`). `ci-infra` e `ci-app-android` mantêm os jobs `changes` e de verificação separados |
-| Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas e os arquivos de fora que o código, o build e os testes delas leem (catálogos de `_artefatos`, carga de alimentos, logotipo, CSS dos componentes) |
+| Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-mcp-membros`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas e os arquivos de fora que o código, o build e os testes delas leem (catálogos de `_artefatos`, carga de alimentos, logotipo, CSS dos componentes) |
 | Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
 | Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
 | Release mobile | — (local) | Build de loja assinado e envio à faixa interna/TestFlight a partir da máquina do desenvolvedor (seção 3.4) |
@@ -49,7 +49,7 @@ flowchart LR
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Todos os lados de todos os serviços num **job só** (`DEC-1691`); seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
 | `ci-mcp-backoffice.yml` | `codigo/servicos/mcp-backoffice/**`, serviços, `service-kit`, contratos, base | Linux | Typecheck, test e pacote do Lambda |
-| `ci-mcp-membros.yml` | `codigo/servicos/mcp-membros/**`, `api-agente`, serviços, `service-kit`, contratos, base (na `main`, a mesma lista em `on.push.paths`) | Linux | Typecheck e test |
+| `ci-mcp-membros.yml` | `codigo/servicos/mcp-membros/**`, `api-agente`, serviços, `service-kit`, contratos, base | Linux | Typecheck, test e pacote do Lambda |
 | `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
 | `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
 | `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção). Na `main`, uma execução roda e só a mais nova espera (`DEC-1693`) |
@@ -90,6 +90,7 @@ Regras de cache e SPA fallback: [`frontends-s3-cloudfront.md`](../../03-arquitet
 
 Igual aos serviços, com três diferenças:
 - **CI com LLM `mock`:** testes determinísticos da política do agente (filtro de ferramentas por papel, confirmação imposta pelo agente, propagação do token, limites) e contrato de cada ferramenta; build da imagem arm64 sem publicar.
+- **E2E do MCP para membros** ([`codigo/e2e-channels`](../../codigo/e2e-channels/README.md)): job `e2e-mcp` do `deploy-dev.yml`, depois da fumaça, quando o que ele percorre mudou desde o último `deploy-dev` que passou. Lê a chave de teste com a role `mfp-dev-ci-e2e` (`DEC-2454`).
 - **Portão do assistente com o modelo real** ([`06-qualidade/avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md)): roda no `deploy-dev.yml` contra `dev` (G2), **antes** de o SHA poder ir a `prod`, e semanalmente (agendado). Regressão bloqueia a promoção. Opcionalmente, o desenvolvedor roda a suíte no ambiente local com `--llm dev` e anexa o relatório ao PR.
 - Artefato é uma imagem de container (AgentCore) ou pacote Lambda (plano B), conforme [ADR-0007](../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md); deploy gradual por versão/endpoint.
 

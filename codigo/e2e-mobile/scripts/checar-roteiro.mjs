@@ -3,7 +3,9 @@
 // Usage: node scripts/checar-roteiro.mjs [flow.yaml ...]   (default: every journey). check-black-box.mjs also prints it.
 //   1. Android: types after tapping the label of a field. Label and field have the same text; the field is the second (index: 1).
 //   2. iPhone: `hideKeyboard`. Maestro taps the screen to close the keyboard and may hit a button; use `pressKey: Enter`.
-//   3. A tab of the bar tapped only by its text. The screen may repeat it; the bar comes last (index: -1).
+//   3. iPhone: a tap after typing, before anything shows where the keyboard is. In the simulator it hides while Maestro types and
+//      comes back over the screen: the tap hits a key (2026-12-28, 02/18: "1 xícarayv").
+//   4. A tab of the bar tapped only by its text. The screen may repeat it; the bar comes last (index: -1).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -85,6 +87,43 @@ export const pathOf = (file, platform, seen = new Set()) => {
   return seen;
 };
 
+const TAPS = ['tapOn', 'doubleTapOn', 'longPressOn'];
+const KEYBOARD = /space|espaço|delete|\bOK\b/i; // its keys, as the journeys look for them
+/** Whether the command leaves the keyboard in a known place: field released, app or page changed, or its keys looked for. */
+const settlesKeyboard = ({ name, value, args }) =>
+  (name === 'pressKey' && value === 'Enter') ||
+  ['launchApp', 'stopApp', 'openLink'].includes(name) ||
+  (['extendedWaitUntil', 'assertVisible', 'assertNotVisible'].includes(name) && KEYBOARD.test([value, args.visible, args.notVisible].join(' ')));
+
+/** Where a journey types on the iPhone and then taps with the keyboard loose, through every file it calls: `{ file, line, rule }`. */
+export const tapsUnderKeyboard = (journey) => {
+  const steps = [];
+  const walk = (file, open) => {
+    if (open.includes(file) || !existsSync(file)) return;
+    for (const c of commandsOf(readFileSync(file, 'utf8'))) {
+      if (c.platform === 'and') continue;
+      const called = c.name === 'runFlow' && (c.value || c.args.file);
+      if (called) walk(resolve(dirname(file), called), [...open, file]);
+      else steps.push({ ...c, file });
+    }
+  };
+  walk(journey, []);
+  const found = [];
+  let typed = null;
+  steps.forEach((c, i) => {
+    if (c.name === 'inputText') typed = { file: c.file, line: c.line, scrolled: false };
+    else if (settlesKeyboard(c)) typed = null;
+    else if (typed && ['swipe', 'scroll', 'scrollUntilVisible'].includes(c.name)) typed.scrolled = true;
+    // A tap that only brings the keyboard back is followed by the look at its keys.
+    else if (typed && TAPS.includes(c.name) && !(steps[i + 1] && settlesKeyboard(steps[i + 1]))) {
+      const how = typed.scrolled ? 'rola a tela e toca sem conferir que o teclado saiu' : 'toca sem fechar o teclado';
+      found.push({ file: typed.file, line: typed.line, rule: `no iPhone, digita e ${how}; no simulador ele volta por cima da tela` });
+      typed = null;
+    }
+  });
+  return found;
+};
+
 const yamls = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
@@ -98,6 +137,11 @@ export const checkJourneys = (flows) => {
   const labels = labelsOf([...yamls(join(HERE, 'flows')), ...yamls(join(HERE, 'subflows'))].map(read));
   const found = new Set();
   for (const platform of ['and', 'ios']) {
+    if (platform === 'ios') {
+      for (const flow of flows.filter((f) => runsOn(read(f), 'ios'))) {
+        for (const w of tapsUnderKeyboard(flow)) found.add(`${relative(HERE, w.file)}:${w.line}: ${w.rule}`);
+      }
+    }
     const files = new Set(flows.filter((f) => runsOn(read(f), platform)).flatMap((f) => [...pathOf(f, platform)]));
     for (const file of files) {
       for (const w of warningsOf(read(file), platform, labels)) found.add(`${relative(HERE, file)}:${w.line}: ${w.rule}`);
