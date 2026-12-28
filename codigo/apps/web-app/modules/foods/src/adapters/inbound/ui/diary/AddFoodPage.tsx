@@ -39,7 +39,7 @@ import { allergenName, amount, restrictionName, categoryName, grams, joinNames, 
 import { barcodeLink } from '../BarcodePage.tsx';
 import { BarcodeIcon, BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
-import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
+import { errorCode, searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { baseAmountText, kcal, mealName, measureLabel, quantityText } from './diary-format.ts';
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
 import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
@@ -182,7 +182,8 @@ export function AddFoodPage() {
   const action = useFoodAction();
   const diary = useFoodDiary(context?.familyId, memberId, date);
   const quick = useQuickItems(context?.familyId, memberId);
-  const restrictions = useRestrictions(context?.familyId, memberId);
+  // Read here so that "Quanto?" opens with it.
+  useRestrictions(context?.familyId, memberId);
   useFoodUnits();
   const [meal, setMeal] = useState<Meal>(initialMeal);
   const [text, setText] = useState('');
@@ -487,8 +488,6 @@ export function AddFoodPage() {
         meal={meal}
         diary={diary.data}
         memberName={memberName}
-        excluded={restrictions.data?.excludedAllergens ?? []}
-        restrictions={restrictions.data?.restrictions ?? []}
         favorite={favorites.has(detail.key)}
         busy={action.busy}
         error={action.error}
@@ -571,8 +570,6 @@ function HowMuchScreen(props: {
   readonly meal: Meal;
   readonly diary: FoodDiary;
   readonly memberName: string;
-  readonly excluded: readonly string[];
-  readonly restrictions: readonly string[];
   readonly favorite: boolean;
   readonly busy: boolean;
   readonly error: string | undefined;
@@ -581,8 +578,10 @@ function HowMuchScreen(props: {
   readonly onLog: (c: Chosen) => void;
   readonly onClose: () => void;
 }) {
-  const { item, excluded, memberName } = props;
-  const context = useDiaryParams().context;
+  const { item, memberName } = props;
+  const { context, memberId } = useDiaryParams();
+  const own = useRestrictions(context?.familyId, memberId);
+  const excluded = own.data?.excludedAllergens ?? [];
   const food = useFood(item.kind === 'food' ? context : null, item.kind === 'food' ? item.id : '');
   // The search brings a recipe without its ingredients.
   const recipe = useRecipeHit(item.kind === 'recipe' ? context : null, item.kind === 'recipe' ? item.id : '');
@@ -620,10 +619,11 @@ function HowMuchScreen(props: {
   const ingredientAmounts = dish && start ? changedAmounts(dish, start) : [];
   const adjusted = ingredientAmounts.length > 0;
   const values = dish && q !== null && adjusted ? dishValues(dish) : scale(unitValues, q ?? 0);
-  const conflicts = (food.data?.allergens ?? item.allergens ?? []).filter((a) => excluded.includes(a));
+  // An item of "Recentes" and "Favoritos" brings no allergens: they are in the recipe or the food itself.
+  const conflicts = (food.data?.allergens ?? recipe.data?.allergens ?? item.allergens ?? []).filter((a) => excluded.includes(a));
   // One warning per allergen, with the member's restriction (DEC-740, DIV-302): the banner and the confirmation title.
   const warnings = conflicts.map((a) => {
-    const restriction = restrictionOf(a, props.restrictions);
+    const restriction = restrictionOf(a, own.data?.restrictions ?? []);
     const name = lower(allergenName(a));
     return { allergen: a, text: t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, memberName) };
   });
@@ -635,6 +635,25 @@ function HowMuchScreen(props: {
     ...(adjusted ? { ingredientAmounts } : {}),
     ...(measure ? { measureId: measure.measureId, measureName: measure.name ?? measure.kind } : {}),
   });
+  // A read that has not arrived, or that failed, is not "no restriction" (RN-ALI-RESTRICAO-006): "Registrar" waits for the
+  // item and the member's restrictions, reads again what failed, and without them records nothing and says so.
+  const source = item.kind === 'food' ? food : recipe;
+  const [asked, setAsked] = useState(false);
+  const [unread, setUnread] = useState(false);
+  const askToLog = () => {
+    setUnread(false);
+    setAsked(true);
+    for (const read of [source, own]) if (!read.data && !read.isFetching) void read.refetch();
+  };
+  useEffect(() => {
+    if (!asked || source.isFetching || own.isFetching) return;
+    setAsked(false);
+    // An item deleted meanwhile has nothing to warn about: the service answers for it.
+    const deleted = /-not-found$/.test(errorCode(source.error) ?? '');
+    if (!own.data || (!source.data && !deleted)) setUnread(true);
+    else if (conflicts.length > 0) setConfirm(true);
+    else props.onLog(next());
+  });
   const plain = plainMeasureBase(measure?.measureId);
   const amountLine = plain
     ? amount(q ?? 0, plain)
@@ -644,7 +663,7 @@ function HowMuchScreen(props: {
   const split = !adjusted && food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
   // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.
   const recipeConflict = item.kind === 'recipe' && item.servings && conflicts.length > 0 ? conflicts[0]! : null;
-  const recipeRestriction = recipeConflict ? restrictionOf(recipeConflict, props.restrictions) : undefined;
+  const recipeRestriction = recipeConflict ? restrictionOf(recipeConflict, own.data?.restrictions ?? []) : undefined;
   const note =
     item.kind === 'recipe'
       ? recipeConflict
@@ -675,7 +694,7 @@ function HowMuchScreen(props: {
         <Button variant="outline" disabled={q === null} onClick={() => props.onChoose(next())}>
           {t.addFood.chooseOne}
         </Button>
-        <Button busy={props.busy} disabled={q === null} onClick={() => (conflicts.length > 0 ? setConfirm(true) : props.onLog(next()))}>
+        <Button busy={props.busy || asked} disabled={q === null} onClick={askToLog}>
           {t.nutrition.log}
         </Button>
       </div>
@@ -769,9 +788,9 @@ function HowMuchScreen(props: {
           ) : null}
         </section>
         {food.data ? <FactsPanel food={food.data} note={sourceLine(food.data)} /> : null}
-        {props.error ? (
+        {props.error || unread ? (
           <Banner tone="danger" role="alert">
-            {commandErrorText(props.error)}
+            {props.error ? commandErrorText(props.error) : t.common.loadError}
           </Banner>
         ) : null}
       </div>
