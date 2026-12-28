@@ -42,5 +42,9 @@ tags:
       visible: "Permitir"
     commands:
       - tapOn: "Permitir"
+# A foto só depois de o cartão aparecer: no meio da animação ela sai sem o relógio e sem os botões.
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
 - waitForAnimationToEnd
 - takeScreenshot: ${PLAT}-execucao-treino-segundo-plano-compact

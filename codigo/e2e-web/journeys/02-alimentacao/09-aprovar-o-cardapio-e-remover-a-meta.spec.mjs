@@ -54,7 +54,7 @@ const generate = async (page) => {
 const adjust = async (page, mealName) => {
   await meal(page, mealName).getByRole('link', { name: /^Ajustar / }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(/\d/);
+  await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(/\d/);
   // The portion arrives in two reads (cached, then fresh); typing before the second one is overwritten.
   await page.waitForLoadState('networkidle');
 };
@@ -96,7 +96,7 @@ test('[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a
 
   await test.step('aprovar e confirmar: o cardápio passa a aprovado (CARDAPIO-005 C01)', async () => {
     await main(page).getByRole('status').filter({ hasText: /^Rascunho\./ }).getByRole('button', { name: 'Aprovar' }).click();
-    const ask = page.getByRole('alertdialog', { name: /^Aprovar o cardápio de \d+ a \d+ \S+\?$/ });
+    const ask = page.getByRole('alertdialog', { name: /^Aprovar o cardápio de \d+(?: \S+)? a \d+ \S+\?$/ });
     await expect(ask).toContainText('A família passa a ver este cardápio. Depois de aprovado, você ainda pode ajustar: ele continua aprovado e a mudança fica registrada.');
     await ask.getByRole('button', { name: 'Aprovar' }).click();
     await expect(week(page)).toContainText('· aprovado', SETTLED);
@@ -106,7 +106,7 @@ test('[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a
   let kept = '';
   await test.step('ajustar o jantar da semana aprovada: duas porções, e o cardápio continua aprovado', async () => {
     await adjust(page, 'Jantar');
-    await page.getByRole('textbox', { name: 'Você' }).fill('2');
+    await page.getByRole('textbox', { name: 'Porção, em porções' }).fill('2');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
     await expect(week(page)).toContainText('· aprovado');

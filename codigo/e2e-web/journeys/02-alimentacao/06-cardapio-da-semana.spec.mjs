@@ -69,7 +69,7 @@ const generate = async (page) => {
 const adjust = async (page, mealName) => {
   await meal(page, mealName).getByRole('link', { name: /^Ajustar / }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(/\d/);
+  await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(/\d/);
   // The portion arrives in two reads (cached, then fresh); typing before the second one is overwritten.
   await page.waitForLoadState('networkidle');
 };
@@ -155,7 +155,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await expect(coverage(page)).toContainText(`${NAME}: sem meta, sem cobertura.`);
     await expect(coverage(page).getByRole('progressbar')).toHaveCount(0);
     await adjust(page, 'Jantar');
-    await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue('1');
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue('1');
     await page.getByRole('link', { name: 'Voltar' }).click();
     await notice(page, 'Ninguém da família tem meta').getByRole('link', { name: 'Metas diárias de macros' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Meta nutricional' })).toBeVisible();
@@ -188,8 +188,8 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
       await expect(meal(page, 'Lanche da tarde').getByRole('heading', { level: 3 })).toHaveText(/^(Iogurte com aveia|Pasta de amendoim)$/);
     });
     await adjust(page, 'Café da manhã');
-    await expect(page.getByRole('textbox', { name: 'Você' })).not.toHaveValue('1');
-    await expect(page.getByRole('region', { name: 'Porções' })).toContainText('Calculadas pela meta de cada um.');
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).not.toHaveValue('1');
+    await expect(page.getByRole('region', { name: 'Quantidade' })).toContainText('Calculada pela meta de cada um.');
     await page.getByRole('link', { name: 'Voltar' }).click();
   });
 
@@ -198,9 +198,9 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     const dinner = await meal(page, 'Jantar').getByRole('heading', { level: 3 }).innerText();
     const other = dinner === 'Arroz branco' ? 'Frango grelhado' : 'Arroz branco';
     await adjust(page, 'Jantar');
-    const portion = await page.getByRole('textbox', { name: 'Você' }).inputValue();
+    const portion = await page.getByRole('textbox', { name: 'Porção, em porções' }).inputValue();
     await pick(page, other);
-    await expect(main(page).getByRole('article').getByRole('heading', { level: 3 })).toHaveText(other);
+    await expect(main(page).getByRole('heading', { level: 2 })).toHaveText(other);
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Refeição salva.' })).toBeVisible();
     await expect(meal(page, 'Jantar').getByRole('heading', { level: 3 })).toHaveText(other);
@@ -208,16 +208,16 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     const swapped = await coverage(page).innerText();
     await adjust(page, 'Jantar');
     // The new recipe brings its own portion, calculated by the target.
-    await expect(page.getByRole('textbox', { name: 'Você' })).not.toHaveValue(portion);
-    await expect(page.getByRole('region', { name: 'Porções' })).toContainText('Calculadas pela meta de cada um.');
-    await page.getByRole('textbox', { name: 'Você' }).fill('1,5');
-    await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue('1,5');
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).not.toHaveValue(portion);
+    await expect(page.getByRole('region', { name: 'Quantidade' })).toContainText('Calculada pela meta de cada um.');
+    await page.getByRole('textbox', { name: 'Porção, em porções' }).fill('1,5');
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue('1,5');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Refeição salva.' })).toBeVisible();
     await expect(coverage(page)).not.toHaveText(swapped);
     await adjust(page, 'Jantar');
-    await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue('1,5');
-    await expect(page.getByRole('region', { name: 'Porções' })).toContainText('ajustada à mão');
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue('1,5');
+    await expect(page.getByRole('button', { name: 'Voltar ao calculado' })).toBeVisible();
     await page.getByRole('link', { name: 'Voltar' }).click();
   });
 
@@ -302,6 +302,6 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await expect(confirm).toContainText(`atenção à alergia a amendoim de ${NAME}.`);
     await expect(confirm.getByRole('button', { name: 'Usar mesmo assim' })).toBeVisible();
     await confirm.getByRole('button', { name: 'Cancelar' }).click();
-    await expect(main(page).getByRole('article').getByRole('heading', { level: 3 })).not.toHaveText('Pasta de amendoim');
+    await expect(main(page).getByRole('heading', { level: 2 })).not.toHaveText('Pasta de amendoim');
   });
 });
