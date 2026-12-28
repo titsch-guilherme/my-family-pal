@@ -25,12 +25,17 @@ import UIKit
 
     // MARK: Montagem
 
-    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false, rolarAte texto: String? = nil) async throws {
+    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false, rolarAte altura: [Captura.Tamanho: CGFloat]? = nil) async throws {
         let mostrar = aviso(notice, undo: undo)
-        try await Captura.gravar(id, moldura: .destino, secao: 0, rolarAteTexto: texto) {
+        try await Captura.gravar(id, moldura: .destino, secao: 0, rolarAteAltura: altura) {
             let _ = mostrar()
             DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
         }
+    }
+
+    /// The middle of the n-th ingredient of the lunch, in the day still at the top: each line has 23.5 pt.
+    private func ingredienteDoAlmoco(_ n: CGFloat) -> [Captura.Tamanho: CGFloat] {
+        ([.compact: 1196, .medium: 1237.5, .expanded: 887, .large: 887] as [Captura.Tamanho: CGFloat]).mapValues { $0 + 23.5 * n }
     }
 
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {
@@ -141,14 +146,14 @@ import UIKit
     func diarioIngredientes() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         #expect(await log.logAll())
-        try await dia("diario-ingredientes", m, rolarAte: "Peito de frango")
+        try await dia("diario-ingredientes", m, rolarAte: ingredienteDoAlmoco(1))   // "Peito de frango"
     }
 
     @Test("[RF-ALI-DIARIO-018] C02 diario-ingredientes-abertos")
     func diarioIngredientesAbertos() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         #expect(await log.logAll())
-        try await Captura.gravar("diario-ingredientes-abertos", moldura: .destino, secao: 0, rolarAteTexto: "Cebola") {
+        try await Captura.gravar("diario-ingredientes-abertos", moldura: .destino, secao: 0, rolarAteAltura: ingredienteDoAlmoco(5)) {   // "Cebola"
             DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in })
                 .environment(\.mfpIngredientsOpen, true)
         }
@@ -159,7 +164,7 @@ import UIKit
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         try log.change(Curry.cream, 0)
         #expect(await log.logAll())
-        try await dia("diario-ingredientes-sem-um", m, rolarAte: "Leite de coco")
+        try await dia("diario-ingredientes-sem-um", m, rolarAte: ingredienteDoAlmoco(2))   // "Leite de coco"
     }
 
     @Test("[RF-ALI-DIARIO-019] diario-editar-flexivel")

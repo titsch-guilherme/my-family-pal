@@ -64,8 +64,9 @@ enum Captura {
 
     /// `secao`: a seção de Alimentação da tela (0 Diário, 1 Cardápio, 2 Receitas, 3 Alimentos), em destaque na gaveta.
     /// `rolarAte`: the field whose label stops in the middle of the screen, as `rolar_ate` of the roteiro does in the prototype.
-    /// `rolarAteTexto`: the same for the first text of the content that VoiceOver reads starting with these words.
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil, rolarAte: ((UITextField) -> Bool)? = nil, rolarAteTexto: String? = nil,
+    /// `rolarAteAltura`: the same for what is this many points from the top of the screen before it scrolls, by size. SwiftUI
+    /// has no view for a text, and in a package test the accessibility tree does not go inside a scroll view.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil, rolarAte: ((UITextField) -> Bool)? = nil, rolarAteAltura: [Tamanho: CGFloat]? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
         // The family of the prototype is in Brazil: times read in São Paulo ("às 7:42"), whatever the Mac's time zone.
         setenv("TZ", "America/Sao_Paulo", 1); tzset(); NSTimeZone.resetSystemTimeZone()
@@ -110,12 +111,14 @@ enum Captura {
                 // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda. Com `rolarAte`, repete
                 // até o rótulo parar no lugar.
                 var imagem = UIImage(), falta: CGFloat = 0
-                var texto: CGFloat?
-                if let rolarAteTexto { texto = try await alturaDoTexto(rolarAteTexto, em: raiz, tela: tamanho.tela, traits: traits) }
-                for vez in 0..<(rolarAte == nil && texto == nil ? 2 : 6) {
-                    if vez > 0, let texto {
+                let altura = rolarAteAltura?[tamanho]
+                var noConteudo: CGFloat?
+                for vez in 0..<(rolarAte == nil && altura == nil ? 2 : 6) {
+                    if vez > 0, let altura {
                         let rolagem = try rolagemDoConteudo(vc.view)
-                        falta = rolar(rolagem, tela: tamanho.tela, centro: rolagem.convert(CGPoint(x: 0, y: texto), to: vc.view).y)
+                        let y = noConteudo ?? rolagem.convert(CGPoint(x: 0, y: altura), from: vc.view).y
+                        noConteudo = y
+                        falta = rolar(rolagem, tela: tamanho.tela, centro: rolagem.convert(CGPoint(x: 0, y: y), to: vc.view).y)
                         if vez > 1, abs(falta) < 1 { break }
                     } else if vez > 0, let rolarAte {
                         falta = try rolar(vc.view, tela: tamanho.tela, ate: rolarAte)
@@ -162,42 +165,6 @@ enum Captura {
     /// The scroll of the screen's content: the tallest one (the side navigation of `large` scrolls too).
     private static func rolagemDoConteudo(_ raiz: UIView) throws -> UIScrollView {
         try #require(rolagens(raiz).max { $0.contentSize.height < $1.contentSize.height })
-    }
-
-    private static func lidos(_ raiz: NSObject) -> [NSObject] {
-        if raiz.isAccessibilityElement { return [raiz] }
-        var filhos = (raiz.accessibilityElements ?? []).compactMap { $0 as? NSObject }
-        if filhos.isEmpty {
-            let n = raiz.accessibilityElementCount()
-            if n != NSNotFound, n > 0 { filhos = (0..<n).compactMap { raiz.accessibilityElement(at: $0) as? NSObject } }
-        }
-        if filhos.isEmpty, let v = raiz as? UIView { filhos = v.subviews }
-        return filhos.flatMap(lidos)
-    }
-
-    /// Where the text is inside the content that scrolls. SwiftUI has no view for a text, but says where VoiceOver finds it,
-    /// in a window: the view of the image is in none. The place in the content is the same in both.
-    private static func alturaDoTexto<V: View>(_ texto: String, em tela: V, tela tamanho: CGSize, traits: UITraitCollection) async throws -> CGFloat {
-        // SwiftUI only builds the tree when something reads the screen: turned on as the UI tests do.
-        if let lib = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let f = dlsym(lib, "_AXSSetAutomationEnabled") {
-            unsafeBitCast(f, to: (@convention(c) (Int32) -> Void).self)(1)
-        }
-        let vc = UIHostingController(rootView: tela)
-        let janela = UIWindow(frame: CGRect(origin: .zero, size: tamanho))
-        janela.traitOverrides.horizontalSizeClass = traits.horizontalSizeClass
-        janela.traitOverrides.verticalSizeClass = traits.verticalSizeClass
-        janela.traitOverrides.userInterfaceIdiom = traits.userInterfaceIdiom
-        janela.traitOverrides.preferredContentSizeCategory = traits.preferredContentSizeCategory
-        janela.rootViewController = vc
-        janela.isHidden = false
-        defer { janela.isHidden = true; janela.rootViewController = nil }
-        janela.layoutIfNeeded()
-        try await Task.sleep(for: .milliseconds(300))
-        let rolagem = try rolagemDoConteudo(vc.view)
-        let achado = try #require(lidos(rolagem).first { $0.accessibilityLabel?.hasPrefix(texto) == true }, "\(texto) is not on the screen")
-        let quadro = achado.accessibilityFrame
-        try #require(!quadro.isEmpty)
-        return rolagem.convert(CGPoint(x: 0, y: quadro.midY), from: janela.screen.coordinateSpace).y
     }
 }
 #endif

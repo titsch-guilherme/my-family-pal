@@ -87,8 +87,9 @@ public struct MfpSlider: View {
                 if let effect { Text(effect).multilineTextAlignment(.trailing) }
             }
             .font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+            .frame(minHeight: 17.5)   // 13/1.35 as the CSS
             if let note {
-                Text(note).font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary).padding(.top, 2)
+                Text(note).font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary).frame(minHeight: 17.5).padding(.top, 2)
             }
         }
         .opacity(enabled ? 1 : 0.5)
@@ -176,7 +177,7 @@ public struct MfpAmountInput: View {
     @Binding var selection: TextSelection?
     let typing: FocusState<Bool>.Binding
     let unit: String
-    @ScaledMetric(relativeTo: .body) private var numberWidth: CGFloat = 32
+    @ScaledMetric(relativeTo: .body) private var numberWidth: CGFloat = 36   // `.mfp-slider__number`: 3.4ch
     @Environment(\.isEnabled) private var enabled
 
     /// - Parameter label: its name for VoiceOver: "Arroz branco cru, em gramas".
@@ -200,7 +201,7 @@ public struct MfpAmountInput: View {
             Text(unit).accessibilityHidden(true)
         }
         .font(MfpFont.sans(15, .body, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-        .padding(.horizontal, 8)
+        .padding(.horizontal, 9)   // 8 and the border
         .frame(minHeight: 32)
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
         .overlay {

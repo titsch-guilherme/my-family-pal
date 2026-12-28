@@ -207,7 +207,7 @@ struct PlannedMealSheet: View {
             MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy,
                               onDismiss: close) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    if let totals = log.dayTotals { DaySummaryCompact(targets: log.diary.day?.diary.value?.targets, totals: totals) }
+                    if let totals = log.dayTotals { DaySummaryCompact(targets: log.diary.day?.diary.value?.targets, totals: totals, inSheet: true) }
                     if let e = log.diary.error { MfpBanner(commandErrorText(e), tone: .danger) }
                     ForEach($log.lines) { $line in lineView($line) }
                     // Inside the sheet's content, under the items, as the prototype (not in a dock).

@@ -462,6 +462,7 @@ public struct MfpEnergySummaryCompact: View {
     let over: Bool
     let macros: [MfpEnergyMacro]
     private var plain = false
+    private var padY: CGFloat = 10
 
     public init(label: String, progress: Double, main: AttributedString, ringLabel: String? = nil, sub: String? = nil, over: Bool = false,
                 macros: [MfpEnergyMacro] = []) {
@@ -473,6 +474,16 @@ public struct MfpEnergySummaryCompact: View {
 
     /// Without its own card, inside another one (prototype Cardapio, `sx-impact`).
     public func inCard() -> Self { var c = self; c.plain = true; return c }
+
+    /// The first thing of a sheet that logs a meal (prototype Diario, `.sx-logsheet`: 8 pt and the border).
+    public func inSheet() -> Self { var c = self; c.padY = 9; return c }
+
+    /// The word and the number stay on one line, as in the browser: SwiftUI would send both the number and "kcal" down.
+    private var mainKept: AttributedString {
+        var a = main
+        if let space = a.range(of: " ") { a.characters.replaceSubrange(space, with: "\u{00A0}") }
+        return a
+    }
 
     /// The strong part of the main line ("Restam **953** kcal"): Fraunces 20.
     public static func strong(_ text: String) -> AttributedString {
@@ -489,9 +500,12 @@ public struct MfpEnergySummaryCompact: View {
                 .accessibilityLabel(ringLabel ?? "")
                 .accessibilityHidden(ringLabel == nil)
             VStack(alignment: .leading, spacing: 2) {
-                Text(main).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                Text(mainKept).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                    .accessibilityLabel(String(main.characters))
                 if let sub { Text(sub).font(sans(12)).monospacedDigit().foregroundStyle(MfpColor.textSecondary) }
             }
+            // The strong number does not make the lines taller in the CSS; on one line the ring still sets the height.
+            .padding(.vertical, -3)
             .frame(maxWidth: .infinity, alignment: .leading)
             if !macros.isEmpty {
                 VStack(spacing: 5) {
@@ -508,7 +522,7 @@ public struct MfpEnergySummaryCompact: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
-        .padding(.horizontal, plain ? 0 : MfpSpace.s3).padding(.vertical, plain ? 0 : 10)
+        .padding(.horizontal, plain ? 0 : MfpSpace.s3).padding(.vertical, plain ? 0 : padY)
         .background { if !plain { RoundedRectangle(cornerRadius: MfpRadius.lg).fill(MfpColor.bgSurface) } }
         .overlay { if !plain { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) } }
         .accessibilityElement(children: .contain)
@@ -696,6 +710,7 @@ private struct IngredientRows: View {
                     Text(i.kcal).frame(minWidth: 68, alignment: .trailing)
                 }
                 .font(sans(13)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                .frame(minHeight: 17.5)   // 13/1.35 as the CSS
                 .padding(.vertical, 3)
                 .accessibilityElement(children: .combine)
             }
@@ -707,6 +722,7 @@ private struct IngredientRows: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("\(dish): \(text)")
+                .padding(.bottom, -10)   // `.mfp-meal-log__more`: the 44 pt target goes into the margin of the list
             }
         }
         .padding(.leading, 12)

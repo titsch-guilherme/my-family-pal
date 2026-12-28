@@ -11,13 +11,18 @@ import SwiftUI
 struct DaySummaryCompact: View {
     let targets: Targets?
     let totals: Macros
+    var inSheet = false
 
     var body: some View {
+        inSheet ? summary.inSheet() : summary
+    }
+
+    private var summary: MfpEnergySummaryCompact {
         let n = DiaryFmt.summaryNumbers(targets, totals)
         if let target = n.target {
             let remaining = n.remaining ?? 0
             let word = n.over ? T.diaryAbove : T.diaryRemaining
-            MfpEnergySummaryCompact(
+            return MfpEnergySummaryCompact(
                 label: T.diaryDaySummary,
                 progress: target > 0 ? n.consumed / target : 0,
                 main: AttributedString("\(word) ") + MfpEnergySummaryCompact.strong(n.over ? "+\(DiaryFmt.kcal(-remaining))" : DiaryFmt.kcal(remaining))
@@ -31,8 +36,8 @@ struct DaySummaryCompact: View {
                 }
             )
         } else {
-            MfpEnergySummaryCompact(label: T.diaryDaySummary, progress: 0,
-                                    main: AttributedString("\(T.diaryConsumed) ") + MfpEnergySummaryCompact.strong(DiaryFmt.kcal(n.consumed)) + AttributedString(" kcal"))
+            return MfpEnergySummaryCompact(label: T.diaryDaySummary, progress: 0,
+                                           main: AttributedString("\(T.diaryConsumed) ") + MfpEnergySummaryCompact.strong(DiaryFmt.kcal(n.consumed)) + AttributedString(" kcal"))
         }
     }
 }
