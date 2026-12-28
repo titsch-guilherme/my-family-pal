@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Quem não foi liberado não vê a opção | and | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C03 Quem não foi liberado não vê a opção | ios | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C03 Quem não foi liberado não vê a opção | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Quem não foi liberado não vê a opção | web | E2E | `codigo/e2e-web/journeys/04-assistente-ia/03-conectar-outra-ia.spec.mjs` | dev (Playwright) | E7 | passou |
 | C03 Quem não foi liberado não vê a opção | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Sem login | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Sem login | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
@@ -102,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
 | E5 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 | E6 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
+| E7 | 2026-12-28 | d1bb9faa5 | dev (Playwright) | 1 passou / 0 falhou / 0 pulou (jornada `03-conectar-outra-ia`) | [PR 994](https://github.com/titsch-guilherme/my-family-pal/pull/994) |
 
 ## 3. RNF verificados junto
 
