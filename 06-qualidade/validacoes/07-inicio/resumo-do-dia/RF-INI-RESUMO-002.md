@@ -108,7 +108,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-26 | `cf8bde52d9` | dev | passou | PR titsch-guilherme/my-family-pal#804; jornada 07/01 do Android no emulador `MFP_E2E`, com o app de dev do PR |
 | E13 | 2026-12-26 | `215938f155` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E14 | 2026-12-26 | `783ffa472f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
-| E15 | 2026-12-28 | `67fb33c7e8` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#PRNUM; C04 com o convite reenviado e a volta ao Início; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E15 | 2026-12-28 | `67fb33c7e8` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#958; C04 com o convite reenviado e a volta ao Início; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
