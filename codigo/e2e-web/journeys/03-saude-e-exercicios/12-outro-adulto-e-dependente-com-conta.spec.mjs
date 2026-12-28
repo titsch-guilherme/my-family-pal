@@ -146,8 +146,9 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
   await test.step('Theo vê só os objetivos dele, e "Novo objetivo" abre para o próprio perfil (OBJETIVO-002 C05)', async () => {
     await sections(own).getByRole('link', { name: 'Objetivos' }).click();
     await expect(title(own, 'Objetivos')).toBeVisible();
-    await expect(whoseData(own).getByRole('link')).toHaveCount(1);
-    await expect(whoseData(own).getByRole('link')).toContainText('Você');
+    await expect(own.getByRole('button', { name: 'Criar o primeiro objetivo' })).toBeVisible(SETTLED);
+    // One person only: there is nobody to choose (r41, DEC-2295).
+    await expect(whoseData(own)).toHaveCount(0);
     await expect(main(own).getByRole('link', { name: /^Chegar a 85 kg/ })).toHaveCount(0);
     await own.getByRole('button', { name: 'Criar o primeiro objetivo' }).click();
     await expect(title(own, 'Novo objetivo')).toBeVisible();
