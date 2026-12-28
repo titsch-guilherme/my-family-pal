@@ -79,6 +79,30 @@ describe('a meal of the menu, with the real services', () => {
     expect(summariesOf(world)).toEqual(['Ajustar refeição: Jantar · 8 de dezembro: Peixe → Sopa']);
   });
 
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: with a dish that someone may not eat, a draft waits for the touch too, and the card says who', async () => {
+    const { world, menuId } = await setup();
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: 'Pasta de amendoim', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 }, allergens: ['peanut'], notForDiets: [] });
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Frango com amendoim', servings: 1, meals: ['lunch', 'dinner'], ingredients: [{ foodId, measureId: 'gram', quantity: 400 }] });
+    await world.onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId: world.family.liaId, diet: null, restrictions: ['allergy-peanut'] });
+    const card = await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'dinner', recipeId }, false);
+    expect(card).toMatchObject({ level: 'simple', titleKey: 'menu.adjustMeal', details: [{ value: 'Cardápio da semana · Rascunho' }, { value: 'Jantar · Hoje: Peixe → Frango com amendoim' }, { value: 'Contém amendoim (Pasta de amendoim): atenção à alergia a amendoim de Lia' }] });
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Peixe');
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Frango com amendoim');
+    // The record of actions keeps no health data (RN-IA-LIMITES-015).
+    expect(summariesOf(world)).toEqual(['Ajustar refeição: Jantar · 8 de dezembro: Peixe → Frango com amendoim']);
+  });
+
+  it('[RF-ALI-CARDAPIO-004] C03 Receita de categoria incompatível: a draft waits for the touch, and the card says for which meals the recipe is', async () => {
+    const { world, menuId } = await setup();
+    const yogurt = (await menuOf(world))?.meals.find(({ meal }) => meal === 'afternoon_snack')?.recipe.recipeId;
+    const card = await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'dinner', recipeId: yogurt }, false);
+    expect(card).toMatchObject({ details: [{}, {}, { value: 'A receita é de lanche da tarde: a categoria não combina com o jantar.' }] });
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Peixe');
+    // A snack also serves the late one (RN-ALI-CARDAPIO-006).
+    await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'late_snack', recipeId: yogurt }, true);
+  });
+
   it('[RN-ALI-CARDAPIO-018] the amount of a flexible ingredient changes for one person, and the card says of whom and from what', async () => {
     const { world, menuId } = await setup();
     const where = { menuId, date: TODAY, meal: 'dinner' };
