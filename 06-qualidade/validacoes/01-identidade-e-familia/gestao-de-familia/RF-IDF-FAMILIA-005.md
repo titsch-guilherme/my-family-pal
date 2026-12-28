@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-25 | `6dbcc1250` | Local macOS (swift test, snapshots) | passou | suíte `family` do iPhone no PR da cópia aberta, posterior às mudanças do `Card`, do `Snackbar` e do perfil; o PR 876 não muda o iPhone, e as mudanças da DIV-2190 nos protótipos são de texto ou de estados fora destes casos |
 | E9 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
 | E10 | 2026-12-28 | `8e04574ca` | CI ci-app-android (Android); Local Linux: Vitest (serviço, web-app); Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#1006. Android: [ci-app-android no PR](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52243323389), com o código final do app. O PR não muda o serviço, o web nem o iPhone: serviço 297 command-side e 192 query-side e web família 240 vêm do titsch-guilherme/my-family-pal#1005, em `be96dd7fc`; iPhone, família 260 em `178650638` (titsch-guilherme/my-family-pal#916). As capturas do perfil no iPhone são de 27 e 28/12, depois da última mudança do protótipo |
+| E11 | 2026-12-28 | `8e04574ca` | Jornada em dev, no emulador Android | passou | PR titsch-guilherme/my-family-pal#1006; `01/03-convites-entre-duas-contas` |
 
 ## 3. RNF verificados junto
 
