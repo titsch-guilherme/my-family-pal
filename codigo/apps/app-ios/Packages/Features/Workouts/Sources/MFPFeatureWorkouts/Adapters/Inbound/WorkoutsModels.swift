@@ -435,6 +435,15 @@ public final class TrainingModel {
 
     public func refresh() async { await refresh(catchingUp: false) }
 
+    /// With Treinos on screen: a session that went up after being saved without network, whose workout was not updated
+    /// (RF-SAU-EXECUCAO-008 C07).
+    public func followNotUpdatedNotices() async {
+        let changes = useCases.sessionChanges.stream()
+        await tellNotUpdated()
+        for await _ in changes { await tellNotUpdated() }
+    }
+    func tellNotUpdated() async { if await useCases.takeNotUpdatedNotice() { flow.flash = .savedWorkoutChanged } }
+
     private func refresh(catchingUp: Bool) async {
         rememberTaken()
         reads += 1
@@ -2346,6 +2355,8 @@ public final class SummaryModel {
                 s.synced = false
                 s.pendingOptions = options
                 flow.session = s
+                // The upload goes without the option, so the service has nothing to answer about it.
+                if late { await useCases.leaveNotUpdatedNotice() }
                 return false
             }
             let changed = late || result == .savedWorkoutChanged

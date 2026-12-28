@@ -454,8 +454,7 @@ public struct WorkoutsUseCases: Sendable {
             let finish = try await gateway.finishSession(done, options: options)
             await store.removeUpload(id: done.id)
             await ended(s)
-            let asked = s.workoutId != nil && (options.updateWorkout || options.useTodayLoads)
-            return asked && finish.workoutUpdated == false ? .savedWorkoutChanged : .saved
+            return Self.keptItsVersion(s, options, finish) ? .savedWorkoutChanged : .saved
         } catch let e as WorkoutsError where e.kind == .network {
             await ended(s)
             return .savedOffline
@@ -464,6 +463,17 @@ public struct WorkoutsUseCases: Sendable {
             throw error
         }
     }
+
+    private static func keptItsVersion(_ s: WorkoutSession, _ options: SaveOptions, _ finish: SessionFinish) -> Bool {
+        s.workoutId != nil && (options.updateWorkout || options.useTodayLoads) && finish.workoutUpdated == false
+    }
+
+    /// The person still has to know that the workout was not updated: Treinos tells when it is on screen.
+    public func leaveNotUpdatedNotice() async {
+        await store.leaveNotUpdatedNotice(user: await currentUser())
+        sessionChanges.send()
+    }
+    public func takeNotUpdatedNotice() async -> Bool { await store.takeNotUpdatedNotice(user: await currentUser()) }
 
     private func ended(_ s: WorkoutSession) async {
         await closed.add(s.id)
@@ -485,8 +495,10 @@ public struct WorkoutsUseCases: Sendable {
                 continue
             }
             do {
-                try await gateway.finishSession(s, options: s.pendingOptions ?? .init())
+                let options = s.pendingOptions ?? .init()
+                let finish = try await gateway.finishSession(s, options: options)
                 await store.removeUpload(id: s.id)
+                if Self.keptItsVersion(s, options, finish) { await leaveNotUpdatedNotice() }
                 // O app fechou entre enviar e receber a resposta: o serviço já tem o treino, então ele fecha aqui também.
                 if await store.load(memberId: s.memberId)?.id == s.id { await ended(s) }
             } catch let e as WorkoutsError where e.kind == .network || (e.kind == .conflict && e.code == "concurrent-update") {

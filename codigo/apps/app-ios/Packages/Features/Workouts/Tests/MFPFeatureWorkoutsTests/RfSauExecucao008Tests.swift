@@ -166,6 +166,61 @@ import Testing
         #expect(m.flow.flash == .savedWorkoutChanged && m.flow.taken == nil)
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C07 Salvo sem rede com a opção marcada e o treino editado: o app avisa em Treinos, uma vez", arguments: [true, false])
+    @MainActor func changedWithOptionMarkedOffline(known: Bool) async throws {
+        let w = await World()
+        let m = try await summary(w, "w-pull1") { SessionRules.addSet(&$0, exercise: 0); SessionRules.logCurrentSet(&$0, at: w.clock.now) }
+        await m.load()
+        m.updateWorkout = true
+        let sets = await w.workout("w-pull1").items[0].sets.count
+        await w.gateway.edit("w-pull1", name: "Puxar A", at: try #require(m.flow.session?.startedAt).addingTimeInterval(1))
+        if known { await m.load() }
+        await w.gateway.setOffline(true)
+        #expect(await !m.save() && m.savedOffline)
+        await m.done()
+        let training = TrainingModel(useCases: w.uc, flow: m.flow)
+        await training.tellNotUpdated()
+        // Known already, the person is told on leaving the summary; otherwise only the service can say it.
+        #expect(m.flow.flash == (known ? .savedWorkoutChanged : nil))
+        m.flow.flash = nil
+        await w.gateway.setOffline(false)
+        await w.uc.syncPending()
+        #expect(await w.gateway.finished.count == 1)
+        #expect(await w.workout("w-pull1").items[0].sets.count == sets)
+        await training.tellNotUpdated()
+        #expect(m.flow.flash == (known ? nil : .savedWorkoutChanged))
+        m.flow.flash = nil
+        await training.tellNotUpdated()
+        #expect(m.flow.flash == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 Salvo sem rede e o treino não mudou: nada a avisar")
+    @MainActor func notChangedOffline() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-pull1") { SessionRules.addSet(&$0, exercise: 0); SessionRules.logCurrentSet(&$0, at: w.clock.now) }
+        await m.load()
+        m.updateWorkout = true
+        await w.gateway.setOffline(true)
+        _ = await m.save()
+        await m.done()
+        await w.gateway.setOffline(false)
+        await w.uc.syncPending()
+        #expect(await w.workout("w-pull1").items[0].sets.count == 4)
+        await TrainingModel(useCases: w.uc, flow: m.flow).tellNotUpdated()
+        #expect(m.flow.flash == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 O aviso espera com o app fechado e é só da conta que salvou")
+    func noticeSurvivesRestart() async {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("mfp-sessions-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        await FileSessionStore(directory: dir).leaveNotUpdatedNotice(user: "u-1")
+        let reopened = FileSessionStore(directory: dir)
+        #expect(await !reopened.takeNotUpdatedNotice(user: "u-2"))
+        #expect(await reopened.takeNotUpdatedNotice(user: "u-1"))
+        #expect(await !FileSessionStore(directory: dir).takeNotUpdatedNotice(user: "u-1"))
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças na tela")
     @MainActor func updateWorkoutScreen() async throws {
         let w = await World()

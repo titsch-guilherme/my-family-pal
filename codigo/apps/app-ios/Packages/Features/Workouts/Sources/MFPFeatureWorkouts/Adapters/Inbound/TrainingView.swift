@@ -102,6 +102,7 @@ public struct TrainingView: View {
             }
         }
         .task { if model.state == .loading { await model.refresh() } }
+        .task { await model.followNotUpdatedNotices() }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
         // O aviso sai do fluxo quando a Snackbar some (não volta ao reabrir o plano).
         .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
