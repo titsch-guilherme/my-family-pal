@@ -184,8 +184,8 @@ import ViewInspector
         let order = FakePanel().panel().order
         let v = VStack { PanelSkeleton(order: order) }
         #expect(try v.inspect().find(viewWithAccessibilityIdentifier: HomeTags.loading).accessibilityLabel().string() == "Carregando o Início")
-        // Diary, today's menu and today's workout; the full day and the streak are circles, with bars of their own.
-        #expect(try v.inspect().findAll(MfpSkeletonShapeView.self).count == 3 * 3)
+        // The day summary, then the diary, today's menu, today's workout, the full day and the streak.
+        #expect(try v.inspect().findAll(MfpWidgetSkeleton.self).count == 1 + 5)
     }
 
     @Test("[RF-INI-PASSOS-004] C01 o guia abre no primeiro módulo com passos e a ação leva à tela")

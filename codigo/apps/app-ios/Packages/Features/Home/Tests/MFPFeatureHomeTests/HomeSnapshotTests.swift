@@ -31,7 +31,8 @@ import UIKit
         if let recorde = FakeHomeGateway.bestStreak[estado ?? ""] { _ = preferences.update(homeBestStreak: recorde) }
         let connectivity = FixedConnectivity(online: true)
         let relogio = Relogio(hora ?? FakeHomeGateway.timeOf(estado))
-        let model = HomeModel(gateway: Pessoa(servico: FakeHomeGateway(state: estado), quem: pessoa), preferences: preferences, connectivity: connectivity,
+        let model = HomeModel(gateway: Pessoa(servico: FakeHomeGateway(state: estado), quem: pessoa), preferences: preferences,
+                              store: SemMemoria(), connectivity: connectivity,
                               deviceWorkout: { FakePanel(state: estado).openWorkouts[$0] }, clock: { relogio.agora }, wallClock: { Self.savedAt })
         model.sessionName = "Guilherme Silva"
         if carregando { Task { await model.start(HomeLaunched()) } } else { await model.start(HomeLaunched()) }
@@ -39,9 +40,14 @@ import UIKit
         if offline { connectivity.set(false) }
         let center = MfpSnackbarCenter()
         if let snackbar { center.show(MfpSnackbarMessage(snackbar)) }
-        try await Captura.gravar(id, familiaBadge: [nil, "semConexao"].contains(estado), tamanhos: tamanhos, rolar: rolar) {
+        // As the prototype draws it: in the app the card comes from Treinos, which this package does not see.
+        let cartao = estado == "treinoEmAndamento"
+            ? MfpSessionBar(title: "Puxar 1", time: "12:04", meta: "Exercício 3 de 7", actionTitle: "Continuar", label: "Treino em andamento") {} : nil
+        try await Captura.gravar(id, familiaBadge: [nil, "semConexao"].contains(estado), tamanhos: tamanhos, rolar: rolar, cartao: cartao,
+                                 pronto: estado == "feito" ? { model.panel?.celebrating == true } : nil) {
             HomeView(model: model, navigator: SemNavegacao(), shortcuts: atalhos, launched: HomeLaunched(), snackbar: center)
                 .environment(\.homeGuideModule, aba)
+                .environment(\.mfpSkeletonPinned, carregando)
         }
     }
 
@@ -166,6 +172,15 @@ private struct Pessoa: HomeGateway {
     func ownConversations() async throws -> Int? { try await servico.ownConversations() }
 }
 
+/// Every opening is the first of the day: each picture opens the Home again, and the celebration shows once a day.
+private struct SemMemoria: HomeStore {
+    func snapshot() async -> HomeSnapshot? { nil }
+    func keep(_ snapshot: HomeSnapshot) async {}
+    func erase() async {}
+    func lastCelebrated(memberId: String) async -> LocalDate? { nil }
+    func celebrated(memberId: String, on date: LocalDate) async {}
+}
+
 private struct SemNavegacao: Navigator { func go(to route: Route) {} }
 
 @MainActor enum Captura {
@@ -196,8 +211,10 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
         view as? UIScrollView ?? view.subviews.lazy.compactMap(rolagem).first
     }
 
-    /// A tela na moldura do app: TabBar em `compact`, rail nos demais (gaveta em `large`), como o RootView.
-    static func gravar<V: View>(_ id: String, familiaBadge: Bool, tamanhos: [Tamanho], rolar: Bool, @ViewBuilder _ tela: () -> V) async throws {
+    /// A tela na moldura do app: TabBar em `compact`, rail nos demais (gaveta em `large`), como o RootView; `cartao` fica
+    /// abaixo do conteúdo. `pronto`: what the opening made by the picture itself must have shown before the last one.
+    static func gravar<V: View>(_ id: String, familiaBadge: Bool, tamanhos: [Tamanho], rolar: Bool, cartao: MfpSessionBar? = nil,
+                                pronto: (@MainActor () -> Bool)? = nil, @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         let itens = destinos(familiaBadge: familiaBadge)
@@ -211,7 +228,10 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
                     t.displayScale = 2
                     t.preferredContentSizeCategory = .large
                 }
-                let pilha = NavigationStack { tela() }
+                let pilha = VStack(spacing: 0) {
+                    NavigationStack { tela() }
+                    if let cartao { cartao }
+                }
                 let raiz = Group {
                     if tamanho == .compact {
                         VStack(spacing: 0) {
@@ -234,6 +254,12 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
                 let config = ViewImageConfig(safeArea: .zero, size: tamanho.tela, traits: traits)
                 var imagem = UIImage()
                 for vez in 0..<2 {
+                    if vez == 1, let pronto {
+                        // The view opens the Home when it appears, after it is drawn.
+                        try await Task.sleep(for: .milliseconds(50))
+                        for _ in 0..<100 where !pronto() { try await Task.sleep(for: .milliseconds(10)) }
+                        #expect(pronto())
+                    }
                     if vez == 1, rolar, let lista = rolagem(vc.view) {
                         lista.setContentOffset(CGPoint(x: 0, y: max(0, lista.contentSize.height - lista.bounds.height)), animated: false)
                     }

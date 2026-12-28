@@ -139,6 +139,20 @@ extension MfpWidget where Foot == EmptyView {
     }
 }
 
+/// Space of a widget still loading, in the size of its `format`; without one, the day summary at the top of the panel (72 pt).
+/// As approved in `InicioPainel?state=carregando`, a circle also waits as a square.
+public struct MfpWidgetSkeleton: View {
+    let format: MfpWidgetFormat?
+    public init(_ format: MfpWidgetFormat?) { self.format = format }
+
+    public var body: some View {
+        let place = MfpSkeleton(label: "") {
+            RoundedRectangle(cornerRadius: MfpRadius.xl, style: .circular).fill(MfpColor.bgSubtle).frame(height: format == nil ? 72 : nil)
+        }
+        if let format { place.mfpWidgetSlot(format == .rect ? .rect : .square) } else { place }
+    }
+}
+
 /// Track, arc from the top and the disc that leaves only the ring, as the `conic-gradient` of the prototype.
 private struct WidgetRing: View {
     let value: Double, color: Color, disc: Color, stroke: CGFloat

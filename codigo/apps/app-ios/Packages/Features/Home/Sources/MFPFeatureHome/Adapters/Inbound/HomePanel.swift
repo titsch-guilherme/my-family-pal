@@ -9,7 +9,7 @@ struct PanelEnergy: View {
     var body: some View {
         switch state.energy {
         case nil, .failed: EmptyView()
-        case .loading: Late { EnergySkeleton() }
+        case .loading: Late { MfpWidgetSkeleton(nil) }
         case .ready(let nutrition): EnergyWidget(me: state.me, nutrition: nutrition, navigate: navigate)
         }
     }
@@ -27,7 +27,7 @@ struct HomePanel: View {
         ForEach(state.order, id: \.self) { slot in
             switch state.answer(slot) {
             case .failed: PanelError(slot: slot, retry: retry)
-            case .loading: if slot != .celebration { Late { WidgetSkeleton(format: slot.format) } }
+            case .loading: if slot != .celebration { Late { MfpWidgetSkeleton(slot.format) } }
             case .ready: widget(slot)
             }
         }
@@ -96,53 +96,25 @@ struct PanelSkeleton: View {
     }
 }
 
-/// The first widgets, with their shapes: the day summary, the ones of today and the streak, as approved.
+/// The places of the first widgets: the day summary, the ones of today and the streak, as approved.
 private struct PanelPlaces: View {
     static let first = 5
     let order: [PanelSlot]
     var body: some View {
         MfpWidgetGrid {
-            if order.contains(.diary) { EnergySkeleton() }
-            ForEach(order.filter { $0 != .celebration }.prefix(Self.first), id: \.self) { WidgetSkeleton(format: $0.format) }
+            if order.contains(.diary) { MfpWidgetSkeleton(nil) }
+            ForEach(order.filter { $0 != .celebration }.prefix(Self.first), id: \.self) { MfpWidgetSkeleton($0.format) }
         }
     }
 }
 
-/// One widget still loading among the others: it keeps its place from the start and draws the shapes after 300 ms, silent.
+/// One widget still loading among the others: it keeps its place from the start and draws it after 300 ms, silent.
 private struct Late<Skeleton: View>: View {
     @ViewBuilder let skeleton: Skeleton
     @State private var shown = false
     var body: some View {
         skeleton.opacity(shown ? 1 : 0).accessibilityHidden(true)
             .task { if await mfpSkeletonWait() { shown = true } }
-    }
-}
-
-private struct WidgetSkeleton: View {
-    let format: MfpWidgetFormat
-    var body: some View {
-        MfpWidget(format) {
-            MfpSkeleton(label: "") {
-                if format == .circle {
-                    bar(78, 10); bar(95, 18); bar(78, 10)
-                } else {
-                    MfpSkeletonShapeView(.textSmall).padding(.vertical, 9)
-                    MfpSkeletonShapeView(.title)
-                    MfpSkeletonShapeView(.text)
-                }
-            }
-        }
-    }
-
-    private func bar(_ width: CGFloat, _ height: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: 4).fill(MfpColor.bgSubtle).frame(width: width, height: height).frame(maxWidth: .infinity)
-    }
-}
-
-/// As tall as the day summary, not as the block of the skeleton.
-private struct EnergySkeleton: View {
-    var body: some View {
-        MfpSkeleton(label: "") { RoundedRectangle(cornerRadius: MfpRadius.xl).fill(MfpColor.bgSubtle).frame(height: 72) }
     }
 }
 

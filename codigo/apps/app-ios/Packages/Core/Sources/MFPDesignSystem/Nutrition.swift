@@ -508,8 +508,9 @@ public struct MfpEnergySummaryCompact: View {
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
         .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: corner))
-        .overlay { RoundedRectangle(cornerRadius: corner).strokeBorder(MfpColor.borderDefault) }
+        // Circular, as the CSS: with 28 pt the continuous curve does not fit the height of the card and draws a line outside it.
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: corner, style: .circular))
+        .overlay { RoundedRectangle(cornerRadius: corner, style: .circular).strokeBorder(MfpColor.borderDefault) }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
