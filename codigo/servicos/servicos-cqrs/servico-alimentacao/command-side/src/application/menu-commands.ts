@@ -247,7 +247,7 @@ export function menuCommands(deps: MenuDeps) {
           includeLateSnack: plansLateSnack(body.options?.includeLateSnack, choices, current.menu?.includeLateSnack),
           constraints,
           categoryOf: (foodId) => categories.get(foodId) ?? null,
-          ...(body.plan ? { plan: { chosen: chosenDishes(choices, dishes, weekStart), missing: body.plan.missing, ...(current.menu ? { past: { before: today(env), meals: current.menu.meals } } : {}) } } : {}),
+          ...(body.plan ? { plan: { chosen: chosenDishes(choices, dishes, weekStart), missing: body.plan.missing, past: { before: today(env), meals: current.menu?.meals ?? [] } } } : {}),
           createdBy: member.memberId,
           now: now(),
           previousVersion: current.version,
