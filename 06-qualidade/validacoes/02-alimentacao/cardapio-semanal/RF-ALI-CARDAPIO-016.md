@@ -78,7 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Começar pelo passo a passo | ali | N/A | N/A — a entrada da montagem é só da tela | — | — | — |
 | C02 Gerar direto, sem o passo a passo | ali | N/A | N/A — o atalho é da tela; a geração direta está no RF-ALI-CARDAPIO-002 | — | — | — |
-| C02 Gerar direto, sem o passo a passo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Gerar direto, sem o passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Escolher as refeições de um dia | ali | N/A | N/A — escolher e avançar é da tela; o cálculo do dia está nos C04 a C09 | — | — | — |
 | C04 Proporções calculadas a cada escolha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Sugestões respeitam as restrições | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E2 | passou |
@@ -118,7 +118,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E2 | 2026-12-28 | `0053e168d2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

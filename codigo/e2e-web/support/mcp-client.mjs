@@ -60,6 +60,17 @@ export const mcpClient = (env) => {
     },
     /** The token of this client, to use the management API from a script. */
     token: () => saved.tokens?.access_token,
+    /** Asks for a new token with the one kept for it, as a client does when the first is over. */
+    renew: async () => {
+      const response = await fetch(saved.discovery.authorizationServerMetadata.token_endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ grant_type: 'refresh_token', client_id: env.mcpClientId, refresh_token: saved.tokens.refresh_token }),
+      });
+      if (!response.ok) throw new Error(`The renewal answered ${response.status}.`);
+      saved.tokens = { ...saved.tokens, ...(await response.json()) };
+      return saved.tokens.access_token;
+    },
   };
 };
 

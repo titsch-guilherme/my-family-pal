@@ -66,9 +66,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Receita com flexível fica em 1 porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Receita com flexível fica em 1 porção | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C01 Receita com flexível fica em 1 porção | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-017.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Receita sem flexível continua mudando a porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Receita sem flexível continua mudando a porção | web | N/A | N/A — quem muda a porção é o gerador, no serviço; provado em `ali` | — | — | — |
+| C02 Receita sem flexível continua mudando a porção | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-017.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Quando os flexíveis não bastam | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Quando os flexíveis não bastam | web | N/A | N/A — quem calcula é o gerador, no serviço; provado em `ali` | — | — | — |
 | C04 Trocar por uma receita com flexível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E2 | passou |
@@ -85,7 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E2 | 2026-12-28 | `0053e168d2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

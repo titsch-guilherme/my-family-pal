@@ -134,7 +134,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 | E10 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Menu` 115 de 115. C07, C08, C09 e C11 em `RfAliCardapio014Tests`; as três capturas `-flexivel` ficam para a janela do simulador |
 | E11 | 2026-12-28 | `9a91fa2a6` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#966; o ingrediente flexível muda no lugar da porção, até o triplo (r34): command-side 481 e query-side 357 |
-| E12 | 2026-12-28 | `0053e168d2` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#983; ajuste pela barra, com o total a preparar e o dia de cada pessoa: módulo `menu` do web-app 164 de 164; capturas do Cardápio no web refeitas |
+| E12 | 2026-12-28 | `732b0a66f4` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#983; ajuste pela barra, com o total a preparar e o dia de cada pessoa: módulo `menu` do web-app 197 de 197; capturas do Cardápio no web refeitas |
 
 ## 3. RNF verificados junto
 
