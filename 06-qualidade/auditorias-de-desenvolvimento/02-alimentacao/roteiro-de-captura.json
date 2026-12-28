@@ -2679,14 +2679,16 @@
    "rfs": [
     "RF-ALI-CARDAPIO-002",
     "RF-ALI-CARDAPIO-006",
-    "RF-ALI-RESTRICAO-004"
+    "RF-ALI-RESTRICAO-004",
+    "RF-ALI-CARDAPIO-016"
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-002:C01",
     "RF-ALI-CARDAPIO-006:C01",
     "RF-ALI-CARDAPIO-006:C02",
     "RF-ALI-RESTRICAO-004:C01",
-    "RF-ALI-RESTRICAO-004:C02"
+    "RF-ALI-RESTRICAO-004:C02",
+    "RF-ALI-CARDAPIO-016:C02"
    ],
    "descricao": "Gerar e substituir o rascunho",
    "plataformas": [
@@ -2743,7 +2745,8 @@
     "RF-ALI-CARDAPIO-018"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-CARDAPIO-002:C01",
+    "RF-ALI-CARDAPIO-018:C01"
    ],
    "descricao": "Gerando",
    "plataformas": [

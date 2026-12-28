@@ -4,7 +4,6 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
-import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.Load
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanNotice
@@ -42,22 +41,6 @@ class LostAnswerTest {
         vm.addSelected()
         advanceUntilIdle()
         assertEquals(before + listOf("face-pull", "plank"), world.workout(PULL1).exercises.map { it.exerciseId })
-    }
-
-    @Test
-    fun `DIV-2099 Adicionar ao treino pelo detalhe outra vez nao repete o exercicio`() = runTest(main.dispatcher) {
-        fun count() = world.store.workouts.values.sumOf { w -> w.exercises.count { it.exerciseId == "plank" } }
-        val before = count()
-        val vm = ExerciseDetailViewModel(world.exercises, world.workouts)
-        vm.load("plank", GUILHERME)
-        advanceUntilIdle()
-        world.answersLost = true
-        vm.addToWorkout()
-        advanceUntilIdle()
-        world.answersLost = false
-        vm.addToWorkout()
-        advanceUntilIdle()
-        assertEquals(before + 1, count())
     }
 
     @Test

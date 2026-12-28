@@ -26,6 +26,9 @@ public enum SignInOutcome: Equatable, Sendable {
     case restricted
     /// Blocked account (RF-IDF-AUTH-012): no session is created.
     case blocked
+    /// Only from `reauthenticate` (RF-IDF-AUTH-010 C08): Google refused, or it was another account. The live session goes on.
+    /// `failed` there is what says nothing about who signed in, such as no network.
+    case refused
 }
 
 /// Cognito refused the sign-in or the refresh because the account is blocked (RN-IDF-AUTH-013): the trigger that issues

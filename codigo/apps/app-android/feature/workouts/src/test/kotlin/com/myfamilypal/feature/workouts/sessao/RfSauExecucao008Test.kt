@@ -126,4 +126,28 @@ class RfSauExecucao008Test {
         assertEquals("no_sets", (assertIs<MfpResult.Failure>(r).error as MfpError.Validation).code)
         assertEquals(0, SessionRules.summary(s, w.clock.instant()).doneSets)
     }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - uma edição anterior ao início não conta`() = runTest {
+        val w = SessionWorld()
+        w.editWorkout()
+        w.clock.advance(60)
+        val s = w.logAll(w.sessions.swap(w.start(PULL1), 1, w.store.exercise("one-arm-dumbbell-row")!!), pullover)
+        val vm = summaryVm(w)
+        vm.open(s)
+        assertTrue(vm.ui!!.offersChanges)
+        w.clock.advance(60)
+        w.editWorkout()
+        assertFalse(w.sessions.offer(s).open, "edited after the start")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - sem opção marcada, nada a avisar`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), 0)
+        w.clock.advance(60)
+        w.editWorkout()
+        assertFalse(w.sessions.save(s).ok().workoutChanged)
+        assertTrue(w.sessions.save(w.logAll(w.start(PULL1), 0).also { w.clock.advance(60); w.editWorkout() }, SaveOptions(updateWorkout = true)).ok().workoutChanged)
+    }
 }

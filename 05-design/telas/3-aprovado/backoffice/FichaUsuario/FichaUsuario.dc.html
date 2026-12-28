@@ -122,7 +122,7 @@
               <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Liberar o MCP para {{p.nome}}?">
                 <p class="mfp-inline-confirm__title">Liberar o MCP para {{p.nome}}?</p>
                 <p class="mfp-inline-confirm__body">{{p.nome}} passa a ver no app como conectar um cliente de IA. Esse cliente recebe os dados que a pessoa consultar, inclusive os de saúde.</p>
-                <div class="mfp-field"><label class="mfp-field__label" for="mt-liberarMcp">Motivo</label><select class="mfp-field__input" id="mt-liberarMcp"><option>Teste com a equipe</option><option>Pedido do membro (caso 4821)</option><option>Outro</option></select></div>
+                <div class="mfp-field"><label class="mfp-field__label" for="mt-liberarMcp">Motivo</label><input class="mfp-field__input" id="mt-liberarMcp" maxlength="200" value="Teste com a equipe" autocomplete="off"></div>
                 <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p><div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancelMcp}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.liberarMcp}}">Confirmar</button></div>
               </section>
               </sc-if>
@@ -133,7 +133,7 @@
               <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Retirar o MCP de {{p.nome}}?">
                 <p class="mfp-inline-confirm__title">Retirar o MCP de {{p.nome}}?</p>
                 <p class="mfp-inline-confirm__body">Os clientes de IA conectados param na próxima chamada. Para usar de novo, é preciso liberar e conectar outra vez.</p>
-                <div class="mfp-field"><label class="mfp-field__label" for="mt-retirarMcp">Motivo</label><select class="mfp-field__input" id="mt-retirarMcp"><option>Pedido do membro (caso 4821)</option><option>Suspeita de uso indevido</option><option>Sem uso</option><option>Outro</option></select></div>
+                <div class="mfp-field"><label class="mfp-field__label" for="mt-retirarMcp">Motivo</label><input class="mfp-field__input" id="mt-retirarMcp" maxlength="200" value="Pedido do membro (caso 4821)" autocomplete="off"></div>
                 <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancelMcp}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.retirarMcp}}">Confirmar</button></div>
               </section>
               </sc-if>
@@ -224,7 +224,7 @@ class Component extends DCLogic {
     const mcpOn = s.mcpLiberado || s.retirarMcp || s.mcpSuporte;
     const admin = papel === 'admin', dep = quem === 'lia';
     const mcp = { temHistorico: quem === 'guilherme', on: mcpOn, off: !mcpOn, sit: mcpOn ? 'MCP liberado' : 'MCP não liberado', badge: 'mfp-badge ' + (mcpOn ? 'mfp-badge--success' : ''),
-      uso: s.mcpLiberado ? 'ainda não usou' : 'hoje, 12:40', clientes: s.mcpLiberado ? 'nenhum' : 'Claude', dependente: dep && admin,
+      uso: s.mcpLiberado ? 'ainda não usou' : 'hoje, 12:40', clientes: s.mcpLiberado ? 'nenhum' : '1', dependente: dep && admin,
       podeLiberar: !mcpOn && admin && !dep && !bloqueadoAny, podeRetirar: mcpOn && admin,
       historico: '../UsoDoAssistente/UsoDoAssistente.dc.html?state=mcpHistorico' + (admin ? '' : '&papel=' + papel) };
     const tempo = !!(s.linhaDoTempo || s.linhaDoTempoFiltrada);

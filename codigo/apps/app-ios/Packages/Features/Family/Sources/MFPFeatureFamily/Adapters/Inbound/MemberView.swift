@@ -81,7 +81,7 @@ struct MemberView: View {
         case .loading: ProgressView(T.commonLoading).frame(maxWidth: .infinity)
         case .failed: MfpEmptyState(T.memberNotFound, systemImage: "person.crop.circle.badge.questionmark", tone: .danger)
         case .ready(let c):
-            if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
+            if model.actionError != .reauthenticationRefused, let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
             if c.member.status == .pending { pending(c) }
             else if c.member.kind == .dependent { dependent(c) }
             else { adult(c) }
@@ -136,6 +136,8 @@ struct MemberView: View {
         header(c, name: c.own ? T.commonYou(name) : name, meta: T.familyMetaAdult(role), badge: MfpBadge(T.badgeActive, tone: .success),
                facts: [c.own ? c.profile.email.map { (T.adultEmail, $0) } : nil, (T.adultRole, role), (T.adultStatus, T.badgeActive),
                        c.own ? (T.adultFamily, familyName) : nil].compactMap { $0 })
+        // Under the card, as the prototype `reautenticacaoRecusada`.
+        if model.actionError == .reauthenticationRefused { MfpBanner(T.adultReauthRefused, tone: .danger) }
         if c.own && onlyAdmin && !onlyAdult { MfpBanner(T.adultOnlyAdminNote) }
         if c.own && onlyAdult { MfpBanner(T.adultOnlyAdultNote) }
 

@@ -148,7 +148,8 @@ sealed interface MfpRoute : NavKey {
         val placement: String? = null,
         val planName: String? = null,
     ) : MfpRoute
-    @Serializable data class ExerciseDetail(val exerciseId: String, val memberId: String? = null) : MfpRoute
+    /** [adding]: opened from the choice of exercises for a workout, so it offers "Adicionar ao treino". */
+    @Serializable data class ExerciseDetail(val exerciseId: String, val memberId: String? = null, val adding: Boolean = false) : MfpRoute
     @Serializable data class ExerciseHistory(val exerciseId: String, val memberId: String? = null) : MfpRoute
     @Serializable data class ExerciseCreate(val name: String? = null, val copyOf: String? = null, val workoutId: String? = null) : MfpRoute
 

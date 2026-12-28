@@ -178,6 +178,7 @@ struct ProfileView: View {
                     .font(MfpFont.bodySm)
                 }
                 .mfpCard()
+                if model.reauthRefused { MfpBanner(A.profileReauthRefused, tone: .danger) }
                 if model.error { MfpBanner(A.profileError, tone: .danger) }
                 MfpButton(A.profileSignOut, variant: .outline) { signingOut = true }
                 MfpButton(A.profileDelete, variant: .danger, busy: model.busy) { deleting = true }

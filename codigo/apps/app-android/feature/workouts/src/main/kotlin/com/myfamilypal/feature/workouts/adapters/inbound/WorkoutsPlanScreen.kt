@@ -218,7 +218,8 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
             }
         }
     }
-    if (o.member.dependent) MfpBanner(stringResource(R.string.workouts_guardian_banner, o.member.name), icon = WorkoutGlyphs.Info)
+    // Only to who looks after the dependent, not to the dependent with an account (DIV-2441).
+    if (o.member.dependent && o.member.id != o.viewer.memberId) MfpBanner(stringResource(R.string.workouts_guardian_banner, o.member.name), icon = WorkoutGlyphs.Info)
     o.activeSession?.let { a ->
         val time = "%d:%02d".format(a.startedAt.hour, a.startedAt.minute)
         OngoingBanner(

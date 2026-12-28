@@ -35,7 +35,7 @@ Abra `http://localhost:8000/telas/3-aprovado/backoffice/Busca/Busca.dc.html`. Pa
 
 | # | Tela | O que mostra | Estados | Requisitos |
 |---|---|---|---|---|
-| 1 | [Entrar](3-aprovado/backoffice/Entrar/README.md) | Login com passkey, primeiro acesso, código do autenticador, recuperação, autorização do cliente MCP, reautenticação, sessão encerrada | 8 | RF-BKO-ACESSO-001 a -005, -008; RF-BKO-MCP-001 |
+| 1 | [Entrar](3-aprovado/backoffice/Entrar/README.md) | Login com passkey, primeiro acesso, código do autenticador, recuperação, aprovação de uma ação pedida pelo MCP, reautenticação, sessão encerrada | 8 | RF-BKO-ACESSO-001 a -005, -008; RF-BKO-MCP-001 |
 | 2 | [Busca](3-aprovado/backoffice/Busca/README.md) | Busca de usuários e famílias com filtros | 4 | RF-BKO-VISAO-001; RF-BKO-ACESSO-007 |
 | 3 | [FichaUsuario](3-aprovado/backoffice/FichaUsuario/README.md) | Conta, família, linha do tempo e as ações sobre a conta (bloquear, encerrar sessões, exportar, excluir, liberar e retirar o MCP) | 16 | RF-BKO-VISAO-002, -006; RF-BKO-ACAO-001, -003, -007, -008, -009; RF-BKO-MCPMEM-001, -002 |
 | 4 | [FichaFamilia](3-aprovado/backoffice/FichaFamilia/README.md) | Membros, dados por módulo com revelação, uso do assistente, exceção de teto e pausa, ações sobre a família e os membros | 19 | RF-BKO-VISAO-003 a -005; RF-BKO-ACAO-002, -004 a -006, -009; RF-BKO-USOIA-003, -005, -007 |

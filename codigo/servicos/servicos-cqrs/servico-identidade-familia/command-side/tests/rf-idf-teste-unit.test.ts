@@ -14,6 +14,7 @@ const setup = (options: { enabled?: boolean; failFirstDeleteOf?: string } = {}) 
   const entries = new Map<string, TestAccountEntry>();
   const created: NewTestAccount[] = [];
   const dataDeleted: string[] = [];
+  const accesses: Array<[string, boolean]> = [];
   const clock = { current: new Date(NOW), now: () => new Date(clock.current) };
   let seq = 0;
   let failures = options.failFirstDeleteOf ? 1 : 0;
@@ -41,8 +42,9 @@ const setup = (options: { enabled?: boolean; failFirstDeleteOf?: string } = {}) 
       dataDeleted.push(userId);
       return true;
     },
+    setMcpAccess: async (...change) => void accesses.push(change),
   });
-  return { handlers, entries, created, dataDeleted, clock };
+  return { handlers, entries, created, dataDeleted, accesses, clock };
 };
 
 describe('RF-IDF-TESTE-001: criar conta de teste (casos de uso)', () => {
@@ -113,5 +115,22 @@ describe('RF-IDF-TESTE-004: apagar e expurgar contas de teste (casos de uso)', (
     s.entries.set('b', { userId: 'sub-adult', email: `e2e-b@${TEST_ACCOUNT_EMAIL_DOMAIN}`, createdAt: age });
     expect(await s.handlers.purge()).toEqual({ listed: 2, deleted: 2, failed: 0 });
     expect(s.dataDeleted).toEqual(['sub-adult', 'sub-linked']);
+  });
+});
+
+describe('RF-IA-MCP-009: liberar o MCP para uma conta de teste (casos de uso)', () => {
+  it('[RF-IA-MCP-009] C01 Liberar uma conta de teste: only the account that was asked, and only while test accounts are on', async () => {
+    const s = setup();
+    const { email, userId } = await s.handlers.create({ password: PASSWORD, displayName: 'Conta de Teste' });
+    expect(await s.handlers.setMcpAccess({ email, granted: true })).toEqual({ granted: true });
+    expect(s.accesses).toEqual([[userId, true]]);
+    await expect(setup({ enabled: false }).handlers.setMcpAccess({ email, granted: true })).rejects.toMatchObject({ code: 'test-accounts-disabled' });
+  });
+
+  it('[RF-IA-MCP-009] C02 Só conta de teste: another e-mail, or an account that is not there, changes nothing', async () => {
+    const s = setup();
+    for (const email of ['gui@example.com', `gui@${TEST_ACCOUNT_EMAIL_DOMAIN}`]) await expect(s.handlers.setMcpAccess({ email, granted: true })).rejects.toMatchObject({ status: 400 });
+    await expect(s.handlers.setMcpAccess({ email: `e2e-0123456789ab@${TEST_ACCOUNT_EMAIL_DOMAIN}`, granted: true })).rejects.toMatchObject({ status: 404 });
+    expect(s.accesses).toEqual([]);
   });
 });
