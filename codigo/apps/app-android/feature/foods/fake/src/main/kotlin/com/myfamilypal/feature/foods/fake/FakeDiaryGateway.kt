@@ -299,7 +299,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
                 if (key in seen || recent.size >= 20) return@forEach
                 seen += key
                 val food = if (kind == ItemKind.Food) foods().firstOrNull { it.foodId == e.sourceId } else null
-                recent += QuickItem(kind, e.sourceId!!, e.name, e.values, food?.verified == true, e.quantity, e.measureId, e.measureName, e.baseAmount, e.liquid, e.nutrients)
+                recent += QuickItem(kind, e.sourceId!!, e.name, e.unchangedValues, food?.verified == true, e.quantity, e.measureId, e.measureName, e.baseAmount, e.liquid, e.nutrients)
             }
         RecentAndFavorites(recent, familyFavorites())
     }

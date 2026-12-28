@@ -54,6 +54,11 @@ private fun Dish.listed() = ingredients.map { it.copy(recipeAmount = round2(it.r
 internal fun plannedIngredients(recipeId: String, portion: Double, adjusted: List<IngredientAmount> = emptyList()): List<DishIngredient> =
     recipeDish(recipeId, portion)!!.withAmounts(adjusted)!!.listed()
 
+/** What the entry is worth as the recipe has it, without the changed ingredients: logging it again from "Recentes" records that (DEC-2134). */
+internal val DiaryEntry.unchangedValues: Macros
+    get() = ingredients?.takeIf { all -> all.any { it.changed } }
+        ?.let { all -> rounded(Dish(1.0, all.map { it.copy(amount = it.recipeAmount) }).values) } ?: values
+
 /** RN-ALI-DIARIO-022: the entry with these amounts; at least one ingredient stays in the dish. */
 internal fun DiaryEntry.changeIngredients(changes: List<IngredientAmount>): DiaryEntry {
     val all = ingredients

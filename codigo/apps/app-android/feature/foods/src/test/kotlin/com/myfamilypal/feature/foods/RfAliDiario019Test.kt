@@ -17,6 +17,7 @@ import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
+import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.RecipeHit
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.core.common.MfpResult
@@ -121,6 +122,17 @@ class RfAliDiario019Test : FoodsScreenTest() {
         s.click("Escolher")
         s.click("Registrar 1 itens")
         assertEquals(LogItem.Recipe(CURRY, 1.0), sent.logged.last())
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-009) C02 em Recentes, o prato registrado com ajuste aparece como a receita, que é o que registrar por ali grava (DEC-2134)`() {
+        val gateway = s.world.gateway
+        val family = "familia-guilherme"
+        fun recent() = runBlocking { gateway.listRecentAndFavoriteItems(family, "guilherme") }.let { (it as MfpResult.Success).value }.recent.first { it.itemId == CURRY }
+        runBlocking { gateway.logFood(family, "guilherme", DIARY_TODAY, Meal.Dinner, listOf(LogItem.Recipe(CURRY, 2.0, listOf(IngredientAmount(RICE, 160.0))))) }
+        assertEquals(1486, s.world.state.diary.entries.last { it.entry.sourceId == CURRY }.entry.values.kcal.roundToInt())
+        assertEquals(1240, recent().values.kcal.roundToInt())
+        assertEquals(2.0, recent().lastQuantity)
     }
 
     @Test
