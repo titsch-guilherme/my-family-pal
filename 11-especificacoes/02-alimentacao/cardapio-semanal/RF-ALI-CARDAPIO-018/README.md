@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-CARDAPIO-018
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # RF-ALI-CARDAPIO-018 — Acompanhar a geração do cardápio
@@ -17,7 +17,7 @@ Requisito: [RF-ALI-CARDAPIO-018](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
