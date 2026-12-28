@@ -33518,14 +33518,14 @@
       "ssim": 0.9952,
       "layout": 1,
       "cor": 0.9982,
-      "conteudo": 0.6489,
+      "conteudo": 0.6491,
       "aderencia": 0.9973,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:46:20"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:16"
     },
     {
       "arquivo": "web-objetivos-arquivados-compact-escuro.png",
@@ -33702,14 +33702,14 @@
       "ssim": 0.9945,
       "layout": 1,
       "cor": 0.9988,
-      "conteudo": 0.7568,
+      "conteudo": 0.7565,
       "aderencia": 0.997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "89c3d9073f",
-      "comparado_em": "2026-12-27T23:49:14"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:18"
     },
     {
       "arquivo": "web-objetivos-criar-medida-compact-escuro.png",
@@ -33754,8 +33754,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "89c3d9073f",
-      "comparado_em": "2026-12-27T23:49:15"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:19"
     },
     {
       "arquivo": "web-objetivos-criar-tipo-compact-escuro.png",
@@ -33800,8 +33800,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "89c3d9073f",
-      "comparado_em": "2026-12-27T23:49:16"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:20"
     },
     {
       "arquivo": "web-objetivos-criar-valores-compact-escuro.png",
@@ -33840,14 +33840,14 @@
       "ssim": 0.9998,
       "layout": 1,
       "cor": 0.9999,
-      "conteudo": 0.651,
+      "conteudo": 0.652,
       "aderencia": 0.9999,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "89c3d9073f",
-      "comparado_em": "2026-12-27T23:49:18"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:22"
     },
     {
       "arquivo": "web-objetivos-dependente-compact-escuro.png",
@@ -34759,15 +34759,15 @@
       "diff_img": "diff-web-progresso-foco-compact.png",
       "ssim": 0.9997,
       "layout": 1,
-      "cor": 0.9998,
+      "cor": 0.9997,
       "conteudo": 0.695,
       "aderencia": 0.9998,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:46:38"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:23"
     },
     {
       "arquivo": "web-progresso-medidas-compact-escuro.png",
@@ -34996,8 +34996,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:46:40"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:24"
     },
     {
       "arquivo": "web-progresso-partida-compact-escuro.png",
@@ -35272,8 +35272,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "09665e56a0",
-      "comparado_em": "2026-12-26T06:46:44"
+      "sha": "0493641716",
+      "comparado_em": "2026-12-28T03:19:26"
     },
     {
       "arquivo": "web-progresso-um-registro-compact-escuro.png",
