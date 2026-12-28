@@ -1,0 +1,175 @@
+appId: ${APP_ID}
+name: "[RF-IDF-SENHA-001][RF-IDF-SENHA-007] 10 entrada com e-mail e troca da senha"
+tags:
+  - 01-identidade-e-familia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 10 — A entrada com e-mail e a troca da senha no perfil (módulo 01, Android). Caixa preta contra dev (ADR-0066).
+# O outro aparelho é a sessão do web-app, aberta e renovada pela API pública (scripts/sessao-em-outro-aparelho.js).
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-SENHA-001 · C01 Entrada para criar conta
+#   RF-IDF-SENHA-007 · C01 Item no perfil; C03 Trocar; C04 Senha atual errada
+# Criar a conta pela tela pede o código do e-mail, que a jornada não lê (ADR-0071): fica nos testes do app.
+# Só Android: no iPhone, o login por senha ainda não tem estas telas.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- evalScript: ${output.novaSenha = 'Nova' + output.conta.senha.split('').reverse().join('')}
+- runFlow: ../../subflows/abrir-app.yaml
+
+# A entrada oferece os dois caminhos e o link de criar conta.
+- assertVisible: "Continuar com Google"
+- scrollUntilVisible:
+    element: ".*Criar conta com e-mail"
+    direction: DOWN
+- assertVisible: "E-mail"
+- assertVisible: "Senha"
+- assertVisible: "Entrar com e-mail"
+- assertVisible: ".*Criar conta com e-mail"
+- takeScreenshot: ${PLAT}-e2e-01-10-entrada
+
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runScript:
+    file: ../../scripts/sessao-em-outro-aparelho.js
+    env:
+      PASSO: abrir
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+
+# O item fica junto de "Sair da conta" e "Excluir conta".
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+- assertVisible: "Trocar senha"
+- assertVisible: "Sair da conta"
+- takeScreenshot: ${PLAT}-e2e-01-10-item-no-perfil
+- tapOn: "Trocar senha"
+- extendedWaitUntil:
+    visible: "Você continua conectado aqui. Saímos da sua conta nos outros aparelhos."
+    timeout: 15000
+
+# Senha atual errada: o aviso aparece e nada muda.
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Senha atual"
+      TEXTO: "senha-errada-de-proposito-1!"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Nova senha"
+      TEXTO: ${output.novaSenha}
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Senha atual incorreta."
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-01-10-senha-atual-errada
+
+# Senha atual certa. O toque no fim da linha, antes do botão "Mostrar senha", põe o cursor no fim da senha errada.
+- tapOn:
+    text: "Senha atual"
+    index: 1
+    point: "80%,50%"
+- eraseText: 80
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Senha atual"
+      TEXTO: ${output.conta.senha}
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Senha trocada. Saímos da sua conta nos outros aparelhos."
+    direction: UP
+- takeScreenshot: ${PLAT}-e2e-01-10-senha-trocada
+
+# O outro aparelho saiu da conta; este continua, também depois de fechar e abrir o app.
+- runScript:
+    file: ../../scripts/sessao-em-outro-aparelho.js
+    env:
+      PASSO: conferir-encerrada
+- launchApp:
+    appId: ${APP_ID}
+    clearState: false
+- runFlow:
+    file: ../../subflows/sair-da-conta.yaml
+    env:
+      NOME: "Lia Teste"
+
+# A senha antiga não entra mais; a nova entra.
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "E-mail ou senha incorretos."
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.novaSenha}
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+
+# As falhas da senha atual contam para o bloqueio (RF-IDF-SENHA-006). A espera começa em 1 s na quinta falha e dobra a
+# cada nova: a jornada insiste até ela durar mais que uma volta. É o último passo, porque a conta fica bloqueada.
+- scrollUntilVisible:
+    element: "Trocar senha"
+    direction: DOWN
+- tapOn: "Trocar senha"
+- extendedWaitUntil:
+    visible: "Você continua conectado aqui. Saímos da sua conta nos outros aparelhos."
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Senha atual"
+      TEXTO: "senha-errada-de-proposito-1!"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Nova senha"
+      TEXTO: ${output.conta.senha}
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- repeat:
+    times: 15
+    while:
+      notVisible: "Muitas tentativas. Espere alguns minutos e tente de novo."
+    commands:
+      - tapOn: "Salvar"
+      - extendedWaitUntil:
+          visible: "Senha atual incorreta.|Muitas tentativas. Espere alguns minutos e tente de novo."
+          timeout: 30000
+- assertVisible: "Muitas tentativas. Espere alguns minutos e tente de novo."
+- takeScreenshot: ${PLAT}-e2e-01-10-muitas-tentativas
