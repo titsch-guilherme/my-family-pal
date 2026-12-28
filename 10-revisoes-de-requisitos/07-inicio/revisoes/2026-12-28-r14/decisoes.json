@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-28-r14",
+  "gerado_em": "2026-12-28T00:43:19",
+  "exportado_em": "2026-12-28T00:36:19Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decidido por mensagem no chat do projeto em 2026-12-28 00:36 UTC: \"Não precisa testar a expiração E2E pode mover para validar por testes mockados\" (DEC-2431). Vale só para a célula E2E de C02, C03 e C04; nenhum outro item desta rodada foi decidido.",
+  "itens": {
+    "CT:RF-INI-RESUMO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "40075bbae84c4398",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-002 · casos de teste",
+      "titulo": "Pilha de avisos que pedem ação"
+    }
+  }
+}

@@ -5,7 +5,7 @@ modulo: alimentacao
 telas: [alimentacao/Cardapio, alimentacao/Receitas, alimentacao/Diario]
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/fluxos, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/fluxos, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-27
 aprovado_em: 2026-12-12
 ---
 
@@ -14,18 +14,24 @@ aprovado_em: 2026-12-12
 | | |
 |---|---|
 | Módulo | Alimentação (cardápio e receitas) |
-| Telas | [Cardapio](../../../../telas/3-aprovado/alimentacao/Cardapio/README.md) (`semana`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`), [Receitas](../../../../telas/3-aprovado/alimentacao/Receitas/README.md) (`lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida`) |
-| Requisitos | FL-ALI-CARDAPIO-01 a FL-ALI-CARDAPIO-04, FL-ALI-RECEITA-01 a FL-ALI-RECEITA-03; RF-ALI-CARDAPIO-001 a -012; RF-ALI-RECEITA-001 a -009; RF-ALI-RESTRICAO-004, -005; RF-ALI-MACRO-007 |
+| Telas | [Cardapio](../../../../telas/3-aprovado/alimentacao/Cardapio/README.md) (`semana`, `vazio`, `montarInicio`, `montarDia`, `montarTodas`, `montarCopiar`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`), [Receitas](../../../../telas/3-aprovado/alimentacao/Receitas/README.md) (`lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida`) |
+| Requisitos | FL-ALI-CARDAPIO-01 a FL-ALI-CARDAPIO-05, FL-ALI-RECEITA-01 a FL-ALI-RECEITA-03; RF-ALI-CARDAPIO-001 a -018; RF-ALI-RECEITA-001 a -009; RF-ALI-RESTRICAO-004, -005; RF-ALI-MACRO-007 |
 
 ```
 Alimentação > Cardápio (abre aqui)   ‹ semana ›
    ├─ semana com cardápio ──▶ [Cardapio `semana`] cobertura das metas por pessoa + refeições do dia (MealCard com porções)
-   │        ├─ "…" na refeição ──▶ [`refeicao`] porções por membro, aviso de restrição de quem come
+   │        ├─ "…" na refeição ──▶ [`refeicao`] uma pessoa por vez: barra da porção e dos flexíveis, impacto no dia dela, aviso de restrição
    │        │        ├─ Trocar a receita ──▶ [Receitas `lista`] ──▶ escolhe ──▶ volta
    │        │        └─ Repetir em outros dias ──▶ [`duplicarRefeicao`]
    │        └─ ‹ ──▶ [`semanaPassada`] só consulta ──▶ "Repetir esta semana"
-   └─ semana vazia ──▶ [`vazio`] "Gerar cardápio" | "Repetir uma semana" [`duplicarSemana`]
-            ▼
+   └─ semana vazia ──▶ [`vazio`] "Montar passo a passo" | "Gerar cardápio" (atalho) | "Repetir uma semana" [`duplicarSemana`]
+            │                 └─ montagem parada ──▶ [`montarContinuar`] Continuar | Descartar
+            ├─ Montar passo a passo ──▶ [`montarInicio`] ──▶ [`montarDia`] segunda a domingo ──▶ [`montarResumo`] ──▶ "Criar cardápio" ──▶ [`rascunho`]
+            │                 │              ├─ Ver todas ──▶ [`montarTodas`]              └─ já tem cardápio ──▶ [`montarSubstituir`]
+            │                 │              ├─ Copiar do dia anterior ──▶ [`montarCopiar`]
+            │                 │              └─ Repetir em outros dias ──▶ [`montarRepetir`]
+            │                 └─ em qualquer dia, "Completar com o app" ──▶ [`montarCompletando`] ──▶ [`montarResumo`]
+            ▼ Gerar cardápio
        [`gerar`] lanche da noite, substituir rascunho
             ▼
        [`gerando`] ──▶ [`rascunho`] ──▶ metas não fecham ──▶ [`avisos`] (Receitas | meta do membro)
@@ -45,7 +51,7 @@ Receitas
 
 ## Telas grandes
 
-A partir de `expanded`, a cobertura das metas fica à esquerda e as refeições à direita; nas receitas, os cartões vão a duas e três colunas.
+A partir de `expanded`, a cobertura das metas fica à esquerda e as refeições à direita, também no passo a passo; nas receitas, os cartões vão a duas e três colunas.
 
 ## Critério para aprovar
 
