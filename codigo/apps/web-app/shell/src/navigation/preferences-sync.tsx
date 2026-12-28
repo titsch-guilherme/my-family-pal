@@ -1,6 +1,6 @@
 // Connects the member preferences store (@mfp/web-navigation, ADR-0070) to servico-identidade-familia while there is a
 // session: reads QRY-GetMyPreferences when the session starts and when the tab comes back online, sends
-// CMD-UpdateMyPreferences for each change. Signing out forgets the preferences (they belong to the account).
+// CMD-UpdateMyPreferences for each change. Without a session this tab forgets the preferences (they belong to the account).
 
 import { useSession } from '@mfp/web-auth/react';
 import { command, query } from '@mfp/web-networking';
@@ -21,7 +21,8 @@ export function MemberPreferencesSync() {
 
   useEffect(() => {
     if (!subject) {
-      configureMemberPreferences(null);
+      // Also when the session only expired: the same person finds what was not sent (DIV-2501). Signing out erases it (`device-data.ts`).
+      configureMemberPreferences(null, { keepUnsent: true });
       return;
     }
     const backend: PreferencesBackend = {

@@ -31,6 +31,13 @@ export interface ReadYourWrites {
    */
   read<T>(aggregateId: string | undefined, read: (minVersion: number | undefined) => Promise<T>, signal?: AbortSignal): Promise<T>;
   /**
+   * The same for a read that learns only from its answer which aggregate it is about (GetMyContext: the own account).
+   * The first read goes out plain; when `idOf` its answer is an aggregate this session wrote and that answer may be from
+   * before the write, it is read again with the version. That includes a version another read waited for and forgot, or a
+   * command that landed, while the first one travelled.
+   */
+  readOwn<T>(idOf: (answer: T) => string | undefined, read: (minVersion: number | undefined) => Promise<T>, signal?: AbortSignal): Promise<T>;
+  /**
    * The same for a read of many aggregates (a list), for services whose aggregate is the document (health, DEC-900): the
    * versions this session wrote of the aggregates `select` takes (at most 50, the newest writes) go in the read, and are
    * forgotten on the first read that answers or when the waits run out. With none, one plain read. A write that lands
@@ -86,6 +93,24 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
     caughtUp();
     return plain();
   };
+  const readOne = <T>(aggregateId: string | undefined, read: (minVersion: number | undefined) => Promise<T>, signal?: AbortSignal): Promise<T> => {
+    if (!aggregateId) return read(undefined);
+    let asked: number | undefined;
+    const attempt = async () => {
+      for (;;) {
+        const before = latest.get(aggregateId);
+        asked = written.get(aggregateId);
+        const answer = await read(asked);
+        if (latest.get(aggregateId) === before) return answer;
+      }
+    };
+    return waiting(
+      attempt,
+      () => asked !== undefined && forget(aggregateId, asked),
+      () => read(undefined),
+      signal,
+    );
+  };
   return {
     record(versions) {
       if (!versions || versions.length === 0) return false;
@@ -100,23 +125,14 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
       return true;
     },
     minVersion: (aggregateId) => (aggregateId ? written.get(aggregateId) : undefined),
-    async read(aggregateId, read, signal) {
-      if (!aggregateId) return read(undefined);
-      let asked: number | undefined;
-      const attempt = async () => {
-        for (;;) {
-          const before = latest.get(aggregateId);
-          asked = written.get(aggregateId);
-          const answer = await read(asked);
-          if (latest.get(aggregateId) === before) return answer;
-        }
-      };
-      return waiting(
-        attempt,
-        () => asked !== undefined && forget(aggregateId, asked),
-        () => read(undefined),
-        signal,
-      );
+    read: readOne,
+    async readOwn(idOf, read, signal) {
+      const waited = new Set(written.keys());
+      const before = new Map(latest);
+      const first = await read(undefined);
+      const id = idOf(first);
+      const mayBeOld = id !== undefined && (waited.has(id) || latest.get(id) !== before.get(id));
+      return mayBeOld ? readOne(id, read, signal) : first;
     },
     async readMany(select, read, signal) {
       // Map order is insertion order and `record` re-inserts a newer version, so the newest writes are the last ones.

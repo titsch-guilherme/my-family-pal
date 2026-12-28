@@ -237,7 +237,8 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
         let rest = PreferencesUpdate(navigationOrder: ahead(navigationOrder, remote.navigationOrder),
                                      homeShortcuts: ahead(homeShortcuts, remote.homeShortcuts),
                                      firstStepsDismissed: ahead(firstStepsDismissed, remote.firstStepsDismissed),
-                                     language: ahead(language, remote.language), units: ahead(units, remote.units), notices: left)
+                                     language: ahead(language, remote.language), units: ahead(units, remote.units),
+                                     restSound: ahead(restSound, remote.restSound), notices: left)
         return rest == PreferencesUpdate() ? nil : rest
     }
 }

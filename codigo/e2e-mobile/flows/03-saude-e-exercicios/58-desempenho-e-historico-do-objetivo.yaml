@@ -12,7 +12,7 @@ onFlowComplete:
 # peso das últimas semanas e registra o peso da dependente. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-SAU-OBJETIVO-002  · C03 Desempenho; C06 Outro objetivo da mesma medida (só Android)
+#   RF-SAU-OBJETIVO-002  · C03 Desempenho; C06 Outro objetivo da mesma medida
 #   RF-SAU-PROGRESSO-001 · C03 Valor inválido
 #   RF-SAU-PROGRESSO-002 · C01 Gráfico; C02 Lista
 #   RF-SAU-PROGRESSO-005 · C03 Com objetivo ativo da mesma medida
@@ -114,6 +114,12 @@ onFlowComplete:
     timeout: 20000
 
 # Vazio não se salva, e zero é recusado com o motivo (PROGRESSO-001 C03).
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Peso · sem prazo"
 - tapOn: "Peso · sem prazo"
 - extendedWaitUntil:
     visible: "Registrar peso"
@@ -139,6 +145,10 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-58-valor-invalido
 
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn: "Fechar"
 - tapOn:
     text: "Descartar"
@@ -152,6 +162,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: ".*valor de partida"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: ".*valor de partida"
 - tapOn: ".*valor de partida"
 - extendedWaitUntil:
     visible: "Partida do objetivo.*"
@@ -195,6 +211,10 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
     when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
+    when:
       platform: Android
     commands:
       - runFlow:
@@ -219,6 +239,12 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Reta final: 0% concluído"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Reta final"
 - tapOn: "Reta final"
 - extendedWaitUntil:
     visible: "Registrar peso"
@@ -227,11 +253,19 @@ onFlowComplete:
 - tapOn: "Peso, kg"
 - inputText: "79"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn:
     text: "Ex\\.: depois do treino|Nota.*"
     index: -1
 - inputText: "Depois da corrida"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - assertNotVisible: "Em qual.*"
 - tapOn: "Salvar registro"
 - extendedWaitUntil:
@@ -245,6 +279,12 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-58-dois-objetivos
 
 # O gráfico vai da partida ao último registro, com o alvo; a lista traz valor, data e nota (PROGRESSO-002 C01, C02).
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Chegar a 78 kg"
 - tapOn: "Chegar a 78 kg"
 - extendedWaitUntil:
     visible: "Peso: de 86,0 kg em .* a 79,0 kg em .*; alvo 78(,0)? kg"
@@ -254,6 +294,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Ver os 8 registros"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Ver os 8 registros"
 - tapOn: "Ver os 8 registros"
 - scrollUntilVisible:
     element: ".*nota: Depois da corrida"
@@ -345,6 +391,79 @@ onFlowComplete:
           element: "Bia"
           direction: UP
 
+# Só iPhone (OBJETIVO-002 C06): mais um objetivo de peso, com partida de 81 kg e 79 kg no último registro. Os dois mostram
+# 81 kg, e o primeiro ganha esse registro: são nove. A partida igual ao último registro, que não se repete, é a do "Reta
+# final" (os oito registros acima). No Android fica com a jornada dele.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Novo objetivo"
+          timeout: 20000
+      - waitForAnimationToEnd
+      - tapOn: "Novo objetivo"
+      - runFlow:
+          file: ../../subflows/objetivo-escolher-tipo.yaml
+          env:
+            TIPO: "Peso corporal"
+      - extendedWaitUntil:
+          visible: "PASSO 3 DE 3.*"
+          timeout: 5000
+      - waitForAnimationToEnd
+      # O campo já vem com o último registro.
+      - runFlow:
+          file: ../../subflows/trocar-valor-do-objetivo.yaml
+          env:
+            CAMPO: "Valor de partida, kg"
+            VALOR: "81"
+      - tapOn: "Alvo, kg"
+      - inputText: "75"
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+      - scrollUntilVisible:
+          element: "Criar objetivo"
+          direction: DOWN
+      - tapOn: "Criar objetivo"
+      - extendedWaitUntil:
+          visible: "Chegar a 75 kg: 0% concluído"
+          timeout: 20000
+      - extendedWaitUntil:
+          notVisible: "Objetivo criado.*"
+          timeout: 15000
+      - waitForAnimationToEnd
+      - runFlow:
+          file: ../../subflows/levar-ao-meio.yaml
+          env:
+            ELEMENTO: "Chegar a 75 kg"
+      - tapOn: "Chegar a 75 kg"
+      - extendedWaitUntil:
+          visible: "Atual, 81,0 kg"
+          timeout: 20000
+      - runFlow: ../../subflows/voltar.yaml
+      - scrollUntilVisible:
+          element: "Chegar a 78 kg: 6[23]% concluído"
+          direction: DOWN
+      - runFlow:
+          file: ../../subflows/levar-ao-meio.yaml
+          env:
+            ELEMENTO: "Chegar a 78 kg"
+      - tapOn: "Chegar a 78 kg"
+      - extendedWaitUntil:
+          visible: "Atual, 81,0 kg"
+          timeout: 20000
+      - takeScreenshot: ${PLAT}-e2e-03-58-partida-de-outro-objetivo
+      - scrollUntilVisible:
+          element: "Ver os 9 registros"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Voltar"
+          direction: UP
+      - runFlow: ../../subflows/voltar.yaml
+      - scrollUntilVisible:
+          element: "Bia"
+          direction: UP
+
 # A responsável registra 54,2 kg no objetivo da Bia, e o registro diz quem registrou (PROGRESSO-006 C01).
 - extendedWaitUntil:
     visible: "Bia"
@@ -370,6 +489,10 @@ onFlowComplete:
 - tapOn: "Alvo, kg"
 - inputText: "52"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/conferir-teclado-fechado.yaml
 - scrollUntilVisible:
     element: "Criar objetivo"
     direction: DOWN
