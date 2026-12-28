@@ -1,3 +1,4 @@
+export { accountOfSession, sameAccount, type Account } from './account.ts';
 export {
   ANONYMOUS,
   UNKNOWN,

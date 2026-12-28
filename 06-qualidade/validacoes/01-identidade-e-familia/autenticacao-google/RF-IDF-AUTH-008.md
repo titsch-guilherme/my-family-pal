@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-IDF-AUTH-008 Sair da conta
@@ -46,8 +46,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E7 | passou |
-| C01 Sair da conta | web | componente (o que fica no aparelho, DIV-2120) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008.test.tsx` | Local (Vitest) | E7 | passou |
+| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Sair da conta | web | componente (o que fica no aparelho, DIV-2120) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Sair da conta | web | componente (outra conta depois de a sessão expirar, DIV-2500) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008-outra-conta.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Sair da conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Sair da conta | and | mockado (tela no Robolectric Compose) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth008Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Sair da conta | and | E2E (Maestro caixa preta contra dev: sem conexão, e outra conta entra depois) | `codigo/e2e-mobile/flows/01-identidade-e-familia/08-sair-sem-conexao.yaml` | dev | E9 | passou |
@@ -57,7 +58,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E7 | passou |
+| C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E12 | passou |
 | C02 Sair da conta não é sair da família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Sair da conta não é sair da família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E4 | passou |
 
@@ -77,6 +78,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-27 | `0f73274866` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#897 (branch `claude/sair-sem-conexao-android`), DIV-2165, DIV-2166 e DIV-2210; suíte JVM do app inteira, 3.580 testes, nenhum falhou; capturas `login`, `termos`, `perfil-proprio`, `sair-conta` e `criar-familia` refeitas, todas em 95% ou mais do protótipo. Prova no aparelho na E9 |
 | E9 | 2026-12-27 | `74e5f51939` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#897; jornadas `01/08-sair-sem-conexao` (nova: sai em modo avião e entra com outra conta), `01/01-primeiro-acesso`, `01/07-o-que-o-dependente-com-conta-faz` e `00/01-navegacao-e-dados`, 4 de 4. No mesmo commit, a suíte JVM do app inteira: 3.582 testes, nenhum falhou |
 | E10 | 2026-12-26 | `9899f4db3` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; a conta seguinte não vê o que ficou na memória do app (DIV-1995): Início 59, Receitas 63, Alimentos 201, Cardápio 100 e Família 249. `SignOutCleanupTests` do app Mock ainda por rodar no simulador |
+| E11 | 2026-12-28 | `ed9bccdb0` | Local Linux (nuvem): Vitest (web-app) | passou | PR da branch `claude/project-thread-uzxwnb`, DIV-2500; web: shell 220, conta 49, família 230, web-auth 72, web-runtime 7, e os outros módulos sem falha |
+| E12 | 2026-12-28 | `84fa02eb3` | Local Linux (nuvem): Vitest (web-app) e Chromium com o build de produção e API simulada | passou | PR titsch-guilherme/my-family-pal#1009, DIV-2500 e DIV-2501, com o caso de duas abas; web: shell 223, conta 49, família 230, web-auth 75, web-runtime 7, e os outros módulos sem falha |
 
 ## 3. RNF verificados junto
 

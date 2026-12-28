@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-FAMILIA-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-IDF-FAMILIA-002 Tela Família (gerenciar membros)
@@ -17,35 +17,35 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-FAMILIA-002` | `dbcd7165af8f4e18` | E1 | — |
-| Cenário | `Lista vista por um administrador` | `b382db48e88d0ef1` | E1 | — |
-| Cenário | `Lista vista por um membro sem papel de administrador` | `a78092a8e8231b94` | E5 | — |
-| Cenário | `Abrir um membro` | `605043a7c40148b5` | E1 | — |
-| RN | `RN-IDF-FAMILIA-010` | `7b97a7ee482d8d00` | E5 | — |
-| Contrato | `codigo/contratos/family/queries/GetFamily.v1.json` | `0cb02caa6deee1dc` | E1 | — |
-| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` | E1 | — |
-| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `6aa6900c4ade182c` | E10 | and, id-fam |
-| Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` | E7 | — |
-| Tela | `identidade-e-familia/FamiliaAdaptativa` | `f29d7d815201484e` | E6 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E8 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Card` | `b02205848c0fef54` | E1 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E3 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E10 | and |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E8 | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` | E5 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-FAMILIA-002` | `dbcd7165af8f4e18` | E1 |
+| Cenário | `Lista vista por um administrador` | `b382db48e88d0ef1` | E1 |
+| Cenário | `Lista vista por um membro sem papel de administrador` | `a78092a8e8231b94` | E5 |
+| Cenário | `Abrir um membro` | `605043a7c40148b5` | E1 |
+| RN | `RN-IDF-FAMILIA-010` | `7b97a7ee482d8d00` | E5 |
+| Contrato | `codigo/contratos/family/queries/GetFamily.v1.json` | `c078b11a577883e9` | E11 |
+| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `e84e018c307ba105` | E11 |
+| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `013acaf2c66fa9e1` | E11 |
+| Tela | `identidade-e-familia/Familia` | `316ea26f902e08a8` | E11 |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `79d664624b35df89` | E11 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E8 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E11 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E3 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E11 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E8 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E11 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `e301676c803ad211` | E11 |
 
 ## 1. Critérios de aceite → testes
 
@@ -53,19 +53,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Lista vista por um administrador | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts` | Local (Vitest) | E8 | passou |
-| C01 Lista vista por um administrador | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E10 | passou |
-| C01 Lista vista por um administrador | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C01 Lista vista por um administrador | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C02 Lista vista por um membro sem papel de administrador | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts` | Local (Vitest) | E8 | passou |
-| C02 Lista vista por um membro sem papel de administrador | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E10 | passou |
-| C02 Lista vista por um membro sem papel de administrador | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C02 Lista vista por um membro sem papel de administrador | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C02 Lista vista por um membro sem papel de administrador | ios | mockado (tela com ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseScreenTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C03 Abrir um membro | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts` | Local (Vitest) | E8 | passou |
-| C03 Abrir um membro | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E10 | passou |
-| C03 Abrir um membro | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C03 Abrir um membro | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Lista vista por um administrador | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts` | Local (Vitest) | E11 | passou |
+| C01 Lista vista por um administrador | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Lista vista por um administrador | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | CI ci-app-android | E11 | passou |
+| C01 Lista vista por um administrador | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Lista vista por um membro sem papel de administrador | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts` | Local (Vitest) | E11 | passou |
+| C02 Lista vista por um membro sem papel de administrador | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 Lista vista por um membro sem papel de administrador | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | CI ci-app-android | E11 | passou |
+| C02 Lista vista por um membro sem papel de administrador | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Lista vista por um membro sem papel de administrador | ios | mockado (tela com ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C03 Abrir um membro | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts` | Local (Vitest) | E11 | passou |
+| C03 Abrir um membro | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C03 Abrir um membro | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | CI ci-app-android | E11 | passou |
+| C03 Abrir um membro | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
 
 ## 2. Execuções
 
@@ -84,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, web, depois da mudança do Sheet e do ActionDock |
 | E9 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
 | E10 | 2026-12-17 | `879c7c6b8` | Local macOS: Vitest, swift test e capturas no simulador (iOS) | passou | PR dos casos do iPhone (branch `claude/project-thread-n2oaao`); iOS: core 86, família 187, conta 30 e 115 capturas; web: família 162, conta 19, web-auth 20, shell 80, ui-web 84 e teclado 16 |
+| E11 | 2026-12-28 | `be96dd7fc` | Local Linux: Vitest e Playwright (serviço, web-app); CI ci-app-android (Android); Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#1005. Neste PR: serviço 297 command-side e 192 query-side; web família 240, conta 49, shell 215, ui-web 138, web-auth 72, Início 176 e teclado 25; capturas do web `familia-admin`, `familia-membro` e `membro-adulto` refeitas, de 99,2% a 100%. O PR não muda o Android nem o iPhone, e a prova deles vem de antes: Android, [ci-app-android na main em `8c3ea942f`](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52238860265) e capturas de 27/12 em `b4dd7a18ef`; iPhone, família 260 em `178650638` (titsch-guilherme/my-family-pal#916) e capturas de 27/12 em `109fc596ce`. Os contratos da família são os mesmos nesses SHAs |
 
 ## 3. RNF verificados junto
 
@@ -105,6 +106,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E8 |
 | V8 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03 | — | E9 |
 | V9 | 2026-12-17 | só ios, web: Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` f70e0f03→6aa6900c; Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E10 |
+| V10 | 2026-12-28 | Contrato `codigo/contratos/family/queries/GetFamily.v1.json` 0cb02caa→c078b11a; Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` 0f942220→e84e018c; Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` 6aa6900c→013acaf2; Tela `identidade-e-familia/Familia` c992c05b→316ea26f; Tela `identidade-e-familia/FamiliaAdaptativa` f29d7d81→79d66462; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and; Componente `Snackbar` 40edabe7→4043294f; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` 4c52b2b7→e301676c | C01, C02, C03 | — | E11 |
 
 ## 5. Critérios retirados
 

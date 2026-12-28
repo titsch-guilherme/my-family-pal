@@ -7,6 +7,7 @@
 // The password sign-in goes through the handler too (`/password`, DEC-355); without it, straight to the Cognito API.
 // The PKCE pair + state stay in sessionStorage only during the redirect (not a token) and are deleted in the callback.
 
+import { accountOf, accountOfSession, sameAccount, type Account } from './account.ts';
 import { createInMemorySessionStore } from './in-memory-session-store.ts';
 import { buildAuthorizeUrl, createPkcePair, decodeJwtPayload, generateState } from './pkce.ts';
 import type { Session, SessionProvider, SignInOptions } from './session.ts';
@@ -67,12 +68,6 @@ interface PendingLogin {
   readonly addPasskey?: true;
   /** A reauthentication: the only account that may come back. */
   readonly account?: Account;
-}
-
-/** Whose token it is. `userId` is the same in every way of signing in; an old token may have only the `subject`. */
-interface Account {
-  readonly userId?: string;
-  readonly subject?: string;
 }
 
 interface TokenResponse {
@@ -185,6 +180,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   // Tokens of the password sign-in come from the Cognito API and are refreshed through it, not through /oauth2/token.
   let refreshThroughApi = false;
   let refreshing: Promise<string | null> | null = null;
+  let withheld = false;
   const handlerUrl = options.tokenHandlerUrl?.replace(/\/+$/, '');
   // Set when the sign-in had to bypass the handler: the session then renews with the refresh token in memory.
   let renewInMemory = false;
@@ -389,12 +385,19 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
 
     async getAccessToken() {
       const { session } = store.getSnapshot();
-      if (!session) return null;
+      if (!session || withheld) return null;
       if (session.expiresAt - skew > now()) return session.accessToken;
       refreshing ??= refresh().finally(() => {
         refreshing = null;
       });
-      return refreshing;
+      const token = await refreshing;
+      // Someone else signed in on another tab, which shares the cookie: what the previous person asked does not go as them.
+      const renewed = store.getSnapshot().session;
+      return renewed && !withheld && sameAccount(accountOfSession(session), accountOfSession(renewed)) ? token : null;
+    },
+
+    withholdTokens() {
+      withheld = true;
     },
 
     signIn,
@@ -542,17 +545,5 @@ function linkedToGoogle(identities: unknown): boolean {
     return false;
   }
 }
-
-function accountOf(accessToken: string): Account {
-  try {
-    const { sub, 'mfp:uid': userId } = decodeJwtPayload(accessToken);
-    return { ...(typeof userId === 'string' ? { userId } : {}), ...(typeof sub === 'string' ? { subject: sub } : {}) };
-  } catch {
-    return {};
-  }
-}
-
-const sameAccount = (a: Account, b: Account): boolean =>
-  (a.userId !== undefined && a.userId === b.userId) || (a.subject !== undefined && a.subject === b.subject);
 
 const subjectOf = (accessToken: string): string => accountOf(accessToken).subject ?? 'unknown';
