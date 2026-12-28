@@ -3,7 +3,7 @@
 
 import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit, Suggestion } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
@@ -55,7 +55,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
 
   return {
     async getContext(call) {
-      const me = await get<MyContext>('family', 'GetMyContext', {}, call);
+      const me = await readMyContext<MyContext>(client, call?.signal);
       if (!me.family) return null;
       const { familyId, memberId, kind, role } = me.family;
       let failed = false;

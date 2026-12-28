@@ -2171,17 +2171,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-voltouDaCriacao-compact-light-web.png",
       "diff_img": "diff-web-dados-voltou-da-criacao-compact.png",
-      "ssim": 0.9906,
+      "ssim": 0.9882,
       "layout": 1,
-      "cor": 0.9971,
-      "conteudo": 0.8185,
-      "aderencia": 0.9947,
+      "cor": 0.9972,
+      "conteudo": 0.8187,
+      "aderencia": 0.9935,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "93f60180d",
-      "comparado_em": "2026-12-24T12:15:28"
+      "sha": "07ebd7a64e",
+      "comparado_em": "2026-12-28T06:18:52"
     },
     {
       "arquivo": "web-nav-barra-compact-escuro.png",

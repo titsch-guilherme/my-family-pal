@@ -1,5 +1,7 @@
 import Foundation
+import SwiftUI
 import Testing
+import ViewInspector
 @testable import MFPFeatureWorkouts
 
 @Suite struct RfSauTreino012Tests {
@@ -115,12 +117,89 @@ import Testing
         let order = DragOrder()
         for i in 0..<3 { order.place(i, top: CGFloat(i) * 73, height: 73) }
         order.start(1)
-        order.by(10)
+        order.by(CGSize(width: 0, height: 10))
         #expect(order.preview(3) == [0, 1, 2])
         #expect(order.drop(3) == nil)
         order.start(0)
-        order.by(160)
+        order.by(CGSize(width: 0, height: 160))
         #expect(order.preview(3) == [1, 2, 0])
         #expect(order.drop(3) == 2)
+    }
+
+    /// Three places of 73 pt; the second is a superset of two rows. The text of each row starts after the handle, at 40 pt.
+    /// `slides`: where the finger goes, one step after the other.
+    private func held(_ index: Int, slides: CGSize..., before: (DragOrder) -> Void = { _ in }) -> DragOrder {
+        let order = DragOrder()
+        before(order)
+        for (i, top) in [0, 73, 219].enumerated() { order.place(i, top: CGFloat(top), height: i == 1 ? 146 : 73) }
+        for (i, id) in Self.ids.enumerated() { order.row(id, frame: Self.frame(i)) }
+        order.start(index)
+        for slide in slides { order.by(slide) }
+        return order
+    }
+
+    private static let ids = ["a", "b", "c", "d"]
+    private static func frame(_ row: Int) -> CGRect { CGRect(x: 40, y: CGFloat(row) * 73, width: 260, height: 73) }
+    private static let onA = CGPoint(x: 100, y: 30)
+
+    @Test("[RF-SAU-TREINO-012] C01 Segurar um exercício e soltar sem arrastar abre esse exercício (DIV-2335)")
+    func holdWithoutDragging() {
+        #expect(held(0).release(3, ids: Self.ids, at: Self.onA) == .opens("a"))
+        #expect(held(0, slides: CGSize(width: 3, height: 6)).release(3, ids: Self.ids, at: Self.onA) == .opens("a"))
+        // In a superset, the exercise under the finger and not the first of the group.
+        #expect(held(1).release(3, ids: Self.ids, at: CGPoint(x: 100, y: 170)) == .opens("c"))
+    }
+
+    @Test("[RF-SAU-TREINO-012] C01 Arrastar não abre o exercício, nem devolver ao lugar o que foi arrastado, nem segurar a alça")
+    func dragOpensNothing() {
+        #expect(held(0, slides: CGSize(width: 0, height: 200)).release(3, ids: Self.ids, at: Self.onA) == .moves(to: 2))
+        #expect(held(0, slides: CGSize(width: 0, height: 20)).release(3, ids: Self.ids, at: Self.onA) == .stays)
+        #expect(held(0, slides: CGSize(width: 0, height: 200), CGSize(width: 0, height: 2)).release(3, ids: Self.ids, at: Self.onA) == .stays)
+        #expect(held(0, slides: CGSize(width: 60, height: 0), .zero).release(3, ids: Self.ids, at: Self.onA) == .stays)
+        #expect(held(0).release(3, ids: Self.ids, at: CGPoint(x: 10, y: 30)) == .stays)
+        #expect(held(0).release(3, ids: Self.ids, at: nil) == .stays)
+    }
+
+    @Test("[RF-SAU-TREINO-012] C01 Depois de remover um exercício ou trocar de dia, segurar abre o que está à mostra (DIV-2335)")
+    func forgetsWhatLeft() {
+        // Many rows that left, all over "a": a search through every known row would find one of them.
+        let order = held(0, before: { order in (0..<50).forEach { order.row("old-\($0)", frame: Self.frame(0)) } })
+        #expect(order.release(3, ids: Self.ids, at: Self.onA) == .opens("a"))
+    }
+
+    @Test("[RF-SAU-TREINO-012] C02 Depois de mover pelo menu, segurar abre o exercício que veio para o lugar (DIV-2335)")
+    func followsTheItemOfTheRow() async throws {
+        let order = DragOrder(), shown = ShownItems()
+        let view = DragRows(order: order, shown: shown)
+        ViewHosting.host(view: view, size: CGSize(width: 300, height: 146))
+        defer { ViewHosting.expel() }
+        func opened(_ y: CGFloat) -> DragOrder.Release {
+            order.start(0)
+            return order.release(2, ids: shown.ids, at: CGPoint(x: 100, y: y))
+        }
+        try await eventually { opened(30) == .opens("a") && opened(100) == .opens("b") }
+        // The rows stay where they are: only the items change places.
+        shown.ids = ["b", "a"]
+        try await eventually { opened(30) == .opens("b") && opened(100) == .opens("a") }
+    }
+
+    private func eventually(_ holds: () -> Bool) async throws {
+        for _ in 0..<100 where !holds() { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(holds())
+    }
+}
+
+@Observable @MainActor private final class ShownItems { var ids = ["a", "b"] }
+
+/// Rows whose identity is the place, as in the list of the day.
+private struct DragRows: View {
+    let order: DragOrder
+    let shown: ShownItems
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(shown.ids.indices, id: \.self) { i in Color.clear.frame(width: 300, height: 73).dragRow(order, id: shown.ids[i]) }
+        }
+        .coordinateSpace(.named(DragOrder.space))
     }
 }

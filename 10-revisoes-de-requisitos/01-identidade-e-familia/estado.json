@@ -6045,13 +6045,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-054: textos já aprovados, só com o destino do Android",
+          "regra": "DEC-054: o texto já aprovado ganha o destino do iPhone, como no web e no Android",
           "divergencias": [
-            "DIV-2366"
+            "DIV-2442"
           ],
-          "hash": "22bd9fdcdb7f5cd3",
+          "hash": "2f8bbccdb0fe7d58",
           "hash_anterior": "4c4864be41234b3f",
-          "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do Android); DIV-2366"
+          "feedback": "correção mecânica (DEC-054: o texto já aprovado ganha o destino do iPhone, como no web e no Android); DIV-2442"
         },
         {
           "rodada": "2026-12-26-r37",
@@ -6063,8 +6063,8 @@
           "divergencias": [
             "DIV-2137"
           ],
-          "hash": "1f73b119f9c9f89b",
-          "hash_anterior": "22bd9fdcdb7f5cd3",
+          "hash": "bf437227f034a526",
+          "hash_anterior": "2f8bbccdb0fe7d58",
           "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do iPhone); DIV-2137"
         }
       ],
@@ -6073,7 +6073,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1f73b119f9c9f89b"
+      "hash": "bf437227f034a526"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

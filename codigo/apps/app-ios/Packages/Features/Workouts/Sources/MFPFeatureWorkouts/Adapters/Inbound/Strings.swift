@@ -333,6 +333,7 @@ enum T {
     static var workoutsDeletePlan: String { pick("Excluir plano de treino", "Delete workout plan") }
     static func workoutsDeletePlanBody(_ workouts: String) -> String { pick("O plano de treino some dos planos guardados. Os \(workouts) e as sessões ficam, em Treinos livres.", "The workout plan leaves the saved plans. The \(workouts) and their sessions stay, in Free workouts.") }
     static var workoutsWorkoutActions: String { pick("Ações do treino", "Workout actions") }
+    static var workoutsNeedOneExercise: String { pick("Escolha ao menos um exercício.", "Pick at least one exercise.") }
     static func sessionMemberWorkout(_ name: String) -> String { pick("Treino do \(name)", "\(name)'s workout") }
     static var sessionLoggedByYou: String { pick("registrado por você", "logged by you") }
     static var sessionExit: String { pick("Sair da execução (o treino continua em andamento)", "Leave workout (it stays in progress)") }

@@ -55,6 +55,20 @@ import ViewInspector
         #expect(m.flow.flash == .failed && m.selectedDay?.workout?.items == items)
     }
 
+    @Test("[RF-SAU-TREINO-003] C03 Treino sem exercícios: o único exercício não sai, e o app pede ao menos um (DIV-2442)")
+    func lastExercise() async throws {
+        let w = await World()
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await m.refresh()
+        m.tab = .day(2)
+        for item in try #require(m.selectedDay?.workout?.items).dropFirst() { await m.remove(itemId: item.id) }
+        let last = try #require(m.selectedDay?.workout?.items)
+        #expect(last.count == 1 && m.flow.flash != .needsExercise)
+        await m.remove(itemId: last[0].id)
+        #expect(m.flow.flash == .needsExercise && m.selectedDay?.workout?.items == last)
+        #expect(try shown(m).contains("Escolha ao menos um exercício."))
+    }
+
     @Test("[RF-SAU-TREINO-016] Copiar o treino ou o plano para alguém sem conexão: a folha fecha e o app avisa")
     func copy() async throws {
         let m = await offline(await World())

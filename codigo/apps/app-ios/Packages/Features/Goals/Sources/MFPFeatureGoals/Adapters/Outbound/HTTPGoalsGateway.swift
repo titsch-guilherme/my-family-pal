@@ -61,6 +61,8 @@ struct ProgressEntryDTO: Codable, Equatable, Sendable {
     let isGoalInitial: Bool?
     /// The start of a goal other than the one asked: it cannot be deleted either. Absent in an older service.
     let isOtherGoalInitial: Bool?
+    /// The goals it counts for. Absent in an older service.
+    let goalIds: [String]?
     let createdBy: String
     let editedBy: String?
     /// Instantes UTC (ISO 8601): criação (não muda) e última edição (`nil` se nunca editado), DEC-050.
@@ -214,7 +216,8 @@ public actor HTTPGoalsGateway: GoalsGateway {
         // `createdAt` dá a hora de "1 dez, 7:42" e desempata o mesmo dia; sem ele, a ordem da resposta (mais recente primeiro).
         return ProgressEntry(entryId: d.entryId, memberId: memberId, measure: measure, value: d.value, unit: d.unit,
                              date: Day(iso: d.date) ?? Day(1970, 1, 1), note: d.note, source: EntrySource(rawValue: d.source ?? "") ?? .manual,
-                             assessmentId: d.assessmentId, initialOfGoalId: d.isGoalInitial == true || d.isOtherGoalInitial == true ? "" : nil, createdBy: d.createdBy,
+                             assessmentId: d.assessmentId, initialOfGoalId: d.isGoalInitial == true || d.isOtherGoalInitial == true ? "" : nil,
+                             goalIds: d.goalIds, createdBy: d.createdBy,
                              createdAt: instant(d.createdAt) ?? Date(timeIntervalSince1970: TimeInterval(-order)), editedBy: d.editedBy,
                              editedAt: instant(d.editedAt))
     }
