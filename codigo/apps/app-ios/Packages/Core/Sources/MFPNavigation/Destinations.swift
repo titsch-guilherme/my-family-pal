@@ -121,7 +121,7 @@ public final class DestinationBadges {
 }
 
 /// Destinos dos apps Dev e Prod (ADR-0051, decisão 6): só o que tem serviço e foi liberado. A Alimentação (02) aparece
-/// nos dois antes do G0 do módulo, a pedido do responsável (DEC-343 em dev, DEC-2550 em prod). O Assistente segue fora.
+/// nos dois antes do G0 do módulo, a pedido do responsável (DEC-343 em dev, DEC-2560 em prod). O Assistente segue fora.
 public enum LiveDestinations {
     public static let tabs: [Tab] = [.home, .nutrition, .health, .family]
 }
