@@ -195,7 +195,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
         }
         let r = try await command(NutritionContracts.logPlannedMeal,
                                   LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
-                                                     servings: swap == nil ? servings : nil, replacement: swap),
+                                                     servings: swap == nil ? servings : nil, replacement: swap, locale: locale),
                                   as: EntryIdsResult.self)
         return LogResult(entryIds: r.entryIds ?? [])
     }
@@ -222,7 +222,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
     }
 
     public func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets {
-        var p = ["familyId": familyId, "memberId": memberId]
+        var p = ["familyId": familyId, "memberId": memberId, "locale": locale]
         if includeHistory { p["includeHistory"] = "true" }
         let r: MemberTargetsDTO = try await query(NutritionContracts.getMemberMacroTargets, p)
         return MemberTargets(targets: r.targets.map(Self.targets), staleSuggestion: r.staleSuggestion == true,
