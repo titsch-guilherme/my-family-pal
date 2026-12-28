@@ -200,13 +200,19 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Creme de leite")
                 top()
             },
-            diario("RF-ALI-DIARIO-018", "diario-ingredientes") { almocoRegistrado() },
+            diario("RF-ALI-DIARIO-018", "diario-ingredientes") {
+                almocoRegistrado()
+                scrollToMiddle("Peito de frango")
+            },
             diario("RF-ALI-DIARIO-018", "diario-ingredientes-abertos") {
                 almocoRegistrado()
                 tap("Frango ao curry com arroz: Mais 3 ingredientes")
-                top()
+                scrollToMiddle("Cebola")
             },
-            diario("RF-ALI-DIARIO-019", "diario-ingredientes-sem-um") { almocoRegistrado(IngredientAmount("alimento-creme-de-leite", 0.0)) },
+            diario("RF-ALI-DIARIO-019", "diario-ingredientes-sem-um") {
+                almocoRegistrado(IngredientAmount("alimento-creme-de-leite", 0.0))
+                scrollToMiddle("Leite de coco")
+            },
             diario("RF-ALI-DIARIO-019", "diario-editar-flexivel", abas = false) {
                 almocoRegistrado(IngredientAmount("alimento-arroz-branco-cru", 60.0))
                 editEntry(world.state.diary.entries.last().entry.entryId)

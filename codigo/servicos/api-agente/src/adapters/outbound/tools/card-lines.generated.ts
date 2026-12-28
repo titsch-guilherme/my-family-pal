@@ -712,6 +712,46 @@ export const TEXTS = {
       "Aprovar o cardápio de {range}?"
     ]
   },
+  "menu.clearDayBody": {
+    "en-US": [
+      "The {count} meals of this day leave the family's menu. What is already in the diary stays there."
+    ],
+    "pt-BR": [
+      "As {count} refeições desse dia saem do cardápio da família. O que já está no diário continua lá."
+    ]
+  },
+  "menu.clearDayBodyOne": {
+    "en-US": [
+      "The meal of this day leaves the family's menu. What is already in the diary stays there."
+    ],
+    "pt-BR": [
+      "A refeição desse dia sai do cardápio da família. O que já está no diário continua lá."
+    ]
+  },
+  "menu.clearDayTitle": {
+    "en-US": [
+      "Clear {day}?"
+    ],
+    "pt-BR": [
+      "Limpar {day}?"
+    ]
+  },
+  "menu.discardBody": {
+    "en-US": [
+      "It goes away for the whole family and cannot be undone. The diary and what was already bought stay."
+    ],
+    "pt-BR": [
+      "Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam."
+    ]
+  },
+  "menu.discardTitle": {
+    "en-US": [
+      "Discard the menu for {range}?"
+    ],
+    "pt-BR": [
+      "Descartar o cardápio de {range}?"
+    ]
+  },
   "menu.generate": {
     "en-US": [
       "Generate menu"
