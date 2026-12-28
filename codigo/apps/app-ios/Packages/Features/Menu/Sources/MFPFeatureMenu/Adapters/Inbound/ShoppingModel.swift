@@ -104,6 +104,7 @@ public final class ShoppingModel {
                 if e == .noFamily {
                     answered = nil  // the copy on the device is of a family the person has left
                     state = .failed(e)
+                    await useCases.forget()
                 } else if answered == nil {
                     state = .failed(e)
                 } else if asked {

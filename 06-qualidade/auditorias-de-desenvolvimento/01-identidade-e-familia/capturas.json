@@ -7899,8 +7899,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:17",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7924,8 +7924,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:17",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7974,8 +7974,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:17",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7999,8 +7999,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:17",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8200,8 +8200,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8225,8 +8225,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8438,6 +8438,258 @@
       "sha": "849e43c6f",
       "capturado_em": "2026-12-24T15:13:49",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:35",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-copiado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-copiado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-copiado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-copiado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-copiado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-copiado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-conta-bloqueada-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
+      "origem": "swift-snapshot-testing"
     },
     {
       "arquivo": "ios-adicionar-dependente-compact-escuro-nativo.png",
@@ -8796,8 +9048,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8821,8 +9073,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8871,8 +9123,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8896,8 +9148,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8921,8 +9173,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8946,8 +9198,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:18",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:37",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9656,8 +9908,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:19",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9687,8 +9939,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:19",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9747,8 +9999,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:19",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9778,8 +10030,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:19",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9809,8 +10061,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:19",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9840,8 +10092,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:19",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10609,8 +10861,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10637,8 +10889,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10690,8 +10942,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10718,8 +10970,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10746,8 +10998,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10774,8 +11026,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10942,8 +11194,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10963,8 +11215,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:20",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12021,8 +12273,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12042,8 +12294,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12084,8 +12336,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12105,8 +12357,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12126,8 +12378,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12147,8 +12399,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12166,8 +12418,8 @@
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12185,8 +12437,8 @@
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12204,8 +12456,8 @@
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12223,8 +12475,8 @@
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12242,8 +12494,8 @@
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:45",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12261,8 +12513,8 @@
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:46",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12280,8 +12532,8 @@
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:46",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12299,8 +12551,8 @@
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:46",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12318,8 +12570,8 @@
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:46",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12337,8 +12589,8 @@
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:46",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12356,8 +12608,8 @@
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:46",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12375,8 +12627,8 @@
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
       "dados": "app com adaptadores simulados",
-      "sha": "b89cc36a47",
-      "capturado_em": "2026-12-26T18:37:21",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:27:46",
       "origem": "swift-snapshot-testing"
     },
     {

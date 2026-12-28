@@ -28,6 +28,17 @@ private actor Ended {
     func add() { count += 1 }
 }
 
+/// Answers as Cognito does for a blocked account.
+private final class BlockedEndpoint: TokenEndpoint, @unchecked Sendable {
+    func token(_ form: [String: String]) async throws -> TokenResponse? { throw AccountBlockedError() }
+    func revoke(refreshToken: String) async {}
+}
+
+private struct BlockedPasswords: PasswordAuthAPI {
+    func signIn(email: String, password: String) async throws -> TokenResponse? { throw AccountBlockedError() }
+    func refresh(refreshToken: String) async throws -> TokenResponse? { throw AccountBlockedError() }
+}
+
 /// Returns the callback URL built from the login URL (to copy the `state`).
 private struct FakeBrowser: WebAuthenticator {
     let reply: @Sendable (URLComponents) -> URL?
@@ -153,11 +164,11 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
     }
 
     /// Counts the notices of the app session over a real provider whose token has expired.
-    private func appSession(_ endpoint: any TokenEndpoint) -> (AppSession, Ended) {
+    private func appSession(_ endpoint: any TokenEndpoint, blocked: Ended = Ended()) -> (AppSession, Ended) {
         let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
         let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(old), authenticator: FakeBrowser { _ in nil })
         let ended = Ended()
-        return (AppSession(inner: provider) { await ended.add() }, ended)
+        return (AppSession(inner: provider, onEnd: { await ended.add() }, onBlocked: { await blocked.add() }), ended)
     }
 
     @Test("[RF-IDF-AUTH-006] C02 (DIV-2100) a refused refresh tells the app that the session ended, once")
@@ -180,6 +191,16 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         let (renewed, renewedEnded) = appSession(FakeEndpoint(TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600)))
         #expect(await renewed.accessToken() == fresh)
         #expect(await renewedEnded.count == 0)
+    }
+
+    @Test("[RF-IDF-AUTH-012] C01 a refresh refused because the account is blocked tells the block, and not the end of the session")
+    func blockedRefreshTellsTheBlock() async {
+        let blocked = Ended()
+        let (session, ended) = appSession(BlockedEndpoint(), blocked: blocked)
+        #expect(await session.accessToken() == nil)
+        #expect(await blocked.count == 1)
+        #expect(await ended.count == 0)
+        #expect(await session.isBlocked())
     }
 
     @Test("leaving the account still tells the app")
@@ -300,4 +321,100 @@ private final class FakePasswordAPI: PasswordAuthAPI, @unchecked Sendable {
     init(_ next: TokenResponse?) { self.next = next }
     func signIn(email: String, password: String) async throws -> TokenResponse? { signIns.append((email, password)); return next }
     func refresh(refreshToken: String) async throws -> TokenResponse? { refreshes.append(refreshToken); return next }
+}
+
+/// Blocked account (RF-IDF-AUTH-012) in the session provider.
+@Suite struct BlockedAccountSessionTests {
+    private let live = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":4102444800}"#), idToken: nil, refreshToken: "r-9", expiresAt: .distantFuture)
+    private let refusal = "error=invalid_request&error_description=PreTokenGeneration+failed+with+error+The+account+is+blocked.+".replacingOccurrences(of: "+", with: "%20")
+
+    private func browser(_ query: String, state forged: String? = nil) -> FakeBrowser {
+        FakeBrowser { URL(string: "com.myfamilypal.app.dev:/oauth2redirect?\(query)&state=\(forged ?? state($0))") }
+    }
+
+    private func provider(_ endpoint: any TokenEndpoint, _ store: MemoryStore, _ browser: FakeBrowser = FakeBrowser { _ in nil },
+                          passwords: (any PasswordAuthAPI)? = nil) -> CognitoSessionProvider {
+        CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: browser, passwords: passwords)
+    }
+
+    @Test("[RF-IDF-AUTH-012] C01 a service refusal ends the session as blocked, erases the tokens and revokes the refresh token")
+    func blockedInUse() async {
+        let endpoint = FakeEndpoint(nil), store = MemoryStore(live)
+        let session = provider(endpoint, store)
+        await session.block()
+        #expect(await session.isBlocked())
+        #expect(await session.currentSession() == nil)
+        #expect(store.value == nil)
+        #expect(endpoint.revoked == ["r-9"])
+    }
+
+    @Test("[RF-IDF-AUTH-012] C01 a refresh refused by the block ends the session as blocked")
+    func refreshRefused() async {
+        let store = MemoryStore(Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: .distantPast))
+        let session = provider(BlockedEndpoint(), store)
+        #expect(await session.accessToken() == nil)
+        #expect(await session.isBlocked())
+        #expect(store.value == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-012] C02 the block told in the redirect, by the token endpoint or after the right password creates no session")
+    func blockedSignIn() async {
+        for session in [provider(FakeEndpoint(nil), MemoryStore(), browser(refusal)), provider(BlockedEndpoint(), MemoryStore(), browser("code=abc"))] {
+            #expect(await session.signIn() == .blocked)
+            #expect(await session.isBlocked())
+            #expect(await session.currentSession() == nil)
+        }
+        let byPassword = provider(FakeEndpoint(nil), MemoryStore(), passwords: BlockedPasswords())
+        #expect(await byPassword.signInWithPassword(email: "a@example.test", password: "secret") == .blocked)
+        #expect(await byPassword.currentSession() == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-012] C02 a redirect with another state cannot end the session")
+    func forgedRedirect() async {
+        let session = provider(FakeEndpoint(nil), MemoryStore(live), browser(refusal, state: "forged"))
+        #expect(await session.reauthenticate() == .failed)
+        #expect(await !session.isBlocked())
+        #expect(await session.currentSession()?.userId == "u-1")
+    }
+
+    @Test("[RF-IDF-AUTH-012] a reauthentication refused by the block fails and keeps the session: the account may be another one (DIV-2143)")
+    func blockedReauthentication() async {
+        for (endpoint, reply) in [(FakeEndpoint(nil), refusal), (BlockedEndpoint(), "code=abc")] as [(any TokenEndpoint, String)] {
+            let store = MemoryStore(live)
+            let session = provider(endpoint, store, browser(reply))
+            #expect(await session.reauthenticate() == .failed)
+            #expect(await !session.isBlocked())
+            #expect(await session.currentSession()?.userId == "u-1")
+            #expect(store.value == live)
+            // The current account is the blocked one: the next service request says so.
+            await session.block()
+            #expect(await session.isBlocked())
+            #expect(store.value == nil)
+        }
+    }
+
+    @Test("[RF-IDF-AUTH-012] C06 after the block, a new sign-in opens the session again")
+    func afterTheUnblock() async {
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: live.accessToken, idToken: nil, refreshToken: "r-10", expiresIn: 3600))
+        let session = provider(endpoint, MemoryStore(live), browser("code=abc"))
+        await session.block()
+        #expect(await session.signIn() == .success)
+        #expect(await !session.isBlocked())
+        #expect(await session.currentSession()?.userId == "u-1")
+    }
+
+    @Test("[RF-IDF-AUTH-012] a refusal that arrives after the sign-out does not bring the blocked screen")
+    func lateRefusal() async {
+        let session = provider(FakeEndpoint(nil), MemoryStore(live))
+        await session.signOut()
+        await session.block()
+        #expect(await !session.isBlocked())
+    }
+
+    @Test("[RF-IDF-AUTH-012] C07 only the block message of Cognito counts as a block")
+    func otherRefusals() {
+        #expect(AccountBlockedError.isRefusal(#"{"message":"PreTokenGeneration failed with error The account is blocked."}"#))
+        #expect(!AccountBlockedError.isRefusal(#"{"error":"invalid_grant"}"#))
+        #expect(!AccountBlockedError.isRefusal("PreSignUp failed with error This Google account was not invited"))
+    }
 }
