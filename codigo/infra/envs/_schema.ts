@@ -102,10 +102,21 @@ export interface EnvConfig {
   readonly assistant?: {
     /** Requests per second of the whole environment, before the quota per person of the service. */
     readonly throttle: { readonly rate: number; readonly burst: number };
-    /** Needs its regions allowed in the organization (DEC-1004) and one first call in the account (07-devops/operacao). */
-    readonly model?: {
-      /** Inference profile that stays in the United States (DEC-1001). */
-      readonly id: `us.${string}`;
+    readonly model?: (
+      | {
+          /** Needs its regions allowed in the organization (DEC-1004) and one first call in the account (07-devops/operacao). */
+          readonly provider: 'bedrock';
+          /** Inference profile that stays in the United States (DEC-1001). */
+          readonly id: `us.${string}`;
+        }
+      | {
+          /** The API of Anthropic (ADR-0093). Needs the role of the chat registered there (07-devops/operacao). */
+          readonly provider: 'anthropic';
+          readonly id: `claude-${string}`;
+          /** Ids of the account of Anthropic. They are not secrets: only the role of the chat gets a token with them. */
+          readonly access: { readonly organizationId: string; readonly federationRuleId: string; readonly serviceAccountId: string; readonly workspaceId: string };
+        }
+    ) & {
       /** US dollars per million tokens, for the monthly limit of a family. */
       readonly prices: { readonly input: number; readonly output: number; readonly cacheRead: number; readonly cacheWrite: number };
       /** Options that only this model knows, such as how much it reasons. */
