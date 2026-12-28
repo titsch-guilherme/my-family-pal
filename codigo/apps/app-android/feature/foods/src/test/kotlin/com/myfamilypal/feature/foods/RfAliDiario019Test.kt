@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performSemanticsAction
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryFormat
 import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
@@ -60,6 +61,13 @@ class RfAliDiario019Test : FoodsScreenTest() {
     }
 
     private fun entry(id: String) = s.world.state.diary.entries.first { it.entry.entryId == id }.entry
+
+    @Test
+    fun `(RF-ALI-DIARIO-019) Alterar registro diz que o prato veio do cardápio e quem o registrou (protótipo Diario, editarFlexivel)`() {
+        val lunch = entry("registro-005")
+        openEdit()
+        s.exists("Almoço · do cardápio · registrado por você às ${DiaryFormat.timeOf(lunch.recordedAt)}")
+    }
 
     @Test
     fun `(RF-ALI-DIARIO-019) C01 Comi o planejado, com ajuste - o prato e o Restam mudam antes de registrar`() {
