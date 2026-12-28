@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-017-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude, thread Conduzir o treino pelo assistente
 rf: RF-SAU-EXECUCAO-017
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: ef1e0d28ef17fbb7
-atualizado: 2026-12-24
+base: 97709b7794c01092
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXECUCAO-017 · servico-saude — Atualizar o treino pelo resumo de um treino já salvo
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r36 (2026-12-24) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-39 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -51,7 +52,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-018` | **Resumo de um treino já salvo:** quem conclui pelo assistente abre o resumo depois de salvar (`RF-IA-TREINO-007`). Ele mostra os mesmos números, mapa e exercícios do resumo, só para leitura: não salva, não descarta e não corrige séries. As opções da `RN-SAU-EXECUCAO-006` aparecem desmarcadas, num cartão "Levar para o treino", com o botão "Atualizar treino" ("Salvar treino novo" no treino livre), ligado só com uma opção marcada. Elas só aparecem quando há o que levar **e** o treino não mudou depois da sessão: atualizar não pode desfazer uma edição mais nova. Depois de atualizar, somem. A sessão salva não muda. Sem conexão, as opções esperam o envio da sessão. O único caminho para este resumo é "Abrir resumo"; "voltar" continua sem reabrir um treino salvo (`RF-SAU-EXECUCAO-008` C06). |
+| `RN-SAU-EXECUCAO-018` | **Resumo de um treino já salvo:** quem conclui pelo assistente abre o resumo depois de salvar (`RF-IA-TREINO-007`). Ele mostra os mesmos números, mapa e exercícios do resumo, só para leitura: não salva, não descarta e não corrige séries. As opções da `RN-SAU-EXECUCAO-006` aparecem desmarcadas, num cartão "Levar para o treino", com o botão "Atualizar treino" ("Salvar treino novo" no treino livre), ligado só com uma opção marcada. Elas só aparecem quando há o que levar **e** o treino não mudou depois que a sessão começou: atualizar não pode desfazer uma edição mais nova, nem a feita durante o treino (SAU-P-39). Depois de atualizar, somem. A sessão salva não muda. Sem conexão, as opções esperam o envio da sessão. O único caminho para este resumo é "Abrir resumo"; "voltar" continua sem reabrir um treino salvo (`RF-SAU-EXECUCAO-008` C06). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -92,15 +93,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Levar as mudanças para o treino` | `9ad528f3b7644db3` |
 | Cenário | `Nada a levar` | `4aafb0bddb2ec49c` |
 | Cenário | `Nenhuma opção marcada` | `3efb002a1fc53dfe` |
-| Cenário | `O treino mudou depois` | `d270f4264ccd41d0` |
+| Cenário | `O treino mudou depois` | `d875730c2fb52ecd` |
 | Cenário | `Resumo de um dependente` | `3de4b68fff92e3fb` |
 | Cenário | `Treino livre` | `3facaa3715135349` |
 | Cenário | `Usar as cargas de hoje` | `d4669b856235f2c7` |
-| RN | `RN-SAU-EXECUCAO-018` | `c8e2ee0645a14fe1` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `ff07e1232034e948` |
+| RN | `RN-SAU-EXECUCAO-018` | `58e46de0080c6b28` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `6ffaf81b0c8cbc9e` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4bb5e4704b427a84` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `db14dfc5b1c405f5` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -116,3 +117,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → implementada | Claude, thread Conduzir o treino pelo assistente |
 | 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (14b4cd5d→4bb5e470) |
+| 2026-12-28 | base alterada | Cenário `O treino mudou depois` (d270f426→d875730c); Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` (ff07e123→6ffaf81b); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (4bb5e470→db14dfc5); RN `RN-SAU-EXECUCAO-018` (c8e2ee06→58e46de0) |
+| 2026-12-28 | status a atualizar → implementada |  |

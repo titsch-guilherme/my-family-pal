@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-OBJETIVO-003 Ver andamento do objetivo
@@ -23,11 +23,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Andamento` | `fad28ff826bf5a76` | E2 |
 | Cenário | `Alvo ultrapassado` | `7ee2773531c256a8` | E2 |
 | Cenário | `Prazo` | `873627fa728f4b2b` | E2 |
-| RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` | E2 |
+| RN | `RN-SAU-OBJETIVO-003` | `788cf2efa85fa503` | E23 |
 | RN | `RN-SAU-OBJETIVO-004` | `ad619b8a4951cfff` | E2 |
 | Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `e1bc598566c60c7a` | E19 |
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E19 |
-| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` | E19 |
+| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E23 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -53,27 +53,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E17 | passou |
-| C01 Andamento | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E18 | passou |
-| C02 Alvo ultrapassado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E17 | passou |
-| C02 Alvo ultrapassado | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Alvo ultrapassado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E18 | passou |
-| C03 Prazo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E17 | passou |
-| C03 Prazo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Andamento | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C02 Alvo ultrapassado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 Prazo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C03 Prazo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E18 | passou |
-| C01 Andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C01 Andamento | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Alvo ultrapassado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Alvo ultrapassado | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Prazo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Prazo | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C01 Andamento | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Alvo ultrapassado | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Prazo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E20 | passou |
+| C01 Andamento | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E23 | passou |
+| C01 Andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E21 | passou |
+| C02 Alvo ultrapassado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E20 | passou |
+| C02 Alvo ultrapassado | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E23 | passou |
+| C02 Alvo ultrapassado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E21 | passou |
+| C03 Prazo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E20 | passou |
+| C03 Prazo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E23 | passou |
+| C01 Andamento | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E23 | passou |
+| C02 Alvo ultrapassado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E23 | passou |
+| C03 Prazo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E23 | passou |
+| C03 Prazo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E21 | passou |
+| C01 Andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C01 Andamento | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Alvo ultrapassado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Alvo ultrapassado | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C03 Prazo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C03 Prazo | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C01 Andamento | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Alvo ultrapassado | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C03 Prazo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E22 | passou |
 
 ## 2. Execuções
 
@@ -100,6 +100,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-26 | `e51367787` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#821: servico-saude command-side 302 e query-side 179; o serviço não muda no PR |
 | E18 | 2026-12-26 | `e51367787` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#821: web-app goals 128, ui-web 135; capturas web claras da tela refeitas e comparadas com o protótipo; o web não muda no PR |
 | E19 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
+| E20 | 2026-12-27 | `89c3d9073f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 328 e query-side 184, com a r41 |
+| E21 | 2026-12-27 | `89c3d9073f` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#957: web goals 176; capturas de objetivos e medidas refeitas, de 99% a 100% do protótipo |
+| E22 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
+| E23 | 2026-12-28 | `bfd18e1b2f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#988: app-android unit-jvm 1206; capturas de objetivos e progresso refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -122,6 +126,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-25 | só sau: Contrato `codigo/contratos/health/queries/GetGoal.v1.json` falta em and, sau, web; Contrato `codigo/contratos/health/queries/ListGoals.v1.json` falta em and, sau, web; Tela `saude-e-exercicios/Progresso` falta em and, web; Componente `Chip` falta em and, web; Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E17 |
 | V9 | 2026-12-25 | só web: Contrato `codigo/contratos/health/queries/GetGoal.v1.json` falta em and, web; Contrato `codigo/contratos/health/queries/ListGoals.v1.json` falta em and, web; Tela `saude-e-exercicios/Progresso` falta em and, web; Componente `Chip` falta em and, web; Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E18 |
 | V10 | 2026-12-25 | só and: Contrato `codigo/contratos/health/queries/GetGoal.v1.json` falta em and; Contrato `codigo/contratos/health/queries/ListGoals.v1.json` falta em and; Tela `saude-e-exercicios/Progresso` falta em and; Componente `Chip` falta em and; Componente `Snackbar` falta em and | C01, C02, C03 | — | E19 |
+| V11 | 2026-12-28 | só sau: RN `RN-SAU-OBJETIVO-003` 554f7e1a→788cf2ef; Tela `saude-e-exercicios/Progresso` 9f43ec4e→9c383552 | C01, C02, C03 | — | E20 |
+| V12 | 2026-12-28 | só web: RN `RN-SAU-OBJETIVO-003` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02, C03 | — | E21 |
+| V13 | 2026-12-28 | só ios: RN `RN-SAU-OBJETIVO-003` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | C01, C02, C03 | — | E22 |
+| V14 | 2026-12-28 | só and: RN `RN-SAU-OBJETIVO-003` falta em and; Tela `saude-e-exercicios/Progresso` falta em and | C01, C02, C03 | — | E23 |
 
 ## 5. Critérios retirados
 

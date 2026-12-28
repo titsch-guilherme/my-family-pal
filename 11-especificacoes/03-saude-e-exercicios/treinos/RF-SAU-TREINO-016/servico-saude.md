@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-016
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 8dee74300507047e
-atualizado: 2026-12-12
+base: 6de71a11a7c65fd9
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-TREINO-016 · servico-saude — Copiar treino ou plano para outro membro da família
@@ -51,7 +51,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-016` | **Copiar treino ou plano** para outro membro cria uma **cópia independente** no perfil do destino (treinos, séries, descansos e supersets; sem sessões nem recordes), registrando origem e autor. O destino segue `RN-SAU-TREINO-002`: outro adulto, dependente de quem é responsável, ou o próprio perfil. Na cópia para dependente, as cargas alvo vão em branco para o responsável ajustar. Exercícios personalizados da família são compartilhados, não copiados (`RN-SAU-EXERCICIO-003`). |
+| `RN-SAU-TREINO-016` | **Copiar treino ou plano** para outro membro cria uma **cópia independente** no perfil do destino (treinos, séries, descansos e supersets; sem sessões nem recordes), registrando origem e autor. O **autor** é quem fez a cópia, como nas outras ações sobre os treinos de outra pessoa (`RN-SAU-TREINO-008`); quem montou o original fica só na origem (SAU-P-40). O destino segue `RN-SAU-TREINO-002`: outro adulto, dependente de quem é responsável, ou o próprio perfil. Na cópia para dependente, as cargas alvo vão em branco para o responsável ajustar. Exercícios personalizados da família são compartilhados, não copiados (`RN-SAU-EXERCICIO-003`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Copiar para um dependente` | `c67d32af645c109e` |
 | Cenário | `Cópia independente` | `99a14272c37515a0` |
 | Cenário | `Sem permissão` | `6707f4101e2130e4` |
-| RN | `RN-SAU-TREINO-016` | `2a217c463f02017e` |
+| RN | `RN-SAU-TREINO-016` | `56507409191f6de4` |
 | Contrato | `codigo/contratos/health/commands/CopyWorkout.v1.json` | `9b1baae762ffc6e7` |
 | Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
@@ -108,3 +108,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/CopyWorkout.v1.json` (c0bae479→9b1baae7) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-28 | base alterada; status implementada → a atualizar | RN `RN-SAU-TREINO-016` (2a217c46→56507409) |
+| 2026-12-28 | status a atualizar → implementada |  |

@@ -59,6 +59,10 @@
     <string name="nutrition_yesterday">Ontem</string>
     <string name="nutrition_tomorrow">Amanhã</string>
 
+    <string name="diary_remaining">Restam</string>
+    <string name="diary_above">Acima</string>
+    <string name="diary_quantity">Quantidade</string>
+
     <string name="menu_this_week">Esta semana</string>
     <string name="menu_past_week">Semana passada</string>
     <string name="menu_status_approved">Aprovado</string>
@@ -99,8 +103,6 @@
     <string name="menu_approve_body">A família passa a ver este cardápio. Depois de aprovado, você ainda pode ajustar: ele continua aprovado e a mudança fica registrada.</string>
     <string name="menu_approved">Cardápio de %1$s aprovado.</string>
     <string name="menu_adjust_meal">Ajustar refeição</string>
-    <string name="menu_servings">Porções</string>
-    <string name="menu_servings_hint">Calculadas pela meta de cada um. Mudar aqui recalcula a cobertura do dia.</string>
     <string name="menu_swap_recipe">Trocar a receita</string>
     <string name="menu_repeat_other_days">Repetir em outros dias</string>
     <string name="menu_leave_empty">Deixar a refeição vazia</string>
@@ -125,6 +127,8 @@
     <string name="foods_error_adult_required">Só um adulto da família pode mudar o catálogo.</string>
 
     <string name="diary_diet_warning">Não combina com a dieta %1$s de %2$s</string>
+    <string name="diary_macro_of">%1$s: %2$s de %3$s g</string>
+    <string name="diary_kcal_of">%1$s de %2$s kcal</string>
 
     <string name="menu_range_same_month">%1$s a %2$s de %3$s</string>
     <string name="menu_range_two_months">%1$s de %2$s a %3$s de %4$s</string>
@@ -187,7 +191,6 @@
     <string name="menu_incompatible_title">Usar “%1$s” no %2$s?</string>
     <string name="menu_incompatible_meal">A receita é de %1$s: a categoria não combina com o %2$s.</string>
     <string name="menu_use_anyway">Usar mesmo assim</string>
-    <string name="menu_manual_serving">ajustada à mão</string>
     <string name="menu_member_serving">%1$s: %2$s %3$s</string>
     <string name="menu_save">Salvar</string>
     <string name="menu_meal_not_found">Esta refeição não está mais no cardápio.</string>
@@ -205,14 +208,28 @@
     <string name="menu_fewer_warnings">Mostrar menos</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Semana de %1$s</string>
-    <string name="menu_flexible_ingredients">Ingredientes flexíveis</string>
-    <string name="menu_flexible_hint">Em %1$s, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.</string>
-    <string name="menu_flexible_in_recipe">Na receita: %1$s por porção</string>
-    <string name="menu_flexible_total">Preparar %1$s no total</string>
-    <string name="menu_flexible_for">%1$s para %2$s, em %3$s</string>
-    <string name="menu_flexible_invalid">Informe uma quantidade, como 60.</string>
     <string name="menu_own_amounts">Para você: %1$s</string>
     <string name="menu_amount_of_food">%1$s de %2$s</string>
+    <string name="menu_adjust_for">Ajustar para</string>
+    <string name="menu_your_day">%1$s, seu dia</string>
+    <string name="menu_day_of_member">%1$s, dia de %2$s</string>
+    <string name="menu_day_impact">Impacto no dia</string>
+    <string name="menu_day_total_kcal">%1$s kcal no dia</string>
+    <string name="menu_kcal_change">Antes %1$s kcal, agora %2$s kcal (%3$s)</string>
+    <string name="menu_drag_to_see">Arraste para ver o dia mudar.</string>
+    <string name="menu_same_kcal">Sem mudança nas calorias do dia.</string>
+    <string name="menu_no_target_total">Sem meta: só o total do dia.</string>
+    <string name="menu_in_recipe">Na receita: %1$s</string>
+    <string name="menu_bar_value">%1$s, na receita: %2$s</string>
+    <string name="menu_food_in_unit">%1$s, em %2$s</string>
+    <string name="menu_not_included">Não entra</string>
+    <string name="menu_kcal_amount">%1$s kcal</string>
+    <string name="menu_to_prepare">Preparar %1$s no total: %2$s</string>
+    <string name="menu_others_follow">Os outros ingredientes seguem a porção.</string>
+    <string name="menu_back_to_calculated">Voltar ao calculado</string>
+    <string name="menu_portion">Porção</string>
+    <string name="menu_serving_suggested">Sugerida para manter as calorias da receita anterior.</string>
+    <string name="menu_serving_calculated">Calculada pela meta de cada um.</string>
 
     <string name="shopping_title">Lista de compras</string>
     <string name="shopping_view_list">Ver lista</string>

@@ -185,7 +185,19 @@ onFlowComplete:
     direction: DOWN
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "(.*, )?Frango grelhado(, .*)?"
-- assertVisible: "Marina Teste, .* porç(ão|ões)"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Marina Teste, .* porç(ão|ões)"
 - takeScreenshot: ${PLAT}-e2e-02-13-jantar-de-hoje
 - runFlow: ../../subflows/voltar.yaml
 

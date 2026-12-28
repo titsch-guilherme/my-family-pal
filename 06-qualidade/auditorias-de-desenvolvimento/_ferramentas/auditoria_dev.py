@@ -393,6 +393,7 @@ def ajustar_teclado(udid: str) -> tuple[list[str], list[str]]:
 def teclado_na_tela(udid: str, intervalo: float = 30):
     """Enquanto a rodada do iPhone corre, mantém desligada a preferência que esconde o teclado.
 
+    Não garante o teclado na tela: ele pode sumir depois de digitar mesmo assim (2026-12-28). O roteiro ainda precisa esperar.
     O sistema a liga de novo sozinho no meio das jornadas (2026-12-28), e o Maestro roda todas num comando só: por isso a
     conferência é por tempo. Fica aqui, e não no `rodar.sh`, porque mudar aquele arquivo vence todas as jornadas. Sem UDID, nada.
     """

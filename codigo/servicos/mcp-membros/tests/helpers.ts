@@ -42,8 +42,9 @@ const DEFAULTS: Readonly<Record<string, Handler>> = {
   GetMyContext: (request) => ({ body: { userId: personOf(request), displayName: NAMES[personOf(request)], family: { familyId: 'f1', name: 'Família de Guilherme', ...PEOPLE[personOf(request)] }, guardianOf: [] } }),
   GetMyPreferences: () => ({ body: { language: { value: 'pt-BR', updatedAt: NOW.toISOString() } } }),
   ListFamilyMembers: () => ({ body: { items: MEMBERS } }),
-  GetFood: () => ({ body: { foodId: 'x1', name: 'Bolo de cenoura' } }),
-  GetRecipe: () => ({ body: { recipeId: 'r1', name: 'Bolo de cenoura', perServing: { kcal: 200, proteinG: 3, carbsG: 30, fatG: 8 } } }),
+  GetFood: () => ({ body: { foodId: 'x1', name: 'Bolo de cenoura', allergens: [] } }),
+  GetDietaryRestrictions: () => ({ body: { diet: null, restrictions: [], excludedAllergens: [] } }),
+  GetRecipe: () => ({ body: { recipeId: 'r1', name: 'Bolo de cenoura', allergens: [], perServing: { kcal: 200, proteinG: 3, carbsG: 30, fatG: 8 } } }),
 };
 
 /** The services of the tests. What has no handler is a command that was made, or an empty query. */
