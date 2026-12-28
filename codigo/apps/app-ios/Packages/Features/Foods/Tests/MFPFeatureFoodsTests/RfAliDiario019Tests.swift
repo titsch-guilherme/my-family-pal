@@ -187,6 +187,50 @@ import Testing
         #expect(ingredientLines(lunch).map { !($0.first + $0.rest).joined().contains("Creme de leite") } == true)
     }
 
+    @Test("[RF-ALI-DIARIO-019] C09 Tirar um ingrediente que não usei: o zero de um campo ainda em foco entra no que é registrado e no que é escolhido")
+    func zeroStillInTheField() async throws {
+        let gone = [IngredientAmount(foodId: Curry.cream, amount: 0)]
+        // "Registrar tudo".
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        log.lines[0].dish = log.dish(log.lines[0])?.leaving(Curry.cream)
+        // On the screen nothing left the dish yet: it may be the start of "0,5".
+        #expect(log.kcal == "743" && log.othersNote == nil)
+        #expect(await log.logAll())
+        let lunch = try #require(m.d.entries(of: .lunch).first)
+        #expect(DiaryFmt.kcal(lunch.values.kcal) == "643" && lunch.ingredients?.first { $0.foodId == Curry.cream }?.amount == 0)
+
+        // "Registrar" and "Escolher" of "Quanto?".
+        let w = FoodsWorld()
+        let add = await w.add(meal: .lunch)
+        let item = try await open(add, "frango", "Frango ao curry com arroz")
+        let dish = try #require(HowMuch(item, food: nil, recipe: add.detailRecipe, quantity: "1").dish)
+        let h = HowMuch(item, food: nil, recipe: add.detailRecipe, quantity: "1", changed: dish.leaving(Curry.cream))
+        #expect(DiaryFmt.kcal(h.values.kcal) == "620")
+        #expect(h.chosen.ingredientAmounts == gone && DiaryFmt.kcal(h.chosen.values.kcal) == "520")
+
+        // "Salvar" of "Alterar registro", with no other change.
+        let diary = await w.diary()
+        let entry = try #require(diary.d.entries.first { $0.entryId == "registro-005" })
+        let logged = try #require(try edit(diary).dish)
+        let e = try edit(diary, changed: logged.leaving(Curry.cream))
+        #expect(e.ingredientAmounts == gone)
+        #expect(await diary.saveEdit(entry, meal: entry.meal, measureId: nil, quantity: 1, ingredientAmounts: e.ingredientAmounts))
+        #expect(await w.entry("registro-005")?.ingredients?.first { $0.foodId == Curry.cream }?.amount == 0)
+    }
+
+    @Test("[RF-ALI-DIARIO-019] C13 Tirar todos os ingredientes: o zero em foco no último não tira o prato") func zeroInTheLast() async throws {
+        let (_, _, log) = try await FoodsWorld.beforeLunch()
+        for id in [Curry.rice, Curry.coconut, Curry.oil, Curry.onion, Curry.spice, Curry.chicken] { try log.change(id, 0) }
+        let last = try #require(log.dish(log.lines[0]))
+        #expect(last.leaving(Curry.cream).settled == last)
+        // The portion and another ingredient keep what is being typed; the amount typed next takes its place.
+        let typing = last.leaving(Curry.cream)
+        #expect(typing.at(portion: 2).leaving == Curry.cream)
+        #expect(typing.with([.init(foodId: Curry.rice, amount: 80)])?.settled.amount(Curry.cream) == 0)
+        #expect(typing.with([.init(foodId: Curry.cream, amount: 0.5)])?.settled.amount(Curry.cream) == 0.5)
+        #expect(typing.backToRecipe.leaving == nil)
+    }
+
     @Test("[RF-ALI-DIARIO-019] C10 Mudar a quantidade de um ingrediente não flexível não muda os outros") func c10() async throws {
         let (_, _, log) = try await FoodsWorld.beforeLunch()
         try log.change(Curry.coconut, 100)

@@ -154,6 +154,26 @@ public actor FakeFoodsGateway: FoodsGateway {
         heldLookups = []
         waiting.forEach { $0.resume() }
     }
+    /// The next reads of the restrictions, of a recipe or of a food that fail, by the id asked.
+    public private(set) var failing: [String: Int] = [:]
+    public func failReads(of id: String, times: Int = .max) { failing[id] = times }
+    /// The reads of these ids wait for `answerReads`.
+    private var heldIds: Set<String> = []
+    private var heldReads: [String: [CheckedContinuation<Void, Never>]] = [:]
+    public func holdReads(of id: String) { heldIds.insert(id) }
+    /// How many reads of it are waiting.
+    public func waitingReads(of id: String) -> Int { heldReads[id]?.count ?? 0 }
+    public func answerReads(of id: String) {
+        heldIds.remove(id)
+        heldReads.removeValue(forKey: id)?.forEach { $0.resume() }
+    }
+    private func read(_ id: String) async throws {
+        if heldIds.contains(id) { await withCheckedContinuation { heldReads[id, default: []].append($0) } }
+        if let left = failing[id], left > 0 {
+            failing[id] = left - 1
+            throw FoodsError(.network, "offline")
+        }
+    }
     private var searchHangs = false
     public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
     /// A search is waiting for the answer that does not come.
@@ -195,6 +215,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func food(familyId: String, foodId: String) async throws -> FoodDetail {
+        try await read(foodId)
         try check()
         let marked = state.menuMeals[foodId] ?? []
         if let f = familyFood(foodId) { var d = f.detail(.family); d.menuMeals = marked; return d }
@@ -716,6 +737,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func recipe(familyId: String, recipeId: String) async throws -> RecipeHit {
+        try await read(recipeId)
         try check()
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
         return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens,
@@ -723,6 +745,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {
+        try await read(memberId)
         try access(memberId)
         return restrictionsOf(memberId)
     }
