@@ -222,8 +222,42 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
         }
     }
 
+    /// The picture of a screen that stays open. The strategy of the library puts the screen in a window and draws it at once,
+    /// each time: the screen opens again and is drawn before that opening ends. Here it opens once, the picture waits for
+    /// `pronto` to hold, and is drawn the same way (the layer, in the same traits), with nothing in between.
+    private static func fotoAberta<V: View>(_ raiz: V, tamanho: Tamanho, traits: UITraitCollection, pronto: @MainActor () -> Bool) async throws -> UIImage {
+        let vc = UIHostingController(rootView: raiz)
+        vc.traitOverrides.horizontalSizeClass = traits.horizontalSizeClass
+        vc.traitOverrides.verticalSizeClass = traits.verticalSizeClass
+        vc.traitOverrides.userInterfaceIdiom = traits.userInterfaceIdiom
+        vc.traitOverrides.userInterfaceStyle = traits.userInterfaceStyle
+        vc.traitOverrides.displayScale = traits.displayScale
+        vc.traitOverrides.preferredContentSizeCategory = traits.preferredContentSizeCategory
+        let quadro = CGRect(origin: .zero, size: tamanho.tela)
+        let janela = UIWindow(frame: quadro)
+        janela.rootViewController = vc
+        janela.isHidden = false
+        defer { janela.isHidden = true }
+        janela.layoutIfNeeded()
+        // No safe area, as in the other pictures.
+        let margens = vc.view.safeAreaInsets
+        vc.additionalSafeAreaInsets = UIEdgeInsets(top: -margens.top, left: -margens.left, bottom: -margens.bottom, right: -margens.right)
+        // True for 300 ms in a row: the opening takes it back for a moment, and the view needs its turn to draw it.
+        var seguidas = 0
+        for _ in 0..<300 {
+            if seguidas == 15 { break }
+            try await Task.sleep(for: .milliseconds(20))
+            if pronto() { seguidas += 1 } else { seguidas = 0 }
+        }
+        #expect(seguidas == 15)
+        janela.layoutIfNeeded()
+        return UIGraphicsImageRenderer(bounds: quadro, format: UIGraphicsImageRendererFormat(for: traits)).image { contexto in
+            janela.layer.render(in: contexto.cgContext)
+        }
+    }
+
     /// A tela na moldura do app: TabBar em `compact`, rail nos demais (gaveta em `large`), como o RootView; `cartao` fica
-    /// abaixo do conteúdo. `pronto`: what the opening made by the picture itself must have shown before the last one.
+    /// abaixo do conteúdo. `pronto`: what the screen shows only after its own opening ends; then the picture is `fotoAberta`.
     static func gravar<V: View>(_ id: String, familiaBadge: Bool, tamanhos: [Tamanho], rolar: Bool, cartao: MfpSessionBar? = nil,
                                 pronto: (@MainActor () -> Bool)? = nil, @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
@@ -258,27 +292,19 @@ private struct SemNavegacao: Navigator { func go(to route: Route) {} }
                     .environment(\.locale, Locale(identifier: "pt_BR"))
                     // Without animation: the snackbar is already in place, not on its way in.
                     .transaction { $0.disablesAnimations = true }
-                let vc = UIHostingController(rootView: raiz)
-                let config = ViewImageConfig(safeArea: .zero, size: tamanho.tela, traits: traits)
                 var imagem = UIImage()
-                for vez in 0..<2 {
-                    if vez == 1, let pronto {
-                        // The view opens the Home when it appears, after it is drawn.
-                        try await Task.sleep(for: .milliseconds(50))
-                        var visto = pronto()
-                        for _ in 0..<100 {
-                            if visto { break }
-                            try await Task.sleep(for: .milliseconds(10))
-                            visto = pronto()
+                if let pronto {
+                    imagem = try await fotoAberta(raiz, tamanho: tamanho, traits: traits, pronto: pronto)
+                } else {
+                    let vc = UIHostingController(rootView: raiz)
+                    let config = ViewImageConfig(safeArea: .zero, size: tamanho.tela, traits: traits)
+                    for vez in 0..<2 {
+                        if vez == 1, rolar, let lista = rolagem(vc.view) {
+                            lista.setContentOffset(CGPoint(x: 0, y: max(0, lista.contentSize.height - lista.bounds.height)), animated: false)
                         }
-                        // A plain value: the macro's own closure is not on the main actor.
-                        #expect(visto)
-                    }
-                    if vez == 1, rolar, let lista = rolagem(vc.view) {
-                        lista.setContentOffset(CGPoint(x: 0, y: max(0, lista.contentSize.height - lista.bounds.height)), animated: false)
-                    }
-                    imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
-                        Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                        imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
+                            Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                        }
                     }
                 }
                 let nome = "ios-\(id)-\(tamanho.rawValue)" + (escuro ? "-escuro" : "") + ".png"
