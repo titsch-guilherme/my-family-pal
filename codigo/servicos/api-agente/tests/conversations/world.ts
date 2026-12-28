@@ -10,7 +10,7 @@ import { PEOPLE, makeHarness as makeIdentity } from '../../../servicos-cqrs/serv
 import { makeHarness as makeHealthCommands } from '../../../servicos-cqrs/servico-saude/command-side/tests/helpers.ts';
 import { makeHarness as makeHealth } from '../../../servicos-cqrs/servico-saude/query-side/tests/helpers.ts';
 import { HttpMemberContextReader } from '../../src/adapters/outbound/tools/http-member-context-reader.ts';
-import { ServiceClient } from '../../src/adapters/outbound/tools/service-client.ts';
+import { ServiceClient, type Fetch } from '../../src/adapters/outbound/tools/service-client.ts';
 import type { FamilyFoodView } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/domain/food-view.ts';
 import type { MirroredRecord } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/ports/read-model.ts';
 import type { AnyDoc } from '../../../servicos-cqrs/servico-saude/query-side/src/domain/model.ts';
@@ -89,7 +89,7 @@ export const makeWorld = async (model: ScriptedModel) => {
   };
 
   // What the edge does with the token: says to the service who is asking.
-  const services = new ServiceClient('https://api.example.com', async (href, init) => {
+  const fetcher: Fetch = async (href, init) => {
     const { pathname, search } = new URL(href);
     const { authorization = '', ...headers } = init.headers as Record<string, string>;
     const query = pathname.split('/').at(-1) ?? '';
@@ -112,7 +112,8 @@ export const makeWorld = async (model: ScriptedModel) => {
     if (isCommand) await sync();
     if (lost.has(query)) return new Response(null, { status: 502 });
     return new Response(response.body, { status: response.statusCode });
-  });
+  };
+  const services = new ServiceClient('https://api.example.com', fetcher);
 
   /** What someone does on the screens. */
   const onScreen = async <T>(person: { readonly userId: string }, slug: string, name: string, body: object): Promise<T> => {
@@ -153,5 +154,5 @@ export const makeWorld = async (model: ScriptedModel) => {
     healthCommands.clock.current = new Date(now);
   };
 
-  return { ...chat, wait, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, onScreenQuery, health, healthCommands, nutritionCommands };
+  return { ...chat, wait, fetcher, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, onScreenQuery, health, healthCommands, nutritionCommands };
 };

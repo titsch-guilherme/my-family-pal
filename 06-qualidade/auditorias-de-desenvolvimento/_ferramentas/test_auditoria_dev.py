@@ -651,6 +651,17 @@ class OtherPlatformScriptTest(unittest.TestCase):
         self.assertEqual(self.changed("# note\n" + self.BASE), [])
         self.assertEqual(self.changed(self.BASE.replace("- back", "- hideKeyboard")), ["and", "ios"])
 
+    def test_splitting_a_step_expires_only_the_platform_that_runs_something_else(self):
+        block = "- runFlow:\n    when:\n      platform: {}\n    commands:\n      - {}\n"
+        split = lambda android, ios: self.BASE.replace("- back\n", block.format("Android", android) + block.format("iOS", ios))
+        self.assertEqual(self.changed(split("hideKeyboard", "back")), ["and"])
+        self.assertEqual(self.changed(split("back", "hideKeyboard")), ["ios"])
+        self.assertEqual(self.changed(split("back", "back")), [])
+        self.assertEqual(self.changed(split("hideKeyboard", "scroll")), ["and", "ios"])
+        # A line outside the blocks still runs on both, and one more condition may skip the step.
+        self.assertEqual(self.changed(split("back", "back") + "- scroll\n"), ["and", "ios"])
+        self.assertEqual(self.changed(split("back", "back").replace("platform: Android\n", "platform: Android\n      visible: \"A\"\n")), ["and"])
+
     def test_a_script_that_is_gone_counts_on_both(self):
         self.assertEqual(self.changed(None), ["and", "ios"])
 
