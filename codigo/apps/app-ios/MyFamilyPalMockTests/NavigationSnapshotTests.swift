@@ -176,6 +176,21 @@ import UIKit
         try await capture("nav-personalizar") { CustomizeNavigationView(router: d.router) }
     }
 
+    /// Marked and not saved yet, as in the prototype: "Salvar" is available.
+    @Test("[RF-INI-ATALHO-002] C01 personalizar-atalhos")
+    func personalizarAtalhos() async throws { try await shortcuts("personalizar-atalhos", ["nutrition/recipes", "health/measurements"]) }
+
+    @Test("[RF-INI-ATALHO-002] C02 personalizar-atalhos-limite")
+    func personalizarAtalhosLimite() async throws {
+        try await shortcuts("personalizar-atalhos-limite", ["nutrition/recipes", "health/measurements", "health/workouts", "nutrition/diary"])
+    }
+
+    private func shortcuts(_ id: String, _ picked: [String]) async throws {
+        let d = await app()
+        let screen = CustomizeNavigationView(router: d.router)
+        try await capture(id) { screen } after: { _ = Task { try await screen.pick(picked) } }
+    }
+
     /// Saved: the destination behind says so, with the new order in the bar.
     @Test("[RF-APP-NAV-010][RF-APP-DADOS-005] C01 nav-ordem-salva")
     func navOrdemSalva() async throws {

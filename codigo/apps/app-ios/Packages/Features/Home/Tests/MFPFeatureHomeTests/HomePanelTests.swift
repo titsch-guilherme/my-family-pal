@@ -69,6 +69,21 @@ import ViewInspector
         try says(v, PanelTags.fullDay, "4 de 5", "Falta o treino")
     }
 
+    @Test("[RF-INI-PAINEL-011] C03 o resumo do dia é só de quem está usando")
+    func energyIsOwn() throws {
+        let v = panel(FakePanel(state: "andamento").panel(me: "M-MARINA"))
+        try says(v, PanelTags.energy, "Restam 0 kcal", "1.800 de 1.800 kcal")
+        let drawn = try v.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
+        #expect(!drawn.contains { $0.contains("860 kcal") })
+    }
+
+    @Test("[RF-INI-PAINEL-011] C04 sem meta não há resumo do dia")
+    func noTargetNoEnergy() {
+        let v = panel(FakePanel(state: "andamento").panel(me: "M-LIA"))
+        #expect(!has(v, PanelTags.energy))
+        #expect(has(v, PanelTags.diary))
+    }
+
     @Test("[RF-INI-PAINEL-007] C01 e C04 [RF-INI-PAINEL-009] C03 o dia feito comemora")
     func done() throws {
         let v = panel("feito")

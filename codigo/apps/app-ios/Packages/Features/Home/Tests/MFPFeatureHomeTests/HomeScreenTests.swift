@@ -107,6 +107,20 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         #expect(try texts(v).contains("Bom dia, Guilherme"))
     }
 
+    @Test("[RF-INI-RESUMO-001] C06 ao meio-dia a saudação vira, com o Início aberto")
+    func greetingTurns() async throws {
+        final class Clock { var now = at(11, 59) }
+        let clock = Clock()
+        let model = HomeModel(gateway: FakeHomeGateway(), preferences: MemberPreferencesStore(), store: InMemoryHomeStore(), connectivity: nil,
+                              clock: { clock.now }, wallClock: { Self.savedAt })
+        await model.start(HomeLaunched())
+        let v = HomeView(model: model, navigator: nav, shortcuts: [], launched: HomeLaunched())
+        #expect(try texts(v).contains("Bom dia, Guilherme"))
+        clock.now = at(12)
+        await model.tick()
+        #expect(try texts(v).contains("Boa tarde, Guilherme"))
+    }
+
     @Test("[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil")
     func avatar() async throws {
         let (v, _) = await screen()
@@ -247,6 +261,15 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         #expect(nav.routes == [.memberDiary(memberId: "M-GUILHERME")])
     }
 
+    /// Where the old Home had its cards of the next meal, of the next workout and of the first steps (INI-P-25, DEC-319).
+    @Test("[RF-INI-PASSOS-001] [RF-INI-PASSOS-002] [RF-INI-RESUMO-004] [RF-INI-RESUMO-008] o painel ficou no lugar dos cartões do Início antigo")
+    func panelInPlaceOfTheOldCards() async throws {
+        let (v, _) = await screen()
+        let all = try texts(v)
+        for old in ["Próxima refeição", "Próximo treino", "Primeiros passos"] { #expect(!all.contains { $0.contains(old) }) }
+        #expect(has(v, PanelTags.menuToday) && has(v, PanelTags.workoutToday))
+    }
+
     // MARK: RF-INI-PASSOS Primeiros passos
 
     @Test("[RF-INI-PASSOS-003] C01 dispensar esconde o guia")
@@ -279,6 +302,17 @@ private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: L
         let (v, _) = await screen(shortcuts: HomeShortcuts.resolve(["health/measurements"], ordered: Tab.defaultOrder))
         try v.inspect().find(viewWithAccessibilityIdentifier: HomeTags.shortcuts).find(ViewType.Button.self).tap()
         #expect(nav.routes == [.measurements])
+    }
+
+    @Test("[RF-INI-ATALHO-003] C01 e C02 sem escolha, os destinos de Mais viram atalhos, e sem Mais não há nenhum")
+    func defaultShortcuts() async throws {
+        let more = HomeShortcuts.resolve(nil, ordered: [.home, .nutrition, .health, .assistant, .family], maxBar: 3)
+        let (v, _) = await screen(shortcuts: more)
+        let area = try v.inspect().find(viewWithAccessibilityIdentifier: HomeTags.shortcuts)
+        #expect(area.findAll(ViewType.Button.self).count == 3)
+        let drawn = area.findAll(ViewType.Text.self).compactMap { try? $0.string() }
+        #expect(more.map(HomeView.label).allSatisfy(drawn.contains), "atalhos: \(drawn)")
+        #expect(!has(await screen(shortcuts: HomeShortcuts.resolve(nil, ordered: Tab.defaultOrder)).0, HomeTags.shortcuts))
     }
 
     @Test("[RF-INI-ATALHO-001] C03 sem atalhos não há a área")
