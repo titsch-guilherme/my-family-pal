@@ -505,7 +505,7 @@
     "TEXTO:terms.title": "9eafbb8b9374ed11",
     "TEXTO:terms.version": "fda9b5d4b261fce4",
     "DADOS": "2bdc43ecf004e14d",
-    "ROTEIRO": "196aefaa3b577e2d",
+    "ROTEIRO": "c196f67861983fdc",
     "TEXTO:about.offOpenCopyBody": "b8c2e99c481045ad",
     "TEXTO:about.openDataLink": "78740450c4041c1f",
     "TEXTO:preferences.restSound": "3b6d6eb0cc74cf94",
@@ -522,11 +522,11 @@
     "TEXTO:terms.newVersion": "93180a755bb23d34",
     "TEXTO:adult.reauthDeleting": "0b7d64e52d36714b",
     "TEXTO:adult.reauthPasswordBody": "3c85726700404a9f",
-    "TEXTO:adult.reauthRefused": "fc59f2a06cc5a296",
+    "TEXTO:adult.reauthRefused": "368b0a00db0513cd",
     "TEXTO:adult.reauthWithGoogle": "305c8caad6ec3abb",
     "TEXTO:profile.reauthDeleting": "da283da795c5364e",
     "TEXTO:profile.reauthPasswordBody": "91f511014d7cf967",
-    "TEXTO:profile.reauthRefused": "043c8f3fca79cdfc",
+    "TEXTO:profile.reauthRefused": "6c5684fda67a57b1",
     "TEXTO:profile.reauthWithGoogle": "3fff2d834f415141",
     "TEXTO:about.faqAccountAnswersWithPassword": "486c1c33965fe90f"
   },
@@ -1682,6 +1682,33 @@
       "sha": "67ce5ea7c2",
       "de": "dfb4511fc72c7be3",
       "para": "130d624ab42e2dd3"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-28T01:09:18",
+      "sha": "3f6172a01",
+      "de": "196aefaa3b577e2d",
+      "para": "c196f67861983fdc"
+    },
+    {
+      "item": "TEXTO:adult.reauthRefused",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-28T01:09:20",
+      "sha": "3f6172a01",
+      "de": "fc59f2a06cc5a296",
+      "para": "368b0a00db0513cd"
+    },
+    {
+      "item": "TEXTO:profile.reauthRefused",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-28T01:09:22",
+      "sha": "3f6172a01",
+      "de": "043c8f3fca79cdfc",
+      "para": "6c5684fda67a57b1"
     }
   ]
 }

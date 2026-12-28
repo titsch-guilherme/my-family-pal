@@ -55,7 +55,7 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
 }
 
 function Record({ family, reason }: { readonly family: FamilyRecord; readonly reason: Reason }) {
-  const { readOnly, assistantCard } = useUsersFamiliesHost();
+  const { readOnly, assistantCard, keepReason } = useUsersFamiliesHost();
   const now = new Date();
   const { block, members, invites } = family;
   // Coming from the record of a member, that member is already chosen.
@@ -120,6 +120,7 @@ function Record({ family, reason }: { readonly family: FamilyRecord; readonly re
             familyId: family.id,
             name: family.name,
             reason,
+            keepReason: () => keepReason(family.id),
             members: members.map((m) => ({ memberId: m.id, name: m.name, userId: m.account?.userId ?? null, dependent: m.role === 'dependent' })),
           })}
           <Card titleAs="h2" title={t.opsFamily.timeline}>

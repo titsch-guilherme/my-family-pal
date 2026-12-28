@@ -47,7 +47,7 @@ As telas do backoffice v1 ainda não foram desenhadas no design system.
 
 **Caminho feliz**
 1. O cliente (cliente MCP cadastrado ou script) abre o navegador na autorização do pool do backoffice, com PKCE.
-2. Se o operador já tem sessão, a página pede só para confirmar o cliente; senão, faz o login do FL-BKO-ACESSO-01.
+2. Se o operador já tem sessão, o cliente conecta sem pedir mais nada (`DEC-1472`); senão, o operador faz o login do FL-BKO-ACESSO-01.
 3. O cliente recebe tokens próprios (acesso de 60 minutos e renovação até o fim da sessão de 8 horas).
 
 **Alternativos**

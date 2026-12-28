@@ -47,9 +47,9 @@ describe('login of the member MCP server', () => {
       ClientId: { Ref: clientId(identity, 'mcp-members') },
       URLPatterns: ['https://claude.ai/oauth/mcp-oauth-client-metadata', 'https://claude.ai/oauth/claude-code-client-metadata'],
     });
-    const accepting = (clientDocuments: string[]) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clientDocuments } } });
-    expect(accepting(['https://claude.ai/oauth/*'])).toThrow(/no wildcard/);
-    expect(accepting(['http://claude.ai/oauth/x'])).toThrow(/https/);
+    const accepting = (url: string) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clients: { [url]: 'Claude' } } } });
+    expect(accepting('https://claude.ai/oauth/*')).toThrow(/no wildcard/);
+    expect(accepting('http://claude.ai/oauth/x')).toThrow(/https/);
   });
 
   it('[RF-IA-MCP-002] Conta de e-mail e senha: members sign in with Google only, and the token only opens this server', () => {
@@ -84,6 +84,19 @@ describe('login of the member MCP server', () => {
     const { identity } = synth(prodConfig);
     identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
     identity.resourceCountIs('AWS::Cognito::UserPoolClient', 3);
-    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp } })).toThrow(/managed login/);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: { clients: memberMcp.clients } } })).toThrow(/managed login/);
+  });
+
+  it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: a client apart, with password only, that the trigger and the server know', () => {
+    const { identity } = synth(devConfig);
+    identity.hasResourceProperties('AWS::Cognito::UserPoolClient', { ClientName: 'mcp-e2e', SupportedIdentityProviders: ['COGNITO'], CallbackURLs: ['http://localhost:4180/callback'], AllowedOAuthFlows: ['code'], GenerateSecret: false });
+    identity.hasResourceProperties('AWS::SSM::Parameter', { Name: '/mfp/dev/auth/mcp-test-client-id', Value: { Ref: clientId(identity, 'mcp-e2e') } });
+    identity.hasResourceProperties('AWS::Lambda::Function', { FunctionName: 'mfp-dev-identidade-familia-pretoken', Environment: { Variables: Match.objectLike({ MCP_TEST_CLIENT_PARAMETER: '/mfp/dev/auth/mcp-test-client-id' }) } });
+  });
+
+  it('[RF-IA-MCP-009] C04 Prod não tem a entrada de teste: the synth fails if someone turns it on', () => {
+    expect(JSON.stringify(synth(prodConfig).identity.toJSON())).not.toMatch(/mcp-e2e|mcp-test-client/);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, loginPages: 'managed', memberMcp } })).toThrow(/RF-IA-MCP-009/);
+    expect(() => validate({ ...devConfig, auth: { ...devConfig.auth, testAccounts: false } })).toThrow(/test accounts, which are off/);
   });
 });

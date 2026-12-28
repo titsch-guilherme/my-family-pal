@@ -1,0 +1,39 @@
+# iOS: preenche um campo do formulário de entrada do web-app no Safari, com o teclado parado antes e depois.
+# Entrada: CAMPO (o rótulo), VALOR, APAGAR ("sim" apaga antes o que o campo tiver).
+# O teclado do simulador some enquanto o Maestro digita e volta instantes depois, e a página se move com ele (README,
+# "Teclado do simulador iOS"). Em 2026-12-27, na 01/03, o toque em "Senha" foi dado nesse meio, quatro vezes: a senha
+# nunca chegou ao campo, e o e-mail saiu trocado em três delas. Por isso cada campo começa e termina com o teclado fechado.
+appId: ${APP_ID}
+name: preencher um campo no Safari
+---
+- runFlow: fechar-teclado-no-safari.yaml
+# O rótulo e o campo têm o mesmo texto; o campo vazio é o último. O campo já preenchido mostra o valor, e não o rótulo:
+# aí o toque vai no rótulo, que passa o foco ao campo com o cursor no fim, onde o apagar começa.
+- tapOn:
+    text: ${CAMPO}
+    index: -1
+# O teclado na tela é a prova de que um campo recebeu o foco: sem ele, toca mais uma vez.
+- extendedWaitUntil:
+    visible: "OK"
+    timeout: 5000
+    optional: true
+- runFlow:
+    when:
+      notVisible: "OK"
+    commands:
+      - evalScript: ${console.log('CONTORNO DO TECLADO, o toque não abriu o teclado no Safari, novo toque no campo')}
+      - tapOn:
+          text: ${CAMPO}
+          index: -1
+      - extendedWaitUntil:
+          visible: "OK"
+          timeout: 5000
+          optional: true
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      true: ${APAGAR == 'sim'}
+    commands:
+      - eraseText: 120
+- inputText: ${VALOR}
+- runFlow: fechar-teclado-no-safari.yaml

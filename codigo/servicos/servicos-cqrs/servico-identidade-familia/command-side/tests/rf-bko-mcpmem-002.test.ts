@@ -49,7 +49,7 @@ describe('[RF-BKO-MCPMEM-002] revoke the MCP of a member', () => {
     expect((await revoke(ids.liaId)).done).toMatchObject({ status: 409, body: { code: 'mcp-access-not-granted' } });
   });
 
-  it('[RF-BKO-MCPMEM-002] C02 Liberar de novo: starts with no client, and the old sign-ins stay closed for 30 days', async () => {
+  it('[RF-BKO-MCPMEM-002] C02 Liberar de novo: starts with no client, and the old sign-ins stay closed for 31 days', async () => {
     const { h, ids, account, grant, revoke, connect } = await setup();
     const before = account(PEOPLE.marina.userId).mcpAccess?.grantId;
     await revoke(ids.marinaId);
