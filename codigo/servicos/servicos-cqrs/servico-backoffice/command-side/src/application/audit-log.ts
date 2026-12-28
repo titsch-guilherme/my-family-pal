@@ -1,5 +1,5 @@
 // Reading of the audit trail (RF-BKO-AUDIT-002): the search of the screen and the export for a data subject.
-import { isTestOperator, type AuditRecord, type Channel, type Clock, type Session, type TwoStepCommand } from '@mfp/admin-kit/core';
+import { SYSTEM_OPERATOR, isTestOperator, type AuditRecord, type Channel, type Clock, type Session, type TwoStepCommand } from '@mfp/admin-kit/core';
 import { DomainError, ValidationError } from '@mfp/service-kit/errors';
 import type { AuditTrail, ExportStore, OperatorReader } from '../ports/backoffice.ts';
 import { toCsv } from './csv.ts';
@@ -104,7 +104,7 @@ const view = (record: AuditRecord, names: Names) => ({
   auditId: record.id,
   at: record.at.toISOString(),
   operatorId: record.operatorId,
-  operatorName: names.get(record.operatorId) ?? record.operatorId,
+  operatorName: record.operatorId === SYSTEM_OPERATOR ? 'Sistema' : (names.get(record.operatorId) ?? record.operatorId),
   roles: record.roles,
   // Only a client that is not one of the backoffice's has no channel.
   channel: record.channel ?? 'api',

@@ -1,0 +1,203 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-27-r34",
+  "gerado_em": "2026-12-27T13:26:43",
+  "exportado_em": "2026-12-27T13:43:22Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovar a r34 inteira (cartão na thread, 2026-12-27 13:45 UTC)",
+  "itens": {
+    "PQ:ALI-P-66": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1825b492cca23e67",
+      "tipo": "PQ",
+      "id": "ALI-P-66",
+      "titulo": "Se o cardápio fica pronto em menos de um segundo, a tela \"gerando\" **espera um pouco** para mostrar a animação e as frases?"
+    },
+    "RF:RF-ALI-CARDAPIO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "50c9d9bc0c540532",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-014",
+      "titulo": "Ajustar os ingredientes flexíveis à meta de cada membro"
+    },
+    "RF:RF-ALI-CARDAPIO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "839ca1c0faa5baa2",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-015",
+      "titulo": "Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa"
+    },
+    "RF:RF-ALI-CARDAPIO-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cdbd597b2c1a24d4",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-016",
+      "titulo": "Montar o cardápio passo a passo"
+    },
+    "RF:RF-ALI-CARDAPIO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ed260c9c63dd3325",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-017",
+      "titulo": "Mudar os ingredientes flexíveis no lugar da porção"
+    },
+    "RF:RF-ALI-CARDAPIO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d6c55ffcb9603fd9",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-018",
+      "titulo": "Acompanhar a geração do cardápio"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "24c93f17732389c0",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-DIARIO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4fac8f9ea30dd113",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-018",
+      "titulo": "Ver no diário os ingredientes de cada prato"
+    },
+    "RF:RF-ALI-DIARIO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f0ad398aadaaed71",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-019",
+      "titulo": "Ajustar os ingredientes ao registrar"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ffbbeda05ca73a3d",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "CT:RF-ALI-CARDAPIO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0fbc0da330ca7ea0",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-015 · casos de teste",
+      "titulo": "Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa"
+    },
+    "CT:RF-ALI-CARDAPIO-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "061070336f18d591",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-016 · casos de teste",
+      "titulo": "Montar o cardápio passo a passo"
+    },
+    "CT:RF-ALI-CARDAPIO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "afe1ecb119094dfc",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-017 · casos de teste",
+      "titulo": "Mudar os ingredientes flexíveis no lugar da porção"
+    },
+    "CT:RF-ALI-CARDAPIO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc254760190d8535",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-018 · casos de teste",
+      "titulo": "Acompanhar a geração do cardápio"
+    },
+    "CT:RF-ALI-DIARIO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bf44d310e4a802dd",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-018 · casos de teste",
+      "titulo": "Ver no diário os ingredientes de cada prato"
+    },
+    "CT:RF-ALI-DIARIO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ebba3cd48099a3ca",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-019 · casos de teste",
+      "titulo": "Ajustar os ingredientes ao registrar"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01ad1d85fefadbb8",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "083b905ab3095e98",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ee4b1fd8e06a7207",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "FLUXO:alimentacao/01-registrar-no-diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "124c8cb5f13e2c85",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "titulo": "Fluxo 01. Registrar o que comeu"
+    },
+    "FLUXO:alimentacao/02-planejar-a-semana": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3555754e46f46837",
+      "tipo": "FLUXO",
+      "id": "alimentacao/02-planejar-a-semana",
+      "titulo": "Fluxo 02. Planejar a semana da família"
+    },
+    "COMP:MealLog": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "79c4e265749b3e59",
+      "tipo": "COMP",
+      "id": "MealLog",
+      "titulo": "MealLog"
+    },
+    "COMP:ModuleScene": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "77aaa83ea60dc251",
+      "tipo": "COMP",
+      "id": "ModuleScene",
+      "titulo": "ModuleScene"
+    },
+    "COMP:Slider": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6680928fe2752492",
+      "tipo": "COMP",
+      "id": "Slider",
+      "titulo": "Slider"
+    }
+  }
+}

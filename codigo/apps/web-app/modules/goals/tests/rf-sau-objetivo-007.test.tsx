@@ -76,5 +76,11 @@ describe('RF-SAU-OBJETIVO-007 Gerenciar os objetivos de um dependente', () => {
     await click('Salvar');
     await waitFor(() => expect(state.goals.find((g) => g.goalId === 'g-theo-swim')?.targetValue).toBe(60));
     expect(await screen.findByText('Nadar 50 m contínuos')).toBeTruthy();
+    expect(screen.queryByRole('group', { name: 'De quem são os dados' })).toBeNull();
+  });
+
+  it('[RF-SAU-OBJETIVO-007] C03 Dependente com conta vinculada: com mais de uma pessoa, a escolha aparece', async () => {
+    await renderGoals('/goals');
+    expect(within(await screen.findByRole('group', { name: 'De quem são os dados' })).getAllByRole('link').length).toBeGreaterThan(1);
   });
 });

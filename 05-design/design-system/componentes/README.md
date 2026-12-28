@@ -87,6 +87,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 |---|---|---|---|
 | [EnergySummary](3-aprovado/EnergySummary/README.md) | seção "Alimentação" do CSS | diário | — |
 | [EnergySummaryCompact](3-aprovado/EnergySummaryCompact/README.md) | seção "Alimentação" do CSS | Adicionar alimento | — |
+| [Slider](3-aprovado/Slider/README.md) | `mfp-slider`; `__head`, `__label`, `__value`, `__number`, `__control`, `__input`, `__mark`, `__hint` | porção e ingredientes flexíveis (`RF-ALI-CARDAPIO-015`, `RF-ALI-DIARIO-019`) | aprovado (r34 do módulo 02) |
 | [MealLog](3-aprovado/MealLog/README.md) | seção "Alimentação" do CSS | diário | — |
 | [FoodItem](3-aprovado/FoodItem/README.md) | seção "Alimentação" do CSS | busca de alimentos | — |
 | [NutritionFacts](3-aprovado/NutritionFacts/README.md) | seção "Alimentação" do CSS | detalhe do alimento | — |

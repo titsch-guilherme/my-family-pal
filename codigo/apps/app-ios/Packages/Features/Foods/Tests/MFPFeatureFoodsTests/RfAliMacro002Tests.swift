@@ -29,7 +29,7 @@ import Testing
         let again = await w.targets(member: "guilherme")
         let s = try #require(again.current)
         let last = try #require(s.data.history.first)
-        #expect(T.targetsLastChange(Fmt.shortDate(last.changedAt), s.who(last.changedBy, you: T.diaryYouLower)).hasPrefix("Última alteração:"))
+        #expect(targetsLastChangeText(Fmt.shortDate(last.changedAt), who: s.who(last.changedBy, you: T.diaryYouLower)).hasPrefix("Última alteração:"))
         #expect(s.who(last.changedBy, you: T.diaryYouLower) == "você")
     }
 

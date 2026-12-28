@@ -76,6 +76,43 @@ export interface DataExport {
   readonly dueAt?: string | undefined;
 }
 
+/** One AI client connected to the MCP server (RN-IA-MCP-009). `connectionId`: the `origin_jti` of its sign-in. */
+export interface McpClientConnection {
+  readonly connectionId: string;
+  readonly name: string;
+  readonly connectedAt: string;
+}
+
+export interface McpAccess {
+  readonly grantId: string;
+  readonly grantedAt: string;
+  /** Name of the operator. */
+  readonly grantedBy: string;
+  readonly clients: ReadonlyArray<McpClientConnection>;
+}
+
+export interface ClosedMcpConnection {
+  readonly connectionId: string;
+  readonly closedAt: string;
+}
+
+export type McpAccessCause = 'operator' | 'member-left' | 'member-removed' | 'account-deleted' | 'user-blocked';
+
+export interface McpAccessReason {
+  readonly category: string;
+  readonly text: string;
+}
+
+/** `by`, `reason` and `channel` are empty when the access ended by itself (RN-BKO-MCPMEM-004). */
+export interface McpAccessChange {
+  readonly at: string;
+  readonly change: 'granted' | 'revoked';
+  readonly cause: McpAccessCause;
+  readonly by: string | null;
+  readonly reason: McpAccessReason | null;
+  readonly channel: 'web' | 'api' | 'mcp' | null;
+}
+
 export interface UserAccount {
   readonly userId: string;
   readonly email: string;
@@ -99,6 +136,12 @@ export interface UserAccount {
   readonly sessionsEndedAt?: string | undefined;
   /** Newest last; the ones whose file is gone leave with the next one. */
   readonly dataExports?: ReadonlyArray<DataExport> | undefined;
+  /** Access to the MCP server of the families (ADR-0084); absent: not granted. */
+  readonly mcpAccess?: McpAccess | undefined;
+  /** What the operators and the system did to the access in the current family, newest last (RF-BKO-MCPMEM-003). */
+  readonly mcpAccessHistory?: ReadonlyArray<McpAccessChange> | undefined;
+  /** Connections closed in the last 30 days: the MCP server refuses their tokens, renewed or not. */
+  readonly mcpClosedConnections?: ReadonlyArray<ClosedMcpConnection> | undefined;
   readonly version: number;
 }
 

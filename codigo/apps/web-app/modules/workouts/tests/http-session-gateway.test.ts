@@ -104,6 +104,20 @@ describe('HTTP session gateway (x-result answers)', () => {
     const result = await gateway.finishSession(session, { finishedAt: '2026-12-08T13:40:00Z', updateWorkout: false, useTodayLoadsAsTargets: false, recordedBy: 'm-1' } as never);
     expect(result).toEqual({ next: { position: 3, workoutName: 'Pernas 1' }, offline: false });
   });
+
+  it('[RF-SAU-EXECUCAO-008] C07 says the workout stayed only when an option was asked for and the service refused it', async () => {
+    const finish = async (updateWorkout: boolean, workoutUpdated?: boolean) => {
+      const result = { durationMinutes: 58, setCount: 21, volumeKg: 6748, musclesPrimary: [], musclesSecondary: [], records: [], nextWorkoutId: null, createdWorkoutId: null, ...(workoutUpdated === undefined ? {} : { workoutUpdated }) };
+      const { http } = fakeHttp({ ...context, FinishWorkoutSession: { status: 'completed', aggregateId: 's-1', result } });
+      const saved = await createHttpSessionGateway(http, createHttpHousehold(http)).finishSession(session, { finishedAt: '2026-12-08T13:40:00Z', updateWorkout, useTodayLoadsAsTargets: false, recordedBy: 'm-1' } as never);
+      return saved.workoutEdited ?? false;
+    };
+    expect(await finish(true, false)).toBe(true);
+    expect(await finish(true, true)).toBe(false);
+    expect(await finish(false, false)).toBe(false);
+    // A service from before the field says nothing.
+    expect(await finish(true)).toBe(false);
+  });
 });
 
 describe('[RF-SAU-EXECUCAO-006] C01 Nota do exercício: the note of the last session comes from the service', () => {

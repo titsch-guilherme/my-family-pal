@@ -1144,8 +1144,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "b6fc1fbe78",
-      "capturado_em": "2026-12-27T14:17:34",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:21:47",
       "origem": "xctest-render"
     },
     {
@@ -1165,8 +1165,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "b6fc1fbe78",
-      "capturado_em": "2026-12-27T14:17:34",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:21:47",
       "origem": "xctest-render"
     },
     {
@@ -1206,8 +1206,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "61e1fe17e",
-      "capturado_em": "2026-12-26T07:33:35",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:23:24",
       "origem": "xctest-render"
     },
     {
@@ -1228,8 +1228,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "61e1fe17e",
-      "capturado_em": "2026-12-26T07:33:35",
+      "sha": "e40f1be035",
+      "capturado_em": "2026-12-27T19:23:24",
       "origem": "xctest-render"
     },
     {

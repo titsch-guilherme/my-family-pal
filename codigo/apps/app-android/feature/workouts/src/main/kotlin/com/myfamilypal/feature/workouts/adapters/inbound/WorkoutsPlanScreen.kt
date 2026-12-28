@@ -576,7 +576,6 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
                 val handle = if (blocks.size > 1) Modifier.dragHandle(order, i, blocks.size, vm::moveExerciseTo) else Modifier
                 val lifted = order.isDragging(i)
                 if (block.size > 1) {
-                    val group = block.first().supersetGroup ?: 0
                     Column(item.drawBehind { drawRect(c.moduleSaudeFg, size = Size(3.dp.toPx(), size.height)) }.padding(start = 12.dp)) {
                         Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             val total = clock(Workouts.supersetRest(block))
@@ -586,7 +585,7 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
                                 color = c.moduleSaudeFg, modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.48.sp),
                             )
-                            MfpButton(stringResource(R.string.workouts_undo_superset), { vm.undoSuperset(group) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                            MfpButton(stringResource(R.string.workouts_undo_superset), { vm.undoSuperset(block.first().id) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                         }
                         block.forEach { ExerciseRow(it, vm, handle = handle) }
                     }

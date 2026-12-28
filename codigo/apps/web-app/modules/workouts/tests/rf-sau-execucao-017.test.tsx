@@ -90,7 +90,7 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     const fake = await openSaved('jaSalvo', {}, (f) => f.state.session.changedLater.add('S-9'));
     await click(UPDATE, 'checkbox');
     await click('Atualizar treino');
-    expect(await screen.findByText('O treino mudou depois desta sessão. Nada foi atualizado.')).toBeTruthy();
+    expect(await screen.findByText('O treino mudou depois que esta sessão começou. Nada foi atualizado.')).toBeTruthy();
     expect(fake.state.session.taken).toEqual([]);
     expect(screen.queryByText('Levar para o treino')).toBeNull();
     expect(screen.getByText(/Troca só de hoje/)).toBeTruthy();

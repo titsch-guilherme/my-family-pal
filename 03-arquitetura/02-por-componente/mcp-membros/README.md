@@ -3,7 +3,7 @@ id: ARQ-COMP-MCP-MEMBROS
 status: proposto
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp, ADR-0084, DEC-947, ADR-0015, ADR-0017, ADR-0033]
 afeta: [mcp-membros, servico-identidade-familia]
-atualizado: 2026-12-22
+atualizado: 2026-12-28
 ---
 
 # Arquitetura — `mcp-membros`
@@ -56,8 +56,9 @@ Provado em `dev` em 2026-12-22 (`PQ-424`), com um pool separado e já apagado. P
 | Recurso | *Resource server* do pool cujo identificador é o endereço do MCP, com o escopo `<endereço do MCP>/use`. Escopo de outro recurso é recusado |
 | Clientes aceitos | Política CIMD só com os documentos `https://claude.ai/oauth/mcp-oauth-client-metadata` (claude.ai, Desktop e celular) e `https://claude.ai/oauth/claude-code-client-metadata` (Claude Code) |
 | Claims do token | `aud` = endereço do MCP, `scope` = `<endereço do MCP>/use`, `client_id` = endereço do documento do cliente. A renovação mantém o `aud` |
-| Sem dados pessoais | O gatilho `preTokenGeneration` põe hoje e-mail, nome, foto e famílias em todo token de acesso. Antes de o app client `mcp-members` existir, ele precisa reconhecer esse cliente e deixar os dados de fora |
-| Ainda não provado | Conta Google e páginas gerenciadas no mesmo pool: é a primeira conferência depois da troca em `dev` |
+| Sem dados pessoais | O gatilho `preTokenGeneration` reconhece o cliente de IA pelo endereço do documento (`client_id` começa com `https://`) ou pelo escopo do MCP, e não põe nada no token: nem dados do Google, nem famílias, nem `mfp:uid`, nem o escopo do assistente. Tira também `cognito:groups`. O Cognito não deixa tirar o `username` (`DEC-2450`) |
+| Onde está | `codigo/infra/lib/member-mcp-login.ts`, ligado por `auth.memberMcp` em `codigo/infra/envs` (só `dev`; exige as páginas gerenciadas) |
+| Ainda não provado | Conta Google e páginas gerenciadas no mesmo pool, e o que o evento do gatilho traz para um cliente CIMD, na conexão e na renovação: é a primeira conferência em `dev`, antes de liberar alguém |
 
 ## Camadas (hexagonal, como os serviços)
 

@@ -19,6 +19,7 @@ describe('RF-SAU-OBJETIVO-004 Editar objetivo', () => {
     expect(toGoal(state, state.goals.find((g) => g.goalId === 'g-weight')!).percentComplete).toBe(77);
     expect(state.entries).toEqual(before);
     expect(await screen.findByText('77% concluído')).toBeTruthy();
+    expect(screen.getByText('Objetivo atualizado.')).toBeTruthy();
   });
 
   it('[RF-SAU-OBJETIVO-004] C02 Tipo e unidade', async () => {

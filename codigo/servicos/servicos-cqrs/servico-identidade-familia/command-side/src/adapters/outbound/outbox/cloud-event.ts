@@ -19,9 +19,9 @@ export const toCloudEvent = (event: AnyDomainEvent, meta: EventMetadata): CloudE
   aggregateid: event.aggregateId,
   correlationid: meta.correlationId,
   causationid: meta.causationId,
-  actortype: meta.actorType,
+  actortype: event.actor ?? meta.actorType,
   // Which operator it was is for the audit trail only.
-  ...(meta.actorId && meta.actorType !== 'admin' ? { actorid: meta.actorId } : {}),
+  ...(meta.actorId && !event.actor && meta.actorType !== 'admin' ? { actorid: meta.actorId } : {}),
   traceparent: meta.traceparent,
   data: event.data,
 });

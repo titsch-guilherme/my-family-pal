@@ -66,10 +66,13 @@ class PasswordWorld(on: Boolean = true) : PasswordLogin, PasswordGateway {
     private val nobody = FakeSessionProvider(session = null, token = null)
     fun forgot(session: FakeSessionProvider = nobody) = ForgotPasswordViewModel(this, this, flow, session)
 
+    /** The session of the account that has just entered with its password. */
+    val entered = FakeSessionProvider(Session("u-ana", null, null))
+
     /** After "Criar conta", or after the sign-in of who had not confirmed (`terms = false`). */
     fun confirm(terms: Boolean = true, sentSecondsAgo: Int = 12, resent: Boolean = false): ConfirmEmailViewModel {
         flow.update { it.copy(name = "Ana Lima", email = ANA, password = GOOD_PASSWORD, termsAccepted = terms, codeFor = CodeFor.SignUp, codeSentAt = time - sentSecondsAgo * 1000L, codeResent = resent) }
-        return ConfirmEmailViewModel(this, this, flow)
+        return ConfirmEmailViewModel(this, this, flow, entered)
     }
 
     fun newPassword(sentSecondsAgo: Int = 12, session: FakeSessionProvider = nobody): NewPasswordViewModel {

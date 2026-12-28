@@ -1,0 +1,100 @@
+---
+id: VAL-RF-BKO-MCPMEM-001
+status: rascunho
+deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros/historias-de-usuario]
+afeta: [servico-identidade-familia, mcp-backoffice, web-admin-app]
+rf: RF-BKO-MCPMEM-001
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
+---
+
+# Validação — RF-BKO-MCPMEM-001 Liberar o MCP para um membro
+
+Requisito: [RF-BKO-MCPMEM-001](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros/historias-de-usuario/README.md#rf-bko-mcpmem-001--liberar-o-mcp-para-um-membro) · capacidade `acesso-mcp-de-membros` · matriz: [RF-BKO-MCPMEM-001](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-BKO-MCPMEM-001` | `e2b9783355826f60` | — |
+| Cenário | `Liberar` | `dd1cb5417200d0cb` | — |
+| Cenário | `Só aquele membro` | `090c36655d142589` | — |
+| Cenário | `Sem liberação em grupo` | `df4f890219347a1e` | — |
+| Cenário | `Dependente` | `f119b8962bc05bb2` | — |
+| Cenário | `Suporte não libera` | `fa59fdf62ebd20e9` | — |
+| Cenário | `Trilha` | `95b82f15a707b573` | — |
+| RN | `RN-BKO-MCPMEM-001` | `f1a62cdcaeb1189a` | — |
+| RN | `RN-BKO-MCPMEM-002` | `6484b3c81c2ec67b` | — |
+| RN | `RN-BKO-MCPMEM-003` | `7943ec2017bb5895` | — |
+| RN | `RN-BKO-MCPMEM-005` | `c82a874f6f2a3b18` | — |
+| Contrato | `codigo/contratos/family/admin/commands/AdminGrantMemberMcpAccess.v1.json` | `b8d31b323a66533c` | — |
+| Contrato | `codigo/contratos/family/admin/queries/AdminListMemberMcpAccess.v1.json` | `62f8dcd93b9f9bbc` | — |
+| Tela | `backoffice/FichaUsuario` | `b81ded374c2d4230` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
+| Componente | `DataTable` | `37cd167958beaa19` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `InlineConfirm` | `77a0f4211b0b008b` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-BKO-MCPMEM-001` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Liberar | admin |  |  |  |  |  |
+| C02 Só aquele membro | admin |  |  |  |  |  |
+| C03 Sem liberação em grupo | admin |  |  |  |  |  |
+| C04 Dependente | admin |  |  |  |  |  |
+| C05 Suporte não libera | admin |  |  |  |  |  |
+| C06 Trilha | admin |  |  |  |  |  |
+| C03 Sem liberação em grupo | id-fam | N/A | N/A — a API não tem operação por família: `AdminGrantMemberMcpAccess` exige um `memberId` |  |  |  |
+| C01 Liberar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Só aquele membro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-001.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Dependente | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-001.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Suporte não libera | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-001.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Trilha | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-mcpmem-001.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Liberar | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Dependente | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Suporte não libera | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/member-mcp-access.test.ts` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-28 | `268b1910` | Local (Vitest) | passou | PR do serviço da liberação do MCP; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+- O painel (cartão na ficha do usuário e aba "Acesso ao MCP") entra no PR seguinte; as linhas `admin` ficam vazias até lá.
