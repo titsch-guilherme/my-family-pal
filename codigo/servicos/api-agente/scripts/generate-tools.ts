@@ -24,6 +24,7 @@ const COMMANDS = new Set([
   'ChangeMemberRole',
   'ChooseWorkoutPlan',
   'ClearCheckedShoppingItems',
+  'ClearMenuDay',
   'ConvertDependentToAdult',
   'CopyDiaryMeal',
   'CopyWorkout',
@@ -42,6 +43,7 @@ const COMMANDS = new Set([
   'DeleteRecipe',
   'DeleteWorkout',
   'DeleteWorkoutPlan',
+  'DiscardWeeklyMenu',
   'DiscardWorkoutSession',
   'DuplicateMeal',
   'DuplicateWeeklyMenu',
@@ -97,15 +99,17 @@ const PROGRESS_LOOKUP = {
   entryDate: ENTRY_DATE,
 };
 const PLAN_LOOKUP = { memberId: MEMBER };
+const MENU_LOOKUP = { weekStart: { type: 'string', format: 'date', description: 'Monday of the week of the menu.' } };
 const DIARY_LOOKUP = { memberId: MEMBER, entryDate: ENTRY_DATE };
 
 /** Commands that only take the id of an entry: how the tool finds it, for the card to say what it is. They are not sent. */
 const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
-  ApproveWeeklyMenu: { weekStart: { type: 'string', format: 'date', description: 'Monday of the week of the menu.' } },
+  ApproveWeeklyMenu: MENU_LOOKUP,
   ArchiveWorkoutPlan: PLAN_LOOKUP,
   CopyWorkout: { sourceMemberId: { type: 'string', minLength: 1, maxLength: 64, description: 'Whose workout or plan is copied.' } },
   DeleteDiaryEntry: DIARY_LOOKUP,
   DeleteProgressEntry: PROGRESS_LOOKUP,
+  DiscardWeeklyMenu: MENU_LOOKUP,
   LogWorkoutSession: {
     date: { type: 'string', format: 'date', description: 'Day of the workout: up to today, and at most 30 days ago.' },
     time: { type: 'string', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', description: 'Local time (HH:MM), only when the person says it. Without it, the time of now.' },

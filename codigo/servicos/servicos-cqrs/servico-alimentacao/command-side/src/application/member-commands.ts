@@ -7,9 +7,10 @@ import { DAILY_FOODS_MAX, dailyFoodOf, withDailyFood, type MemberDailyFoods } fr
 import { event } from '../domain/events.ts';
 import { checkRestrictions, checkTargets, type MemberRestrictions, type MemberTargets, type TargetsInput, type TargetsVersion } from '../domain/member-data.ts';
 import { localDateOf } from '../domain/local-date.ts';
-import { recalculateDraft, samePlan, type WeeklyMenu } from '../domain/menu.ts';
+import { recalculateDraft, samePlan } from '../domain/menu.ts';
 import { weekEnded } from '../domain/shopping.ts';
 import type { Put } from '../ports/write-store.ts';
+import { listMenus } from './menu-records.ts';
 import { loadMembers, putMenu } from './menu-commands.ts';
 import type { RecipeDeps } from './recipe-commands.ts';
 import { memberAccess, run, type CommandEnvelope } from './run.ts';
@@ -57,7 +58,7 @@ export function memberCommands(deps: RecipeDeps) {
   /** The drafts of the weeks not over yet, with the coverage of the new target, in the same transaction (RN-ALI-MACRO-009). */
   const drafts = async (env: CommandEnvelope, { familyId, memberId, targets }: MemberTargets): Promise<Put[]> => {
     const today = localDateOf(now(), env.timeZone);
-    const open = (await deps.store.list<WeeklyMenu>(familyId, 'menu')).filter(({ data }) => data.status === 'draft' && !weekEnded(data.weekStart, today));
+    const open = (await listMenus(deps.store, familyId)).filter(({ data }) => data.status === 'draft' && !weekEnded(data.weekStart, today));
     if (open.length === 0) return [];
     const members = (await loadMembers(deps, familyId)).map((m) => (m.memberId === memberId ? { ...m, targets } : m));
     return open.map(({ data, version }) => putMenu(recalculateDraft(data, members, memberId, now()), version));
