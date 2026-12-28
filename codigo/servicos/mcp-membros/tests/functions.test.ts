@@ -1,15 +1,16 @@
 import type { InvokeCommand } from '@aws-sdk/client-lambda';
 import { describe, expect, it } from 'vitest';
-import type { LambdaClientLike } from '../src/adapters/outbound/identity/ask-identity.ts';
-import { IdentityMemberAccess } from '../src/adapters/outbound/identity/identity-member-access.ts';
-import { IdentityServiceTokens } from '../src/adapters/outbound/identity/identity-service-tokens.ts';
+import type { LambdaClientLike } from '../src/adapters/outbound/functions/ask-function.ts';
+import { AgentControls } from '../src/adapters/outbound/functions/agent-controls.ts';
+import { IdentityMemberAccess } from '../src/adapters/outbound/functions/identity-member-access.ts';
+import { IdentityServiceTokens } from '../src/adapters/outbound/functions/identity-service-tokens.ts';
 
 const CONNECTION = { personId: 'u-1', connectionId: 'J1', clientName: 'Claude', signedInAt: new Date('2026-12-28T15:00:00.000Z') };
 
 const asking = (answer: unknown, FunctionError?: string) => {
   const sent: InvokeCommand['input'][] = [];
   const client: LambdaClientLike = { send: async ({ input }) => (sent.push(input), { FunctionError, Payload: Buffer.from(JSON.stringify(answer) ?? '') }) };
-  return { sent, access: new IdentityMemberAccess(client, 'the-gate'), tokens: new IdentityServiceTokens(client, 'the-issuer') };
+  return { sent, access: new IdentityMemberAccess(client, 'the-gate'), tokens: new IdentityServiceTokens(client, 'the-issuer'), controls: new AgentControls(client, 'the-controls') };
 };
 
 describe('the access, asked to the family service', () => {
@@ -50,5 +51,17 @@ describe('the token for the services, from the family service', () => {
 
   it.each([[{ errorMessage: 'u-1' }, 'Unhandled'], [{}, undefined], [null, undefined]])('fails without one', async (answer, error) => {
     await expect(asking(answer, error).tokens.issue(CONNECTION, {})).rejects.toThrow('did not answer');
+  });
+});
+
+describe('what the team set, from the assistant', () => {
+  it('is asked for this person in this family', async () => {
+    const { sent, controls } = asking({ paused: true, levels: { log_food: 'simple' } });
+    expect(await controls.read({ familyId: 'f1', personId: 'u-1' })).toEqual({ paused: true, levels: { log_food: 'simple' } });
+    expect(sent.map(({ FunctionName, Payload }) => [FunctionName, JSON.parse(Buffer.from(Payload as Uint8Array).toString())])).toEqual([['the-controls', { familyId: 'f1', personId: 'u-1' }]]);
+  });
+
+  it.each([[{ paused: false }, undefined], [{ levels: {} }, undefined], [{ paused: false, levels: { x: 'maybe' } }, undefined], [null, undefined], [{ paused: false, levels: {} }, 'Unhandled']])('goes no further without a clear answer', async (answer, error) => {
+    await expect(asking(answer, error).controls.read({ familyId: 'f1', personId: 'u-1' })).rejects.toThrow('did not answer');
   });
 });

@@ -18,7 +18,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import type { FlagsAccess } from './flags-stack.ts';
 import { serviceDist } from './paths.ts';
-import { MemberMcpLogin, memberMcpScope } from './member-mcp-login.ts';
+import { MemberMcpLogin, memberMcpScope, memberMcpTestClientParameter } from './member-mcp-login.ts';
 import { retainInProd } from './removal.ts';
 
 export interface IdentityStackProps extends StackProps {
@@ -132,7 +132,15 @@ export class IdentityStack extends Stack {
     }
     props.key.grantEncrypt(preToken);
     const { memberMcp } = config.auth;
-    if (memberMcp) preToken.addEnvironment('MCP_SCOPE', memberMcpScope(config));
+    if (memberMcp) {
+      preToken.addEnvironment('MCP_SCOPE', memberMcpScope(config));
+      if (memberMcp.testClientCallbacks) {
+        // By name: the parameter holds an app client of the pool this function is a trigger of.
+        const parameterName = memberMcpTestClientParameter(config);
+        preToken.addEnvironment('MCP_TEST_CLIENT_PARAMETER', parameterName);
+        ssm.StringParameter.fromStringParameterName(this, 'PreTokenMcpTestClient', parameterName).grantRead(preToken);
+      }
+    }
     // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).
     const preAuthentication = triggerFunction('PreAuth', 'index.preAuthentication');
     const customMessage = triggerFunction('CustomMessage', 'index.customMessage');

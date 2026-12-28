@@ -5,6 +5,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { TEST_ACCOUNT_KEY_HEADER } from '@mfp/contracts';
 import CreateTestAccount from '@mfp/contracts/family/commands/CreateTestAccount.v1.json' with { type: 'json' };
 import DeleteTestAccount from '@mfp/contracts/family/commands/DeleteTestAccount.v1.json' with { type: 'json' };
+import SetTestAccountMcpAccess from '@mfp/contracts/family/commands/SetTestAccountMcpAccess.v1.json' with { type: 'json' };
 import { UnauthorizedError, commandRoutePath, type ServiceApp } from '@mfp/service-kit';
 import type { TestAccountHandlers } from '../../../application/test-accounts.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
@@ -31,4 +32,5 @@ export const registerTestAccountRoutes = (app: ServiceApp, handlers: TestAccount
 
   route<{ password: string; displayName: string }>('CreateTestAccount', CreateTestAccount, handlers.create);
   route<{ email: string }>('DeleteTestAccount', DeleteTestAccount, handlers.delete);
+  route<{ email: string; granted: boolean }>('SetTestAccountMcpAccess', SetTestAccountMcpAccess, handlers.setMcpAccess);
 };

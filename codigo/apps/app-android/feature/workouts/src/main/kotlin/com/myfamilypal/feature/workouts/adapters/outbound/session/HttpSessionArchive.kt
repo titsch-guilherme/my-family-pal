@@ -15,6 +15,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
@@ -51,7 +52,10 @@ class HttpSessionArchive(
             return if (user == null) MfpResult.Failure(MfpError.Unauthorized) else MfpResult.Success(SaveReceipt(synced = false))
         }
         leave(session.id, body)
-        return if (sent is MfpResult.Failure) sent else MfpResult.Success(SaveReceipt(synced = true))
+        return when (sent) {
+            is MfpResult.Failure -> sent
+            is MfpResult.Success -> MfpResult.Success(SaveReceipt(synced = true, workoutUpdated = (sent.value.result?.get("workoutUpdated") as? JsonPrimitive)?.booleanOrNull))
+        }
     }
 
     override suspend fun flush(superseded: suspend (String, Instant) -> Boolean): Set<String> = flushing.withLock {

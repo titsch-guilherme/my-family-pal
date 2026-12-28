@@ -3,6 +3,7 @@ package com.myfamilypal.feature.workouts
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.EquipmentChip
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.HealthEffect
 import com.myfamilypal.feature.workouts.adapters.inbound.LibraryUi
@@ -18,6 +19,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.Workouts
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -140,5 +142,56 @@ class RfSauExercicio001Test {
             assertEquals(Workouts.DEFAULT_REST_SECONDS, it.restSeconds)
         }
         assertIs<HealthEffect.Back>(vm.effect.first())
+    }
+
+    private suspend fun TestScope.addFromDetail(world: HealthWorld, id: String) {
+        val detail = ExerciseDetailViewModel(world.exercises)
+        detail.load(id, FakeHealthStore.GUILHERME)
+        advanceUntilIdle()
+        detail.addToWorkout()
+        assertIs<HealthEffect.Back>(detail.effect.first())
+    }
+
+    /** The one added in the detail joins the others chosen, and is written with them, in the workout being edited. */
+    @Test
+    fun `DIV-2309 Adicionar ao treino no detalhe deixa o exercicio escolhido na biblioteca`() = runTest(main.dispatcher) {
+        val world = HealthWorld()
+        val before = world.workout(FakeHealthStore.PULL1).exercises.map { it.exerciseId }
+        val route = MfpRoute.ExerciseLibrary(mode = "pick", workoutId = FakeHealthStore.PULL1, memberId = FakeHealthStore.GUILHERME)
+        val vm = library(world, route)
+        advanceUntilIdle()
+        vm.toggle("face-pull")
+        repeat(2) {
+            addFromDetail(world, "plank")
+            vm.load(route)
+            advanceUntilIdle()
+            assertEquals(listOf("face-pull", "plank"), ui(vm).selected, "marked once")
+        }
+        vm.toggle("plank")
+        vm.load(route)
+        advanceUntilIdle()
+        assertEquals(listOf("face-pull"), ui(vm).selected, "taken once: unmarked, it stays so")
+        addFromDetail(world, "plank")
+        vm.load(route)
+        advanceUntilIdle()
+        vm.addSelected()
+        advanceUntilIdle()
+        assertEquals(before + listOf("face-pull", "plank"), world.workout(FakeHealthStore.PULL1).exercises.map { it.exerciseId })
+    }
+
+    @Test
+    fun `DIV-2309 Adicionar ao treino no detalhe serve ao treino novo`() = runTest(main.dispatcher) {
+        val world = HealthWorld()
+        val known = world.store.workouts.keys.toSet()
+        val route = MfpRoute.ExerciseLibrary(mode = "pick", memberId = FakeHealthStore.GUILHERME, newName = "Core")
+        val vm = library(world, route)
+        advanceUntilIdle()
+        addFromDetail(world, "plank")
+        vm.load(route)
+        advanceUntilIdle()
+        vm.addSelected()
+        advanceUntilIdle()
+        val created = world.store.workouts.values.single { it.id !in known }
+        assertEquals(listOf("plank"), created.exercises.map { it.exerciseId })
     }
 }
