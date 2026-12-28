@@ -119,7 +119,7 @@ export interface SavedSession {
   readonly workoutName: string | null;
   readonly performedAt: string;
   readonly summary: SessionSummary;
-  /** Null when there is nothing to take, or when the workout changed after the session. */
+  /** Null when there is nothing to take, or when the workout changed after the session started. */
   readonly changes: (SessionChanges & { readonly loadsDiffer: boolean }) | null;
   /** Free workout that did not become a workout of the library yet. */
   readonly canSaveAsWorkout: boolean;
@@ -130,6 +130,8 @@ export interface FinishResult {
   readonly next: { readonly position: number | null; readonly workoutName: string } | null;
   /** Kept on the device because there was no network. */
   readonly offline: boolean;
+  /** An option was asked for and somebody had edited the workout: the session was saved and the workout stayed. */
+  readonly workoutEdited?: boolean;
 }
 
 /* --------------------------------------------------------------------------------------------- sets */

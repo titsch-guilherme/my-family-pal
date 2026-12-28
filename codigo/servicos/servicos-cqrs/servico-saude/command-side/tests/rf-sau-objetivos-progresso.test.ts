@@ -68,6 +68,38 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(h.repo.docs.size).toBe(0);
   });
 
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida', async () => {
+    const h = await makeHarness();
+    const first = await weightGoal(h);
+    await h.ok(PEOPLE.guilherme, 'RecordProgress', { memberId: 'guilherme', measureId: 'body-weight', value: 82.4 });
+    const countingFor = (goalId: string) => entries(h, 'guilherme').filter((e) => e.goalIds.includes(goalId)).map((e) => e.value);
+    // The same value stays in the new goal only: the point is not repeated in the first one.
+    const same = await weightGoal(h, 'guilherme', PEOPLE.guilherme, 82.4, 76);
+    expect(countingFor(first.goalId)).toEqual([86, 82.4]);
+    expect(countingFor(same.goalId)).toEqual([82.4]);
+    // Another value counts for every active goal of the measure, and for no closed one.
+    await h.ok(PEOPLE.guilherme, 'UpdateGoal', { goalId: same.goalId, status: 'archived' });
+    h.clock.current = new Date(h.clock.current.getTime() + 60_000);
+    const other = await weightGoal(h, 'guilherme', PEOPLE.guilherme, 81, 75);
+    expect(countingFor(first.goalId)).toEqual([86, 82.4, 81]);
+    expect(countingFor(other.goalId)).toEqual([81]);
+    expect(countingFor(same.goalId)).toEqual([82.4]);
+    // It starts only the new one, and goes neither alone nor with the first.
+    expect(h.doc<Goal>('GOAL', first.goalId)).toMatchObject({ initialEntryId: first.initialEntryId, initialValue: 86 });
+    expect(await h.refused(PEOPLE.guilherme, 'DeleteProgressEntry', { entryId: other.initialEntryId })).toBe('initial-entry-not-deletable');
+    await h.ok(PEOPLE.guilherme, 'DeleteGoal', { goalId: first.goalId });
+    expect(countingFor(other.goalId)).toEqual([81]);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida: outra medida e outra pessoa não contam', async () => {
+    const h = await makeHarness();
+    const { goalId } = await weightGoal(h);
+    await weightGoal(h, 'marina', PEOPLE.marina, 60, 58);
+    await h.ok(PEOPLE.guilherme, 'CreateGoal', { memberId: 'guilherme', type: 'body_measure', measureId: 'circumference-waist', unit: 'cm', initialValue: 96, targetValue: 86 });
+    expect(entries(h, 'guilherme').filter((e) => e.goalIds.includes(goalId)).map((e) => e.value)).toEqual([86]);
+    expect(entries(h, 'marina').every((e) => !e.goalIds.includes(goalId))).toBe(true);
+  });
+
   it('[RF-SAU-OBJETIVO-002] C05 Dependente com conta vinculada', async () => {
     const h = await makeHarness();
     await weightGoal(h, 'lia', PEOPLE.lia, 40, 42);

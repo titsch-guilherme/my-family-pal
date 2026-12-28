@@ -324,7 +324,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
         <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={setDate} error={errors.date ? t.progress.errorFutureDate : undefined} />
         {start ? null : <Field label={t.health.note} optionalLabel={t.common.optional} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
         <div className="mfp-goals-sheet-dock" data-sheet-actions>
-          {start ? null : (
+          {start || entry.isOtherGoalInitial ? null : (
             <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.progress.deleteEntry} disabled={busy} onClick={() => props.onDelete(entry)}>
               <TrashIcon />
             </button>
@@ -477,7 +477,12 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
               onClick={async () => {
                 if (overlay?.kind !== 'delete') return;
                 setOverlay(null);
-                await removeEntry.mutateAsync([overlay.entry.entryId]).catch(notSaved);
+                try {
+                  await removeEntry.mutateAsync([overlay.entry.entryId]);
+                  snackbar({ text: t.progress.entryDeleted });
+                } catch {
+                  notSaved();
+                }
               }}
             >
               {t.common.delete}
