@@ -2,7 +2,7 @@
 # for dev and, when envs/prod.ts exists, for prod (promoted later by deploy-prod.yml without a new synth), then deploys
 # dev through `_cdk-deploy.yml`. Nothing is synthesized before the service, assistant, web and landing suites pass on the
 # same SHA (ci-servicos, ci-api-agente, ci-mcp-backoffice, ci-mcp-membros, ci-web-app, ci-web-admin-app, ci-landing-page, called here; code review cr01, TRV-011), and a smoke test of dev runs
-# after the deploy. The rest of G2 (E2E, assistant evaluation) joins when those suites run in CI.
+# after the deploy, with the E2E of the member MCP when it changed. The rest of G2 joins when those suites run in CI.
 # Runs only once the CI roles exist (repository variable MFP_CI_AWS_READY=true).
 name: deploy-dev
 
@@ -15,6 +15,7 @@ on:
       - codigo/servicos/api-agente/**
       - codigo/servicos/mcp-backoffice/**
       - codigo/servicos/mcp-membros/**
+      - codigo/e2e-channels/**
       - codigo/pacotes/**
       - codigo/contratos/**
       # The stopgap Amplify origins serve the web apps built in the synth (mfp-dev-preview, mfp-prod-preview,
@@ -169,3 +170,71 @@ jobs:
       - name: Backoffice of dev
         if: always()
         run: python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://admin.dev.my-family-pal.com --env dev --site backoffice
+
+  # The MCP server of the members, end to end (ADR-0085, suite A), when this push changed what it goes through.
+  e2e-mcp:
+    name: e2e-mcp (dev)
+    needs: [smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    # The sign-ins share one return address and the live test accounts have a cap.
+    concurrency:
+      group: e2e-mcp-dev
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: changes
+        name: What changed
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # A manual run, or a push whose base is not here, always runs.
+          if ! git cat-file -e "${BEFORE:-none}^{commit}" 2>/dev/null || ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- \
+            codigo/servicos/mcp-membros codigo/servicos/api-agente codigo/servicos/servicos-cqrs/servico-identidade-familia \
+            codigo/contratos codigo/infra codigo/e2e-channels codigo/e2e-web/support; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.run
+        uses: ./.github/actions/node-setup
+      - if: steps.changes.outputs.run
+        id: account
+        name: Account
+        env:
+          DOTENV: ${{ secrets.MFP_DOTENV }}
+        run: |
+          id=$(printf '%s\n' "$DOTENV" | sed -n "s/^MFP_AWS_ACCOUNT_DEV=//p")
+          test -n "$id"
+          echo "::add-mask::$id"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - if: steps.changes.outputs.run
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-dev-ci-e2e
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      - if: steps.changes.outputs.run
+        name: Browser
+        working-directory: codigo
+        run: pnpm --filter @mfp/e2e-channels exec playwright install --with-deps chromium
+      - if: steps.changes.outputs.run
+        name: Journeys
+        working-directory: codigo
+        run: |
+          MFP_E2E_TEST_KEY=$(aws secretsmanager get-secret-value --secret-id mfp/dev/identity/test-account-key --query SecretString --output text)
+          echo "::add-mask::$MFP_E2E_TEST_KEY"
+          MFP_E2E_MEMBER_MCP_CLIENT_ID=$(aws ssm get-parameter --name /mfp/dev/auth/mcp-test-client-id --query Parameter.Value --output text)
+          export MFP_E2E_TEST_KEY MFP_E2E_MEMBER_MCP_CLIENT_ID
+          pnpm --filter @mfp/e2e-channels e2e:mcp
+      - if: always() && steps.changes.outputs.run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-mcp-junit
+          path: codigo/e2e-channels/test-results/junit.xml
+          retention-days: 30
+          if-no-files-found: ignore
