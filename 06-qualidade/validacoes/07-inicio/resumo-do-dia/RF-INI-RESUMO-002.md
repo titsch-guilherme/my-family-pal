@@ -131,4 +131,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- 2026-12-28 (PR 958, `DEC-2431`): C02, C03 e C04 saíram do E2E e são provados pelos testes com mock.
+- **C04 no iPhone está provado só em parte.** O teste vai até "Ver convite" abrir o membro. A volta ao Início com o próximo aviso não é testada nem funciona hoje: o app não lê de novo ao voltar (`DIV-2053`, aberta). O "passou" da linha do iPhone na tabela 1 vale só para essa primeira parte, até a `DIV-2053` ser corrigida com o teste do cenário inteiro.
