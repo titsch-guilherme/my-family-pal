@@ -5,6 +5,14 @@ name: "trocar a receita da refeição aberta e salvar"
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Trocar a receita"
 - tapOn: "Trocar a receita"
 - extendedWaitUntil:
     visible: "Escolher a receita"
@@ -23,6 +31,10 @@ name: "trocar a receita da refeição aberta e salvar"
 - extendedWaitUntil:
     visible: "Trocar a receita"
     timeout: 15000
+- runFlow:
+    file: esperar-calculo-da-refeicao.yaml
+    env:
+      RECEITA: ${RECEITA}
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."

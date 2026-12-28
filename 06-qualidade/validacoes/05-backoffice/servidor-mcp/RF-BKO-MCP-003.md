@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario]
 afeta: [mcp-backoffice]
 rf: RF-BKO-MCP-003
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: verificado em dev   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-28
 ---
 
@@ -19,12 +19,12 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-BKO-MCP-003` | `e8337c1efe5f580b` | — |
-| Cenário | `Lista por papel` | `cf40b653ee37580b` | — |
-| Cenário | `Chamada fora do papel` | `f4302d1b50de0252` | — |
-| Cenário | `Papel muda` | `6d8d3fbd57f31906` | — |
-| RN | `RN-BKO-MCP-003` | `e1f0721735816482` | — |
-| Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` | `f4570cad435f61e3` | — |
+| RF | `RF-BKO-MCP-003` | `e8337c1efe5f580b` | E5 |
+| Cenário | `Lista por papel` | `cf40b653ee37580b` | E5 |
+| Cenário | `Chamada fora do papel` | `f4302d1b50de0252` | E5 |
+| Cenário | `Papel muda` | `c4ff0afffd56a137` | E5 |
+| RN | `RN-BKO-MCP-003` | `5f22d69dc99199e2` | E5 |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminGetMyOperator.v1.json` | `f4570cad435f61e3` | E5 |
 
 ## 1. Critérios de aceite → testes
 
@@ -32,11 +32,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Lista por papel | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Lista por papel | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E5 | passou |
 | C01 Lista por papel | mcp | E2E | `codigo/e2e-web/journeys/05-backoffice/04-cliente-mcp.spec.mjs` | dev (Playwright) | E4 | passou |
-| C02 Chamada fora do papel | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Papel muda | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Papel muda | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Chamada fora do papel | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Papel muda | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Papel muda | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E5 | passou |
 
 ## 2. Execuções
 
@@ -48,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `5248f3f6c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#599; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-28 | `17a748f1443ee6cae3cbb6c8efb56aaa63a8a707` | Local (Vitest) | passou | PR da jornada do cliente MCP; os três casos com o texto da r52; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E4 | 2026-12-28 | `17a748f1443ee6cae3cbb6c8efb56aaa63a8a707` | dev (Playwright, deploy de `7ef8f29bb`) | passou | PR da jornada do cliente MCP: `04-cliente-mcp`, papel Suporte; cobre C01 |
+| E5 | 2026-12-28 | `84a06b742c61cc12425d003aec51c46caa195752` | Local (Vitest) | passou | PR do fechamento do MCP do backoffice: todos os casos fora do E2E; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -60,6 +61,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-28 | validação inicial | C01, C02, C03 | — | E5 |
 
 ## 5. Critérios retirados
 

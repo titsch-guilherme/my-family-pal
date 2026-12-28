@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario]
 afeta: [mcp-backoffice]
 rf: RF-BKO-MCP-006
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-BKO-MCP-006 Lotes e resultados longos pelo MCP
@@ -19,15 +19,15 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-BKO-MCP-006` | `90fd4fe6461fcb11` | — |
-| Cenário | `Enviar o lote` | `1fd2144c81958f2b` | — |
-| Cenário | `Relatório como recurso` | `b5a5636178557c80` | — |
-| Cenário | `Resposta grande demais` | `829a157eb2d97742` | — |
-| RN | `RN-BKO-MCP-006` | `bf44a08502cac509` | — |
-| Contrato | `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` | `2a72b1b6ae234280` | — |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `be8e6b1d19a2e414` | — |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` | `e8dc587e704c1cd3` | — |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` | `6e969458dc5dfc9e` | — |
+| RF | `RF-BKO-MCP-006` | `90fd4fe6461fcb11` | E2 |
+| Cenário | `Enviar o lote` | `1fd2144c81958f2b` | E2 |
+| Cenário | `Relatório como recurso` | `b5a5636178557c80` | E2 |
+| Cenário | `Resposta grande demais` | `829a157eb2d97742` | E2 |
+| RN | `RN-BKO-MCP-006` | `bf44a08502cac509` | E2 |
+| Contrato | `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` | `8efabb3c1ed7585d` | E2 |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `6c0d910a1630c9d3` | E2 |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` | `6da6b7d27ba3e213` | E2 |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` | `5540cf1cdf59ed0a` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -35,11 +35,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Enviar o lote | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Relatório como recurso | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Relatório como recurso | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Resposta grande demais | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Resposta grande demais | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Enviar o lote | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Relatório como recurso | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Relatório como recurso | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Resposta grande demais | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Resposta grande demais | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -48,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `fd43e3171` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#514; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-28 | `84a06b742c61cc12425d003aec51c46caa195752` | Local (Vitest) | passou | PR do fechamento do MCP do backoffice: todos os casos fora do E2E; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -60,6 +61,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-28 | validação inicial | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 

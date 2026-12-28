@@ -1,12 +1,13 @@
 appId: ${APP_ID}
-name: "[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 19 ingrediente flexível"
+name: "[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014][RF-ALI-CARDAPIO-015][RF-ALI-CARDAPIO-017] 19 ingrediente flexível"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 19 — O ingrediente flexível (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria
+# Jornada 19 — O ingrediente flexível (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria
 # a família com a dependente Lia, define a própria meta e cadastra uma receita; marca o arroz como flexível, vê o cardápio
 # ajustar a quantidade dela, muda a quantidade à mão, registra o almoço planejado e desmarca. Nada é simulado. Porte da
 # jornada web 02/18.
@@ -14,6 +15,8 @@ onFlowComplete:
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-ALI-RECEITA-012 · C01, C02, C03, C04 e C05
 #   RF-ALI-CARDAPIO-014 · C01, C07, C08, C09 e C10
+#   RF-ALI-CARDAPIO-015 · C01 a C06
+#   RF-ALI-CARDAPIO-017 · C01 e C04
 #
 # A receita rende 2 porções: 50 g de arroz e 120 g de frango em cada uma.
 
@@ -103,7 +106,25 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Frango com arroz"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone o toque já caiu na categoria de baixo, "Lanches": espera a tela parar e, se ela ficou marcada, registra e troca.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Almoço e jantar"
+- runFlow:
+    when:
+      platform: iOS
+      visible:
+        text: "Lanches"
+        checked: true
+    commands:
+      - takeScreenshot: ${PLAT}-e2e-02-19-contorno-lanches
+      - evalScript: ${console.log('CONTORNO DA CATEGORIA, o toque em Almoço e jantar marcou Lanches, categoria trocada')}
+      - waitForAnimationToEnd
+      - tapOn: "Lanches"
+      - tapOn: "Almoço e jantar"
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
     env:
@@ -132,7 +153,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Quanto\\?(, .+)?"
     timeout: 15000
-- assertNotVisible: "Quantidade flexível"
+- assertNotVisible: "Quantidade flexível.*"
 - runFlow: ../../subflows/escolher-gramas.yaml
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
@@ -147,6 +168,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar ingrediente"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
 - tapOn: "Adicionar ingrediente"
 - extendedWaitUntil:
     visible: "Escolha o ingrediente"
@@ -170,16 +199,25 @@ onFlowComplete:
 - inputText: "100"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
-    element: "Quantidade flexível"
+    element: "Quantidade flexível(, .*)?"
     direction: DOWN
-- assertVisible: "Quantidade flexível"
-- assertNotVisible:
-    checked: true
-    containsChild: "Quantidade flexível"
+- runFlow:
+    file: ../../subflows/conferir-quantidade-flexivel.yaml
+    env:
+      MARCADA: "false"
 - tapOn: "Adicionar"
 - extendedWaitUntil:
     visible: "Nova receita"
     timeout: 15000
+# Com dois ingredientes na lista, o botão fica atrás do "Salvar receita" no iPhone, e o toque salvaria a receita.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
 - runFlow:
     file: ../../subflows/adicionar-ingrediente.yaml
     env:
@@ -193,7 +231,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "${output.frango}"
     direction: DOWN
-- assertNotVisible: "Flexível"
+- assertNotVisible: "(.*, )?Flexível(, .*)?"
 - tapOn: "Voltar"
 
 # O primeiro cardápio nasce sem ingrediente flexível: ninguém tem quantidade própria.
@@ -204,6 +242,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -240,13 +286,13 @@ onFlowComplete:
     element: "Nutrientes por porção"
     direction: DOWN
 - scrollUntilVisible:
-    element: "Flexível"
+    element: "(.*, )?Flexível(, .*)?"
     direction: UP
 - scrollUntilVisible:
     element: "O cardápio ajusta os flexíveis à meta de cada pessoa\\. Aqui estão as quantidades da receita\\."
     direction: UP
 - assertNotVisible:
-    text: "Flexível"
+    text: "(.*, )?Flexível(, .*)?"
     index: 1
 - takeScreenshot: ${PLAT}-e2e-02-19-receita
 - tapOn: "Voltar"
@@ -264,7 +310,7 @@ onFlowComplete:
     direction: DOWN
 - assertNotVisible: "Para você: .*"
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- assertNotVisible: "Ingredientes flexíveis"
+- assertNotVisible: "${output.arroz}, em gramas"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
     notVisible: "Ajustar refeição"
@@ -284,27 +330,75 @@ onFlowComplete:
       below: "Jantar"
     direction: DOWN
 
-# Ajustar refeição: a quantidade da receita, um campo por pessoa e o total. A Lia, sem meta, tem 1 porção, com os 50 g da
-# receita. Mudar à mão marca a quantidade e refaz o total (CARDAPIO-014 C08 e C09).
+# Ajustar refeição: uma pessoa por vez, com a barra e, ao lado, o campo com o número. A jornada digita nele, porque o arrasto
+# não para num valor certo; o arrasto está nos testes de cada app. A receita com flexível fica em 1 porção para a Marina
+# (CARDAPIO-014 C08, CARDAPIO-017 C01).
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - scrollUntilVisible:
-    element: "Ingredientes flexíveis"
+    element: "Na receita: 50 g"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "${output.arroz}, em gramas"
+- evalScript: ${output.calculado = output.quantidade}
+- scrollUntilVisible:
+    element: "Preparar ${output.calculado + 50} g no total.*"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Porção, em porções"
+- assertTrue: ${output.quantidade == 1}
+
+# Digitar 333 passa do fim da barra, e o dia da Marina muda na hora, antes de salvar (CARDAPIO-015 C01 e C04).
+- runFlow:
+    file: ../../subflows/mudar-quantidade-da-refeicao.yaml
+    env:
+      PESSOA: "Você"
+      CAMPO: "${output.arroz}, em gramas"
+      VALOR: "333"
+- scrollUntilVisible:
+    element: "Preparar 383 g no total.*"
     direction: DOWN
 - scrollUntilVisible:
-    element: "Na receita: 50 g por porção"
-    direction: DOWN
-- scrollUntilVisible:
-    element: "Preparar \\d+ g no total"
-    direction: DOWN
-- assertVisible: "${output.arroz} para Lia, em gramas"
-- tapOn: "${output.arroz} para Você, em gramas"
-- eraseText: 10
-- inputText: "333"
-- runFlow: ../../subflows/fechar-teclado.yaml
-- scrollUntilVisible:
-    element: "Preparar 383 g no total"
-    direction: DOWN
+    element: "(.*, )?[Aa]ntes .* kcal, agora .* kcal.*"
+    direction: UP
 - takeScreenshot: ${PLAT}-e2e-02-19-ajuste
+
+# A Lia, sem meta, vê só o total do dia, sem porcentagem. A mudança da Marina continua lá (CARDAPIO-015 C02 e C05).
+- runFlow:
+    file: ../../subflows/mudar-quantidade-da-refeicao.yaml
+    env:
+      PESSOA: "Lia"
+      CAMPO: "${output.arroz}, em gramas"
+      VALOR: "60"
+- scrollUntilVisible:
+    element: "Preparar 393 g no total.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "(.*, )?Sem meta: só o total do dia\\.(.*)?"
+    direction: UP
+# No iPhone o Maestro também lê a barra de status, com a carga da bateria em porcentagem: ali vale o texto da cobertura.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible: ".*\\d+%.*"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertNotVisible: ".*(Prot|Carb|Gord)\\. \\d+%.*"
+- runFlow:
+    file: ../../subflows/escolher-pessoa-da-refeicao.yaml
+    env:
+      PESSOA: "Você"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "${output.arroz}, em gramas"
+- assertTrue: ${output.quantidade == 333}
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -316,9 +410,40 @@ onFlowComplete:
     direction: DOWN
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - scrollUntilVisible:
-    element: "Preparar 383 g no total"
+    element: "Preparar 393 g no total.*"
     direction: DOWN
-- assertVisible: "ajustada à mão"
+
+# "Voltar ao calculado" traz a quantidade de antes. A porção também muda pelo campo, e o impacto acompanha. Sair sem salvar
+# deixa os 333 g (CARDAPIO-014 C09, CARDAPIO-015 C03 e C06).
+- scrollUntilVisible:
+    element: "Voltar ao calculado"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Voltar ao calculado"
+- tapOn: "Voltar ao calculado"
+- extendedWaitUntil:
+    notVisible: "Voltar ao calculado"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/escolher-pessoa-da-refeicao.yaml
+    env:
+      PESSOA: "Você"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "${output.arroz}, em gramas"
+- assertTrue: ${output.quantidade == output.calculado}
+- runFlow:
+    file: ../../subflows/mudar-quantidade-da-refeicao.yaml
+    env:
+      PESSOA: "Você"
+      CAMPO: "Porção, em porções"
+      VALOR: "1,5"
+- scrollUntilVisible:
+    element: "(.*, )?[Aa]ntes .* kcal, agora .* kcal.*"
+    direction: UP
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
     notVisible: "Ajustar refeição"
@@ -395,6 +520,65 @@ onFlowComplete:
       below: "Jantar"
     direction: DOWN
 - assertNotVisible: "Para você: 333 g de .*"
+
+# Trocar o jantar por uma receita sem flexível e depois de volta: a que tem flexível entra com 1 porção, e o arroz se ajusta às
+# calorias da anterior (CARDAPIO-017 C04).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "${output.frango}"
+      GRAMAS: "400"
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 20000
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- runFlow:
+    file: ../../subflows/escolher-receita-da-refeicao.yaml
+    env:
+      RECEITA: "Frango grelhado"
+- runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
+- scrollUntilVisible:
+    element: "Trocar a receita"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Trocar a receita"
+- tapOn: "Trocar a receita"
+- extendedWaitUntil:
+    visible: "Escolher a receita"
+    timeout: 15000
+- tapOn:
+    text: "Frango com arroz"
+    below: "Escolher a receita"
+- extendedWaitUntil:
+    visible: "Trocar a receita"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/esperar-calculo-da-refeicao.yaml
+    env:
+      RECEITA: "Frango com arroz"
+- runFlow:
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Porção, em porções"
+- assertTrue: ${output.quantidade == 1}
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000
 - scrollUntilVisible:
     element: "Receitas"
     direction: UP
@@ -414,7 +598,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "${output.frango}"
     direction: DOWN
-- assertNotVisible: "Flexível"
+- assertNotVisible: "(.*, )?Flexível(, .*)?"
 - tapOn: "Voltar"
 - extendedWaitUntil:
     visible: "Buscar receita"

@@ -6073,6 +6073,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: textos já aprovados, com o destino do iPhone, e sem os que nenhum app usa mais",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "531ac91b2d6cd7fd",
+          "hash_anterior": "1e78f4a53037ee16",
+          "feedback": "correção mecânica (DEC-054: textos já aprovados, com o destino do iPhone, e sem os que nenhum app usa mais); DIV-2137"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: textos já aprovados, só com o destino do iPhone",
           "divergencias": [
             "DIV-2137"
@@ -6080,6 +6094,20 @@
           "hash": "b2a2903f39d8e786",
           "hash_anterior": "1e78f4a53037ee16",
           "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do iPhone); DIV-2137"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos já aprovados, com o destino do iPhone, e sem os que nenhum app usa mais",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "928c487f62410829",
+          "hash_anterior": "531ac91b2d6cd7fd",
+          "feedback": "correção mecânica (DEC-054: textos já aprovados, com o destino do iPhone, e sem os que nenhum app usa mais); DIV-2137"
         }
       ],
       "decisao": "aprovado",
@@ -6087,7 +6115,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b2a2903f39d8e786"
+      "hash": "928c487f62410829"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
