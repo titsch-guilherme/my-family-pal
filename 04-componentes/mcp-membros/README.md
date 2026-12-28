@@ -3,7 +3,7 @@ id: COMP-mcp-membros
 status: rascunho
 deriva_de: [03-arquitetura/02-por-componente/mcp-membros, 02-requisitos-nao-funcionais/02-por-componente/mcp-membros, ADR-0084]
 afeta: [servicos-cqrs, api-agente]
-atualizado: 2026-12-22
+atualizado: 2026-12-28
 ---
 
 # mcp-membros
@@ -16,10 +16,10 @@ Servidor MCP para membros liberados um a um: as ferramentas do assistente, usada
 |---|---|
 | Tipo | serviço |
 | Stack | Node 26 + Fastify 5 em Lambda, transporte Streamable HTTP do MCP (versões exatas em `03-arquitetura/01-sistema/09-modulos-e-camadas`, seção 7) |
-| Módulos | ferramentas geradas dos contratos com `x-assistant.exposed` |
+| Módulos | as ferramentas do assistente, as mesmas do `api-agente` (`DEC-2451`) |
 | URL | `https://my-family-pal.com/mcp` (dev: `https://dev.my-family-pal.com/mcp`) |
 | Dono | A definir |
-| Status | ADR-0084 aprovado em 2026-12-22; sem código |
+| Status | em implementação: servidor com testes, ainda sem a conferência real do acesso e sem publicação |
 
 ## Requisitos de origem
 
@@ -29,4 +29,4 @@ Servidor MCP para membros liberados um a um: as ferramentas do assistente, usada
 ## Arquitetura, RNF e código
 
 - Arquitetura: [`03-arquitetura/02-por-componente/mcp-membros`](../../03-arquitetura/02-por-componente/mcp-membros/README.md); decisão ADR-0084
-- Código: `codigo/servicos/mcp-membros` (a criar, depois da aprovação do ADR)
+- Código: [`codigo/servicos/mcp-membros`](../../codigo/servicos/mcp-membros/README.md)
