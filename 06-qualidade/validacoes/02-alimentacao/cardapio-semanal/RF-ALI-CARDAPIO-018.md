@@ -81,7 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-28 | `SHAAQUI` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRAQUI: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E1 | 2026-12-28 | `d4a93979f92da4e1868b5b08105cc7da608ae417` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRAQUI: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
