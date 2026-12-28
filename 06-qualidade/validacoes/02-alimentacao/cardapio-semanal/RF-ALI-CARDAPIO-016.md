@@ -136,7 +136,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2026-12-28 | `c67f3701d91eaf8340e1e90047da729d71bd1ee3` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRAQUI: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-28 | `c67f3701d91eaf8340e1e90047da729d71bd1ee3` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1007: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

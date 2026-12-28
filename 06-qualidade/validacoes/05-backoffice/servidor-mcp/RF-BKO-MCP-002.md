@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario]
 afeta: [mcp-backoffice]
 rf: RF-BKO-MCP-002
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-BKO-MCP-002 Toda operação do backoffice é uma ferramenta
@@ -19,13 +19,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-BKO-MCP-002` | `e2f941d9137ea4ca` | — |
-| Cenário | `Paridade` | `3230cf108f5eb8a0` | — |
-| Cenário | `Operação nova sem ferramenta` | `9389e547276833c8` | — |
-| Cenário | `Mesma regra, mesmo resultado` | `aec7f4f4afbdf31d` | — |
-| RN | `RN-BKO-MCP-002` | `5f7fd4733a03a2a2` | — |
-| Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` | — |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `57b3849641f9b124` | — |
+| RF | `RF-BKO-MCP-002` | `e2f941d9137ea4ca` | E2 |
+| Cenário | `Paridade` | `3230cf108f5eb8a0` | E2 |
+| Cenário | `Operação nova sem ferramenta` | `9389e547276833c8` | E2 |
+| Cenário | `Mesma regra, mesmo resultado` | `aec7f4f4afbdf31d` | E2 |
+| RN | `RN-BKO-MCP-002` | `4be2f055306687c7` | E2 |
+| Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` | E2 |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `ff9af9b99ce8adbe` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -33,9 +33,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Paridade | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Operação nova sem ferramenta | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Mesma regra, mesmo resultado | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Paridade | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Operação nova sem ferramenta | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/parity.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Mesma regra, mesmo resultado | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -44,6 +44,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `fd43e3171` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#514; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-28 | `84a06b742c61cc12425d003aec51c46caa195752` | Local (Vitest) | passou | PR do fechamento do MCP do backoffice: todos os casos fora do E2E; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -56,6 +57,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-28 | validação inicial | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 

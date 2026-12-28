@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-API-002-servico-identidade-familia
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar busca e fichas do backoffice
 rf: RF-BKO-API-002
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (a5cd8503→da78677d) |
 | 2026-12-24 | status a atualizar → em implementação | Implementar busca e fichas do backoffice |
 | 2026-12-28 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (da78677d→789752d2) |
+| 2026-12-28 | status a atualizar → implementada |  |
