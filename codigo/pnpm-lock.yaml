@@ -1774,9 +1774,6 @@ importers:
 
   servicos/api-agente:
     dependencies:
-      '@anthropic-ai/aws-sdk':
-        specifier: 1.2.3
-        version: 1.2.3(zod@4.6.7)
       '@anthropic-ai/sdk':
         specifier: 1.25.0
         version: 1.25.0(zod@4.6.7)
@@ -1787,6 +1784,9 @@ importers:
         specifier: 3.1185.0
         version: 3.1185.0
       '@aws-sdk/client-s3':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/client-sts':
         specifier: 3.1185.0
         version: 3.1185.0
       '@aws-sdk/lib-dynamodb':
@@ -2528,9 +2528,6 @@ importers:
 
 packages:
 
-  '@anthropic-ai/aws-sdk@1.2.3':
-    resolution: {integrity: sha512-V86Dmd5AwNj645bC70z1dxV1aFYNCyITieukS083Pm9zq4rGMdRVvjzU6nE3IAYGXsCkNgWmb9vJKXgNv+lFAg==}
-
   '@anthropic-ai/sdk@1.25.0':
     resolution: {integrity: sha512-+PBRxK7amKUKyBpP32pyTOZlStogmvBf36RBeBK5osjWmpCupq9Z6FrdN+UiIR6+KdwbCR6196UWH9YOJAiuQQ==}
     hasBin: true
@@ -2622,12 +2619,12 @@ packages:
     resolution: {integrity: sha512-DFU0KlUrx9hmsa2TtDlAGu5Hg4iQa5ddwrdqwm83VLwy31YBhzqVxMaT51kADvJ3QNqCCZpEJGOUGztcQ4qX6A==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/core@3.982.2':
-    resolution: {integrity: sha512-HfR8wRRXRAXC1/baKX3oLhTd9oky9ZRaDLSRFx8wufNH0eiOgLBbiaaJ6cInbNePQ5Udl4dlP8KqX7f4wScFQg==}
+  '@aws-sdk/client-sts@3.1185.0':
+    resolution: {integrity: sha512-Wc29fe/G5XVPynrQz9PpzcUOWHnWQPRlgWZkRnTzkmw5oePof6PAIEQUwLl6zuvbY5fesfsWzXRYanQ/F/bzAw==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-cognito-identity@3.973.2':
-    resolution: {integrity: sha512-s3GhL3Z3PMN78gw24y+dKmUpCBQl6TPLYm0tAcs5Z9BY6d058aHFQiNNnuGPm1ihOXdI55Txpr6g/fHQA/LIoQ==}
+  '@aws-sdk/core@3.982.2':
+    resolution: {integrity: sha512-HfR8wRRXRAXC1/baKX3oLhTd9oky9ZRaDLSRFx8wufNH0eiOgLBbiaaJ6cInbNePQ5Udl4dlP8KqX7f4wScFQg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-provider-env@3.972.87':
@@ -2692,10 +2689,6 @@ packages:
 
   '@aws-sdk/credential-provider-web-identity@3.973.2':
     resolution: {integrity: sha512-bZLZZxkuDh0hmBQPKl+1PQTCMV+FhAo7zKt3VNQ1aJuKb6NN5kZUJMVK/LQgo9KEtBbRj7b4ISky3PGqPcd6bA==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-providers@3.1197.0':
-    resolution: {integrity: sha512-1hV0dhpozwwdNm5apDO/So899rpMSL+929SnWuIINroZakwR+qLcrjRfvw1tQGK1acypQ0XMIA+Qhawf4xp5Bg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/dynamodb-codec@3.973.62':
@@ -3500,10 +3493,6 @@ packages:
       '@swc/helpers':
         optional: true
 
-  '@smithy/config-resolver@4.7.2':
-    resolution: {integrity: sha512-Y1XfSefHIOub9762qm3ShafdlEE/Va8h3kLUeMq765fNeWeNLcOP2YUPr86H1SlyGwZTOqQ67RlBZPZ3k9Djgg==}
-    engines: {node: '>=18.0.0'}
-
   '@smithy/core@3.43.3':
     resolution: {integrity: sha512-rCI4izVySauHo8TDsINIL/iaNoobsAG3jDJC+7+vDv7z1m5RCDaVR7kD5LbACVAG6f2Q62O6D5YOPYQsIUputw==}
     engines: {node: '>=18.0.0'}
@@ -3519,10 +3508,6 @@ packages:
   '@smithy/is-array-buffer@2.2.0':
     resolution: {integrity: sha512-GGP3O9QFD24uGeAXYUjwSTXARoqpZykHadOmA8G5vfJPK0/DC67qa//0qvqrJzL1xc8WQWX7/yc7fwudjPHPhA==}
     engines: {node: '>=14.0.0'}
-
-  '@smithy/node-config-provider@4.6.2':
-    resolution: {integrity: sha512-zMrXu/O5tPa7GLtra8L4wFG6DACcXT9QV4Ay+WEAjUhXm1dVq7c/q9Qv9gkJZNLY8hmQKg08778kDcxpKNMqOA==}
-    engines: {node: '>=18.0.0'}
 
   '@smithy/node-http-handler@4.14.2':
     resolution: {integrity: sha512-i1uORV1v3qBqP43ayRKzIdm1q5x14tf8N4Dd06/QUX1Szm6VxHMrTsu20X5E63UFsaNZCRjI4SXG0jDmqYa+3w==}
@@ -5697,21 +5682,6 @@ packages:
 
 snapshots:
 
-  '@anthropic-ai/aws-sdk@1.2.3(zod@4.6.7)':
-    dependencies:
-      '@anthropic-ai/sdk': 1.25.0(zod@4.6.7)
-      '@aws-crypto/sha256-js': 5.2.0
-      '@aws-sdk/credential-providers': 3.1197.0
-      '@opentelemetry/api': 1.9.1
-      '@smithy/config-resolver': 4.7.2
-      '@smithy/fetch-http-handler': 5.8.1
-      '@smithy/node-config-provider': 4.6.2
-      '@smithy/protocol-http': 5.6.2
-      '@smithy/signature-v4': 5.7.6
-      '@smithy/types': 4.21.0
-    transitivePeerDependencies:
-      - zod
-
   '@anthropic-ai/sdk@1.25.0(zod@4.6.7)':
     dependencies:
       '@opentelemetry/api': 1.9.1
@@ -5919,6 +5889,18 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
+  '@aws-sdk/client-sts@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.982.2
+      '@aws-sdk/credential-provider-node': 3.973.2
+      '@aws-sdk/signature-v4-multi-region': 3.996.53
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.43.3
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
+      tslib: 2.9.1
+
   '@aws-sdk/core@3.982.2':
     dependencies:
       '@aws-sdk/types': 3.975.2
@@ -5928,15 +5910,6 @@ snapshots:
       '@smithy/signature-v4': 5.7.6
       '@smithy/types': 4.21.0
       bowser: 2.15.1
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-cognito-identity@3.973.2':
-    dependencies:
-      '@aws-sdk/core': 3.982.2
-      '@aws-sdk/nested-clients': 3.998.10
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.3
-      '@smithy/types': 4.21.0
       tslib: 2.9.1
 
   '@aws-sdk/credential-provider-env@3.972.87':
@@ -6105,25 +6078,6 @@ snapshots:
       '@aws-sdk/nested-clients': 3.998.10
       '@aws-sdk/types': 3.975.2
       '@smithy/core': 3.43.3
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-providers@3.1197.0':
-    dependencies:
-      '@aws-sdk/core': 3.982.2
-      '@aws-sdk/credential-provider-cognito-identity': 3.973.2
-      '@aws-sdk/credential-provider-env': 3.972.91
-      '@aws-sdk/credential-provider-http': 3.973.2
-      '@aws-sdk/credential-provider-ini': 3.974.2
-      '@aws-sdk/credential-provider-login': 3.973.2
-      '@aws-sdk/credential-provider-node': 3.973.2
-      '@aws-sdk/credential-provider-process': 3.972.91
-      '@aws-sdk/credential-provider-sso': 3.974.2
-      '@aws-sdk/credential-provider-web-identity': 3.973.2
-      '@aws-sdk/nested-clients': 3.998.10
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.3
-      '@smithy/credential-provider-imds': 4.6.0
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -6939,11 +6893,6 @@ snapshots:
     optionalDependencies:
       '@module-federation/runtime-tools': 2.9.7
 
-  '@smithy/config-resolver@4.7.2':
-    dependencies:
-      '@smithy/core': 3.43.3
-      tslib: 2.9.1
-
   '@smithy/core@3.43.3':
     dependencies:
       '@smithy/types': 4.21.0
@@ -6963,11 +6912,6 @@ snapshots:
 
   '@smithy/is-array-buffer@2.2.0':
     dependencies:
-      tslib: 2.9.1
-
-  '@smithy/node-config-provider@4.6.2':
-    dependencies:
-      '@smithy/core': 3.43.3
       tslib: 2.9.1
 
   '@smithy/node-http-handler@4.14.2':

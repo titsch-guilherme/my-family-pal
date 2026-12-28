@@ -1,6 +1,6 @@
 import type { CognitoAuthConfig } from '../adapters/outbound/auth/cognito-authenticator.ts';
 import type { BedrockConfig } from '../adapters/outbound/llm/bedrock-language-model.ts';
-import type { ClaudeConfig } from '../adapters/outbound/llm/claude-language-model.ts';
+import type { ClaudeAccess, ClaudeConfig } from '../adapters/outbound/llm/claude-language-model.ts';
 import { DEFAULT_OUTPUT_TOKENS, type ModelPrices } from '../domain/limits.ts';
 import type { RequestQuota } from '../ports/usage-repository.ts';
 
@@ -9,7 +9,7 @@ export type StoreKind = 'memory' | 'dynamodb';
 /** Who runs the model (ADR-0093). The content filter is the same with both. */
 export type ModelConfig = (
   | ({ readonly provider: 'bedrock' } & BedrockConfig)
-  | ({ readonly provider: 'claude-platform'; readonly workspaceId: string; readonly guardrail: BedrockConfig['guardrail'] } & ClaudeConfig)
+  | ({ readonly provider: 'anthropic'; readonly access: ClaudeAccess; readonly guardrail: BedrockConfig['guardrail'] } & ClaudeConfig)
 ) & { readonly prices: ModelPrices };
 
 export interface Config {
@@ -58,17 +58,31 @@ const numberIn = (vars: Vars, name: string, fallback: number, [min, max]: readon
 /** Inference profile of the United States. `global.` and the other geographies would take conversations out of it (DEC-1001). */
 const US_PROFILE = /^us\.[a-z0-9.:-]+$/;
 
-/** Claude Platform on AWS takes the plain id; the adapter asks for the United States in every call. */
+/** The API of Anthropic takes the plain id; the adapter asks for the United States in every call. */
 const CLAUDE_ID = /^claude-[a-z0-9-]+$/;
-const WORKSPACE_ID = /^wrkspc_[A-Za-z0-9]+$/;
+
+/** Ids that the console of Anthropic gives when the role of the function is registered there. */
+const accessOf = (vars: Vars): ClaudeAccess => {
+  const idOf = (name: string, shape: RegExp): string => {
+    const id = vars[name] ?? '';
+    if (!shape.test(id)) throw new Error(`${name} is missing or is not an id of the account of Anthropic.`);
+    return id;
+  };
+  return {
+    organizationId: idOf('MODEL_ORGANIZATION_ID', /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/),
+    federationRuleId: idOf('MODEL_FEDERATION_RULE_ID', /^fdrl_[A-Za-z0-9]+$/),
+    serviceAccountId: idOf('MODEL_SERVICE_ACCOUNT_ID', /^svac_[A-Za-z0-9]+$/),
+    workspaceId: idOf('MODEL_WORKSPACE_ID', /^wrkspc_[A-Za-z0-9]+$/),
+  };
+};
 
 const modelOf = (vars: Vars, local: boolean): Config['model'] => {
   const modelId = vars.MODEL_ID;
   if (!modelId) return undefined;
   const provider = vars.MODEL_PROVIDER || 'bedrock';
-  if (provider !== 'bedrock' && provider !== 'claude-platform') throw new Error(`Invalid MODEL_PROVIDER: ${provider}`);
+  if (provider !== 'bedrock' && provider !== 'anthropic') throw new Error(`Invalid MODEL_PROVIDER: ${provider}`);
   if (provider === 'bedrock' && !US_PROFILE.test(modelId)) throw new Error('MODEL_ID must be an inference profile that stays in the United States (us.…).');
-  if (provider === 'claude-platform' && !CLAUDE_ID.test(modelId)) throw new Error('MODEL_ID must be the id of a Claude model without a prefix (claude-…).');
+  if (provider === 'anthropic' && !CLAUDE_ID.test(modelId)) throw new Error('MODEL_ID must be the id of a Claude model without a prefix (claude-…).');
   if (vars.AWS_REGION && !vars.AWS_REGION.startsWith('us-')) throw new Error('The model is only called from a region of the United States.');
 
   const prices = (vars.MODEL_PRICES ?? '').split(',').map((price) => (price.trim() === '' ? Number.NaN : Number(price)));
@@ -84,9 +98,7 @@ const modelOf = (vars: Vars, local: boolean): Config['model'] => {
     fields: vars.MODEL_FIELDS ? (JSON.parse(vars.MODEL_FIELDS) as Record<string, unknown>) : undefined,
   };
   if (provider === 'bedrock') return { provider, ...model };
-  const workspaceId = vars.MODEL_WORKSPACE_ID ?? '';
-  if (!WORKSPACE_ID.test(workspaceId)) throw new Error('MODEL_WORKSPACE_ID must be the workspace of Claude Platform on AWS (wrkspc_…).');
-  return { provider, workspaceId, ...model };
+  return { provider, access: accessOf(vars), ...model };
 };
 
 /** Reads the environment configuration (set in IaC) and refuses dangerous combinations. */

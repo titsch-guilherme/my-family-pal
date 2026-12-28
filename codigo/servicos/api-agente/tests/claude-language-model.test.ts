@@ -128,25 +128,40 @@ describe('ClaudeLanguageModel', () => {
     await expect(run(events)).rejects.toMatchObject({ name: 'ModelError', temporary });
   });
 
-  it('signs with the credentials of the function and names the workspace, with no key and no retry of its own', async () => {
+  const access = { organizationId: 'org', federationRuleId: 'fdrl_1', serviceAccountId: 'svac_1', workspaceId: 'wrkspc_1' };
+  /** Calls the model once with the network replaced, and returns what was sent. */
+  const callWith = async (answers: Readonly<Record<string, () => Response>>) => {
     const sent: Request[] = [];
-    const before = { fetch: globalThis.fetch, env: { ...process.env } };
-    Object.assign(process.env, { AWS_REGION: 'us-east-1', AWS_ACCESS_KEY_ID: 'AKIDEXAMPLE', AWS_SECRET_ACCESS_KEY: 'example', AWS_SESSION_TOKEN: 'session' });
+    const before = globalThis.fetch;
     globalThis.fetch = (url, init) => {
-      sent.push(new Request(url as string, init));
-      return Promise.resolve(Response.json({ type: 'error', error: { type: 'overloaded_error', message: 'text' } }, { status: 529 }));
+      const request = new Request(url as string, init);
+      sent.push(request);
+      return Promise.resolve(answers[new URL(request.url).pathname]!());
     };
     try {
-      const model = new ClaudeLanguageModel(createClaudeClient('wrkspc_01Ab'), { modelId: 'claude-model', fields: undefined });
-      await expect(model.stream(request, new AbortController().signal).next()).rejects.toMatchObject({ temporary: true });
+      const model = new ClaudeLanguageModel(createClaudeClient(access, () => Promise.resolve('signed-by-aws')), { modelId: 'claude-model', fields: undefined });
+      const error: unknown = await model.stream(request, new AbortController().signal).next().catch((e: unknown) => e);
+      return { sent, error };
     } finally {
-      globalThis.fetch = before.fetch;
-      process.env = before.env;
+      globalThis.fetch = before;
     }
+  };
+
+  it('exchanges the identity of the function for a short token, with no key and no retry of its own', async () => {
+    const { sent, error } = await callWith({
+      '/v1/oauth/token': () => Response.json({ access_token: 'short', token_type: 'Bearer', expires_in: 600 }),
+      '/v1/messages': () => Response.json({ type: 'error', error: { type: 'overloaded_error', message: 'text' } }, { status: 529 }),
+    });
+    expect(error).toMatchObject({ temporary: true });
+    expect(sent.map(({ url }) => url)).toEqual(['https://api.anthropic.com/v1/oauth/token', 'https://api.anthropic.com/v1/messages']);
+    expect(await sent[0]!.json()).toMatchObject({ assertion: 'signed-by-aws', organization_id: 'org', federation_rule_id: 'fdrl_1', service_account_id: 'svac_1', workspace_id: 'wrkspc_1' });
+    expect(sent[1]!.headers.get('authorization')).toBe('Bearer short');
+    expect(sent[1]!.headers.has('x-api-key')).toBe(false);
+  });
+
+  it.each([[401, false], [503, true]])('an identity refused with %i says whether to try again', async (status, temporary) => {
+    const { sent, error } = await callWith({ '/v1/oauth/token': () => Response.json({ error: 'x' }, { status }) });
+    expect(error).toMatchObject({ name: 'ModelError', temporary });
     expect(sent).toHaveLength(1);
-    expect(sent[0]?.url).toBe('https://aws-external-anthropic.us-east-1.api.aws/v1/messages');
-    expect(sent[0]?.headers.get('anthropic-workspace-id')).toBe('wrkspc_01Ab');
-    expect(sent[0]?.headers.get('authorization')).toMatch(/^AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE\/\d+\/us-east-1\/aws-external-anthropic\//);
-    expect(sent[0]?.headers.has('x-api-key')).toBe(false);
   });
 });

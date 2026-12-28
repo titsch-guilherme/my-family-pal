@@ -1,5 +1,6 @@
-import AnthropicAws from '@anthropic-ai/aws-sdk';
-import { APIError } from '@anthropic-ai/sdk';
+import Anthropic, { APIError } from '@anthropic-ai/sdk';
+import { oidcFederationProvider } from '@anthropic-ai/sdk/lib/credentials/oidc-federation';
+import { WorkloadIdentityError } from '@anthropic-ai/sdk/lib/credentials/types';
 import type {
   ContentBlockParam,
   MessageCreateParamsStreaming,
@@ -9,6 +10,7 @@ import type {
   ThinkingBlockParam,
   Tool,
 } from '@anthropic-ai/sdk/resources/messages';
+import { GetWebIdentityTokenCommand, STSClient } from '@aws-sdk/client-sts';
 import type { Photo } from '../../../domain/photo.ts';
 import {
   ModelError,
@@ -31,12 +33,39 @@ export interface ClaudeClientLike {
   stream(input: MessageCreateParamsStreaming, signal: AbortSignal): Promise<AsyncIterable<RawMessageStreamEvent>>;
 }
 
+/** What the account of Anthropic calls the role of the function. These are ids, not secrets. */
+export interface ClaudeAccess {
+  readonly organizationId: string;
+  readonly federationRuleId: string;
+  readonly serviceAccountId: string;
+  readonly workspaceId: string;
+}
+
+const API = 'https://api.anthropic.com';
+const EXCHANGE_TIMEOUT_MS = 5_000;
+
+/** A token, signed by AWS, that says which role is calling. */
+const awsIdentity = (): (() => Promise<string>) => {
+  const sts = new STSClient({ maxAttempts: 2 });
+  return async () => {
+    const { WebIdentityToken } = await sts.send(new GetWebIdentityTokenCommand({ Audience: [API], SigningAlgorithm: 'RS256', DurationSeconds: 300 }));
+    if (!WebIdentityToken) throw new Error('AWS returned no identity token.');
+    return WebIdentityToken;
+  };
+};
+
 /**
- * Claude Platform on AWS, signed with the role of the function: there is no key to keep (ADR-0093). Retries belong to the
- * loop, which counts each one in the limits of the request (ADR-0063 §6).
+ * The API of Anthropic, reached with the role of the function: its AWS identity is exchanged for a short token, so there is
+ * no key to keep (ADR-0093). Retries belong to the loop, which counts each one in the limits of the request (ADR-0063 §6).
  */
-export const createClaudeClient = (workspaceId: string): ClaudeClientLike => {
-  const client = new AnthropicAws({ workspaceId, maxRetries: 0 });
+export const createClaudeClient = (access: ClaudeAccess, identityTokenProvider = awsIdentity()): ClaudeClientLike => {
+  const credentials = oidcFederationProvider({
+    ...access,
+    identityTokenProvider,
+    baseURL: API,
+    fetch: (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(EXCHANGE_TIMEOUT_MS) }),
+  });
+  const client = new Anthropic({ credentials, baseURL: API, maxRetries: 0 });
   return { stream: (input, signal) => client.messages.create(input, { signal }) };
 };
 
@@ -52,9 +81,9 @@ const STOPS: Readonly<Record<string, StopReason>> = {
 
 /** Errors that come inside the stream have no status, and neither has a failure of the network. */
 const isTemporary = (error: unknown): boolean => {
-  if (!(error instanceof APIError)) return true;
-  if (error.status !== undefined) return error.status === 408 || error.status === 429 || error.status >= 500;
-  return error.type !== 'invalid_request_error';
+  const status = error instanceof WorkloadIdentityError ? error.statusCode : error instanceof APIError ? error.status : undefined;
+  if (typeof status === 'number') return status === 408 || status === 429 || status >= 500;
+  return !(error instanceof APIError && error.type === 'invalid_request_error');
 };
 
 const photoContent = ({ format, bytes }: Photo): ContentBlockParam => ({

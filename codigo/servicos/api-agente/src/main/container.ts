@@ -82,7 +82,7 @@ const languageModelOf = async (model: ModelConfig): Promise<LanguageModel> => {
     return new BedrockLanguageModel(createBedrockClient(), model);
   }
   const { ClaudeLanguageModel, createClaudeClient } = await import('../adapters/outbound/llm/claude-language-model.ts');
-  const claude = new ClaudeLanguageModel(createClaudeClient(model.workspaceId), model);
+  const claude = new ClaudeLanguageModel(createClaudeClient(model.access), model);
   if (!model.guardrail) return claude;
   const { FilteredLanguageModel, createGuardrailClient } = await import('../adapters/outbound/llm/content-filter.ts');
   return new FilteredLanguageModel(claude, createGuardrailClient(), model.guardrail);
