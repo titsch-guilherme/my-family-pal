@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membr
 afeta: []
 rf: RF-ALI-MACRO-013
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-ALI-MACRO-013 Alimentos do dia a dia, descontados da meta no cardápio
@@ -68,10 +68,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 Tirar um alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C01 Marcar um alimento do dia a dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C01 Marcar um alimento do dia a dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C02 O cardápio desconta da meta | ios | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o app só mostra o que ele devolve | — | — | — |
-| C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C04 Tirar um alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C04 Tirar um alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E9 | passou |
 
 ## 2. Execuções
@@ -89,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E8 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 | E9 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
+| E10 | 2026-12-28 | `7ab327633f` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; a lista de "Alimentos do dia a dia" pede os nomes no idioma do app (DIV-2135); pacote `Foods` do app-ios 281 de 281 |
 
 ## 3. RNF verificados junto
 

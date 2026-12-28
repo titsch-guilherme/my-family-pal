@@ -81,12 +81,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C01 Marcar as refeições de um alimento da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E21 | passou |
-| C02 Marcar um alimento do catálogo base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E21 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliAlimento019MenuTests.swift` | Local (swift test, macOS) | E21 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C01 Marcar as refeições de um alimento da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Marcar um alimento do catálogo base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliAlimento019MenuTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E23 | passou |
 | C04 Alimento sem refeição marcada | ios | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o iPhone só mostra o cardápio pronto | — | — | — |
-| C05 Alimento com restrição de um membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliAlimento019MenuTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C05 Alimento com restrição de um membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliAlimento019MenuTests.swift` | Local (swift test, macOS) | E23 | passou |
 
 ## 2. Execuções
 
@@ -116,6 +116,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço, RF-ALI-ALIMENTO-021): os contratos do composto ganharam o campo opcional `servings`; command-side (430) e query-side (346) do `servico-alimentacao` |
 | E21 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 e `Menu` 101 de 101 do app-ios |
 | E22 | 2026-12-28 | `9a91fa2a6` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#966; serviço com o ingrediente flexível e a prévia do dia: command-side 481 e query-side 357 |
+| E23 | 2026-12-28 | `7ab327633f` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; o alimento aberto pelo cardápio vem no idioma do app (DIV-2135); pacotes `Foods` 281 de 281 e `Menu` 123 de 123 do app-ios |
 
 ## 3. RNF verificados junto
 
