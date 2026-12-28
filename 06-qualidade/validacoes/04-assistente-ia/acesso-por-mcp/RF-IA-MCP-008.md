@@ -36,12 +36,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Regra do app | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C01 Regra do app | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C01 Regra do app | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C02 Limite de chamadas | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C02 Limite de chamadas | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Limite de chamadas | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C03 Texto dos dados não é instrução | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C03 Texto dos dados não é instrução | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C03 Texto dos dados não é instrução | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C04 Resposta longa | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C04 Resposta longa | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C04 Resposta longa | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C05 Não gasta o teto do assistente | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
 
 ## 2. Execuções
@@ -52,6 +56,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 | E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E3 | 2026-12-28 | 1e03f83c8 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 
 ## 3. RNF verificados junto
 

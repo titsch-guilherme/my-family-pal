@@ -38,17 +38,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Prévia primeiro | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C01 Prévia primeiro | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C01 Prévia primeiro | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C02 Confirmar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C02 Confirmar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Confirmar | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C03 Confirmação que não vale | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C03 Confirmação que não vale | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C03 Confirmação que não vale | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C04 Só no app | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C04 Só no app | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C04 Só no app | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C05 Sem confirmação | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/tools.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C05 Sem confirmação | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 | C06 Exigência a mais da equipe | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C06 Exigência a mais da equipe | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C07 Muitas alterações seguidas | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
 | C07 Muitas alterações seguidas | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/confirmation.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C07 Muitas alterações seguidas | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/02-consultar-e-alterar.spec.mjs` | dev (cliente MCP de teste) | E3 | passou |
 
 ## 2. Execuções
 
@@ -58,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
 | E2 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E3 | 2026-12-28 | 1e03f83c8 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 
 ## 3. RNF verificados junto
 

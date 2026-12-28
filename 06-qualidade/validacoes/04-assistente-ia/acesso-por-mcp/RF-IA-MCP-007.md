@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Desconectar | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C02 Desconectar | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Desconectar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E2 | passou |
+| C02 Desconectar | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E6 | passou |
 | C02 Desconectar | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-mcp-access.test.ts` | CI ci-servicos | E5 | passou |
 | C03 Nenhum cliente | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Nenhum cliente | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
@@ -77,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | [PR 971](https://github.com/titsch-guilherme/my-family-pal/pull/971) |
 | E4 | 2026-12-28 | 4b1ba9ce7 | Local Node 24 | 476 passou / 0 falhou / 0 pulou (serviço de identidade e família) | [PR 972](https://github.com/titsch-guilherme/my-family-pal/pull/972) |
 | E5 | 2026-12-28 | 9863d5507 | Local Node 24 | 297 passou / 0 falhou / 0 pulou (escrita da identidade) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
+| E6 | 2026-12-28 | 1e03f83c8 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 
 ## 3. RNF verificados junto
 
