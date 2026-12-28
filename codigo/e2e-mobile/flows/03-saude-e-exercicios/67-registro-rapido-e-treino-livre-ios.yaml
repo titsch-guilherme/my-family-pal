@@ -11,9 +11,8 @@ onFlowComplete:
 # Nada é simulado. É outro arquivo porque o iPhone lê as linhas inteiras e escolhe a data no calendário do sistema.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-SAU-TREINO-003 · C08 Treino livre
+#   RF-SAU-TREINO-003 · C03 Treino sem exercícios; C08 Treino livre
 #   RF-SAU-TREINO-007 · C04 Registro rápido sem a execução; C05 Registro rápido de um dia anterior
-# Fora desta lista: TREINO-003 C03 (Treino sem exercícios), que espera o texto do app (DIV-2442).
 
 - runFlow:
     file: ../../subflows/conta-em-treinos.yaml
@@ -116,12 +115,36 @@ onFlowComplete:
     visible: "Ações do plano de treino"
     timeout: 30000
 
-# "Registrar como feito" com a data, a hora e a duração já preenchidas: o Dia 1 fica feito e o próximo é o Dia 2
-# (TREINO-007 C04).
+# No iPhone cada mudança no treino é salva na hora: o único exercício não sai, e o app pede ao menos um (TREINO-003 C03).
 - runFlow:
     file: ../../subflows/plano-abrir-treino.yaml
     env:
       NOME: "A costas"
+- runFlow:
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Ações de Barra fixa"
+- tapOn: "Ações de Barra fixa"
+- extendedWaitUntil:
+    visible: "Remover do dia.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Remover do dia.*"
+- extendedWaitUntil:
+    visible: "Escolha ao menos um exercício\\."
+    timeout: 20000
+- assertVisible: "Ações de Barra fixa"
+- takeScreenshot: ${PLAT}-e2e-03-67-sem-exercicio
+- extendedWaitUntil:
+    notVisible: "Escolha ao menos um exercício\\."
+    timeout: 20000
+- assertVisible: "Ações de Barra fixa"
+- scrollUntilVisible:
+    element: "Ações do treino"
+    direction: UP
+
+# "Registrar como feito" com a data, a hora e a duração já preenchidas: o Dia 1 fica feito e o próximo é o Dia 2
+# (TREINO-007 C04).
 - tapOn: "Ações do treino"
 - waitForAnimationToEnd
 - tapOn: "Registrar como feito.*"
