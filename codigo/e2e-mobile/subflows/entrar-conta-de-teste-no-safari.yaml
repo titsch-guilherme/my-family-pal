@@ -34,22 +34,21 @@ name: entrar no web-app pelo Safari com a conta de teste
 - tapOn:
     text: "Recusar"
     optional: true
-- tapOn: "E-mail"
-- extendedWaitUntil:
-    visible: "space|espaço|Espaço"
-    timeout: 5000
-    optional: true
-- inputText: ${EMAIL}
-# O teclado do simulador some enquanto o Maestro digita (README, "Teclado do simulador iOS"): a jornada não depende das
-# teclas "Seguinte" e "OK". Vai para a senha tocando no campo e fecha o teclado só se ele estiver na tela.
-- tapOn: "Senha"
-- inputText: ${SENHA}
-- tapOn:
-    text: "OK"
-    optional: true
-# Contorno do simulador, só para entrar com a conta de teste: se a senha não entrou, o botão fica desabilitado. Toca na
-# senha, espera o teclado estar na tela antes de digitar (a senha digitada com o teclado ainda subindo se perde) e
-# tenta até três vezes; o e-mail só é preenchido de novo se tiver saído do campo.
+- runFlow:
+    file: preencher-campo-no-safari.yaml
+    env:
+      CAMPO: "E-mail"
+      VALOR: ${EMAIL}
+      APAGAR: "não"
+- runFlow:
+    file: preencher-campo-no-safari.yaml
+    env:
+      CAMPO: "Senha"
+      VALOR: ${SENHA}
+      APAGAR: "não"
+# Confere o que ficou nos campos antes de entrar. Contorno do simulador, só para entrar com a conta de teste.
+# O e-mail vem antes: a senha digitada sem o foco cai nele, e ele também já saiu cortado (2026-12-18: só "e2" no campo).
+# Sem senha, o botão fica desabilitado. Tenta até três vezes.
 - repeat:
     times: 3
     while:
@@ -62,44 +61,31 @@ name: entrar no web-app pelo Safari com a conta de teste
           when:
             notVisible: ${EMAIL}
           commands:
-            - tapOn: "E-mail"
-            - eraseText: 120
-            - inputText: ${EMAIL}
-      - tapOn: "Senha"
-      - extendedWaitUntil:
-          visible: "space|espaço|Espaço"
-          timeout: 5000
-          optional: true
-      - eraseText: 60
-      - inputText: ${SENHA}
-      - tapOn:
-          text: "OK"
-          optional: true
-# O e-mail também pode sair cortado (2026-12-18: só "e2" ficou no campo): confere e redigita até duas vezes.
+            - runFlow:
+                file: preencher-campo-no-safari.yaml
+                env:
+                  CAMPO: "E-mail"
+                  VALOR: ${EMAIL}
+                  APAGAR: "sim"
+      - runFlow:
+          file: preencher-campo-no-safari.yaml
+          env:
+            CAMPO: "Senha"
+            VALOR: ${SENHA}
+            APAGAR: "sim"
 - repeat:
     times: 2
     while:
       notVisible: ${EMAIL}
     commands:
       - evalScript: ${console.log('CONTORNO DO TECLADO, o e-mail saiu cortado no Safari, e-mail preenchido de novo')}
-      - tapOn: "E-mail"
-      - extendedWaitUntil:
-          visible: "space|espaço|Espaço"
-          timeout: 5000
-          optional: true
-      - eraseText: 120
-      - inputText: ${EMAIL}
-      - tapOn:
-          text: "OK"
-          optional: true
-# O "OK" tocado com o teclado ainda subindo não o fecha, e o toque no botão cai numa tecla (README). Confere pela
-# barra do teclado, toca em "OK" mais uma única vez e só segue com ele fechado.
-- runFlow:
-    when:
-      visible: "OK"
-    commands:
-      - evalScript: ${console.log('CONTORNO DO TECLADO, o OK não fechou o teclado no Safari, novo toque (1 vez)')}
-      - tapOn: "OK"
+      - runFlow:
+          file: preencher-campo-no-safari.yaml
+          env:
+            CAMPO: "E-mail"
+            VALOR: ${EMAIL}
+            APAGAR: "sim"
+# Com o teclado na tela, o toque no botão cai numa tecla (README): só segue com ele fechado.
 - assertNotVisible: "OK"
 - tapOn:
     text: "Entrar com e-mail"
