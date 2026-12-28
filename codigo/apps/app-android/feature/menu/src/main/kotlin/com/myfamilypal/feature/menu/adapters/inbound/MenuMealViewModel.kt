@@ -174,10 +174,11 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 return@launch
             }
             _state.value = Load.Ready(State(ctx, today, menu.menuId, meal, menu.dayTotals, ctx.memberId))
+            // Before the rest: starting it later would cancel the read that a dish already picked is waiting for.
+            readRestrictions(ctx)
             setTargets(ctx.memberId, mine.await())
             launch { ctx.members.filter { it.memberId != ctx.memberId }.forEach { setTargets(it.memberId, useCases.targets(ctx, it.memberId)) } }
             setInfo(useCases.dish(ctx, meal))
-            readRestrictions(ctx)
         }
     }
 
