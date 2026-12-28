@@ -5,7 +5,7 @@ modulo: compartilhado
 componentes: [TabBar, NavigationRail, TopBar, IconButton, ListItem, Avatar, Badge, SegmentedControl, Sheet, Button, ActionDock, Snackbar, Checkbox, Chip, ProgressBar]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 aprovado_em: 2026-12-11
 ---
 
@@ -17,7 +17,7 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 
 | | |
 |---|---|
-| Estados (`?state=`) | `padrao`, `selo`, `secoes`, `secoesAlimentacao`, `telaInterna`, `comMais`, `maisAberto`, `personalizar`, `personalizarAlterada`, `personalizarAtalhos`, `atalhosLimite`, `restaurar`, `salvo`, `perfilPreferencias`, `dependente` |
+| Estados (`?state=`) | `padrao`, `selo`, `secoes`, `secoesAlimentacao`, `telaInterna`, `comMais`, `maisAberto`, `personalizar`, `personalizarComMais`, `personalizarAlterada`, `personalizarAtalhos`, `atalhosLimite`, `restaurar`, `salvo`, `perfilPreferencias`, `dependente` |
 | Tamanhos de tela | `compact` (TabBar), `medium` e `expanded` (NavigationRail), `large` (gaveta com todos os destinos, sem "Mais") |
 | Requisitos | RF-APP-NAV-001 a RF-APP-NAV-010; RF-APP-DADOS-005 (estado `salvo`); RF-INI-ATALHO-002, RF-INI-ATALHO-003 (Atalhos no Início, `DEC-310`) |
 | Componentes do design system | [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) |
@@ -33,6 +33,7 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 | `telaInterna` | Perfil da Marina visto pelo administrador (PerfilAdulto, `adminVeMembro`): no celular a barra some e aparece "Voltar"; em tela larga a navegação fica | RF-APP-NAV-005 |
 | `comMais`, `maisAberto` | Sete destinos (Calendário e Tarefas só como exemplo): barra com quatro + "Mais", "Mais" atual com o Calendário aberto por ele; a folha lista os outros e "Personalizar navegação"; a gaveta (`large`) lista os sete | RF-APP-NAV-010 |
 | `personalizar`, `personalizarAlterada` | Ordem com Início fixo em primeiro, mover para cima e para baixo (acessível) e arrastar; "Salvar" e "Restaurar padrão" só com a ordem mudada | RF-APP-NAV-010 |
+| `personalizarComMais` | Seis destinos, com Tarefas (módulo 08) no fim da ordem: os quatro primeiros sob "Na barra" e os outros sob "Em Mais" (`RN-APP-NAV-002`). Tarefas entra também nas opções de atalho, e Família e Tarefas aparecem marcadas, porque são os atalhos padrão de quem não escolheu (`RN-INI-ATALHO-003`). Com cinco destinos vale `personalizar`, sem grupos | RF-APP-NAV-010, RF-INI-ATALHO-003 |
 | `personalizarAtalhos`, `atalhosLimite` | Seção "Atalhos no Início" ("Até 4 atalhos") depois da ordem dos destinos: uma caixa de seleção por seção (Cardápio, Diário, Receitas, Alimentos; Treinos, Objetivos, Medidas) e por destino (Assistente, Família); Receitas e Medidas marcados; com quatro marcados, as outras opções ficam indisponíveis. A ordem no Início é a ordem em que foram marcados | RF-INI-ATALHO-002 |
 | `restaurar`, `salvo` | Confirmação de restaurar ("…e os atalhos do Início voltam ao padrão") e Snackbar "Ordem da navegação salva" acima de "Adicionar membro" (`DEC-630`), igual com e sem conexão (a ordem é enviada quando a conexão volta) | RF-APP-NAV-010, RF-APP-DADOS-005, RF-INI-ATALHO-003 |
 | `perfilPreferencias` | "Seu perfil" (PerfilAdulto, `proprioUltimoAdmin`) com a entrada "Personalizar navegação" depois das ações da conta (APP-P-07) | RF-APP-NAV-010 |
@@ -81,3 +82,11 @@ A tela passa a citar RF-APP-DADOS-005, que não tinha tela: a ordem salva sem co
 - `dependente`: o texto e os papéis do estado `familia` de InicioDependente, que é a origem.
 
 Vai para reaprovação na r15.
+
+## Atualização de 2026-12-28 (DIV-2510)
+
+- Estado novo `personalizarComMais`: "Personalizar navegação" com seis destinos, que faltava desde que o web ganhou Tarefas. Os grupos "Na barra" e "Em Mais" já estavam no web e no Android, com textos do catálogo.
+- `personalizar` não muda: é a tela com cinco destinos, como estão hoje o Android, o iPhone e o web de dev e de prod, onde Tarefas está escondida.
+- No rail (`medium` e `expanded`), `comMais` e `maisAberto` mostram quatro destinos e "Mais", como manda a `RN-APP-NAV-002`. Antes listavam os sete.
+
+Vai para reaprovação na r21.
