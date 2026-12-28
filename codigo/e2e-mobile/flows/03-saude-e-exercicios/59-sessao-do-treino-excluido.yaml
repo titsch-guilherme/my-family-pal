@@ -3,6 +3,7 @@ name: "[RF-SAU-TREINO-005] 59 sessão do treino excluído"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -85,7 +86,7 @@ onFlowComplete:
 # Só parte do nome: o nome inteiro na busca faria o toque cair no campo.
 - inputText: "barra fix"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Barra fixa"
     timeout: 20000

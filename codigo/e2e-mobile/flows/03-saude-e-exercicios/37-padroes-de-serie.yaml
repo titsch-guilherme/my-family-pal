@@ -3,10 +3,11 @@ name: "[RF-SAU-TREINO-019] 37 padrões de série"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 37 — Padrões de série (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia monta um
+# Jornada 37 — Padrões de série (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia monta um
 # treino sem ter mudado os padrões, muda os padrões em Preferências, adiciona mais exercícios ao mesmo treino e muda os
 # padrões de um dependente.
 #
@@ -49,7 +50,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Remada curvada com barra"
     direction: DOWN
@@ -58,7 +59,7 @@ onFlowComplete:
 - tapOn: "remada curvada"
 - eraseText: 30
 - inputText: "prancha lateral"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Prancha lateral"
     direction: DOWN
@@ -78,7 +79,7 @@ onFlowComplete:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Cerca de .* · 2 exercícios · descanso padrão 1:30"
+    visible: "Cerca de .*·.2 exercícios.·.descanso padrão 1:30"
     timeout: 30000
 - assertVisible:
     text: "3 × 12.*"
@@ -105,7 +106,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Preferências"
 - extendedWaitUntil:
-    visible: "3 × 12 · 3 × 60 s por tempo · descanso 1:30"
+    visible: "3 × 12.·.3 × 60 s por tempo.·.descanso 1:30"
     timeout: 20000
 - tapOn: "Padrões de treino"
 - extendedWaitUntil:
@@ -149,7 +150,7 @@ onFlowComplete:
       VALOR: "2:00"
 - tapOn: "Salvar"
 - extendedWaitUntil:
-    visible: "4 × 10 · 4 × 45 s por tempo · descanso 2:00"
+    visible: "4 × 10.·.4 × 45 s por tempo.·.descanso 2:00"
     timeout: 20000
 - takeScreenshot: ${PLAT}-e2e-03-37-padroes
 - runFlow: ../../subflows/voltar.yaml
@@ -180,7 +181,7 @@ onFlowComplete:
     timeout: 30000
 - tapOn: "Buscar por nome"
 - inputText: "agachamento livre"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Agachamento livre"
     direction: DOWN
@@ -189,7 +190,7 @@ onFlowComplete:
 - tapOn: "agachamento livre"
 - eraseText: 30
 - inputText: "prancha"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Prancha"
     direction: DOWN
@@ -198,7 +199,7 @@ onFlowComplete:
 - tapOn: "prancha"
 - eraseText: 30
 - inputText: "corrida"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Corrida"
     direction: DOWN
@@ -218,7 +219,7 @@ onFlowComplete:
       - tapOn: ".*5 exercícios.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Cerca de .* · 5 exercícios · .*"
+    visible: "Cerca de .*·.5 exercícios.·.*"
     timeout: 20000
 - assertVisible:
     text: "3 × 12.*"
@@ -250,9 +251,19 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-03-37-exercicios-novos
 - tapOn: "Ações de Corrida"
 - extendedWaitUntil:
-    visible: "1 × 20:00 · 2:00"
+    visible: "1 × 20:00.·.2:00"
     timeout: 10000
-- runFlow: ../../subflows/voltar.yaml
+# A folha das ações: no Android o Voltar do sistema a fecha; no iPhone, o botão dela.
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/voltar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"
+      - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Visão geral"
     direction: UP
@@ -291,6 +302,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Theo"
     timeout: 30000
+# No iPhone a tela volta rolada, com o seletor meio escondido atrás do título: rolar até o topo antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%, 35%"
+          end: "50%, 70%"
+      - waitForAnimationToEnd
 - tapOn: "Theo"
 - extendedWaitUntil:
     visible: "Treinos do Theo.*"
@@ -298,7 +318,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Remada curvada com barra"
     direction: DOWN
@@ -323,13 +343,17 @@ onFlowComplete:
       - tapOn: ".*1 exercício.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Cerca de .* · 1 exercício.*"
+    visible: "Cerca de .*·.1 exercício.*"
     timeout: 20000
 - assertVisible:
     text: "2 × 12.*"
     below: "Remada curvada com barra"
 - takeScreenshot: ${PLAT}-e2e-03-37-dependente
-- runFlow: ../../subflows/voltar.yaml
+# No iPhone o treino é uma aba da mesma tela: não há de onde voltar.
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/voltar.yaml
 - runFlow:
     file: ../../subflows/abrir-proprio-perfil.yaml
     env:
@@ -339,5 +363,5 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Preferências"
 - extendedWaitUntil:
-    visible: "4 × 10 · 4 × 45 s por tempo · descanso 2:00"
+    visible: "4 × 10.·.4 × 45 s por tempo.·.descanso 2:00"
     timeout: 20000

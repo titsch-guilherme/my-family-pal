@@ -3,10 +3,11 @@ name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-006][RF-SAU-EX
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 54 — Corrigir séries, anotar e sessão aberta (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma
+# Jornada 54 — Corrigir séries, anotar e sessão aberta (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma
 # conta de teste vazia cria dois treinos, abre um exercício sem começar, corrige uma série feita, anota, sai da sessão e
 # tenta começar o outro treino, corrige a série de novo no resumo e revê a nota na sessão seguinte. Nada é simulado.
 #
@@ -16,8 +17,6 @@ onFlowComplete:
 #   RF-SAU-EXECUCAO-002 · C07 Corrigir uma série feita
 #   RF-SAU-EXECUCAO-006 · C01 Nota do exercício
 #   RF-SAU-EXECUCAO-007 · C06 Corrigir uma série no resumo
-# Só Android: no iPhone a linha do exercício no treino não abre nada, "Iniciar" some com uma sessão aberta, a nota da
-# execução não abre e as séries feitas não podem ser corrigidas.
 # Sem sessões anteriores não há recorde: o recálculo é conferido pelo volume. "Descartar e começar outra" aparece no
 # diálogo, mas a jornada segue por "Continuar a sessão".
 
@@ -56,13 +55,22 @@ onFlowComplete:
       EXERCICIO: "Rosca direta"
 - tapOn: "Adicionar 1"
 - extendedWaitUntil:
-    visible: "1 exercício · .*"
+    visible: "Biblioteca de exercícios"
     timeout: 30000
+# O treino recém-criado pode demorar a aparecer: a lista é lida de novo até ele estar nela.
+- runFlow: ../../subflows/sessao-reler-treinos.yaml
+- repeat:
+    times: 5
+    while:
+      notVisible: "(.*, )?1 exercício.· .*"
+    commands:
+      - runFlow: ../../subflows/sessao-reler-treinos.yaml
+      - scroll
 - runFlow: ../../subflows/sessao-reler-treinos.yaml
 - runFlow:
     file: ../../subflows/sessao-abrir-treino.yaml
     env:
-      CARTAO: "2 exercícios · .*"
+      CARTAO: "2 exercícios.· .*"
 
 # O toque no segundo exercício abre a execução dele sem começar: sem relógio e sem registrar. "Iniciar treino" começa
 # pelo primeiro (EXECUCAO-001 C05).
@@ -101,6 +109,7 @@ onFlowComplete:
     below: "Supino reto com barra · Série 1"
 - eraseText: 4
 - inputText: "10"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     notVisible: "Supino reto com barra · Série 1"
@@ -122,6 +131,7 @@ onFlowComplete:
     below: "Nota · Supino reto com barra"
     index: 1
 - inputText: "Banco no furo tres"
+- runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "nota: Banco no furo tres"
@@ -147,17 +157,21 @@ onFlowComplete:
     timeout: 15000
 - runFlow: ../../subflows/sessao-reler-treinos.yaml
 - assertVisible: "Treino em andamento"
+# No iPhone a linha do treino é um elemento só, com o nome.
+- scrollUntilVisible:
+    element: "(.*, )?1 exercício.· .*"
+    direction: DOWN
+- waitForAnimationToEnd
 - repeat:
     times: 3
     while:
       visible: "Criar plano de treino"
     commands:
-      # O aviso "Treino em andamento" empurra a lista: o segundo treino fica abaixo da dobra.
+      # O aviso "Treino em andamento" empurra a lista: o segundo treino pode ficar abaixo da dobra.
       - scrollUntilVisible:
-          element: "1 exercício · .*"
+          element: "(.*, )?1 exercício.· .*"
           direction: DOWN
-          centerElement: true
-      - tapOn: "1 exercício · .*"
+      - tapOn: "(.*, )?1 exercício.· .*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Ações de Rosca direta"
@@ -185,10 +199,10 @@ onFlowComplete:
     timeout: 10000
 - assertVisible: "600 kg"
 - scrollUntilVisible:
-    element: "60 kg × 10"
+    element: "(Corrigir a série ., )?60 kg × 10.*"
     direction: DOWN
     centerElement: true
-- tapOn: "60 kg × 10"
+- tapOn: "(Corrigir a série ., )?60 kg × 10.*"
 - extendedWaitUntil:
     visible: "Série 1 · kg"
     timeout: 5000
@@ -197,14 +211,14 @@ onFlowComplete:
     below: "Repetições"
 - eraseText: 4
 - inputText: "11"
-- waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/esperar-teclado.yaml
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "Pronto"
     direction: DOWN
 - tapOn: "Pronto"
 - extendedWaitUntil:
-    visible: "60 kg × 11"
+    visible: "(Corrigir a série ., )?60 kg × 11.*"
     timeout: 5000
 - takeScreenshot: ${PLAT}-e2e-03-54-serie-corrigida-no-resumo
 - scrollUntilVisible:
@@ -231,7 +245,7 @@ onFlowComplete:
 - runFlow:
     file: ../../subflows/sessao-abrir-treino.yaml
     env:
-      CARTAO: "2 exercícios · .*"
+      CARTAO: "2 exercícios.· .*"
 - tapOn: "Iniciar este treino"
 - extendedWaitUntil:
     visible: "Nota da última vez: Banco no furo tres"
