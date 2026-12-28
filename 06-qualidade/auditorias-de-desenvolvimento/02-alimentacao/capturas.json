@@ -8949,8 +8949,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -8973,8 +8973,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -8997,8 +8997,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -9021,8 +9021,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -9045,8 +9045,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -9069,8 +9069,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -9474,8 +9474,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -9501,8 +9501,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:19",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -9528,8 +9528,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:56",
       "origem": "roborazzi"
     },
     {
@@ -9555,8 +9555,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -9582,8 +9582,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -9609,8 +9609,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -10263,20 +10263,22 @@
       "estado": "refeicao",
       "rfs": [
         "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-004:C01",
         "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
+        "RF-ALI-RESTRICAO-004:C04",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -10287,20 +10289,22 @@
       "estado": "refeicao",
       "rfs": [
         "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-004:C01",
         "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
+        "RF-ALI-RESTRICAO-004:C04",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -10311,20 +10315,22 @@
       "estado": "refeicao",
       "rfs": [
         "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-004:C01",
         "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
+        "RF-ALI-RESTRICAO-004:C04",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -10335,20 +10341,22 @@
       "estado": "refeicao",
       "rfs": [
         "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-004:C01",
         "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
+        "RF-ALI-RESTRICAO-004:C04",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -10863,20 +10871,22 @@
       "estado": "refeicao",
       "rfs": [
         "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-004:C01",
         "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
+        "RF-ALI-RESTRICAO-004:C04",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -10887,20 +10897,22 @@
       "estado": "refeicao",
       "rfs": [
         "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-004:C01",
         "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
+        "RF-ALI-RESTRICAO-004:C04",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "7aa6787b59",
-      "capturado_em": "2026-12-28T05:05:20",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -11492,18 +11504,20 @@
       "tela": "Cardapio",
       "estado": "trocarReceita",
       "rfs": [
+        "RF-ALI-CARDAPIO-004",
         "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
-        "C03"
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+      "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "5859ab3247",
-      "capturado_em": "2026-12-28T04:37:58",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -11513,18 +11527,20 @@
       "tela": "Cardapio",
       "estado": "trocarReceita",
       "rfs": [
+        "RF-ALI-CARDAPIO-004",
         "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
-        "C03"
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+      "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "5859ab3247",
-      "capturado_em": "2026-12-28T04:37:58",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -11534,18 +11550,20 @@
       "tela": "Cardapio",
       "estado": "trocarReceita",
       "rfs": [
+        "RF-ALI-CARDAPIO-004",
         "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
-        "C03"
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
-      "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+      "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "5859ab3247",
-      "capturado_em": "2026-12-28T04:37:58",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -11555,18 +11573,20 @@
       "tela": "Cardapio",
       "estado": "trocarReceita",
       "rfs": [
+        "RF-ALI-CARDAPIO-004",
         "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
-        "C03"
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+      "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "5859ab3247",
-      "capturado_em": "2026-12-28T04:37:58",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -11576,18 +11596,20 @@
       "tela": "Cardapio",
       "estado": "trocarReceita",
       "rfs": [
+        "RF-ALI-CARDAPIO-004",
         "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
-        "C03"
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
-      "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+      "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "5859ab3247",
-      "capturado_em": "2026-12-28T04:37:58",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
@@ -11597,18 +11619,20 @@
       "tela": "Cardapio",
       "estado": "trocarReceita",
       "rfs": [
+        "RF-ALI-CARDAPIO-004",
         "RF-ALI-CARDAPIO-015"
       ],
       "criterios": [
-        "C03"
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-015:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "Ajustar refeição com outra receita: a porção sugerida e a barra dela",
+      "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "5859ab3247",
-      "capturado_em": "2026-12-28T04:37:58",
+      "sha": "0e59e3d64c",
+      "capturado_em": "2026-12-28T06:09:57",
       "origem": "roborazzi"
     },
     {
