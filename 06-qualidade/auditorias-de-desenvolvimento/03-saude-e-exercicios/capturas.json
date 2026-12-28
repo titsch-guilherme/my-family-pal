@@ -12135,8 +12135,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12156,8 +12156,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12177,8 +12177,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12198,8 +12198,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12219,8 +12219,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12240,8 +12240,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12261,8 +12261,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12282,8 +12282,8 @@
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:16",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:18",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12476,8 +12476,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:17",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:19",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12502,8 +12502,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:17",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:20",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12528,8 +12528,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:17",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:20",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12554,8 +12554,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:17",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:20",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12748,8 +12748,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:18",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12774,8 +12774,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:18",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12800,8 +12800,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:19",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12826,8 +12826,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:19",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14007,8 +14007,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:24",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14028,8 +14028,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:24",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14049,8 +14049,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:24",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14070,8 +14070,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:24",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14091,8 +14091,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:25",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14112,8 +14112,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:25",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14133,8 +14133,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:25",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14154,8 +14154,8 @@
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:25",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14582,8 +14582,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14611,8 +14611,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14640,8 +14640,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14669,8 +14669,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:32",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14698,8 +14698,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:32",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14727,8 +14727,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:32",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14756,8 +14756,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:32",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14785,8 +14785,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:27",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:18:32",
       "origem": "swift-snapshot-testing"
     },
     {
