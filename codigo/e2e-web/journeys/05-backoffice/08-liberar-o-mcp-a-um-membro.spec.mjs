@@ -1,4 +1,4 @@
-// Journey: Rafa lets one member use the members' MCP, sees it in the record, in the list and in the trail, takes it back
+// Journey: Rafa lets one member use the members' MCP, sees it in the record and in the list, takes it back
 // and grants it again; then the member leaves the family and the access ends by itself. Black box against the real dev.
 //
 // Covers (requirement · case):
@@ -18,6 +18,12 @@ const menu = (page) => page.getByRole('navigation', { name: 'Navegação do back
 const card = (page) => page.locator('section, article, div.mfp-card').filter({ has: page.getByRole('heading', { name: 'Acesso ao MCP' }) }).last();
 const access = (page) => page.getByRole('table', { name: /^Membros com o MCP liberado/ });
 
+const whyDialog = (page) => page.getByRole('dialog', { name: 'Por que abrir esta ficha?' });
+const sayWhy = async (page) => {
+  await whyDialog(page).getByLabel('Motivo', { exact: true }).fill(REASON);
+  await whyDialog(page).getByRole('button', { name: 'Abrir ficha' }).click();
+};
+
 /** Opens the record of the person by the e-mail; the reason is asked for once for each person. */
 const openRecord = async (page, account, name) => {
   await expect(async () => {
@@ -28,12 +34,9 @@ const openRecord = async (page, account, name) => {
     await expect(page.getByRole('link', { name, exact: true })).toBeVisible({ timeout: 5_000 });
   }).toPass(ARRIVES);
   await page.getByRole('link', { name, exact: true }).click();
-  const why = page.getByRole('dialog', { name: 'Por que abrir esta ficha?' });
+  const why = whyDialog(page);
   await expect(why.or(page.getByRole('heading', { level: 1, name }))).toBeVisible();
-  if (await why.isVisible()) {
-    await why.getByLabel('Motivo', { exact: true }).fill(REASON);
-    await why.getByRole('button', { name: 'Abrir ficha' }).click();
-  }
+  if (await why.isVisible()) await sayWhy(page);
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 };
 
@@ -81,6 +84,8 @@ test('[RF-BKO-MCPMEM-001][RF-BKO-MCPMEM-002][RF-BKO-MCPMEM-003] 08 liberar o MCP
     await change('Liberar MCP', `Liberar o MCP para ${name}?`, REASON);
     // The first access signs in with the password and the code, which do not count as a recent passkey.
     await answerWithPasskey(page, env, rafa);
+    // The sign-in reloads the dashboard, which keeps the reason in memory only: it asks again, and then finishes the grant (DIV-1473).
+    await sayWhy(page);
     await expect(page.getByText(`MCP liberado para ${name}.`)).toBeVisible(ARRIVES);
     for (const text of ['MCP liberado', 'Rafa Teste', REASON, 'ainda não usou']) await expect(card(page)).toContainText(text);
   });
@@ -133,7 +138,7 @@ test('[RF-BKO-MCPMEM-001][RF-BKO-MCPMEM-002][RF-BKO-MCPMEM-003] 08 liberar o MCP
     await app.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Família', exact: true }).click();
     await app.getByRole('link', { name: `${name} (você)` }).click();
     await app.getByRole('button', { name: 'Sair da família' }).click();
-    await app.getByRole('dialog').getByRole('button', { name: 'Sair e excluir a família' }).click();
+    await app.getByRole('alertdialog').getByRole('button', { name: 'Sair e excluir a família' }).click();
     await expect(app.getByRole('heading', { name: 'Criar sua família' })).toBeVisible();
     await expect(async () => {
       await menu(page).getByRole('link', { name: 'Busca' }).click();
@@ -144,14 +149,14 @@ test('[RF-BKO-MCPMEM-001][RF-BKO-MCPMEM-002][RF-BKO-MCPMEM-003] 08 liberar o MCP
     }).toPass(ARRIVES);
   });
 
-  await test.step('RF-BKO-MCPMEM-001 C06, RF-BKO-MCPMEM-002 C03: a trilha tem o que o Rafa fez e o fim feito pelo sistema', async () => {
-    const events = page.getByRole('table').getByRole('row').filter({ has: page.getByRole('cell') });
+  // The end made by the system is in the trail too, but a test operator only sees what its own group did (RN-BKO-AUDIT-003).
+  await test.step('RF-BKO-MCPMEM-001 C06 Trilha: a trilha tem o que o Rafa fez, com o membro e o motivo', async () => {
+    const events = page.getByRole('table').getByRole('row').filter({ hasText: name });
     await expect(async () => {
       await menu(page).getByRole('link', { name: 'Busca' }).click();
       await menu(page).getByRole('link', { name: 'Trilha' }).click();
-      await expect(events.filter({ hasText: 'Retirou o acesso ao MCP' }).filter({ hasText: 'Sistema' }).first()).toBeVisible({ timeout: 5_000 });
+      await expect(events.filter({ hasText: 'Liberou o acesso ao MCP' }).filter({ hasText: REASON }).filter({ hasText: 'Rafa Teste' })).toHaveCount(2, { timeout: 5_000 });
     }).toPass(ARRIVES);
-    await expect(events.filter({ hasText: 'Liberou o acesso ao MCP' }).filter({ hasText: REASON }).filter({ hasText: 'Rafa Teste' })).toHaveCount(2);
     await expect(events.filter({ hasText: 'Retirou o acesso ao MCP' }).filter({ hasText: REVOKED })).toHaveCount(1);
   });
 
