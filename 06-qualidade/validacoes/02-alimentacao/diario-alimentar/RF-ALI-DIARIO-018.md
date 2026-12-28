@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `ab3bb882599266f3` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` | E1 |
-| Tela | `alimentacao/Diario` | `ee4b1fd8e06a7207` | E1 |
+| Tela | `alimentacao/Diario` | `9decb56a4fdb4ef8` | E2 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -65,12 +65,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Receita registrada mostra os ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Receita registrada mostra os ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Abrir a lista inteira | ali | N/A | N/A — abrir a lista é da tela | — | — | — |
+| C02 Abrir a lista inteira | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Alimento composto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Alimento composto | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Alimento simples | ali | N/A | N/A — não mostrar a lista é da tela; o serviço não envia ingredientes no alimento simples (C01) | — | — | — |
+| C04 Alimento simples | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 A receita muda depois | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
+| C05 A receita muda depois | web | N/A | N/A — o registro guarda a própria cópia dos ingredientes no serviço; a tela só mostra o que ele devolve | — | — | — |
 | C06 Registro de antes da mudança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Registro de antes da mudança | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Copiar e remover o prato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Copiar e remover o prato | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -79,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `9709dda5ba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#NUMERO-DO-PR; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -92,6 +100,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
+| V2 | 2026-12-28 | só web: Tela `alimentacao/Diario` ee4b1fd8→9decb56a | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
 
 ## 5. Critérios retirados
 
