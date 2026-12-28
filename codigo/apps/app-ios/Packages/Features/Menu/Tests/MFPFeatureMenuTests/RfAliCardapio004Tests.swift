@@ -13,7 +13,7 @@ import Testing
         let m = await w.adjust(wed, .dinner)
         #expect(T.menuChooseRecipe == "Escolher a receita")
         await m.choose("Salada de grão-de-bico")
-        #expect(m.content?.shown.recipeName == "Salada de grão-de-bico")
+        #expect(m.content?.shown?.recipeName == "Salada de grão-de-bico")
         #expect(await m.save())
         #expect(await w.meal(wed, .dinner)?.recipeName == "Salada de grão-de-bico")
         #expect(w.changes.take().map(noticeText) == "Refeição salva.")
@@ -56,6 +56,6 @@ import Testing
         #expect(texts.body.contains("a categoria não combina com o jantar"))
         #expect(T.menuUseAnyway == "Usar mesmo assim")
         #expect(await !m.confirmPick())  // on screen, still to save
-        #expect(m.content?.shown.recipeName == "Mamão com aveia")
+        #expect(m.content?.shown?.recipeName == "Mamão com aveia")
     }
 }

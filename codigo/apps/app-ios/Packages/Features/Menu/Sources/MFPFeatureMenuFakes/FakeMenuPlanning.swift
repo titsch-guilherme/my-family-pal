@@ -39,7 +39,7 @@ extension FakeMenuGateway {
     func planned(_ weekStart: MenuDay, _ choices: [MealChoice], lateSnack: Bool) -> (meals: [MenuMeal], warnings: [String]) {
         let slots = Meal.allCases.filter { $0 != .lateSnack || lateSnack }
         let days = MenuRules.weekDays(weekStart).filter { $0 >= today }
-        let chosen = { (date: MenuDay, meal: Meal) in choices.first { $0.date == date && $0.meal == meal } }
+        let chosen: @Sendable (MenuDay, Meal) -> MealChoice? = { date, meal in choices.first { $0.date == date && $0.meal == meal } }
         return (days.flatMap { date in
             fitDay(slots.compactMap { meal in known(chosen(date, meal)?.recipeId).map { fakeMeal(date, meal, $0, [1, 1, 1]) } }, decided: slots).meals
         }, days.flatMap { date in slots.filter { chosen(date, $0) == nil }.map { "empty-meal:\(date.iso):\($0.rawValue)" } })

@@ -95,7 +95,8 @@ import Testing
 
     @Test("[RF-ALI-DIARIO-019] C05 Receita sem flexíveis: sem barras, e o ovo contado como na receita") func c05() async throws {
         let m = await FoodsWorld().add(meal: .afternoonSnack, recipe: "receita-omelete-de-legumes")
-        let dish = try #require(HowMuch(try #require(m.opening), food: nil, recipe: m.detailRecipe, quantity: "1").dish)
+        let item = try #require(m.opening)
+        let dish = try #require(HowMuch(item, food: nil, recipe: m.detailRecipe, quantity: "1").dish)
         #expect(!dish.hasFlexible)
         #expect(DiaryFmt.ingredientChanges(dish.ingredients) == nil)
         let egg = dish["alimento-ovo"]

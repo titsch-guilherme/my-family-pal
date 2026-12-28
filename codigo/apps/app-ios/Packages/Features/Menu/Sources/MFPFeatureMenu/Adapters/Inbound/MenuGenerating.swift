@@ -49,7 +49,7 @@ struct GeneratingPanel: View {
     let ready: Bool
     let onDone: () -> Void
     @State private var phrases: [WaitingPhrase]
-    @State private var clock = WaitingPace()
+    @State private var clock: WaitingPace
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.menuWaitingSlow) private var alreadySlow
     @Environment(\.menuWaitingStill) private var alwaysStill
@@ -57,9 +57,10 @@ struct GeneratingPanel: View {
     private var still: Bool { reduceMotion || alwaysStill }
     private var pace: WaitingPace { WaitingPace(turn: clock.turn, slow: clock.slow || alreadySlow) }
 
-    init(ready: Bool, onDone: @escaping () -> Void) {
+    init(ready: Bool, pace: WaitingPace = WaitingPace(), onDone: @escaping () -> Void) {
         self.ready = ready; self.onDone = onDone
         var random = SystemRandomNumberGenerator()
+        _clock = State(initialValue: pace)
         _phrases = State(initialValue: WaitingPhrase.shuffled(using: &random))
     }
 

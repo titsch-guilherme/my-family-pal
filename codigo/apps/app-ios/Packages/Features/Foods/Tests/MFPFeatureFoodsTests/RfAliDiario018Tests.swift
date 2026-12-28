@@ -76,7 +76,8 @@ import Testing
         m.onNotice = { _, again in if let again { undo = again } }
         await m.remove(lunch)
         #expect(m.d.entries(of: .lunch).allSatisfy { $0.name != lunch.name })
-        try #require(undo)()
+        let again = try #require(undo)
+        again()
         for _ in 0..<100 where !m.d.entries(of: .lunch).contains(where: { $0.name == lunch.name }) { try await Task.sleep(for: .milliseconds(20)) }
         let back = try #require(m.d.entries(of: .lunch).first { $0.name == lunch.name })
         #expect(DiaryFmt.kcal(back.values.kcal) == "520")
@@ -95,7 +96,8 @@ import Testing
         var undo: (() -> Void)?
         m.onNotice = { _, again in if let again { undo = again } }
         await m.remove(lunch)
-        try #require(undo)()
+        let again = try #require(undo)
+        again()
         for _ in 0..<100 where !m.d.entries(of: .lunch).contains(where: { $0.name == lunch.name }) { try await Task.sleep(for: .milliseconds(20)) }
         #expect(m.d.entries(of: .lunch).first { $0.name == lunch.name }?.ingredients?.count == 7)
         #expect(m.error == nil)

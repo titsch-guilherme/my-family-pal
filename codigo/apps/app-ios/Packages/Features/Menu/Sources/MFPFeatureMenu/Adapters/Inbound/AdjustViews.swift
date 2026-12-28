@@ -140,7 +140,7 @@ struct AmountBarTexts: Equatable {
     /// Nil in a menu from before the values of each ingredient were kept.
     let effect: String?
 
-    init(_ i: FlexibleIngredient, _ context: MenuContext, _ meal: MenuMeal, _ portion: Portion, portionFor: (String) -> Portion) {
+    init(_ i: FlexibleIngredient, _ context: MenuContext, _ meal: MenuMeal, _ portion: Portion, portionFor: @escaping (String) -> Portion) {
         let amount = portion.amounts[i.foodId] ?? 0
         let bar = BarScale(i, servings: portion.servings)
         let amountOf = { (id: String) in portionFor(id).amounts[i.foodId] ?? 0 }

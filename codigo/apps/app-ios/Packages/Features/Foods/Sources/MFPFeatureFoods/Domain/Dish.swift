@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 
 // The ingredients of a dish on its way to the diary, or already there (RN-ALI-DIARIO-021, -022): how much of each one
 // the member ate and what that is worth. It only adds up; the service calculates again when the entry is saved
