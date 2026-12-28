@@ -406,6 +406,10 @@ export const PT_BR = {
     repeatOtherDays: 'Repetir em outros dias',
     replaceWeekTitle: (range: string) => `Substituir o cardápio de ${range}?`,
     replace: 'Substituir',
+    clearDayTitle: (day: string) => `Limpar ${day}?`,
+    clearDay: 'Limpar o dia',
+    discardTitle: (range: string) => `Descartar o cardápio de ${range}?`,
+    discard: 'Descartar',
   },
   shopping: {
     clear: 'Limpar comprados',
@@ -865,6 +869,10 @@ export const EN_US: Texts = {
     repeatOtherDays: 'Repeat on other days',
     replaceWeekTitle: (range: string) => `Replace the menu of ${range}?`,
     replace: 'Replace',
+    clearDayTitle: (day: string) => `Clear ${day}?`,
+    clearDay: 'Clear the day',
+    discardTitle: (range: string) => `Discard the menu for ${range}?`,
+    discard: 'Discard',
   },
   shopping: {
     clear: 'Clear bought',
