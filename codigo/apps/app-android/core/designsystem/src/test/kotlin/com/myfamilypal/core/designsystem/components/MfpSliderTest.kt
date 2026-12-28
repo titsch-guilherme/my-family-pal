@@ -19,10 +19,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import org.junit.Rule
@@ -134,6 +136,19 @@ class MfpSliderTest {
         assertEquals(150.0, compose.runOnIdle { value })
         field.performImeAction()
         assertEquals("150", field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+    }
+
+    @Test
+    fun `touching the field without typing keeps the exact amount`() {
+        value = 46.25
+        show()
+        field.requestFocus()
+        assertEquals("46", field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+        assertEquals(46.25, compose.runOnIdle { value })
+        field.performTextInputSelection(TextRange(1))
+        assertEquals(46.25, compose.runOnIdle { value })
+        field.performImeAction()
+        assertEquals(46.25, compose.runOnIdle { value })
     }
 
     @Test
