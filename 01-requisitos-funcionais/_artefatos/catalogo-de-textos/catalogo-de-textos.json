@@ -2009,6 +2009,7 @@
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
         "android:account",
+        "ios:account",
         "web:account"
       ]
     },
@@ -3539,6 +3540,7 @@
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
         "android:family",
+        "ios:family",
         "web:family"
       ]
     },

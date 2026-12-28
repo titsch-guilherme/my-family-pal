@@ -5825,6 +5825,35 @@
           "hash": "5b7eb2874c20018a",
           "hash_anterior": "7e5968b08e8671a3",
           "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado, nenhum texto mudou",
+          "divergencias": [
+            "DIV-2194"
+          ],
+          "hash": "978f04dbd3d808d7",
+          "hash_anterior": "7e5968b08e8671a3",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado, nenhum texto mudou); DIV-2194"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem os RFs e a r41 do 03 já aprovados (DEC-2293, DEC-2296)",
+          "divergencias": [
+            "DIV-2194",
+            "DIV-2187"
+          ],
+          "hash": "e06ac55ab39ffb4c",
+          "hash_anterior": "978f04dbd3d808d7",
+          "feedback": "correção mecânica (DEC-054: valem os RFs e a r41 do 03 já aprovados (DEC-2293, DEC-2296)); DIV-2194, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -5832,7 +5861,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5b7eb2874c20018a"
+      "hash": "e06ac55ab39ffb4c"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

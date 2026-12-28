@@ -189,6 +189,23 @@ import MFPFeatureFamilyFakes
     @Test("[RF-IDF-AUTH-010] excluir-conta")
     func excluirConta() async throws { try await confirmacao("m-guilherme", "excluir-conta", .deleteAccount) }
 
+    /// Prototype `reautenticacaoRecusada`: the own profile of an admin, with another admin in the family.
+    @Test("[RF-IDF-AUTH-010] excluir-conta-recusada")
+    func excluirContaRecusada() async throws {
+        let w = World()
+        #expect(await w.loaded("m-marina1").changeRole(.admin))
+        let model = MemberModel(memberId: "m-guilherme", useCases: w.useCases, flash: w.flash, session: RefusedSession())
+        await model.load()
+        await model.reauthenticate()
+        try await Captura.gravar("excluir-conta-recusada", tamanhos: [.compact]) { MemberView(model: model, navigator: navigator()) }
+    }
+
+    private struct RefusedSession: SessionProvider {
+        func accessToken() async -> String? { nil }
+        func reauthenticate() async -> SignInOutcome { .refused }
+        func signOut() async {}
+    }
+
     @Test("[RF-IDF-AUTH-008] sair-conta")
     func sairConta() async throws { try await confirmacao("m-guilherme", "sair-conta", .signOut) }
 

@@ -210,6 +210,8 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         if let error = query["error"] {
             let description = query["error_description"] ?? ""
             if AccountBlockedError.isRefusal(description) { return await refuseBlocked(reauthentication: reauthenticate) }
+            // As the web: any answer of "no" to who is reauthenticating, also "Cancel" on Google's page.
+            if reauthenticate { return .refused }
             if description.localizedCaseInsensitiveContains("not invited") { return .restricted }
             return error == "access_denied" ? .cancelled : .failed
         }
@@ -220,7 +222,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
             ]) else { return .failed }
             if reauthenticate, let current, !Claims.sameAccount(current, response.accessToken) {
                 if let refresh = response.refreshToken { await endpoint.revoke(refreshToken: refresh) }
-                return .failed
+                return .refused
             }
             apply(response, previousRefresh: nil)
             return .success
@@ -273,10 +275,10 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
     }
 
     /// Blocked account; a live session (refused request) ends with it. In a `reauthentication` the refusal does not say whose
-    /// account is blocked, and it may be another one: it is a failure and the live session goes on (RN-IDF-AUTH-013, DIV-2143).
+    /// account is blocked, and it may be another one: it is a refusal and the live session goes on (RN-IDF-AUTH-013, DIV-2143).
     /// If the block is of the current account, the next service request tells it (`block()`).
     private func refuseBlocked(reauthentication: Bool = false) async -> SignInOutcome {
-        if reauthentication, tokens != nil { return .failed }
+        if reauthentication, tokens != nil { return .refused }
         let refresh = tokens?.refreshToken
         _ = clear(blocked: true)
         if let refresh { await endpoint.revoke(refreshToken: refresh) }
