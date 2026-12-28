@@ -179,6 +179,24 @@ class DeferredCasesTest(unittest.TestCase):
         self.assertEqual(ad.adiar_casos(check, [web], [self.deferral()]), [web])
         self.assertFalse(ad.adiamento_limitado(self.deferral()))
 
+    def test_a_deferral_of_the_journey_still_charges_the_screen_test(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        screen, journey = ({**self.missing("C02", "app-ios"), "camada": layer} for layer in ("mockado", "e2e"))
+        entry = self.deferral(casos=["C02"], componentes=["app-ios"], camadas=["e2e"])
+        self.assertEqual(ad.adiar_casos(check, [screen, journey], [entry]), [screen])
+        self.assertEqual(check["status"], ad.AVISO)
+
+    def test_a_layer_is_only_accepted_in_the_cases_check(self):
+        ad.carregar_modulos()
+        good = self.deferral(camadas=["e2e"])
+        cfg = {"adiamentos": [self.deferral(camadas=["jornada"]), {**self.deferral(camadas=["e2e"]), "verificacoes": ["casos", "criterios"]}, good]}
+        with mock.patch.object(ad, "config", return_value=cfg), \
+                mock.patch.object(ad, "decisoes_registradas", return_value={"DEC-901"}):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(regras["adiamentos"], {RF_A: [good]})
+        self.assertEqual(len(regras["erros"]), 2)
+        self.assertTrue(ad.adiamento_limitado(good))
+
 
 class DeferralScopeTest(unittest.TestCase):
     """A base, design or visual deferral that names components covers only them: an iPhone-only decision
