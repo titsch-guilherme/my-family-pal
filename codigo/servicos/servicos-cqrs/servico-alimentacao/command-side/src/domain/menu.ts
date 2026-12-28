@@ -22,7 +22,8 @@ export const SERVING_MAX = 3;
 export const SERVING_STEP = 0.25;
 /** RN-ALI-CARDAPIO-006: a recipe at most twice a week, unless recipes are lacking. */
 export const MAX_USES = 2;
-export const WARNINGS_MAX = 20;
+/** Contract limit: room for the 35 meals of a week left empty (RN-ALI-CARDAPIO-022) and what else there is to say. */
+export const WARNINGS_MAX = 60;
 /** Warning that a member's target changed after the draft was planned (RN-ALI-MACRO-009): `targets-changed:<memberId>`. */
 const TARGETS_CHANGED = 'targets-changed:';
 
@@ -98,6 +99,20 @@ export interface WeeklyMenu {
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedAt: string;
+  readonly version: number;
+}
+
+/**
+ * What is left of a menu the family discarded (RN-ALI-CARDAPIO-025), in the record of its week: nothing of what was planned.
+ * It keeps the version, so the next menu of the week goes on from it and no copy of the old one passes the projection.
+ */
+export interface DiscardedMenu {
+  readonly familyId: string;
+  readonly menuId: string;
+  readonly weekStart: string;
+  readonly status: 'discarded';
+  readonly discardedBy: string;
+  readonly discardedAt: string;
   readonly version: number;
 }
 
@@ -443,7 +458,7 @@ export function coverageWarnings(coverage: ReadonlyArray<Coverage>, meals: Reado
   return found.sort((a, b) => b.distance - a.distance || a.code.localeCompare(b.code)).map((f) => f.code);
 }
 
-/** Keeps the general warnings first and the coverage ones after, up to 20 (contract limit). */
+/** Keeps the general warnings first and the coverage ones after, up to the contract limit. */
 const limitWarnings = (general: ReadonlyArray<string>, coverage: ReadonlyArray<string>) => [...general, ...coverage].slice(0, WARNINGS_MAX);
 
 const generalWarnings = (warnings: ReadonlyArray<string>) => warnings.filter((w) => !w.startsWith('coverage:'));
@@ -744,6 +759,34 @@ export function updateMeal(
   }
   return withCoverage({ ...menu, meals: fitDays(meals, members, [input.date], from ? { from } : {}), ...touch(menu, [input], by, now) }, members);
 }
+
+/**
+ * RF-ALI-CARDAPIO-019 / RN-ALI-CARDAPIO-024: takes every meal of a day out of the menu. The other days stay as they are, and
+ * the day has no warning of an empty meal: it was emptied on purpose.
+ */
+export function clearDay(menu: WeeklyMenu, date: string, members: ReadonlyArray<MenuMember>, by: string, now: Date): { readonly menu: WeeklyMenu; readonly cleared: ReadonlyArray<MenuMeal> } {
+  inWeek(menu, date);
+  const cleared = menu.meals.filter((m) => m.date === date);
+  if (cleared.length === 0) fail('day-already-empty', 'The day has no meals in the menu.');
+  const kept = {
+    ...menu,
+    meals: menu.meals.filter((m) => m.date !== date),
+    warnings: menu.warnings.filter((w) => !w.startsWith(`${EMPTY_MEAL}${date}:`)),
+    ...touch(menu, cleared, by, now),
+  };
+  return { menu: withCoverage(kept, members), cleared };
+}
+
+/** RF-ALI-CARDAPIO-020: the record of the week after the menu is discarded. */
+export const discard = ({ familyId, menuId, weekStart, version }: WeeklyMenu, by: string, now: Date): DiscardedMenu => ({
+  familyId,
+  menuId,
+  weekStart,
+  status: 'discarded',
+  discardedBy: by,
+  discardedAt: now.toISOString(),
+  version: version + 1,
+});
 
 /** RF-ALI-CARDAPIO-010 / RN-ALI-CARDAPIO-012: copies a meal (recipe and servings) to other slots of the same week. */
 export function duplicateMeal(

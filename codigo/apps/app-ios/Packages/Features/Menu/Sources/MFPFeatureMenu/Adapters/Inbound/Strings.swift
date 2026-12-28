@@ -103,6 +103,23 @@ enum T {
     static func menuApproveTitle(_ range: String) -> String { pick("Aprovar o cardápio de \(range)?", "Approve the menu for \(range)?") }
     static var menuApproveBody: String { pick("A família passa a ver este cardápio. Depois de aprovado, você ainda pode ajustar: ele continua aprovado e a mudança fica registrada.", "The family will see this menu. After approval you can still adjust it: it stays approved and the change is recorded.") }
     static func menuApproved(_ range: String) -> String { pick("Cardápio de \(range) aprovado.", "Menu for \(range) approved.") }
+    static func menuClearNamedDay(_ day: String) -> String { pick("Limpar \(day)", "Clear \(day)") }
+    static func menuClearDayHint(_ count: String) -> String { pick("Tira as \(count) refeições do dia", "Takes out the \(count) meals of the day") }
+    static var menuClearDayHintOne: String { pick("Tira a refeição do dia", "Takes out the meal of the day") }
+    static func menuDayCleared(_ day: String) -> String { pick("\(day) ficou sem refeições.", "\(day) has no meals now.") }
+    static var menuDiscardMenu: String { pick("Descartar o cardápio", "Discard the menu") }
+    static func menuDiscardMenuHint(_ range: String) -> String { pick("Apaga a semana de \(range)", "Deletes the week of \(range)") }
+    static func menuDiscarded(_ range: String) -> String { pick("Cardápio de \(range) descartado.", "Menu for \(range) discarded.") }
+    static var menuNoMeal: String { pick("Sem refeição", "No meal") }
+    static var menuChooseMeal: String { pick("Escolher", "Choose") }
+    static func menuChooseMealNamed(_ meal: String) -> String { pick("Escolher \(meal)", "Choose \(meal)") }
+    static func menuClearDayTitle(_ day: String) -> String { pick("Limpar \(day)?", "Clear \(day)?") }
+    static func menuClearDayBody(_ count: String) -> String { pick("As \(count) refeições desse dia saem do cardápio da família. O que já está no diário continua lá.", "The \(count) meals of this day leave the family's menu. What is already in the diary stays there.") }
+    static var menuClearDayBodyOne: String { pick("A refeição desse dia sai do cardápio da família. O que já está no diário continua lá.", "The meal of this day leaves the family's menu. What is already in the diary stays there.") }
+    static var menuClearDay: String { pick("Limpar o dia", "Clear the day") }
+    static func menuDiscardTitle(_ range: String) -> String { pick("Descartar o cardápio de \(range)?", "Discard the menu for \(range)?") }
+    static var menuDiscardBody: String { pick("Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.", "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.") }
+    static var menuDiscard: String { pick("Descartar", "Discard") }
     static var menuAdjustMeal: String { pick("Ajustar refeição", "Adjust meal") }
     static var menuSwapRecipe: String { pick("Trocar a receita", "Swap the recipe") }
     static var menuRepeatOtherDays: String { pick("Repetir em outros dias", "Repeat on other days") }
@@ -206,53 +223,6 @@ enum T {
     static func menuWeekOf(_ range: String) -> String { pick("Semana de \(range)", "Week of \(range)") }
     static func menuOwnAmounts(_ amounts: String) -> String { pick("Para você: \(amounts)", "For you: \(amounts)") }
     static func menuAmountOfFood(_ amount: String, _ food: String) -> String { pick("\(amount) de \(food)", "\(amount) of \(food)") }
-    static func menuInRecipe(_ amount: String) -> String { pick("Na receita: \(amount)", "In the recipe: \(amount)") }
-    static func menuBarValue(_ amount: String, _ reference: String) -> String { pick("\(amount), na receita: \(reference)", "\(amount), in the recipe: \(reference)") }
-    static func menuFoodInUnit(_ food: String, _ unit: String) -> String { pick("\(food), em \(unit)", "\(food), in \(unit)") }
-    static var menuNotIncluded: String { pick("Não entra", "Left out") }
-    static func menuKcalAmount(_ kcal: String) -> String { pick("\(kcal) kcal", "\(kcal) kcal") }
-    static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
-    static var shoppingViewList: String { pick("Ver lista", "View list") }
-    static var shoppingViewMenu: String { pick("Ver cardápio", "View menu") }
-    static var shoppingToBuy: String { pick("A comprar", "To buy") }
-    static var shoppingChecked: String { pick("Comprados", "Bought") }
-    static var shoppingCheckedOne: String { pick("1 comprado", "1 bought") }
-    static func shoppingCheckedMany(_ count: String) -> String { pick("\(count) comprados", "\(count) bought") }
-    static var shoppingAdd: String { pick("Adicionar item", "Add item") }
-    static var shoppingNewItem: String { pick("Novo item", "New item") }
-    static var shoppingNewItemPlaceholder: String { pick("Escreva um item", "Write an item") }
-    static var shoppingItem: String { pick("Item", "Item") }
-    static var shoppingRemove: String { pick("Remover", "Remove") }
-    static func shoppingRemoved(_ name: String) -> String { pick("\(name) removido.", "\(name) removed.") }
-    static var shoppingClear: String { pick("Limpar comprados", "Clear bought") }
-    static var shoppingClearedOne: String { pick("1 comprado apagado.", "1 bought item deleted.") }
-    static func shoppingClearedMany(_ count: String) -> String { pick("\(count) comprados apagados.", "\(count) bought items deleted.") }
-    static func shoppingMove(_ name: String) -> String { pick("Mover \(name)", "Move \(name)") }
-    static var shoppingMoveUp: String { pick("Mover para cima", "Move up") }
-    static var shoppingMoveDown: String { pick("Mover para baixo", "Move down") }
-    static var shoppingEmptyTitle: String { pick("Nada para comprar", "Nothing to buy") }
-    static var shoppingEmptyBody: String { pick("Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.", "Approve the week's menu and the ingredients show up here, or write an item.") }
-    static var shoppingFull: String { pick("A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.", "The list has reached 300 items. Check or remove one to add another.") }
-    static func shoppingOffline(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time). Conecte-se para mudar a lista.", "Offline, showing data from \(time). Connect to change the list.") }
-    static var shoppingLoading: String { pick("Carregando", "Loading") }
-    static var shoppingGone: String { pick("Este item já saiu da lista.", "This item is no longer on the list.") }
-    static func menuClearNamedDay(_ day: String) -> String { pick("Limpar \(day)", "Clear \(day)") }
-    static func menuClearDayHint(_ count: String) -> String { pick("Tira as \(count) refeições do dia", "Takes out the \(count) meals of the day") }
-    static var menuClearDayHintOne: String { pick("Tira a refeição do dia", "Takes out the meal of the day") }
-    static func menuDayCleared(_ day: String) -> String { pick("\(day) ficou sem refeições.", "\(day) has no meals now.") }
-    static var menuDiscardMenu: String { pick("Descartar o cardápio", "Discard the menu") }
-    static func menuDiscardMenuHint(_ range: String) -> String { pick("Apaga a semana de \(range)", "Deletes the week of \(range)") }
-    static func menuDiscarded(_ range: String) -> String { pick("Cardápio de \(range) descartado.", "Menu for \(range) discarded.") }
-    static var menuNoMeal: String { pick("Sem refeição", "No meal") }
-    static var menuChooseMeal: String { pick("Escolher", "Choose") }
-    static func menuChooseMealNamed(_ meal: String) -> String { pick("Escolher \(meal)", "Choose \(meal)") }
-    static func menuClearDayTitle(_ day: String) -> String { pick("Limpar \(day)?", "Clear \(day)?") }
-    static func menuClearDayBody(_ count: String) -> String { pick("As \(count) refeições desse dia saem do cardápio da família. O que já está no diário continua lá.", "The \(count) meals of this day leave the family's menu. What is already in the diary stays there.") }
-    static var menuClearDayBodyOne: String { pick("A refeição desse dia sai do cardápio da família. O que já está no diário continua lá.", "The meal of this day leaves the family's menu. What is already in the diary stays there.") }
-    static var menuClearDay: String { pick("Limpar o dia", "Clear the day") }
-    static func menuDiscardTitle(_ range: String) -> String { pick("Descartar o cardápio de \(range)?", "Discard the menu for \(range)?") }
-    static var menuDiscardBody: String { pick("Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.", "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.") }
-    static var menuDiscard: String { pick("Descartar", "Discard") }
     static var menuAdjustFor: String { pick("Ajustar para", "Adjust for") }
     static func menuYourDay(_ day: String) -> String { pick("\(day), seu dia", "\(day), your day") }
     static func menuDayOfMember(_ day: String, _ name: String) -> String { pick("\(day), dia de \(name)", "\(day), \(name)'s day") }
@@ -262,6 +232,11 @@ enum T {
     static var menuDragToSee: String { pick("Arraste para ver o dia mudar.", "Drag to see the day change.") }
     static var menuSameKcal: String { pick("Sem mudança nas calorias do dia.", "No change in the day's calories.") }
     static var menuNoTargetTotal: String { pick("Sem meta: só o total do dia.", "No target: only the day's total.") }
+    static func menuInRecipe(_ amount: String) -> String { pick("Na receita: \(amount)", "In the recipe: \(amount)") }
+    static func menuBarValue(_ amount: String, _ reference: String) -> String { pick("\(amount), na receita: \(reference)", "\(amount), in the recipe: \(reference)") }
+    static func menuFoodInUnit(_ food: String, _ unit: String) -> String { pick("\(food), em \(unit)", "\(food), in \(unit)") }
+    static var menuNotIncluded: String { pick("Não entra", "Left out") }
+    static func menuKcalAmount(_ kcal: String) -> String { pick("\(kcal) kcal", "\(kcal) kcal") }
     static func menuToPrepare(_ amount: String, _ people: String) -> String { pick("Preparar \(amount) no total: \(people)", "Prepare \(amount) in total: \(people)") }
     static var menuOthersFollow: String { pick("Os outros ingredientes seguem a porção.", "The other ingredients follow the serving.") }
     static var menuBackToCalculated: String { pick("Voltar ao calculado", "Back to calculated") }
@@ -287,4 +262,29 @@ enum T {
     static var menuWaitingSlow: String { pick("Está demorando mais que o normal. Ainda estamos montando.", "It is taking longer than usual. We are still putting it together.") }
     static var menuWaitingSeeNow: String { pick("Ver agora", "See it now") }
     static var menuWaitingReady: String { pick("Cardápio pronto", "Menu ready") }
+    static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
+    static var shoppingViewList: String { pick("Ver lista", "View list") }
+    static var shoppingViewMenu: String { pick("Ver cardápio", "View menu") }
+    static var shoppingToBuy: String { pick("A comprar", "To buy") }
+    static var shoppingChecked: String { pick("Comprados", "Bought") }
+    static var shoppingCheckedOne: String { pick("1 comprado", "1 bought") }
+    static func shoppingCheckedMany(_ count: String) -> String { pick("\(count) comprados", "\(count) bought") }
+    static var shoppingAdd: String { pick("Adicionar item", "Add item") }
+    static var shoppingNewItem: String { pick("Novo item", "New item") }
+    static var shoppingNewItemPlaceholder: String { pick("Escreva um item", "Write an item") }
+    static var shoppingItem: String { pick("Item", "Item") }
+    static var shoppingRemove: String { pick("Remover", "Remove") }
+    static func shoppingRemoved(_ name: String) -> String { pick("\(name) removido.", "\(name) removed.") }
+    static var shoppingClear: String { pick("Limpar comprados", "Clear bought") }
+    static var shoppingClearedOne: String { pick("1 comprado apagado.", "1 bought item deleted.") }
+    static func shoppingClearedMany(_ count: String) -> String { pick("\(count) comprados apagados.", "\(count) bought items deleted.") }
+    static func shoppingMove(_ name: String) -> String { pick("Mover \(name)", "Move \(name)") }
+    static var shoppingMoveUp: String { pick("Mover para cima", "Move up") }
+    static var shoppingMoveDown: String { pick("Mover para baixo", "Move down") }
+    static var shoppingEmptyTitle: String { pick("Nada para comprar", "Nothing to buy") }
+    static var shoppingEmptyBody: String { pick("Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.", "Approve the week's menu and the ingredients show up here, or write an item.") }
+    static var shoppingFull: String { pick("A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.", "The list has reached 300 items. Check or remove one to add another.") }
+    static func shoppingOffline(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time). Conecte-se para mudar a lista.", "Offline, showing data from \(time). Connect to change the list.") }
+    static var shoppingLoading: String { pick("Carregando", "Loading") }
+    static var shoppingGone: String { pick("Este item já saiu da lista.", "This item is no longer on the list.") }
 }

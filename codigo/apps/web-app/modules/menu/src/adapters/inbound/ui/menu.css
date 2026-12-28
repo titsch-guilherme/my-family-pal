@@ -3,3 +3,54 @@
 .mfp-menu-seal { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; margin-bottom: 4px; }
 .mfp-menu-met { font-weight: 700; color: var(--mfp-success-fg); white-space: nowrap; }
 .mfp-menu-met svg { width: 14px; height: 14px; margin-right: 2px; vertical-align: -2px; }
+
+/* "Ajustar refeição": the dish, the day of who is being adjusted, in sight while the bars move, and the bars (`sx-dish`,
+   `sx-impact`, `sx-mac` and `sx-bars` of the prototype). */
+.mfp-menu-dish { margin: 0; font: 600 20px/1.25 var(--mfp-font-display); }
+/* Room for the focus ring inside the scroll, without pushing what comes after. */
+.mfp-menu-people { margin: -2px 0 -4px; }
+.mfp-menu-impact { position: sticky; top: 0; z-index: 5; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); box-shadow: 0 6px 12px -10px rgb(0 0 0 / .35); }
+.mfp-menu-impact h3 { margin: 0; font: 700 14px/1.3 var(--mfp-font-sans); }
+.mfp-menu-impact .mfp-energy-summary-compact { padding: 0; border: 0; min-height: 0; background: none; }
+.mfp-menu-impact__foot { display: flex; flex-direction: column; gap: 2px; }
+.mfp-menu-impact .mfp-badge { padding-block: 1px; }
+.mfp-menu-macro { margin-right: 12px; white-space: nowrap; }
+.mfp-menu-bars { gap: var(--mfp-space-4); }
+.mfp-menu-bars > .mfp-button { align-self: flex-start; }
+
+/* "Gerando o cardápio" (`gen` of the prototype). */
+.mfp-menu-generating { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 4px 0 8px; text-align: center; }
+.mfp-menu-generating__art { box-sizing: border-box; width: 100%; max-width: 480px; height: 280px; padding: 24px; border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-subtle); }
+.mfp-menu-generating__text { display: grid; align-items: center; min-height: 62px; max-width: 360px; }
+.mfp-menu-generating__phrase { margin: 0; font: 600 24px/1.25 var(--mfp-font-display); text-wrap: balance; animation: mfp-menu-phrase 320ms var(--mfp-easing-decelerate) both; }
+@keyframes mfp-menu-phrase { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mfp-menu-generating__bar { width: 100%; max-width: 320px; }
+.mfp-menu-generating__bar .mfp-progress__fill { transition: width 700ms var(--mfp-easing-decelerate); }
+.mfp-menu-generating__foot { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .mfp-menu-generating__phrase { animation: none; } .mfp-menu-generating__bar .mfp-progress__fill { transition: none; } }
+
+/* "Montar passo a passo" (`wz` of the prototype). */
+.mfp-menu-notice { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; font: 500 13px/1.35 var(--mfp-font-sans); color: var(--mfp-warning-fg); }
+.mfp-menu-notice svg { flex: none; width: 16px; height: 16px; }
+.mfp-menu-macros { display: flex; flex-wrap: wrap; column-gap: 12px; }
+.mfp-menu-plan__sheet { gap: 12px; }
+.mfp-menu-plan__cover .mfp-progress { height: 6px; }
+.mfp-menu-plan__cover .mfp-nutri-row > span:first-child { font: 600 14px/1.3 var(--mfp-font-sans); }
+.mfp-menu-plan__cover .mfp-menu-seal { margin-bottom: 2px; }
+.mfp-menu-plan__copy { align-self: flex-start; }
+.mfp-menu-plan__copy svg { width: 18px; height: 18px; }
+.mfp-menu-plan__best { display: flex; width: fit-content; margin-bottom: 6px; }
+.mfp-menu-plan__add { display: flex; }
+.mfp-menu-plan__add svg { width: 22px; height: 22px; }
+.mfp-menu-plan__done { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 6px; }
+.mfp-menu-plan__done p { margin: 0; }
+.mfp-menu-plan__check { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--mfp-success-bg); color: var(--mfp-success-fg); }
+.mfp-menu-plan__check svg { width: 16px; height: 16px; stroke-width: 3; }
+.mfp-menu-plan__people { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); font-variant-numeric: tabular-nums; }
+.mfp-menu-plan__people li, .mfp-menu-plan__person { display: inline-flex; align-items: center; gap: 6px; }
+.mfp-menu-plan__people .mfp-avatar, .mfp-menu-plan__person .mfp-avatar { width: 22px; height: 22px; font-size: 11px; }
+.mfp-menu-plan__actions { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -12px; }
+.mfp-menu-plan__day { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; text-align: left; font: inherit; color: inherit; text-decoration: none; }
+.mfp-menu-plan__day-title { font: 700 15px/1.3 var(--mfp-font-sans); }
+.mfp-menu-plan__day-meal { font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-menu-plan__day-cover { display: flex; gap: 16px; margin-top: 6px; font: 500 13px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }

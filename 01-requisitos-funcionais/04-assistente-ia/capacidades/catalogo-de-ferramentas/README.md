@@ -110,6 +110,8 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `update_shopping_item` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-006 | `CMD-UpdateShoppingItem` |
 | `get_weekly_menu` | Q | cardapio-semanal | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | — | nenhuma | — | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019, RF-ALI-CARDAPIO-014, RF-ALI-CARDAPIO-015 | `QRY-GetWeeklyMenu` |
 | `approve_weekly_menu` | C | cardapio-semanal | adulto da família | — | simples | — | RF-ALI-CARDAPIO-005 | `CMD-ApproveWeeklyMenu` |
+| `clear_menu_day` | C | cardapio-semanal | adulto da família | — | simples | — | RF-ALI-CARDAPIO-019 | `CMD-ClearMenuDay` |
+| `discard_weekly_menu` | C | cardapio-semanal | adulto da família | — | simples | — | RF-ALI-CARDAPIO-020 | `CMD-DiscardWeeklyMenu` |
 | `duplicate_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-010 | `CMD-DuplicateMeal` |
 | `duplicate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-012 | `CMD-DuplicateWeeklyMenu` |
 | `generate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019, RF-ALI-CARDAPIO-016 | `CMD-GenerateWeeklyMenu` |

@@ -168,6 +168,15 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     expect(h.eventTypes()).toContain('WeeklyMenuGenerated');
   });
 
+  it('[RN-ALI-CARDAPIO-022] cada refeição sem escolha tem o seu aviso, mesmo com a semana quase vazia, e os outros avisos continuam', async () => {
+    const { h, wholeDay } = await varied();
+    await setTargets(h, guilherme, { mode: 'percent', kcal: 2000, proteinG: null, carbsG: null, fatG: null, percent: { carbs: 50, protein: 30, fat: 20 } });
+    await create(h, wholeDay(MONDAY).slice(0, 1), 'empty', { options: { includeLateSnack: true } });
+    const { warnings } = menuOf(h, NEXT_WEEK)!;
+    expect(warnings.filter((w: string) => w.startsWith('empty-meal:'))).toHaveLength(34);
+    expect(warnings.some((w: string) => w.startsWith('coverage:'))).toBe(true);
+  });
+
   it('[RF-ALI-CARDAPIO-016] C09 Semana que já tem cardápio', async () => {
     const { h, wholeDay } = await varied();
     await generate(h, NEXT_WEEK);
