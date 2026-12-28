@@ -7,7 +7,7 @@ rf: RF-BKO-MCPMEM-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: 07d89ec2c46eb796
+base: 961289093f9ccdb7
 atualizado: 2026-12-28
 ---
 
@@ -71,7 +71,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/acesso-mcp-de-membros/RF-BKO-MCPMEM-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCPMEM-003 --componentes id-fam,admin`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-MCPMEM-003.md](../../../../06-qualidade/validacoes/05-backoffice/acesso-mcp-de-membros/RF-BKO-MCPMEM-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCPMEM-003 --componentes id-fam,admin`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem conteúdo` | `c16f62825cad9d46` |
 | RN | `RN-BKO-MCPMEM-002` | `6484b3c81c2ec67b` |
 | RN | `RN-BKO-MCPMEM-005` | `c82a874f6f2a3b18` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminListMemberMcpAccess.v1.json` | `62f8dcd93b9f9bbc` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminListMemberMcpAccess.v1.json` | `053b40a46cb3219a` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -102,3 +102,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-28 | status a fazer → implementada | Fechar o MCP do backoffice |
+| 2026-12-28 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminListMemberMcpAccess.v1.json` (62f8dcd9→053b40a4) |
+| 2026-12-28 | status a atualizar → implementada |  |
