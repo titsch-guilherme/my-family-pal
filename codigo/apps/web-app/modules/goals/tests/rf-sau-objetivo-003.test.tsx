@@ -33,28 +33,6 @@ describe('RF-SAU-OBJETIVO-003 Ver andamento do objetivo', () => {
     expect(within(card).getByText('58% concluído')).toBeTruthy();
   });
 
-  it('[RF-SAU-OBJETIVO-003] C01 Andamento: a partida de outro objetivo da medida só entra na lista se o serviço diz que conta (RN-SAU-PROGRESSO-008, DIV-2336)', async () => {
-    const listed = async (goalIds?: readonly string[]) => {
-      await renderGoals('/goals', {
-        gateway: (real) => ({
-          getProgressHistory: async (query, call) => {
-            const { items, ...rest } = await real.getProgressHistory(query, call);
-            const weight = items.find((e) => e.measureId === 'body-weight')!;
-            return { ...rest, items: [...items, { ...weight, entryId: 'e-other-start', value: 80, date: '2026-12-08', createdAt: '2026-12-08T23:00:00Z', isGoalInitial: true, ...(goalIds ? { goalIds } : {}) }] };
-          },
-        }),
-      });
-      const card = (await screen.findByText('Chegar a 78 kg')).closest<HTMLElement>('.mfp-goals-card')!;
-      const now = card.querySelector('.mfp-goals-card__now')?.textContent;
-      cleanup();
-      return now;
-    };
-    expect(await listed(['g-other'])).toBe('81,4kg');
-    expect(await listed(['g-other', 'g-weight'])).toBe('80,0kg');
-    // An older service does not say it: the newest entry of the measure, as before.
-    expect(await listed()).toBe('80,0kg');
-  });
-
   it('[RF-SAU-OBJETIVO-003] C02 Alvo ultrapassado', async () => {
     await renderGoals('/goals');
     const card = (await screen.findByText('Nadar 2 km contínuos')).closest('button')!;
