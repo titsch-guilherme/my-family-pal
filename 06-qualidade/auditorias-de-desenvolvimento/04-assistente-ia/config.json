@@ -13,6 +13,12 @@
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
+   "componente": "mcp-membros",
+   "nome": "mcp-membros",
+   "pasta": "codigo/servicos/mcp-membros",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
    "componente": "servico-alimentacao",
    "nome": "alimentacao-query-side",
    "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/query-side",
